@@ -1,0 +1,953 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "dded57ab-9641-5d87-82d2-c209930facdb",
+ "label": "how-much-metal-for-how-much-current",
+ "title": "Wie viel Metall für wie viel Strom?",
+ "taskId": "df3486e9-62b8-5f87-a734-230e94ab91f8",
+ "contentSha256": "sha256:96e3f2b44b3e2aa45020ed6fb6faa4a321afeee5f66dff8b667506bc62fcc840",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order how-much-metal-for-how-much-current: goals outside the block became active before its closing task: 03b08b91-6809-576a-8cf1-4a131caab4e5",
+  "turn 5: working note before render_skillpilot_goal_visualization: \"Neues Paar (Ziel, stateVersion 11) → rendern.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:141319b527e49f42ffcaad1313f1b98324652276e206820286640cbecac3a307"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-93602041",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-much-metal-for-how-much-current"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-93602041/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:787ba611b100f609ea9ee3cc788133ef8d01486bc51d3eeddbd90e8f6efc743d",
+   "sha256": "sha256:a82fb83855db3233632aac391856913cb63b1b034d18ee83450bf4ff1c8c1f48",
+   "bytes": 41874,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "03b08b91-6809-576a-8cf1-4a131caab4e5"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "df3486e9-62b8-5f87-a734-230e94ab91f8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:00ad739193592665b2b31a9a187daa39e4f5bed8b7a82554e65465105d8771cf",
+    "rubricRevision": "sha256:6a5661371f5a66dba071393b0156ca9049baafffcfff1947599ebf90f1a3e1cd",
+    "fingerprint": "sha256:39a06a1fd44e83b4892139f627d173fb2f2aa359939afbe6b10ab2696f95cf9c",
+    "passedAt": "2026-12-24T19:26:45.356410Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 12,
+   "taskCoverage": 1,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:00ad739193592665b2b31a9a187daa39e4f5bed8b7a82554e65465105d8771cf",
+    "rubricRevision": "sha256:6a5661371f5a66dba071393b0156ca9049baafffcfff1947599ebf90f1a3e1cd",
+    "fingerprint": "sha256:39a06a1fd44e83b4892139f627d173fb2f2aa359939afbe6b10ab2696f95cf9c",
+    "passedAt": "2026-12-24T19:26:45.356410Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5774702d-6083-5165-975c-4ad89e3d6045",
+   "toTitle": "Prüfung: Faraday-Gesetze quantitativ nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 12,
+   "goalId": "df3486e9-62b8-5f87-a734-230e94ab91f8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "5774702d-6083-5165-975c-4ad89e3d6045",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Neues Paar (Ziel, stateVersion 11) → rendern."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:23:30.006Z",
+   "endedAt": "2026-12-24T19:24:09.740Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:24:10.937Z",
+   "endedAt": "2026-12-24T19:26:52.678Z",
+   "checksPassed": false,
+   "failures": [
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0e3f849b-133d-57da-882c-0d67c3eb05b8": "Faraday-Gesetze qualitativ erklären",
+  "b8c8f70f-64cb-50b1-970c-e0c4295da3fb": "Faraday-Gesetze quantitativ nutzen",
+  "df3486e9-62b8-5f87-a734-230e94ab91f8": "Die Lücke im Messprotokoll",
+  "03b08b91-6809-576a-8cf1-4a131caab4e5": "Qualitative Faraday-Zusammenhänge abrufen",
+  "5774702d-6083-5165-975c-4ad89e3d6045": "Prüfung: Faraday-Gesetze quantitativ nutzen",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie"
+ },
+ "cost": {
+  "coachUsd": 0.8193,
+  "learnerUsd": 0.1622,
+  "totalUsd": 0.9815
+ },
+ "startedAt": "2026-12-24T19:23:30.006Z",
+ "finishedAt": "2026-12-24T19:26:52.678Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Faraday-Gesetze qualitativ erklären\n\n**Einstieg:** Zwei Löffel sollen einen Silberüberzug bekommen. Einer hängt länger im Silberbad als der andere. Ist hinterher mehr Silber darauf?\n\nBeim Versilbern ist der Löffel die Kathode:\n\n$$\\mathrm{Ag^+ + e^- \\rightarrow Ag}$$\n\nJedes Elektron trägt die gleiche Ladung. Aus der Ladung, die insgesamt durch den Draht geflossen ist, kannst du daher ablesen, wie viele Elektronen am Löffel angekommen sind. Gehen alle Elektronen an Silber-Ionen, dann gilt:\n\n- Bei doppelter Ladung entstehen doppelt so viele Silber-Atome. Stoffmenge und Masse wachsen also proportional zur Ladung. Das ist das **erste Faraday-Gesetz**.\n- Mehr Zeit bringt nur dann mehr Silber, wenn gleich viele Elektronen pro Sekunde ankommen. Entscheidend ist die Ladung, nicht allein die Zeit.\n- Bei Kupfer gilt $\\mathrm{Cu^{2+} + 2\\,e^- \\rightarrow Cu}$. Dieselben Elektronen, die zwei Silber-Atome liefern, ergeben nur ein Kupfer-Atom. Die Stoffmenge ist also halb so groß. Dazu kommt die kleinere molare Masse von Kupfer. Das ist die Idee des **zweiten Faraday-Gesetzes**.\n- Nehmen auch andere Teilchen Elektronen auf, zählt nur der Anteil der Ladung, der zur gewünschten Reaktion beiträgt. Das ist die **Stromausbeute**.\n\n**Deine Aufgabe: „Zwei Haken auf der Waage“** (ohne Zahlenrechnung)\n\nEin Haken bekommt einen Überzug aus Nickel, ein anderer einen aus Zink. Vor dem Beschichten sind beide gleich schwer. In getrennten Bädern nehmen $\\mathrm{Ni^{2+}}$ und $\\mathrm{Zn^{2+}}$ jeweils die gesamte zugeführte Ladung auf. Ein Mol Zink wiegt mehr als ein Mol Nickel.\n\n1. Durch beide Bäder fließt gleich viel Ladung. Vergleiche die Anzahl der abgeschiedenen Atome und die Massen der trockenen Haken. Begründe mit den Teilgleichungen.\n2. Ein weiterer Haken soll doppelt so viel Nickel bekommen wie der erste. Wie muss sich die Ladung ändern, und warum?\n3. Diesmal entstehen am Haken auch Gasblasen, weil ein Teil der Elektronen für die Bildung des Gases gebraucht wird. Reicht die geplante Ladung noch? Erkläre mit der Stromausbeute.\n\nSchreib mir deine Überlegungen. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich dir das genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gleiche Ladung in beiden Bädern**\n\nTeilgleichungen:\nNi²⁺ + 2 e⁻ → Ni\nZn²⁺ + 2 e⁻ → Zn\n\nBeide Ionen nehmen pro Atom 2 Elektronen auf. Gleiche Ladung bedeutet gleich viele Elektronen (n(e⁻) = Q/F). Also gilt n(Ni) = n(Zn) = n(e⁻)/2, es werden gleich viele Atome abgeschieden. Die Massen sind aber verschieden, weil m = n·M ist. Zink hat die größere molare Masse, also ist der Zinkhaken nach dem Trocknen schwerer als der Nickelhaken.\n\n**2. Doppelt so viel Nickel**\n\nDoppelte Stoffmenge Nickel braucht doppelt so viele Elektronen, weil jedes Ni-Atom immer 2 Elektronen braucht. Die Masse ist proportional zur Stoffmenge, also muss die Ladung verdoppelt werden (Q₂ = 2·Q₁). Das geht über doppelte Zeit bei gleicher Stromstärke, denn Q = I·t.\n\n**3. Gasblasen**\n\nNein, die geplante Ladung reicht dann nicht mehr. Ein Teil der Elektronen geht an die Gasbildung und nicht an Ni²⁺. Die Stromausbeute ist der Anteil der Ladung, der zur Nickelabscheidung beiträgt: η = Q(Ni)/Q(gesamt). Ist η kleiner als 1, kommt weniger Nickel heraus als bei der gleichen Ladung ohne Nebenreaktion. Um dieselbe Nickelmenge zu bekommen, muss man die Gesamtladung erhöhen: Q(gesamt) = Q(nötig für Ni)/η. Bei z. B. η = 0,8 braucht man 25 % mehr Ladung.\n\nFalls ich bei einem Teil etwas übersehen habe, sag es mir gern.",
+   "coach": [
+    "Das ist sauber begründet. Deine Antworten zu allen drei Teilen stimmen.\n\n- **Teil 1:** Mit beiden Teilgleichungen und n(e⁻) = Q/F kommst du auf gleich viele Atome. Über m = n·M folgt dann der schwerere Zinkhaken.\n- **Teil 2:** Du führst die doppelte Nickelmasse auf die doppelte Stoffmenge zurück. Das braucht doppelt so viele Elektronen, also doppelte Ladung.\n- **Teil 3:** Du hast die Stromausbeute richtig als Anteil der Ladung beschrieben, der zur Abscheidung beiträgt. Dass die Gesamtladung dafür größer sein muss, hast du ebenfalls richtig gefolgert.\n\nIn deiner Aufgabe hatten Nickel und Zink beide 2 Elektronen pro Atom. Deshalb habe ich noch nicht gesehen, wie du die **Elektronenzahl pro Teilchen** von der **molaren Masse** trennst, wenn beides verschieden ist. Dafür gibt es eine letzte Aufgabe, wieder ohne Zahlenrechnung:\n\nDurch zwei getrennte Bäder fließt gleich viel Ladung. Im ersten wird Silber abgeschieden ($\\mathrm{Ag^+ + e^- \\rightarrow Ag}$), im zweiten Aluminium ($\\mathrm{Al^{3+} + 3\\,e^- \\rightarrow Al}$). Die gesamte Ladung wird jeweils für die Metallabscheidung genutzt. Ein Mol Silber wiegt viel mehr als ein Mol Aluminium.\n\n1. Wie verhalten sich die abgeschiedenen Stoffmengen von Silber und Aluminium? Begründe mit den Teilgleichungen.\n2. Kannst du allein daraus sagen, welcher Überzug schwerer ist? Welche zusätzliche Größe brauchst du, und wie wirkt sie hier im Vergleich zur Elektronenzahl?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stoffmengen**\n\nTeilgleichungen:\nAg⁺ + e⁻ → Ag\nAl³⁺ + 3 e⁻ → Al\n\nGleiche Ladung heißt gleich viele Elektronen: n(e⁻) = Q/F.\nBei Silber braucht jedes Atom 1 Elektron, also n(Ag) = n(e⁻).\nBei Aluminium braucht jedes Atom 3 Elektronen, also n(Al) = n(e⁻)/3.\nDamit ist n(Ag) = 3·n(Al). Es wird dreimal so viel Silber (in mol) abgeschieden wie Aluminium.\n\n**2. Welcher Überzug ist schwerer?**\n\nAllein aus der Elektronenzahl pro Teilchen kann ich das nicht sagen. Ich brauche zusätzlich die molare Masse M, denn m = n·M.\nHier wirken beide Größen in dieselbe Richtung: Silber hat die dreifache Stoffmenge und außerdem die viel größere molare Masse. Also gilt m(Ag) = 3·n(Al)·M(Ag) und m(Al) = n(Al)·M(Al). Das Verhältnis ist m(Ag)/m(Al) = 3·M(Ag)/M(Al). Weil M(Ag) > M(Al), ist dieser Faktor größer als 3, und der Silberüberzug ist deutlich schwerer.\n\nWäre M(Al) größer gewesen, hätten sich die beiden Effekte gegeneinander ausgewirkt, und man hätte beide Größen vergleichen müssen. Das ist hier aber nicht der Fall.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle Aspekte sind gezeigt, ich speichere das jetzt.",
+    "Das Lernziel „Faraday-Gesetze qualitativ erklären“ ist gemeistert und gespeichert.\n\n- **Elektronenzahl und molare Masse:** Bei Silber und Aluminium hast du beide Größen sauber getrennt. Mit n(Ag) = 3·n(Al) hast du die Elektronenzahl pro Atom berücksichtigt. Mit m = n·M hast du die molare Masse einbezogen und gezeigt, dass sie die Aussage über die Masse erst vollständig macht.\n- **Proportionalität zur Ladung:** Die doppelte Nickelmasse braucht doppelte Ladung.\n- **Stromausbeute:** Du hast sie richtig als Anteil der Ladung erklärt, der in die Abscheidung geht.\n\nAls Nächstes folgt „Faraday-Gesetze quantitativ nutzen“. Dort rechnest du mit Ladung, Stromstärke, Zeit und Stoffmenge. Außerdem sind 2 Lernkarten zu diesem Abschnitt fällig, die ich dir zuerst anbieten würde.\n\nPasst es für dich, mit den Karten und danach mit dem nächsten Ziel weiterzumachen? Oder möchtest du vorher noch etwas zu den Faraday-Gesetzen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0e3f849b-133d-57da-882c-0d67c3eb05b8",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Bis zum nächsten Mal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Heute sind 2 Lernkarten aus dieser Einheit fällig. Übe sie bitte in der Karten-Komponente. Sag mir danach Bescheid, dann machen wir mit deinem aktiven Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+      "practiceScopeId": "dded57ab-9641-5d87-82d2-c209930facdb",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die beiden Lernkarten geübt und bewertet. Lass uns mit meinem aktiven Lernziel weitermachen.",
+   "coach": [
+    "Neues Paar (Ziel, stateVersion 11) → rendern.",
+    "Dein aktives Lernziel: Faraday-Gesetze quantitativ nutzen\n\nDu kennst die qualitativen Zusammenhänge schon. Jetzt rechnen wir damit.\n\n**Die Grundidee:** Ladung → Elektronen → Stoffmenge → Masse.\n\n- Bei konstanter Stromstärke gilt \\(Q = I \\cdot t\\), mit \\(t\\) in Sekunden.\n- Die Stoffmenge der Elektronen ist \\(Q/F\\), mit \\(F = 96\\,485\\,\\mathrm{C/mol}\\).\n- Brauchst du \\(z\\) Elektronen pro Atom, gilt \\(n = \\dfrac{Q}{z \\cdot F}\\). Die Masse ist dann \\(m = n \\cdot M\\).\n\n**Beispiel Platine:** Eine Kupferschicht von \\(100\\,\\mathrm{cm^2} \\cdot 0{,}0010\\,\\mathrm{cm} = 0{,}10\\,\\mathrm{cm^3}\\) wiegt \\(0{,}896\\,\\mathrm{g}\\). Das sind \\(n \\approx 0{,}0141\\,\\mathrm{mol}\\) Cu. Mit \\(z = 2\\) ergibt sich \\(Q \\approx 2721\\,\\mathrm{C}\\). Bei \\(1{,}0\\,\\mathrm{A}\\) dauert das etwa 45 Minuten, bei voller Stromausbeute.\n\n**Deine Aufgabe: Zwei Stromstärken für eine Walze**\n\nIm Modell einer Anlage entsteht auf einer Walze Eisen aus \\(\\mathrm{Fe^{2+}}\\). Zuerst fließen \\(8\\,\\mathrm{min}\\) lang \\(1{,}7\\,\\mathrm{A}\\), dann \\(14\\,\\mathrm{min}\\) lang \\(1{,}1\\,\\mathrm{A}\\). Nimm zunächst volle Stromausbeute an. Es gelten \\(F = 96\\,485\\,\\mathrm{C/mol}\\) und \\(M(\\mathrm{Fe}) = 55{,}85\\,\\mathrm{g/mol}\\).\n\n1. Wie viel Ladung fließt insgesamt? Welche Stoffmenge und welche Masse Eisen erhält die Walze?\n2. Die Anlage soll in derselben Gesamtzeit mit einer einzigen Stromstärke dieselbe Masse abscheiden. Welche Stromstärke passt? Warum genügt es nicht, die beiden Stromstärken zu addieren und durch zwei zu teilen?\n3. Bei einer weiteren Walze fließt dieselbe Gesamtladung. Die Stromausbeute liegt aber bei \\(85\\,\\%\\). Welche Eisenmasse erhält sie? Nun fließen bei dieser Stromausbeute weiter \\(1{,}1\\,\\mathrm{A}\\). Wie viele ganze Sekunden sind mindestens nötig, um die fehlende Eisenmasse abzuscheiden?\n\nSchreib deinen Rechenweg gern mit auf. Wenn du irgendwo feststeckst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n- Q₁ = 1,7 A · 480 s = 816 C\n- Q₂ = 1,1 A · 840 s = 924 C\n- Q_gesamt = 816 C + 924 C = **1740 C**\n- n(e⁻) = 1740 C / 96485 C/mol ≈ 0,01803 mol\n- Fe²⁺ + 2 e⁻ → Fe, also z = 2: n(Fe) = 0,01803 mol / 2 ≈ **0,00902 mol**\n- m(Fe) = 0,00902 mol · 55,85 g/mol ≈ **0,504 g**\n\n**Aufgabe 2**\n- Gesamtzeit: 22 min = 1320 s\n- I = Q/t = 1740 C / 1320 s ≈ **1,32 A**\n- Der Mittelwert (1,7 A + 1,1 A)/2 = 1,4 A wäre falsch, weil die beiden Stromstärken unterschiedlich lange fließen. Die längere Phase mit 1,1 A zählt stärker. Man muss mit der Zeit gewichten: (1,7 · 8 + 1,1 · 14)/22 = 1,32 A. Die Ladung ist I·t, nicht nur I.\n- Kontrolle: 1,32 A · 1320 s ≈ 1740 C ✓\n\n**Aufgabe 3**\n- Bei 85 % Stromausbeute wird nur 85 % der Ladung zur Abscheidung genutzt.\n- m = 0,85 · 0,5036 g ≈ **0,428 g**\n- Fehlende Masse: 0,5036 g − 0,4281 g ≈ 0,0755 g\n- n = 0,0755 g / 55,85 g/mol ≈ 0,001353 mol Fe\n- Nötige wirksame Ladung: Q_wirksam = 2 · 0,001353 mol · 96485 C/mol ≈ 261 C. Das ist genau 15 % von 1740 C.\n- Weil nur 85 % wirksam sind, muss insgesamt mehr Ladung fließen: Q = 261 C / 0,85 ≈ 307,1 C\n- t = 307,1 C / 1,1 A ≈ 279,1 s, also mindestens **280 s**\n- Kontrolle: 280 s · 1,1 A = 308 C. Davon 85 % sind 261,8 C, das reicht. Bei 279 s sind es 307,9 C · 0,85 = 260,7 C, das reicht knapp nicht ✓\n\nPasst das so, und stimmt meine Begründung bei Aufgabe 2?",
+   "coach": [
+    "Super, das passt. Ich habe „Faraday-Gesetze quantitativ nutzen“ als gemeistert gespeichert.\n\n**Was du richtig gemacht hast**\n- **Aufgabe 1:** Du hast beide Ladungen in Sekunden gerechnet und addiert, ergibt 1740 C. Mit z = 2 kommst du auf n(Fe) ≈ 0,00902 mol und m ≈ 0,504 g.\n- **Aufgabe 2:** Deine Begründung stimmt. Die Stromstärken fließen unterschiedlich lange, deshalb zählt die Ladung \\(I \\cdot t\\) und nicht der einfache Mittelwert. Die zeitgewichtete Rechnung (≈ 1,32 A) und deine Kontrolle zeigen das gut.\n- **Aufgabe 3:** Du hast richtig erkannt, dass 15 % der Ladung fehlen (261 C wirksam). Dann hast du durch 0,85 geteilt, weil nur ein Teil der Ladung wirksam ist. Das Ergebnis von 280 s stimmt.\n\n**Eine kleine Korrektur an deiner Kontrolle:** 279 s · 1,1 A sind 306,9 C, nicht 307,9 C. Davon 85 % sind etwa 260,9 C, also knapp unter 261 C. Dein Schluss bleibt richtig, 279 s reichen nicht.\n\nAls Nächstes sind 1 Lernkarte aus dieser Einheit fällig. Danach geht es mit dem nächsten Thema weiter. Ist das okay, oder möchtest du vorher noch etwas zu den Faraday-Gesetzen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8c8f70f-64cb-50b1-970c-e0c4295da3fb",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Eine Lernkarte dieser Einheit ist fällig. Übe sie bitte in der Karten-Komponente. Sag mir danach Bescheid, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "dded57ab-9641-5d87-82d2-c209930facdb",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Lass uns mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Kein Kartenschritt nötig; jetzt den Autopilot-Zielwechsel.",
+    "Dein aktives Lernziel: Qualitative Faraday-Zusammenhänge abrufen\n\nBei diesem Ziel geht es darum, die Zusammenhänge zwischen Ladung, Elektronenbedarf, Stoffmenge und Masse sicher aus dem Gedächtnis abzurufen. Dazu gehört auch, dass sie nur für die festgelegte Elektrodenreaktion und die jeweilige Stromausbeute gelten. Du kannst auf zwei Wegen vorgehen:\n\n1. **Karteikarten lernen:** Du übst die fälligen Karten und wiederholst sie im Cockpit.\n2. **Mit Lerncoach prüfen:** Das ist eine harte Abfrage ohne Hilfestellung.\n\nWelchen Weg möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03b08b91-6809-576a-8cf1-4a131caab4e5"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "df3486e9-62b8-5f87-a734-230e94ab91f8"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03b08b91-6809-576a-8cf1-4a131caab4e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Das Ergebnis ist gespeichert. „Qualitative Faraday-Zusammenhänge abrufen“ ist abgeschlossen.\n\nDein aktives Lernziel: Die Lücke im Messprotokoll\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben.\n\n---\n\nEine Anlage überzieht Blech für Konservendosen mit Zinn. An der Kathode entsteht aus \\(\\mathrm{Sn^{2+}}\\) reines Zinn. Nimm für alle Rechnungen und Vergleiche an, dass die gesamte Ladung an der Kathode das jeweilige Metall abscheidet. Es ist immer genug Salz vorhanden. Rechne mit \\(F=96\\,485\\,\\mathrm{C/mol}\\) und \\(M(\\mathrm{Sn})=118{,}71\\,\\mathrm{g/mol}\\).\n\n**A · Der Auftrag für ein Blech**\n\nEin neues Blech hat die dreifache Fläche eines Musterblechs. Die Zinnschicht soll überall gleich dick sein wie auf dem Muster.\n\n- Erkläre ohne Zahlenrechnung, wie sich die Masse der Schicht und damit die nötige Ladung ändern. Begründe das mit den Atomen der Schicht und den Elektronen an der Kathode.\n- Würde bei höherer Spannung die Ladung für das Musterblech auch für die größere Fläche reichen? Begründe.\n\nAuf das neue Blech sollen mindestens \\(1{,}50\\,\\mathrm{g}\\) Zinn. Die Anlage arbeitet in zwei Stufen. Behandle die Angaben im Rechenmodell als exakt. Zuerst fließen \\(12\\,\\mathrm{min}\\) lang \\(1{,}50\\,\\mathrm{A}\\), dann \\(0{,}90\\,\\mathrm{A}\\).\n\n- Wie viele ganze Sekunden muss die zweite Stufe mindestens laufen? Zeig den Weg über die angestrebte Stoffmenge Zinn und die Ladung, die nach der ersten Stufe noch fehlt. Gib auch die Teilgleichung an. Rechne bis zum Schluss ungerundet.\n\nBeim nächsten Blech läuft die erste Stufe wie geplant. Für die zweite ist die eben berechnete Zeit in ganzen Sekunden eingestellt. Im Protokoll fehlt aber die Stromstärke. Sie war in dieser Stufe konstant. Das trockene Blech ist am Ende um \\(1{,}222\\,\\mathrm{g}\\) schwerer als vor beiden Stufen. Nur die Zinnschicht trägt dazu bei.\n\n- Rekonstruiere die fehlende Stromstärke aus den Beispieldaten. Zeig deinen Rechenweg.\n- Wie viel Ladung fehlt damit noch bis zur geforderten Mindestmasse?\n\n**B · Zwei Salzschmelzen**\n\nIn getrennten Elektrolysen gewinnt man Natrium aus \\(\\mathrm{Na^+}\\) und Calcium aus \\(\\mathrm{Ca^{2+}}\\). Durch beide Schmelzen fließt gleich viel Ladung. Die molaren Massen sind \\(M(\\mathrm{Na})=22{,}99\\,\\mathrm{g/mol}\\) und \\(M(\\mathrm{Ca})=40{,}08\\,\\mathrm{g/mol}\\).\n\nIn einer erfundenen Schülerantwort steht: „Ein Calcium-Atom ist schwerer als ein Natrium-Atom. Deshalb bekommt man bei gleicher Ladung mehr Gramm Calcium als Natrium.“\n\n- Prüfe den Gedankengang ohne Zahlenrechnung. Vergleiche dazu die Stoffmengen und die Massen anhand der Elektronen je Atom und der molaren Massen.\n- Gib auch beide Teilgleichungen an.\n\n---\n\nSchick deine Lösung am Stück ab, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "expectedStateVersion": 14,
+      "results": [
+       {
+        "cardId": "chem_eq_q3_012",
+        "passed": true
+       },
+       {
+        "cardId": "chem_eq_q3_013",
+        "passed": true
+       }
+      ]
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df3486e9-62b8-5f87-a734-230e94ab91f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5774702d-6083-5165-975c-4ad89e3d6045"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df3486e9-62b8-5f87-a734-230e94ab91f8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe A**\n\n*Dreifache Fläche, gleiche Schichtdicke:*\n- Das Volumen der Schicht ist dreimal so groß, also hat sie auch dreimal so viel Masse. Damit gibt es dreimal so viele Sn-Atome und dreimal so viel Stoffmenge.\n- Jedes Sn²⁺ braucht 2 Elektronen an der Kathode. Dreimal so viele Atome brauchen dreimal so viele Elektronen, also dreimal so viel Ladung.\n\n*Höhere Spannung:*\n- Nein, die Ladung würde nicht reichen. Die nötige Ladung hängt nur von der Zahl der abzuscheidenden Atome und der Elektronenzahl je Atom ab (Q = z·n·F). Die Spannung ändert daran nichts.\n- Die Ladung des Musterblechs reicht bei voller Stromausbeute nur für ein Drittel der Schicht.\n\n*Mindestzeit der zweiten Stufe:*\n- Teilgleichung: Sn²⁺ + 2 e⁻ → Sn\n- n(Sn) = 1,50 g / 118,71 g/mol = 0,0126358 mol\n- Q_ges = 2 · n · F = 2 · 0,0126358 mol · 96485 C/mol ≈ 2438,34 C\n- Stufe 1: Q₁ = 1,50 A · 720 s = 1080 C\n- Es fehlen Q₂ = 2438,34 C − 1080 C = 1358,34 C\n- t = 1358,34 C / 0,90 A ≈ 1509,3 s, also mindestens **1510 s**\n- Kontrolle: 0,90 A · 1509 s = 1358,1 C, das reicht nicht ganz. 1510 s ergeben 1359 C, das reicht.\n\n*Fehlende Stromstärke:*\n- n(Sn) = 1,222 g / 118,71 g/mol ≈ 0,010294 mol\n- Q_ges = 2 · 0,010294 mol · 96485 C/mol ≈ 1986,4 C\n- Q₂ = 1986,4 C − 1080 C ≈ 906,4 C\n- I = 906,4 C / 1510 s ≈ **0,60 A**\n\n*Noch fehlende Ladung:*\n- ΔQ = 2438,34 C − 1986,4 C ≈ **452 C**\n- Kontrolle: 452 C / 96485 C/mol / 2 ≈ 0,00234 mol, mal 118,71 g/mol ≈ 0,278 g. Und 1,500 g − 1,222 g = 0,278 g ✓\n\n**Teilaufgabe B**\n\n- Teilgleichungen: Na⁺ + e⁻ → Na und Ca²⁺ + 2 e⁻ → Ca\n- Bei gleicher Ladung Q gilt n(Na) = Q/F und n(Ca) = Q/(2F). Es entsteht also nur halb so viel Stoffmenge Calcium wie Natrium: n(Ca) = ½ · n(Na).\n- Für die Massen gilt m(Ca)/m(Na) = (½ · 40,08) / 22,99 = 20,04 / 22,99 < 1. Man erhält also weniger Gramm Calcium als Natrium.\n- Die Schülerantwort ist falsch. Ein Ca-Atom ist zwar schwerer, aber es braucht doppelt so viele Elektronen. Dadurch halbiert sich die Stoffmenge, und das überwiegt den Unterschied der molaren Massen. Man darf nicht nur die molaren Massen vergleichen, sondern muss auch z berücksichtigen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Die Lücke im Messprotokoll“ ist bestanden und gespeichert.\n\n**A1 (3/3): Spannung und dreifache Fläche.** Dreifache Fläche bei gleicher Dicke heißt dreifaches Volumen, dreifache Masse und dreimal so viele Sn-Atome. Jedes Atom braucht 2 Elektronen, also braucht man die dreifache Ladung. Du hast richtig erkannt, dass eine höhere Spannung daran nichts ändert, weil \\(Q = z\\cdot n\\cdot F\\) nur von der Atomzahl abhängt.\n\n**A2 (3/3): Mindestdauer der zweiten Stufe.**\n- Die Teilgleichung \\(\\mathrm{Sn^{2+}+2\\,e^-\\rightarrow Sn}\\) stimmt.\n- Der Weg über \\(n = 0{,}012636\\,\\mathrm{mol}\\) und \\(Q \\approx 2438{,}34\\,\\mathrm{C}\\) stimmt.\n- Nach Abzug der 1080 C fehlen 1358,34 C, also \\(t \\approx 1509{,}3\\,\\mathrm{s}\\). Die Mindestzeit ist 1510 s.\n- Deine Kontrolle zeigt, dass 1509 s nicht reichen.\n\n**A3 (3/3): Fehlende Stromstärke.** Mit \\(Q_\\mathrm{ges} \\approx 1986{,}4\\,\\mathrm{C}\\) und \\(Q_2 \\approx 906{,}4\\,\\mathrm{C}\\) kommst du auf \\(I \\approx 0{,}60\\,\\mathrm{A}\\). Die fehlende Ladung von rund 452 C stimmt, und deine Gegenprobe über 0,278 g ist sauber.\n\n**B (3/3): Natrium und Calcium.** Beide Teilgleichungen sind richtig. Du hast erkannt, dass \\(n(\\mathrm{Ca}) = \\tfrac12\\, n(\\mathrm{Na})\\) gilt und dass die höhere molare Masse das nicht ausgleicht. Das Verhältnis \\(20{,}04 / 22{,}99 < 1\\) belegt es. Hier hättest du auch ohne Zahlen argumentieren können: Die molare Masse von Calcium müsste doppelt so groß sein wie die von Natrium. Das ist ein Hinweis, kein Punktabzug.\n\nDeine Lösung stimmt in allen Punkten mit der Musterlösung überein.\n\nAls Nächstes steht die Prüfung „Prüfung: Faraday-Gesetze quantitativ nutzen“ an. Passt das, oder möchtest du vorher noch etwas zu dieser Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "df3486e9-62b8-5f87-a734-230e94ab91f8"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df3486e9-62b8-5f87-a734-230e94ab91f8",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df3486e9-62b8-5f87-a734-230e94ab91f8",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5774702d-6083-5165-975c-4ad89e3d6045",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5774702d-6083-5165-975c-4ad89e3d6045",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 14.8
+   }
+  }
+ ]
+}

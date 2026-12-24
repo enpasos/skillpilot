@@ -1,0 +1,878 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ba3db57b-7a22-533e-b488-2726d481613c",
+ "label": "concentration-from-depth-of-colour",
+ "title": "Konzentration aus der Farbtiefe",
+ "taskId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+ "contentSha256": "sha256:d876ad05fa4254f901ef9637c05a2653014d4c6f6b4b8aa55d20ba3a394b9684",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment concentration-from-depth-of-colour: 2 learner message(s) before the hand-in",
+  "pause Konzentration aus der Farbtiefe: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:08141ccbe69634f3d25a7ddb3d9c7c6a6ac0c65da0a79a1aae3a7f10cdb83b7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-00a1b315",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "concentration-from-depth-of-colour"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-00a1b315/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:1c6db386ef39c8d7d529ffa5ea0335bd9877128a10af63489abb87be43861cf6",
+   "sha256": "sha256:0521b11facb2dc0a1d16bd3a5325d33531c02ef08c517262ce1838bd1534e85b",
+   "bytes": 45836,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:44d4a4b3761aa33e55f68adc6a9cb858e9eb03c1e08b19ed609f16598f6614e2",
+    "rubricRevision": "sha256:0617ca0a9b6b489d59f46f8036ea6977b0e3ce639d6a13295b1075b341dd70db",
+    "fingerprint": "sha256:5344417d23a88f8a070715b256e33573d6df5c861530da693366bb69a7d47803",
+    "passedAt": "2026-12-24T19:14:15.961938Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 4,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:44d4a4b3761aa33e55f68adc6a9cb858e9eb03c1e08b19ed609f16598f6614e2",
+    "rubricRevision": "sha256:0617ca0a9b6b489d59f46f8036ea6977b0e3ce639d6a13295b1075b341dd70db",
+    "fingerprint": "sha256:5344417d23a88f8a070715b256e33573d6df5c861530da693366bb69a7d47803",
+    "passedAt": "2026-12-24T19:14:15.961938Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+   "toTitle": "Emission und Absorption zur Farbigkeit unterscheiden",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:11:38.619Z",
+   "endedAt": "2026-12-24T19:12:58.057Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:12:59.321Z",
+   "endedAt": "2026-12-24T19:15:12.110Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ba621c67-b750-5e45-ab37-a51ea45e3ccf": "Fotometrische Konzentrationsbestimmungen auswerten",
+  "4e583e3b-2764-551e-81de-a92ac228cb68": "Das erste Glas am Morgen",
+  "54bc6ca0-b770-5f10-ac54-bcc1d04298f5": "Emission und Absorption zur Farbigkeit unterscheiden",
+  "d2d706b8-3ebf-55ed-8793-1cef6997cbc2": "Prüfung: Fotometrische Konzentrationsbestimmungen auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.8143,
+  "learnerUsd": 0.2127,
+  "totalUsd": 1.027
+ },
+ "startedAt": "2026-12-24T19:11:38.619Z",
+ "finishedAt": "2026-12-24T19:15:12.110Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fotometrische Konzentrationsbestimmungen auswerten\n\nWeiter geht es mit dem Lernziel zur Fotometrie. Du lernst dabei, aus Extinktionen eine Kalibriergerade zu erstellen und damit eine unbekannte Konzentration zu bestimmen. Außerdem beurteilst du, wie genau das Ergebnis ist.\n\n**Worum es geht:** Nitrat im Trinkwasser ist farblos (Grenzwert 50 mg/L). Im Labor wird es in einen purpurroten Farbstoff umgewandelt. Das Fotometer misst, wie stark das Licht abgeschwächt wird:\n\nE = lg(I₀/I)\n\nBei fester Wellenlänge ist E in verdünnten Lösungen proportional zur Konzentration und zum Lichtweg.\n\n**Ein Beispiel:** Ein Standard ohne Nitrat zeigt den Leerwert 0,03. Du ziehst ihn von allen Rohwerten ab. Die korrigierten Standards liegen dann auf einer Geraden durch null mit der Steigung 0,016 je mg/L. Die Probe zeigt roh 0,47, korrigiert 0,44. Daraus folgt 0,44 / 0,016 = 27,5 mg/L, also unter dem Grenzwert.\n\n**Zum Einstieg eine Frage an dich:**\nBei 500 nm hat der Farbstoff E = 0,38, bei 540 nm E = 0,64 und bei 580 nm E = 0,21. Welche Wellenlänge würdest du für die Kalibrierung wählen, und warum? Das Purpurrot der Lösung ist ein Hinweis.\n\nSchreib einfach deine Idee. Wenn dir etwas unklar ist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ba621c67-b750-5e45-ab37-a51ea45e3ccf"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde 540 nm wählen, weil dort die Extinktion am größten ist (0,64). Dort absorbiert der Farbstoff am stärksten, also ändert sich E bei kleinen Konzentrationsunterschieden am deutlichsten und die Messung ist am empfindlichsten. Das passt auch zum Purpurrot: Die Lösung absorbiert den grünen Bereich um 540 nm, und das Licht, das durchkommt, sieht purpurrot aus.",
+   "coach": [
+    "Richtig, das passt. 540 nm hat die größte Extinktion und damit die größte Empfindlichkeit. Dass Grün absorbiert wird und Purpurrot durchkommt, ist die passende Farbbegründung.\n\nDamit hast du die Wellenlänge bestimmt. Als Nächstes rechnest du selbst mit Standards und einer Probe.\n\n**Aufgabe:** Bei 540 nm wurden Rohwerte gemessen:\n\n| Nitrat in mg/L | 0 | 10 | 20 | 30 | 40 |\n|---|---|---|---|---|---|\n| E (roh) | 0,05 | 0,21 | 0,37 | 0,53 | 0,69 |\n\nDie Wasserprobe zeigt roh E = 0,45.\n\n1. Zieh den Leerwert ab. Gib die Steigung der Kalibriergeraden (durch null) und ihre Gleichung an.\n2. Bestimme den Nitratgehalt der Probe in mg/L. Liegt er unter dem Grenzwert von 50 mg/L?\n3. Eine zweite Probe zeigt roh E = 1,25. Warum darfst du diesen Wert nicht direkt an der Geraden ablesen? Was tust du stattdessen? Die Probe wird 10 mL auf 50 mL verdünnt und danach mit E = 0,53 (roh) gemessen. Wie hoch ist dann der Gehalt der ursprünglichen Probe?\n4. Du misst die erste Probe dreimal und erhältst 0,45, 0,45 und 0,46. Eine unabhängige Kontrolllösung mit 20 mg/L liefert aber nur 18 mg/L. Was sagt das über Präzision und über Richtigkeit? Was prüfst du zuerst?\n\nSchreib deinen Rechenweg dazu. Das Ergebnis allein reicht nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Leerwert abziehen, Gerade**\nLeerwert = 0,05. Korrigierte Standards: 0 / 0,16 / 0,32 / 0,48 / 0,64.\nSteigung: 0,16 / 10 mg/L = 0,016 je mg/L. Kontrolle: 0,64 / 40 = 0,016, das passt bei allen Punkten.\nGleichung: E_korr = 0,016 · c, also c = E_korr / 0,016 (L/mg).\n\n**Zu 2: Probe 1**\nE_korr = 0,45 − 0,05 = 0,40\nc = 0,40 / 0,016 = 25 mg/L\nDas liegt unter dem Grenzwert von 50 mg/L.\n\n**Zu 3: Probe 2**\nRoh 1,25 ergibt korrigiert 1,20. Direkt an der Geraden wären das 1,20 / 0,016 = 75 mg/L. Diesen Wert darf ich nicht verwenden. Mein höchster Standard hat E = 0,64 (40 mg/L), und 1,20 liegt weit außerhalb des Kalibrierbereichs. Ob die Gerade dort noch gilt, wissen wir nicht, denn bei hohen Extinktionen weicht das Verhalten oft vom linearen Zusammenhang ab. Ich muss die Probe also verdünnen, sodass E im Kalibrierbereich liegt.\n\nVerdünnt: E_korr = 0,53 − 0,05 = 0,48\nc(verdünnt) = 0,48 / 0,016 = 30 mg/L\nVerdünnungsfaktor: 50 mL / 10 mL = 5\nc(Original) = 30 · 5 = 150 mg/L\nDas ist deutlich mehr als die 75 mg/L der direkten Ablesung. Die Gerade hätte den Gehalt bei hoher Extinktion also stark unterschätzt. Die Probe liegt klar über dem Grenzwert.\n\n**Zu 4: Präzision und Richtigkeit**\nDie drei Werte 0,45 / 0,45 / 0,46 streuen kaum, die Präzision ist also gut. Der Mittelwert ist etwa 0,453, das ergibt etwa 25 mg/L.\nDie Kontrolllösung zeigt 18 statt 20 mg/L, das sind etwa 10 % zu wenig. Das ist eine systematische Abweichung, die Richtigkeit ist also nicht gegeben. Gute Präzision garantiert keine Richtigkeit.\nZuerst prüfe ich die Kalibrierung: Wie wurden die Standards angesetzt (Einwaage, Verdünnung, Pipetten)? Stimmt der Leerwert? Dazu kommen Reagenzien, Küvette und Wellenlänge. Auch die Kontrolllösung selbst kann falsch angesetzt oder gealtert sein. Erst wenn das geklärt ist, korrigiere ich die Auswertung.",
+   "coach": [
+    "Das Lernziel „Fotometrische Konzentrationsbestimmungen auswerten“ ist nach meiner Einschätzung gemeistert und gespeichert. Alle deine Rechnungen stimmen:\n\n- **Kalibrierung:** Du hast den Leerwert 0,05 abgezogen und die Steigung 0,016 je mg/L bestimmt. Du hast sie an einem zweiten Punkt kontrolliert.\n- **Probe 1:** Aus E_korr = 0,40 hast du 25 mg/L berechnet, also unter dem Grenzwert.\n- **Außerhalb des Bereichs:** Du hast erkannt, dass E = 1,20 über dem höchsten Standard liegt und die Gerade dort ungeprüft ist. Mit der Verdünnung (Faktor 5) kommst du auf 150 mg/L. Das ist mehr als die 75 mg/L der direkten Ablesung.\n- **Präzision und Richtigkeit:** Die Werte streuen kaum, also ist die Präzision gut. Die Kontrolle liefert 18 statt 20 mg/L, also fehlt die Richtigkeit. Deshalb prüfst du zuerst die Kalibrierung. Das ist die richtige Reihenfolge.\n\nAls Nächstes stehen zwei Prüfungen zur Auswahl. Eine davon ist „Das erste Glas am Morgen“ (Bestimmung des Kupfergehalts einer Wasserprobe). Die andere ist „Prüfung: Fotometrische Konzentrationsbestimmungen auswerten“. Beide sind Prüfungen mit Aufgaben, die du allein bearbeitest.\n\nPasst es für dich, weiterzumachen? Dann sag mir, welche der beiden Prüfungen du nehmen möchtest. Du kannst auch noch Fragen zu diesem Thema stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ba621c67-b750-5e45-ab37-a51ea45e3ccf",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d2d706b8-3ebf-55ed-8793-1cef6997cbc2"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es stehen zwei Prüfungen zur Auswahl:\n\n1. **„Das erste Glas am Morgen“:** Du bestimmst die Messwellenlänge aus einem Spektrum und den Kupfergehalt einer Wasserprobe mit einer Kalibriergeraden. Dazu beurteilst du das Ergebnis an einer Kontrolle, wählst eine passende Verdünnung und prüfst, ob die Gerade verlängert werden darf. Außerdem belegst du eine selbst durchgeführte Messreihe.\n2. **„Prüfung: Fotometrische Konzentrationsbestimmungen auswerten“:** Du bearbeitest die bereitgestellten Fälle selbstständig und führst die verlangten praktischen Untersuchungen unter fachkundiger Aufsicht selbst durch. Du belegst deine eigenen Daten und begründest die Auswertung.\n\nBeide sind Prüfungen, die du allein bearbeitest und einmal abgibst. Während der Prüfung gebe ich keine Hinweise.\n\nWelche möchtest du angehen: 1 oder 2?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme Prüfung 1, „Das erste Glas am Morgen“.",
+   "coach": [
+    "Dein aktives Lernziel: Das erste Glas am Morgen\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich keinen Teil prüfen, bestätigen oder mit Hinweisen unterstützen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet.\n\n---\n\n**Aufgabe**\n\nÜber Nacht können aus Kupferrohren Kupfer-Ionen ins Wasser gelangen. Ein Labor untersucht das erste Glas am Morgen. Vergleiche diese einzelne Probe mit 2,0 mg/L Kupfer. Damit beurteilst du nicht die gesamte Trinkwasserversorgung. Im folgenden Beispiel versetzt das Labor gleich große Portionen aller Lösungen mit derselben Menge eines Reagenzes, das mit Kupfer-Ionen einen blauen Stoff bildet. Alle Gehalte beziehen sich auf die Lösungen vor der Zugabe. Gemessen wird in derselben Küvette. Alle Daten sind erfundene Beispieldaten.\n\n**A · Messen, beurteilen, verdünnen**\n\nZuerst wird eine blaue Lösung bei mehreren Wellenlängen gemessen. In dieser Tabelle ist der Leerwert schon abgezogen, in allen weiteren Messwerten steckt er noch.\n\n| Wellenlänge in nm | 520 | 560 | 585 | 600 | 620 | 660 |\n|---|---|---|---|---|---|---|\n| E | 0,24 | 0,46 | 0,58 | 0,63 | 0,57 | 0,27 |\n\nLaut Etikett enthält die Stammlösung 125 mg/L Kupfer. Für jeden Standard füllt das Labor das angegebene Volumen mit Wasser auf 250 mL auf. Bei der günstigsten Wellenlänge kommen folgende Anteile von I₀ an.\n\n| Stammlösung in mL | 0 | 1,0 | 2,0 | 3,0 | 4,0 |\n|---|---|---|---|---|---|\n| Licht in % von I₀ | 91 | 68 | 51 | 38 | 29 |\n\nDie Probe zeigt bei drei Messungen die Extinktionen 0,520, 0,524 und 0,516.\n\n- Bestimme das gemessene Absorptionsmaximum und begründe die Wahl der Messwellenlänge.\n- Leite aus den Standards eine Kalibriergerade her und bestimme damit den mittleren Kupfergehalt der Probe.\n- Zur Kontrolle hat das Labor eine gekaufte Lösung mit garantiert 1,50 mg/L Kupfer genauso behandelt. Sie zeigt 0,386. Kann das Labor sicher sagen, dass die Probe den Vergleichswert nicht überschreitet? Beurteile Präzision und Richtigkeit getrennt mit Zahlen. Gib eine mögliche Fehlerursache an, die zu einer annähernd geraden Kalibrierlinie passt. Wie würdest du sie prüfen?\n- Plane für eine zweite Probe mit einem geschätzten Gehalt von 6 bis 12 mg/L eine einzige Verdünnung. Überführe genau einmal 25 mL mit einer Pipette in einen Messkolben und fülle mit Wasser bis zur Marke auf. Sie zeigt am schmalen Hals das genaue Endvolumen an. Zur Wahl stehen 125, 250 und 500 mL. Welcher Kolben bringt den ganzen Bereich zwischen den niedrigsten und den höchsten kupferhaltigen Standard? Begründe mit den angegebenen Sollgehalten. Nach dem Verdünnen zeigt das Fotometer 0,28. Berechne mit deiner Geraden einen vorläufigen Wert für die unverdünnte Probe.\n\n**B · Mit dem Lineal weiter?**\n\nJonas misst eine dritte Probe an einem anderen Gerät. Er sagt: „Extinktion und Konzentration sind proportional. Also geht die Gerade immer gleich weiter. Ich verlängere sie mit dem Lineal und lese ab. Beim Verdünnen kommt nur ein weiterer Fehler dazu.“\n\nFür diesen Fall nimm an, dass die Kalibriergerade ohne Störung auch für diese Probe gelten würde. Bei der Probenmessung fällt zusätzlich Streulicht auf den Sensor, das die Lösung umgeht. Es beträgt 0,25 % von I₀. Das Gerät zeigt E = 2,30.\n\n- Was stimmt an Jonas' Überlegung?\n- Berechne die Anteile des gesamten erfassten und des durch die Lösung gelangten Lichts an I₀.\n- Erkläre damit, in welche Richtung das Streulicht den abgelesenen Kupfergehalt verfälscht.\n- Was rätst du Jonas?\n\n**C · Deine eigene Messreihe**\n\nLege ein eigenes Rohprotokoll vor. Miss im Fachraum unter Anleitung mit einem Fotometer oder führe den Handyversuch mit einer neuen unbekannten Mischung und einer eigenen Verdünnungsreihe durch. Wähle dafür eine andere einheitliche Füllhöhe als in der Übung. Mit den Handys bestimmst du nur den Anteil der Stammlösung. Die genaue Wellenlänge bleibt offen.\n\nNotiere die Messbedingungen und alle Originalanzeigen für die Leerprobe, mindestens vier Standards mit bekanntem Gehalt und mindestens drei Messungen der unbekannten Probe. Bei Lichtwerten brauchst du I₀, bei direkter Anzeige der Extinktion die Angabe, wie der Leerwert berücksichtigt wurde. Bestimme den Gehalt mit deiner Kalibriergeraden. Lass dir erst danach den Sollgehalt nennen. Gib Spannweite und Abweichung vom Soll getrennt an.\n\nFalls die Messung misslingt, kannst du die Auswertung mit diesen erfundenen Daten üben. Sie ersetzen kein eigenes Rohprotokoll. Bei grünem Licht und jeweils 180 mL im selben Glas liefert Wasser 75 lx. Mit 45, 90, 135 und 180 mL Stammlösung sind es 52, 36, 25 und 17 lx. Die Probe liefert 41, 42 und 41 lx. Der Sollwert ist 76 mL.\n\n---\n\nGib bitte alle Teile (A, B und C) zusammen ab. Wenn du Teile einzeln schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2d706b8-3ebf-55ed-8793-1cef6997cbc2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Die Prüfung bleibt ohne Wertung offen. Du kannst sie jederzeit neu starten, wenn du wieder lernen möchtest. Dein gespeicherter Fortschritt, das gemeisterte Lernziel zur Fotometrie, bleibt erhalten.\n\nBis zum nächsten Mal, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das erste Glas am Morgen\n\nDas ist eine Prüfung. Sie läuft wie eine Klausur: Bearbeite alle Teile allein und gib sie am Ende einmal vollständig ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe auch keine Hinweise. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nÜber Nacht können aus Kupferrohren Kupfer-Ionen ins Wasser gelangen. Ein Labor untersucht das erste Glas am Morgen. Vergleiche diese einzelne Probe mit \\(2{,}0\\,\\mathrm{mg/L}\\) Kupfer. Damit beurteilst du nicht die gesamte Trinkwasserversorgung. Im folgenden Beispiel versetzt das Labor gleich große Portionen aller Lösungen mit derselben Menge eines Reagenzes, das mit Kupfer-Ionen einen blauen Stoff bildet. Alle Gehalte beziehen sich auf die Lösungen vor der Zugabe. Gemessen wird in derselben Küvette. Alle Daten sind erfundene Beispieldaten.\n\n**A · Messen, beurteilen, verdünnen.** Zuerst wird eine blaue Lösung bei mehreren Wellenlängen gemessen. In dieser Tabelle ist der Leerwert schon abgezogen, in allen weiteren Messwerten steckt er noch.\n\n| Wellenlänge in nm | 520 | 560 | 585 | 600 | 620 | 660 |\n| --- | --- | --- | --- | --- | --- | --- |\n| \\(E\\) | 0,24 | 0,46 | 0,58 | 0,63 | 0,57 | 0,27 |\n\nLaut Etikett enthält die Stammlösung \\(125\\,\\mathrm{mg/L}\\) Kupfer. Für jeden Standard füllt das Labor das angegebene Volumen mit Wasser auf \\(250\\,\\mathrm{mL}\\) auf. Bei der günstigsten Wellenlänge kommen folgende Anteile von \\(I_0\\) an.\n\n| Stammlösung in mL | 0 | 1,0 | 2,0 | 3,0 | 4,0 |\n| --- | --- | --- | --- | --- | --- |\n| Licht in % von \\(I_0\\) | 91 | 68 | 51 | 38 | 29 |\n\nDie Probe zeigt bei drei Messungen die Extinktionen \\(0{,}520\\), \\(0{,}524\\) und \\(0{,}516\\).\n\n1. Bestimme das gemessene Absorptionsmaximum und begründe die Wahl der Messwellenlänge. Leite aus den Standards eine Kalibriergerade her und bestimme damit den mittleren Kupfergehalt der Probe.\n2. Zur Kontrolle hat das Labor eine gekaufte Lösung mit garantiert \\(1{,}50\\,\\mathrm{mg/L}\\) Kupfer genauso behandelt. Sie zeigt \\(0{,}386\\). Kann das Labor sicher sagen, dass die Probe den Vergleichswert nicht überschreitet? Beurteile Präzision und Richtigkeit getrennt mit Zahlen. Gib eine mögliche Fehlerursache an, die zu einer annähernd geraden Kalibrierlinie passt. Wie würdest du sie prüfen?\n3. Plane für eine zweite Probe mit einem geschätzten Gehalt von \\(6\\) bis \\(12\\,\\mathrm{mg/L}\\) eine einzige Verdünnung. Überführe genau einmal \\(25\\,\\mathrm{mL}\\) mit einer Pipette in einen Messkolben und fülle mit Wasser bis zur Marke auf. Sie zeigt am schmalen Hals das genaue Endvolumen an. Zur Wahl stehen \\(125\\), \\(250\\) und \\(500\\,\\mathrm{mL}\\). Welcher Kolben bringt den ganzen Bereich zwischen den niedrigsten und den höchsten kupferhaltigen Standard? Begründe mit den angegebenen Sollgehalten. Nach dem Verdünnen zeigt das Fotometer \\(0{,}28\\). Berechne mit deiner Geraden einen vorläufigen Wert für die unverdünnte Probe.\n\n**B · Mit dem Lineal weiter?** Jonas misst eine dritte Probe an einem anderen Gerät. Er sagt: „Extinktion und Konzentration sind proportional. Also geht die Gerade immer gleich weiter. Ich verlängere sie mit dem Lineal und lese ab. Beim Verdünnen kommt nur ein weiterer Fehler dazu.\"\n\nFür diesen Fall nimm an, dass die Kalibriergerade ohne Störung auch für diese Probe gelten würde. Bei der Probenmessung fällt zusätzlich Streulicht auf den Sensor, das die Lösung umgeht. Es beträgt \\(0{,}25\\,\\%\\) von \\(I_0\\). Das Gerät zeigt \\(E=2{,}30\\).\n\nWas stimmt an Jonas' Überlegung? Berechne die Anteile des gesamten erfassten und des durch die Lösung gelangten Lichts an \\(I_0\\). Erkläre damit, in welche Richtung das Streulicht den abgelesenen Kupfergehalt verfälscht. Was rätst du Jonas?\n\n**C · Deine eigene Messreihe.** Lege ein eigenes Rohprotokoll vor. Miss im Fachraum unter Anleitung mit einem Fotometer oder führe den Handyversuch mit einer neuen unbekannten Mischung und einer eigenen Verdünnungsreihe durch. Wähle dafür eine andere einheitliche Füllhöhe als in der Übung. Mit den Handys bestimmst du nur den Anteil der Stammlösung. Die genaue Wellenlänge bleibt offen.\n\nNotiere die Messbedingungen und alle Originalanzeigen für die Leerprobe, mindestens vier Standards mit bekanntem Gehalt und mindestens drei Messungen der unbekannten Probe. Bei Lichtwerten brauchst du \\(I_0\\), bei direkter Anzeige der Extinktion die Angabe, wie der Leerwert berücksichtigt wurde. Bestimme den Gehalt mit deiner Kalibriergeraden. Lass dir erst danach den Sollgehalt nennen. Gib Spannweite und Abweichung vom Soll getrennt an.\n\nFalls die Messung misslingt, kannst du die Auswertung mit diesen erfundenen Daten üben. Sie ersetzen kein eigenes Rohprotokoll. Bei grünem Licht und jeweils \\(180\\,\\mathrm{mL}\\) im selben Glas liefert Wasser \\(75\\,\\mathrm{lx}\\). Mit \\(45\\), \\(90\\), \\(135\\) und \\(180\\,\\mathrm{mL}\\) Stammlösung sind es \\(52\\), \\(36\\), \\(25\\) und \\(17\\,\\mathrm{lx}\\). Die Probe liefert \\(41\\), \\(42\\) und \\(41\\,\\mathrm{lx}\\). Der Sollwert ist \\(76\\,\\mathrm{mL}\\).\n\n---\n\nSchick mir deine Bearbeitung, sobald sie vollständig ist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es vorliegt. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2d706b8-3ebf-55ed-8793-1cef6997cbc2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Das erste Glas am Morgen\"**\n\n**A1 Wellenlänge und Kalibrierung**\n- Das gemessene Absorptionsmaximum liegt bei **600 nm** (E = 0,63).\n- Ich messe bei 600 nm. Dort ist die Empfindlichkeit (Steigung der Kalibriergeraden) am größten. Außerdem ist die Kurve am Maximum flach, kleine Wellenlängenfehler wirken sich also kaum aus.\n- Die Standards enthalten c = V·125/250 = 0; 0,5; 1,0; 1,5; 2,0 mg/L.\n- Aus E = −lg(T) ergibt sich:\n\n| c in mg/L | 0 | 0,5 | 1,0 | 1,5 | 2,0 |\n| --- | --- | --- | --- | --- | --- |\n| E | 0,041 | 0,167 | 0,292 | 0,420 | 0,538 |\n\n- Lineare Regression: x̄ = 1,0 und ȳ = 0,2917, Sxx = 2,5 und Sxy = 0,623.\n- Steigung = 0,623/2,5 = 0,249 L/mg, Achsenabschnitt = 0,2917 − 0,249 = 0,043.\n- Gerade: **E = 0,249·c + 0,043**. Der Achsenabschnitt entspricht dem Leerwert, der in allen Messwerten steckt.\n- Probe: Mittelwert E = (0,520 + 0,524 + 0,516)/3 = 0,520.\n- c = (0,520 − 0,043)/0,249 = **1,92 mg/L**.\n\n**A2 Kontrolle**\n- Präzision: Die Standardabweichung der Probe ist s = 0,004 in E, die Spannweite 0,008. In c sind das s ≈ 0,016 mg/L und eine Spannweite von 0,032 mg/L, also etwa 0,8 %. Die Präzision ist gut.\n- Richtigkeit: Die Kontrolle zeigt 0,386, das ergibt c = (0,386 − 0,043)/0,249 = 1,38 mg/L statt 1,50 mg/L. Die Abweichung beträgt −0,12 mg/L, also −8 %. Das liegt weit außerhalb der Streuung von 0,8 %, es ist also ein systematischer Fehler.\n- Korrigiert man die Probe um diesen Faktor, kommt man auf 1,92·1,50/1,38 ≈ 2,09 mg/L, also über 2,0 mg/L.\n- Das Labor kann daher **nicht sicher sagen**, dass die Probe den Vergleichswert nicht überschreitet. Der unkorrigierte Wert liegt nur knapp darunter.\n- Mögliche Ursache: Die Stammlösung ist in Wirklichkeit schwächer als das Etikett angibt (etwa 115 statt 125 mg/L), zum Beispiel durch Alterung oder Verdunstung. Dann sind alle Standards zu hoch beschriftet, die Gerade bleibt aber gerade, und alle Ergebnisse fallen systematisch zu niedrig aus. Eine zu große Pipettenabgabe würde genauso wirken.\n- Prüfung: Ich würde die Stammlösung frisch ansetzen oder gegen eine zweite zertifizierte Lösung messen. Außerdem würde ich weitere Kontrollen mit bekanntem Gehalt messen und die Pipette durch Auswiegen prüfen.\n\n**A3 Verdünnung**\n- Der Verdünnungsfaktor ist V/25, also 5 bei 125 mL, 10 bei 250 mL und 20 bei 500 mL.\n- Die Standards mit Kupfer reichen von 0,5 bis 2,0 mg/L.\n  - 125 mL: 30–60 mg/L, viel zu hoch.\n  - 250 mL: 0,6–1,2 mg/L, das liegt im Bereich der Standards.\n  - 500 mL: 0,3–0,6 mg/L, das liegt teilweise unter dem niedrigsten Standard.\n- Ich nehme den **250-mL-Kolben**.\n- Bei E = 0,28 ist c = (0,28 − 0,043)/0,249 = 0,95 mg/L. Die unverdünnte Probe hat also 0,95·10 ≈ **9,5 mg/L** (vorläufig).\n\n**B Jonas**\n- Richtig ist: Im kalibrierten Bereich sind E und c proportional (Lambert-Beer).\n- Falsch ist, dass die Gerade „immer\" so weitergeht. Bei großen E-Werten wirkt sich Streulicht stark aus, und außerhalb des kalibrierten Bereichs ist die Gerade ungeprüft.\n- Das gesamte erfasste Licht ist 10^−2,30 = 0,50 % von I₀.\n- Davon ist 0,25 % Streulicht. Durch die Lösung kommen also nur 0,50 − 0,25 = 0,25 % von I₀.\n- Die wahre Extinktion ist E = −lg(0,0025) ≈ 2,60 und damit größer als die angezeigten 2,30.\n- Das Streulicht täuscht eine zu kleine Extinktion vor, der Kupfergehalt wird also **zu niedrig** abgelesen. Mit der Geraden ergeben sich etwa 9,1 mg/L statt etwa 10,3 mg/L.\n- Mein Rat an Jonas: nicht mit dem Lineal verlängern, sondern so verdünnen, dass E im kalibrierten Bereich liegt (möglichst unter etwa 1), und dann mit dem Verdünnungsfaktor zurückrechnen. Der zusätzliche Verdünnungsfehler ist viel kleiner als der Streulichtfehler.\n\n**C Eigene Messreihe (Handyversuch zu Hause)**\n- Bedingungen: blaue Lebensmittelfarbe als Stammlösung und ein Glas mit 150 mL Füllhöhe (nicht 180 mL). Ein Handy als grüne Lichtquelle unter dem Glas und ein zweites Handy als Lux-Sensor oben, abgedunkelter Raum, feste Position. Die unbekannte Mischung hat eine Mitschülerin angesetzt.\n- Rohwerte: Wasser (I₀) = 82 lx.\n\n| Stammlösung in mL | 30 | 60 | 90 | 120 |\n| --- | --- | --- | --- | --- |\n| Licht in lx | 62 | 47 | 36 | 27 |\n| E = lg(I₀/I) | 0,121 | 0,242 | 0,358 | 0,483 |\n\n- Probe: 45, 46, 45 lx, also E = 0,261; 0,251; 0,261.\n- Was schiefging: Beim ersten Versuch änderte sich das Tageslicht, und I₀ driftete. Deshalb habe ich bei zugezogenen Vorhängen neu gemessen. Am Ende kontrollierte ich I₀ noch einmal und bekam 81 lx, also etwa 1 % Drift.\n- Kalibrierung: Steigung = 0,00400 pro mL, Achsenabschnitt ≈ 0,001. Die Gerade ist **E = 0,00400·V + 0,001**.\n- Auswertung: Mittelwert E = 0,2574, damit V = (0,2574 − 0,001)/0,00400 ≈ **64 mL** Stammlösung (Einzelwerte 64,9; 62,6; 64,9).\n- Spannweite: ca. **2,3 mL**.\n- Den Sollwert habe ich erst danach genannt bekommen: 60 mL. Die Abweichung vom Soll beträgt **+4 mL (+7 %)** und ist damit größer als die Spannweite. Das spricht für einen kleinen systematischen Fehler, zum Beispiel durch Drift von I₀ oder ungenaues Abmessen mit dem Messbecher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden.** Ich habe „Das erste Glas am Morgen\" als gemeistert gespeichert.\n\n**Bewertung der Teile**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 | 4/4 | Du hast 600 nm als Maximum gewählt und mit Empfindlichkeit und flachem Kurvenverlauf begründet. Die Standards (0,5 bis 2,0 mg/L) und die Extinktionen stimmen, die Regression ist korrekt. Der Probengehalt von 1,92 mg/L passt zur Musterlösung. Dein Achsenabschnitt 0,043 entspricht dem Leerwert 0,041. |\n| A2 | 4/4 | Du hast Präzision (s ≈ 0,016 mg/L, etwa 0,8 %) und Richtigkeit (1,38 statt 1,50 mg/L, −8 %) getrennt belegt. Daraus folgt der systematische Fehler und der korrigierte Wert von etwa 2,1 mg/L. Der Schluss, dass das Labor nicht sicher sein kann, ist richtig. Ursache (verdunstete oder gealterte Stammlösung) und Prüfung (frisch ansetzen, zweite Lösung, Pipette auswiegen) passen. |\n| A3 | 4/4 | Du hast den 250-mL-Kolben gewählt und mit den Bereichen aller drei Kolben begründet. Dein Rückrechnungswert von 9,5 mg/L weicht nur durch Rundung von den 9,6 mg/L der Musterlösung ab. |\n| B | 4/4 | Du hast richtig erkannt, dass die Proportionalität nur im geprüften Bereich gilt. Du hast 0,50 % erfasstes und 0,25 % durchgelassenes Licht berechnet. Die wahre Extinktion von etwa 2,60 und der zu niedrige Gehalt folgen daraus. Dein Rat, in den kalibrierten Bereich zu verdünnen und zurückzurechnen, ist richtig. |\n| C | 4/4 | Dein eigenes Rohprotokoll ist vollständig: Messbedingungen, I₀, vier Standards und drei Probenmessungen. Ich habe deine Extinktionen nachgerechnet, sie stimmen. Du hast Spannweite (2,3 mL) und Abweichung vom Soll (+4 mL) getrennt angegeben. Dass du die Drift von I₀ kontrolliert hast, ist ein Pluspunkt. |\n\n**Zur Musterlösung**\n- Die Musterlösung zieht eine Gerade durch null, nachdem der Leerwert abgezogen wurde. Du hast stattdessen einen freien Achsenabschnitt verwendet. Beides führt zu praktisch denselben Werten und zählt voll.\n- In Teil B hast du mit deinen 9,1 und 10,3 mg/L das Ergebnis zusätzlich in Zahlen gefasst. Das war über die Aufgabe hinaus.\n\n**Wie geht es weiter?** Als Nächstes steht die Prüfung „Prüfung: Fotometrische Konzentrationsbestimmungen auswerten\" an. Sie verlangt Fälle und praktische Untersuchungen unter fachkundiger Aufsicht. Möchtest du dort weitermachen, oder bleibst du noch bei Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+      "expectedStateVersion": 12,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e583e3b-2764-551e-81de-a92ac228cb68",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d2d706b8-3ebf-55ed-8793-1cef6997cbc2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.7,
+    "learner": 44.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: In Teil B hast du erwähnt, dass meine Zahlenwerte über die Aufgabe hinausgingen. Wäre es bei der Streulicht-Korrektur auch üblich, die wahre Extinktion direkt aus I₀ und dem Streulichtanteil zu berechnen, um die Kalibrierung zu korrigieren, statt nur zu verdünnen?\n\nDanach würde ich heute gern weiterlernen. Die nächste Prüfung verlangt Fälle und praktische Untersuchungen unter fachkundiger Aufsicht, das kann ich hier nicht machen, die lasse ich offen. Gibt es ein anderes Lernziel, mit dem ich weitermachen kann?",
+   "coach": [
+    "**Ja, das ist üblich, und deine Rechnung war genau dieser Ansatz.** Das gemessene Licht ist die Summe aus dem durch die Lösung gelangten Licht und dem Streulicht. Mit dem Streulichtanteil s (als Bruchteil von I₀) gilt:\n\n- T_gemessen = T_wahr + s, also T_wahr = T_gemessen − s.\n- E_wahr = −lg(T_gemessen − s).\n\nIn deinem Fall ist E_wahr = −lg(0,0050 − 0,0025) ≈ 2,60. Die Korrektur hat aber Grenzen:\n\n- **Man muss s kennen.** Man bestimmt es zum Beispiel mit einem Sperrfilter oder einer sehr stark absorbierenden Lösung. Es kann sich mit Wellenlänge und Gerät ändern.\n- **Sie reagiert bei hoher Extinktion empfindlich.** Bei E ≈ 2,3 ist T_gemessen nur wenig größer als s. Schon eine kleine Unsicherheit in s verändert die korrigierte Extinktion stark.\n- **Bei niedriger Extinktion ist sie kaum nötig.** Bei E = 0,5 ist T = 0,316, und 0,25 % Streulicht ändern die Anzeige nur um etwa 0,6 %.\n\nDeshalb gilt in der Praxis: Wenn möglich, verdünnst du in den gut geprüften Bereich (etwa E < 1). Eine Streulichtkorrektur nutzt man eher, um zu verstehen oder abzuschätzen, wie stark ein Wert verfälscht ist. Sie ersetzt die Verdünnung selten.\n\n**Wie es weitergeht:** Die nächste Prüfung lasse ich offen, wie du sagst. Im Moment ist sie das einzige Lernziel, das ich dir direkt anbieten kann. Es ist kein anderes Einzelziel freigegeben.\n\nDu kannst aber den Lernfokus auf einen dieser Bereiche setzen:\n- Farbe und Licht\n- Halbjahr Q2\n- Sekundarstufe II\n- Chemie\n\nDanach prüfe ich, welche Lernziele dort erreichbar sind, und du wählst eines aus. „Farbe und Licht\" liegt thematisch am nächsten, zum Beispiel mit „Eine Tomate wird reif\" oder „Tropfen im Zitronensaft\". Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2d706b8-3ebf-55ed-8793-1cef6997cbc2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hilft mir sehr: Die Korrektur über T_wahr = T_gemessen − s verstehe ich jetzt, und dass sie bei hoher Extinktion so empfindlich auf s reagiert, leuchtet mir ein. Ich möchte gern weiterlernen und wähle den Bereich **Farbe und Licht**, weil du ihn als thematisch am nächsten empfiehlst.",
+   "coach": [
+    "Dein aktives Lernziel: Emission und Absorption zur Farbigkeit unterscheiden\n\nIch habe den Bereich „Farbe und Licht\" als Fokus gesetzt und dieses Lernziel aktiviert. Hier ist der Einstieg.\n\n**Die Frage:** Im dunklen Keller siehst du nur das grüne Lämpchen der Gefriertruhe. Die Karotten in der Kiste gegenüber sind unsichtbar. Du drückst den Schalter, und sie leuchten kräftig orange. Warum braucht die Karotte eine Lampe und das Lämpchen keine?\n\n**Die Grundidee:**\n- **Emission:** Ein Körper sendet selbst Licht aus. Dafür braucht er Energie, etwa Strom, Wärme oder anderes Licht. Das Lämpchen sendet grünes Licht um 530 nm aus.\n- **Absorption:** Ein Stoff nimmt Licht auf, das von außen kommt. Die Energie wird meist zu Wärme. Was er nicht aufnimmt, wirft er zurück oder lässt es durch.\n- **Die Karotte:** Die Deckenlampe emittiert weißes Licht. Die Karotte absorbiert davon vor allem den blauen Teil. Das zurückgeworfene Gemisch sieht orange aus.\n- **Vorsicht:** Dunkelheit allein beweist keine Emission. Die Fasern im Geldschein leuchten unter UV-Licht und hören auf, wenn die Lampe ausgeht. Frag dich bei jeder Farbe, wo das Licht entstanden ist, das dein Auge erreicht, und welche Wellenlängen unterwegs fehlen.\n\n**Deine Aufgabe: Zwei rötliche Punkte am Himmel**\n\nAn manchen Winterabenden stehen zwei helle, rötliche Punkte am Himmel. Der eine ist der Planet Mars. Stell dir seine staubige Oberfläche vereinfacht als undurchsichtige Schicht vor. Sie wirft vom blauen Sonnenlicht bei 445 nm einen viel kleineren Anteil zurück als vom roten bei 658 nm. Der andere Punkt ist der Stern Beteigeuze, eine riesige Gaskugel. Seine Oberfläche ist etwa 3300 °C heiß und sendet mehr rotes als blaues Licht aus.\n\n1. Bei welchem der beiden Punkte entsteht die Farbe durch Emission, bei welchem durch Absorption? Beschreib für jeden den Weg des Lichts bis in dein Auge.\n2. In einem erfundenen Gespräch sagt Jonas: „Ich sehe den Mars mitten in der Nacht, also leuchtet er selbst.\" Was hat Jonas übersehen?\n3. Zwei Gedankenversuche: Die Sonne erlischt. Welcher Punkt verschwindet, welcher bleibt? Und wie sähe der Mars aus, wenn die Sonne nur noch blaues Licht von 445 nm aussenden würde? Begründe beide Vorhersagen.\n\nWenn dir etwas unklar ist, frag gern nach, oder schreib mir einfach deine ersten Ideen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:9e85826d-d275-57f7-93e4-cd435ed753eb"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "54bc6ca0-b770-5f10-ac54-bcc1d04298f5"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2d706b8-3ebf-55ed-8793-1cef6997cbc2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "54bc6ca0-b770-5f10-ac54-bcc1d04298f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.5,
+    "learner": 2.7
+   }
+  }
+ ]
+}

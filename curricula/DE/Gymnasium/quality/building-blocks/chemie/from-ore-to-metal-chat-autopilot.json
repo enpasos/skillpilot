@@ -1,0 +1,797 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "0ca637cf-f122-53ab-91b3-b71945516cc0",
+ "label": "from-ore-to-metal",
+ "title": "Vom Erz zum Metall",
+ "taskId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+ "contentSha256": "sha256:746c2a0fa4fe144b7f1e3bc363ed9bed5502afa65223b4bdbe8e0e792976b34f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b4cd5936f6ec32960770b05c852f5b5f8bc8fad5c4e25634c8ac161e28ff0060"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-2454ff27",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "from-ore-to-metal"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-2454ff27/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:0c2e556cd993d3311fc55b8a425502b6d6110091fcf253bcea5df1d2c98af020",
+   "sha256": "sha256:61b873d15d13209554b0b43300a2a6a4ddb337fd1af72ce8c6508ea14e31896d",
+   "bytes": 35701,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 8,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ca537600eba7811ce11141478547d55ca7319c550dd8d26c8efce86064cc2583",
+    "rubricRevision": "sha256:ef8e22217af36e39e3ba93afef1203985ddf2e9dcd6cbf026dcbba8c01e1477d",
+    "fingerprint": "sha256:a11d468c68e4f8a437e6ecc593512d2b6802036a80acbeaeaede3d09f00df216",
+    "passedAt": "2026-12-24T19:49:57.876290Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.971,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ca537600eba7811ce11141478547d55ca7319c550dd8d26c8efce86064cc2583",
+    "rubricRevision": "sha256:ef8e22217af36e39e3ba93afef1203985ddf2e9dcd6cbf026dcbba8c01e1477d",
+    "fingerprint": "sha256:a11d468c68e4f8a437e6ecc593512d2b6802036a80acbeaeaede3d09f00df216",
+    "passedAt": "2026-12-24T19:49:57.876290Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+   "toTitle": "Metallrecycling für Konsum- und Entsorgungsentscheidungen nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:48:00.832Z",
+   "endedAt": "2026-12-24T19:48:34.535Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:48:35.209Z",
+   "endedAt": "2026-12-24T19:50:35.147Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a": "Oxidation und Reduktion bei einfachen Reaktionen erkennen",
+  "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2": "Rohstoffgewinnung und Verwendung ausgewählter Stoffe darstellen",
+  "6a2a6fff-5588-508c-ad0a-2cae558fc02d": "Der dünne Draht in der Glühlampe",
+  "b7ae47da-6afa-5651-977a-3139af7d6eab": "Metallrecycling für Konsum- und Entsorgungsentscheidungen nutzen",
+  "04ebfc99-dbac-539e-95db-642addcaca8c": "Rohstoffe in konkreten Materialaufträgen sparsam einsetzen"
+ },
+ "cost": {
+  "coachUsd": 0.6099,
+  "learnerUsd": 0.2002,
+  "totalUsd": 0.8101
+ },
+ "startedAt": "2026-12-24T19:48:00.832Z",
+ "finishedAt": "2026-12-24T19:50:35.147Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Oxidation und Reduktion bei einfachen Reaktionen erkennen\n\nIm Ladekabel steckt rötliches Kupfer. Wie kommt man an so ein Metall, wenn man nur zwei schwarze Pulver hat: Kupferoxid und Kohlenstoff (Holzkohle)? Die Lehrerin erhitzt die Mischung im Fachraum. Danach bleibt rötliches Kupfer zurück, und es entsteht das Gas Kohlenstoffdioxid.\n\nKupferoxid + Kohlenstoff → Kupfer + Kohlenstoffdioxid\n\nVerfolge den Sauerstoff durch die Gleichung:\n- **Kupferoxid → Kupfer:** Das Oxid gibt gebundenen Sauerstoff ab. Das nennt man **Reduktion**.\n- **Kohlenstoff → Kohlenstoffdioxid:** Der Kohlenstoff nimmt Sauerstoff auf. Das nennt man **Oxidation**.\n\nDie Kohle dient also nicht nur zum Heizen. Sie nimmt dem Kupferoxid den Sauerstoff weg. „Reduziert“ heißt dabei nicht, dass es weniger Kupfer wird. Es heißt, dass Sauerstoff abgegeben wird.\n\n**Deine erste Aufgabe** („Woher kommt der Sauerstoff?“). Die Versuche bleiben im Fachraum.\n- Magnesium verbrennt in reinem Sauerstoff zu weißem Magnesiumoxid. Sauerstoff macht rund 40 % der Masse des Oxids aus.\n- Bei einer Probe Silberoxid macht Sauerstoff rund 7 % der Masse aus. Beim Erhitzen entstehen Silber und Sauerstoff.\n\n1. In welchem Fall erkennst du eine Oxidation, in welchem eine Reduktion? Begründe das. Erkläre auch, warum du hier jeweils nur einen der beiden Vorgänge benennen kannst.\n2. Magnesium reagiert ohne Luft mit einem Metalloxid zu Magnesiumoxid und Zink. Welches Oxid wurde eingesetzt? Schreibe die Wortgleichung und begründe, welcher Stoff oxidiert und welcher reduziert wird.\n3. Welches der beiden Metalle (Magnesium oder Zink) ist in diesem Vergleich unedler? Was spricht dagegen, die Reaktion unter gleichen Bedingungen einfach rückwärts laufen zu lassen?\n\nVersuch es gern zuerst mit deinen eigenen Ideen. Wenn du unsicher bist, erkläre ich dir einen Schritt noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Antworten:\n\n**1.** \n- Magnesium + Sauerstoff → Magnesiumoxid: Magnesium nimmt Sauerstoff auf, das ist eine **Oxidation**. \n- Silberoxid → Silber + Sauerstoff: Das Silberoxid gibt Sauerstoff ab, das ist eine **Reduktion**. \n- Ich kann jeweils nur einen Vorgang benennen, weil nur ein Stoff beteiligt ist, der Sauerstoff aufnimmt oder abgibt. Beim Magnesium kommt der Sauerstoff als reines Gas, ihn gibt also kein Oxid ab. Beim Silberoxid entweicht der Sauerstoff als Gas, ihn nimmt also kein anderer Stoff auf. \n- Zur Kontrolle der Massen: Magnesiumoxid hat etwa 40 % Sauerstoff, also etwa 60 % Magnesium. Silberoxid hat etwa 7 % Sauerstoff, also etwa 93 % Silber. Die Summen ergeben jeweils 100 %.\n\n**2.** Das eingesetzte Oxid ist **Zinkoxid**, weil am Ende Zink entsteht.\n\nMagnesium + Zinkoxid → Magnesiumoxid + Zink\n\n- Magnesium nimmt Sauerstoff auf, es wird **oxidiert**. \n- Zinkoxid gibt Sauerstoff ab, es wird **reduziert**. \n- Beide Vorgänge laufen gleichzeitig ab. Das ist eine Redoxreaktion.\n\n**3.** Magnesium ist **unedler** als Zink. Es reißt dem Zink den Sauerstoff weg, es bindet ihn also stärker. \nRückwärts würde Zink dem Magnesiumoxid den Sauerstoff wegnehmen müssen. Das klappt unter gleichen Bedingungen nicht von selbst, weil Magnesium den Sauerstoff fester hält als Zink. \n\nHabe ich das richtig verstanden, dass die Reaktion immer in die Richtung läuft, in der das unedlere Metall den Sauerstoff bekommt?",
+   "coach": [
+    "Das Lernziel „Oxidation und Reduktion bei einfachen Reaktionen erkennen“ ist gemeistert und gespeichert. Das hast du gezeigt:\n- Du hast Verbrennung und Zerfall über die Aufnahme und Abgabe von Sauerstoff gedeutet. Dass du bei jedem Beispiel nur einen der beiden Vorgänge benennen kannst, hast du richtig begründet.\n- Du hast Zinkoxid als Oxid bestimmt und die Wortgleichung korrekt aufgestellt. Magnesium wird oxidiert, Zinkoxid wird reduziert, und beides läuft gleichzeitig ab.\n- Du hast Magnesium als das unedlere Metall genannt und erklärt, warum die Rückreaktion nicht von selbst abläuft.\n\n**Zu deiner Frage:** Fast richtig, aber ich würde es genauer fassen. Das unedlere Metall hält den Sauerstoff fester. Deshalb nimmt es ihn einem edleren Metall ab, wenn beide aufeinandertreffen. Die Reaktion läuft nur in diese Richtung von selbst ab. Das gilt unter gleichen Bedingungen. Die Rückrichtung ist trotzdem nicht unmöglich. Sie braucht aber einen anderen Weg und viel Energie. Genau so arbeitet der Hochofen: Dort wird Eisen dem Eisenoxid mit Koks und Kohlenstoffmonooxid „entrissen“.\n\nAls Nächstes steht „Rohstoffgewinnung und Verwendung ausgewählter Stoffe darstellen“ an. Dabei geht es um den Weg vom Erz zum Stahl. Passt es dir, damit weiterzumachen? Oder möchtest du vorher noch Fragen zu Oxidation und Reduktion klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Das Ziel zu Oxidation und Reduktion bleibt gemeistert. Beim nächsten Mal geht es mit dem Weg vom Erz zum Stahl weiter. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rohstoffgewinnung und Verwendung ausgewählter Stoffe darstellen\n\nEin Fahrradrahmen aus Stahl besteht aus dünnen Rohren. Wie wird aus einem Brocken roten Gesteins ein Rohr, das dich trägt? Darum geht es heute: der Weg eines Stoffes vom Rohstoff über die Gewinnung und Verarbeitung bis zur Verwendung. Dabei fragen wir jedes Mal, ob der Stoff nur abgetrennt oder erst durch eine Reaktion gebildet wird.\n\nFalls du in einer früheren Sitzung schon an diesem Ziel gearbeitet hast, kann ich das nicht sehen. Sag mir kurz, was du schon gelöst hast.\n\n**Aufgabe: „Zwei Sorten für die Bäckerei“**\n\nEin Salzwerk baut unter Tage besonders reines Steinsalz ab. Darin ist schon Kochsalz enthalten. Das Werk sortiert fremdes Gestein aus, zerkleinert das Salz und siebt es. Die Bäckerei braucht feines Salz für den Teig und grobes Salz für Brezeln.\n\nKörner unter 0,8 mm fallen durch das Sieb. Größere bleiben darauf liegen.\n\n1. Beschreibe für ein Korn von 0,3 mm und eines von 1,5 mm den Weg vom Bergwerk bis zur Verwendung.\n2. Die Bäckerei bestellt mehr feines Salz. Wie könnte das Werk aus einem Teil der groben Körner noch feines Salz gewinnen? Begründe, warum dabei keine Reduktion nötig ist.\n\nWenn du magst, fang mit deiner eigenen Idee an. Wenn du beim Eisen-Beispiel (Hochofen, Stahlwerk) vorab eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee zu 1:\n\nKorn 0,3 mm: Das Salz wird unter Tage abgebaut. Dann wird das fremde Gestein aussortiert und das Salz zerkleinert. Beim Sieben fällt das Korn durch, weil es kleiner als 0,8 mm ist. Es gehört also zum feinen Salz und kommt in den Teig.\n\nKorn 1,5 mm: Der Weg ist gleich bis zum Sieb. Dort bleibt das Korn liegen, weil es größer als 0,8 mm ist. Es gehört zum groben Salz und kommt auf die Brezeln.\n\nBei beiden wird das Kochsalz nur abgetrennt (Gestein aussortieren, Zerkleinern, Sieben). Es entsteht kein neuer Stoff.\n\nMeine Idee zu 2:\n\nDas Werk könnte einen Teil der groben Körner noch einmal mahlen und danach wieder sieben. Alles, was dann durch das 0,8-mm-Sieb fällt, ist feines Salz.\n\nWarum keine Reduktion nötig ist: Das Kochsalz (Natriumchlorid) ist im Steinsalz schon vorhanden. Beim Mahlen wird nur die Korngröße kleiner, der Stoff bleibt derselbe. Eine Reduktion bräuchte man nur, wenn ein Stoff erst durch eine Reaktion entsteht, zum Beispiel Eisen aus Eisenerz, wo dem Eisenoxid der Sauerstoff entzogen wird. Hier gibt es keinen Sauerstoff, der entzogen werden müsste.\n\nKurzer Check: Es ändert sich nur die Größe der Körner, nicht der Stoff, also ist es ein reines Trennen und Zerkleinern.",
+   "coach": [
+    "Diese Aufgabe hast du sauber gelöst.\n\n**Was du gezeigt hast:**\n- Du hast den Weg vom Abbau über das Aussortieren und Zerkleinern bis zum Sieben beschrieben.\n- Du hast beide Körner nach ihrer Größe bis zur Bäckerei verfolgt: 0,3 mm in den Teig, 1,5 mm auf die Brezeln.\n- Du hast das erneute Mahlen und Sieben vorgeschlagen.\n- Du hast richtig begründet, warum keine Reduktion nötig ist: Das Kochsalz ist schon da, es wird nur abgetrennt und zerkleinert.\n\n**Was für dieses Lernziel noch offen ist:** Salz ist nur der Fall „Stoff wird nur abgetrennt“. Das Ziel verlangt auch den Fall, dass ein Stoff erst durch eine Reaktion gebildet wird. Außerdem soll man erklären, warum sich der Stoff für seine Verwendung eignet. Das Eisen hast du bisher nur als Vergleich erwähnt.\n\n**Nächste Aufgabe: Vom Erz zum Fahrradrahmen**\n\nStell dir vor, ein Fahrradrahmen aus Stahl soll aus rotem Eisenerz entstehen. Rotes Eisenerz enthält vor allem Eisenoxid.\n\n1. Beschreibe in eigenen Worten den Weg vom Erz bis zum Rahmen. Nenne dabei die Stationen Hochofen und Stahlwerk und was jeweils mit dem Eisenoxid bzw. dem Kohlenstoff passiert.\n2. Wird das Eisen im Hochofen nur abgetrennt oder erst gebildet? Begründe das mit dem Begriff Reduktion und mit einer Wortgleichung.\n3. Warum eignet sich Stahl mit weniger als 2 % Kohlenstoff besser für Fahrradrohre als das spröde Roheisen?\n\nWenn du vorher eine Erklärung zum Hochofen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee zu 1:\n\nDas rote Eisenerz (vor allem Eisenoxid) wird abgebaut und zusammen mit Koks (Kohlenstoff) und Zuschlägen oben in den Hochofen gegeben. Von unten wird heiße Luft eingeblasen. Der Koks verbrennt dabei und es entsteht Kohlenstoffmonooxid. Das nimmt dem Eisenoxid den Sauerstoff weg, und flüssiges Roheisen sammelt sich unten. Das Gestein bleibt als Schlacke zurück. Das Roheisen enthält noch viel Kohlenstoff (ca. 4 %) und ist spröde.\n\nIm Stahlwerk wird Sauerstoff auf das flüssige Roheisen geblasen. Dabei verbrennt ein Teil des Kohlenstoffs zu Kohlenstoffdioxid und entweicht. Übrig bleibt Stahl mit weniger als 2 % Kohlenstoff. Der Stahl wird gegossen, gewalzt und zu Rohren geformt. Aus den Rohren wird der Rahmen gebaut, zum Beispiel durch Schweißen.\n\nMeine Idee zu 2:\n\nDas Eisen wird im Hochofen erst gebildet, nicht nur abgetrennt. Im Erz steckt kein reines Eisen, sondern Eisenoxid, eine Verbindung aus Eisen und Sauerstoff. Man muss also eine Reaktion machen, nämlich eine Reduktion: Dem Eisenoxid wird der Sauerstoff entzogen.\n\nWortgleichung:\nEisenoxid + Kohlenstoffmonooxid → Eisen + Kohlenstoffdioxid\n\nDas Eisenoxid gibt Sauerstoff ab (Reduktion). Das Kohlenstoffmonooxid nimmt ihn auf (Oxidation). Beides läuft gleichzeitig ab, es ist also eine Redoxreaktion.\n\nMeine Idee zu 3:\n\nRoheisen hat viel Kohlenstoff und ist hart, aber spröde. Bei einem Schlag oder einer starken Belastung kann es brechen. Stahl mit weniger als 2 % Kohlenstoff ist zäher und lässt sich walzen, schmieden und schweißen. Er hält Stöße und Biegungen aus, ohne zu brechen. Fahrradrohre sind dünn und müssen das Gewicht und Schläge auf der Straße aushalten, deshalb eignet sich Stahl besser.\n\nKurzer Check: Beim Salz wurde nur abgetrennt. Beim Eisen entsteht der Stoff erst durch die Reaktion, und im Stahlwerk wird zusätzlich der Kohlenstoffgehalt gesenkt.",
+   "coach": [
+    "Das war stark, und nach meiner Einschätzung ist dieses Lernziel jetzt gemeistert und gespeichert.\n\n**Was du allein gezeigt hast:**\n- **Salz:** Du hast den Fall „nur abgetrennt und zerkleinert“ beschrieben. Es entsteht kein neuer Stoff, deshalb ist keine Reduktion nötig.\n- **Eisen:** Du hast den Weg vom Erz über den Hochofen und das Stahlwerk bis zum Rahmen richtig dargestellt. Das Eisen entsteht erst durch eine Reaktion.\n- **Reaktion:** Deine Wortgleichung Eisenoxid + Kohlenstoffmonooxid → Eisen + Kohlenstoffdioxid stimmt. Du hast auch Reduktion und Oxidation sauber getrennt und die Reaktion als Redoxreaktion eingeordnet.\n- **Eignung:** Du hast erklärt, warum zäher Stahl mit weniger als 2 % Kohlenstoff besser für Fahrradrohre taugt als spröder Roheisen.\n\nAls Nächstes kommt „Der dünne Draht in der Glühlampe“. Das ist eine Prüfung wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst sie einmal ab, ohne Hilfen vorher. Möchtest du damit weitermachen, oder bleibst du noch kurz hier für Fragen zum Hochofen oder zum Stahlwerk?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Der dünne Draht in der Glühlampe“. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher kann ich keinen Teil prüfen, bestätigen oder kommentieren.\n\n**A · Die Lücke im Werksbericht.** Du sollst für eine Ausstellung erklären, wie der Glühdraht einer alten Lampe entstand. Im erfundenen Werksbericht fehlen zwei Einträge zum elektrisch beheizten Ofen.\n\n| Was kam hinein? | Was entstand? |\n| --- | --- |\n| Ein trockenes Pulver und ein trockenes Gas. | Das Metall Wolfram als Pulver und Wasserdampf. |\n\nAls Pulver kamen Wolfram oder Wolframoxid infrage, als Gas Wasserstoff oder Helium. Wolfram, Wasserstoff und Helium sind Elemente. Helium reagiert hier nicht. Im Wasser sind die Elemente Wasserstoff und Sauerstoff miteinander verbunden. Kein anderer Stoff gelangte in den Ofen.\n\n1. Welche beiden Stoffe kamen hinein? Rekonstruiere die Wortgleichung. Begründe deine Wahl für jeden Stoff mit dem, was aus dem Ofen kam.\n2. Erkläre am Weg des Sauerstoffs, welcher Stoff oxidiert und welcher reduziert wurde. Welche Rolle spielte das Gas trotz der elektrischen Heizung?\n3. Schreibe den Text für die Ausstellung vom Erz bis zum leuchtenden Draht. Verbinde die Notizen in der richtigen Reihenfolge mit dem Ofenbericht. Erkläre auch, warum sich Wolfram für den Draht eignet.\n   - Das Werk walzt den festen Stab dünner und zieht ihn dann zu feinem Draht.\n   - Aus dem Erz gewinnt das Werk in mehreren Schritten das Pulver für den Ofen.\n   - Strom bringt die Drahtspirale in der Lampe zum Glühen. Wolfram schmilzt erst weit über dieser Temperatur.\n   - Eine Presse formt das Metallpulver zu einem Stab. Beim Erhitzen wachsen die Körner fest zusammen.\n\n**B · Tropfen am Rohr.** In einem anderen Teil des Werks trocknet feuchtes Erz. In das Abluftrohr strömt feuchte Luft ohne Tropfen. Erst am kalten Ende bilden sich Wassertropfen. Auf einem erfundenen Schild steht: „Hier ist Wasserdampf flüssig geworden. Die Tropfen beweisen, dass ein Oxid im Erz Sauerstoff abgegeben hat.“\n\n1. Prüfe beide Sätze.\n2. Erkläre, wie die Tropfen auch ohne chemische Reaktion entstehen könnten.\n3. Welcher Befund am festen Stoff würde eine Reduktion belegen?\n\nDu kannst schriftlich antworten oder deine Antworten sprechen. Wenn du fertig bist, schick mir alles zusammen. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Der dünne Draht in der Glühlampe**\n\n**A1 · Wortgleichung**\n\nWolframoxid + Wasserstoff → Wolfram + Wasserdampf (Wasser)\n\nBegründung:\n- Wolfram kam aus dem Ofen. Das Pulver am Eingang ist also Wolframoxid oder Wolfram.\n- Im entstandenen Wasser stecken Wasserstoff und Sauerstoff. Kein anderer Stoff kam in den Ofen, also muss der Sauerstoff aus dem Pulver stammen.\n- Wolfram ist ein Element und enthält keinen Sauerstoff. Deshalb muss das Pulver Wolframoxid gewesen sein.\n- Der Wasserstoff im Wasser kann nur aus dem Gas kommen. Helium reagiert nicht und enthält keinen Wasserstoff. Deshalb war das Gas Wasserstoff.\n\n**A2 · Oxidation und Reduktion**\n\nDer Sauerstoff wandert vom Wolframoxid zum Wasserstoff.\n- Das Wolframoxid gibt Sauerstoff ab und wird zu Wolfram. Es wird **reduziert**.\n- Der Wasserstoff nimmt Sauerstoff auf und wird zu Wasser. Er wird **oxidiert**.\n- Beides läuft gleichzeitig ab, es ist also eine Redoxreaktion.\n\nDie Rolle des Gases: Wasserstoff ist das Reduktionsmittel. Die elektrische Heizung liefert nur Energie und die nötige Temperatur. Sie kann aber keinen Sauerstoff entfernen. Ohne Wasserstoff als Reaktionspartner würde kein Wolfram entstehen.\n\n**A3 · Ausstellungstext**\n\nAus dem Erz gewinnt das Werk in mehreren Schritten das Pulver, nämlich Wolframoxid. Dieses kommt in den elektrisch beheizten Ofen. Dort reagiert es mit Wasserstoff zu Wolframpulver und Wasserdampf. Dem Oxid wird der Sauerstoff entzogen, das Metall entsteht also erst durch diese Reaktion. Eine Presse formt das Metallpulver zu einem Stab. Beim Erhitzen wachsen die Körner fest zusammen. Das Werk walzt den festen Stab dünner und zieht ihn dann zu feinem Draht. In der Lampe bringt Strom die Drahtspirale zum Glühen.\n\nWolfram eignet sich für den Draht, weil es erst weit über der Glühtemperatur schmilzt (ca. 3400 °C). Außerdem leitet es den Strom und lässt sich zu dünnem Draht ziehen.\n\n**B1 · Die beiden Sätze**\n- Satz 1 stimmt. Am kalten Ende kühlt der Wasserdampf ab und kondensiert zu flüssigem Wasser.\n- Satz 2 ist nicht belegt. Das Wasser kann schon vorher als Feuchtigkeit im Erz gewesen sein, denn das Erz wird ja getrocknet. Die Tropfen zeigen nur, dass Wasser im Abluftrohr war. Dass ein Oxid Sauerstoff abgegeben hat, zeigen sie nicht.\n\n**B2 · Tropfen ohne Reaktion**\n\nDas feuchte Erz gibt beim Erwärmen sein Wasser als Dampf ab, das ist nur Verdampfen. Die feuchte Luft strömt durch das Rohr und kühlt am kalten Ende ab. Dort kann sie nicht mehr so viel Wasserdampf halten, und der Dampf kondensiert zu Tropfen. Es entsteht kein neuer Stoff, Wasser bleibt Wasser.\n\n**B3 · Befund am festen Stoff**\n\nEine Reduktion würde belegen, dass aus dem Feststoff ein neuer Stoff entstanden ist, nämlich das Metall. Es müsste glänzen und den Strom leiten, das Oxid tut das nicht. Ein Masseverlust allein reicht nicht, denn den gäbe es auch beim reinen Trocknen. Entscheidend ist der Nachweis des Metalls.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung bestanden, mit **12 von 12 Punkten**. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Bewertung der Teile:**\n- **A1 (3 von 3):** Du hast aus der Herkunft von Wasserstoff und Sauerstoff im Wasser auf Wolframoxid und Wasserstoff geschlossen. Helium hast du ausgeschlossen. Auch deine Wortgleichung stimmt.\n- **A2 (3 von 3):** Du hast beschrieben, wie der Sauerstoff vom Oxid zum Wasserstoff wandert. Das Oxid wird dabei reduziert und der Wasserstoff oxidiert. Du hast Wasserstoff als Reaktionspartner (Reduktionsmittel) erkannt und ihn von der Heizung abgegrenzt, die nur Wärme liefert.\n- **A3 (3 von 3):** Deine Reihenfolge ist richtig: Erz, Oxid, Reaktion im Ofen, Pulver, Pressen zum Stab, Walzen und Ziehen, Glühen in der Lampe. Du hast auch erklärt, dass die hohe Schmelztemperatur Wolfram für den Draht geeignet macht.\n- **B (3 von 3):** Du hast gezeigt, dass Satz 1 stimmt und Satz 2 nicht belegt ist. Das Wasser kann schon vorher im Erz gewesen sein und beim Abkühlen kondensiert sein. Als Beleg für eine Reduktion hast du das entstandene Metall genannt, das glänzt und leitet. Dass ein Masseverlust allein nicht reicht, hast du richtig bemerkt.\n\nDeine Abgabe entspricht damit inhaltlich der Musterlösung. Du hast sogar die Schmelztemperatur von etwa 3400 °C ergänzt.\n\nAktuell ist kein weiteres Lernziel zur Auswahl veröffentlicht. Wenn du weiterlernen möchtest, schau im SkillPilot-Cockpit auf skillpilot.com nach neuen Zielen. Du kannst mir auch hier Fragen zur Prüfung oder zur Musterlösung stellen. Möchtest du noch etwas besprechen, oder machst du hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung, das freut mich! Ich habe heute noch Zeit und möchte gern weiterlernen. Gibt es zum nächsten Thema schon etwas, womit ich hier im Chat anfangen kann?",
+   "coach": [
+    "Explizite Lernabsicht, aber kein aktives Ziel. Ich lade den aktuellen Stand.",
+    "Im Moment kann ich hier im Chat noch kein neues Thema für dich starten. Du hast alle drei Lernziele deines aktuellen Bereichs „Vom Erz zum Metall“ gemeistert, und der Server veröffentlicht gerade kein einzelnes nächstes Ziel zum Starten. Ein Lernplan ist auch nicht eingerichtet, der sonst das nächste Ziel vorschlagen würde.\n\nIch kann den Lernfokus aber auf einen der veröffentlichten Bereiche setzen. Danach sehen wir, ob sich daraus ein startbares Ziel ergibt:\n\n1. **Der Weg eines Metalls**: der Bereich, in dem du gerade gelernt hast. Hier steht zum Beispiel noch die Prüfung „Am Tisch für alte Handys“ im Raum.\n2. **Klasse 8**: der Bereich der Klassenstufe 8.\n3. **Sekundarstufe I**: die gesamte Lernstufe.\n4. **Chemie**: das ganze Fach.\n\nWelchen Bereich möchtest du? Ich setze den Fokus erst, wenn du dich entschieden hast. Dein Personal Curriculum selbst ändern kannst du nur im Cockpit auf skillpilot.com."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Der Weg eines Metalls“, weil ich da gerade gelernt habe und dort noch die Prüfung „Am Tisch für alte Handys“ offen ist. Bitte setz den Fokus darauf, dann schauen wir, was ich hier im Chat als Nächstes machen kann.",
+   "coach": [
+    "Der Fokus steht jetzt auf „Der Weg eines Metalls“, und es gibt ein Lernziel, mit dem du sofort anfangen kannst.\n\nDein aktives Lernziel: Metallrecycling für Konsum- und Entsorgungsentscheidungen nutzen\n\nDeine Getränkedose aus Aluminium ist leer. Lohnt sich der Weg zum Pfandautomaten auch ohne das Pfand?\n\nHier die Kernidee: Neues Aluminium entsteht aus Bauxit. Aus dem Erz gewinnt man zuerst Aluminiumoxid. Darin hält das Aluminium den Sauerstoff sehr fest, und man entfernt ihn durch Elektrolyse mit viel Strom. Beim Recycling wird die Dose sortiert, vom Lack befreit und eingeschmolzen. Dafür braucht man nur etwa 5 % der Energie, spart also etwa 95 %. Außerdem muss weniger Bauxit abgebaut werden. Ganz ohne Aufwand ist Recycling nicht: Transport und Schmelzen kosten Energie, und beim Schmelzen geht etwas Aluminium durch Oxidation verloren.\n\n**Aufgabe: „Medaillen für den Sporttag“**\n\nDu bestellst für den Sporttag Medaillen aus Stahl. Ihr braucht genau 24 Stück. Du kannst sie einzeln bestellen. Ein Paket mit 30 Stück ist etwas billiger als 24 einzelne Medaillen. Die Jahreszahl ist eingeprägt. Übrige Medaillen könnt ihr deshalb im nächsten Jahr nicht mehr verleihen.\n\nBeispieldaten (Energie in Wattstunden):\n- Aus Erz braucht das Werk für den Stahl einer Medaille 40 Wh.\n- Aus Stahlschrott braucht es für die gleiche Menge mit Abholung und Transport 10 Wh.\n- Ausrangierte Medaillen kann der Betrieb abholen. Er gewinnt im Beispiel 90 % ihres Stahls zurück.\n\n1. Wie viel Energie spart der Betrieb für den Stahl einer Medaille, wenn er Schrott statt Erz nutzt? Wie viel Prozent sind das im Vergleich zum Weg aus Erz?\n2. Der Betrieb fertigt beide Angebote aus Schrott. Was bestellst du, und was machst du mit Medaillen, die niemand mehr verwenden kann? Rechne den Energieunterschied der Angebote aus und begründe, was für dich am meisten zählt. Denk an den Preis, den Erzbedarf, die Energie und den Stahl, der verloren geht.\n3. Wie kannst du aus dem Energieunterschied wieder die Zahl der zusätzlichen Medaillen im Paket bestimmen?\n\nFang gern mit deiner eigenen Idee an. Wenn du vorab etwas erklärt haben möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:c4e0cbf4-8fa2-562c-8d66-fb4ca27efc4c"
+      ],
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "04ebfc99-dbac-539e-95db-642addcaca8c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 2.5
+   }
+  }
+ ]
+}

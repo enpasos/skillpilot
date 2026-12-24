@@ -1,0 +1,958 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b907e6ad-137a-5190-8fe6-bbc265274c8a",
+ "label": "dna-as-a-molecule",
+ "title": "DNA als Molekül",
+ "taskId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+ "contentSha256": "sha256:0970e306477e337161433f9526395ab7ac958d6e8b68fe96afea53150e475d12",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment dna-as-a-molecule: 2 learner message(s) before the hand-in",
+  "order dna-as-a-molecule: goals outside the block became active before its closing task: fc403749-50ef-58ea-8146-dd49918f9564",
+  "pause DNA als Molekül: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 5: set_skillpilot_active_goal answered INVALID_INPUT, repaired in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7d142f84aa95abe6a817790930b7df026a306f483d8f57ee7b7f730e27172721"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-664096c9",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "dna-as-a-molecule"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-664096c9/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:6c10a9ea8b23ae818f388d490119f5882f3edf5a6351ab8eb70e86e1c3f1be5f",
+   "sha256": "sha256:e4ae351a8130d19e4147dc4f4e3b64a53128d9b28233a2f5dd1e703e88f8afe8",
+   "bytes": 53785,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 42,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "793189f8-78bd-5204-848b-fd2bbc12e458",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "793189f8-78bd-5204-848b-fd2bbc12e458",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "fc403749-50ef-58ea-8146-dd49918f9564"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eef636971ac11dc28c2f45974b15c5efa0909d7f177fbb47eb3b77aed817c8fd",
+    "rubricRevision": "sha256:309bf57678cfa57b9b5eb88cd282a88a0d17b1270d73930e3d4b4c4823aa2190",
+    "fingerprint": "sha256:91c21a8662a975fa2c539d68b70f42ad7ba9b24638d36d7ea52ffb5c9f406b26",
+    "passedAt": "2026-12-24T20:08:27.192591Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eef636971ac11dc28c2f45974b15c5efa0909d7f177fbb47eb3b77aed817c8fd",
+    "rubricRevision": "sha256:309bf57678cfa57b9b5eb88cd282a88a0d17b1270d73930e3d4b4c4823aa2190",
+    "fingerprint": "sha256:91c21a8662a975fa2c539d68b70f42ad7ba9b24638d36d7ea52ffb5c9f406b26",
+    "passedAt": "2026-12-24T20:08:27.192591Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+   "toTitle": "Aminocarbonsäuren nach Restfunktionalität klassifizieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "793189f8-78bd-5204-848b-fd2bbc12e458",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "fc403749-50ef-58ea-8146-dd49918f9564",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:05:22.583Z",
+   "endedAt": "2026-12-24T20:07:31.880Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-no-unexpected-errors"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:07:33.141Z",
+   "endedAt": "2026-12-24T20:09:27.457Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "793189f8-78bd-5204-848b-fd2bbc12e458": "Nukleinsäuren als Biomoleküle einordnen",
+  "5e4b234e-10a8-570e-99aa-32bfcdf51002": "Die fehlende Beschriftung im Saatgutmuseum",
+  "fc403749-50ef-58ea-8146-dd49918f9564": "Biomolekülkarten anhand von Bausteinen und Bindungen ordnen",
+  "b47d542d-c2d7-5554-95dc-10b47ab622ab": "Aminocarbonsäuren nach Restfunktionalität klassifizieren",
+  "b4777001-f4ed-5fe9-9d98-02319abdea09": "Säure-Base-Paare vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.8272,
+  "learnerUsd": 0.2059,
+  "totalUsd": 1.0331
+ },
+ "startedAt": "2026-12-24T20:05:22.583Z",
+ "finishedAt": "2026-12-24T20:09:27.457Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nukleinsäuren als Biomoleküle einordnen\n\nEin Apfel ist rot, ein anderer grün. Ob die Schale roten Farbstoff bilden kann, hängt auch von der DNA des Baumes ab. Wie kann ein Molekül so etwas speichern?\n\n**Die Grundidee**\n- **Rückgrat:** DNA ähnelt einer verdrehten Strickleiter. An einem Strang wechseln sich Zucker (Desoxyribose) und Phosphatgruppen ab, und feste Elektronenpaarbindungen verbinden sie.\n- **Nukleotid:** An jedem Zucker hängt eine Base (A, T, G oder C). Zucker, Phosphat und Base bilden zusammen ein Nukleotid.\n- **Information:** Das Rückgrat bleibt immer gleich. Die Reihenfolge der Basen speichert die Information. Bei 10 Plätzen gibt es 4¹⁰ = 1 048 576 mögliche Folgen.\n- **Doppelstrang:** A paart mit T über 2 Wasserstoffbrücken, G paart mit C über 3. Die Stränge laufen gegenläufig. Zu ACT gehört die Partnerfolge TGA, und von der anderen Seite gelesen heißt sie AGT.\n- **RNA:** Sie hat Ribose und Uracil (U) statt Thymin und ist meist ein Einzelstrang. Die Boten-RNA überbringt die Bauanleitung für ein Protein.\n- **Vergleich mit anderen Biomolekülen:** Proteine bestehen aus Aminosäuren, die Peptidbindungen verknüpfen. Viele wirken als Enzyme. Stärke besteht aus glycosidisch verknüpften Glucosebausteinen. Fett besteht aus Glycerin mit drei Fettsäureresten über Estergruppen und speichert Energie. Nukleinsäuren sind Ketten aus Nukleotiden und bilden eine eigene Klasse.\n\n**Aufgabe: Fäden aus der Seidenraupe**\n\nEine Seidenraupe spinnt einen reißfesten Faden aus Protein. In den Zellen, die den Faden herstellen, findet man auch eine lange Kette aus Ribose und Phosphat mit den Basen A, U, G und C. Sie überbringt die Bauanleitung für das Fadenprotein.\n\n1. Wie unterscheidest du die Kette mit der Bauanleitung und den Faden am Bau und an der Aufgabe? Vergleiche ihre Aufgaben auch mit denen von Fett in der Raupe und Stärke im Maulbeerblatt, das die Raupe frisst.\n2. In einem Modell eines kurzen DNA-Abschnitts liest du den oberen Strang vom Anfang her als GACGTA. Schreibe die Partnerfolge direkt darunter und dann in ihrer eigenen Leserichtung. Wie viele Wasserstoffbrücken verbinden die Stränge im vollständigen Modell?\n3. Am Modell fehlt der ganze zweite Strang. Im Beutel liegen die Bausteine für zwei A, zwei C, ein G und ein T. Reicht das? Begründe, welchen Baustein du gegebenenfalls umtauschen musst und ob Umordnen allein helfen kann.\n\nVersuch es gern zuerst allein. Wenn du bei einem Teil unsicher bist, sag mir, wo es hakt, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "793189f8-78bd-5204-848b-fd2bbc12e458"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "793189f8-78bd-5204-848b-fd2bbc12e458",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "793189f8-78bd-5204-848b-fd2bbc12e458",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "793189f8-78bd-5204-848b-fd2bbc12e458",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "793189f8-78bd-5204-848b-fd2bbc12e458",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:**\nDie Kette mit der Bauanleitung ist eine Boten-RNA, also eine Nukleinsäure. Sie besteht aus Nukleotiden (Ribose, Phosphat, Base A, U, G oder C), und ihr Rückgrat aus Ribose und Phosphat ist über Elektronenpaarbindungen verknüpft. Ihre Aufgabe ist die Information: Die Basenfolge legt fest, welche Aminosäuren im Protein aufeinanderfolgen.\n\nDer Faden ist ein Protein. Er besteht aus Aminosäuren, die über Peptidbindungen verknüpft sind. Seine Aufgabe ist hier Struktur und Reißfestigkeit.\n\nDas Fett der Raupe besteht aus Glycerin mit drei Fettsäureresten über Estergruppen und dient als Energiespeicher. Die Stärke im Maulbeerblatt besteht aus glycosidisch verknüpften Glucosebausteinen und ist der Energie- und Kohlenhydratspeicher der Pflanze. Die Raupe baut sie als Nahrung ab. Die RNA speichert also weder Energie noch bildet sie Material, sondern sie überträgt Information.\n\n**Teil 2:**\nOberer Strang: G A C G T A\nPartner direkt darunter: C T G C A T (G–C, A–T, C–G, G–C, T–A, A–T)\n\nDer Partnerstrang läuft gegenläufig. In seiner eigenen Leserichtung heißt er also umgekehrt gelesen: T A C G T C.\n\nWasserstoffbrücken:\n- G–C-Paare: Position 1, 3 und 4, also 3 Paare mit je 3 Brücken, das sind 9.\n- A–T-Paare: Position 2, 5 und 6, also 3 Paare mit je 2 Brücken, das sind 6.\n- Summe: 9 + 6 = **15 Wasserstoffbrücken**.\n\n**Teil 3:**\nDer zweite Strang CTGCAT braucht: 2 C, 2 T, 1 G, 1 A. Das sind 6 Bausteine.\n\nIm Beutel liegen: 2 A, 2 C, 1 G, 1 T. Das sind ebenfalls 6 Bausteine.\n\nDer Vergleich ergibt:\n- C: 2 nötig, 2 vorhanden, passt.\n- G: 1 nötig, 1 vorhanden, passt.\n- A: 1 nötig, 2 vorhanden, also 1 zu viel.\n- T: 2 nötig, 1 vorhanden, also 1 zu wenig.\n\nEs reicht also nicht ganz. Ich muss **ein A gegen ein T tauschen**. Umordnen allein hilft nicht, denn die Reihenfolge ändert nichts an der Anzahl der Bausteine. Die Zusammensetzung ist durch die Basenpaarung vom oberen Strang festgelegt (A–T, G–C), und im Beutel fehlt ein T.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Nukleinsäuren als Biomoleküle einordnen“ ist in meiner Einschätzung gemeistert und gespeichert. Du hast alle drei Teile richtig gelöst.\n\n- **Teil 1:** Du hast die Boten-RNA und das Protein sauber nach Bausteinen und Bindungen unterschieden. Die RNA besteht aus Nukleotiden mit Ribose, Phosphat und Basen, das Protein aus Aminosäuren mit Peptidbindungen. Auch der Vergleich der Aufgaben stimmt: Information bei der RNA, Struktur beim Faden, Energiespeicher bei Fett und Stärke.\n- **Teil 2:** Die Partnerfolge CTGCAT und ihre Leserichtung TACGTC sind richtig. Mit 3 G–C-Paaren (9 Brücken) und 3 A–T-Paaren (6 Brücken) kommst du auf 15 Wasserstoffbrücken.\n- **Teil 3:** Du hast die Anzahlen der Partnerbasen verglichen und festgestellt, dass ein A gegen ein T getauscht werden muss. Du hast auch begründet, warum Umordnen nicht reicht: Es ändert nur die Reihenfolge und nicht die Anzahl der Bausteine.\n\nAls Nächstes stehen zwei Abschlussaufgaben zur Wahl:\n- „Biomolekülkarten anhand von Bausteinen und Bindungen ordnen“\n- „Die fehlende Beschriftung im Saatgutmuseum“\n\nMöchtest du direkt weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "793189f8-78bd-5204-848b-fd2bbc12e458",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "793189f8-78bd-5204-848b-fd2bbc12e458",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fc403749-50ef-58ea-8146-dd49918f9564"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es gibt zwei Abschlussaufgaben, die du jetzt starten kannst. Beide sind Prüfungsaufgaben. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher gibt es keine Hinweise.\n\n1. **Biomolekülkarten anhand von Bausteinen und Bindungen ordnen:** Du bearbeitest eine materialgestützte Abschlussaufgabe zu Nukleinsäuren. Dazu gehören begründete Schlussfolgerungen und benannte Geltungsgrenzen.\n2. **Die fehlende Beschriftung im Saatgutmuseum:** Du ordnest ein Molekül aus einem Keimling ein, vergleichst seine Aufgabe mit denen anderer Biomoleküle und prüfst zwei Modelle seines Baus.\n\nWelche möchtest du zuerst machen: 1 oder 2?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biomolekülkarten anhand von Bausteinen und Bindungen ordnen\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest sie allein und gibst sie einmal komplett ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teilantworten. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang. Du kannst auch abgeben, was du hast, oder ohne Wertung aussteigen. Die Prüfung ist mit 18 BE bewertet.\n\nAlle als Modell gekennzeichneten Daten sind Unterrichtsannahmen.\n\n**Ergänztes vollständiges Aufgabenmaterial**\nDie Strukturkarten sind hier vollständig als Text dargestellt:\n- **DNA:** Nucleotide mit Desoxyribose, Phosphat, A/T/G/C\n- **RNA:** Nucleotide mit Ribose, Phosphat, A/U/G/C\n- **Rückgrat:** Zucker-Phosphat-Rückgrat mit Phosphodiesterbindungen\n- **Proteinsegment:** H₂N–CH(R)–C(=O)–NH–CH(R′)–COOH. Längere Ketten wiederholen Peptidbindungen.\n- **Fett:** Glycerinrest CH₂–O–C(=O)–R₁, CH–O–C(=O)–R₂, CH₂–O–C(=O)–R₃\n- **Stärke:** alpha-glycosidische Glucosekette\n- **Cellulose:** beta(1→4)-Glucosekette\n\n**Aufgabe 1 (6 BE)**\nVergleiche DNA, RNA, Proteine und Fette anhand von Bausteinen, Bindungstypen und Funktionen. Nutze Strukturkarten mit Nucleotid, Peptid und Triacylglycerid und begründe die Einordnung.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n**Aufgabe 2 (6 BE)**\nEin unbekanntes Molekül besitzt Glycerin, drei lange Reste und drei Ester, aber keine Basen. Ein zweites enthält eine Zucker-Phosphat-Kette mit Uracil. Identifiziere Stoffklassen und prüfe, ob jedes große Biomolekül Information codiert.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n**Aufgabe 3 (6 BE)**\nStrukturkarten:\n- DNA = Desoxyribose-Phosphat-Kette mit A, T, G, C\n- RNA = Ribose-Phosphat-Kette mit A, U, G, C\n- Stärke = alpha-glycosidisch verknüpfte Glucoseeinheiten\n- Cellulose = beta(1→4)-verknüpfte Glucoseeinheiten\n- Protein = Aminosäuren mit Peptidbindungen\n- Fett = Glycerin mit drei Fettsäureresten über Esterbindungen\n\nFür den Transfer: X besitzt eine Zucker-Phosphat-Kette und Uracil, Y nur beta(1→4)-Glucoseeinheiten.\nVergleiche Nukleinsäuren ausdrücklich mit Kohlenhydraten, Proteinen und Fetten nach Bausteinen, Bindungen und biologischer Funktion. Unterscheide Stärke und Cellulose trotz gleicher Monomerklasse. Ordne X und Y anhand positiver Strukturmerkmale ein und begründe, weshalb ein langes Glucosepolymer keine Nukleinsäure ist.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n**Bewertung (18 BE)**\n- Die fachliche Leistung bringt je Aufgabe bis zu 4 BE.\n- Die begründete Geltungsgrenze bringt je Aufgabe bis zu 2 BE.\n- Bestanden ist die Prüfung bei 18 von 18 BE.\n\nGib deine vollständige Bearbeitung in einer Nachricht ab, sobald du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fc403749-50ef-58ea-8146-dd49918f9564",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fc403749-50ef-58ea-8146-dd49918f9564",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e4b234e-10a8-570e-99aa-32bfcdf51002"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fc403749-50ef-58ea-8146-dd49918f9564",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlende Beschriftung im Saatgutmuseum\n\nAuch das ist eine Prüfungsaufgabe, mit denselben Regeln wie eben. Du bearbeitest sie allein und gibst sie einmal komplett ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teilantworten. Du kannst auch abgeben, was du hast, oder ohne Wertung aussteigen. Die Prüfung ist mit 12 BE bewertet.\n\n**Aufgabe**\n\nIm Saatgutmuseum fehlt ein Schild zu einem Molekül X aus einem Rapskeimling. Im Entwurf steht nur noch „lange Kette mit stickstoffhaltigen Gruppen“. Die folgenden Befunde und Modelle sind erfunden.\n\n**A · Was gehört auf das Schild?**\n\nEin Modell von X zeigt einen Strang mit einer Phosphatgruppe am Anfang. Vom Anfang aus gesehen trennst du den Strang unmittelbar vor jeder weiteren Phosphatgruppe. Jedes Stück enthält dann eine Phosphatgruppe und eine Desoxyribose mit einer stickstoffhaltigen Base. In manchen Stücken findet man Thymin.\nOrdne X anhand der Stücke und ihrer ursprünglichen Verknüpfung einer Klasse von Biomolekülen zu. Welcher Vertreter ist es? Erkläre auch, warum der Rest des Schildes allein ein Protein nicht ausschließt.\n\nDaneben zeigt die Ausstellung Öltröpfchen, eine Zellwand mit Cellulosefasern und ein Protein aus dem Keimling. In zwei sonst gleichen Proben ist nach kurzer Zeit mit diesem Protein viel mehr Öl gespalten als ohne.\nVerfasse einen kurzen Vergleich für Besucher. Was würde dem Keimling jeweils fehlen, wenn er auf X, das Öl, die Cellulose oder das Protein verzichten müsste? Erkläre dabei, welcher Teil von X seine besondere Aufgabe ermöglicht. Nenne zu den drei Nachbarn je die Bausteine und ihre Verknüpfung.\n\nEin Modell zeigt einen Ausschnitt von X. Ein Streifen ragt an einem Ende über den anderen hinaus. Genau 31 Basenpaare passen nach den üblichen Regeln zusammen. Alle übrigen Basen sitzen am überstehenden Ende. Über beide Streifen zusammen zählst du 21 A, 14 T, 17 G und 18 C.\nWelche Basen müssen in welcher Anzahl überstehen? Begründe, warum keine andere Zusammensetzung möglich ist. Gib zwei verschiedene mögliche Folgen für das Ende in derselben Leserichtung an.\n\n**B · Ein Modell zum Aufklappen**\n\nEin anderes Modell zeigt einen vollständig gepaarten Doppelstrang. Du öffnest ihn wie einen Reißverschluss über die ganze Länge. Auf jedem Streifen stehen die Basen als Buchstaben. Beide Streifen bleiben in voller Länge erhalten.\nEin Besucher meint: „Jetzt kann ich die beiden Folgen getrennt lesen. Dann müssen die Wasserstoffbrücken längs der Streifen gehalten haben und die Elektronenpaarbindungen zwischen den Streifen aufgegangen sein.“\nPrüfe beide Teile seiner Erklärung. Beschreibe, was in der Mitte nachgibt und was jeden Streifen zusammenhält. Wie könntest du bei verdecktem zweiten Streifen dessen Folge in seiner eigenen Leserichtung ermitteln?\n\nGib deine vollständige Bearbeitung in einer Nachricht ab, sobald du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": false,
+      "status": "ERROR",
+      "errorCode": "INVALID_INPUT",
+      "message": "clientRequestId must be a UUID."
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die gute Arbeit heute. Die zwei gemeisterten Ziele sind gespeichert. Die Prüfung „Die fehlende Beschriftung im Saatgutmuseum“ wurde nicht gewertet und bleibt offen. Du kannst sie jederzeit neu angehen.\n\nBis zum nächsten Mal und schöne Feiertage."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlende Beschriftung im Saatgutmuseum\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alle Teile allein und gibst am Ende einmal alles zusammen ab. Vorher bespreche ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nIm Saatgutmuseum fehlt ein Schild zu einem Molekül X aus einem Rapskeimling. Im Entwurf steht nur noch „lange Kette mit stickstoffhaltigen Gruppen“. Die folgenden Befunde und Modelle sind erfunden.\n\n**A · Was gehört auf das Schild?**\n\nEin Modell von X zeigt einen Strang mit einer Phosphatgruppe am Anfang. Vom Anfang aus gesehen trennst du den Strang unmittelbar vor jeder weiteren Phosphatgruppe. Jedes Stück enthält dann eine Phosphatgruppe und eine Desoxyribose mit einer stickstoffhaltigen Base. In manchen Stücken findet man Thymin.\n\nOrdne X anhand der Stücke und ihrer ursprünglichen Verknüpfung einer Klasse von Biomolekülen zu. Welcher Vertreter ist es? Erkläre auch, warum der Rest des Schildes allein ein Protein nicht ausschließt.\n\nDaneben zeigt die Ausstellung Öltröpfchen, eine Zellwand mit Cellulosefasern und ein Protein aus dem Keimling. In zwei sonst gleichen Proben ist nach kurzer Zeit mit diesem Protein viel mehr Öl gespalten als ohne.\n\nVerfasse einen kurzen Vergleich für Besucher. Was würde dem Keimling jeweils fehlen, wenn er auf X, das Öl, die Cellulose oder das Protein verzichten müsste? Erkläre dabei, welcher Teil von X seine besondere Aufgabe ermöglicht. Nenne zu den drei Nachbarn je die Bausteine und ihre Verknüpfung.\n\nEin Modell zeigt einen Ausschnitt von X. Ein Streifen ragt an einem Ende über den anderen hinaus. Genau 31 Basenpaare passen nach den üblichen Regeln zusammen. Alle übrigen Basen sitzen am überstehenden Ende. Über beide Streifen zusammen zählst du 21 A, 14 T, 17 G und 18 C.\n\nWelche Basen müssen in welcher Anzahl überstehen? Begründe, warum keine andere Zusammensetzung möglich ist. Gib zwei verschiedene mögliche Folgen für das Ende in derselben Leserichtung an.\n\n**B · Ein Modell zum Aufklappen**\n\nEin anderes Modell zeigt einen vollständig gepaarten Doppelstrang. Du öffnest ihn wie einen Reißverschluss über die ganze Länge. Auf jedem Streifen stehen die Basen als Buchstaben. Beide Streifen bleiben in voller Länge erhalten.\n\nEin Besucher meint: „Jetzt kann ich die beiden Folgen getrennt lesen. Dann müssen die Wasserstoffbrücken längs der Streifen gehalten haben und die Elektronenpaarbindungen zwischen den Streifen aufgegangen sein.“\n\nPrüfe beide Teile seiner Erklärung. Beschreibe, was in der Mitte nachgibt und was jeden Streifen zusammenhält. Wie könntest du bei verdecktem zweiten Streifen dessen Folge in seiner eigenen Leserichtung ermitteln?\n\n---\n\nDu kannst schriftlich antworten. Schick am besten alle Teile in einer Nachricht. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: alle Teile**\n\n**A**\n\n**Zuordnung von X:** Die Stücke bestehen je aus Phosphat, Desoxyribose und Base, also aus Nucleotiden. Weil Desoxyribose und Thymin vorkommen, ist X ein Polynucleotid, nämlich **DNA** (Desoxyribonukleinsäure). Die Stücke waren ursprünglich durch Phosphodiesterbindungen verknüpft. Dabei verbindet die Phosphatgruppe die 3'-OH-Gruppe des einen Zuckers mit dem 5'-C des nächsten.\n\n**Warum der Rest des Schildes ein Protein nicht ausschließt:** „Lange Kette mit stickstoffhaltigen Gruppen“ passt auch auf Proteine. Sie sind lange Ketten aus Aminosäuren und enthalten Aminogruppen und Peptidbindungen (–CO–NH–). Erst die Bausteine Phosphat, Desoxyribose und Base unterscheiden DNA von einem Protein.\n\n**Vergleich für Besucher:**\n- **X (DNA)** speichert und vererbt die Erbinformation. Ohne sie fehlte dem Keimling der Bauplan, und er könnte weder Proteine herstellen noch Zellen richtig teilen. Möglich macht das die **Basenfolge**. Sie enthält die Information, und die komplementäre Paarung A–T und G–C über Wasserstoffbrücken erlaubt exaktes Kopieren und Ablesen.\n- **Öl** (Triglyceride) besteht aus Glycerin und drei Fettsäuren, die durch Esterbindungen verknüpft sind. Ohne Öl fehlte dem Keimling der energiereiche Reservestoff fürs Keimen.\n- **Cellulose** besteht aus β-Glucose, die β-1,4-glykosidisch verknüpft ist. Ohne Cellulose wäre die Zellwand nicht stabil, und die Zellen hielten ihre Form nicht.\n- **Protein** besteht aus Aminosäuren, die durch Peptidbindungen verknüpft sind. In der Probe wirkt es als Enzym (Lipase) und beschleunigt die Ölspaltung stark, weil es die Aktivierungsenergie senkt. Ohne Protein ließe sich das Öl nicht schnell genug für den Stoffwechsel mobilisieren.\n\n**Überstehendes Ende:**\n- Insgesamt gibt es 21 + 14 + 17 + 18 = 70 Basen. 31 Basenpaare sind 62 Basen, also stehen **8 Basen** über.\n- Im gepaarten Bereich gibt es a A–T-Paare und b G–C-Paare mit a + b = 31. Sie liefern a A, a T, b G und b C.\n- Für den Überstand gilt: A = 21 − a, T = 14 − a, G = 17 − b, C = 18 − b. Keine Zahl darf negativ sein, also a ≤ 14 und b ≤ 17.\n- Aus a + b = 31 folgt dann nur a = 14 und b = 17.\n- Damit stehen **7 A und 1 C** über (T = 0, G = 0). Probe: 7 + 1 = 8 ✓, und 14 + 17 = 31 ✓.\n- Keine andere Zusammensetzung ist möglich, weil schon a = 13 oder weniger b = 18 oder mehr verlangte und dann G negativ würde.\n- Zwei mögliche Folgen, jeweils von 5' nach 3' gelesen: 5'-AAAAAAAC-3' und 5'-AAAAAACA-3'.\n\n**B**\n\n**Prüfung der Aussage des Besuchers:** Beide Teile sind vertauscht und damit falsch.\n- In der Mitte geben die **Wasserstoffbrücken zwischen den Basenpaaren** nach, also zwischen den Strängen. Sie sind schwach und lassen sich leicht lösen.\n- Jeden Streifen halten die **Elektronenpaarbindungen (kovalent)** zusammen. Das sind die Phosphodiesterbindungen im Zucker-Phosphat-Rückgrat. Sie bleiben erhalten, deshalb behalten beide Streifen ihre volle Länge.\n\n**Folge des verdeckten Streifens:** Man schreibt zu jeder Base des sichtbaren Streifens die komplementäre Base (A↔T, G↔C). Beide Streifen sind antiparallel, also muss man das Ergebnis umdrehen, um die Folge in der eigenen Leserichtung zu erhalten.\n\nBeispiel: Streifen 1 ist 5'-ATGC-3'. Komplementär steht gegenüber 3'-TACG-5'. In eigener Leserichtung ist das 5'-GCAT-3'.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden**, mit **12 von 12 Punkten**. Das Lernziel „Die fehlende Beschriftung im Saatgutmuseum“ ist damit als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1: Zuordnung von X (3/3):** Du hast die Stücke als Nucleotide erkannt. Desoxyribose und Thymin führen auf DNA, und die Phosphodiesterbindungen halten die Kette zusammen. Außerdem hast du richtig erklärt, dass „lange Kette mit Stickstoff“ auch zu Proteinen mit Peptidbindungen passt.\n- **A2: Vergleich für Besucher (3/3):** Du hast die Information der Basenfolge zugeschrieben und nicht dem Rückgrat. Für Öl, Cellulose und Protein hast du jeweils die Funktion, die Bausteine und die Bindungsart genannt. Dazu gehören Glycerin mit Esterbindungen, β-Glucose mit glykosidischen Bindungen und Aminosäuren mit Peptidbindungen. Das Protein hast du zutreffend als Enzym (Lipase) eingeordnet.\n- **A3: Überstehendes Ende (3/3):** Deine Herleitung ist eindeutig: a ≤ 14 und b ≤ 17 mit a + b = 31 erzwingen a = 14 und b = 17. Dann stehen 7 A und 1 C über. Deine beiden Folgen, 5'-AAAAAAAC-3' und 5'-AAAAAACA-3', sind beide möglich.\n- **B: Aufklappen des Doppelstrangs (3/3):** Du hast beide Teile der Aussage als vertauscht erkannt. In der Mitte geben die Wasserstoffbrücken zwischen den Basen nach. Jeden Streifen halten die kovalenten Phosphodiesterbindungen des Rückgrats zusammen. Das Ergänzen der Partnerbasen und das Umdrehen wegen der Antiparallelität hast du richtig beschrieben, mit nachvollziehbarem Beispiel.\n\nDie Musterlösung deckt sich mit deiner Abgabe. Sie ergänzt nur, dass das C bei dem Überstand auch ganz vorn stehen könnte, etwa CAAAAAAA. Das deckt deine zweite Folge ebenfalls ab, denn das C kann an jeder der acht Positionen sitzen.\n\nGesamtstand: 45 von 736 Lernzielen mit eigenem Nachweis und 2 von 294 Pflichtprüfungen bestanden.\n\nIm Moment ist kein nächstes Lernziel zur Auswahl veröffentlicht. Hast du noch Fragen zur Aufgabe oder zur Lösung? Sonst können wir hier aufhören. Du kannst auf skillpilot.com auch dein Curriculum ansehen und von dort neu starten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e4b234e-10a8-570e-99aa-32bfcdf51002",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 26
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Du schreibst, das C könnte an jeder der acht Positionen sitzen. Muss man dann bei der Angabe des Überstands immer dazusagen, dass die Reihenfolge der Basen nicht aus den Zählwerten folgt, sondern nur die Zusammensetzung? Danach würde ich heute gern noch weiterlernen, ich habe noch Zeit und möchte mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Zu deiner Frage: Ja, das solltest du sagen. Die Zählwerte liefern nur die **Zusammensetzung** des Überstands, also 7 A und 1 C. Die **Reihenfolge** folgt daraus nicht. Mit 7 A und 1 C gibt es 8 mögliche Folgen, je nachdem, an welcher der acht Positionen das C steht. In der Aufgabe wurde deshalb auch nach „zwei verschiedenen möglichen Folgen“ gefragt. Eine Angabe wie „es stehen 7 A und 1 C über, ihre Anordnung ist aus den Zählwerten nicht bestimmbar“ ist sauber und vollständig. Nur mit zusätzlichen Informationen ließe sich die Position festlegen. Solche Informationen wären zum Beispiel eine Sequenzierung oder ein Befund, wie der Überstand an einen Partnerstrang bindet.\n\nZum Weiterlernen: Im Moment ist bei dir **kein nächstes Lernziel automatisch verfügbar**. Es ist kein Ziel aktiv, die Auswahl der startbaren Ziele ist leer, und ein Lernplan ist nicht eingerichtet. Ich kann deshalb nicht von mir aus ein Thema starten. Der Server bietet mir aber diese Lernbereiche zum Eingrenzen deines Fokus an:\n\n- **Erweiterungen ohne festes Halbjahr**\n- **Sekundarstufe II**\n- **Chemie** (die Wurzel des gesamten Chemie-Curriculums)\n\nWähle einen dieser Bereiche, dann setze ich den Fokus darauf. Danach schaue ich, welche Ziele daraus startbar sind. Wenn du einen bestimmten Wunsch hast, etwa Biomoleküle oder organische Chemie, sag es mir. Dann schlage ich dir den passenden Bereich vor. Welcher soll es sein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar: Aus den Zählwerten folgt nur die Zusammensetzung, die Reihenfolge nicht.\n\nZum Weiterlernen wähle ich **Chemie**, die Wurzel des gesamten Chemie-Curriculums. Du hast sie als Ersten Eintrag genannt, und ohne einen weiteren Hinweis von dir nehme ich den breitesten Bereich. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Chemie**. Eine kleine Korrektur: „Chemie“ stand in meiner Liste an dritter Stelle, nicht an erster. Der Breite nach war es trotzdem die richtige Wahl.\n\nIch habe noch kein Lernziel aktiviert, weil du es auswählen sollst. Diese Ziele kannst du jetzt starten, nach Themen sortiert:\n\n**Atombau und Bindung**\n- Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten\n- Eigenschaften über Wechselwirkungen erklären\n- Farbstoff, Dünger, Pökelsalz *(Prüfung)*\n\n**Säuren und Basen**\n- Säure-Base-Paare vergleichen\n- Acidität begründen\n\n**Kohlenwasserstoffe und Reaktionsmechanismen**\n- Im Kraftstofflabor *(Prüfung)*\n- Radikalische Substitution nachvollziehen\n- Radikalische Substitution mechanistisch darstellen\n- Elektrophile Addition mechanistisch darstellen\n- Halogenreaktionen von Kohlenwasserstoffen vergleichen\n\n**Nomenklatur und Funktionelle Gruppen**\n- Alkanole benennen\n- Sauerstoffhaltige organische Verbindungen nach IUPAC benennen\n- Esterreaktionen und ihre Reversibilität deuten\n\n**Rohstoffe und Energie**\n- Rohstoffvorkommen reflektieren\n- Brennstoffe vergleichen\n- Bioethanolproduktion erklären\n\n**Biomoleküle und Kunststoffe**\n- Aminocarbonsäuren nach Restfunktionalität klassifizieren\n- Kunststoffe einteilen\n- Polykondensation verstehen\n\n**Quellen**\n- Chemische Quellen und Darstellungen kritisch prüfen\n\nDa du gerade DNA und Biomoleküle bearbeitet hast, passt **Aminocarbonsäuren nach Restfunktionalität klassifizieren** inhaltlich gut an. Das ist nur ein Vorschlag, du kannst jedes Ziel wählen. Welches möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "442c31c5-c561-5c7a-90bb-2335d779175c"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b4777001-f4ed-5fe9-9d98-02319abdea09"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Aminocarbonsäuren nach Restfunktionalität klassifizieren**, so wie du es als nächsten Schritt vorgeschlagen hast. Das passt gut zu den Proteinen und Peptidbindungen aus der Prüfung gerade. Ich habe heute noch Zeit und fange gern damit an. Womit startest du?",
+   "coach": [
+    "Der Renderer muss als Nächstes laufen.",
+    "Dein aktives Lernziel: Aminocarbonsäuren nach Restfunktionalität klassifizieren\n\nZu dieser Einheit sind **2 Lernkarten fällig**. Möchtest du zuerst die Karten durchgehen? Sonst starte ich direkt mit dem Lernziel.\n\nDas wäre mein Einstieg: In lange gereiftem Parmesan sieht man weiße Flecken. Dort hat sich Leucin gesammelt. Es löst sich schlecht in Wasser, nur 24 g pro Liter bei 25 °C. Alanin schafft 167 g pro Liter. Beide Aminosäuren haben denselben geladenen Teil, –CH(NH₃⁺)–COO⁻, und unterscheiden sich nur in der Seitenkette. Meine erste Frage an dich: Wie erklärst du dir den großen Unterschied?\n\nAntworte einfach mit „Karten“ oder mit deiner ersten Idee zum Parmesan-Rätsel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b4777001-f4ed-5fe9-9d98-02319abdea09"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 2.7
+   }
+  }
+ ]
+}

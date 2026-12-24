@@ -1,0 +1,848 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "94c2ffd6-9dda-51c9-8f31-6cc43dd0e38d",
+ "label": "electrons-or-protons",
+ "title": "Elektronen oder Protonen?",
+ "taskId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+ "contentSha256": "sha256:ecd4e31d7686ff5813d881bacd7a57bad5e9fc07eb233f887e2a4781d64413d1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll retry with the registered one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:379dcae415b5cbad7c958ddee1df483e3f79842dad73f95640df280889dabed6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4bc90d82",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "electrons-or-protons"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4bc90d82/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:59984fd3423875697511bf83c5710d64a61149496e5504f46224d9eda465a319",
+   "sha256": "sha256:fae07aff6f7de8201ee7cc2ad75e199572ae61deb40c11ba1c7c34965dcd2c9f",
+   "bytes": 29930,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:58ab94167ee1cff3f385c9b765ccbcd3d12381de8beb2c3440d19233e8445d16",
+    "rubricRevision": "sha256:14ee110723bbb0c1d86c9a57040833d01408fcc8ffddfba9653eff47ec2c1142",
+    "fingerprint": "sha256:73d85f5a7eb262840b1a12dab19c1a882f3cba8329e34d1db7ea88dbc4e615d7",
+    "passedAt": "2026-12-24T19:30:28.382947Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.943,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:58ab94167ee1cff3f385c9b765ccbcd3d12381de8beb2c3440d19233e8445d16",
+    "rubricRevision": "sha256:14ee110723bbb0c1d86c9a57040833d01408fcc8ffddfba9653eff47ec2c1142",
+    "fingerprint": "sha256:73d85f5a7eb262840b1a12dab19c1a882f3cba8329e34d1db7ea88dbc4e615d7",
+    "passedAt": "2026-12-24T19:30:28.382947Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "toTitle": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll retry with the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:28:54.904Z",
+   "endedAt": "2026-12-24T19:29:29.801Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:29:30.515Z",
+   "endedAt": "2026-12-24T19:30:59.330Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "22133f29-ef02-4408-8f8d-2bbea3275d91": "Einfache Redoxgleichungen aus Teilgleichungen aufstellen",
+  "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba": "Redox- und Säure-Base-Reaktionen unterscheiden",
+  "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4": "Die Lücke im Laborheft",
+  "bbe038e9-86ed-5ec6-ab33-316758ddb16d": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.6058,
+  "learnerUsd": 0.1306,
+  "totalUsd": 0.7364
+ },
+ "startedAt": "2026-12-24T19:28:54.904Z",
+ "finishedAt": "2026-12-24T19:30:59.330Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll retry with the registered one.",
+    "Dein aktives Lernziel: Einfache Redoxgleichungen aus Teilgleichungen aufstellen\n\nIm Handy verbinden schmale Kupferbahnen die Bauteile auf einer Leiterplatte. Beim Ätzen entfernt eine Lösung mit Eisen-Ionen (Fe³⁺) das Kupfer zwischen den Bahnen. Die Fe³⁺-Ionen nehmen dabei Elektronen vom Kupfer auf. Es entstehen Fe²⁺ und Cu²⁺.\n\nDie Frage dazu: Wie viele Eisen-Ionen braucht man für ein Kupferatom?\n\nDu kennst die Schreibweise mit zwei Teilgleichungen. Beim Ätzen sind es diese:\n\n- Oxidation: Cu → Cu²⁺ + 2 e⁻\n- Reduktion: Fe³⁺ + e⁻ → Fe²⁺\n\nDie Elektronenzahlen passen noch nicht zusammen. Das Kupferatom gibt zwei Elektronen ab, ein Eisen-Ion nimmt aber nur eins auf.\n\n**Wie würdest du vorgehen?** Hast du eine erste Idee, wie du beide Teilgleichungen aufeinander abstimmst und zu einer Gesamtgleichung zusammenfasst? Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+      "expectedStateVersion": "7"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Reduktion mit 2 multiplizieren, damit auch dort 2 Elektronen vorkommen: 2 Fe³⁺ + 2 e⁻ → 2 Fe²⁺. Dann addiere ich beide Teilgleichungen und streiche die Elektronen, also Cu + 2 Fe³⁺ → Cu²⁺ + 2 Fe²⁺, man braucht also 2 Eisen-Ionen pro Kupferatom.",
+   "coach": [
+    "Richtig. Du hast die Reduktion verdoppelt und die Elektronen gestrichen. Daraus folgt: Cu + 2 Fe³⁺ → Cu²⁺ + 2 Fe²⁺. Man braucht also 2 Eisen-Ionen pro Kupferatom.\n\nJetzt kommt eine Aufgabe, die du allein löst. Die Teilgleichungen musst du diesmal selbst aufstellen.\n\nEin Teilchenmodell zeigt, wie gelöstes Chlor mit Eisen-Ionen in Wasser reagiert. Aus Fe²⁺ wird Fe³⁺. Aus einem Chlormolekül Cl₂ entstehen zwei Chlorid-Ionen Cl⁻.\n\n1. Schreibe die Teilgleichungen für Oxidation und Reduktion.\n2. Fasse sie zu einer Redoxgleichung zusammen.\n3. Prüfe die Ladungen auf beiden Seiten.\n4. Im Modell zählst du 18 neu entstandene Fe³⁺-Ionen. Wie viele Chlormoleküle haben in diesem Schritt reagiert? Zeige den Weg über die Elektronen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Teilgleichungen**\n\n- Oxidation: Fe²⁺ → Fe³⁺ + e⁻\n- Reduktion: Cl₂ + 2 e⁻ → 2 Cl⁻\n\n**2. Redoxgleichung**\n\nDie Oxidation muss 2 Elektronen abgeben, weil die Reduktion 2 aufnimmt. Also multipliziere ich die Oxidation mit 2:\n\n2 Fe²⁺ → 2 Fe³⁺ + 2 e⁻\n\nAddieren und die 2 e⁻ streichen:\n\n2 Fe²⁺ + Cl₂ → 2 Fe³⁺ + 2 Cl⁻\n\n**3. Ladungsprüfung**\n\n- Links: 2 · (+2) + 0 = +4\n- Rechts: 2 · (+3) + 2 · (−1) = +6 − 2 = +4\n\nDie Ladungen sind auf beiden Seiten gleich, und die Atome stimmen auch (2 Fe, 2 Cl).\n\n**4. 18 neue Fe³⁺-Ionen**\n\nJedes Fe²⁺ gibt beim Übergang zu Fe³⁺ 1 Elektron ab. Also werden 18 · 1 = 18 Elektronen abgegeben.\n\nEin Cl₂-Molekül nimmt 2 Elektronen auf. Also gilt: 18 e⁻ : 2 e⁻ pro Cl₂ = 9 Cl₂.\n\nKontrolle mit dem Verhältnis aus der Gleichung: 2 Fe³⁺ entstehen pro 1 Cl₂, also 18 : 2 = 9. Es haben 9 Chlormoleküle reagiert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle Aspekte sind gezeigt, ich speichere.",
+    "Das war sauber gelöst, und in deiner Einschätzung wie in meiner ist dieses Lernziel beherrscht und gespeichert.\n\n- **Teilgleichungen:** Du hast Oxidation (Fe²⁺ → Fe³⁺ + e⁻) und Reduktion (Cl₂ + 2 e⁻ → 2 Cl⁻) selbstständig richtig aufgestellt.\n- **Elektronen ausgleichen:** Du hast die Oxidation verdoppelt, die Teilgleichungen addiert und die Elektronen gestrichen. Das ergibt 2 Fe²⁺ + Cl₂ → 2 Fe³⁺ + 2 Cl⁻.\n- **Ladungen prüfen:** Auf beiden Seiten steht +4. Außerdem hast du die Atomzahlen kontrolliert.\n- **Elektronenweg:** 18 Fe³⁺ bedeuten 18 abgegebene Elektronen. Ein Cl₂ nimmt 2 auf, also haben 9 Chlormoleküle reagiert. Dein Verhältnis-Check bestätigt das.\n\nAls Nächstes steht „Redox- und Säure-Base-Reaktionen unterscheiden“ an. Dort vergleichst du Elektronen- und Protonenübertragungen, zum Beispiel bei Magnesium und Kalk in Salzsäure. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei Redoxgleichungen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "22133f29-ef02-4408-8f8d-2bbea3275d91",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Fortschritt ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Redox- und Säure-Base-Reaktionen unterscheiden\n\nStell dir vor, du gibst Zitronensaft auf eine Eierschale. Es sprudelt. Im Fachraum sprudelt es auch an Magnesium und an Kalkstein in verdünnter Salzsäure. Man sieht Blasen, aber die Blasen sagen dir noch nicht, was chemisch passiert. In einem Fall werden **Elektronen** übertragen (Redoxreaktion). Im anderen werden **Protonen** übertragen (Säure-Base-Reaktion).\n\nHier ist deine Aufgabe, **„Zweimal wird das Wasser alkalisch“**:\n\nEine Klasse vergleicht die Reaktionen von Ethylamin und Natrium mit Wasser. In beiden Fällen wird die Lösung alkalisch. Beide Versuche bleiben im Fachraum. Natrium reagiert heftig mit Wasser.\n\n$$\\mathrm{CH_3CH_2NH_2+H_2O\\rightarrow CH_3CH_2NH_3^++OH^-}$$\n$$\\mathrm{2\\,Na+2\\,H_2O\\rightarrow 2\\,Na^++H_2+2\\,OH^-}$$\n\n1. Warum werden beide Lösungen alkalisch?\n2. Ordne jede Reaktion ein (Redox oder Säure-Base). Was gibt Wasser jeweils ab oder nimmt es auf? Nenne dazu den Reaktionspartner.\n3. In beiden Gleichungen steht rechts ein einfach positives Ion. Erkläre an den Formeln, wie es jeweils zu dieser Ladung kommt.\n\nSchreib einfach deine ersten Gedanken auf. Wenn du unsicher bist, erkläre ich dir gern zuerst den Zusammenhang."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine ersten Gedanken:\n\n**1.** Alkalisch heißt, dass in der Lösung mehr OH⁻-Ionen sind als H₃O⁺-Ionen. In beiden Gleichungen entstehen OH⁻-Ionen, deshalb werden beide Lösungen alkalisch.\n\n**2.**\n- Ethylamin: Das ist eine Säure-Base-Reaktion. Wasser gibt ein Proton (H⁺) ab und ist die Säure. Ethylamin nimmt es auf und ist die Base. Aus dem Wasser bleibt OH⁻ übrig.\n- Natrium: Das ist eine Redoxreaktion. Natrium gibt Elektronen ab (Oxidation). Wasser nimmt sie auf (Reduktion), und es entsteht H₂. Der Wasserstoff geht dabei von der Oxidationszahl +I zu 0. Die OH⁻-Ionen bleiben übrig.\n\n**3.**\n- CH₃CH₂NH₃⁺: Aus CH₃CH₂NH₂ wird CH₃CH₂NH₃⁺, also kommt ein H⁺ dazu. Das Proton ist positiv geladen, und das Elektronenpaar am Stickstoff bindet es. Deshalb ist das Ion einfach positiv.\n- Na⁺: Na → Na⁺ + e⁻. Das Natriumatom gibt sein einziges Außenelektron ab. Dann hat es ein Elektron weniger als Protonen und ist einfach positiv.\n\nDas Entscheidende ist also: Bei Ethylamin wandert ein Proton, bei Natrium wandert ein Elektron. Stimmt das so?",
+   "coach": [
+    "Ja, das stimmt so. Dieses Lernziel ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Alkalische Wirkung:** Du hast beide Fälle über die entstehenden OH⁻-Ionen erklärt.\n- **Ethylamin:** Du hast es als Säure-Base-Reaktion eingeordnet. Wasser gibt ein Proton ab (Säure), Ethylamin nimmt es auf (Base). Die positive Ladung des CH₃CH₂NH₃⁺ führst du auf dieses aufgenommene Proton zurück.\n- **Natrium:** Du hast es als Redoxreaktion eingeordnet. Natrium gibt Elektronen ab (Oxidation), Wasser nimmt sie auf (Reduktion), und der Wasserstoff geht von +I zu 0. Das Na⁺ entsteht, weil das Außenelektron abgegeben wird.\n- **Kernaussage:** Bei Ethylamin wandert ein Proton, bei Natrium ein Elektron. Das hast du richtig erkannt.\n\nAls Nächstes kommt „Die Lücke im Laborheft“. Das ist eine Prüfung, bei der du alle Teilaufgaben allein bearbeitest und einmal abgibst. Ist es für dich okay, damit weiterzumachen? Oder möchtest du vorher noch etwas zu Redox und Säure-Base fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f30d81c-8a26-5675-8c0a-1cb82e96d3ba",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Laborheft\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keine Teilaufgabe und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Antworten kannst du schreiben oder sprechen.\n\n---\n\n**Aufgabe**\n\nIn einem erfundenen Laborheft fehlt die Ladung eines Metall-Ions. Der Buchstabe M steht für das unbekannte Metall. Du wertest nur den Bericht aus.\n\n**A · Die Gasprobe.** In einer sauren Lösung reagieren Metallatome mit Oxonium-Ionen. Es entstehen nur gleich geladene Metall-Ionen, Wasserstoff und Wasser. Wenn im Modell acht Metallatome reagieren, entstehen zwölf Wasserstoffmoleküle. Es läuft keine weitere Reaktion ab.\n\n1. Welche Ladung trägt ein Metall-Ion? Leite sie aus der Gasbildung her. Zeige dabei, wie viele Elektronen für die zwölf Moleküle nötig sind.\n2. Schreibe beide Teilgleichungen auf. Gehe bei der Bildung von Wasserstoff von Oxonium-Ionen aus. Beschrifte sie mit Oxidation und Reduktion.\n3. Setze die Teilgleichungen zur Gesamtgleichung mit den kleinsten ganzen Zahlen zusammen. Zeige den Elektronenausgleich und prüfe die Gesamtladung auf jeder Seite.\n\n**B · Die zweite Seite.** In einer anderen Probe reagiert Zinkoxid mit einer sauren Lösung. Im festen Zinkoxid liegen bereits Zink-Ionen, Zn²⁺, und Oxid-Ionen, O²⁻, vor.\n\n$$\\mathrm{ZnO+2\\,H_3O^+\\rightarrow Zn^{2+}+3\\,H_2O}$$\n\nAm Rand liest du die Notiz: „In beiden Lösungen findet man nachher positive Metall-Ionen. Also wurden in beiden Reaktionen Elektronen abgegeben.“\n\n4. Was stimmt an der Notiz?\n5. Was nehmen die Oxonium-Ionen in jeder Probe auf oder was geben sie ab? Nenne den jeweiligen Partner und ordne damit beide Reaktionen ein.\n6. Erkläre auch, woher die drei Wassermoleküle in der zweiten Probe kommen.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Die Gasprobe**\n\n**1. Ladung des Metall-Ions**\n- Ein H₂-Molekül braucht 2 Elektronen. Zwölf Moleküle brauchen 12 · 2 = 24 Elektronen.\n- Diese 24 Elektronen kommen von den 8 Metallatomen. Pro Atom sind das 24 : 8 = 3 Elektronen.\n- Jedes Metallatom gibt also 3 Elektronen ab. Das Metall-Ion ist **M³⁺**.\n\n**2. Teilgleichungen**\n- Oxidation: M → M³⁺ + 3 e⁻\n- Reduktion: 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O\n\n**3. Gesamtgleichung**\n- Das kleinste gemeinsame Vielfache von 3 und 2 Elektronen ist 6.\n- Die Oxidation nehme ich mal 2: 2 M → 2 M³⁺ + 6 e⁻\n- Die Reduktion nehme ich mal 3: 6 H₃O⁺ + 6 e⁻ → 3 H₂ + 6 H₂O\n- Addiert, die 6 e⁻ fallen weg:\n\n**2 M + 6 H₃O⁺ → 2 M³⁺ + 3 H₂ + 6 H₂O**\n\n- Ladung links: 6 · (+1) = +6. Ladung rechts: 2 · (+3) = +6. Das passt.\n- Kontrolle mit 8 Atomen: Das ist mal 4, also 8 M + 24 H₃O⁺ → 8 M³⁺ + 12 H₂ + 24 H₂O. Es entstehen 12 H₂, das passt zur Aufgabe.\n\n**Teil B: Die zweite Seite**\n\n**4. Notiz**\n- Richtig ist, dass nachher positive Metall-Ionen in der Lösung sind.\n- Der Schluss „also wurden Elektronen abgegeben“ ist falsch. Im festen ZnO liegen schon Zn²⁺-Ionen vor.\n- Die Ladung von Zink ändert sich nicht (+II bleibt +II), es werden keine Elektronen übertragen. Die Zn²⁺-Ionen gehen nur in Lösung.\n- Nur in Probe A entstehen die Ionen durch Elektronenabgabe, denn dort wird M zu M³⁺ oxidiert.\n\n**5. Rolle der Oxonium-Ionen**\n- **Probe A:** Die Oxonium-Ionen **nehmen Elektronen auf**. Der Partner ist das Metall M, das die Elektronen abgibt. Wasserstoff geht von +I nach 0. Das ist eine **Redoxreaktion**.\n- **Probe B:** Die Oxonium-Ionen **geben Protonen ab**. Der Partner ist das Oxid-Ion O²⁻, das die Protonen aufnimmt. Die Oxidationszahlen ändern sich nicht. Das ist eine **Säure-Base-Reaktion**. H₃O⁺ ist die Säure und O²⁻ die Base.\n\n**6. Die drei Wassermoleküle**\n- Jedes der 2 H₃O⁺ gibt ein Proton ab und wird dabei zu einem H₂O. Das ergibt 2 H₂O.\n- Das O²⁻ aus dem ZnO nimmt diese 2 Protonen auf und wird zu einem H₂O. Das ergibt 1 H₂O.\n- Zusammen sind das 2 + 1 = **3 H₂O**.\n- Kontrolle: O²⁻ + 2 H₃O⁺ → 3 H₂O. Die Ladung ist links 0 (−2 + 2) und rechts 0.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Bewertung**\n- **A1 (3 von 3):** Du hast die 24 Elektronen für die zwölf H₂-Moleküle berechnet. Daraus hast du 24 : 8 = 3 Elektronen pro Atom abgeleitet, also M³⁺.\n- **A2 (3 von 3):** Deine beiden Teilgleichungen sind in Atomen und Ladungen ausgeglichen und richtig als Oxidation und Reduktion beschriftet.\n- **A3 (3 von 3):** Du hast den Elektronenausgleich über 6 e⁻ gemacht (2 M, 3 Reduktionen). Die Gesamtgleichung steht mit den kleinsten ganzen Zahlen da. Die Ladungsprüfung (+6 auf beiden Seiten) und die Kontrolle mit 8 Atomen waren sauber.\n- **B (3 von 3):**\n  - Du hast richtig bestätigt, dass in beiden Lösungen positive Metall-Ionen vorliegen.\n  - Du hast den Fehlschluss der Notiz erkannt: Zn²⁺ liegt im festen ZnO schon vor, es werden keine Elektronen übertragen.\n  - Du hast beide Reaktionen eingeordnet. In Probe A nehmen die Oxonium-Ionen Elektronen vom Metall auf (Redox), in Probe B geben sie Protonen an das Oxid-Ion ab (Säure-Base).\n  - Die drei Wassermoleküle hast du richtig erklärt: 2 aus den H₃O⁺ und 1 aus O²⁻ plus 2 Protonen.\n\nDein Weg stimmt mit der Musterlösung überein. Das Entscheidende hast du selbst formuliert: Gelöste positive Ionen sagen nichts über die Reaktionsart. Man muss fragen, ob Elektronen oder Protonen wandern.\n\nIm Moment ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du dazu etwas an der Aufgabe besprechen? Oder soll ich schauen, wie es weitergeht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7745a2cf-8077-5ef6-b2e1-27f10bdc81c4",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich habe dazu keine offene Frage. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Schau bitte, wie es weitergeht.",
+   "coach": [
+    "Das Thema „Elektronen oder Protonen?“ hast du vollständig abgeschlossen. Alle 3 Lernziele sind gemeistert. Im Moment ist kein weiteres Lernziel direkt zum Start freigegeben, und auch keine Prüfung.\n\nIch kann dir stattdessen einen Lernbereich als Schwerpunkt anbieten:\n\n- **Klasse 10**\n- **Sekundarstufe I**\n- **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium)\n\nWenn du einen davon wählst, setze ich ihn als Fokus und schaue, welche Lernziele sich dann zum Weiterlernen öffnen. Welchen möchtest du? Ich würde mit **Klasse 10** anfangen, weil dort dein gerade abgeschlossenes Thema liegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 10**, so wie du es empfiehlst. Dort liegt auch das Thema, das ich gerade abgeschlossen habe. Bitte setze es als Fokus und schau, welche Lernziele sich dann öffnen.",
+   "coach": [
+    "Klasse 10 ist jetzt dein Fokus. Bevor es mit dem nächsten Lernziel weitergeht, ist in dieser Einheit **1 Lernkarte fällig**. Du kannst sie jetzt im Kartenfenster durchgehen.\n\nSag mir Bescheid, wenn du fertig bist. Danach geht es mit dem nächsten Lernziel weiter: „Elektronenpaarbindung mit Orbitalüberlappung erklären“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e74f5301-70d3-5869-bd3d-79a5763a1718"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j10",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.3
+   }
+  }
+ ]
+}

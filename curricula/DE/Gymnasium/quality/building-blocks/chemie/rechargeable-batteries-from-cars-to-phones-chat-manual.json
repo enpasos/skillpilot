@@ -1,0 +1,1256 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "dcded111-e138-5497-afec-fba8a43ec540",
+ "label": "rechargeable-batteries-from-cars-to-phones",
+ "title": "Akkus vom Auto bis zum Handy",
+ "taskId": "d4e35793-9293-56d0-a52e-937d04957e3e",
+ "contentSha256": "sha256:7b9c4593f35da97809f51cb91aa2cc5aa3aeb9857dea29fe0b6f3ee6258b1630",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:23af2f7b25393b44bd951617d4450da957a1ff6f65d526fd3f31bf76581a148b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-5f21f4fd",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "rechargeable-batteries-from-cars-to-phones"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w2-rechargeable-batteries-from-cars-to-phones/manual/walk-manual-transcript-14.json",
+   "finalSha256": "sha256:5744c21c2e39164c64f662aaa256e5a8e6f91ef7dc3fe667ca166bd0bec75b12",
+   "sha256": "sha256:5f5282287b5aac1b0d438ab03250a2fc935f074b2994a88a453afbe903aa6c9d",
+   "bytes": 65655,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 32,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "16b24dc5-0e48-5e3b-8307-01289db8d1a9",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d4e35793-9293-56d0-a52e-937d04957e3e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4f2e1ffcda980591b8cae8b3749fa11236b6fe0363cef0256fb54099a39298ba",
+    "rubricRevision": "sha256:297070afbc1f7b2edeeec93de69b9171640dbbe0c05babeef81136c05bf8f054",
+    "fingerprint": "sha256:3911b649054cb7772109b6f57451b129d4bad0b03744e243ec1adc048439f391",
+    "passedAt": "2026-12-24T19:47:48.644890Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4f2e1ffcda980591b8cae8b3749fa11236b6fe0363cef0256fb54099a39298ba",
+    "rubricRevision": "sha256:297070afbc1f7b2edeeec93de69b9171640dbbe0c05babeef81136c05bf8f054",
+    "fingerprint": "sha256:3911b649054cb7772109b6f57451b129d4bad0b03744e243ec1adc048439f391",
+    "passedAt": "2026-12-24T19:47:48.644890Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+   "toTitle": "Brennstoffzellen verstehen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "16b24dc5-0e48-5e3b-8307-01289db8d1a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "d4e35793-9293-56d0-a52e-937d04957e3e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:43:25.280Z",
+   "endedAt": "2026-12-24T19:44:31.402Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:44:32.186Z",
+   "endedAt": "2026-12-24T19:48:42.232Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "27e4fe9b-4796-579b-8f7d-06c65fb600c0": "Blei-Akkumulator beschreiben",
+  "6b82f80e-f493-5e6b-9709-2d4eca98c137": "Lithium-Ionen-Akkumulator einordnen",
+  "16b24dc5-0e48-5e3b-8307-01289db8d1a9": "Sekundärzellen quellenkritisch bewerten",
+  "d4e35793-9293-56d0-a52e-937d04957e3e": "Wenn die Kulissen fahren",
+  "b759d50d-0e82-5b10-89a2-fe5271106e50": "Brennstoffzellen verstehen",
+  "4445e662-063c-5a77-a66c-58d8cd3e4f74": "Nachtlicht aus Eisen"
+ },
+ "cost": {
+  "coachUsd": 1.0968,
+  "learnerUsd": 0.5541,
+  "totalUsd": 1.6509
+ },
+ "startedAt": "2026-12-24T19:43:25.280Z",
+ "finishedAt": "2026-12-24T19:48:42.232Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! In deinem Chemie-Grundkurs (Sekundarstufe II) geht es als Nächstes um Akkus. Du kannst mit einem dieser Ziele weitermachen:\n\n1. **Blei-Akkumulator beschreiben:** Du deutest die elektrochemischen Prozesse im Blei-Akku qualitativ. Außerdem benennst du Chancen und Grenzen als Energiespeicher.\n2. **Lithium-Ionen-Akkumulator einordnen:** Du erläuterst Aufbau und Funktionsweise eines Lithium-Ionen-Akkus in vereinfachter Form und nennst Nutzungsmöglichkeiten.\n3. **Sekundärzellen quellenkritisch bewerten:** Du beurteilst anhand selbst recherchierter Quellen, wie gut sich eine alltagsrelevante Sekundärzelle für einen Einsatz eignet. Dazu erklärst du Bauprinzip, Funktionsweise und Energiebilanz. Du prüfst außerdem, wie vertrauenswürdig die Quellen sind, und kennzeichnest Zitate. Dieses Ziel ist das umfangreichste.\n\nWelches möchtest du angehen? Wenn du unsicher bist, passt der Blei-Akku gut als Einstieg."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "27e4fe9b-4796-579b-8f7d-06c65fb600c0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Render required next.",
+    "Dein aktives Lernziel: Blei-Akkumulator beschreiben\n\nStell dir vor, du drehst den Zündschlüssel. Der Anlasser zieht ein paar Sekunden lang mehrere hundert Ampere aus der Starterbatterie. Danach lädt das Auto sie wieder auf. Was ändert sich dabei an den Platten und in der Säure dazwischen?\n\n**Kurz zum Aufbau.** Eine Zelle hat am Minuspol Blei und am Pluspol Bleidioxid (PbO₂). Dazwischen ist verdünnte Schwefelsäure (H₂SO₄). Sechs Zellen in Reihe ergeben 6 · 2,0 V = 12 V.\n\n**Beim Entladen (Starten):**\n- Minuspol: Pb → Pb²⁺ + 2 e⁻\n- Pluspol: PbO₂ + 4 H⁺ + 2 e⁻ → Pb²⁺ + 2 H₂O\n- An beiden Platten bindet sich Pb²⁺ mit Sulfat zu festem Bleisulfat (PbSO₄).\n- Gesamt: Pb + PbO₂ + 2 H₂SO₄ → 2 PbSO₄ + 2 H₂O\n\nDie Säure wird also verbraucht, und es entsteht Wasser. Dadurch sinkt ihre Dichte, etwa von 1,28 auf 1,10 g/cm³. Beim Laden erzwingt die Lichtmaschine die Umkehr. Aus Bleisulfat wird wieder Blei und Bleidioxid, und die Säuredichte steigt.\n\n**Chancen und Grenzen:** Der Akku liefert kurzzeitig sehr hohe Ströme und ist preiswert. Das Blei lässt sich gut recyceln. Dafür ist er schwer. Bleibt er lange entladen, wachsen große Bleisulfatkristalle, die sich beim Laden kaum zurückverwandeln.\n\n**Deine Aufgabe: „Licht im Treppenhaus“**\nBei Stromausfall versorgt ein Blei-Akku die feste Notbeleuchtung. In einer seiner Zellen entstehen dabei laut Modell 10,8 g Wasser. Ein Mol Wasser wiegt 18 g. Nebenreaktionen kannst du vernachlässigen.\n\n1. Was geschieht an jeder Platte, solange das Licht aus dem Akku versorgt wird? Wer gibt Elektronen ab und wer nimmt sie auf? Wie ändert sich die Säuredichte bei gleicher Temperatur?\n2. Wie viele Mol Wasser sind entstanden? Wie viele Mol Bleisulfat müssen sich dann auf jeder Platte gebildet haben? Erkläre, was beim Wiederaufladen damit geschieht.\n3. Der Hausmeister möchte den leeren Akku erst vor dem nächsten angekündigten Stromausfall laden. Beurteile den Vorschlag chemisch. Welche Rolle spielen Preis und Masse bei der Wahl eines Akkus für diesen festen Einbauort?\n\nVersuch es gern in eigenen Worten. Wenn du bei einem Teil hängst, sag Bescheid, dann gehen wir ihn gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b82f80e-f493-5e6b-9709-2d4eca98c137"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorgänge an den Platten (Entladen)**\n- Minuspol (Blei): Pb → Pb²⁺ + 2 e⁻. Das Blei gibt Elektronen ab (Oxidation). Das Pb²⁺ bildet mit Sulfat festes PbSO₄.\n- Pluspol (Bleidioxid): PbO₂ + 4 H⁺ + 2 e⁻ → Pb²⁺ + 2 H₂O. Das Bleidioxid nimmt Elektronen auf (Reduktion). Auch hier entsteht PbSO₄.\n- Die Elektronen fließen außen vom Minuspol über die Lampe zum Pluspol.\n- Die Schwefelsäure wird verbraucht und Wasser entsteht. Die Säure wird verdünnter, also sinkt die Dichte (z. B. von 1,28 in Richtung 1,10 g/cm³).\n\n**2. Stoffmengen**\n- n(H₂O) = m / M = 10,8 g / 18 g/mol = 0,6 mol\n- Gesamtgleichung: Pb + PbO₂ + 2 H₂SO₄ → 2 PbSO₄ + 2 H₂O. Auf 2 mol H₂O kommen 2 mol PbSO₄, also Verhältnis 1:1. Es sind also 0,6 mol PbSO₄ insgesamt entstanden.\n- Dieses Bleisulfat verteilt sich auf beide Platten. Pro Formelumsatz entsteht an jeder Platte 1 mol PbSO₄, also je 0,3 mol auf jeder Platte (zusammen 0,6 mol).\n- Probe: 0,3 + 0,3 = 0,6 mol, passt zu 0,6 mol Wasser.\n- Beim Laden wird die Reaktion umgekehrt: Das PbSO₄ wird am Minuspol wieder zu Pb und am Pluspol wieder zu PbO₂ umgewandelt. Dabei entsteht wieder Schwefelsäure, und die Säuredichte steigt wieder.\n\n**3. Vorschlag des Hausmeisters**\nChemisch ist das ungünstig. Bleibt der Akku lange leer, wachsen aus dem feinen Bleisulfat große Kristalle. Diese lassen sich beim Laden kaum noch zurückverwandeln. Die Kapazität sinkt dann dauerhaft, und im Notfall könnte der Akku zu wenig Strom liefern. Besser ist es, ihn direkt nach der Entladung wieder zu laden und voll zu halten.\n\nPreis und Masse: Bei einem festen Einbauort im Treppenhaus spielt die hohe Masse des Blei-Akkus kaum eine Rolle, weil er nicht bewegt werden muss. Der niedrige Preis und die Fähigkeit, kurzzeitig hohe Ströme zu liefern, sind dagegen Vorteile. Daher passt ein Blei-Akku gut für diese Anwendung.",
+   "coach": [
+    "Sehr gut gemacht! Nach meiner Einschätzung beherrschst du das Ziel **Blei-Akkumulator beschreiben**. Es ist gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Elektronenübergänge:** Du hast Oxidation am Blei und Reduktion am Bleidioxid sauber getrennt. Du hast auch den äußeren Elektronenfluss durch die Lampe beschrieben. Die Säure wird verbraucht, Wasser entsteht und die Dichte sinkt.\n- **Stoffmengen:** Aus 10,8 g Wasser hast du n = 0,6 mol berechnet. Über das Verhältnis 1:1 zu PbSO₄ kamen 0,6 mol Bleisulfat insgesamt heraus, also je 0,3 mol pro Platte. Deine Probe 0,3 + 0,3 = 0,6 mol war ein guter Abschluss. Die Rückreaktion beim Laden hast du ebenfalls richtig beschrieben, samt steigender Säuredichte.\n- **Bewertung:** Du hast die Kristallbildung bei langer Entladung mit der dauerhaft sinkenden Kapazität verknüpft. Daraus hast du abgeleitet, dass der Akku direkt nach der Entladung wieder geladen werden sollte. Außerdem hast du erkannt, dass am festen Einbauort die Masse kaum zählt, während Preis und hoher Strom Vorteile sind.\n\nAls Nächstes steht **Lithium-Ionen-Akkumulator einordnen** an. Dabei erläuterst du Aufbau und Funktionsweise eines Lithium-Ionen-Akkus und nennst Nutzungsmöglichkeiten. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Blei-Akku fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6b82f80e-f493-5e6b-9709-2d4eca98c137"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lithium-Ionen-Akkumulator einordnen\n\nWarum steckt im Handy Lithium, obwohl ein Blei-Akku ein ganzes Auto starten kann? Das Handy soll viele Stunden laufen, und du trägst es dabei in der Tasche. Es muss also vor allem leicht sein.\n\n**Aufbau einer Zelle (häufiger Typ):**\n- Minuspol: Grafit. Seine Kohlenstoffschichten können Lithium-Ionen zwischen sich einlagern.\n- Pluspol: ein Metalloxid mit Cobalt, das ebenfalls Lithium-Ionen aufnehmen kann.\n- Dazwischen liegt ein Separator, und in seinen Poren leitet ein Elektrolyt die Ionen. Elektronen kommen dort nicht hindurch.\n\n**Entladen (das Handy läuft):**\n- Minuspol: LiC₆ → C₆ + Li⁺ + e⁻\n- Pluspol: CoO₂ + Li⁺ + e⁻ → LiCoO₂\n- Das Ion wandert durch den Elektrolyten und sorgt für den Ladungsausgleich. Das Elektron fließt außen durch das Gerät.\n\n**Laden:** Beide Wege kehren sich um. Es gibt dabei kein Lithiummetall. Die Ionen bleiben beim Einlagern positiv geladen, und das Elektrodenmaterial nimmt die Elektronen auf.\n\n**Warum Lithium?**\n- Für 1 mol Elektronen setzt Blei etwa 104 g um, bei Lithium wechseln nur 6,9 g die Seite.\n- Die Zelle hat mit rund 3,7 V eine höhere Spannung.\n- Beim Vergleich ganzer Akkus liegt Blei bei etwa 30–40 Wh/kg und Lithium-Ionen bei etwa 100–250 Wh/kg. Das erklärt Handy, Laptop, E-Bike, Elektroauto und Akkuwerkzeug.\n\n**Sicherheit:** Öffne oder erhitze Akkus nie und schließe ihre Pole nicht kurz. Aufgeblähte Akkus lädst du nicht mehr. Gib sie direkt beim Personal einer Sammelstelle ab.\n\n**Deine Aufgabe: „Die Kamera über dem Sportplatz“**\nEine kleine Kameradrohne darf einen Akku von höchstens 0,25 kg mitnehmen. Für den Flug braucht sie 38 Wh. Ihr Lithium-Ionen-Akku mit Grafit und Cobaltoxid liefert 160 Wh/kg und schöpft die erlaubte Masse aus.\n\n1. Reicht die Energie? Begründe deine Akkuwahl im Vergleich mit einem gleich schweren Blei-Akku, der 36 Wh/kg liefert.\n2. Beschreibe in einer Zelle die Wege der Lithium-Ionen und der Elektronen beim Fliegen und beim anschließenden Laden. Was geschieht beim Laden an den Elektroden? Gib für das Laden beide vereinfachten Teilgleichungen an.\n3. Beim Lagern ist der Motor abgeklemmt. In einer beschädigten Zelle berühren sich Grafit und Oxid durch einen Riss im Separator. Die übrigen Poren sind noch mit Elektrolyt gefüllt. Kann die Zelle trotzdem Energie verlieren? Begründe mit beiden Wegen.\n\nVersuch es gern in eigenen Worten. Bei einem Teil, der hakt, helfe ich dir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "16b24dc5-0e48-5e3b-8307-01289db8d1a9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Den Blei-Akku hast du heute abgeschlossen. Beim Lithium-Ionen-Akku hast du die Aufgabe „Die Kamera über dem Sportplatz“ noch vor dir. Mach es gut und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lithium-Ionen-Akkumulator einordnen\n\nWillkommen zurück! Warum steckt im Handy Lithium, obwohl ein Blei-Akku ein ganzes Auto starten kann? Das Handy soll viele Stunden laufen und du trägst es in der Tasche. Es kommt auf die **Energie pro Kilogramm** an.\n\n**Kurz zum Aufbau:**\n- **Minuspol:** Grafit. Seine Kohlenstoffschichten können Li⁺-Ionen einlagern.\n- **Pluspol:** Metalloxid mit Cobalt. Es kann ebenfalls Li⁺ aufnehmen.\n- **Separator und Elektrolyt:** Die Ionen wandern durch die Poren. Elektronen kommen dort nicht durch.\n- **Beim Entladen (Gerät läuft):** Am Minuspol gilt LiC₆ → C₆ + Li⁺ + e⁻. Das Elektron fließt außen durch das Gerät. Das Ion wandert durch den Elektrolyten.\n- **Beim Laden:** Beide Wege kehren sich um.\n\n**Aufgabe: Die Kamera über dem Sportplatz**\n\nEine kleine Kameradrohne darf einen Akku von höchstens 0,25 kg mitnehmen. Für den Flug braucht sie 38 Wh. Ihr Lithium-Ionen-Akku mit Grafit und Cobaltoxid liefert 160 Wh/kg und schöpft die erlaubte Masse aus.\n\n1. Reicht die Energie? Begründe deine Akkuwahl im Vergleich mit einem gleich schweren Blei-Akku, der 36 Wh/kg liefert.\n2. Beschreibe in einer Zelle die Wege der Lithium-Ionen und der Elektronen beim Fliegen und beim anschließenden Laden. Was geschieht beim Laden an den Elektroden? Gib für das Laden beide vereinfachten Teilgleichungen an.\n3. Beim Lagern ist der Motor abgeklemmt. In einer beschädigten Zelle berühren sich Grafit und Oxid durch einen Riss im Separator. Die übrigen Poren sind noch mit Elektrolyt gefüllt. Kann die Zelle trotzdem Energie verlieren? Begründe mit beiden Wegen.\n\nWenn du magst, fang mit deiner eigenen Idee an. Wenn dir etwas unklar ist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "16b24dc5-0e48-5e3b-8307-01289db8d1a9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nRechnung: 0,25 kg · 160 Wh/kg = 40 Wh. Das ist mehr als die benötigten 38 Wh, also reicht die Energie. Die Reserve beträgt nur 2 Wh, das sind etwa 5 %.\nBlei-Akku bei gleicher Masse: 0,25 kg · 36 Wh/kg = 9 Wh. Das reicht bei weitem nicht. Für 38 Wh bräuchte man 38 : 36 ≈ 1,06 kg, also über das Vierfache der erlaubten Masse. Deshalb nimmt man den Lithium-Ionen-Akku. Er hat pro Kilogramm viel mehr Energie, ungefähr 4,4-mal so viel.\n\n**Zu 2:**\n*Fliegen (Entladen):*\n- Minuspol (Grafit), Oxidation: LiC₆ → C₆ + Li⁺ + e⁻\n- Die Elektronen fließen außen durch den Motor zum Pluspol.\n- Die Li⁺-Ionen wandern durch den Elektrolyten und die Poren des Separators zum Pluspol.\n- Pluspol (Cobaltoxid), Reduktion: CoO₂ + Li⁺ + e⁻ → LiCoO₂\n\n*Laden:*\nEine äußere Spannung treibt alles rückwärts. Die Elektronen fließen über das Ladegerät vom Pluspol zum Minuspol. Die Li⁺-Ionen wandern durch den Elektrolyten vom Oxid zurück zum Grafit.\n- Minuspol, Reduktion: C₆ + Li⁺ + e⁻ → LiC₆\n- Pluspol, Oxidation: LiCoO₂ → CoO₂ + Li⁺ + e⁻\n\nBeim Laden lagert sich also wieder Lithium in den Grafit ein. Am Oxid wird Lithium abgegeben, und Cobalt wird dabei oxidiert.\n\n**Zu 3:**\nJa, die Zelle kann Energie verlieren. Der Riss ist ein innerer Kurzschluss.\n- Elektronenweg: Er ist durch den Kontakt zwischen Grafit und Oxid geschlossen. Die Elektronen fließen direkt vom Minuspol zum Pluspol, ohne durch einen Motor zu gehen.\n- Ionenweg: Er ist durch die Poren mit Elektrolyt weiter offen. Die Li⁺-Ionen wandern vom Grafit zum Oxid.\n\nDamit sind beide Wege geschlossen, und die Entladereaktion läuft von selbst ab. Die Energie wird nicht als nutzbare Arbeit abgegeben, sondern als Wärme. Die Zelle entlädt sich also im Lager, und sie kann sich dabei gefährlich erhitzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine sehr starke Abgabe. Nach meiner Einschätzung ist **dieses Lernziel** („Lithium-Ionen-Akkumulator einordnen“) damit gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Energiebilanz:** Du hast 0,25 kg · 160 Wh/kg = 40 Wh gerechnet. Das reicht für die benötigten 38 Wh, auch wenn die Reserve nur knapp 5 % beträgt. Der Blei-Akku kommt bei gleicher Masse nur auf 9 Wh. Für 38 Wh bräuchte er etwa 1,06 kg, also mehr als das Vierfache der erlaubten Masse.\n- **Wege und Teilgleichungen:** Du hast die getrennten Wege beim Entladen und beim Laden sauber beschrieben, die Elektronen außen und die Li⁺-Ionen im Elektrolyten. Auch die vier Teilgleichungen mit Oxidation und Reduktion stimmen.\n- **Innerer Kurzschluss:** Du hast erkannt, dass der Riss den Elektronenweg direkt schließt und die Poren mit Elektrolyt den Ionenweg offen halten. Deshalb läuft die Entladung von selbst ab. Die Energie wird als Wärme frei, und das ist gefährlich.\n\nAls Nächstes steht das Ziel **„Sekundärzellen quellenkritisch bewerten“** an. Dabei beurteilst du anhand selbst recherchierter Quellen, wie gut sich eine Sekundärzelle für einen Einsatz eignet. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6b82f80e-f493-5e6b-9709-2d4eca98c137",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "16b24dc5-0e48-5e3b-8307-01289db8d1a9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sekundärzellen quellenkritisch bewerten\n\n„Hält eine ganze Woche“, verspricht ein Prospekt für eine Fahrradlampe. Du fährst jeden Abend eine Stunde auf der hellsten Stufe. Reicht eine Ladung wirklich? Dabei hilft dir ein Beispiel aus erfundenen Quellen:\n\n- **Datenblatt des Herstellers:** Beim Laden zwingt das Ladegerät die Li-Ionen zurück in den Grafit, und elektrische Energie wird chemisch gespeichert. Beim Leuchten laufen die Reaktionen freiwillig zurück. Ein Teil der Energie geht als Wärme verloren.\n- **Prüfbericht eines Fahrradclubs:** Das Laden brauchte 15 Wh aus der Steckdose. Der Akku gab 12 Wh an die Lampe ab. Auf der hellsten Stufe nimmt die Lampe 3 Wh pro Stunde auf. Das reicht für 4 Fahrten. Auf der schwachen Stufe sind es 1 Wh pro Stunde, also 12 Fahrten. Der Prospekt nennt keine Stufe, deshalb ist die Woche für dein Licht nicht gedeckt.\n- **Händlerseite:** Sie wiederholt denselben Satz, mit dem Vermerk „Herstellertext“. Das sind zwei Fundstellen, aber nur ein Urheber.\n- **Quellen notieren:** Halte Urheber, Titel, Datum und Adresse fest. Wörtliche Zitate setzt du in Anführungszeichen. Auch sinngemäße Inhalte brauchen eine Quellenangabe.\n\n**Aufgabe: Fünf Zellen für das Funkgerät**\n\nEin Funkgerät ist für fünf gleiche Nickel-Metallhydrid-Zellen (NiMH) in Reihe ausgelegt. Als Richtwert für die Spannung des ganzen Satzes sind 6 V angegeben. Die Jugendgruppe nutzt das Gerät täglich und kann es abends laden.\n\n1. Suche selbst **zwei echte Quellen verschiedener Urheber** zu NiMH-Akkus. Gib jeweils Verfasser oder Herausgeber, Titel, Datum und Internetadresse an. Fehlt das Datum, nenne das Abrufdatum und vermerke „ohne Datum“. Gib zu jeder Quelle die entscheidende Textstelle oder die Daten mit Fundstelle wieder. Kennzeichne mindestens ein wörtliches Zitat. Deine Belege müssen auch ohne Öffnen der Links verständlich sein.\n2. Erkläre mit den Belegen, woraus die Elektroden und der Elektrolyt bestehen. Erkläre auch, was beim Entladen und beim Laden mit den Stoffen und der Energie geschieht.\n3. Wie gut passen die Zellen zum Funkgerät? Prüfe den Richtwert mit der üblichen Zellspannung.\n4. Beurteile für beide Quellen, wofür du ihnen vertraust und warum. Sag auch, was du für eine Aussage zur täglichen Laufzeit noch wissen müsstest.\n\nLeg gern los. Wenn dir beim Suchen oder bei einem Teil etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "16b24dc5-0e48-5e3b-8307-01289db8d1a9",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16b24dc5-0e48-5e3b-8307-01289db8d1a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16b24dc5-0e48-5e3b-8307-01289db8d1a9",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16b24dc5-0e48-5e3b-8307-01289db8d1a9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Quellen**\n\n**Quelle A**\n- Herausgeber: Wikipedia, Autorenschaft offen\n- Titel: „Nickel–metal hydride battery“\n- Datum: laut Seite zuletzt bearbeitet am 13. Dezember 2026\n- Abruf: 24.12.2026\n- Adresse: https://en.wikipedia.org/wiki/Nickel%E2%80%93metal_hydride_battery\n- Fundstellen: Reaktionsgleichungen, Angaben zur Spannung und Abschnitt Selbstentladung.\n  - Negative Elektrode: „an interstitial metal hydride“ in einer wasserstoffspeichernden Legierung, meist vom Typ AB5. Das ist ein wörtliches Zitat.\n  - Positive Elektrode: Nickeloxidhydroxid NiO(OH) bzw. Ni(OH)₂.\n  - Elektrolyt: alkalisch, meist Kaliumhydroxid.\n  - Negativ: H₂O + M + e⁻ ⇌ OH⁻ + MH. Positiv: Ni(OH)₂ + OH⁻ ⇌ NiO(OH) + H₂O + e⁻. Beim Laden laufen die Reaktionen „left to right“, beim Entladen umgekehrt.\n  - Nennspannung 1,2 V pro Zelle. Beim Entladen liegt sie im Mittel bei etwa 1,25 V. Am Ende sinkt sie auf etwa 1,0–1,1 V.\n  - Selbstentladung: „5–20% on the first day“, danach etwa 0,5–4 % pro Tag. Bei Low-Self-Discharge-Zellen sind es 0,08–2,9 % pro Monat.\n\n**Quelle B**\n- Herausgeber: LUMITOS AG (chemie.de). Einen Autor nennt die Seite nicht.\n- Titel: „Nickel-Metallhydrid-Akkumulator“ (Lexikonartikel)\n- Datum: ohne Datum. Im Text steht nur „Stand 2005“ und „Stand Februar 2007“. Abruf: 24.12.2026.\n- Adresse: https://www.chemie.de/lexikon/Nickel-Metallhydrid-Akku.html\n- Fundstellen: Abschnitte zu Aufbau und Reaktionen.\n  - Negative Elektrode: wasserstoffspeichernde Metalllegierung, z. B. La₀,₈Nd₀,₂Ni₂,₅Co₂,₄Si₀,₁.\n  - Positive Elektrode: „Nickelhydroxid bildet die Katode“. Das ist ein wörtliches Zitat.\n  - Elektrolyt: 20%ige Kalilauge, pH 14.\n  - Entladung: 2 Metall-H + 2 OH⁻ → 2 Metall + 2 H₂O + 2 e⁻ (−0,83 V) und 2 NiOOH + 2 H₂O + 2 e⁻ → 2 Ni(OH)₂ + 2 OH⁻ (+0,49 V). Zusammen ergibt das 1,32 V.\n  - Nennspannung 1,2 V. Leerlaufspannung 1,2 bis 1,5 V.\n\nDie Seite von chemie.de sagt selbst, dass sie auf dem Wikipedia-Artikel beruht. Die beiden Quellen sind deshalb nicht ganz unabhängig. Ich habe auch das Energizer-Handbuch „Nickel Metal Hydride (NiMH) – Handbook and Application Manual“ (PDF, 2020) gefunden. Ich konnte den Text aber nicht lesen, deshalb nutze ich es nicht als Beleg.\n\n**Zu 2: Aufbau und Vorgänge**\n- Aufbau: Der Pluspol besteht aus Nickelhydroxid bzw. Nickeloxidhydroxid. Der Minuspol besteht aus einer Legierung, die Wasserstoff als Metallhydrid speichert. Der Elektrolyt ist Kalilauge.\n- Entladen: Am Minuspol gibt das Metallhydrid Wasserstoff ab. Er reagiert mit OH⁻ zu Wasser, und Elektronen werden frei. Am Pluspol wird NiOOH zu Ni(OH)₂ reduziert. Die Elektronen fließen außen durch das Funkgerät. Die gespeicherte chemische Energie wird zu elektrischer Energie. Ein Teil davon geht als Wärme verloren.\n- Laden: Das Ladegerät erzwingt die Rückreaktion. Ni(OH)₂ wird zu NiOOH oxidiert, und die Legierung nimmt wieder Wasserstoff auf. Elektrische Energie wird dabei chemisch gespeichert. Die Quelle nennt für beide Vorgänge die Reaktionen als Gleichgewichte (⇌).\n\n**Zu 3: Passung zum Funkgerät**\n- Rechnung: 5 · 1,2 V = 6,0 V. Das passt genau zum Richtwert von 6 V.\n- Mit 1,25 V pro Zelle sind es 6,25 V. Frisch geladen sind es mit etwa 1,4 V bis zu 7 V. Bei 1,0 V pro Zelle bleiben am Ende 5 V.\n- Das Gerät muss also mit etwa 5 bis 7 V zurechtkommen. Das ist bei einem Richtwert üblich.\n- Das tägliche Laden am Abend passt gut, weil man NiMH-Zellen wiederaufladen kann. Die Selbstentladung stört bei täglichem Gebrauch kaum. Bei Zellen, die lange liegen, wäre sie ein Nachteil.\n\n**Zu 4: Beurteilung der Quellen**\n- Quelle A (Wikipedia): Ich vertraue ihr bei Aufbau, Reaktionen und typischen Spannungen, weil die Zahlen konkret sind. Bei Selbstentladung gibt sie große Spannen an. Autoren und Belege sind nicht auf einen Blick erkennbar, deshalb sollte man wichtige Werte gegenprüfen.\n- Quelle B (chemie.de): Ich vertraue ihr bei den Grundlagen wie Elektroden, KOH und Nennspannung. Das Datum fehlt, und die Angaben stammen von 2005 bis 2007. Für aktuelle Zellen ist sie deshalb weniger geeignet. Außerdem beruht sie auf Quelle A. Zusammen ergeben beide Seiten also nur eine Bestätigung der Grundlagen.\n- Für die tägliche Laufzeit müsste ich noch wissen:\n  - die Kapazität der Zellen in Ah oder Wh,\n  - die Leistungsaufnahme des Funkgeräts beim Senden und beim Empfangen,\n  - das Verhältnis von Sendezeit zu Empfangszeit am Tag,\n  - die Selbstentladung der konkreten Zellen,\n  - den Alterungszustand der Zellen.\n\nMit diesen Angaben könnte ich rechnen: Laufzeit = Energie der Zellen : Leistung. Die Energie ist 6 V · Kapazität. Ein Prüfbericht mit Messungen wäre dafür besser als ein allgemeiner Lexikonartikel.\n\nDas ist meine vollständige Abgabe.\n\nSources:\n- [Wikipedia: Nickel–metal hydride battery](https://en.wikipedia.org/wiki/Nickel%E2%80%93metal_hydride_battery)\n- [chemie.de: Nickel-Metallhydrid-Akkumulator](https://www.chemie.de/lexikon/Nickel-Metallhydrid-Akku.html)",
+   "coach": [
+    "Nach meiner Einschätzung ist **dieses Lernziel** („Sekundärzellen quellenkritisch bewerten“) gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Quellenarbeit:** Du hast zwei echte Quellen vollständig angegeben, mit Herausgeber, Titel, Datum bzw. Abrufdatum und Adresse. Die Fundstellen hast du so wiedergegeben, dass man sie ohne die Links versteht. Zitate hast du gekennzeichnet. Du hast auch bemerkt, dass chemie.de auf Wikipedia beruht, die beiden Quellen also nicht unabhängig sind. Das Energizer-Handbuch hast du nicht benutzt, weil du es nicht lesen konntest. Das ist sauber.\n- **Chemie:** Du hast Elektroden und Elektrolyt mit den Stoff- und Energieänderungen beim Entladen und Laden verknüpft, mit passenden Teilgleichungen.\n- **Eignung:** 5 · 1,2 V = 6 V passt zum Richtwert. Du hast auch den Spannungsbereich von etwa 5 bis 7 V berücksichtigt. Für die Laufzeit hast du die fehlenden Angaben benannt, nämlich Kapazität, Leistungsaufnahme, Sende- und Empfangsanteil, Selbstentladung und Alterung.\n\nAls Nächstes steht **„Wenn die Kulissen fahren“** an. Das ist eine **Prüfung**. Sie läuft wie eine schriftliche Arbeit ab: Du bekommst alle Teile auf einmal und gibst einmal ab, ohne Hinweise zwischendurch. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16b24dc5-0e48-5e3b-8307-01289db8d1a9",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16b24dc5-0e48-5e3b-8307-01289db8d1a9",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d4e35793-9293-56d0-a52e-937d04957e3e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Nickel-Metallhydrid-Akku Aufbau Elektroden Elektrolyt Kaliumhydroxid Zellspannung 1,2 V",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "NiMH battery handbook nominal voltage 1.2 V electrode electrolyte charge discharge",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://data.energizer.com/wp-content/uploads/2020/11/nimhhandbook_ver2-2.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.chemie.de/lexikon/Nickel-Metallhydrid-Akku.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.conrad.com/en/guides/industry/rechargeable-battery-technologies/nimh-technology.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://en.wikipedia.org/wiki/Nickel%E2%80%93metal_hydride_battery",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 52.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wenn die Kulissen fahren\n\nDas ist eine **Prüfung** (maximal 20 Punkte). Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder mit dir besprechen und gebe auch keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird dann so bewertet, wie es ist.\n\n---\n\nIm Schultheater fahren die Kulissen auf Wagen mit Elektromotor. Für eine Ausstellung über die Antriebe bekommst du folgende erfundene Unterlagen.\n\n## A · Hinter der Bühne\n\nEine Modellrechnung für einen Blei-Gel-Akku zeigt nur die Massen der festen Stoffe an den Platten. Die Säure ist hier als Gel gebunden. Es gelten dieselben Reaktionen wie bei flüssiger Säure. An Platte X nimmt die Masse um 32 g ab, an Y um 48 g. An beiden Platten reagieren gleich viele Bleiatome. Je Mol Bleiatome wiegt metallisches Blei 207 g, Bleidioxid 239 g und Bleisulfat 303 g. Andere Stoffe ändern die Plattenmassen nicht.\n\nWurde der Akku geladen oder entladen? Leite aus beiden Massenänderungen ab, welcher Stoff an X und welcher an Y entstand. Begründe auch, wie viele Elektronen jedes beteiligte Bleiatom dabei abgab oder aufnahm. Wie viele Mol Blei wurden je Platte umgesetzt?\n\nBeim Bremsen kann der Motor wie ein Ladegerät arbeiten. Ein weiterer Wagen hat einen Lithium-Ionen-Akku mit Grafit und einer Eisenverbindung. Beim Bremsen wird aus LiFePO₄ stellenweise FePO₄. Erkläre an diesem Beispiel, wie die Zelle Bremsenergie speichert. Verfolge ein Lithium-Ion und das zugehörige Elektron bis zur anderen Elektrode. Wie hält die Trennschicht die Wege getrennt? In welcher Form liegt das Lithium danach im Grafit vor? Gib auch die Teilgleichung an der Eisenverbindung an.\n\nBeide Akkus passen elektrisch. Der Blei-Gel-Akku kostet 180 EUR, wiegt 17 kg und liefert 510 Wh nutzbare Energie. Der Lithium-Ionen-Akku kostet 390 EUR, wiegt 4 kg und liefert 460 Wh nutzbare Energie. Jeder Wagen braucht für eine Vorstellung ohne Nachladen 425 Wh. Beim großen Wagen sind noch 19 kg frei, beim kleinen 7 kg. Welchen Akku empfiehlst du für welchen Wagen, wenn das Theater beim Kauf jeweils so wenig wie möglich ausgeben will? Wäge Preis, Masse und nutzbare Energie beider Akkus gegeneinander ab. Nenne für jede Wahl auch die Energiereserve. Nenne außerdem zwei Anwendungen von Lithium-Ionen-Akkus außerhalb des Theaters.\n\n## B · Nach der Vorstellung\n\nBei zwei anderen Wagen misst das Bühnenteam die Energie beim Fahren und beim anschließenden Laden. Am Ende ist jeder Akku wieder im Anfangszustand. Beide geben beim Fahren je 340 Wh ab. Zum Wiederaufladen zieht der eine 400 Wh aus dem Netz, der andere 375 Wh.\n\nJule meint: „Der erste zieht mehr aus der Steckdose. Also hat sein Akku beim Fahren mehr elektrische Energie abgegeben.“\n\nPrüfe beide Sätze, indem du für jeden Wagen die zugeführte mit der abgegebenen Energie vergleichst. Wo kann der Unterschied geblieben sein?\n\n## C · Für die Ausstellung\n\nWie gut ist belegt, dass der Lithium-Ionen-Akku aus Teil A auch nach 850 vollständigen Lade- und Entladezyklen noch für eine Vorstellung reicht? Prüfe diese drei erfundenen Quellen zu dem Modell. Suche außerdem selbst eine echte Quelle dazu, wie viele Zyklen Akkus mit Lithiumeisenphosphat und Grafit durchhalten. Gib Urheber oder Herausgeber, Titel, Datum (sonst Abrufdatum und „ohne Datum“), Internetadresse und Fundstelle an.\n\n- **K**, Verkaufsblatt des Anbieters, Mai 2025. „Auch nach tausend Abenden fährt die Kulisse noch.“\n- **L**, Theaterblog, Juni 2025. „Wir wollten wissen, wie oft man nachladen muss. Bei unseren tausend kurzen Probenfahrten haben wir den Akku jeweils nur ein Stück entladen und gleich wieder aufgeladen.“\n- **M**, Prüfheft der Theaterwerkstatt, April 2026. „Wir haben drei neue Akkus dieses Modells auf dem Prüfstand genau wie bei einer Vorstellung belastet. Nach 850 vollständigen Lade- und Entladezyklen lieferten sie noch 431 Wh, 418 Wh und 436 Wh.“\n\nSchreib eine kurze Antwort für die Ausstellung. Beurteile alle vier Quellen nach Urheberschaft, Absicht und Aussagekraft für diese Frage. Gib die entscheidende Stelle deiner eigenen Quelle als wörtliches Zitat in Anführungszeichen wieder. Sag auch, wie die Zahl der geprüften Akkus dein Urteil einschränkt.\n\n---\n\nMaximal erreichbar sind 20 Punkte. Gib deine Lösung gesammelt ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4e35793-9293-56d0-a52e-937d04957e3e",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4e35793-9293-56d0-a52e-937d04957e3e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4e35793-9293-56d0-a52e-937d04957e3e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Wenn die Kulissen fahren, meine Abgabe**\n\n**Teil A**\n\n**Blei-Gel-Akku**\n- Beim Entladen wird aus Pb zu PbSO₄ (+96 g/mol) und aus PbO₂ zu PbSO₄ (+64 g/mol). Beide Platten würden also schwerer. Hier werden beide leichter, also wurde der Akku **geladen**.\n- Beim Laden gilt: PbSO₄ → Pb ergibt −96 g/mol, PbSO₄ → PbO₂ ergibt −64 g/mol.\n- Ich prüfe beide Zuordnungen mit gleich vielen Bleiatomen n.\n  - Variante 1: X wird PbO₂ und Y wird Pb. Dann gilt 64·n = 32, also n = 0,5 mol. Und 96·n = 48 ergibt ebenfalls n = 0,5 mol. Das passt.\n  - Variante 2: X wird Pb und Y wird PbO₂. Dann wäre n = 32/96 ≈ 0,33 mol bei X und n = 48/64 = 0,75 mol bei Y. Das passt nicht.\n- Also entstand an **X PbO₂** (Pluspol) und an **Y Pb** (Minuspol). An jeder Platte wurden **0,5 mol** Blei umgesetzt.\n- Elektronen: An X geht Pb von +II nach +IV. Jedes Atom **gibt 2 e⁻ ab** (Oxidation). An Y geht Pb von +II nach 0. Jedes Atom **nimmt 2 e⁻ auf** (Reduktion). Es fließen 1 mol e⁻.\n\n**Lithium-Ionen-Akku beim Bremsen**\n- Der Motor arbeitet als Generator und wirkt wie ein Ladegerät. Er erzwingt die Rückreaktion. Elektrische Energie wird chemisch gespeichert.\n- An der Eisenverbindung (Pluspol) gilt: LiFePO₄ → FePO₄ + Li⁺ + e⁻. Eisen wird von +II nach +III oxidiert.\n- Das Elektron fließt außen über den Motor/Generator zum Grafit.\n- Das Li⁺-Ion wandert durch den Elektrolyten und die Poren des Separators zum Grafit.\n- Der Separator ist elektrisch isolierend und für Ionen durchlässig. Die Elektronen können nur außen fließen, die Ionen nur innen. Deshalb bleiben beide Wege getrennt.\n- Am Grafit gilt: C₆ + Li⁺ + e⁻ → LiC₆. Das Lithium liegt eingelagert zwischen den Kohlenstoffschichten vor. Es ist kein metallisches Lithium.\n\n**Empfehlung nach Kosten**\n\n| | Blei-Gel | Li-Ion |\n|---|---|---|\n| Preis | 180 € | 390 € |\n| Masse | 17 kg | 4 kg |\n| nutzbare Energie | 510 Wh | 460 Wh |\n| Reserve (Bedarf 425 Wh) | 85 Wh (20 %) | 35 Wh (etwa 8 %) |\n\n- **Großer Wagen (19 kg frei):** Beide Akkus passen von der Masse her. Beide decken die 425 Wh. Der Blei-Gel-Akku ist 210 € billiger und hat sogar die größere Reserve. Ich empfehle den **Blei-Gel-Akku** mit 85 Wh Reserve.\n- **Kleiner Wagen (7 kg frei):** Der Blei-Gel-Akku wiegt 17 kg und ist zu schwer. Ich empfehle den **Li-Ionen-Akku** für 390 € mit 35 Wh Reserve. Die Reserve ist knapp, aber der Bedarf ist gedeckt.\n- Anwendungen von Li-Ionen-Akkus außerhalb des Theaters: Smartphone/Laptop und Elektroauto/E-Bike.\n\n**Teil B**\n\n- Wagen 1: Zugeführt wurden 400 Wh, abgegeben 340 Wh. Die Differenz ist 60 Wh. Das sind 340/400 = 85 %.\n- Wagen 2: Zugeführt wurden 375 Wh, abgegeben 340 Wh. Die Differenz ist 35 Wh. Das sind 340/375 ≈ 90,7 %.\n- Jules **erster Satz stimmt**: Der erste Wagen zieht mit 400 Wh mehr aus der Steckdose.\n- Jules **zweiter Satz ist falsch**. Beide Akkus haben beim Fahren gleich viel abgegeben, nämlich 340 Wh. Der Unterschied liegt beim Laden.\n- Am Ende ist jeder Akku wieder im Anfangszustand. Die gespeicherte chemische Energie ist also gleich. Die Differenz ist nicht verschwunden. Sie ging als **Wärme** an die Umgebung. Ursachen sind der Innenwiderstand von Akku, Kabel und Ladegerät, Nebenreaktionen und Verluste im Ladegerät. Beim ersten Wagen sind diese Verluste größer.\n\n**Teil C**\n\n**Eigene Quelle (echt, gelesen)**\n- Herausgeber: energypedia (Wiki). Ein Autor ist nicht genannt.\n- Titel: „Lithium iron phosphate battery“\n- Datum: letzte Bearbeitung 31. Juli 2026. Abruf am 24.12.2026.\n- Adresse: https://energypedia.info/wiki/Lithium_iron_phosphate_battery\n- Fundstelle: Abschnitt „Specifications“: „Cycle life generally ranges from around 2,500 to more than 9,000 cycles, depending on operating conditions.“\n- Die Seite nennt Grafit nur als Anodenmaterial. Zur Zyklenzahl macht sie keine Angabe speziell für Grafit.\n- Ich habe auch eine Fachveröffentlichung der TU München zu LiFePO₄/Grafit gefunden. Die Seite ließ sich nicht öffnen (Fehler 403). Deshalb habe ich sie nicht gelesen und nutze sie nicht als Beleg.\n\n**Antwort für die Ausstellung**\nDer Beleg ist nur teilweise gut. Ob der Akku nach 850 vollen Zyklen noch für eine Vorstellung reicht, hängt vom einzelnen Akku ab. Bei den geprüften Akkus gilt: Zwei von drei reichen noch, einer knapp nicht.\n\n- **K (Verkaufsblatt, Mai 2025):** Der Urheber ist der Anbieter. Er will verkaufen. „Tausend Abende“ ist eine Behauptung ohne Messwerte, Methode oder Modellangabe. Der Aussagewert ist sehr gering.\n- **L (Theaterblog, Juni 2025):** Der Urheber ist ein Blog von Praktikern. Er hat kein erkennbares Verkaufsinteresse. Die Fahrten waren aber nur Teilentladungen mit sofortigem Nachladen. Das sind keine vollständigen Zyklen. Außerdem wurde keine Kapazität gemessen. Für 850 volle Zyklen sagt das kaum etwas aus.\n- **M (Prüfheft der Theaterwerkstatt, April 2026):** Das ist die beste Quelle. Die Belastung entsprach einer Vorstellung, es waren volle Zyklen, und es wurden Messwerte genannt. Die Werkstatt hat kein erkennbares Verkaufsinteresse. Die Werte sind 431, 418 und 436 Wh (Mittel etwa 428 Wh). Der Bedarf liegt bei 425 Wh. 431 und 436 Wh reichen. **418 Wh reichen nicht**, es fehlen 7 Wh. Es ist ein Prüfheft der Anwender und kein unabhängiges Labor. Das Heft nennt keine Messmethode, Temperatur oder Ladestrom.\n- **energypedia (eigene Quelle):** Das Wiki hat keinen genannten Autor und bietet keine Einzelbelege für dieses Modell. Es zeigt nur, dass LFP/Grafit-Zellen allgemein sehr viele Zyklen schaffen können (2.500 bis über 9.000, je nach Bedingungen). Das ist ein Hinweis, dass 850 Zyklen für die Zelltechnik nicht ungewöhnlich sind. Es sagt aber nichts über die Restenergie dieses Modells.\n- **Einschränkung durch die Zahl der Akkus:** Drei Akkus sind eine sehr kleine Stichprobe. Man kann die Streuung nicht sicher abschätzen. Schon bei drei Akkus liegt einer unter dem Bedarf. Bei vielen Akkus könnte ein größerer Anteil darunter liegen. Man kann daher nicht sagen, dass jeder Akku dieses Modells nach 850 Zyklen noch reicht.\n\nDas ist meine vollständige Abgabe.\n\nQuellen:\n- [energypedia: Lithium iron phosphate battery](https://energypedia.info/wiki/Lithium_iron_phosphate_battery)",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden** (Bestehensgrenze 17). Nach meiner Einschätzung ist die Prüfung „Wenn die Kulissen fahren“ bestanden und gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Blei-Gel-Akku | 4/4 | Du hast richtig auf Laden geschlossen, weil beide Platten leichter werden. Die Zuordnung X = PbO₂ (−64 g/mol) und Y = Pb (−96 g/mol) hast du über beide Varianten geprüft. Die Elektronenbilanz stimmt mit 2 e⁻ abgegeben und 2 e⁻ aufgenommen, und es wurden je 0,5 mol umgesetzt. |\n| A2 Lithium-Ionen-Akku beim Bremsen | 4/4 | Du hast die getrennten Wege sauber erklärt. Die Ionen laufen durch den Separator, die Elektronen außen. Das Lithium liegt eingelagert vor, nicht als Metall. Die Teilgleichung LiFePO₄ → FePO₄ + Li⁺ + e⁻ stimmt. |\n| A3 Empfehlung | 4/4 | Du empfiehlst Blei-Gel für den großen und Li-Ion für den kleinen Wagen. Das begründest du mit Masse, Preis und Energie. Die Reserven 85 Wh und 35 Wh stimmen, und die zwei Anwendungen sind genannt. |\n| B Jules Schluss | 4/4 | Du hast beide Sätze getrennt geprüft. Der erste stimmt, der zweite nicht, weil beide 340 Wh abgeben. Die Differenz von 60 Wh bzw. 35 Wh ist als Wärme an die Umgebung gegangen. |\n| C Quellen | 4/4 | Du hast K, L und M nach Urheber, Absicht und Aussagekraft beurteilt. Du hast erkannt, dass Teilentladungen keine vollen Zyklen sind. Bei M hast du richtig bemerkt, dass 418 Wh nicht reichen. Dazu kommen eine vollständig belegte eigene Quelle mit wörtlichem Zitat und die Einschränkung durch die kleine Stichprobe. |\n\n**Zur Musterlösung:** In Teil C zitiert die Musterlösung eine Studie mit 124 Zellen, die im Mittel 806 Zyklen bis 80 % Restkapazität erreichten. Deine Quelle (energypedia) ist ein Wiki ohne genannten Autor. Du hast das selbst als Schwäche benannt und sie nur als allgemeinen Hinweis genutzt. Das war richtig. Für eine belastbare Aussage zur Lebensdauer wäre eine Messstudie wie die in der Musterlösung stärker.\n\nDu hast damit alle vier Ziele dieses Abschnitts abgeschlossen. Möchtest du etwas aus der Prüfung oder der Musterlösung besprechen, oder soll ich schauen, was als Nächstes ansteht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d4e35793-9293-56d0-a52e-937d04957e3e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4e35793-9293-56d0-a52e-937d04957e3e",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4e35793-9293-56d0-a52e-937d04957e3e",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Lithium iron phosphate graphite cycle life number of cycles battery",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://portal.fis.tum.de/en/publications/[opaque:c9c1f2d070438fff]/",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://energypedia.info/wiki/Lithium_iron_phosphate_battery",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 52.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die ausführliche Bewertung und die Hinweise zur Musterlösung. Eine Frage habe ich noch: Bei meiner eigenen Quelle in Teil C war die Aussage nur allgemein für LiFePO₄-Zellen. Hätte ich für die volle Punktzahl trotzdem nach einer Messstudie speziell mit Grafit suchen müssen, oder reicht es, die Schwäche wie bei mir offen zu benennen?\n\nDanach möchte ich gern weiterlernen. Ich habe heute noch Zeit und würde mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zu deiner Frage:** Du hättest nicht zwingend eine Messstudie speziell mit Grafit finden müssen. Du hast die volle Punktzahl bekommen, weil der Kern erfüllt war. Der Kern verlangt eine selbst gefundene, vollständig nachgewiesene und wörtlich zitierte Quelle. Du musstest sie außerdem nach Urheber, Absicht und Aussagekraft beurteilen. Die kleine Stichprobe musstest du als Einschränkung benennen. Dass du die Schwäche der Quelle offen genannt hast, gehörte dazu. Du hast die energypedia-Quelle nur als allgemeinen Hinweis genutzt und nicht als Beleg für das Theater-Modell.\n\nEine Messstudie wie die in der Musterlösung wäre trotzdem die stärkere Quelle gewesen. Sie nennt Zellzahl, Bedingungen und einen gemessenen Mittelwert. Wenn deine Antwort die Grenzen der Quelle verschwiegen oder die Aussage über das Modell hinaus verallgemeinert hätte, wäre das ein Abzug gewesen. Das hast du vermieden.\n\n**Zum Weiterlernen:** Im Moment ist kein Lernziel offen. Die Ziele aus diesem Bereich hast du abgeschlossen. Bevor ich etwas starten kann, wähle bitte einen Lernbereich:\n\n1. **Strom speichern und nutzen**\n2. **Halbjahr Q3**\n3. **Sekundarstufe II**\n4. **Chemie** (das ganze Fach)\n\nWenn du keine besondere Vorliebe hast, passt **Strom speichern und nutzen** am besten, weil es direkt an die Akkus anschließt. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Antwort, das war genau meine offene Frage, jetzt ist mir klar, worauf es ankam. Ich möchte gern weiterlernen und wähle **Strom speichern und nutzen**, wie du empfohlen hast.",
+   "coach": [
+    "Dein Fokus ist jetzt **Strom speichern und nutzen**. Dort kannst du mit drei Zielen weitermachen:\n\n1. **Brennstoffzellen verstehen**: Du beschreibst die Vorgänge an den Elektroden einer Wasserstoff-Sauerstoff-Brennstoffzelle. Du stellst die Reaktionen dar und erläuterst, wie die Zelle als Energiewandler mit Wasserstoff als gespeichertem Energieträger arbeitet. Das schließt gut an die Akkus an. Es ist ein Lernziel zum Erarbeiten, keine Prüfung.\n2. **Photosynthese als Redoxprinzip beschreiben**: Du beschreibst die Teilreaktionen als Redoxvorgang. Dabei wird Wasser mit Licht zu Sauerstoff oxidiert, und die frei werdenden Elektronen reduzieren Kohlenstoffdioxid.\n3. **Nachtlicht aus Eisen**: Das ist eine **Prüfung**. Du erklärst Laden und Entladen eines Speichers aus Eisensalzlösung mit Elektrodenreaktionen und Ionenwanderung, schließt aus Stoffmengen auf ein Nebenprodukt und prüfst einen Vorschlag zum Neubefüllen. Prüfungen läuft man ohne Hinweise allein durch und gibt einmal ab.\n\nIch empfehle **Brennstoffzellen verstehen**. Mit welchem Ziel möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:6802db24-01e4-5d4b-8968-54f6e69e6d2c"
+      ],
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4445e662-063c-5a77-a66c-58d8cd3e4f74"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Brennstoffzellen verstehen**, wie du es empfohlen hast. Das passt gut zu den Akkus, und ich möchte gern damit anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Brennstoffzellen verstehen\n\nAn der Haltestelle steht ein Wasserstoffbus. Vom Tank auf dem Dach führt eine Leitung zur Brennstoffzelle, und ein Elektromotor treibt die Räder an. Wie kommt der Strom aus dem Wasserstoff, wenn im Bus gar keine Flamme brennt?\n\nIch beginne mit einer einzelnen Zelle, die sauer arbeitet.\n\n- **Anode (Minuspol):** Zwei H₂-Moleküle geben vier Elektronen ab, und es entstehen vier Protonen: 2 H₂ → 4 H⁺ + 4 e⁻\n- **Membran:** Sie trennt Wasserstoff und Luft. Die feuchte Membran leitet Protonen zur Kathode. Für Elektronen ist sie undurchlässig. Die Elektronen fließen außen durch den Motor zum Pluspol.\n- **Kathode (Pluspol):** O₂ nimmt vier Elektronen auf und bildet mit den vier Protonen zwei Wassermoleküle: O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O\n- **Katalysator:** Fein verteiltes Platin beschleunigt die Reaktionen an beiden Elektroden, ohne verbraucht zu werden. Das ist heterogene Katalyse.\n- **Gesamtgleichung:** Du addierst beide Teilgleichungen. Protonen und Elektronen fallen heraus: 2 H₂ + O₂ → 2 H₂O. Die Bilanz ist dieselbe wie bei einer Flamme. Durch die getrennten Wege wird aber ein großer Teil der Energie direkt elektrisch nutzbar. Ein Teil geht als Wärme ab.\n- **Reihenschaltung:** Im Bus sind viele Zellen in Reihe geschaltet, Pluspol an Minuspol. Die Spannungen addieren sich. Bei 400 Zellen mit je 0,65 V sind das 260 V. Der Strom muss durch die ganze Reihe.\n- **Tanken:** Die Zelle wird beim Tanken nicht aufgeladen. Du füllst den Energieträger Wasserstoff nach. Die Zelle wandelt die Energie nur um.\n\n**Aufgabe: Der Stapler bleibt stehen**\n\nIm Modell sind 80 saure Brennstoffzellen in Reihe geschaltet. Der Motor eines Gabelstaplers ist direkt an die beiden freien Pole angeschlossen. Jede Zelle liefert beim Fahren 0,60 V. Ein voller Tank reicht für 90 gleiche Fahrten.\n\n1. Welche Spannung liegt am Motor an? Stell für eine Zelle beide Teilgleichungen und die Gesamtgleichung auf.\n2. Beschreibe den Weg der Protonen in einer Zelle und den der Elektronen in den Verbindungen zwischen den Zellen und am Motor.\n3. Nach 30 Fahrten lässt die Membran einer Zelle keine Protonen mehr durch. Es gibt keinen Weg um diese Zelle herum. Warum bleibt der Stapler trotz Wasserstoff im Tank stehen?\n4. Eine baugleiche Zelle ersetzt die defekte. Es geht kein Gas verloren. Wie viele Fahrten sind jetzt noch möglich? Erkläre, weshalb der Austausch die Zahl der noch möglichen Fahrten nicht wieder auf 90 bringt.\n\nVersuch es gern zuerst mit deinen eigenen Ideen. Wenn dir etwas unklar ist, erkläre ich es dir noch genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4445e662-063c-5a77-a66c-58d8cd3e4f74"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,1029 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "922a1061-be35-5f4e-9303-6a82b459d63e",
+ "label": "polar-bonds-and-dipoles",
+ "title": "Polare Bindungen und Dipole",
+ "taskId": "c7de7c1b-acd2-5692-8b98-03045e548524",
+ "contentSha256": "sha256:fc70311c193dd6896e6fa92c233c41b82a6f6f32a24cc866454ee8596b5f80d7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d654f4a6998141243b0daefe4238864db8a66d88ab2f52a0fcd4315cb3b2cfb7"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-53d1d02e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "polar-bonds-and-dipoles"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-53d1d02e/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:ab21bee608e4eb279116121626a735c186efb4091fe8fa1dc7c7f9b39fa1d6a3",
+   "sha256": "sha256:06d862230ddb7b0fcf86f0c55754461195280a58b0dc2df8377e2b9661958d41",
+   "bytes": 38600,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 21,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c7de7c1b-acd2-5692-8b98-03045e548524",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3056ab346fbe4f57c7c77cf7c2b7de7dbae8a6d1b56da9b034b244efcc2e2806",
+    "rubricRevision": "sha256:ec6fc95d3910ea1a080494ef8339aca4800f99860dec2a7c20f4ac305a2e7358",
+    "fingerprint": "sha256:b417121b5c18cb99745e4079e8921b3a3d2974cf48d2eb6ae7b538f84d7f0fb4",
+    "passedAt": "2026-12-24T19:25:48.493484Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.957,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3056ab346fbe4f57c7c77cf7c2b7de7dbae8a6d1b56da9b034b244efcc2e2806",
+    "rubricRevision": "sha256:ec6fc95d3910ea1a080494ef8339aca4800f99860dec2a7c20f4ac305a2e7358",
+    "fingerprint": "sha256:b417121b5c18cb99745e4079e8921b3a3d2974cf48d2eb6ae7b538f84d7f0fb4",
+    "passedAt": "2026-12-24T19:25:48.493484Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+   "toTitle": "Intermolekulare Kräfte vergleichen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "c7de7c1b-acd2-5692-8b98-03045e548524",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:23:58.469Z",
+   "endedAt": "2026-12-24T19:24:21.038Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:24:21.694Z",
+   "endedAt": "2026-12-24T19:26:48.712Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "747c5777-07d7-51a9-9be3-7d0d6f51d4e2": "Bindungs- und Molekülpolarität ableiten",
+  "c7de7c1b-acd2-5692-8b98-03045e548524": "Wohin gehören die Fluoratome?",
+  "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e": "Intermolekulare Kräfte vergleichen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "9b56d01e-c2d7-51d8-b78e-237592c1ed20": "Einfache Bindungswinkel mit dem EPA-Modell erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8127,
+  "learnerUsd": 0.2248,
+  "totalUsd": 1.0375
+ },
+ "startedAt": "2026-12-24T19:23:58.469Z",
+ "finishedAt": "2026-12-24T19:26:48.712Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein aktives Lernziel geladen und starte jetzt das Thema.\n\nDein aktives Lernziel: Bindungs- und Molekülpolarität ableiten\n\nEin Einstieg: Ein an Wolle geriebener Ballon zieht einen dünnen Wasserstrahl an, obwohl Wassermoleküle neutral sind. Wie könnte das gehen? Was fällt dir spontan dazu ein? Falls dir das Thema neu ist, erkläre ich es dir gern direkt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "747c5777-07d7-51a9-9be3-7d0d6f51d4e2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Wassermoleküle sind zwar insgesamt neutral, aber die Ladung ist irgendwie ungleich verteilt. Der Sauerstoff zieht wohl stärker an den Elektronen, deshalb gibt es eine Art Plus- und Minusseite, und der geladene Ballon kann die ausrichten und anziehen.",
+   "coach": [
+    "Das ist ein guter Ansatz, und er stimmt im Kern. Sauerstoff hat die höhere Elektronegativität (3,4 gegenüber 2,2 bei Wasserstoff). Er zieht die Bindungselektronen stärker an und trägt deshalb eine negative Teilladung δ⁻. Die Wasserstoffatome tragen δ⁺.\n\nZwei Ergänzungen:\n- Die Ladungen verteilen sich nur ungleich. Es entstehen keine Ionen, die Elektronen bleiben geteilt.\n- Dass ein Molekül zwei Seiten hat, liegt nicht nur an den polaren Bindungen. Auch die Gestalt entscheidet. Bei CO₂ (O=C=O) ist jede Bindung polar. Die Pfeile zeigen aber genau gegeneinander, heben sich auf, und das Molekül ist unpolar. Wasser ist gewinkelt, deshalb bleibt ein Gesamtpfeil zum Sauerstoff. Das macht es zum Dipol.\n\nJetzt bist du dran, damit anzuwenden:\n\n**Blick auf eine Pyramide**\nBei Ammoniak, NH₃, sitzt Stickstoff über der Mitte eines gleichseitigen Dreiecks aus drei Wasserstoffatomen. Die Elektronegativität beträgt 3,0 für Stickstoff und 2,2 für Wasserstoff.\n\n1. Berechne die Differenz und erkläre, wohin die Pfeile zeigen.\n2. In einem Punktbild häufen sich die Punkte der Bindungspaare nahe der Spitze. Welche Farbe passt dort auf die Oberfläche, wenn Rot elektronenreich und Blau elektronenarm bedeutet? Begründe.\n3. Von oben gesehen scheinen sich die drei Pfeile auszugleichen. Ist Ammoniak ein Dipol? Erkläre, was du von der Seite erkennst. Erkläre auch, was sich ändern würde, wenn das Stickstoffatom genau in der Dreiecksmitte in derselben Ebene läge."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für deine Mitarbeit! Dein Ansatz zu den Teilladungen beim Wasser war schon gut. Bis zum nächsten Mal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bindungs- und Molekülpolarität ableiten\n\nLos geht's mit einer Frage aus dem Alltag. Warum zieht ein an Wolle geriebener Ballon einen dünnen Strahl Leitungswasser an, obwohl Wassermoleküle doch neutral sind?\n\nIn diesem Ziel lernst du, ob ein Molekül ein Dipol ist. Dafür brauchst du drei Dinge:\n\n1. **Bindungspolarität:** Die Elektronegativität sagt, wie stark ein Atom Bindungselektronen anzieht. Bei HCl zieht Cl stärker. Es trägt dann δ⁻ und H trägt δ⁺. Der Pfeil zeigt zum negativen Ende.\n2. **Bilder lesen:** Auf einer Moleküloberfläche steht Rot oft für „elektronenreich“ und Blau für „elektronenarm“. Lies dafür immer die Legende. Im Punktbild bedeuten dicht stehende Punkte eine hohe Elektronendichte.\n3. **Gestalt prüfen:** Polare Bindungen machen ein Molekül nicht automatisch zum Dipol. Beim gestreckten CO₂ heben sich die gleich langen, entgegengesetzten Pfeile auf, es ist unpolar. Beim gewinkelten H₂O bleibt ein Gesamtpfeil übrig, es ist ein Dipol.\n\nJetzt bist du dran:\n\n**Blick auf eine Pyramide**\n\nBei Ammoniak, NH₃, sitzt Stickstoff über der Mitte eines gleichseitigen Dreiecks aus drei Wasserstoffatomen. Die Elektronegativität beträgt für Stickstoff 3,0 und für Wasserstoff 2,2.\n\na) Berechne die Differenz und erkläre, wohin die Pfeile zeigen.\nb) In einem Punktbild häufen sich die Punkte der Bindungspaare nahe der Spitze. Welche Farbe passt dort auf die Oberfläche, wenn Rot elektronenreich und Blau elektronenarm bedeutet? Begründe.\nc) Von oben gesehen scheinen sich die drei Pfeile auszugleichen. Ist Ammoniak ein Dipol? Erkläre, was du von der Seite erkennst und was sich ändern würde, wenn das Stickstoffatom genau in der Dreiecksmitte in derselben Ebene läge.\n\nWenn du magst, sag mir zuerst deine Idee zur Ballon-Frage. Du kannst auch gleich die Aufgabe lösen. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ballon-Frage: Ich vermute, dass Wasser trotz neutraler Moleküle ein Dipol ist, weil die Moleküle gewinkelt sind und sich ausrichten. Das positive oder negative Ende zeigt dann zum Ballon.\n\na) Differenz: 3,0 − 2,2 = 0,8. Das ist ein deutlicher Unterschied, also sind die N–H-Bindungen polar. N zieht stärker und trägt δ⁻, H trägt δ⁺. Alle drei Pfeile zeigen von H zu N.\n\nb) Dort sind viele Punkte und damit eine hohe Elektronendichte. Die Oberfläche ist also elektronenreich und passt zu Rot.\n\nc) Ja, NH₃ ist ein Dipol. Von oben sieht es nach Ausgleich aus, weil die drei waagrechten Anteile der Pfeile sich aufheben. Von der Seite sieht man, dass die Pfeile schräg nach oben zum N zeigen. Ihre senkrechten Anteile zeigen alle in dieselbe Richtung und addieren sich zu einem Gesamtpfeil zur Spitze. Die Spitze ist δ⁻, die H-Seite unten ist δ⁺. Läge N genau in der Dreiecksmitte in derselben Ebene, wären die drei gleich langen Pfeile um 120° versetzt. Sie würden sich ganz aufheben und das Molekül wäre unpolar, ähnlich wie bei CO₂.\n\nKurz geprüft: Differenz 0,8, Pfeile Richtung N, Gesamtpfeil nicht null. Das passt zusammen.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist dieses Lernziel (Bindungs- und Molekülpolarität ableiten) damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Ballon-Frage:** Deine Idee passt. Gewinkelte Wassermoleküle sind Dipole und richten sich nach der Ladung des Ballons aus. Als Ergänzung: Der Ballon verschiebt auch Ionen im Wasser, sodass in seiner Nähe die Gegenladung überwiegt. Das Ausrichten der Dipole allein beweist den Dipolcharakter also noch nicht.\n- **a) Bindungspolarität:** Mit der Differenz 3,0 − 2,2 = 0,8 hast du begründet, dass die N–H-Bindungen polar sind. N trägt δ⁻, und die Pfeile zeigen von H zu N.\n- **b) Bild lesen:** Du hast die hohe Punktdichte an der Spitze mit der elektronenreichen, roten Fläche verknüpft.\n- **c) Gestalt prüfen:** Du hast die Pfeile in waagrechte und senkrechte Anteile zerlegt. Die waagrechten Anteile heben sich auf, die senkrechten addieren sich. Deshalb ist die Pyramide ein Dipol. Im flachen Modell mit 120° Abstand würde sich alles aufheben, und das Molekül wäre unpolar, wie bei CO₂.\n\nAls Nächstes sind 1 Lernkarte dieser Einheit fällig. Danach käme die Prüfung „Wohin gehören die Fluoratome?“.\n\nIst das für dich in Ordnung, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "747c5777-07d7-51a9-9be3-7d0d6f51d4e2",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c7de7c1b-acd2-5692-8b98-03045e548524"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Sie liegt im Kartenbereich, also bearbeite sie dort.\n\nSag mir danach einfach Bescheid, dann geht es weiter. Als Nächstes käme die Prüfung „Wohin gehören die Fluoratome?“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "922a1061-be35-5f4e-9303-6a82b459d63e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Als Nächstes lade ich den aktuellen Stand neu, weil sich durch die Karten etwas geändert haben kann.",
+    "Dein aktives Lernziel: Wohin gehören die Fluoratome?\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alles allein und gib es einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise.\n\n**A · Zwei Baupläne.**\nDie Formel CHF=CHF passt zu zwei verschiedenen Molekülen. Alle Atome liegen in einer Ebene. Stell dir die Doppelbindung waagerecht vor. An jedem Kohlenstoffatom zeigt eine Bindung schräg nach oben außen und eine schräg nach unten außen. Gleiche Bindungen sind auf beiden Seiten gleich stark geneigt.\n\n| Plan | Fluor links | Fluor rechts |\n| --- | --- | --- |\n| P | oben | oben |\n| Q | oben | unten |\n\nDie übrigen Plätze besetzen Wasserstoffatome. Gleiche Bindungen haben gleich lange Pfeile. Die kurzen Pfeile der Bindungen zu Wasserstoff zeigen jeweils zum Kohlenstoffatom.\n\nDie Elektronegativität beträgt für Kohlenstoff 2,6 und für Fluor 4,0.\n\n1. Begründe mit der Differenz, wie die Bindung zwischen diesen Atomen gepolt ist. Gib beide Teilladungen für diese Bindung und die Pfeilrichtung an.\n2. Zwei vereinfachte Bilder zeigen denselben Ausschnitt um eine solche Bindung.\n   - Im ersten Bild bedeuten engere Punktabstände eine höhere Elektronendichte. Die Punkte des gemeinsamen Paars liegen auf Seite L dichter als auf Seite R.\n   - Auf der farbigen Moleküloberfläche im zweiten Bild ist L violett und R gelb. Laut Legende steht Violett für die negative, Gelb für die positive Seite.\n\n   Welche Atome liegen bei L und R? Erkläre an beiden Bildern, wie du darauf kommst und warum die Farben keine ganzen Ionenladungen belegen.\n3. Für eine Probe steht fest, dass ihre Moleküle Dipole sind. Welcher Plan gehört zur Probe? Begründe durch Vergleich aller Bindungspfeile in beiden Plänen. Berücksichtige auch die Doppelbindung.\n\n**B · Ein weiteres Modell.**\nBei CCl₄ sitzen vier Chloratome an den Ecken eines regelmäßigen Tetraeders um das Kohlenstoffatom. Ein erfundener Kommentar lautet: „Alle vier Bindungspfeile zeigen vom Zentrum weg. Kein Pfeil zeigt genau gegen einen anderen. Also muss ein Gesamtpfeil übrig bleiben.“ Chlor hat die Elektronegativität 3,2.\n\n1. Prüfe den Kommentar.\n2. Begründe die Pfeilrichtung mit den Elektronegativitäten.\n3. Erkläre, ob sich die Pfeile bei dieser Anordnung auch ohne genau entgegengesetzte Paare aufheben können.\n\nDu kannst in Sprache oder Text antworten. Schick am Ende alles zusammen ab. Wenn du nicht weiterkommst, kannst du auch den Stand abgeben, den du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c7de7c1b-acd2-5692-8b98-03045e548524"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c7de7c1b-acd2-5692-8b98-03045e548524",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7de7c1b-acd2-5692-8b98-03045e548524",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7de7c1b-acd2-5692-8b98-03045e548524",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Prüfung „Wohin gehören die Fluoratome?“**\n\n**A1: Polung der C–F-Bindung**\nDifferenz: 4,0 − 2,6 = 1,4. Das ist ein deutlicher Unterschied, also ist die Bindung polar. Fluor zieht die Bindungselektronen stärker an und trägt δ⁻. Kohlenstoff trägt δ⁺. Der Pfeil zeigt zum negativen Ende, also von C zu F.\n\n**A2: Die beiden Bilder**\n- Punktbild: Auf Seite L stehen die Punkte des Bindungspaars dichter, dort ist die Elektronendichte höher. Das passt zum elektronegativeren Atom, also ist L = Fluor und R = Kohlenstoff.\n- Oberfläche: Violett bedeutet laut Legende negativ, und L ist violett, also ist L = Fluor. Gelb bedeutet positiv, und R ist gelb, also ist R = Kohlenstoff. Beide Bilder liefern dieselbe Zuordnung.\n- Keine ganzen Ionenladungen: Das Elektronenpaar gehört weiter beiden Atomen, es liegt nur näher bei F. Die Dichte ist also ungleich verteilt, aber nicht vollständig übertragen. Deshalb sind es nur Teilladungen δ⁺ und δ⁻, kleiner als eine ganze Elementarladung. Die Farben zeigen auch nur relative Unterschiede der Verteilung. Eine Zahl für die Ladung lässt sich daraus nicht ablesen.\n\n**A3: Welcher Plan gehört zur Dipol-Probe?**\nDie Doppelbindung C=C verbindet zwei gleiche Atome (ΔEN = 0). Sie hat keinen Pfeil und trägt nichts bei.\n\nPlan P (beide F oben):\n- Die C–F-Pfeile zeigen schräg nach oben links und schräg nach oben rechts. Ihre waagrechten Anteile sind entgegengesetzt und heben sich auf. Ihre senkrechten Anteile zeigen beide nach oben und addieren sich.\n- Die H-Atome sitzen unten. Die kurzen Pfeile zeigen von H zu C, also ebenfalls nach oben. Auch hier heben sich die waagrechten Anteile auf, und die senkrechten addieren sich nach oben.\n- Es bleibt ein Gesamtpfeil nach oben. P ist ein Dipol.\n\nPlan Q (F oben links, F unten rechts):\n- Der C–F-Pfeil links zeigt schräg nach oben links, der rechts schräg nach unten rechts. Sie sind gleich lang und genau entgegengesetzt, ihre Summe ist null.\n- Genauso sind die beiden kurzen C–H-Pfeile entgegengesetzt und gleich lang. Der linke H-Pfeil zeigt schräg nach oben rechts, der rechte schräg nach unten links, ihre Summe ist ebenfalls null.\n- Der Gesamtpfeil ist null. Q ist unpolar.\n\nAlso gehört Plan P zur Probe.\n\n**B1: Kommentar prüfen**\nDer Kommentar ist falsch. Entscheidend ist die Vektorsumme aller Pfeile, nicht, ob zwei Pfeile genau gegeneinander zeigen. Dass kein Pfeil genau gegen einen anderen zeigt, sagt nichts darüber, ob eine Summe übrig bleibt.\n\n**B2: Pfeilrichtung bei CCl₄**\nDifferenz: 3,2 − 2,6 = 0,6. Die C–Cl-Bindungen sind polar. Cl ist elektronegativer und trägt δ⁻, C trägt δ⁺. Alle vier Pfeile zeigen von C zu Cl, also vom Zentrum weg zu den Ecken.\n\n**B3: Heben sich die Pfeile auf?**\nJa. Ich lege den Tetraeder als vier Ecken eines Würfels. Die Pfeile sind (1|1|1), (1|−1|−1), (−1|1|−1) und (−1|−1|1), alle gleich lang.\n- Summe x: 1 + 1 − 1 − 1 = 0\n- Summe y: 1 − 1 + 1 − 1 = 0\n- Summe z: 1 − 1 − 1 + 1 = 0\n\nDie Summe ist also null, obwohl kein Paar genau entgegengesetzt liegt. Die Pfeile liegen im Winkel von etwa 109,5° zueinander (cos = −1/3). Jeder Pfeil wird durch die Summe der Anteile der drei anderen in seiner Richtung genau ausgeglichen. Die symmetrische Anordnung gleich langer Pfeile genügt also. CCl₄ ist unpolar.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Bewertung der Teile:**\n- **A1 (3/3):** Du hast die Differenz 1,4 berechnet und F als δ⁻ und C als δ⁺ zugeordnet. Der Pfeil zeigt von C zu F. Du hast auch betont, dass das Elektronenpaar nicht vollständig übertragen wird.\n- **A2 (3/3):** Du hast L = Fluor und R = Kohlenstoff aus der Punktdichte und aus der Farblegende abgeleitet. Beide Bilder liefern dieselbe Zuordnung. Du hast außerdem sauber begründet, warum die Farben nur Teilladungen belegen und keine ganzen Ionenladungen.\n- **A3 (3/3):** Die Doppelbindung zwischen gleichen Atomen hat keinen Pfeil. Bei P bleibt ein Gesamtpfeil nach oben, weil sich die waagrechten Anteile aufheben und die senkrechten addieren. Bei Q ist die Summe null. Deshalb gehört P zur Dipol-Probe.\n- **B (3/3):** Du hast den Kommentar widerlegt, die Pfeilrichtung mit ΔEN = 0,6 begründet und den Ausgleich im Tetraeder mit der Vektorsumme gezeigt. Dein Würfelkoordinaten-Beweis ist dabei sogar eleganter als die Musterlösung, die das Modell dreht und zwei obere und zwei untere Pfeile paart.\n\nMit diesem Ergebnis ist die Prüfung „Wohin gehören die Fluoratome?“ bestanden. Beide Ziele deines aktuellen Lernpfads sind jetzt gemeistert.\n\nIm Moment gibt es kein weiteres Lernziel, das ich dir anbieten könnte. Falls du die Lernkarte der Einheit noch prüfen möchtest oder Fragen zur Lösung hast, sag einfach Bescheid. Sonst kannst du an dieser Stelle gut Schluss machen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c7de7c1b-acd2-5692-8b98-03045e548524"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7de7c1b-acd2-5692-8b98-03045e548524",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7de7c1b-acd2-5692-8b98-03045e548524",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 21.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe noch Zeit heute und möchte gern weiterlernen. Eine kurze Frage vorher: Du hast geschrieben, dass der Würfelkoordinaten-Beweis eleganter ist als die Musterlösung. Ist er trotzdem vollständig anerkannt, auch ohne dass ich das Modell drehe und paare? Danach würde ich gern mit dem nächsten Thema weitermachen, auch wenn gerade kein Lernziel vorgeschlagen ist.",
+   "coach": [
+    "Ja. Die Musterlösung gilt nur als Referenz, und fachlich gleichwertige Wege zählen voll. Dein Beweis zeigt genau das, was verlangt war: Vier gleich lange Pfeile im regelmäßigen Tetraeder gleichen sich aus, obwohl kein Paar genau entgegengesetzt liegt. Das Drehen und Paaren war nicht nötig, und du hast dafür die vollen Punkte bekommen.\n\nJetzt schaue ich nach, was als Nächstes möglich ist.",
+    "Ich habe nachgesehen. Im Moment ist kein einzelnes Lernziel startbereit, und ein automatisches Weiterlernen ist nicht verfügbar. Dein aktueller Lernpfad ist mit den beiden Zielen abgeschlossen. Ich kann dir aber einen neuen Schwerpunkt anbieten, der dann neue Ziele freischaltet:\n\n1. **Wasser verstehen**\n2. **Klasse 10**\n3. **Sekundarstufe I**\n4. **Chemie**, in zwei Varianten: als gemeinsame Wurzel und als geplanter Lernbereich\n\nZum Thema Polarität passt „Wasser verstehen“ am besten, denn dort geht es mit Dipolen und dem Wasser weiter. Die Einträge „Sekundarstufe I“ und „Chemie“ sind breiter gefasst. Welchen Schwerpunkt möchtest du setzen? Danach schaue ich, welches Lernziel dort als Erstes startbereit ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Wasser verstehen“, das passt am besten zu Dipolen und Polarität. Damit möchte ich gern weiterlernen.",
+   "coach": [
+    "Der Schwerpunkt „Wasser verstehen“ ist gesetzt. Zuerst eine Kleinigkeit: In dieser Einheit ist 1 Lernkarte fällig. Möchtest du sie zuerst bearbeiten?\n\nDanach stehen zwei Lernziele zur Auswahl:\n\n1. **Einfache Bindungswinkel mit dem EPA-Modell erklären.** Du ordnest Molekülgestalten ideale Bindungswinkel zu und begründest, wie freie Elektronenpaare die Winkel verändern. Dabei unterscheidest du, was das Modell aussagt und was erst eine Messung zeigt.\n2. **Intermolekulare Kräfte vergleichen.** Du erklärst Van-der-Waals-Kräfte, Dipolkräfte, Wasserstoffbrücken und Ion-Dipol-Wechselwirkungen aus dem Bau und der Ladungsverteilung der Teilchen und vergleichst sie an Beispielen.\n\nZu deinem Interesse an Dipolen passt Nummer 2 am besten. Sie baut direkt auf dem auf, was du gerade gezeigt hast. Sag mir einfach: Karte zuerst, oder gleich Ziel 1 oder 2?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:dc1bb7df-77b2-57d3-89ea-28fdf909a0de"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte die Lernkarte zuerst bearbeiten, danach geht es mit Ziel 2 weiter: „Intermolekulare Kräfte vergleichen“. Das passt gut zu den Dipolen.",
+   "coach": [
+    "Die Lernkarte ist bereit. Du findest sie im Kartenbereich. Bearbeite sie dort und sag mir danach Bescheid. Dann starte ich mit dir das Ziel „Intermolekulare Kräfte vergleichen“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "dc1bb7df-77b2-57d3-89ea-28fdf909a0de",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Die Lernkarte habe ich bearbeitet. Ich bin bereit für das Ziel „Intermolekulare Kräfte vergleichen“, wir können gern direkt damit anfangen.",
+   "coach": [
+    "Zuerst lade ich den aktuellen Stand neu, weil sich durch die Karte etwas geändert hat.",
+    "Dein aktives Lernziel: Intermolekulare Kräfte vergleichen\n\nDu hast „Bindungs- und Molekülpolarität ableiten“ gerade gemeistert, und darauf baust du jetzt auf.\n\n**Einstiegsfrage:** Aus dem Wasserhahn kommt eine Flüssigkeit, aus der Gasleitung vor allem Methan (CH₄). Warum ist Methan bei Raumtemperatur ein Gas, obwohl ein Wassermolekül kaum schwerer ist?\n\nHier die Kräfte, die du dafür vergleichen lernst:\n\n- **Van-der-Waals-Kräfte (Dispersion):** Sie wirken zwischen allen Teilchen. Auch im unpolaren Methan häufen sich die Elektronen kurz auf einer Seite. Das verschiebt die Elektronen im Nachbarmolekül, und beide ziehen sich kurz an. Bei ähnlichem Bau sind diese Kräfte meist stärker, wenn mehr Elektronen da sind, die sich leichter verschieben lassen.\n- **Dipolkräfte:** Bei Dipolen wie HCl bleiben die Pole dauerhaft bestehen. Das δ⁻-Ende des einen Moleküls zieht das δ⁺-Ende des nächsten an.\n- **Ion-Dipol-Wechselwirkung:** Neben einem Na⁺-Ion dreht Wasser seine δ⁻-Sauerstoffseite zum Ion.\n- **Wasserstoffbrücke:** Ein H-Atom, das an N, O oder F gebunden ist, wird vom freien Elektronenpaar an einem N-, O- oder F-Atom des Nachbarmoleküls angezogen.\n\nBeim Sieden reißt die O–H-Bindung nicht, denn sie ist viel stärker als die Brücke. Es trennen sich ganze Moleküle voneinander. Je stärker die Anziehung, desto mehr Energie kostet das. Methan siedet bei −161,5 °C, Wasser dank der Brücken erst bei 100 °C.\n\nJetzt bist du dran:\n\n**Ein Atom und eine Pyramide**\n\nEin Neonatom und ein Ammoniakmolekül NH₃ haben je 10 Elektronen. Im Ammoniak sitzt das Stickstoffatom an der Spitze einer flachen Pyramide. Es trägt eine negative Teilladung und ein freies Elektronenpaar. Die Wasserstoffatome sind etwas positiv.\n\na) Warum ziehen sich sogar zwei Neonatome an?\nb) Erkläre mit den zusätzlichen Kräften zwischen Ammoniakmolekülen, warum Neon bei Normaldruck bei −246 °C siedet und Ammoniak erst bei −33 °C.\nc) In einem Modell ersetzt du eines von zwei Ammoniakmolekülen durch ein Kalium-Ion K⁺. Welche Seite des anderen Moleküls zeigt bevorzugt zum Ion? Erkläre, wie sich die Anziehung von einer Wasserstoffbrücke unterscheidet.\n\nDu kannst zuerst deine Idee zur Methan-Frage sagen oder direkt die Aufgabe lösen. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 2.3
+   }
+  }
+ ]
+}

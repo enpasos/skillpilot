@@ -1,0 +1,916 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "6046d9c3-14aa-5b21-9adc-91486bdd6eea",
+ "label": "protecting-metals-from-corrosion",
+ "title": "Metalle vor Korrosion schützen",
+ "taskId": "2d2510b7-553f-5a79-8b22-abe6375c3768",
+ "contentSha256": "sha256:3029b2d1b5f1790a802ec69db912240e0cda37c34c78f84ec9b3f308865cb015",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:15fd29dbaa999493db21d01e8c1f5b39e1a2be28d582f8b9dbaaedf1503c349e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-65fab2aa",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "protecting-metals-from-corrosion"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-65fab2aa/autopilot/walk-autopilot-transcript-12.json",
+   "finalSha256": "sha256:b4282298257e526b5f93d76eb8bb87119ee03e2c4bde92a7efeee4e91c8c0357",
+   "sha256": "sha256:2634cc4785f989abd725a659fc4a38999cec025187b037d282b7a78ef885bc45",
+   "bytes": 51549,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c95f6059-d7c2-5bcd-b61e-95e3577efdb2",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2d2510b7-553f-5a79-8b22-abe6375c3768",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a094df821f3cb87e3a6e5c03a565a17f12d260c93ece96d9b39d6cacb06964e0",
+    "rubricRevision": "sha256:de9c0f360744d139ded97d9dd56bfef79a76dbdd47aa9ee0cd06fddf7201a363",
+    "fingerprint": "sha256:e6071c6aa414a3fc1e22a8b9dadbd478618e0e30635e494d0ffd2126c9440b62",
+    "passedAt": "2026-12-24T19:22:32.848421Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a094df821f3cb87e3a6e5c03a565a17f12d260c93ece96d9b39d6cacb06964e0",
+    "rubricRevision": "sha256:de9c0f360744d139ded97d9dd56bfef79a76dbdd47aa9ee0cd06fddf7201a363",
+    "fingerprint": "sha256:e6071c6aa414a3fc1e22a8b9dadbd478618e0e30635e494d0ffd2126c9440b62",
+    "passedAt": "2026-12-24T19:22:32.848421Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8847510c-2277-5392-9271-07a0779e54c2",
+   "toTitle": "Die Rinnen am Brunnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "c95f6059-d7c2-5bcd-b61e-95e3577efdb2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "2d2510b7-553f-5a79-8b22-abe6375c3768",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "8847510c-2277-5392-9271-07a0779e54c2",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:19:44.367Z",
+   "endedAt": "2026-12-24T19:20:34.679Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:20:35.492Z",
+   "endedAt": "2026-12-24T19:23:13.445Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "94a62b39-d4a2-5882-99d1-6886ead07726": "Passiven und aktiven Korrosionsschutz bewerten",
+  "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3": "Kontaktkorrosion erklären",
+  "c95f6059-d7c2-5bcd-b61e-95e3577efdb2": "Korrosionsverhalten von Metallen beurteilen",
+  "2d2510b7-553f-5a79-8b22-abe6375c3768": "Reparatur im Wellenkanal",
+  "8847510c-2277-5392-9271-07a0779e54c2": "Die Rinnen am Brunnen"
+ },
+ "cost": {
+  "coachUsd": 0.7743,
+  "learnerUsd": 0.3002,
+  "totalUsd": 1.0745
+ },
+ "startedAt": "2026-12-24T19:19:44.367Z",
+ "finishedAt": "2026-12-24T19:23:13.445Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe den Namen falsch geschrieben und versuche es mit dem richtigen Namen noch einmal.",
+    "Dein aktives Lernziel: Passiven und aktiven Korrosionsschutz bewerten\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDu kennst schon „Korrosion verstehen“. Darauf baut dieses Ziel auf.\n\n**Die Ausgangsfrage:** Ein Schiff kommt frisch gestrichen aus der Werft, und trotzdem hängen graue Zinkblöcke am Rumpf. Wozu braucht es das Zink, wenn der Anstrich den Stahl doch schützt?\n\n- **Passiver Schutz:** Ein dichter Anstrich hält Wasser und Sauerstoff vom Stahl fern. Bei einer Schramme bis zum Stahl fällt dieser Schutz an der Stelle aus.\n- **Aktiver Schutz:** Zink ist unedler als Eisen und gibt an seiner Stelle Elektronen ab. Die Blöcke sind leitend mit dem Rumpf verbunden, und beide Metalle liegen im selben Wasser. Die Elektronen fließen durch das Metall zur Schramme. Dort nimmt Sauerstoff sie auf. Der Stahl wird zur Kathode und löst sich kaum auf. Das Zink opfert sich dabei, deshalb heißt es Opferanode.\n\nJetzt bist du dran, mit einer Aufgabe: **„Ein Tor im Fluss“**\n\nDas untere Ende eines Schleusentors aus Stahl liegt ständig in sauerstoffhaltigem Flusswasser. Der Anstrich bekommt immer wieder Kratzer bis zum Stahl. Zwei Angebote halten das Tor acht Jahre lang einsatzfähig. Dann wird es abgebaut. Alle Angaben sind Modelldaten.\n\n- **Angebot 1 (nur Anstrich):** Der erste Anstrich kostet 1 000 €. Ohne weiteren Schutz muss man Schäden sofort ausbessern. Das kostet jährlich 360 € und hinterlässt jährlich 3 kg Farbabfall.\n- **Angebot 2 (Anstrich plus Magnesiumblöcke):** Unter Wasser sind Magnesiumblöcke leitend mit dem Tor verbunden. Der erste Satz kostet samt Einbau 640 €. Alle zwei Jahre braucht man bis zum Abbau einen neuen Satz für 460 €. Pro Satz gelangen in zwei Jahren 2 kg Magnesium als Ionen ins Wasser. Nun genügt es, die Kratzer gesammelt auszubessern. Das kostet jährlich 80 € und hinterlässt jährlich 1 kg Farbabfall.\n\n**Aufgaben:**\n1. Warum kann die Reparatur eines tiefen Kratzers nur beim zweiten Angebot warten? Erkläre, wie Anstrich und Magnesium wirken.\n2. Berechne die Gesamtkosten beider Angebote über acht Jahre.\n3. Vergleiche Gesamtkosten, Farbabfall und den Eintrag von Magnesium ins Wasser. Den Farbabfall kann man sammeln. Welches Angebot wählst du? Begründe, welche Folge des Schutzverfahrens für dich den Ausschlag gibt.\n\nWenn du erst einmal eine eigene Idee zu Aufgabe 1 sagen möchtest, gern. Wenn dir etwas unklar ist, erkläre ich es dir noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee zu Aufgabe 1: Der Anstrich schützt nur passiv, weil er Wasser und Sauerstoff vom Stahl fernhält, und am Kratzer fällt dieser Schutz aus. Magnesium ist unedler als Eisen und gibt dort statt des Stahls Elektronen ab, sodass der Stahl zur Kathode wird und sich kaum auflöst, während sich das Magnesium opfert, und deshalb kann man die Reparatur sammeln und später machen.",
+   "coach": [
+    "Das stimmt für Aufgabe 1 und ist gut begründet. Du hast beide Wirkungsweisen sauber getrennt:\n\n- **Anstrich:** Er wirkt passiv, weil er Wasser und Sauerstoff vom Stahl fernhält. Am Kratzer fällt dieser Schutz aus.\n- **Magnesium:** Es ist unedler als Eisen und gibt an dessen Stelle Elektronen ab. Dadurch wird der Stahl zur Kathode, und das Magnesium löst sich auf.\n\nEinen Punkt kannst du noch ergänzen: Der Elektronenfluss läuft über die leitende Verbindung vom Magnesium zum Stahl. An der Kratzerstelle nimmt dann Sauerstoff die Elektronen auf. Das Flusswasser schließt den Stromkreis, weil darin Ionen wandern. Diese Verbindung ist die Voraussetzung dafür, dass die Reparatur warten kann.\n\nJetzt zu Aufgabe 2 und 3:\n- **Kosten:** Berechne die Gesamtkosten beider Angebote über acht Jahre. Beim zweiten Angebot brauchst du drei Ersatzsätze.\n- **Entscheidung:** Vergleiche Kosten, Farbabfall und Magnesiumeintrag. Wähle ein Angebot und begründe, welche Folge für dich den Ausschlag gibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Danke für die Ergänzung zu Aufgabe 1. Das Flusswasser mit seinen Ionen schließt den Stromkreis, und die Elektronen fließen über die leitende Verbindung zum Kratzer. Dort nimmt Sauerstoff sie auf.\n\n**Aufgabe 2: Gesamtkosten über 8 Jahre**\n\nAngebot 1:\n- Erster Anstrich: 1 000 €\n- Ausbessern: 8 · 360 € = 2 880 €\n- Gesamt: 1 000 € + 2 880 € = **3 880 €**\n\nAngebot 2:\n- Erster Satz: 640 €\n- Ersatzsätze nach 2, 4 und 6 Jahren: 3 · 460 € = 1 380 €\n- Ausbessern: 8 · 80 € = 640 €\n- Gesamt: 640 € + 1 380 € + 640 € = **2 660 €**\n\nKontrolle: 3 880 € − 2 660 € = 1 220 €. Angebot 2 ist also 1 220 € billiger.\n\n**Aufgabe 3: Vergleich und Entscheidung**\n\n| | Angebot 1 | Angebot 2 |\n|---|---|---|\n| Kosten | 3 880 € | 2 660 € |\n| Farbabfall | 8 · 3 kg = 24 kg | 8 · 1 kg = 8 kg |\n| Magnesium im Wasser | 0 kg | 4 Sätze · 2 kg = 8 kg |\n\nKontrolle zum Magnesium: Es gibt vier Sätze, den ersten und drei Ersatzsätze. Jeder löst sich in zwei Jahren auf, das ergibt 8 kg in acht Jahren.\n\nIch wähle **Angebot 2**. Es ist günstiger und erzeugt 16 kg weniger Farbabfall. Den Ausschlag gibt für mich die Folge des Schutzverfahrens, nämlich das Magnesium im Fluss. Die 8 kg gelangen als Mg²⁺-Ionen ins Wasser und lassen sich nicht wieder einsammeln. Der Farbabfall dagegen lässt sich sammeln und entsorgen. Trotzdem überzeugt mich Angebot 2, weil die Menge über acht Jahre klein ist. Magnesium-Ionen sind außerdem ein natürlicher Bestandteil von Flusswasser und kein Schadstoff wie Schwermetalle. Ich würde aber vorschlagen, die Magnesiumkonzentration im Fluss gelegentlich zu messen.\n\nDies ist meine vollständige Abgabe zu den Aufgaben 2 und 3.",
+   "coach": [
+    "Deine Abgabe ist richtig, und in meiner Einschätzung hast du **„Passiven und aktiven Korrosionsschutz bewerten“** gemeistert. Das ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Wirkungsweisen:** Du hast passiven und aktiven Schutz sauber getrennt erklärt. Der Elektronenfluss zum Kratzer, der Sauerstoff als Elektronenaufnehmer und das Wasser, das den Stromkreis schließt, waren dabei vollständig.\n- **Kosten:** Du hast 3 880 € für Angebot 1 und 2 660 € für Angebot 2 berechnet. Dabei hast du die drei Ersatzsätze richtig berücksichtigt.\n- **Bewertung:** Du hast Kosten, Farbabfall und Magnesiumeintrag verglichen. Deine Entscheidung begründest du ökologisch und ökonomisch. Dass sich das Magnesium im Gegensatz zum Farbabfall nicht einsammeln lässt, war ein guter Punkt.\n\nDas nächste Thema wäre **„Kontaktkorrosion erklären“**. Dort geht es darum, warum ein verzinnter Kratzer heikler ist als ein verzinkter. Passt es dir, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Dein Lernziel ist gespeichert. Beim nächsten Mal geht es mit „Kontaktkorrosion erklären“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kontaktkorrosion erklären\n\nWillkommen zurück! Du hast schon einen Teil des Weges geschafft: Sauerstoff- und Säurekorrosion sowie die Spannungsreihe sind bei dir erledigt. Darauf bauen wir jetzt auf.\n\n**Der Einstieg:** Auf einem Flohmarkt stehen ein verzinkter Stahleimer und eine verzinnte Stahldose. Beide haben eine Schramme bis zum Eisen, und nach einem Regenguss steht Wasser darin. Eine der beiden Schrammen ist deutlich heikler. Welche, und warum? Hast du dazu schon eine Idee?\n\nFalls das Thema neu für dich ist, sag einfach Bescheid. Dann erkläre ich es dir an einem Beispiel.\n\n**Aufgabe: Der Haken am Blumenkasten**\n\nEin kleiner Haken aus Eisen hält einen großen Blumenkasten aus Kupfer. Beide Metalle sind blank und berühren sich. Nach dem Gießen bedeckt ein zusammenhängender Film aus neutralem, sauerstoffhaltigem Wasser den Haken und einen großen Teil des Kastens. Die Standardpotenziale betragen für Fe/Fe²⁺ −0,44 V und für Cu/Cu²⁺ +0,34 V. Im Gießwasser bleibt die Reihenfolge gleich.\n\n1. An welchem Teil erwartest du den stärkeren Angriff? Begründe das mit den Potenzialen. Beschreibe außerdem das Lokalelement mit beiden Teilgleichungen und den Wegen der Ladungsträger.\n2. Warum ist gerade ein kleiner Haken an einer großen nassen Fläche ungünstig?\n3. Was ändert sich, wenn ein Stück elektrisch isolierende Keramik den Haken vollständig vom Kupfer trennt, das Wasser aber weiter beide benetzt?\n\nSchreib mir gern deine Gedanken, auch wenn sie noch unfertig sind."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zum Einstieg: Ich vermute, die verzinnte Dose ist heikler. Zinn ist edler als Eisen, Zink dagegen unedler, also würde bei der Dose das Eisen angegriffen und beim Eimer das Zink.\n\n**Zur Aufgabe:**\n\n**1.** Eisen hat mit −0,44 V das niedrigere Potenzial, ist also unedler als Kupfer mit +0,34 V. Deshalb greift es der Haken stärker an: Er ist die Anode und wird oxidiert, das Kupfer bleibt geschützt.\n- Anode (Fe): Fe → Fe²⁺ + 2 e⁻\n- Kathode (Cu-Oberfläche): O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻ (neutrales, sauerstoffhaltiges Wasser, daher Sauerstoffreduktion und keine H₂-Bildung)\n- Die Elektronen fließen über die Berührungsstelle vom Eisen zum Kupfer. Im Wasserfilm wandern die Kationen (Fe²⁺) zur Kathode und die OH⁻-Ionen zur Anode. Dort bildet sich Fe(OH)₂, das weiter zu Rost oxidiert wird.\n- Die Standardpotenzialdifferenz beträgt 0,34 − (−0,44) = 0,78 V. Das ist nur ein Richtwert, denn die Sauerstoffreduktion hat in Wirklichkeit ein anderes Potenzial.\n\n**2.** Die Kathodenfläche (Kupfer) ist groß und die Anodenfläche (Eisen) klein. Auf der großen Kupferfläche kann viel Sauerstoff reduziert werden, also werden viele Elektronen verbraucht. Diese kommen alle vom kleinen Haken. Die Stromdichte am Eisen ist dadurch sehr hoch, der Haken wird schnell abgetragen und kann durchrosten. Wäre es umgekehrt (großes Eisenteil, kleine Kupferstelle), wäre der Angriff pro Fläche viel schwächer.\n\n**3.** Mit der isolierenden Keramik gibt es keinen Elektronenweg mehr. Der Stromkreis ist unterbrochen, obwohl das Wasser beide benetzt, denn die Ionen allein reichen nicht. Das Lokalelement Fe/Cu entfällt, und es gibt keine Kontaktkorrosion mehr. Der Haken rostet nur noch normal durch Sauerstoffkorrosion, mit Anode und Kathode auf dem Eisen selbst, und das viel langsamer. Das Kupfer korrodiert im neutralen Wasser praktisch nicht.\n\nHabe ich das so richtig begründet?",
+   "coach": [
+    "Alle Aspekte sind gezeigt (Zn/Sn-Fall und Kupfer-Fall, Teilgleichungen, Elektronen- und Ionenweg, Flächenverhältnis, Trennung). Ich speichere.",
+    "Ja, das hast du richtig und gut begründet.\n\n- **Einstieg:** Du hast richtig erkannt, dass bei der verzinnten Dose das Eisen zur Anode wird. Beim verzinkten Eimer opfert sich dagegen das Zink.\n- **Aufgabe 1:** Die Potenziale, beide Teilgleichungen, der Weg der Elektronen und der Ionenausgleich im Wasserfilm stimmen. Dass das Standardpotenzial nur ein Richtwert ist, hast du ebenfalls richtig angemerkt.\n- **Aufgabe 2:** Die kleine Anode an der großen Kathode führt zu einer hohen Stromdichte am Haken.\n- **Aufgabe 3:** Du hast die fehlende Kontaktkorrosion von der weiterhin möglichen normalen Korrosion des Eisens unterschieden.\n\nNach meiner Einschätzung hast du das Lernziel „Kontaktkorrosion erklären“ gemeistert, und der Fortschritt ist gespeichert.\n\nAls Nächstes steht „Korrosionsverhalten von Metallen beurteilen“ an. Dabei geht es darum, warum manche Metalle, zum Beispiel Aluminium, anders korrodieren, als die Spannungsreihe erwarten lässt. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei Kontaktkorrosion bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c95f6059-d7c2-5bcd-b61e-95e3577efdb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c95f6059-d7c2-5bcd-b61e-95e3577efdb2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Korrosionsverhalten von Metallen beurteilen\n\n**Einstieg:** Am Fahrradrahmen glänzt ein frischer Kratzer. Der Rahmen besteht aus einer Aluminiumlegierung. Aluminium hat mit −1,66 V ein noch tieferes Standardpotenzial als Eisen mit −0,44 V. Trotzdem ist der Rahmen nach einem verregneten Sommer nicht durchlöchert. Wie passt das zusammen? Hast du schon eine Idee?\n\nWenn dir das neu ist, erkläre ich es dir gern an einem Beispiel.\n\n**Aufgabe: Löcher in der Abdeckung**\n\nIn einer Küche liegt Aluminiumfolie über einer Schale aus nichtrostendem Stahl. Eine Kochsalzlösung mit gelöstem Sauerstoff benetzt beide. Wo die Folie den Rand berührt, entstehen kleine Löcher. In dieser Flüssigkeit hat der Stahl das höhere Potenzial.\n\n1. Warum bekommt die unedle Folie an trockener Luft gewöhnlich keine solchen Löcher? Erkläre, wie Chlorid-Ionen und der Kontakt zum Stahl hier zusammenwirken können.\n\n2. Ein Labor vergleicht gleich große Stücke derselben Folie. Eine elektrisch isolierende Trennlage verhindert den Metallkontakt, lässt aber die Flüssigkeit an beide Metalle. Die Tabelle zeigt erfundene Ergebnisse nach gleicher Zeit:\n\n| Flüssigkeit | mit Trennlage | direkter Kontakt |\n| --- | --- | --- |\n| Wasser ohne Salzzusatz | keine Löcher | keine Löcher |\n| dasselbe Wasser mit Kochsalz | 3 Löcher | 14 Löcher |\n\nWelche Vergleiche zeigen den Einfluss des Kontakts und welche den des Salzzusatzes? Beweist die Tabelle, dass allein Chlorid-Ionen die Löcher verursachen?\n\n3. Als Abdeckung stehen die Folie und ein passender Deckel aus derselben Stahlsorte wie die Schale zur Wahl. Der Deckel blieb im gleichen Test mit Salz unbeschädigt. Die Folie ist leichter und lässt sich um unregelmäßige Ränder biegen. Welche Abdeckung wählst du für die nasse Schale, und welche für eine trockene Schale, an deren unregelmäßigen Rand sich die Abdeckung anschmiegen muss? Begründe jeweils.\n\nSchreib gern auf, was du dazu denkst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c95f6059-d7c2-5bcd-b61e-95e3577efdb2",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c95f6059-d7c2-5bcd-b61e-95e3577efdb2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Einstieg:** Ich vermute, Aluminium bildet an der Luft sofort eine dünne, dichte Oxidschicht (Al₂O₃), die das Metall darunter vor weiterem Angriff schützt. Das Potenzial sagt nur, dass Aluminium reagieren *will*, nicht wie schnell.\n\n**1.** An trockener Luft bildet sich auf der Folie eine zusammenhängende, festhaftende Oxidschicht. Sie ist passiv und schützt vor Sauerstoff und Wasser. Chlorid-Ionen können diese Schicht an kleinen Stellen durchdringen oder stören, und dort entsteht eine kleine blanke Stelle, die als Anode wirkt. Der Stahl hat in der Lösung das höhere Potenzial, also ist er die Kathode: An ihm wird O₂ reduziert (O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻). Bei Kontakt fließen die Elektronen vom Aluminium zum Stahl. Die Anodenreaktion ist Al → Al³⁺ + 3 e⁻. Die große Stahlfläche zieht viel Strom, der sich auf die winzigen offenen Stellen im Aluminium konzentriert. Dadurch entstehen tiefe Löcher (Lochfraß) statt einer gleichmäßigen Abtragung.\n\n**2.**\n- Einfluss des Kontakts: Vergleich innerhalb einer Zeile, also mit Trennlage und direkter Kontakt. Mit Salz: 3 gegenüber 14 Löchern. Ohne Salz: 0 gegenüber 0, also dort kein Unterschied.\n- Einfluss des Salzzusatzes: Vergleich innerhalb einer Spalte, also Wasser ohne und mit Kochsalz. Mit Trennlage: 0 gegenüber 3. Mit Kontakt: 0 gegenüber 14.\n- Die Tabelle beweist nicht, dass *allein* Chlorid-Ionen die Löcher verursachen. Auch ohne Kontakt gibt es mit Salz 3 Löcher, Salz ist also nötig. Aber mit Kontakt sind es 14, der Kontakt verstärkt den Effekt deutlich. Ohne Salz gibt es auch mit Kontakt keine Löcher. Chlorid ist also die Voraussetzung, der Kontakt verstärkt. Außerdem ist die Leitfähigkeit mit Salz höher, das könnte auch mitspielen. Die Tabelle trennt das nicht, und es sind nur eine Messreihe und erfundene Werte.\n\n**3.**\n- Nasse Schale: Ich wähle den Stahldeckel. Er blieb im Salztest unbeschädigt, und es gibt keinen Kontakt zwischen zwei verschiedenen Metallen, also keine Kontaktkorrosion. Die Folie würde am Rand Löcher bekommen.\n- Trockene Schale mit unregelmäßigem Rand: Ich wähle die Folie. Ohne Flüssigkeit und Chlorid gibt es keinen Stromkreis, und die Oxidschicht schützt das Aluminium. Sie ist leicht und passt sich dem Rand an. Der starre Deckel würde bei unregelmäßigem Rand schlecht passen. Bedingung: Die Schale muss wirklich trocken bleiben, sonst kann es wieder zu Lochfraß kommen.\n\nHabe ich das so richtig begründet?",
+   "coach": [
+    "Ja, das ist richtig und gut begründet.\n\n- **Einstieg:** Du hast die Passivierung durch die dichte Al₂O₃-Schicht genannt. Du hast auch gesehen, dass das Standardpotenzial nur die Bereitschaft zur Reaktion zeigt und nicht ihre Geschwindigkeit.\n- **Aufgabe 1:** Die Oxidschicht schützt an trockener Luft. Chlorid stört sie örtlich, und die kleine Anode steht einer großen Stahlkathode gegenüber. Beide Teilgleichungen und der Elektronenweg stimmen, und du hast den Lochfraß dadurch erklärt.\n- **Aufgabe 2:** Du hast die Vergleiche richtig zugeordnet. Zeilen zeigen den Einfluss des Kontakts, Spalten den des Salzes. Du hast auch begründet, warum die Tabelle Chlorid nicht als alleinige Ursache beweist: Salz ist nötig, der Kontakt verstärkt, und die Leitfähigkeit könnte mitspielen.\n- **Aufgabe 3:** Du hast Stahldeckel für die nasse und Folie für die trockene Schale gewählt. Beide Entscheidungen hast du aus den Bedingungen begründet, mit dem Zusatz, dass die Schale trocken bleiben muss.\n\nNach meiner Einschätzung hast du das Lernziel „Korrosionsverhalten von Metallen beurteilen“ gemeistert, und der Fortschritt ist gespeichert.\n\nAls Nächstes folgt die Prüfung „Reparatur im Wellenkanal“. Sie fasst das Thema zusammen und ist wie eine schriftliche Klausur aufgebaut. Du bearbeitest alles allein und gibst es einmal ab. Währenddessen gibt es keine Hilfen. Ist es für dich okay, damit weiterzumachen? Oder möchtest du vorher noch bei Fragen zum Aluminium- oder Passivierungsthema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c95f6059-d7c2-5bcd-b61e-95e3577efdb2",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c95f6059-d7c2-5bcd-b61e-95e3577efdb2",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d2510b7-553f-5a79-8b22-abe6375c3768",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d2510b7-553f-5a79-8b22-abe6375c3768",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reparatur im Wellenkanal\n\nDas ist eine Prüfung, wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst **einmal vollständig** ab. Bis dahin gebe ich keine Hilfen und bespreche keine Teile. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. **Maximal erreichbar: 12 Punkte.**\n\n---\n\n**Aufgabe**\n\nIn einem Wellenkanal prüft ein Labor, wie gut Deiche halten. Eine bewegliche Wand erzeugt Wellen in neutraler Kochsalzlösung mit gelöstem Sauerstoff. Alle Versuchsergebnisse und Angebote sind erfundene Modelldaten.\n\n**A · Die Pumpe und die Wand**\n\nDas Gehäuse der Pumpe besteht aus Metall G. Ein neuer Metalldeckel sitzt direkt darauf. Beide Teile sind blank und unter Wasser. Seit dem Einbau verliert das Gehäuse in der Nähe des Deckels viel mehr Metall als vorher. Trennt man beide Teile elektrisch, verschwindet dieser zusätzliche Verlust.\n\nFür den Deckel kommen P und Q infrage. Das Labor hat die Potenziale der Metalle einzeln im Wasser des Kanals gegen dieselbe Vergleichselektrode gemessen. Gehe davon aus, dass sich die Oberflächen bei Kontakt nicht durch neue Schutzschichten verändern.\n\n| Metall | G | P | Q |\n| --- | --- | --- | --- |\n| Potenzial | −0,53 V | −0,81 V | −0,19 V |\n\nWelcher Deckel ist eingebaut? Erschließe ihn aus dem Schaden und den Messwerten. Erkläre dazu das Lokalelement mit Anode, Kathode und den Wegen der Ladungsträger. Schützt ein edlerer Deckel das Gehäuse hier besser? Welche Reaktion läuft an der Kathode ab? Gib ihre Teilgleichung an.\n\nDie bewegliche Wand besteht aus einem anderen Metall, das im Kanalwasser ohne Schutz korrodiert. Sie bekommt eine dichte Gummischicht. Treibholz kann kleine Löcher hineinreißen. Für Verfahren R wird die Schicht regelmäßig ausgebessert. Bei Verfahren S kommen zusätzlich blanke Metallblöcke als Opferanoden ins Wasser. Die Blöcke sind für die Größe der Wand ausgelegt und über Kabel mit ihrem Mittelteil verbunden.\n\nWie unterscheiden sich R und S an einem frischen Loch in der Beschichtung des Mittelteils? Erkläre den passiven und den aktiven Schutz auf Teilchenebene. Ein Randstück der Wand ist durch eine isolierende Dichtung elektrisch vom Rest der Wand getrennt. Es hat kein eigenes Kabel. Begründe, wie gut S an einem Loch in der Gummischicht dieses Randstücks schützt.\n\nBeide Verfahren halten die Wand bei der vorgesehenen Wartung zwölf Jahre lang einsatzfähig. Die Tabelle enthält alle Kosten für diesen Zeitraum ohne Rückgewinnung. Bei S sind die Reparaturen im Preis der Blöcke enthalten. Gummiabfall wird gesammelt. Gelöstes Metall lässt sich nur mit Aufwand aus dem Wasser entfernen. Am Ende des zwölften Jahres wird die Anlage abgebaut.\n\n| Verfahren | Einbau samt erster Ausstattung | Wartung | Umweltfolgen in zwölf Jahren |\n| --- | --- | --- | --- |\n| R | 980 Euro | jedes Jahr außer dem letzten 120 Euro | 27 kg Gummiabfall |\n| S | 1 460 Euro | alle sieben Jahre neue Blöcke für 620 Euro pro Satz | 11 kg Gummiabfall und 550 g Anodenmetall im Wasser |\n\nWelches der beiden Verfahren empfiehlst du zu den Bedingungen der Tabelle? Vergleiche die Gesamtkosten und beide Umweltfolgen. Begründe, welches Kriterium für dich den Ausschlag gibt. Für S bietet das Labor an, das gesamte gelöste Anodenmetall zurückzugewinnen. Zusätzlich zum Preis je Gramm verlangt es einmalig 55 Euro. Wie hoch darf der Preis je Gramm höchstens sein, damit S insgesamt nicht teurer ist als R?\n\n**B · Zwei Teile für die Messgeräte**\n\nFür eine Halterung in der Luft über dem Kanal und einen ständig eingetauchten Fühler stehen reines Titan und eine preiswertere Legierung T zur Wahl. Beide sind fest genug. In der Spannungsreihe steht Titan weit auf der unedlen Seite. In passenden Versuchen prüft das Labor, was nach einem Kratzer passiert.\n\n| Werkstoff | feuchte Luft über dem Kanal | Wasser des Kanals |\n| --- | --- | --- |\n| Titan | dichte Oxidschicht wächst nach | dichte Oxidschicht wächst nach |\n| T | dichte Oxidschicht wächst nach | am Kratzer bleiben Löcher, die tiefer werden |\n\nJemand schlägt in einer erfundenen Notiz vor, überall T zu verwenden. „Titan ist ein unedles Metall. Deshalb müsste es nach einem Kratzer rasch zerstört werden. Bei T wächst die Schicht ja wieder nach.“\n\nPrüfe die Begründung. Wie erklärst du die Abweichung von der Vorhersage? Wähle für jedes Teil den günstigsten Werkstoff, der sich unter den jeweiligen Bedingungen nach einem Kratzer wieder schützt. Welche Rolle könnten Chlorid-Ionen beim Befund an T spielen, und was beweisen die Versuche dazu?\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, schriftlich oder gesprochen. Bei Zeichnungen oder Skizzen bitte als gut lesbares Foto."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d2510b7-553f-5a79-8b22-abe6375c3768",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Prüfung „Reparatur im Wellenkanal“**\n\n**A · Pumpe und Wand**\n\n**Deckel:** Das Gehäuse G verliert in der Nähe des Deckels mehr Metall. Es ist also die Anode und hat das niedrigere Potenzial. Der Deckel ist die Kathode und hat das höhere Potenzial. Ein Deckel aus P (−0,81 V) wäre unedler als G (−0,53 V). Er würde sich selbst opfern und G schützen. Aus Q (−0,19 V) ist er edler als G. **Eingebaut ist also Q.**\n\n**Lokalelement:**\n- Anode (G): G → Gⁿ⁺ + n e⁻\n- Kathode (Deckel Q): O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻. Das Wasser ist neutral und enthält Sauerstoff, daher wird Sauerstoff reduziert und kein H₂ gebildet.\n- Die Elektronen fließen über die Berührungsstelle von G zu Q.\n- In der Kochsalzlösung wandern Kationen zur Kathode und Anionen (Cl⁻, OH⁻) zur Anode.\n- Wird elektrisch getrennt, gibt es keinen Elektronenweg mehr. Dann verschwindet der Zusatzverlust, das passt zur Beobachtung.\n\n**Edlerer Deckel:** Nein, er schützt nicht besser. Je edler der Deckel im Vergleich zu G ist, desto größer ist die Potenzialdifferenz und desto stärker wird G angegriffen. Zum Schutz bräuchte man einen unedleren Deckel wie P.\n\n**Wand, R und S an einem frischen Loch:**\n- **R (passiv):** Die Gummischicht trennt das Metall vom Elektrolyten. Im Loch liegt das Metall frei und wird dort örtlich oxidiert. Die Angriffsfläche ist klein, der Angriff dort aber stark (Lochfraß). Er wird erst gestoppt, wenn man die Stelle ausbessert.\n- **S (aktiv):** Die Opferanode ist unedler als das Wandmetall und über das Kabel mit der Wand verbunden. Sie wird oxidiert, ihre Elektronen fließen zur Wand. Die Wand wird zur Kathode, und im Loch wird O₂ reduziert. Das Wandmetall selbst gibt keine Elektronen ab und bleibt erhalten. Der Schutz wirkt also auch ohne sofortige Reparatur.\n- **Randstück:** Es ist elektrisch isoliert und hat kein Kabel. Deshalb gibt es keinen Elektronenweg von der Opferanode, und S schützt dort kaum bis gar nicht. Ionen im Wasser allein schließen den Stromkreis nicht. Ein Loch am Randstück korrodiert wie bei R und müsste repariert werden.\n\n**Kosten:**\n- R: 980 + 11 · 120 = 980 + 1 320 = **2 300 Euro**. Im letzten Jahr gibt es keine Wartung, also 11 Jahre.\n- S: 1 460 + 620 = **2 080 Euro**. Der erste Satz ist im Einbau enthalten, der zweite Satz kommt im Jahr 7, und im Jahr 12 wird abgebaut.\n- S ist um 220 Euro billiger.\n\n**Umwelt:**\n- R erzeugt 27 kg Gummiabfall, der gesammelt wird.\n- S erzeugt 11 kg Gummiabfall und 550 g Metall im Wasser, das sich kaum entfernen lässt.\n\n**Empfehlung:** Ich empfehle S. Den Ausschlag gibt für mich die Kombination aus geringeren Kosten und besserem Schutz an Löchern im Mittelteil. Dazu kommt weniger Abfall, der entsorgt werden muss. Der Nachteil ist das gelöste Metall. Das ist schwer rückholbar, während Gummiabfall sich sammeln lässt. Deshalb ist die Rückgewinnung sinnvoll, wenn sie bezahlbar ist.\n\n**Rückgewinnung:** Die Bedingung ist 2 080 + 55 + 550 g · p ≤ 2 300.\n- 550 · p ≤ 2 300 − 2 135 = 165\n- p ≤ 165 / 550 = 0,30\n- **Der Preis darf höchstens 0,30 Euro je Gramm betragen.**\n\n**B · Zwei Teile für die Messgeräte**\n\n**Prüfung der Notiz:**\n- Die Aussage „unedel, also rasch zerstört“ ist falsch. Das Potenzial zeigt nur die Triebkraft, nicht die Geschwindigkeit.\n- Titan bildet eine dichte, festhaftende Oxidschicht (Passivierung), die nach einem Kratzer nachwächst. Sie schützt das Metall darunter.\n- Die Notiz ist auch bei T unvollständig. Dort wächst die Schicht nur in feuchter Luft nach, im Kanalwasser aber nicht. Dort entstehen Löcher, die tiefer werden. „Überall T“ stimmt daher nicht.\n\n**Wahl der Werkstoffe:**\n- **Halterung in der Luft:** T. Sie ist preiswerter und schützt sich dort nach einem Kratzer wieder.\n- **Eingetauchter Fühler:** reines Titan, denn nur dort wächst die Schicht im Kanalwasser nach.\n\n**Chlorid:**\n- Chlorid-Ionen könnten die Oxidschicht an kleinen Stellen durchdringen oder stören. Dann entstünde dort eine kleine Anode, und es käme zu Lochfraß, der tiefer wird.\n- Die Versuche **beweisen das nicht**. Sie vergleichen nur feuchte Luft mit Kanalwasser. Das Kanalwasser unterscheidet sich aber nicht nur im Chlorid, sondern auch durch Dauerbenetzung, gelösten Sauerstoff und andere Stoffe.\n- Um Chlorid als Ursache zu zeigen, bräuchte man Versuche mit und ohne Chlorid bei sonst gleichen Bedingungen.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Reparatur im Wellenkanal“ mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel gemeistert, und der Fortschritt ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3/3):** Du hast aus dem Schaden und den Potenzialen richtig auf Q als Kathode geschlossen. G ist die Anode. Du hast den Elektronenfluss von G zu Q und die Ionenwanderung beschrieben. Dazu kommt die richtige Teilgleichung der Sauerstoffreduktion. Dass ein edlerer Deckel hier schadet, hast du ebenfalls erkannt.\n- **A2 (3/3):** Du hast den Unterschied zwischen passivem und aktivem Schutz auf Teilchenebene erklärt. Die Opferanode liefert über das Kabel Elektronen für die Sauerstoffreduktion am Loch. Am isolierten Randstück fehlt der Elektronenweg, und Ionen im Wasser ersetzen ihn nicht.\n- **A3 (3/3):** Deine Kosten stimmen: R kostet 2 300 Euro und S kostet 2 080 Euro. Du hast die Umweltfolgen gegeneinander abgewogen und die Grenze von 0,30 Euro je Gramm richtig hergeleitet.\n- **B (3/3):** Du hast die Gleichsetzung von „unedel“ mit „rasch zerstört“ widerlegt. Die Wahl stimmt: T für die Halterung und Titan für den Fühler. Du hast richtig gesehen, dass die Versuche eine Störung der Schicht durch Chlorid zulassen, sie aber nicht beweisen.\n\n**Zur Musterlösung:** Sie empfiehlt bei den Verfahren R, weil sich Gummiabfall einsammeln lässt und gelöstes Metall nicht. Du hast dich für S entschieden, weil es billiger ist und am Loch besser schützt. Dabei hast du den Nachteil des gelösten Metalls genannt. Beide Wege zählten voll, denn gefragt war eine nachvollziehbare Gewichtung.\n\nDie Prüfung ist abgeschlossen, und alle 4 Ziele dieses Abschnitts sind gemeistert. Im Moment ist kein weiteres Ziel zur Auswahl veröffentlicht. Möchtest du noch Fragen zur Prüfung oder zur Musterlösung besprechen? Oder machst du für heute Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2d2510b7-553f-5a79-8b22-abe6375c3768"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2d2510b7-553f-5a79-8b22-abe6375c3768",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2d2510b7-553f-5a79-8b22-abe6375c3768",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 26.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Bei A3 hast du geschrieben, die Musterlösung empfiehlt R, weil sich Gummiabfall einsammeln lässt. Wäre meine Empfehlung S auch dann noch vertretbar gewesen, wenn die Rückgewinnung des Anodenmetalls mehr als 0,30 Euro je Gramm gekostet hätte? Oder wäre dann R die bessere Wahl gewesen?\n\nDanach möchte ich gern heute noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zu deiner Frage:** Ja, S wäre auch dann noch vertretbar gewesen. Die Prüfung hat dafür eine Begründung verlangt und nicht eine bestimmte Empfehlung.\n\n- **Mit Rückgewinnung zu über 0,30 Euro je Gramm:** Dann wäre S inklusive Rückgewinnung teurer als R. Die Kostenersparnis von 220 Euro wäre aufgebraucht.\n- **Ohne Rückgewinnung:** Dann kostet S weiter 2 080 Euro. Ein Vorteil bleibt, und das Metall bleibt im Wasser.\n- **Was die Empfehlung dann tragen müsste:** Dein Argument ist der bessere Schutz an Löchern im Mittelteil. Er bleibt bestehen, ist aber nur ein Teil der Begründung. Du müsstest offen sagen, dass du die Mehrkosten und das gelöste Metall dafür in Kauf nimmst.\n- **Wann R besser passt:** R wäre überzeugender, wenn dir der Eintrag von gelöstem Metall am wichtigsten ist, den man kaum rückgängig machen kann. Das gilt auch, wenn die Rückgewinnung teurer als 0,30 Euro je Gramm ist. Die Einsparung von 220 Euro verschwindet dann.\n- **Der Hauptunterschied:** Bei R lässt sich der Gummiabfall einsammeln, und die Mehrkosten sind kalkulierbar. Beim gelösten Metall ist das nicht so.\n\nDie Grenze von 0,30 Euro je Gramm ist also kein Umschaltpunkt, an dem die richtige Antwort wechselt. Sie ist der Punkt, an dem der Kostenvorteil von S verschwindet. Danach entscheidet allein deine Gewichtung von Schutz und Umwelt.\n\n**Zum Weiterlernen:** Im Moment ist kein nächstes Lernziel automatisch ausgewählt, und es gibt keinen Lernplan. Du kannst also einen Lernbereich wählen. Zur Auswahl stehen:\n\n- **Rost und Rostschutz**\n- **Halbjahr Q3**\n- **Sekundarstufe II**\n- **Chemie** (die gemeinsame Wurzel)\n\nZu „Rost und Rostschutz“ gehört auch die Prüfung „Die Rinnen am Brunnen“. Welchen Bereich möchtest du als Nächstes angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das beantwortet meine Frage: Die Grenze von 0,30 Euro je Gramm ist also nur der Punkt, an dem der Kostenvorteil von S verschwindet, und danach zählt meine Gewichtung.\n\nIch möchte gern weiterlernen und wähle **Rost und Rostschutz**, weil es als Erstes genannt ist und thematisch direkt an das anschließt, was ich gerade gemacht habe.",
+   "coach": [
+    "Dein aktives Lernziel: Die Rinnen am Brunnen\n\nMit „Rost und Rostschutz“ bist du jetzt bei der nächsten Prüfung. Sie schließt direkt an dein Thema an. Auch sie ist wie eine schriftliche Klausur aufgebaut. Du bearbeitest alles allein und gibst **einmal vollständig** ab. Vorher bespreche und korrigiere ich nichts und gebe keine Hilfen. **Maximal erreichbar: 12 Punkte.**\n\n---\n\n**Aufgabe**\n\nIn einem Hofbrunnen läuft Wasser durch Rinnen aus Zink. Eine Werkstatt untersucht zwei Stücke aus derselben Rinne. Die folgenden Angaben sind Modelldaten. Betrachte nur den Beginn der Korrosion. Zink bildet dabei Zn²⁺-Ionen.\n\n**A · Spuren im Wasser**\n\nDas erste Stück liegt in neutralem Brunnenwasser, in dem Sauerstoff und etwas Kochsalz gelöst sind. An der Stelle P treten Zink-Ionen aus dem Blech aus. Etwas weiter rechts bei Q wird Sauerstoff verbraucht. Dazwischen bildet sich ein weißer Streifen aus Zinkhydroxid, Zn(OH)₂.\n\nWie arbeiten P und Q als Lokalelement zusammen? Erkläre das mit beiden Teilgleichungen, den Rollen von Donator und Akzeptor und den Wegen der Ladungsträger. Ordne Anode und Kathode zu. Welche Rolle spielt das Salz im Stromkreis? Wird es in den Teilreaktionen verbraucht? Warum kann der weiße Streifen zwischen P und Q liegen? Gib auch die Gleichung für seine Bildung an.\n\nDas zweite Stück liegt entweder in frischem Brunnenwasser wie das erste oder in einer sauren Flüssigkeit ohne Sauerstoff. Betrachte für jede Flüssigkeit nur den jeweils passenden der beiden Korrosionsvorgänge aus der Lektion. Das Gefäß ist geschlossen. Im Modell zählt man alle Sauerstoff- und Wasserstoffmoleküle, auch die gelösten. Als 26 Zinkatome in Lösung gehen, ändert sich diese Gesamtzahl um 26. Ob sie zu- oder abnimmt, ist nicht vermerkt. Welche Flüssigkeit ist es? Prüfe beide Möglichkeiten mit den Teilgleichungen und der Zahl der übertragenen Elektronen. Welche Teilchen nehmen im ermittelten Fall die Elektronen auf und wie viele sind es?\n\nUnter den Rinnen liegen zwei getrennte Becken mit sauerstoffhaltigem Wasser. In jedem sitzt eine Klappe aus Eisen. Ein blanker Zinkblock im linken Becken ist durch Drähte mit beiden Klappen verbunden. Zink ist unedler als Eisen. Die Drähte sind die einzige Verbindung zwischen den Becken. Der Block reicht für beide Klappen aus, wenn der Stromkreis jeweils geschlossen ist.\n\nWelche Klappe kann der Block als Opferanode schützen? Begründe den Unterschied mit dem Weg der Ladung durch Metall und Wasser und der Reaktion, die dadurch an der Klappe zurückgeht. Wie ließe sich die andere Klappe schützen, ohne eine weitere Verbindung zwischen den Becken herzustellen?\n\n**B · Das Gitter über dem Abfluss**\n\nEin Eisengitter am Brunnen war den ganzen Sommer über trocken. Unter einer scheinbar geschlossenen braunen Rostschicht hat es in dieser Zeit kaum Eisen verloren. Im Herbst wird es wieder regelmäßig nass. „Im Sommer fehlte das Wasser zum Rosten“, heißt es in einem erfundenen Werkstattbericht. „Weil der Rost das ganze Gitter bedeckt, ist es auch im Herbst so gut geschützt wie mit einem dichten Anstrich.“\n\nPrüfe die beiden Sätze im Zitat. Erkläre am Bau der Schichten, ob man aus der Beobachtung im Sommer auf den Schutz im Herbst schließen kann. Ein Labor kann messen, wie dick das metallische Eisen unter dem Rost noch ist. Wie würdest du an zwei gleich großen, gleich verrosteten Stücken allein den Einfluss der Feuchtigkeit auf den Eisenverlust prüfen? Welche Messwerte würdest du vergleichen?\n\n---\n\nSchick mir deine vollständige Abgabe, schriftlich oder gesprochen. Bei Zeichnungen oder Skizzen bitte als gut lesbares Foto. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:5badeabf-aa5e-5c0b-9a6d-e2d66b215714"
+      ],
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8847510c-2277-5392-9271-07a0779e54c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8847510c-2277-5392-9271-07a0779e54c2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 2.8
+   }
+  }
+ ]
+}

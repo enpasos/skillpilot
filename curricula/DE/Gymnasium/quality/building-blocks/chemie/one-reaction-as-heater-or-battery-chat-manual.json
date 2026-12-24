@@ -1,0 +1,1043 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "8da670ac-9496-504e-9b82-dc86321468b8",
+ "label": "one-reaction-as-heater-or-battery",
+ "title": "Dieselbe Reaktion als Heizung oder Batterie",
+ "taskId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+ "contentSha256": "sha256:333bff10c00931af1d6a37a070827f13f1cf9930bd7f5ceac4493c5bc5cadc25",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8eccb22da1f1d16686ae4422dd669b95b547ced9b784efdf3532c071a46c70cd"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ee91d0e3",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "one-reaction-as-heater-or-battery"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-ee91d0e3/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:92f8a97b895c19dd04daaa3b4a0ca52646303e3859cc9c9314e5512d3ba0d5c9",
+   "sha256": "sha256:e69f0484cfc86cfa87218181dc00e6aca782795b3f0681154b4594b6ac254f71",
+   "bytes": 54115,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 2
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f2fcf83131e4b5c257c7f8cc0818da1a744e0e7ecf9cab5124278197f7799c8d",
+    "rubricRevision": "sha256:f1323545b949766546a469fea9eae49f6316251d99b1b217cc3546499282bb55",
+    "fingerprint": "sha256:cada16e9be51f58039f17b078e36239c28eca5191653afce09e897ae505eaeef",
+    "passedAt": "2026-12-24T20:32:20.129104Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f2fcf83131e4b5c257c7f8cc0818da1a744e0e7ecf9cab5124278197f7799c8d",
+    "rubricRevision": "sha256:f1323545b949766546a469fea9eae49f6316251d99b1b217cc3546499282bb55",
+    "fingerprint": "sha256:cada16e9be51f58039f17b078e36239c28eca5191653afce09e897ae505eaeef",
+    "passedAt": "2026-12-24T20:32:20.129104Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+   "toTitle": "Wirkungsgrade vergleichen",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 2,
+   "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:29:17.281Z",
+   "endedAt": "2026-12-24T20:30:39.490Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:30:40.890Z",
+   "endedAt": "2026-12-24T20:33:24.115Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cc803809-fa7f-517c-b356-9f2f7caf21a5": "Energiekonzept auf Donator-Akzeptor-Reaktionen anwenden",
+  "96fd8608-8d98-53f0-9b86-1311c3220fd3": "Elektrische Arbeit galvanischer Zellen ermitteln",
+  "cbe229d6-e0a7-520e-84b2-336d24f0567a": "Wie viel Gas brauchte das Modellauto?",
+  "3ec31fe1-e01b-5edd-bd9a-936191d67639": "Wirkungsgrade vergleichen",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen"
+ },
+ "cost": {
+  "coachUsd": 0.9894,
+  "learnerUsd": 0.2829,
+  "totalUsd": 1.2723
+ },
+ "startedAt": "2026-12-24T20:29:17.281Z",
+ "finishedAt": "2026-12-24T20:33:24.115Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Dein Fach ist Chemie (Leistungskurs, Sekundarstufe II). Aktuell kannst du mit einem dieser beiden Lernziele weitermachen:\n\n1. **Energiekonzept auf Donator-Akzeptor-Reaktionen anwenden**\n   Du untersuchst die Energieumsätze von Protonen- und Elektronenübertragungen durch Temperaturmessungen. Mit Temperaturänderung, Masse und spezifischer Wärmekapazität der Lösung schätzt du ab, wie viel Wärme das System abgibt oder aufnimmt.\n\n2. **Elektrische Arbeit galvanischer Zellen ermitteln**\n   Du bestimmst die elektrische Arbeit einer galvanischen Zelle aus Spannungs-, Stromstärke- und Zeitmessungen. Dann ordnest du sie unter den angegebenen Bedingungen als umgewandelte chemische Energie ein.\n\nWelches möchtest du angehen? Sag mir einfach die Nummer oder den Titel. Wenn du zeigen willst, was du schon kannst, können wir auch über eine Prüfung sprechen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cc803809-fa7f-517c-b356-9f2f7caf21a5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: Energiekonzept auf Donator-Akzeptor-Reaktionen anwenden\n\n**Der Einstieg:** Ein Taschenwärmer soll warm werden, eine Batterie möglichst nicht. Mit Zink und Kupfer-Ionen geht beides.\n\nZn + Cu²⁺ → Zn²⁺ + Cu\n\nZink gibt zwei Elektronen ab, und Kupfer-Ionen nehmen sie direkt an der Zinkoberfläche auf. Dann geht die Energie als Wärme an die Lösung. In einer Batterie würde ein Teil davon ein Gerät antreiben.\n\n**Wie viel Wärme nimmt die Lösung auf?** Das rechnest du wie beim Kalorimeter:\n\nQ = m · c · ΔT, mit c = 4,18 J/(g·K) für verdünnte wässrige Lösung\n\n**Beispiel:** 50 g Lösung, 0,0050 mol Cu²⁺ setzen sich um, ΔT = +5,2 K.\n- Q = 50 · 4,18 · 5,2 J ≈ 1087 J.\n- Die reagierenden Stoffe geben diese Wärme ab. Deshalb ist die Reaktionsenthalpie negativ:\n Δ_rH ≈ −1,0868 kJ / 0,0050 mol ≈ **−220 kJ/mol**.\n- Dabei vernachlässigen wir die Wärme, die an Metall, Glas und Luft geht. Der echte Anstieg wäre sonst etwas kleiner.\n\n**Wichtig:** Ein größerer Temperaturanstieg heißt nicht automatisch mehr Energie je Mol. Halb so viel Lösung erwärmt sich bei gleicher Wärme doppelt so stark. Das gilt auch bei Protonenübergängen. Sinkt die Temperatur, ist ΔT negativ, und die Lösung gibt Wärme ab. Der ganze Vorgang nimmt sie dann auf.\n\n**Jetzt bist du dran.** Hier ist eine Messreihe, die du auswerten kannst. Essig (5 %, 100 mL) reagiert mit Natron (5 g). Natron liefert Hydrogencarbonat, HCO₃⁻.\n\nTemperatur alle 15 s ab dem Start: 22,1 °C, 20,4 °C, 19,2 °C, 18,9 °C, 19,0 °C.\n\n1. Wie ändert sich die Temperatur vom Start bis zum Minimum? Warum lässt man Essig und Natron vorher eine Stunde nebeneinander stehen?\n2. Erkläre die Protonenübertragung von der Essigsäure auf Hydrogencarbonat und den Schaum. Ordne Donator und Akzeptor zu.\n3. Schätze mit 100 g Flüssigkeit und c = 4,18 J/(g·K) die Wärme mit Vorzeichen ab. Welchen Wert bekämst du, wenn du ab dem Start nur jede zweite Ablesung verwendest? Was folgt daraus für den gesamten Vorgang und was für den Protonenübergang allein?\n\nSchreib einfach, was du schon weißt. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96fd8608-8d98-53f0-9b86-1311c3220fd3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Bearbeitung:\n\n**1.** Die Temperatur geht von 22,1 °C auf 18,9 °C, also ΔT = 18,9 − 22,1 = **−3,2 K**. Essig und Natron stehen vorher eine Stunde nebeneinander, damit beide Raumtemperatur haben. Dann kommt die Änderung wirklich von der Reaktion und nicht von einem Temperaturunterschied beim Mischen.\n\n**2.** Die Essigsäure CH₃COOH ist der Protonendonator, das Hydrogencarbonat HCO₃⁻ ist der Akzeptor:\nCH₃COOH + HCO₃⁻ → CH₃COO⁻ + H₂CO₃\nH₂CO₃ ist instabil und zerfällt: H₂CO₃ → H₂O + CO₂. Das CO₂ entweicht als Gas, das ist der Schaum.\n\n**3.** Rechnung mit allen Werten bis zum Minimum:\nQ = m · c · ΔT = 100 g · 4,18 J/(g·K) · (−3,2 K) = **−1338 J ≈ −1,3 kJ**\nDas Vorzeichen ist negativ, weil die Lösung Wärme abgibt.\n\nMit nur jeder zweiten Ablesung habe ich 22,1; 19,2; 19,0 °C. Dann ist ΔT = 19,0 − 22,1 = −3,1 K und\nQ = 100 · 4,18 · (−3,1) = −1296 J ≈ −1,3 kJ.\nDas ist fast derselbe Wert. Ich habe den echten Tiefpunkt von 18,9 °C nicht erwischt, der Fehler ist aber klein.\n\nWas daraus folgt: Die Lösung gibt etwa 1,3 kJ ab, also nimmt der Gesamtvorgang diese Wärme auf. Er ist **endotherm**, ΔH ist positiv. Pro Mol Natron (5 g : 84 g/mol ≈ 0,06 mol, Natron ist begrenzend) wären das ungefähr +22 kJ/mol.\n\nÜber den Protonenübergang allein kann ich daraus nichts sicher sagen. Gemessen wird der ganze Vorgang, also auch das Lösen des Natrons und das Entweichen des CO₂-Gases. Außerdem strömt Wärme aus der Umgebung nach, daher ist der echte Temperaturabfall etwas größer als gemessen. Den Anteil der Protonenübertragung kann ich mit dieser Messung nicht abtrennen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe. Meiner Einschätzung nach ist dieses Lernziel gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Messreihe:** Du hast ΔT = −3,2 K vom Start bis zum Minimum bestimmt. Du hast auch richtig begründet, dass Essig und Natron vorher dieselbe Temperatur haben müssen. So kommt der Effekt von der Reaktion und nicht vom Mischen.\n- **Protonenübertragung:** CH₃COOH ist der Donator und HCO₃⁻ der Akzeptor. Das entstehende H₂CO₃ zerfällt zu H₂O und CO₂, und das CO₂ ist der Schaum.\n- **Wärmeabschätzung:** Du hast Q mit Vorzeichen für beide Messabstände berechnet: −1,3 kJ mit allen Werten und −1,3 kJ mit jeder zweiten Ablesung. Du hast gemerkt, dass der echte Tiefpunkt dabei knapp verfehlt wird, der Fehler aber klein bleibt.\n- **Einordnung:** Die Lösung gibt Wärme ab, also ist der Gesamtvorgang endotherm (ca. +22 kJ/mol Natron).\n- **Grenzen der Aussage:** Du hast zu Recht gesagt, dass man den Anteil des Protonenübergangs aus dieser Messung nicht abtrennen kann. Dazu gehören auch das Lösen und das Entweichen des Gases, und von außen strömt Wärme nach.\n\nAls Nächstes steht **„Elektrische Arbeit galvanischer Zellen ermitteln“** an. Dabei bestimmst du die elektrische Arbeit aus Spannungs-, Stromstärke- und Zeitmessungen.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc803809-fa7f-517c-b356-9f2f7caf21a5",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "96fd8608-8d98-53f0-9b86-1311c3220fd3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Arbeit galvanischer Zellen ermitteln\n\n**Der Einstieg:** Auf deinem Schreibtisch dreht ein kleiner Motor ein Windrad. Die Zelle daneben erwärmt sich kaum. Wo bleibt die Energie aus der Reaktion von Zink mit Kupfer-Ionen?\n\nDie Elektronen gehen vom Zink durch den Motor zum Kupfer. Eine Salzbrücke verbindet die beiden Halbzellen. Die Zelle leistet elektrische Arbeit.\n\n**Wie viel Arbeit kommt am Motor an?**\n- Die Spannung U ist die Energie pro Ladung.\n- Die Stromstärke I ist die Ladung pro Sekunde, also fließt in der Zeit t die Ladung I · t.\n- Bleiben U und I konstant, gilt für den Betrag der Arbeit:\n\n|W_el| = U · I · t\n\nVolt · Ampere · Sekunde ergibt Joule.\n\n**Beispiel:** Am Motor liegen 0,80 V an und es fließen 20 mA = 0,020 A. In 300 s bekommt er\n\n|W_el| = 0,80 · 0,020 · 300 J = **4,8 J**.\n\nAus Sicht der Zelle ist das W_el = −4,8 J, denn sie gibt die Energie ab.\n\n**Wichtig:**\n- Ändern sich die Werte, rechnest du Abschnitt für Abschnitt mit fast konstanten Werten und addierst die Arbeiten.\n- Du brauchst die Spannung **unter Last**. Die Leerlaufspannung (z. B. 1,10 V ohne Strom) darfst du nicht mit dem Strom des laufenden Motors verrechnen, denn das sind zwei verschiedene Messungen.\n- Gibt die Zelle zusätzlich Wärme ab, addierst du die Beträge von Arbeit und Wärme. Bei gleichem Druck und sonst nur Volumenarbeit erhältst du so den Betrag der Enthalpieänderung. Die Arbeit allein sagt dir nichts über die Wärme.\n\n**Jetzt bist du dran: „Eine Leuchte mit Pause“.** Eine Akkuzelle versorgt eine Leselampe. Den winzigen Strom durch den Spannungsmesser vernachlässigst du. Die Werte gelten jeweils für den ganzen Abschnitt.\n- Bis 90 s nach dem Einschalten: 1,20 V und 150 mA.\n- Von 90 s bis 130 s ist die Lampe ganz vom Akku getrennt. Ein Messgerät zeigt am Akku 1,32 V.\n- Von 130 s bis 250 s: 1,15 V und 120 mA.\n\n1. Wie viel elektrische Arbeit erhält die Lampe insgesamt? Warum brauchst du eine der Spannungen dafür nicht?\n2. Im selben Versuch gibt die Zelle außerdem 8,24 J Wärme ab. Sie ist am Ende wieder so warm wie am Anfang, der Druck bleibt gleich. Weitere Arbeit und Kabelverluste vernachlässigst du. Woher stammt die Energie der Lampe? Wie groß ist die Enthalpieänderung der Zelle für diesen Lauf?\n3. In welcher der beiden Leuchtphasen fließt mehr Ladung durch die Lampe? Kannst du das schon an der Stromstärke erkennen? Begründe.\n\nSchreib, was du schon weißt. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Heute hast du das Lernziel „Energiekonzept auf Donator-Akzeptor-Reaktionen anwenden“ geschafft, und ich habe es gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Arbeit galvanischer Zellen ermitteln\n\nSchön, dass du weitermachst. Beim Ziel „Elektrische Arbeit galvanischer Zellen ermitteln“ hast du schon Vorwissen zu galvanischen Elementen und zu innerer Energie und Enthalpie.\n\n**Ausgangsfrage:** Ein kleiner Motor dreht ein Windrad. Die Zelle daneben (Zink und Kupfer-Ionen) erwärmt sich kaum. Wo bleibt die Energie aus der Reaktion?\n\n**Kurz erklärt:**\n- Die Spannung \\(U\\) sagt, wie viel Energie pro Ladungseinheit übertragen wird. Die Stromstärke \\(I\\) sagt, wie viel Ladung pro Sekunde fließt. Bei konstanten Werten gilt \\(|W_\\mathrm{el}| = U\\cdot I\\cdot t\\).\n- Beispiel: 0,80 V, 20 mA = 0,020 A und 300 s ergeben \\(|W_\\mathrm{el}| = 0{,}80\\cdot0{,}020\\cdot300\\,\\mathrm{J} = 4{,}8\\,\\mathrm{J}\\). Aus Sicht der Zelle gilt \\(W_\\mathrm{el} = -4{,}8\\,\\mathrm{J}\\).\n- Ändern sich die Werte, rechnest du Abschnitt für Abschnitt und addierst die Arbeiten.\n- Du brauchst die Spannung **unter Last**. Die Leerlaufspannung (zum Beispiel 1,10 V) passt nicht zum Strom des laufenden Motors.\n- Gibt die Zelle zusätzlich Wärme ab, addierst du die Beträge von Arbeit und Wärme. Bei konstantem Druck und sonst nur Volumenarbeit ergibt das den Betrag der Enthalpieänderung.\n\n**Deine Aufgabe: „Eine Leuchte mit Pause“**\n\nEine Akkuzelle versorgt eine Leselampe. Den winzigen Strom durch den Spannungsmesser kannst du vernachlässigen.\n- Bis 90 s nach dem Einschalten liegen 1,20 V an und es fließen 150 mA.\n- Dann ist die Lampe bis zum Stand von 130 s ganz vom Akku getrennt. Ein Messgerät zeigt am Akku 1,32 V.\n- Danach leuchtet die Lampe bis zum Stand von 250 s bei 1,15 V und 120 mA.\n\nDie Werte gelten jeweils für den ganzen Abschnitt.\n\n1. Wie viel elektrische Arbeit erhält die Lampe insgesamt? Weshalb brauchst du eine der Spannungen dafür nicht?\n2. Die Zelle gibt im selben Versuch außerdem 8,24 J Wärme ab. Sie ist am Ende wieder so warm wie am Anfang. Der Druck bleibt gleich. Weitere Arbeit und Verluste in den Kabeln vernachlässigst du. Woher stammt die Energie der Lampe und wie groß ist die Enthalpieänderung der Zelle für diesen Lauf?\n3. In welcher der beiden Leuchtphasen fließt mehr Ladung durch die Lampe? Kannst du das schon an der Stromstärke erkennen? Begründe.\n\nRechne selbst und schick mir deine Ergebnisse mit kurzer Begründung. Wenn du an einer Stelle hängst, sag es einfach, dann helfe ich dir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nPhase 1 dauert 90 s: W₁ = 1,20 V · 0,150 A · 90 s = 16,2 J.\nIn der Pause von 90 s bis 130 s ist I = 0, also ist W = 0.\nPhase 2 dauert von 130 s bis 250 s, also 120 s: W₂ = 1,15 V · 0,120 A · 120 s = 16,56 J.\nInsgesamt erhält die Lampe |W_el| = 16,2 J + 0 J + 16,56 J = **32,76 J**.\nDie 1,32 V brauche ich nicht. Das ist die Spannung ohne Strom, und ohne Strom wird keine Arbeit übertragen (W = U·I·t mit I = 0). Außerdem ist es keine Spannung unter Last.\n\n**Teil 2**\nDie Energie stammt aus der chemischen Reaktion in der Zelle. Die Enthalpie der Zelle nimmt dabei ab. Die Zelle ist am Ende wieder so warm wie am Anfang, also steckt keine Energie in einer Temperaturänderung. Der Druck bleibt konstant, und es gibt keine weitere Arbeit und keine Kabelverluste.\nDie Zelle gibt 32,76 J elektrische Arbeit und 8,24 J Wärme ab. Die Beträge addiere ich: 32,76 J + 8,24 J = 41,00 J.\nAlso gilt **ΔH = −41,00 J**. Das Vorzeichen ist negativ, weil die Zelle Energie abgibt.\n\n**Teil 3**\nFür die Ladung gilt Q = I·t.\nPhase 1: Q₁ = 0,150 A · 90 s = 13,5 C.\nPhase 2: Q₂ = 0,120 A · 120 s = 14,4 C.\nIn **Phase 2** fließt mehr Ladung, obwohl die Stromstärke dort kleiner ist.\nAn der Stromstärke allein sieht man das nicht, denn die Ladung hängt auch von der Dauer ab. Phase 2 ist länger (120 s statt 90 s) und gleicht damit den kleineren Strom mehr als aus.\n\nKontrolle: 13,5 C + 14,4 C = 27,9 C. Das passt zur Gesamtarbeit, denn 16,2 J + 16,56 J = 32,76 J.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Ziel „Elektrische Arbeit galvanischer Zellen ermitteln“ ist damit gemeistert und gespeichert.\n\n**Dein Ergebnis im Überblick:**\n- **Teil 1:** Alles stimmt. Du hast die beiden Leuchtphasen getrennt gerechnet (16,2 J und 16,56 J) und die Pause mit I = 0 richtig als Beitrag null behandelt. Die Gesamtarbeit beträgt 32,76 J. Die 1,32 V brauchst du nicht, weil das eine Spannung ohne Strom ist und keine Spannung unter Last.\n- **Teil 2:** Die abgegebene Arbeit und die Wärme hast du als Beträge addiert (41,00 J). Das Vorzeichen für ΔH hast du richtig begründet, denn die Zelle gibt Energie ab. Auch die Bedingungen (gleiche Temperatur am Ende, konstanter Druck, keine weitere Arbeit) hast du genannt.\n- **Teil 3:** Mit Q = I·t kommst du auf 13,5 C und 14,4 C. Damit hast du gezeigt, dass die Stromstärke allein nicht reicht, weil die Dauer mitzählt. Deine Kontrolle über die Gesamtarbeit war eine gute Idee.\n\nAls Nächstes steht in deinem Lernpfad die Prüfung **„Wie viel Gas brauchte das Modellauto?“** an. Möchtest du damit weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "96fd8608-8d98-53f0-9b86-1311c3220fd3",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cbe229d6-e0a7-520e-84b2-336d24f0567a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie viel Gas brauchte das Modellauto?\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher kann ich keinen Teil kontrollieren oder Hinweise geben. Du kannst jederzeit abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen. Insgesamt sind **20 Punkte** möglich.\n\n---\n\nEin Modellauto fährt mit einer Brennstoffzelle. Das ist eine galvanische Zelle, der man die Ausgangsstoffe laufend zuführt. Wasserstoff gibt Elektronen ab, Sauerstoff nimmt sie auf. Es entsteht flüssiges Wasser. Im Labor kann man dieselbe Reaktion auch direkt ablaufen lassen.\n\n\\[\n\\mathrm{2\\,H_2+O_2\\rightarrow 2\\,H_2O}\n\\]\n\nDie folgenden Beispieldaten gelten für gleichbleibenden Druck. Die Produkte haben am Ende dieselbe Temperatur wie die Ausgangsstoffe zu Beginn. Außer Volumenarbeit ist nur elektrische Arbeit möglich.\n\n**A · Auf dem Prüfstand.** Bei der direkten Reaktion nimmt ein Ölbad die ganze abgegebene Wärme auf. Für das Öl gilt \\(c=2{,}00\\,\\mathrm{J/(g\\,K)}\\).\n\n| Versuch | Verbrauch an Wasserstoff | Masse des Öls | Temperaturanstieg |\n| --- | --- | --- | --- |\n| P | \\(0{,}0040\\,\\mathrm{mol}\\) | \\(143\\,\\mathrm{g}\\) | \\(4{,}0\\,\\mathrm{K}\\) |\n| R | \\(0{,}0060\\,\\mathrm{mol}\\) | \\(429\\,\\mathrm{g}\\) | \\(2{,}0\\,\\mathrm{K}\\) |\n\nWelches Bad nimmt insgesamt mehr Wärme auf? Vergleiche die Wärmeabgabe je Mol Wasserstoff mit Rechenweg. Wie kommt der Unterschied am Thermometer zustande?\n\nNun gibt die Zelle Wärme ans Ölbad ab. Der Motor läuft außerhalb des Bads. Die Zelle versorgt nur ihn. Verluste in den Leitungen kannst du vernachlässigen. Vor dem Lauf zeigte die Zelle bei abgetrenntem Motor \\(0{,}98\\,\\mathrm{V}\\). Beide Messgeräte starten gleichzeitig. Sie zeichnen nur Änderungen auf. Für jede Größe gilt der letzte Wert, bis das zugehörige Gerät einen neuen meldet.\n\n| Zeitpunkt | Spannung | Stromstärke |\n| --- | --- | --- |\n| Start | \\(0{,}73\\,\\mathrm{V}\\) | \\(600\\,\\mathrm{mA}\\) |\n| nach \\(180\\,\\mathrm{s}\\) | \\(0{,}67\\,\\mathrm{V}\\) | kein Eintrag |\n| nach \\(360\\,\\mathrm{s}\\), Gangwechsel | \\(0{,}64\\,\\mathrm{V}\\) | \\(850\\,\\mathrm{mA}\\) |\n| nach \\(560\\,\\mathrm{s}\\) | Ende | Ende |\n\nWie viel elektrische Arbeit kommt während des ganzen Laufs am Motor an? Zeig den Rechenweg und begründe deine Auswahl der Spannungen. Mit welchem Vorzeichen steht diese Arbeit in der Bilanz der Zelle?\n\nDas Bad hat in diesem Lauf die gesamte Wärme der Zelle aufgenommen, \\(312\\,\\mathrm{J}\\). Die Anzeige für den Gasverbrauch ist ausgefallen. Wie viel Wasserstoff hat die Zelle verbraucht? Begründe deinen Ansatz mit der Herkunft der Energie am Motor. Die Stoffe haben bei beiden Wegen dieselben Anfangs- und Endzustände. Warum muss das Bad für diese Rechnung vom Motor getrennt sein?\n\n**B · Die nächste Fahrt.** Ein erfundener Testbericht enthält folgende Überlegung: „Im langsamen Gang messen wir \\(0{,}75\\,\\mathrm{V}\\) bei \\(450\\,\\mathrm{mA}\\), im schnellen \\(0{,}55\\,\\mathrm{V}\\) bei \\(900\\,\\mathrm{mA}\\). Im langsamen Gang bekommt der Motor also bei gleicher Ladungsmenge mehr Energie. Damit bekommt er auch in gleicher Zeit mehr Energie.“ Prüfe beide Schlüsse. Rechne für je \\(80\\,\\mathrm{s}\\) mit konstanten Werten und erkläre, welche Rolle die Ladung spielt.\n\n**C · Deine Messung.** Leg dein eigenes Rohprotokoll zu einer Temperaturmessung bei einem Protonenübergang vor. Du kannst dein Protokoll aus der Übung nutzen. Zeig daran mit Mengen, Ablauf, Zeiten und unveränderten Temperaturwerten, wie du die Temperaturänderung ermittelt hast. Was lässt sich aus deiner Messreihe über die Wärmeaufnahme des gesamten Vorgangs schließen? Wie könntest du bei einer Wiederholung einen kurzen Tiefpunkt zwischen zwei Ablesungen besser erfassen? Beispieldaten ersetzen dein Protokoll nicht.\n\n---\n\nGib deine Lösung gesammelt ab, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Wärme je Mol H₂ (Prüfstand)**\n- Versuch P: Q = m·c·ΔT = 143 g · 2,00 J/(g·K) · 4,0 K = 1144 J. Je Mol H₂: 1144 J / 0,0040 mol = 286 000 J/mol = 286 kJ/mol.\n- Versuch R: Q = 429 g · 2,00 J/(g·K) · 2,0 K = 1716 J. Je Mol H₂: 1716 J / 0,0060 mol = 286 000 J/mol = 286 kJ/mol.\n- Das Bad R nimmt insgesamt mehr Wärme auf (1716 J statt 1144 J), weil dort mehr H₂ reagiert hat. Je Mol H₂ ist die Wärmeabgabe gleich.\n- Der Unterschied am Thermometer kommt von der Masse: ΔT = Q/(m·c). In R verteilt sich mehr Wärme auf dreimal so viel Öl, daher ist ΔT trotz größerer Wärme kleiner.\n\n**Elektrische Arbeit am Motor**\n- Ich nehme die Spannungen unter Last. Die 0,98 V ohne Strom (Leerlauf) passen nicht zum Strom von 600 mA und fließen nicht ein.\n- Beim Stromwert gilt der letzte Eintrag. Bei 180 s gibt es keinen neuen Stromwert, also bleibt I = 600 mA bis 360 s.\n- 0 bis 180 s: W = 0,73 V · 0,600 A · 180 s = 78,84 J.\n- 180 bis 360 s: W = 0,67 V · 0,600 A · 180 s = 72,36 J.\n- 360 bis 560 s (200 s): W = 0,64 V · 0,850 A · 200 s = 108,8 J.\n- Summe: 78,84 J + 72,36 J + 108,8 J = **260,0 J**.\n- In der Bilanz der Zelle steht die Arbeit mit negativem Vorzeichen: W_el = −260,0 J, weil die Zelle Energie abgibt.\n\n**Verbrauchter Wasserstoff**\n- Die Energie am Motor und die Wärme im Bad stammen beide aus der Reaktion. Die Zelle gibt 260,0 J Arbeit und 312 J Wärme ab, also |ΔH| = 260,0 J + 312 J = 572 J. Damit ist ΔH = −572 J.\n- Die Enthalpie ist eine Zustandsgröße. Anfangs- und Endzustand sind bei Zelle und direkter Reaktion gleich, also gilt dieselbe Enthalpieänderung: −286 kJ je Mol H₂ (aus A, Versuche P und R).\n- n(H₂) = 572 J / 286 000 J/mol = **0,0020 mol**.\n- Das Bad muss vom Motor getrennt sein, damit es nur die Wärme Q der Zelle misst. Läge der Motor im Bad, würde die elektrische Arbeit dort ebenfalls zu Wärme. Das Bad würde dann fast die ganze Enthalpieänderung aufnehmen, und ich könnte Q und W nicht trennen. Die Rechnung 312 J + 260 J wäre dann falsch, weil ich die Arbeit doppelt zählen würde.\n\n**Teil B**\n\nGleiche Dauer von 80 s, konstante Werte:\n- Langsamer Gang: W = 0,75 V · 0,450 A · 80 s = 27,0 J. Ladung Q = 0,450 A · 80 s = 36 C.\n- Schneller Gang: W = 0,55 V · 0,900 A · 80 s = 39,6 J. Ladung Q = 0,900 A · 80 s = 72 C.\n\n**Erster Schluss (stimmt):** Die Spannung ist die Energie je Ladung. Im langsamen Gang sind das 0,75 J/C, im schnellen 0,55 J/C. Bei gleicher Ladungsmenge bekommt der Motor im langsamen Gang also mehr Energie.\n\n**Zweiter Schluss (falsch):** In gleicher Zeit bekommt der Motor im schnellen Gang mehr Energie (39,6 J gegenüber 27,0 J). Der Strom ist doppelt so groß, also fließt in 80 s doppelt so viel Ladung (72 C statt 36 C). Das gleicht die kleinere Spannung mehr als aus. Die Ladung ist das Bindeglied: W = U·Q, und Q = I·t hängt vom Strom und von der Zeit ab. Ein höheres U allein reicht für mehr Energie in gleicher Zeit nicht.\n\n**Teil C: Rohprotokoll (Protonenübergang: Zitronensäure + Natron, zu Hause)**\n\n- **Mengen:** 100 g Leitungswasser (Küchenwaage) in einer Tasse, die ich in ein Geschirrtuch gewickelt habe. Dazu 5,0 g Zitronensäure, das sind etwa 0,024 mol. Später kamen 6,0 g Natron (NaHCO₃) dazu, etwa 0,071 mol. Als Thermometer diente ein Küchenthermometer, das auf 0,5 °C genau abzulesen ist.\n- **Ablauf:** Ich habe die Säure im Wasser gelöst und die Temperatur beobachtet. Bei 120 s habe ich das Natron auf einmal zugegeben und mit dem Löffel gerührt. Ich habe alle 30 s abgelesen.\n\n| t in s | T in °C |\n| --- | --- |\n| 0 | 21,0 |\n| 30 | 21,0 |\n| 60 | 21,0 |\n| 90 | 21,0 |\n| 120 | 21,0 (Natron zugegeben) |\n| 150 | 17,5 |\n| 180 | 17,0 |\n| 210 | 17,5 |\n| 240 | 18,0 |\n| 270 | 18,5 |\n| 300 | 19,0 |\n\n- **Was schiefging:** Es hat stark geschäumt, und das Thermometer steckte teils im Schaum. Zwischen 150 s und 180 s habe ich kurz etwa 16,5 °C gesehen, hatte aber keine Zeit zum Notieren. Dieser Wert steht nicht in der Tabelle, weil ich ihn nicht sicher ablesen konnte.\n- **Temperaturänderung:** Aus der Tabelle ergibt sich ΔT = 17,0 °C − 21,0 °C = −4,0 K für den tiefsten notierten Wert.\n- **Schluss auf die Wärmeaufnahme:** Die Temperatur sinkt, also nimmt der Vorgang Wärme aus dem Wasser und der Umgebung auf. Er ist endotherm, Q > 0 für das System. Als grobe Größenordnung ergibt sich Q ≈ 111 g · 4,18 J/(g·K) · 4,0 K ≈ 1,9 kJ. Das ist nur ein unterer Wert. Der wahre Tiefpunkt lag wohl tiefer, und die Tasse nimmt Wärme von außen auf. Außerdem entweicht CO₂, und ich habe die Wärmekapazität der Tasse nicht berücksichtigt. Die Messreihe zeigt die Wärmeaufnahme des gesamten Vorgangs (Lösen und Protonenübergang zusammen), aber keinen genauen Wert.\n- **Bessere Wiederholung:** Ich würde das Thermometer mit dem Handy filmen oder öfter ablesen, etwa alle 5 bis 10 s, damit ein kurzer Tiefpunkt nicht zwischen zwei Ablesungen verschwindet. Das Natron würde ich in Portionen zugeben, damit es weniger schäumt. Außerdem würde ich die Tasse besser isolieren und mit einem Deckel schließen. Die Vorlaufwerte würde ich zurückrechnen (extrapolieren), um die Temperatur beim Mischen zu bestimmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 Punkten.** Die Prüfung „Wie viel Gas brauchte das Modellauto?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A1 Prüfstand | 4/4 | Du hast in beiden Versuchen 286 kJ/mol gerechnet. Bad R nimmt mehr Wärme auf (1716 J statt 1144 J). Dass ΔT dort kleiner ist, hast du mit der dreifachen Ölmasse erklärt. |\n| A2 Elektrische Arbeit | 4/4 | Du hast die Lastspannungen gewählt und die 0,98 V als Leerlaufspannung ausgeschlossen. Du hast erkannt, dass der Strom ohne neuen Eintrag bei 600 mA bleibt. Mit 78,84 J + 72,36 J + 108,8 J kommst du auf 260 J. Das Vorzeichen −260 J aus Sicht der Zelle stimmt. |\n| A3 Gasverbrauch | 4/4 | Du hast Wärme und Arbeit als zwei Anteile derselben umgewandelten Energie behandelt. Daraus ergeben sich 0,0020 mol. Die Doppelzählung bei einem Motor im Bad hast du richtig erklärt. |\n| B Testbericht | 4/4 | Der erste Schluss stimmt, der zweite nicht. Dafür hast du 27,0 J gegen 39,6 J und 36 C gegen 72 C gerechnet. |\n| C Eigene Messung | 4/4 | Dein Protokoll hat Mengen, Ablauf, Zeiten, unveränderte Werte und ΔT. Du hast ehrlich vermerkt, dass der Wert von etwa 16,5 °C nicht notiert wurde. Die Schlussfolgerung zur Wärmeaufnahme ist vorsichtig formuliert. Dein Vorschlag mit kürzeren Ableseabständen, Portionszugabe und besserer Isolierung passt. |\n\n**Zur Musterlösung:** Im Ergebnis stimmt deine Lösung mit der Musterlösung überein. Für die elektrische Arbeit im ersten Gang geht die Musterlösung nur etwas anders vor. Sie rechnet \\((0{,}73+0{,}67)\\cdot0{,}600\\cdot180\\) J = 151,2 J. Du hast die beiden 180-s-Abschnitte einzeln gerechnet (78,84 J + 72,36 J) und kommst auf dieselben 151,2 J. Ein Detail für Teil C: Auch die Musterlösung weist darauf hin, dass man die Richtung der Temperaturänderung nicht sicher angeben kann, wenn sie nur im Bereich der letzten schwankenden Ziffer liegt.\n\nDamit sind alle drei Ziele in diesem Abschnitt gemeistert. Im Moment gibt es kein weiteres Ziel, das direkt zur Auswahl steht. Möchtest du jetzt eine Pause machen, oder hast du noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cbe229d6-e0a7-520e-84b2-336d24f0567a",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.5,
+    "learner": 33.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: In Teil C steht, dass man die Richtung der Temperaturänderung nicht sicher angeben kann, wenn sie nur im Bereich der letzten schwankenden Ziffer liegt. Bei meinem Protokoll waren es 4 K bei einer Ablesegenauigkeit von 0,5 °C, ist die Richtung dort also sicher?\n\nIch habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "**Ja, die Richtung ist bei deinem Protokoll sicher.**\n\n- **Größenordnung:** Deine Ablesegenauigkeit ist 0,5 °C. Selbst wenn beide Werte um 0,5 °C daneben liegen, ändert sich die Differenz nur um etwa ±1 K. Ein Abfall von 4 K liegt weit darüber.\n- **Verlauf:** Die Temperatur war über 2 Minuten konstant bei 21,0 °C. Nach der Zugabe fiel sie sofort und lag danach mehrere Ablesungen lang deutlich darunter. Anschließend stieg sie langsam wieder an, weil sich die Mischung der Umgebung angleicht. Das passt zu einem echten Effekt und nicht zu zufälligem Schwanken.\n\nSicher ist die Richtung: Der Vorgang hat insgesamt Wärme aufgenommen. Beim Betrag bleibst du vorsichtig, denn der Tiefpunkt wurde wohl nicht erfasst. Außerdem sind Lösen, Protonenübergang und das Entweichen von CO₂ zusammen gemessen. Wie schon in deinem Protokoll geschrieben, ist ≈ 1,9 kJ deshalb nur eine untere Abschätzung.\n\n---\n\n**Zum Weiterlernen:** Dein aktueller Lernbereich „Galvanische Zellen genau untersucht“ ist abgeschlossen, denn alle 3 Ziele sind gemeistert. Zur Auswahl stehen diese Lernbereiche:\n\n1. Galvanische Zellen genau untersucht\n2. Erweiterungen ohne festes Halbjahr\n3. Sekundarstufe II\n4. Chemie (Gesamtbereich)\n\nMit welchem Bereich möchtest du weitermachen? Sobald du gewählt hast, setze ich den Fokus und starte mit dem nächsten Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar. Ich möchte gern weiterlernen und wähle den Bereich „Erweiterungen ohne festes Halbjahr“, weil „Galvanische Zellen genau untersucht“ ja schon abgeschlossen ist und du keinen anderen Bereich empfohlen hast, aber dieser ist nach dem abgeschlossenen der nächste in der Liste.",
+   "coach": [
+    "Der Fokus steht jetzt auf „Erweiterungen ohne festes Halbjahr“. Damit stehen diese Ziele zur Auswahl:\n\n1. Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n2. Organische Moleküle mit Molecular Modelling darstellen\n3. Seifen herstellen\n4. Micellenbildung deuten\n5. Green-Chemistry-Metriken\n6. Fette über Struktur und Eigenschaften erklären\n7. Transesterifizierung planen\n8. BTL-Kraftstoffe über Fischer–Tropsch erklären\n9. Wirkungsgrade vergleichen\n10. Life-Cycle-Assessment anwenden\n11. Carbonylreaktivität bewerten\n12. Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n13. Di- und Tricarbonsäuren strukturell beschreiben (LK)\n14. Gegebene Aldosen im formalen Zuckerstammbaum ordnen\n15. Industrielle Zuckergewinnung prozessbezogen bewerten\n16. Optische Aktivität und Polarimetrie auswerten\n17. Biokunststoffe erläutern\n18. Biobasierte PLA-Proben kontrolliert untersuchen\n19. Copolymere verstehen\n20. Synthetischen Kautschuk und Vulkanisation erklären\n\nWelches Ziel möchtest du als Nächstes angehen? Nenn mir die Nummer oder den Titel. Wenn du dich nicht festlegen willst: Zu deinem bisherigen Thema Energie und Wärme passt zum Beispiel „Wirkungsgrade vergleichen“ gut. Das ist aber nur ein Vorschlag, du entscheidest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Wirkungsgrade vergleichen“, weil du es als passenden nächsten Schritt zu Energie und Wärme vorgeschlagen hast (Nr. 9). Damit möchte ich gern weiterlernen.",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungsgrade vergleichen\n\nHinweis: Das Vorwissen „Brennwert und Heizwert von Energieträgern erläutern“ ist bei dir noch nicht belegt. Ich erkläre es deshalb unten kurz mit.\n\n**Ausgangsfrage:** Ein Verein vergleicht zwei Heizungen für sein Clubhaus. Ein erfundener Prospekt nennt für den Heizlüfter fast 100 % Wirkungsgrad und für den Heizkessel sogar 109 %. Gibt der Kessel mehr Energie ab, als er bekommt?\n\n**Kurz erklärt:**\n- **Nutzfunktion:** Zuerst fragst du, was das Gerät leisten soll. Hier soll Wärme ins Zimmer gelangen. Bei einem Gerät, das auch Strom liefert, zählt der Strom mit, wenn er zur Nutzfunktion gehört.\n- **Wirkungsgrad:** \\(\\eta=\\dfrac{E_\\mathrm{out}}{E_\\mathrm{in}}\\), also nutzbare Energie geteilt durch zugeführte Energie.\n- **Heizwert und Brennwert:** Der Brennwert zählt die Kondensationswärme des Wasserdampfs im Abgas mit, der Heizwert nicht. Der Heizwert ist deshalb kleiner. Bei 1 kg Methan sind das 55,5 MJ nach Brennwert und 50,0 MJ nach Heizwert.\n- **Der 109-%-Kessel:** Kommen 98 % des Brennwerts im Zimmer an, sind das 54,39 MJ. Teilt man durch den kleineren Heizwert, ergibt sich \\(\\eta \\approx 1{,}09\\). Der Kessel gibt also weniger ab, als nach Brennwert im Gas steckt. Der Wert über 100 % entsteht nur durch die gewählte Bezugsgröße.\n- **Systemgrenze:** Der Heizlüfter macht fast die ganze Energie ab Steckdose zu Wärme. Die Frage ist aber, woher der Strom kam. Liefert ein Kraftwerk 45 % des Brennwerts als Strom bis zur Steckdose, kommen von 55,5 MJ etwa 25 MJ an. Vom Gas bis zum Zimmer schafft selbst ein verlustfreier Heizlüfter dann nur 45 %. Bei gleicher Grenze und gleichem Bezug liegt der Kessel mit 98 % vorn.\n- **Ersparnis in Prozent:** Du vergleichst den Gasverbrauch bei gleicher Wärme im Zimmer. Die eingesparte Menge teilst du durch den bisherigen Verbrauch.\n\n**Deine Aufgabe: „Zwei Winden am Skihang“**\n\nEine Winde zieht einen Lastschlitten am Seil bergauf. Zwei elektrische Winden heben dieselbe Last gleich hoch. Zwischen Motor und Seiltrommel sitzt jeweils ein Getriebe. Es überträgt die Drehbewegung. Im Modell gelangt die gesamte elektrische Energie aus der Steckdose zum Motor. Die Tabelle gibt die Energie je Fahrt in Kilojoule (kJ) an.\n\n| Winde | elektrische Energie ab Steckdose | vom Motor abgegebene Energie | Energie zum Heben der Last |\n| --- | --- | --- | --- |\n| Rot | \\(120\\,\\mathrm{kJ}\\) | \\(108\\,\\mathrm{kJ}\\) | \\(69\\,\\mathrm{kJ}\\) |\n| Blau | \\(105\\,\\mathrm{kJ}\\) | \\(84\\,\\mathrm{kJ}\\) | \\(69\\,\\mathrm{kJ}\\) |\n\n1. Vergleiche rechnerisch zuerst die Wirkungsgrade der Motoren und dann die der ganzen Winden. Gib für beide Vergleiche Nutzen, Energiebezug und Systemgrenze an.\n2. Wie viel Energie geht bei jeder Winde auf dem Weg vom Motor bis zur Last für das Heben verloren? Erkläre damit die Reihenfolge der Winden.\n3. Bei Rot soll ein anderes Getriebe die Verluste verringern. Der Motor behält seinen Wirkungsgrad. Welchen Anteil seiner abgegebenen Energie muss Rot künftig mindestens zum Heben nutzen, um mit Blau gleichzuziehen? Gib einen exakten Bruch an.\n\nRechne selbst und schick mir deine Ergebnisse mit kurzer Begründung. Wenn du irgendwo hängst, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 2.3
+   }
+  }
+ ]
+}

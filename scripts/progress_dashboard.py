@@ -1004,29 +1004,43 @@ def main_commits(head, since):
     return result[::-1]
 
 
-def history(plan, head, log=print):
-    """Count first-parent commits, recomputing only changed subjects."""
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    store = OUTPUT / "measurements.json"
-    rules = measurement_key(plan)
-    saved = json.loads(store.read_text()) if store.exists() else {}
+def each_commit(name, rules, commits, read, step, log=print):
+    """Read every commit once, because it never changes, and keep the result as long as the rules stay the same.
+
+    A stopped run goes on from the last saved commit, and a page without a first result says how far it is."""
+    saved = saved_snapshot(name) or {}
     if saved.get("rules") != rules:
         saved = {"rules": rules, "cache": {}, "commits": {}}
-    commits = main_commits(head, plan["historyStart"])
-    missing = [c["sha"] for c in commits if c["sha"] not in saved["commits"]]
+    missing = [sha for sha in commits if sha not in saved["commits"]]
+    for index, sha in enumerate(missing):
+        if index % 20 == 0:
+            save_snapshot(name, saved)
+            save_snapshot("measuring", {"step": step, "done": index, "total": len(missing)})
+        saved["commits"][sha] = read(sha, saved["cache"])
+        if (index + 1) % 20 == 0 or index + 1 == len(missing):
+            log(f"{name}: {index + 1} of {len(missing)} commits")
     if missing:
-        objects = Objects()
-        try:
-            for index, sha in enumerate(missing, 1):
-                saved["commits"][sha] = measure(sha, plan, objects, saved["cache"], rules)
-                if index % 20 == 0 or index == len(missing):
-                    log(f"measured {index} of {len(missing)} commits")
-        finally:
-            objects.close()
-        temporary = store.with_suffix(".part")
-        temporary.write_text(json.dumps(saved, separators=(",", ":")))
-        temporary.replace(store)
-    return [{**c, **saved["commits"][c["sha"]]} for c in commits]
+        save_snapshot(name, saved)
+    return saved["commits"]
+
+
+def history(plan, head, log=print):
+    """Count first-parent commits, recomputing only changed subjects."""
+    rules = measurement_key(plan)
+    commits = main_commits(head, plan["historyStart"])
+    objects = Objects()
+    try:
+        counts = each_commit("measurements", rules, [c["sha"] for c in commits],
+                             lambda sha, cache: measure(sha, plan, objects, cache, rules), 1, log)
+    finally:
+        objects.close()
+    return [{**c, **counts[c["sha"]]} for c in commits]
+
+
+def evidence_key():
+    """Everything the sprint evidence of a commit depends on besides the commit."""
+    return hashlib.sha256(b"".join((ROOT / "scripts" / name).read_bytes() for name in (
+        "progress_sprint_evidence.py", "learning_flow_progress.py", "progress_learning_goals.py"))).hexdigest()
 
 
 # Pace and ETA
@@ -1278,8 +1292,8 @@ def report(plan, head, now=None):
     from progress_linear_algebra import linear_algebra, work_note
     from progress_learning_goals import learning_goals
     from progress_products import history_trees, walk
-    from progress_school import school, work_note as school_note
-    from progress_sprint_evidence import attach_checks
+    from progress_school import chemistry, school, work_note as school_note
+    from progress_sprint_evidence import attach_checks, evidence
     from progress_sprints import sprints, sunday_report
     from progress_unit_forecast import sprint_scenarios
 
@@ -1296,6 +1310,7 @@ def report(plan, head, now=None):
         algebra = linear_algebra(head, datetime.fromtimestamp(now, BERLIN).date(), git, objects)
         measured = datetime.fromtimestamp(now, BERLIN)
         subjects = school(head, measured, objects, school_note(OUTPUT / "school-m9.json", measured))
+        chemistry_page = chemistry(head, measured, objects, school_note(OUTPUT / "chemie-m9.json", measured))
         schedule_source = objects.read(f"{head}:{SPRINTS.relative_to(ROOT).as_posix()}")
         config = json.loads(schedule_source) if schedule_source else {"sprints": []}
         goals_by_block = [g for row in config["sprints"] for g in row["goals"] if "blocks" in g]
@@ -1304,7 +1319,9 @@ def report(plan, head, now=None):
             from progress_overview import sprint_blocks
             for sha, check in sprint_blocks(timeline, goals_by_block, head, overall, tree, objects):
                 extra.setdefault(sha, []).append(check)
-        attach_checks(timeline, objects, extra)
+        checks = each_commit("evidence", evidence_key(), [point["sha"] for point in timeline],
+                             lambda sha, _: evidence(lambda path: objects.read(f"{sha}:{path}")), 2)
+        attach_checks(timeline, checks, extra)
     finally:
         objects.close()
     schedule = sprints(config, timeline, now)
@@ -1318,7 +1335,8 @@ def report(plan, head, now=None):
     if algebra and not algebra["courseM9"]:
         algebra["work"] = work_note(OUTPUT / "lineare-algebra.json", algebra["courseSha256"], measured)
     return {"measuredAt": measured.isoformat(timespec="seconds"),
-            "learningGoals": goals, "overview": overall, "school": subjects, "linearAlgebra": algebra,
+            "learningGoals": goals, "overview": overall, "school": subjects, "chemistry": chemistry_page,
+            "linearAlgebra": algebra,
             "sunday": sunday_report(schedule, goals) if measured.weekday() == 6 else None,
             "root": root, "sprints": schedule, "refreshing": False, "stale": False}
 
@@ -1398,11 +1416,16 @@ def save_snapshot(name, data):
     temporary.replace(OUTPUT / f"{name}.json")
 
 
-def snapshot(name, refreshing=False, error=None):
+def saved_snapshot(name):
     try:
-        data = json.loads((OUTPUT / f"{name}.json").read_text(encoding="utf-8"))
+        return json.loads((OUTPUT / f"{name}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        data = {"root": None} if name == "home" else {"data": None}
+        return None
+
+
+def snapshot(name, refreshing=False, error=None):
+    data = saved_snapshot(name) or (
+        {"root": None, "measuring": saved_snapshot("measuring")} if name == "home" else {"data": None})
     if name == "home":
         data["refreshing"] = refreshing
         data["stale"] = bool(data.get("stale") or error)

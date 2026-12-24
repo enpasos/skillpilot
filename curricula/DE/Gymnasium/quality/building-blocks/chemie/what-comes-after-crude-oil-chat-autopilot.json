@@ -1,0 +1,1225 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "6056b435-f6e7-5833-953c-3770a9d708e2",
+ "label": "what-comes-after-crude-oil",
+ "title": "Was kommt nach dem Erdöl?",
+ "taskId": "142b4115-d7c6-593d-a15b-9c6a64c5e9eb",
+ "contentSha256": "sha256:df45cf98cb97bd8bac47ff729971ef39bc42d20221eb16d9a7ff78a615eb5b18",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback what-comes-after-crude-oil: 19.5 of 20 points",
+  "connector: turn 7: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0cc8cfee25eea52ba01a349419069c85746678ef7a950660d68bf6c1430f824f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-79f9a2ac",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-comes-after-crude-oil"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 16,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w2-what-comes-after-crude-oil/autopilot/walk-autopilot-transcript-16.json",
+   "finalSha256": "sha256:91dd4797c41b9c693e3edfc86579324296a92f45790785386b77b81786149928",
+   "sha256": "sha256:60cb703801676ef1ef64ecaed4d1c4144b7a8940b0a6d891f40be16cfb1d742c",
+   "bytes": 84092,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 23,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "36666b4a-97af-51fc-9983-56cdcc7a8229",
+     "completed": true,
+     "turn": 5,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8b98d8ba-65c6-58d7-92f0-45f4b2456573",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "142b4115-d7c6-593d-a15b-9c6a64c5e9eb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:1b19d7becdff7338a5c63fedf72f8408f61747ae9c6e16be7cc47727e13245e5",
+    "rubricRevision": "sha256:3db74e7165b5d63be61b881d4872f4ff6cb9a8e3adbded1e7bed94bf9f2c665f",
+    "fingerprint": "sha256:c538e2edcf0834d3ac9534fdaf44384a403b1d60357d00fff0f81db9dda1918a",
+    "passedAt": "2026-12-24T19:54:04.309100Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 12,
+   "taskCoverage": 1,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:1b19d7becdff7338a5c63fedf72f8408f61747ae9c6e16be7cc47727e13245e5",
+    "rubricRevision": "sha256:3db74e7165b5d63be61b881d4872f4ff6cb9a8e3adbded1e7bed94bf9f2c665f",
+    "fingerprint": "sha256:c538e2edcf0834d3ac9534fdaf44384a403b1d60357d00fff0f81db9dda1918a",
+    "passedAt": "2026-12-24T19:54:04.309100Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+   "toTitle": "Fraktionierung und Cracken erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 15,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "36666b4a-97af-51fc-9983-56cdcc7a8229",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "8b98d8ba-65c6-58d7-92f0-45f4b2456573",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "142b4115-d7c6-593d-a15b-9c6a64c5e9eb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 15,
+   "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:46:32.679Z",
+   "endedAt": "2026-12-24T19:49:50.828Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:49:51.720Z",
+   "endedAt": "2026-12-24T19:54:50.394Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a0e8f0f2-24e2-5945-a511-597d32e73796": "Fossile und nachwachsende Rohstoffe nachhaltig bewerten",
+  "36666b4a-97af-51fc-9983-56cdcc7a8229": "Chemische Quellen und Darstellungen kritisch prüfen",
+  "ac8b6c0f-98b2-5092-806d-d9498efbfa35": "Komplexe chemische Quellen selbstständig erschließen",
+  "8b98d8ba-65c6-58d7-92f0-45f4b2456573": "Maßnahmen zu organischen Rohstoffen quellenkritisch ableiten",
+  "142b4115-d7c6-593d-a15b-9c6a64c5e9eb": "Klappkiste oder Karton?",
+  "8ceb1749-fce0-584f-a2b8-0a309282329a": "Fraktionierung und Cracken erklären",
+  "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef": "Rohstoffvorkommen reflektieren"
+ },
+ "cost": {
+  "coachUsd": 1.0215,
+  "learnerUsd": 1.032,
+  "totalUsd": 2.0535
+ },
+ "startedAt": "2026-12-24T19:46:32.679Z",
+ "finishedAt": "2026-12-24T19:54:50.394Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fossile und nachwachsende Rohstoffe nachhaltig bewerten\n\nDeine Sporttasche ist aus Polyester, und im Bus ist Diesel. Beides war einmal Erdöl. Bleibt das Erdöl im Boden, braucht der Bus andere Energie und die Tasche andere Kohlenstoffatome. Woher könnten die kommen?\n\n**Kurz erklärt:**\n- **Energieträger:** Der Stoff wird verbrannt, und nur die Energie zählt. Die kann auch ohne Kohlenstoff kommen, zum Beispiel als Strom aus Wind.\n- **Grundstoff:** Der Stoff ist Material, aus dem etwas gebaut wird, etwa Kunststoff. Dafür braucht man Kohlenstoffatome. Sie können aus Pflanzen, aus altem Kunststoff oder aus CO₂ mit Wasserstoff kommen.\n- **Nachwachsend heißt nicht automatisch nachhaltig.** Das Wort sagt nur, woher der Rohstoff kommt. Ob er nachhaltig ist, zeigt erst ein Vergleich.\n\n**Bewerten in vier Schritten:**\n1. Gemeinsame Basis festlegen, zum Beispiel eine Tasche, die fünf Jahre hält.\n2. Kriterien wählen, etwa Vorrat, Klima, Wasser und Boden.\n3. Fakten sammeln und von Wertungen trennen.\n4. Gewichten und begründen. Hier legst du fest, welches Kriterium wie viel zählt, und sagst, unter welcher Bedingung du anders urteilen würdest.\n\n**Deine Aufgabe: „Ein Rohstoff vom Acker“**\n\nSuch dir einen nachwachsenden Rohstoff aus, zum Beispiel Mais, Raps, Hanf oder Zuckerrohr. Baumwolle und Holz lässt du diesmal weg. Recherchiere selbst:\n1. Wie nutzt man ihn als Energieträger und wie als Grundstoff? Welchen fossilen Rohstoff ersetzt er jeweils?\n2. Nutze mindestens zwei echte Quellen. Notiere zu jeder, wer sie verfasst hat, wie sie heißt, von wann sie ist und wo man sie findet. Übernimm einen Satz wörtlich, setz ihn in Anführungszeichen und schreib die Quelle dahinter.\n3. Bewerte eine der beiden Nutzungen im Vergleich zum fossilen Rohstoff. Nenne die gemeinsame Basis und mindestens drei Kriterien. Trenne, was Fakt ist und was du gewichtest. Unter welcher Bedingung würdest du anders urteilen?\n4. Rechne mit Modellwerten: Eine Trinkflasche aus Stahl verursacht bei der Herstellung 2000 g Kohlenstoffdioxid und bei jedem Spülen 2 g. Eine Einwegflasche verursacht 82 g. Nach wie vielen Füllungen liegt die Stahlflasche vorn? Wie viel Kohlenstoffdioxid entfällt bei 200 Füllungen auf jede einzelne Flasche?\n\nWenn du magst, fang mit einer ersten Idee an: Welchen Rohstoff wählst du, und was vermutest du schon? Oder frag mich, wenn dir etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "36666b4a-97af-51fc-9983-56cdcc7a8229"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme Raps. Ich vermute, dass er als Biodiesel gut den Diesel ersetzen kann, und als Grundstoff für Kunststoff oder Schmierstoffe vielleicht auch. Ob er wirklich nachhaltiger ist, hängt wohl von Anbaufläche und Dünger ab.",
+   "coach": [
+    "Raps passt gut, und deine Vermutung geht in die richtige Richtung. Die Nutzungen stimmen: Biodiesel (Rapsölmethylester) ersetzt Diesel, Rapsöl als Grundstoff kann Schmierstoffe oder Kunststoffvorprodukte aus Erdöl ersetzen. Mit Anbaufläche und Dünger nennst du schon zwei Kriterien. Das sind Landnutzung (Teller oder Tank) und Klima: Dünger setzt Lachgas frei, und die Herstellung braucht Energie. Aus „hängt davon ab“ wird ein Urteil erst, wenn du es auf eine gemeinsame Basis beziehst und Fakten und Gewichtung trennst.\n\n**Nächste Schritte, die du allein machst:**\n1. **Quellen suchen.** Du brauchst mindestens zwei echte Quellen, zum Beispiel von der Fachagentur Nachwachsende Rohstoffe (FNR), dem Umweltbundesamt oder einer Studie. Notiere jeweils Verfasser, Titel, Datum und Fundstelle. Übernimm einen Satz wörtlich und setz ihn in Anführungszeichen.\n2. **Basis festlegen.** Beziehe den Vergleich auf eine gemeinsame Größe, zum Beispiel „1 Liter Diesel oder die gleiche Fahrstrecke“.\n3. **Bewerten.** Wähle mindestens drei Kriterien, trenne Fakten von deiner Gewichtung und nenne eine Bedingung, unter der du anders urteilen würdest.\n4. **Rechnen.** Bearbeite die Stahlflaschen-Aufgabe aus dem letzten Schritt.\n\nSchick mir deine Ergebnisse, wenn du so weit bist. Auch Teilergebnisse sind okay, zum Beispiel erst Quellen und Nutzung, dann Bewertung und Rechnung. Ich prüfe sie dann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe recherchiert, aber nur eine Quelle richtig lesen können. Bei den anderen ließen sich die PDFs nicht öffnen.\n\n**1. Nutzung von Raps**\n- Energieträger: Biodiesel (Rapsölmethylester, RME) ersetzt fossilen Diesel.\n- Grundstoff: Rapsöl kann als Schmierstoff-Basis Mineralöl aus Erdöl ersetzen. Für Kunststoffvorprodukte habe ich keine belegte Aussage gefunden.\n\n**2. Quellen**\n- **Gelesen:** IFA (Institut für Arbeitsschutz der DGUV), „IFA-Praxishilfen: Kühlschmierstoffe – Lexikon: Pflanzenöle\". Ein Verfasser und ein Datum stehen nicht auf der Seite. Sie ist zu finden unter https://dguv.de/ifa/praxishilfen/kuehlschmierstoffe/lexikon/pflanzenoele/index.jsp\n  - Wörtlich: „Je mehr Veredelungsaufwand betrieben wird, desto geringer wird der Vorteil der biologischen Abbaubarkeit.\" (IFA/DGUV, Lexikon Pflanzenöle)\n- **Nicht richtig gelesen:** Zum Klima und zur Fläche fand ich Studien vom Umweltbundesamt (2009) und vom TFZ Bayern („tfz kompakt 13 Klimaschutz\"). Sie sind PDFs, die ich nicht öffnen konnte. Ich kenne sie nur aus Zusammenfassungen der Suchergebnisse. Dort stand sinngemäß:\n  - Die Emissionen von Rapskraftstoff entstehen überwiegend beim Anbau, vor allem durch Dünger und Lachgas.\n  - Die Klimavorteile können durch Landnutzungsänderung teilweise aufgehoben werden.\n\n  Das ist deshalb nur vorläufig. Ich bräuchte noch eine zweite Quelle, die ich wirklich lesen kann. Habt ihr einen Tipp, etwa eine HTML-Seite der FNR?\n\n**3. Bewertung: Rapsöl als Schmierstoff statt Mineralöl**\n- Basis: gleiche Schmierleistung, zum Beispiel 1 Liter Schmieröl für dieselbe Maschine und Laufzeit.\n- Kriterien: biologische Abbaubarkeit, thermische Stabilität, Anbau (Fläche und Dünger).\n- Fakten (IFA):\n  - Pflanzenöle sind gut biologisch abbaubar.\n  - Der Vorteil sinkt mit stärkerer Veredelung.\n  - Ohne Additive halten sie nur geringe thermische Belastung aus, wegen der reaktiven Doppelbindungen.\n- Fakt, aber nicht selbst geprüft: Der Anbau braucht Fläche und Dünger, der Lachgas freisetzt.\n- Meine Gewichtung: Abbaubarkeit zählt am meisten, wo Öl in die Umwelt gelangen kann, etwa bei Kettensägen oder Baggern am Gewässer. Dort würde ich Raps vorziehen. Bei hoher Hitze zählt die Stabilität mehr, dort bleibe ich beim Mineralöl.\n- Anders urteilen würde ich, wenn Raps nur mit viel Dünger oder auf neu umgebrochenem Land wächst. Dann wäre der Klimavorteil kleiner. Und wenn Additive und Veredelung die Abbaubarkeit stark senken, würde ich ebenfalls anders urteilen.\n\n**4. Rechnung**\n- Stahlflasche: 2000 + 2·n. Einwegflaschen: 82·n.\n- Gleichstand: 2000 + 2n = 82n, also 80n = 2000 und n = 25. Bei 25 Füllungen sind beide gleich: 2050 g gegen 2050 g.\n- Die Stahlflasche liegt also ab der 26. Füllung vorn.\n- Probe bei n = 26: Stahl 2052 g, Einweg 2132 g.\n- Bei 200 Füllungen:\n  - Stahl: (2000 + 400) g / 200 = 12 g pro Füllung (2400 g gesamt).\n  - Einweg: 82 g pro Füllung (16400 g gesamt).\n\nDas ist mein Stand. Bei der Quellenlage brauche ich noch Hilfe oder einen Hinweis, was als zweite Quelle zählt.",
+   "coach": [
+    "Dein Stand ist stark. Ich habe nur noch eine Lücke gefunden: die zweite Quelle.\n\n**Was schon sitzt:**\n- Die Nutzung als Energieträger (RME ersetzt Diesel) und als Grundstoff (Rapsöl ersetzt Mineralöl als Schmierstoffbasis) ist klar. Dass du für Kunststoffvorprodukte keinen Beleg gefunden hast und es offen sagst, ist genau richtig.\n- Die Bewertung ist sauber: gemeinsame Basis, drei Kriterien, Fakten und Gewichtung getrennt, und du nennst Bedingungen, unter denen du anders urteilen würdest.\n- Die Rechnung stimmt. Gleichstand bei 25 Füllungen, die Stahlflasche liegt ab der 26. vorn, und bei 200 Füllungen sind es 12 g gegen 82 g pro Füllung.\n- Bei der IFA-Quelle hast du ehrlich vermerkt, dass Verfasser und Datum fehlen. Das ist korrekt, und das Zitat ist sauber gekennzeichnet.\n\n**Was noch fehlt:** Es braucht zwei Quellen, die du wirklich gelesen hast. Zusammenfassungen aus Suchergebnissen zählen nicht, auch wenn du sie richtig als vorläufig markiert hast. Außerdem stützt die IFA-Seite nur den Schmierstoff-Teil. Deine Aussage zu Dünger, Lachgas und Fläche ist bisher nicht belegt.\n\n**Deine nächste Aufgabe:**\n1. Finde eine zweite Quelle, die du vollständig lesen kannst, am besten mit einer Aussage zu Anbau, Dünger, Lachgas oder Flächennutzung bei Raps.\n   - Geeignet sind HTML-Seiten von Institutionen, etwa die FNR (fnr.de), das Umweltbundesamt (umweltbundesamt.de) oder das TFZ Bayern. Du kannst auch nach einer HTML-Version der Studien suchen, die du schon gefunden hast.\n   - Auch ein PDF geht, wenn du es in einem anderen Programm oder Browser öffnen kannst. Dann liest du es selbst.\n2. Notiere Verfasser (oder die Institution), Titel, Datum und Fundstelle.\n3. Übernimm einen Satz wörtlich mit Anführungszeichen und Quelle.\n4. Schreib in zwei bis drei Sätzen, wie diese Quelle deine Bewertung stützt oder verändert. Wird aus „nicht selbst geprüft“ ein belegter Fakt? Verschiebt sich dadurch deine Gewichtung oder deine Bedingung?\n\nDen Rest musst du nicht wiederholen. Schick mir nur diesen Teil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Raps Biodiesel Rapsölmethylester Treibhausgasminderung Anbau Lachgas Dünger",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Rapsöl stoffliche Nutzung Schmierstoffe Kunststoffe nachwachsende Rohstoffe FNR",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.tfz.bayern.de/mam/cms08/biokraftstoffe/dateien/tfz-kompakt_13_klimaschutz.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://dguv.de/ifa/praxishilfen/kuehlschmierstoffe/lexikon/pflanzenoele/index.jsp",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://bioeconomy-science-hub.uni-hohenheim.de/fileadmin/einrichtungen/bioeconomy-science-hub/Forschung/Minderung_von_Treibhausgasemissionen_im_Rapsanbau.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/themen/verkehr/kraftstoffe-antriebe/biokraftstoffe",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Umweltbundesamt Biokraftstoffe Biodiesel Raps Anbau Flächenkonkurrenz Treibhausgas",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/system/files/medien/publikation/short/k3861.pdf",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 64.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe jetzt zwei Seiten wirklich gelesen. Die PDFs von TFZ und Hohenheim konnte ich wieder nicht öffnen. Der Text kam nur als unlesbare Daten an, deshalb nutze ich sie nicht.\n\n**Zweite Quelle (gelesen, HTML)**\n- Institution: Leibniz-Institut für Agrartechnik und Bioökonomie (ATB), Potsdam. Das Projekt wird vom Thünen-Institut koordiniert.\n- Titel: „Minderung von Treibhausgasemissionen im Rapsanbau unter besonderer Berücksichtigung der Stickstoffdüngung; Teilvorhaben 8: Feldversuche zu THG-Emissionen am Standort Berge“ (THG-Rapsanbau)\n- Datum: Die Seite nennt kein Veröffentlichungsdatum. Die Laufzeit war 01.08.2012 bis 31.12.2016.\n- Fundstelle: https://atb-potsdam.de/en/research/research-projects/project/projekt/thg-rapsanbau\n- Wörtlich: „The aim of the joint project is to evaluate the climate protection option of rape cultivation“ (ATB Potsdam, Projektseite THG-Rapsanbau). Der Satz ist englisch, die Seite hatte ich über die englische Version geöffnet.\n\n**Dritte Quelle (gelesen, nur Kurzbeschreibung)**\n- Umweltbundesamt (Kraus, Niklas, Tappe), „Aktuelle Bewertung des Einsatzes von Rapsöl / RME im Vergleich zu Dieselkraftstoff“, Texte 79/1999, Dezember 1999.\n- Fundstelle: https://www.umweltbundesamt.de/publikationen/aktuelle-bewertung-des-einsatzes-von-rapsoel-rme-im\n- Die Seite ist alt und nur eine Kurzbeschreibung. Zu Anbau und Dünger steht dort nichts. Ich nutze sie nur als Randnotiz.\n\n**Wie die Quelle meine Bewertung verändert**\nDie ATB-Seite belegt, dass die Stickstoffdüngung und die Lachgas-Emissionen beim Raps ein eigenes Forschungsthema sind. Das stützt mein Kriterium Anbau. Sie nennt aber keine Zahlen. Deshalb wird „Dünger setzt Lachgas frei“ nur teilweise zum belegten Fakt. Wie groß der Klimavorteil ist, kann ich damit nicht sagen. Meine Gewichtung bleibt gleich: Abbaubarkeit zählt am meisten. Meine Bedingung ändert sich nicht. Ich würde anders urteilen, wenn Messwerte zeigen, dass der Anbau viel Lachgas freisetzt oder auf neu umgebrochenem Land stattfindet.\n\nEine Quelle mit echten Zahlen habe ich noch nicht lesen können. Die Angaben aus den Zusammenfassungen zu TFZ und UBA 2009 bleiben deshalb vorläufig.",
+   "coach": [
+    "Das Lernziel „Fossile und nachwachsende Rohstoffe nachhaltig bewerten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was mich überzeugt hat:**\n- **Quellen:** Du hast zwei Seiten wirklich gelesen und jeweils Institution, Titel, Datum bzw. Laufzeit und Fundstelle angegeben. Dass du die PDFs, die nur als unlesbare Daten ankamen, nicht benutzt hast, ist genau richtig. Dein Zitat ist gekennzeichnet, und du hast offen gesagt, dass es Englisch ist.\n- **Nutzung:** Du hast Raps als Energieträger (RME statt Diesel) und als Grundstoff (Rapsöl statt Mineralöl als Schmierstoff) beschrieben. Dass du für Kunststoffvorprodukte keinen Beleg fandest, hast du ehrlich gesagt.\n- **Bewertung:** Du hattest eine gemeinsame Basis, drei Kriterien und eine klare Trennung von Fakten und Gewichtung. Auch deine Bedingung für ein anderes Urteil war konkret.\n- **Rechnung:** Gleichstand bei 25 Füllungen, die Stahlflasche liegt ab der 26. vorn, und bei 200 Füllungen sind es 12 g gegen 82 g pro Füllung.\n- **Quellenkritik:** Du hast erkannt, dass die ATB-Seite die Düngung als Forschungsthema belegt, aber keine Zahlen nennt. Deshalb ist „Dünger setzt Lachgas frei“ für dich nur teilweise belegt. Genau so geht kritisches Arbeiten.\n\nAls Nächstes steht „Chemische Quellen und Darstellungen kritisch prüfen“ an. Dort geht es darum, Quellen und Diagramme nach Urheber, Absicht, Aussage und Beleg zu vergleichen. Du hast das mit deiner Recherche schon geübt. Soll es damit weitergehen, oder möchtest du vorher noch etwas zu Raps oder zum Bewerten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36666b4a-97af-51fc-9983-56cdcc7a8229",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Raps Anbau Lachgas Stickstoffdünger Biodiesel Treibhausgasemissionen FNR",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Rapsöl Biodiesel Klimabilanz Anbau Düngung Lachgas Umweltbundesamt",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.thuenen.de/en/cross-institutional-projects/[opaque:f74315ecdf7ae857]",
+     "ok": false
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.thuenen.de/en/institutes/agricultural-technology/projects/products-from-renewables/ghg-calculation-of-rapeseed-cultivation",
+     "ok": false
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://atb-potsdam.de/en/research/research-projects/project/projekt/thg-rapsanbau",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.tfz.bayern.de/mam/cms08/biokraftstoffe/dateien/tfz_kompakt_13_klimaschutz_rapsoel.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://bioeconomy-science-hub.uni-hohenheim.de/fileadmin/einrichtungen/bioeconomy-science-hub/Forschung/Minderung_von_Treibhausgasemissionen_im_Rapsanbau.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/publikationen/aktuelle-bewertung-des-einsatzes-von-rapsoel-rme-im",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "36666b4a-97af-51fc-9983-56cdcc7a8229",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 55
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Quellen und Darstellungen kritisch prüfen\n\nAuf einer Packung steht: „Becher aus Bambus, 100 % natürlich.“ In einer Zeitschrift steht über solche Becher: „Bambusmehl, verklebt mit einem Kunstharz.“ Kunstharz ist eine Sorte Kunststoff. Steckt nun Kunststoff im Becher oder nicht? Beide Texte sind erfunden, den Streit gab es wirklich.\n\n**So gehst du vor:**\n1. **Frage festlegen.** Ob eine Quelle taugt, kannst du nur für eine bestimmte Frage sagen. Unsere lautet: Enthält der Becher Kunststoff?\n2. **Urheber und Absicht.** Die Packung kommt vom Hersteller, er will Becher verkaufen. Die Zeitschrift will Hefte verkaufen und lebt von ihrem Ruf. Beide haben ein Interesse.\n3. **Aussage.** Was wird genau behauptet? „Aus Bambus“ heißt nicht „nur aus Bambus“, und „natürlich“ nennt keinen Stoff. Auf der Packung steht außerdem „Bambusanteil 60 %“. Zu den übrigen 40 % schweigt sie. Frag bei Bildern und Diagrammen immer auch, was fehlt.\n4. **Beleg.** Die Packung nennt keine Untersuchung. Die Zeitschrift beschreibt, dass ein Labor zwölf Becher zerkleinert und auf Harz geprüft hat. Das könnte jemand wiederholen, und die Messung erfasst das, was man wissen will. Eine solche Untersuchung nennt man valide.\n5. **Relevanz.** Passt die Quelle zu deiner Frage? Hätte das Labor nur gezählt, wie oft die Becher zerbrechen, wäre der Test vielleicht gut gewesen und hätte trotzdem nicht geholfen.\n\nFür diese Frage ist die Zeitschrift die bessere Quelle. Auch die Chemie spricht dafür: Bambusmehl hält nicht von selbst zusammen, etwas muss die Körner verkleben. Der Becher enthält also sehr wahrscheinlich Kunststoff.\n\nDer typische Fehler wäre: „Das ist Werbung, also stimmt nichts davon.“ Die 60 % Bambus können richtig sein. Ein Interesse ist ein Grund, genauer hinzusehen, aber kein Gegenbeweis. Umgekehrt ist ein sympathischer Absender noch kein Beleg.\n\n**Deine Aufgabe: „Reifen aus Löwenzahn“**\n\nAus der Wurzel einer Löwenzahnart kann man Kautschuk gewinnen und daraus Reifen machen. Deine Frage lautet: Hält ein Fahrradreifen aus Löwenzahn länger als ein üblicher? Du findest zwei Quellen. Beide sind erfunden.\n\n- **Quelle 1:** Internetseite des Herstellers Löwenrad, Juni 2026. „Unser neuer Reifen hält länger!“ Darunter steht ein Säulendiagramm. Der übliche Reifen kommt auf 3950 km, der Löwenzahnreifen auf 4050 km. Die senkrechte Achse beginnt bei 3900 km. Ganz klein steht darunter: „Eigene Messung, je ein Reifen.“\n- **Quelle 2:** Beitrag in einem Fahrradforum, Nutzername Kettenblatt, April 2026. „Meiner war nach 1500 km durch. Finger weg von dem Zeug!“\n\n**Aufgaben:**\n1. Vergleiche beide Quellen nach Urheber, Absicht, Aussage und Beleg.\n2. Wie viel Mal so hoch wirkt die Säule des Löwenzahnreifens? Um wie viel Prozent hält er laut Messung wirklich länger?\n3. Welche Quelle hilft dir mehr? Reicht sie für eine Antwort?\n4. Beschreibe zum Schluss eine Untersuchung, der du bei dieser Frage trauen würdest.\n\nSchreib deine Lösung gern in einem Rutsch. Du kannst auch zuerst nur mit dem Quellenvergleich anfangen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "36666b4a-97af-51fc-9983-56cdcc7a8229",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36666b4a-97af-51fc-9983-56cdcc7a8229",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Quellenvergleich**\n\n| | Quelle 1 (Löwenrad) | Quelle 2 (Forum, Kettenblatt) |\n|---|---|---|\n| Urheber | Hersteller des Reifens | Unbekannte Einzelperson, Nutzername |\n| Absicht | Reifen verkaufen | Warnen oder Frust loswerden, kein erkennbarer Verkaufszweck |\n| Aussage | Löwenzahnreifen hält länger (4050 km gegen 3950 km) | Sein Reifen war nach 1500 km durch |\n| Beleg | Eigene Messung mit je einem Reifen, Diagramm | Nur ein Einzelfall, keine Angaben zu Fahrweise, Gewicht, Strecke, Vergleichsreifen |\n\nWas fehlt: Bei Quelle 1 fehlt, wie gemessen wurde (Strecke, Fahrer, Last, Luftdruck) und wie stark die Reifen schwanken. Bei Quelle 2 fehlt, ob es überhaupt ein Löwenzahnreifen von Löwenrad war, und was der übliche Reifen bei ihm geschafft hätte.\n\n**2. Rechnung**\n- Die Achse beginnt bei 3900 km. Die sichtbare Säulenhöhe ist also 3950 − 3900 = 50 km für den üblichen Reifen und 4050 − 3900 = 150 km für den Löwenzahnreifen.\n- 150 / 50 = 3. Die Säule wirkt dreimal so hoch.\n- Tatsächlich: 4050 − 3950 = 100 km. 100 / 3950 ≈ 0,0253, also etwa 2,5 % länger.\n- Probe: 3950 · 1,025 ≈ 4049 km. Passt.\n\nDie abgeschnittene Achse macht aus 2,5 % einen scheinbar dreifachen Unterschied.\n\n**3. Welche Quelle hilft mehr?**\nBeide reichen nicht für eine Antwort. Quelle 1 hat eine Messung, aber mit je einem Reifen. Bei so einem Test können 100 km Unterschied reiner Zufall sein, weil jeder Reifen etwas anders ausfällt. Dazu kommt das Verkaufsinteresse und das irreführende Diagramm. Das heißt nicht, dass die Zahlen falsch sind, aber sie sind kein Beleg für „hält länger“.\n\nQuelle 2 ist ein einzelner Bericht ohne Messbedingungen. Er zeigt nur, dass es einen schlechten Fall gegeben haben könnte. Etwas mehr hilft mir Quelle 1, weil sie wenigstens eine Messung nennt und die Bedingungen benennbar sind. Aber für eine Antwort auf die Frage reicht keine der beiden.\n\n**4. Eine Untersuchung, der ich trauen würde**\n- Ein unabhängiges Prüflabor oder ein Verbraucherinstitut testet, nicht der Hersteller.\n- Viele Reifen jeder Sorte, zum Beispiel 30 von jeder, zufällig ausgewählt.\n- Gleiche Bedingungen: gleiche Reifengröße, gleicher Luftdruck, gleiche Last, gleiche Strecke, möglichst auf einem Prüfstand mit Rolle oder mit denselben Fahrern im Wechsel.\n- Gemessen wird die Laufleistung bis zu einer festen Profiltiefe. Das entspricht der Frage „hält länger“.\n- Man gibt Mittelwert und Streuung an. Nur wenn der Unterschied deutlich größer ist als die Streuung, glaube ich an einen echten Unterschied.\n- Das Ergebnis wird mit Methode veröffentlicht, so dass andere es wiederholen können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Chemische Quellen und Darstellungen kritisch prüfen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was überzeugt hat:**\n- **Quellenvergleich:** Du hast beide Quellen nach Urheber, Absicht, Aussage und Beleg verglichen. Besonders gut finde ich, dass du jeweils benannt hast, was fehlt: bei Quelle 1 die Messbedingungen und die Streuung, bei Quelle 2 die Frage, ob es überhaupt ein Löwenzahnreifen war.\n- **Diagramm:** Die Säule wirkt dreimal so hoch (150 km gegen 50 km sichtbar), tatsächlich sind es nur etwa 2,5 % mehr. Du hast das mit der bei 3900 km abgeschnittenen Achse erklärt.\n- **Urteil:** Du hast begründet, warum keine Quelle die Frage entscheidet. Ein einzelner Reifen kann Zufall sein, und der Hersteller hat ein Verkaufsinteresse. Du hast aber nicht den Fehler „Werbung, also falsch“ gemacht.\n- **Untersuchung:** Dein Vorschlag war gut durchdacht: unabhängiges Labor, viele zufällig gewählte Reifen, gleiche Bedingungen, ein Maß, das zur Frage passt (Laufleistung bis zu einer festen Profiltiefe), Streuung und Wiederholbarkeit.\n\nAls Nächstes steht „Komplexe chemische Quellen selbstständig erschließen“ an. Dort recherchierst du eine chemische Frage selbstständig, liest Daten aus komplexen Darstellungen und belegst deinen Schluss mit Quellen und Zitaten. Ist es für dich okay, damit weiterzumachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36666b4a-97af-51fc-9983-56cdcc7a8229",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36666b4a-97af-51fc-9983-56cdcc7a8229",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Lernrunde. Beide Lernziele von heute sind gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder über „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Komplexe chemische Quellen selbstständig erschließen\n\nWillkommen zurück! Hier geht es darum, eine chemische Frage mit Quellen zu beantworten. Du wählst die passenden Daten aus, auch aus unübersichtlichen Darstellungen. Du deutest sie, ziehst einen Schluss und belegst ihn sauber mit Zitaten.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon gelöst hast. Ich sehe frühere Gespräche nicht.\n\n**Kurzes Beispiel:** Auf dem Joghurtbecher steht „recycelbar“. Eine erfundene Tabelle zeigt, was mit 100 kg gesammeltem Kunststoffabfall passiert:\n\n| Von 100 kg gesammeltem Kunststoffabfall | Masse |\n| --- | --- |\n| an Recyclinganlagen geliefert | 48 kg |\n| davon als neuer Kunststoff verkauft | 33 kg |\n| verbrannt, Wärme genutzt | 51 kg |\n| abgelagert | 1 kg |\n\nUnter der Tabelle steht: „Die Recyclingquote beträgt 48 %.“ Die Quote zählt aber nur, was an der Anlage ankommt. Wieder zu Kunststoff werden nur die 33 kg, also rund ein Drittel. Außerdem gehören 48 + 51 + 1 zusammen, nämlich 100 kg. Das „davon“ zeigt, dass die 33 kg schon in den 48 kg stecken. Ein wörtliches Zitat steht in Anführungszeichen, danach folgt die Quelle. Bei eigenen Worten entfallen die Anführungszeichen, die Quelle bleibt.\n\n**Deine Aufgabe: Steckt Erdöl in der Kopfschmerztablette?**\n\nAcetylsalicylsäure (ASS) ist ein Wirkstoff gegen Kopfschmerzen. Ihre Geschichte beginnt mit der Weidenrinde, heute kommt sie aus der Fabrik. Deine Frage: Aus welchen Rohstoffen macht man ASS heute, und hängt die Tablette am Erdöl?\n\n1. Recherchiere selbst und gib mindestens zwei echte Quellen an. In einer soll ein Schema, eine Reaktionsgleichung oder eine Tabelle zur Herstellung stehen.\n2. Schreib daraus eine Kette vom Rohstoff bis zum Wirkstoff auf, mit höchstens sechs Stationen. Lass weg, was du für die Frage nicht brauchst.\n3. Nenne zu jeder Quelle Verfasser, Titel, Datum und Fundstelle. Kennzeichne einen wörtlichen Satz als Zitat.\n4. Zieh deinen Schluss. Eine Tablette enthält meist 0,5 g ASS, ein Liter Benzin wiegt rund 750 g. Würde man viel Erdöl sparen, wenn es keine solchen Tabletten gäbe? Warum bleibt die Frage nach dem Rohstoff trotzdem wichtig?\n\nHier geht es nur um die Herstellung. Ob jemand ein Medikament nehmen soll, klärt man in der Arztpraxis oder in der Apotheke.\n\nSchick mir deine Ergebnisse, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe gesucht und vier Seiten wirklich gelesen. Zwei PDFs (swisseduc und Uni Hamburg) konnte ich nicht lesen, weil der Text unlesbar kodiert war. Sie zählen deshalb nicht als Quellen.\n\n**1. Quellen (alle online, nichts gedruckt)**\n\n- **Q1:** chemie.de Lexikon, „Acetylsalicylsäure“. Der Verfasser ist nicht genannt. Der Artikel beruht auf der deutschen Wikipedia, und die Seite wird von LUMITOS AG betrieben. Ein Datum steht nicht dabei, nur „1997–2026“. Adresse: https://www.chemie.de/lexikon/Acetylsalicyls%C3%A4ure.html\n  - Zitat: „Phenol wird mit Kohlenstoffdioxid durch eine Kolbe-Schmitt-Synthese in ortho-Stellung carboxyliert.“\n  - Danach wird die entstandene Salicylsäure mit Essigsäureanhydrid verestert.\n  - Eine Reaktionsgleichung oder Tabelle steht dort nicht.\n- **Q2:** chemie.de Lexikon, „Cumolhydroperoxid-Verfahren (Hock'sche Phenolsynthese)“. Verfasser und Datum sind ebenfalls nicht genannt, auch hier nur „1997–2026“. Adresse: https://www.chemie.de/lexikon/Hocksche_Phenolsynthese.html\n  - Zitat: „Die darauf folgende saure Aufarbeitung bringt in einer Umlagerungsreaktion Phenol und Aceton hervor.“\n  - In eigenen Worten: Benzol und Propen werden zu Cumol umgesetzt. Das Cumol wird mit Luftsauerstoff oxidiert und dann gespalten.\n- **Q3:** Lernhelfer (Duden Learnattack), „Gewinnung von Alkenen durch Pyrolyse“, Schülerlexikon Chemie Abitur. Einen Verfasser und ein Datum nennt die Seite nicht. Adresse: https://www.lernhelfer.de/schuelerlexikon/chemie-abitur/artikel/gewinnung-von-alkenen-durch-pyrolyse\n  - Zitat: „Alkene werden durch thermische Spaltung (Pyrolyse) von Benzin gewonnen.“\n  - In eigenen Worten: Das Pyrolysebenzin des Steamcrackers enthält viele Aromaten und ist deshalb eine Quelle für Benzol. Ausgangsbasis ist das Erdöl.\n- **Q4:** Wikipedia (englisch), „Cumene process“, zuletzt bearbeitet am 7. Dezember 2026. Adresse: https://en.wikipedia.org/wiki/Cumene_process. Die Autorenliste habe ich nicht angeschaut.\n  - Zitat: „This process converts two relatively cheap starting materials, benzene and propylene, into two more valuable ones.“\n\nIch habe keine Quelle mit lesbarem Schema oder lesbarer Tabelle gefunden. Die Gleichungen in Schritt 5 und 6 unten stammen aus meinem Schulwissen und nicht aus einer Quelle. Das ist eine Lücke in meiner Belegführung.\n\n**2. Kette (6 Stationen)**\n\n1. Erdöl (Rohbenzin) wird im Steamcracker gespalten (Q3).\n2. Daraus entstehen Propen und Pyrolysebenzin, und aus dem Pyrolysebenzin gewinnt man Benzol (Q3).\n3. Benzol und Propen reagieren zu Cumol (Q2).\n4. Cumol wird oxidiert und gespalten. Es entstehen Phenol und Aceton (Q2).\n5. Phenol und CO₂ werden per Kolbe-Schmitt-Synthese zu Salicylsäure (Q1). Ich schreibe C₆H₅OH + CO₂ → C₆H₄(OH)COOH (aus Schulwissen).\n6. Salicylsäure und Essigsäureanhydrid ergeben Acetylsalicylsäure und Essigsäure (Q1). Gleichung aus Schulwissen: C₆H₄(OH)COOH + (CH₃CO)₂O → C₆H₄(OCOCH₃)COOH + CH₃COOH.\n\nWoher das Essigsäureanhydrid kommt, habe ich nicht belegt. Deshalb weiß ich nur sicher, dass der Kohlenstoffkörper der ASS (der Benzolring) über Phenol aus dem Erdöl kommt.\n\n**3. Schluss**\n\n- **Rechnung:** 1 Liter Benzin wiegt 750 g, und eine Tablette enthält 0,5 g ASS. 750 g : 0,5 g = 1500. Ein Liter Benzin hat also so viel Masse wie 1500 Tabletten. Eine Tablette entspricht 0,5/750 ≈ 0,07 % eines Liters.\n- **Erdölverbrauch:** Für die Herstellung braucht man mehr Erdöl als 0,5 g, weil die Ausbeute unter 100 % liegt und Energie nötig ist. Diese Zahlen kenne ich nicht. Selbst bei dem Zehnfachen bliebe es klein gegenüber dem Benzinverbrauch. Wenn es keine solchen Tabletten gäbe, würde man also kaum Erdöl sparen.\n- **Warum die Frage trotzdem wichtig ist:** Die Tablette hängt am Erdöl, denn die Kette beginnt dort (Q3, Q2). Wenn Erdöl knapp oder teurer wird, trifft das auch Arzneimittel. Außerdem entsteht beim Cumolverfahren Aceton. Das Verfahren lohnt sich laut Q2 vor allem wegen dieses zweiten Produkts. Die ASS-Herstellung hängt also an einem größeren Stoffverbund und nicht an einem eigenen Erdölstrom.\n- **Grenze:** Ich habe nur diese Kette gelesen. Ob ASS auch aus anderen Rohstoffen hergestellt wird, zum Beispiel aus Pflanzen, weiß ich nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine gründliche Abgabe, und deine Ehrlichkeit macht sie stark.\n\n**Was schon sitzt**\n- Du hast die unlesbaren PDFs ausgeschlossen. Fehlende Verfasser hast du durch den Betreiber ersetzt, und bei Q1 und Q2 hast du „kein Datum“ angegeben. Bei Q4 hast du die Quelle datiert.\n- Die Zitate sind wörtlich und gekennzeichnet. Eigene Worte hast du davon getrennt.\n- Deine Kette ist geordnet und enthält nur, was die Frage braucht.\n- Die Rechnung stimmt: 750 g : 0,5 g = 1500 und 0,5/750 ≈ 0,07 %.\n- Dein Schluss ist sauber begrenzt. Der Benzolring kommt über Phenol aus dem Erdöl, bei Essigsäureanhydrid bleibst du offen.\n\n**Was noch fehlt**\nDas Ziel verlangt auch, Daten aus einem Schema, einer Gleichung oder einer Tabelle auszuwählen und zu deuten. Dabei hast du nichts Lesbares gefunden. Deine Gleichungen stammen aus dem Schulwissen, nicht aus einer Quelle. Deshalb speichere ich das Ziel noch nicht. Diese eine Fähigkeit üben wir jetzt mit einer kurzen Aufgabe, die du allein lösen kannst.\n\n**Aufgabe: Tabelle lesen, deuten und belegen**\n\nDu findest diese erfundene Tabelle. Sie steht im „Jahresbericht Chemiepark Modellhafen“, herausgegeben vom Chemiepark Modellhafen, Stand 5. Mai 2026, Seite 4.\n\n| Stoffstrom je Charge | Masse |\n| --- | --- |\n| Phenol eingesetzt | 760 kg |\n| Salicylsäure gebildet | 1000 kg |\n| ASS-Rohprodukt | 1100 kg |\n| davon gereinigte ASS | 1000 kg |\n| Abfall und Reste aus der Reinigung | 100 kg |\n\nUnter der Tabelle steht: „Die Ausbeute der Reinigung beträgt 91 %.“\n\n1. Worauf bezieht sich die 91 %? Welche zwei Zahlen gehören dazu, und was sagt der Satz nicht über die ganze Herstellung?\n2. Deine Frage lautet: Wie viel Phenol wird für 1 kg gereinigte ASS eingesetzt? Wähle die richtigen Zahlen aus und rechne. Nenne auch, welche Zahl man leicht fälschlich nimmt.\n3. Belege deine Antwort. Zitiere den 91-%-Satz wörtlich und gib die Quelle vollständig an. Gib dann deine Rechnung mit eigenen Worten und der Quelle wieder.\n\nSchick mir deine Antworten, wenn du so weit bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Acetylsalicylsäure Herstellung Synthese Phenol Kolbe-Schmitt Salicylsäure Essigsäureanhydrid Rohstoffe",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "aspirin industrial production benzene phenol cumene salicylic acid acetic anhydride",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.chemanalyst.com/NewsAndDeals/NewsDetails/[opaque:1ef6411b6d276b1c]",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.swisseduc.ch/chemie/organische_chemie/aspirin/docs/aspirin.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Phenol Herstellung Cumolverfahren Benzol Propen Erdöl",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://de.wikipedia.org/wiki/Cumolverfahren",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.chemie.uni-hamburg.de/studium/bachelor/chemie-bsc/grundpraktikum-oc/815-acetylsalicylsaeure.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.chemie.de/lexikon/Hocksche_Phenolsynthese.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.chemie.de/lexikon/Acetylsalicyls%C3%A4ure.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://en.wikipedia.org/wiki/Cumene_process",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Benzol Gewinnung aus Erdöl Steamcracker Reformieren Propen Rohbenzin",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.spektrum.de/lexikon/chemie/benzol/1009",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.lernhelfer.de/schuelerlexikon/chemie-abitur/artikel/gewinnung-von-alkenen-durch-pyrolyse",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 78.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Worauf sich die 91 % beziehen**\n- Die 91 % gehören zur Reinigung. Dafür gehören zwei Zahlen zusammen: 1000 kg gereinigte ASS und 1100 kg ASS-Rohprodukt.\n- Rechnung: 1000 : 1100 = 0,909, also rund 91 %.\n- Probe: 1000 kg gereinigte ASS + 100 kg Abfall = 1100 kg Rohprodukt. Das passt.\n- Der Satz sagt nichts über die ganze Herstellung. Er sagt nichts darüber, wie viel vom Phenol zu Salicylsäure wird, und auch nichts über die Gesamtausbeute vom Phenol bis zur gereinigten ASS.\n\n**2. Phenol für 1 kg gereinigte ASS**\n- Ich nehme die Phenolmasse und die Masse der gereinigten ASS aus derselben Charge: 760 kg Phenol und 1000 kg gereinigte ASS.\n- Rechnung: 760 kg : 1000 kg = 0,76 kg Phenol je 1 kg gereinigte ASS.\n- Die Zahl, die man leicht fälschlich nimmt, sind die 1100 kg Rohprodukt. Damit käme man auf 760 : 1100 ≈ 0,69 kg. Das wäre zu wenig, denn 100 kg des Rohprodukts sind Abfall und werden nicht verkauft.\n- Auch die 1000 kg Salicylsäure sind eine Falle. Sie haben dieselbe Zahl wie die gereinigte ASS, sind aber ein anderer Stoff.\n- Ich habe das mit Molmassen überschlagen. Phenol hat 94 g/mol, Salicylsäure 138 g/mol und ASS 180 g/mol.\n  - 760 kg Phenol sind etwa 8,1 kmol.\n  - 1000 kg gereinigte ASS sind etwa 5,6 kmol.\n  - Das ergibt rund 69 % Gesamtausbeute auf Stoffmengenbasis. Die Tabelle ist also plausibel.\n  - Diese 69 % stehen nicht in der Quelle. Sie sind meine eigene Rechnung.\n\n**3. Beleg**\n- Quelle: Chemiepark Modellhafen (Herausgeber, ein Verfasser ist nicht genannt), „Jahresbericht Chemiepark Modellhafen“, Stand 5. Mai 2026, Seite 4. Die Tabelle ist erfunden und stammt aus unserem Chat. Eine Internetadresse gibt es nicht.\n- Zitat: „Die Ausbeute der Reinigung beträgt 91 %.“ (Jahresbericht Chemiepark Modellhafen, 5. Mai 2026, S. 4)\n- In eigenen Worten: Laut der Tabelle werden je Charge 760 kg Phenol eingesetzt und 1000 kg gereinigte ASS erhalten. Das sind 0,76 kg Phenol je 1 kg gereinigte ASS (Jahresbericht Chemiepark Modellhafen, 5. Mai 2026, S. 4). Die 91 % betreffen nur den Schritt vom Rohprodukt (1100 kg) zur gereinigten ASS (1000 kg) und nicht die ganze Kette (ebenda).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das passt, und das Ziel „Komplexe chemische Quellen selbstständig erschließen“ ist damit gemeistert und gespeichert.\n\n**Was überzeugt hat**\n- **Bezug der Zahl:** Du hast erkannt, dass die 91 % nur den Reinigungsschritt zählen, nämlich 1000 von 1100 kg. Die ganze Herstellung sagen sie nicht aus.\n- **Richtige Zahlen gewählt:** 760 kg Phenol je 1000 kg gereinigte ASS ergibt 0,76 kg je kg. Die Fallen 1100 kg und die gleich große Salicylsäure-Zahl hast du benannt.\n- **Eigene Gegenprobe:** Mit den Molmassen hast du die Tabelle auf Plausibilität geprüft. Du hast deutlich gemacht, dass diese 69 % deine Rechnung sind und nicht aus der Quelle stammen.\n- **Saubere Belege:** Zitat in Anführungszeichen, bei eigenen Worten ohne, und jedes Mal mit vollständiger Quelle.\n\nSchon bei der ASS-Recherche hast du ehrlich gesagt, wo deine Belege Lücken hatten. Das ist genau die Haltung, die dieses Ziel verlangt.\n\nAls Nächstes steht „Maßnahmen zu organischen Rohstoffen quellenkritisch ableiten“ an. Dort überlegst du, wo man Erdöl am wirksamsten spart oder ersetzt, und prüfst dazu Quellen. Sollen wir damit weitermachen, oder hast du erst noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b98d8ba-65c6-58d7-92f0-45f4b2456573",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b98d8ba-65c6-58d7-92f0-45f4b2456573",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Maßnahmen zu organischen Rohstoffen quellenkritisch ableiten\n\nDeine Klasse will Erdöl sparen. Der erste Vorschlag lautet: keine Plastiktüten mehr. Bringt das viel?\n\nFast alles hängt an Erdöl, Erdgas und Kohle. Deshalb lohnt es sich, gezielt anzusetzen. Dabei helfen vier Fragen:\n\n- **Wohin fließt es?** Hier ein vereinfachtes Modell für ein Land. Von 100 L Erdöl gehen 65 L in Motoren, 20 L in Heizungen und 15 L in Stoffe wie Kunststoff. Alle Tragetaschen zusammen enthalten etwa 0,1 L. Ganz ohne Tüten spart das Land also ein Tausendstel. Brauchen die Motoren ein Zehntel weniger, sind es 6,5 L, also das 65-Fache. Der typische Fehler ist, dort zu sparen, wo man das Erdöl sieht, statt dort, wo viel davon fließt.\n- **Was kann es ersetzen?** In Motoren und Heizungen zählt nur die Energie, dafür taugt Strom aus Wind und Sonne. Kunststoff braucht Kohlenstoffatome, etwa aus Pflanzen, aus Altkunststoff oder aus CO₂ und Wasserstoff. Große Flugzeuge brauchen weiter flüssigen Kraftstoff, denn Akkus sind zu schwer.\n- **Was kostet der Ersatz?** Pflanzen brauchen Acker, und Kraftstoff aus CO₂ braucht sehr viel Strom. Deshalb kommt Sparen vor Ersetzen.\n- **Woher weißt du das?** Die Zahlen oben sind ein Modell. Für einen echten Vorschlag brauchst du echte Zahlen und musst sagen, von wem sie stammen. Ein Hersteller von Wärmepumpen verdient an seinem Rat, auch wenn seine Rechnung stimmen kann. Such deshalb eine zweite, unabhängige Quelle.\n\n**Deine Aufgabe: Die Schule will Erdöl sparen**\n\nAuf dem Tisch liegen zwei erfundene Texte.\n\n**Text 1:** Brief der Firma Stiftwelt an die Schulleitung, 14. Januar 2026: „Mit unseren Holzstiften brauchen Ihre Klassen 90 % weniger Kunststoff für Stifte. So machen Sie Ihre Schule unabhängig vom Erdöl.“\n\n**Text 2:** Energiebericht der Hausverwaltung, C. Muster, 2. März 2026. Verbrauch in einem Jahr: 40 000 L Heizöl und 10 000 L Diesel für die Schulbusse. Für alle Dinge aus Kunststoff rechnet der Bericht mit 600 L Erdöl, davon 40 L für Stifte. „Ein Grad weniger in den Räumen spart rund 6 % Heizöl.“\n\n1. Prüfe Text 1: Wer schreibt, und mit welcher Absicht? Wie viel Liter Erdöl spart der Vorschlag im Jahr höchstens, und welcher Anteil des gesamten Verbrauchs ist das? Was daran stimmt, was führt in die Irre?\n2. Leite zwei eigene Maßnahmen ab. Eine spart Erdöl, eine ersetzt es durch eine andere Quelle. Nenne zu jeder die Größenordnung in Litern und eine Grenze. Belege mindestens eine Angabe mit einem gekennzeichneten Zitat und der Quelle.\n3. Jemand schlägt vor, auch die 600 L für Kunststoff durch Windstrom zu ersetzen. Warum geht das nicht so einfach wie bei der Heizung? Was käme stattdessen infrage?\n\nSchick mir deine Antworten, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8b98d8ba-65c6-58d7-92f0-45f4b2456573",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b98d8ba-65c6-58d7-92f0-45f4b2456573",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Text 1 prüfen**\n- Schreiber ist die Firma Stiftwelt. Sie verkauft Holzstifte und will also verkaufen. Der Brief ist keine unabhängige Quelle.\n- Rechnung: Gesamtverbrauch = 40 000 + 10 000 + 600 = 50 600 L Erdöl im Jahr. Für Stifte rechnet Text 2 mit 40 L. 90 % von 40 L = 36 L. Das ist der höchste Wert, den der Vorschlag im Jahr sparen kann.\n- Anteil: 36 : 50 600 ≈ 0,0007, also rund 0,07 %. Probe: 1 % wären 506 L, 0,07 % wären etwa 35 L. Das passt.\n- Was stimmt: Die 90 % können für den Kunststoff in Stiften stimmen. Das habe ich nicht geprüft.\n- Was in die Irre führt: Die 90 % beziehen sich nur auf die Stifte, nicht auf die Schule. „Unabhängig vom Erdöl“ ist übertrieben, denn 99,93 % des Verbrauchs bleiben. Heizöl und Diesel werden gar nicht berührt. Ob Herstellung und Transport der Holzstifte auch Erdöl oder Energie brauchen, sagt der Brief nicht.\n\n**2. Zwei eigene Maßnahmen**\n- **Sparen: ein Grad weniger heizen.**\n  - Zitat: „Ein Grad weniger in den Räumen spart rund 6 % Heizöl.“ (Energiebericht der Hausverwaltung, C. Muster, 2. März 2026)\n  - Rechnung: 6 % von 40 000 L = 2400 L im Jahr. Das sind 2400 : 50 600 ≈ 4,7 % des Gesamtverbrauchs. Gegenüber den Stiften ist das 2400 : 36 ≈ 67-mal so viel.\n  - Grenze: Die Zahl stammt von der Hausverwaltung und ist nur eine Quelle, eine zweite unabhängige habe ich nicht. „Rund 6 %“ ist ein Näherungswert. Zu kalte Räume stören das Lernen und können Feuchte und Schimmel fördern.\n- **Ersetzen: die Ölheizung durch eine Wärmepumpe mit Strom aus Wind und Sonne.**\n  - Größenordnung: nach dem Sparen bleiben 40 000 − 2400 = 37 600 L Heizöl. Diese könnte man ersetzen, ohne die 2400 L doppelt zu zählen. Das sind etwa 74 % des Gesamtverbrauchs.\n  - Diese Zahl ist meine Rechnung aus dem Bericht. Für die Wärmepumpe habe ich keine Quelle.\n  - Grenze: Der Umbau kostet viel Geld. Das Gebäude muss dazu passen, zum Beispiel durch Dämmung. Es braucht zusätzlichen Strom. Wie viel, weiß ich nicht.\n\n**3. Die 600 L für Kunststoff durch Windstrom ersetzen**\n- Bei der Heizung zählt nur die Energie, und die kann Strom liefern. Kunststoff besteht aus Kohlenstoffatomen, und Windstrom liefert keine. Er kann Kunststoff deshalb nicht direkt ersetzen.\n- Was infrage kommt:\n  - Weniger Kunststoff verbrauchen, also zuerst sparen.\n  - Altkunststoff wiederverwerten.\n  - Kohlenstoff aus Pflanzen nehmen. Das braucht Acker.\n  - Kohlenstoff aus CO₂ und Wasserstoff holen. Der Wasserstoff wird mit Windstrom hergestellt, das braucht aber sehr viel Strom.\n- Auch das Ersetzen ist begrenzt, die Wirkung ist gering. Die 600 L sind nur etwa 1,2 % des Verbrauchs (600 : 50 600). Zuerst lohnt sich die Heizung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch dieses Ziel, „Maßnahmen zu organischen Rohstoffen quellenkritisch ableiten“, ist gemeistert und gespeichert.\n\n**Was überzeugt hat**\n- **Quellenprüfung:** Du hast Stiftwelt als Verkäufer eingeordnet und den Brief nicht als unabhängige Quelle behandelt.\n- **Größenordnung:** Mit 36 L von 50 600 L kommst du auf rund 0,07 %, und deine Probe über 1 % = 506 L stimmt. Du hast außerdem erkannt, dass „unabhängig vom Erdöl“ übertrieben ist.\n- **Zwei Maßnahmen:** Ein Grad weniger heizen spart 2400 L, etwa das 67-Fache der Stifte. Die Wärmepumpe rechnest du auf die verbleibenden 37 600 L, damit nichts doppelt zählt. Beide haben Größenordnung und Grenze.\n- **Ehrliche Belege:** Das Zitat samt Quelle stimmt. Eigene Rechnungen hast du als solche gekennzeichnet, und dass dir bei der Wärmepumpe eine Quelle fehlt, hast du offen gesagt.\n- **Kunststoff:** Du hast erklärt, dass Windstrom keine Kohlenstoffatome liefert. Die Alternativen hast du sinnvoll geordnet: sparen, wiederverwerten, Pflanzen, CO₂ plus Wasserstoff.\n\nAls Nächstes steht die Prüfung „Klappkiste oder Karton?“ an. Das ist eine schriftliche Prüfung mit drei Teilen und höchstens 20 Punkten. Du bearbeitest sie allein und gibst sie einmal ab. Vorher gibt es keine Hilfen. Passt es dir, damit weiterzumachen, oder möchtest du erst noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8b98d8ba-65c6-58d7-92f0-45f4b2456573",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8b98d8ba-65c6-58d7-92f0-45f4b2456573",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "142b4115-d7c6-593d-a15b-9c6a64c5e9eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "142b4115-d7c6-593d-a15b-9c6a64c5e9eb",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Prüfung: Klappkiste oder Karton?** (höchstens 20 Punkte)\n\nBearbeite alles allein und gib es einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist.\n\nEin Großmarkt liefert Äpfel an Läden im Umkreis von 150 km. Er schwankt zwischen Klappkisten aus dem Kunststoff Polypropen und Kartons aus Wellpappe. Polypropen wird aus Erdöl gemacht, Wellpappe aus Holzfasern und Altpapier. Alle drei Texte und ihre Zahlen sind erfunden.\n\n**Text 1.** „Mit unserer Klappkiste sparen Sie zwei Drittel der fossilen Energie gegenüber Pappe. Stabil, sauber, modern. Jetzt umsteigen!“ (Kistenwerk Nord, Verkaufsabteilung: Klappkisten für Profis, Faltblatt für Großmärkte, 3. März 2026)\n\n**Text 2.** „Pappe wächst im Wald nach, Kunststoff ist Erdöl. Damit ist alles gesagt. Und jeder weiß, dass Plastikkisten nach ein paar Fahrten im Müll landen.“ (Verein Pappe statt Plastik, Beitrag auf der Vereinsseite, ohne Namen, 12. Mai 2026)\n\n**Text 3.** „Wir haben 600 Klappkisten zwei Jahre lang verfolgt. Im Mittel wurde jede 50-mal benutzt, bevor sie zerbrach oder verschwand. Ein Karton wird nach einer Fahrt zu Altpapier. Den Hinweg haben wir weggelassen, er braucht bei beiden fast gleich viel. Als fossile Energie zählt alles Erdöl und Erdgas, das verbrannt oder zu Kunststoff verarbeitet wurde. Wasser, Waldfläche und Kosten haben wir nicht untersucht.“ (A. Berg und Team, Prüfstelle einer Hochschule: Verpackungen im Vergleich, Messbericht, 20. Juni 2026, bezahlt von einem Verband der Supermärkte)\n\n| Aus Text 3 | Klappkiste | Karton |\n| --- | --- | --- |\n| Masse eines Stücks | 1,8 kg | 0,6 kg |\n| fossile Energie für die Herstellung eines Stücks | 150 MJ | 9,0 MJ |\n| fossile Energie je Nutzung für Waschen und Rückweg bei 150 km | 1,5 MJ | keine |\n| dasselbe bei 600 km | 3,0 MJ | keine |\n\n**A · Drei Texte, eine Frage.** Der Großmarkt fragt: Mit welcher Verpackung brauchen wir weniger Erdöl und Erdgas?\n\n- Vergleiche die drei Texte. Wer schreibt, und mit welcher Absicht? Womit belegt der Text seine Aussage, und hilft er bei dieser Frage?\n- Entscheide, auf welchen Text du dich am ehesten stützt. Wo ist auch bei ihm Vorsicht nötig?\n- Belege eines deiner Urteile mit einem wörtlichen Zitat samt Quelle.\n- Wähle aus Text 3 die Angaben aus, die du für die Frage brauchst. Vergleiche die fossile Energie beider Verpackungen über die mittlere Lebensdauer einer Klappkiste. Ab wie vielen Nutzungen ist die Klappkiste im Vorteil? Was antwortest du dem Großmarkt?\n- Text 1 verspricht zwei Drittel weniger. Wie oft müsste man eine Klappkiste auf diesen Wegen benutzen, damit das stimmt? Was folgt daraus für Text 1?\n\n**B · Eine Zahl entscheidet?** Emil sagt: „Nachhaltig ist, was am wenigsten Erdöl und Erdgas braucht. Das kann man messen, also ist mein Urteil objektiv. Mehr muss ich nicht wissen.“\n\n- Was ist daran richtig, was übersieht er?\n- Gib dem Großmarkt dann eine eigene Empfehlung. Nutze mindestens drei Kriterien und trenne Fakten von deiner Gewichtung.\n- Unter welcher Bedingung würdest du anders entscheiden?\n\n**C · Deine Maßnahmen.** Erdöl und Erdgas sind begrenzt, und sehr vieles hängt von ihnen ab. Wähle einen Bereich, um den es in den Lektionen und Übungen noch nicht ging, zum Beispiel Dünger, Straßenbau, Waschmittel, Schiffe oder Schmieröl.\n\n- Recherchiere selbst und leite zwei Maßnahmen ab: Eine spart Erdöl oder Erdgas, eine ersetzt es durch einen anderen Rohstoff oder eine andere Energiequelle.\n- Stütze dich auf mindestens eine echte Quelle aus dem Netz oder der Bibliothek. Gib Verfasser oder herausgebende Stelle, Titel, Datum und Fundstelle an. Fehlt das Datum, schreib das dazu und wann du die Quelle gelesen hast. Die Antwort eines Chatbots zählt nicht als Quelle.\n- Kennzeichne ein wörtliches Zitat.\n- Wer steht hinter der Quelle, mit welcher Absicht, und warum traust du der Angabe?\n- Nenne zum Schluss eine Grenze deiner Maßnahmen.\n\nSchick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "142b4115-d7c6-593d-a15b-9c6a64c5e9eb",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Klappkiste oder Karton?“**\n\n**A · Drei Texte, eine Frage**\n\n*Vergleich der Texte*\n- **Text 1** schreibt die Verkaufsabteilung von Kistenwerk Nord. Die Absicht ist Verkaufen. Belegt wird nichts: Es gibt keine Zahlen und keinen Rechenweg, nur „zwei Drittel“. Für die Frage hilft er nicht, solange man das nicht prüfen kann.\n- **Text 2** schreibt der Verein Pappe statt Plastik, ohne Namen. Er will Pappe fördern. Belegt wird nichts, nur der Slogan „Kunststoff ist Erdöl“ und eine Behauptung über „ein paar Fahrten“. Für die Frage hilft er nicht. Er sagt nichts darüber, wie viel Erdöl und Erdgas ein Karton braucht, und die Holzfasern brauchen auch Energie.\n- **Text 3** ist ein Messbericht einer Hochschul-Prüfstelle mit Zahlen. Die Kisten wurden zwei Jahre verfolgt, die Systemgrenze ist beschrieben, und es gibt eine Tabelle. Er passt zur Frage, denn er zählt fossile Energie.\n\n*Auf welchen Text ich mich stütze*\nAm ehesten auf Text 3. Vorsicht ist nötig, weil ein Verband der Supermärkte den Bericht bezahlt hat. Das kann die Fragestellung gefärbt haben. Außerdem sind Wasser, Waldfläche und Kosten nicht untersucht. Die 50 Nutzungen sind ein Mittelwert von 600 Kisten, und die Zahlen sind für den Großmarkt nur gültig, wenn seine Kisten ähnlich oft zurückkommen.\n\n*Zitat:* „Wasser, Waldfläche und Kosten haben wir nicht untersucht.“ (A. Berg und Team, Prüfstelle einer Hochschule: Verpackungen im Vergleich, Messbericht, 20. Juni 2026). Daraus folgt: Text 3 beantwortet nur die Energiefrage, nicht die ganze Nachhaltigkeit.\n\n*Angaben, die ich brauche*\n- Klappkiste: Herstellung 150 MJ, dazu je Nutzung 1,5 MJ bei 150 km. Der Großmarkt liefert im Umkreis von 150 km, deshalb gilt diese Zeile. Die 600 km sind für ihn nicht relevant.\n- Karton: Herstellung 9,0 MJ je Stück, je Nutzung nichts weiter. Ein Karton wird nach einer Fahrt zu Altpapier, also braucht jede Fahrt einen neuen Karton.\n- Die Masse (1,8 kg und 0,6 kg) brauche ich nicht für diese Frage.\n\n*Rechnung für n Nutzungen*\n- Klappkiste: 150 + 1,5 · n MJ\n- Karton: 9,0 · n MJ\n- Bei n = 50: Klappkiste 150 + 75 = 225 MJ, Karton 9,0 · 50 = 450 MJ. Die Klappkiste braucht etwa die Hälfte (225 : 450 = 0,5).\n- Gleichstand: 150 + 1,5 n = 9 n, also 150 = 7,5 n, also n = 20. Probe: Klappkiste 150 + 30 = 180 MJ, Karton 9 · 20 = 180 MJ. Das passt.\n- Ab mehr als 20 Nutzungen ist die Klappkiste im Vorteil. Bei 50 Nutzungen liegt man deutlich darüber.\n\n*Antwort an den Großmarkt:* Wenn jede Kiste im Mittel 50-mal benutzt wird, spart die Klappkiste rund die Hälfte der fossilen Energie, nämlich 225 gegenüber 450 MJ je 50 Fahrten. Das gilt nur, wenn die Kisten wirklich mehr als 20-mal laufen. Gehen sie öfter verloren, ist der Karton besser.\n\n*Prüfung von Text 1 („zwei Drittel weniger“)*\n- Zwei Drittel weniger heißt: Klappkiste = ein Drittel des Kartons. Also (150 + 1,5 n) = (1/3) · 9 n = 3 n.\n- 150 = 1,5 n, also n = 100. Probe: 150 + 150 = 300 MJ, und 9 · 100 = 900 MJ, davon ein Drittel sind 300 MJ. Das passt.\n- Man müsste die Kiste also 100-mal nutzen. Bei den gemessenen 50 Nutzungen sind es nur etwa 50 % weniger, also die Hälfte statt zwei Drittel. Text 1 stimmt für 150 km nur, wenn die Kiste doppelt so oft läuft wie im Mittel gemessen. Für 150 km ist das Versprechen also übertrieben. Es kann nur für Ausnahmen gelten.\n\n**B · Eine Zahl entscheidet?**\n\n*Was an Emil richtig ist:* Die Menge an Erdöl und Erdgas lässt sich messen, und das ist ein Faktum. Eine Zahl ist dann unabhängig von Meinungen, wenn die Messung sauber ist.\n\n*Was er übersieht:*\n- Messbar heißt nicht schon objektiv. Wer die Systemgrenze festlegt, entscheidet mit: Hinweg weggelassen, 150 km, nur fossile Energie. Auch ein Auftraggeber kann Einfluss haben.\n- „Nachhaltig“ heißt mehr als wenig Erdöl. Wasser, Waldfläche, Kosten, Abfall und Mikroplastik fehlen in Text 3. Was wichtiger ist, ist eine Wertung und kein Messwert.\n- Die Zahl hängt von der Annahme 50 Nutzungen ab. Ändert sie sich, ändert sich das Ergebnis.\n\n*Meine Empfehlung an den Großmarkt:* Klappkisten, aber nur mit einem Rücknahmesystem. Kriterien:\n1. **Fossile Energie (Fakt aus Text 3):** Klappkiste 225 MJ, Karton 450 MJ je 50 Fahrten, Gleichstand bei 20 Nutzungen.\n2. **Kosten und Nutzungszahl (Fakt: nicht untersucht, deshalb zu klären):** Der Großmarkt sollte selbst zählen, wie oft seine Kisten zurückkommen. Das ist eine Datenlücke.\n3. **Wasser und Waldfläche (Fakt: nicht untersucht):** Pappe aus Holz braucht Fläche. Waschen braucht Wasser und Reinigungsmittel. Beides fehlt im Bericht.\n4. **Abfall und Rohstoff (Fakt aus den Texten):** Der Karton wird zu Altpapier, das aber wiederverwertet werden kann. Die Kiste ist aus Erdöl, kann nach dem Bruch aber ebenfalls recycelt werden. Ob das im Betrieb passiert, weiß ich nicht.\n\n*Meine Gewichtung (Wertung, kein Fakt):* Ich gewichte die fossile Energie am stärksten, weil Erdöl und Erdgas begrenzt sind und die Frage genau danach fragt. Danach kommt der Verlust. Kosten und Wasser wären mir gleich wichtig, ich kann sie aber nicht beziffern. Jemand anderes könnte Waldfläche höher gewichten und käme zu einem anderen Urteil.\n\n*Bedingung für eine andere Entscheidung:* Wenn die Klappkisten im Betrieb im Mittel weniger als 20-mal laufen (zum Beispiel weil viele nicht zurückkommen), würde ich Kartons nehmen. Ebenso, wenn der Großmarkt weiter als 150 km liefert und der Rückweg mehr Energie braucht. Bei 600 km gilt: 150 + 3 n = 9 n, also n = 25. Dann bräuchte man mehr Nutzungen. Auch wenn sich zeigt, dass das Waschen viel Wasser braucht, würde ich neu abwägen.\n\n**C · Meine Maßnahmen: Dünger**\n\n*Quelle:* Universität Bonn (herausgebende Stelle, Pressemitteilung, Verfasser nicht ausgewiesen), „Klimafreundlicherer Weg zum Stickstoffdünger“, 28. Juli 2025. Adresse: https://www.uni-bonn.de/de/neues/141-2025. Ich habe sie im Netz gelesen. Die Studie dahinter (Team um Prof. Nikolay Kornienko, Nature Communications) habe ich nicht selbst gelesen.\n\n*Zitat:* „Dieser Weg braucht jedoch extrem viel Methangas und Energie.“ (Universität Bonn, 28. Juli 2025). Damit ist der Weg über Haber-Bosch gemeint. In eigenen Worten: Der Wasserstoff für Ammoniak stammt bisher aus Methan, also meist aus Erdgas. Das Verfahren braucht hohen Druck und bis 500 °C. Die Bonner Forschenden wollen den Wasserstoff direkt aus Wasser und mit Strom aus Sonne und Wind gewinnen. Das ist noch ein Modell mit etwa 25 % Energiewirkungsgrad, und für Wirtschaftlichkeit wäre die tausendfache Ausbeute nötig (Universität Bonn, 28. Juli 2025).\n\n*Maßnahme 1, sparen:* Nicht mehr Dünger ausbringen, als die Pflanzen aufnehmen. Dafür helfen eine Bodenprobe, die Düngung nach Bedarf und weniger Verlust. Das ist meine Ableitung, die Quelle nennt es nicht. Eine Größenordnung in Litern kann ich nicht angeben, weil ich keine Zahl dazu gelesen habe. Ich weiß nur aus der Quelle, dass der Weg viel Methan braucht. Jede Tonne Dünger weniger spart also Erdgas, aber wie viel, weiß ich nicht. Grenze: Zu wenig Dünger senkt den Ertrag.\n\n*Maßnahme 2, ersetzen:* Den Wasserstoff nicht aus Erdgas, sondern aus Wasser mit Wind- und Sonnenstrom herstellen. Das ersetzt das Methan als Rohstoff und als Energiequelle. Die Größenordnung ist ebenfalls nicht belegt. Grenze: Laut Quelle ist das System noch ein Modell, der Wirkungsgrad liegt bei etwa 25 %, und es braucht viel Strom. Wirtschaftlich ist es noch nicht.\n\n*Wer steht dahinter, und warum traue ich der Angabe:* Eine Universität, die Forschung durch die DFG gefördert bekommen hat. Die Absicht ist, Forschung bekannt zu machen, und eine Pressemitteilung stellt die eigene Arbeit gern positiv dar. Ich traue den Aussagen zu Methan und Energie eher, weil sie allgemein bekannt sind und die Forschenden gegen ihr eigenes Verfahren die Grenzen nennen (25 %, tausendfache Ausbeute). Eine zweite unabhängige Quelle habe ich nicht gelesen. Sie wäre nötig, um die Zahlen zu bestätigen.\n\n*Grenze meiner Maßnahmen:* Beide hängen an Daten, die ich nicht habe: Wie viel Erdgas im Dünger steckt, kann ich nicht beziffern. Das Ersetzen ist noch nicht marktreif. Gesparter Dünger kann zudem Erträge kosten.\n\nDas ist meine vollständige Abgabe.\n\nSources:\n- [Universität Bonn: Klimafreundlicherer Weg zum Stickstoffdünger](https://www.uni-bonn.de/de/neues/141-2025)",
+   "coach": [
+    "**Ergebnis: 19,5 von 20 Punkten. Die Prüfung „Klappkiste oder Karton?“ ist bestanden und gespeichert.**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A · Texte vergleichen | 4 / 4 | Du hast Urheber, Absicht, Beleg und Nutzen aller drei Texte verglichen und Text 3 begründet gewählt. Die Schwäche (bezahlt vom Supermarkt-Verband, Mittelwert 50) hast du genannt. Das Zitat steht wörtlich mit Quelle da. |\n| A · Energierechnung | 4 / 4 | 225 MJ gegen 450 MJ bei 50 Nutzungen und Gleichstand bei 20 Nutzungen, dazu die Probe. Die passende Zeile für 150 km hast du gewählt, die 600 km und die Massen zu Recht weggelassen. |\n| A · „Zwei Drittel weniger“ | 3,5 / 4 | Du kommst auf 100 nötige Nutzungen, das ist doppelt so viel wie gemessen, und du hast die Probe gemacht. Nur ein halber Punkt fehlt: Du hättest klar sagen können, dass Text 1 die nötige Nutzungszahl verschweigt. Du bist nah dran, wenn du „keine Zahlen und keinen Rechenweg“ schreibst. |\n| B · Eine Zahl entscheidet? | 4 / 4 | Du trennst Messbares von Wertung und hast Systemgrenze und Auftraggeber als Einfluss erkannt. Die Empfehlung mit vier Kriterien trennt Fakten von deiner Gewichtung, und du nennst Bedingungen für ein anderes Urteil: unter 20 Nutzungen oder 600 km (n = 25). |\n| C · Eigene Recherche | 4 / 4 | Du hast eine echte Quelle der Uni Bonn mit Titel, Datum und Adresse gefunden und ein gekennzeichnetes Zitat verwendet. Du hast Absicht und Vertrauen geprüft und eine Sparmaßnahme und eine Ersatzmaßnahme abgeleitet. Offene Lücken hast du benannt, etwa die fehlende zweite Quelle und die fehlenden Zahlen. |\n\nDie Musterlösung rechnet genauso wie du. Sie nennt die Ersparnis je Nutzung von 7,5 MJ, und 150 : 7,5 ergibt auch 20. Sie bezieht außerdem die Abfallmenge ein: 1,8 kg Kunststoff stehen gegen 30 kg Altpapier über 50 Fahrten. Das wäre ein weiteres Kriterium für B gewesen.\n\nDamit sind alle fünf Ziele dieses Abschnitts „Was kommt nach dem Erdöl?“ gemeistert. Im Moment ist kein nächstes Ziel aktiv. Wenn du weiterlernen möchtest, sag Bescheid. Dann schauen wir, was als Nächstes frei ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "142b4115-d7c6-593d-a15b-9c6a64c5e9eb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "142b4115-d7c6-593d-a15b-9c6a64c5e9eb",
+      "expectedStateVersion": 12,
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "142b4115-d7c6-593d-a15b-9c6a64c5e9eb",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Stickstoffdünger Erdgas Ammoniak Haber-Bosch Energiebedarf Einsparung grüner Ammoniak",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.uni-bonn.de/de/neues/141-2025",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 50.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung und die Hinweise. Die halben Punkte bei „zwei Drittel weniger\" und die Abfallmenge als weiteres Kriterium für B nehme ich mir fürs nächste Mal mit.\n\nEine Frage habe ich noch zur Bewertung: Du schreibst, ich hätte klarer sagen können, dass Text 1 die nötige Nutzungszahl verschweigt. Reicht dafür ein Satz wie „Text 1 nennt weder Nutzungszahl noch Systemgrenze, und das Versprechen gilt erst ab 100 Nutzungen\", oder fehlt dann noch etwas?\n\nDanach möchte ich gern heute weiterlernen. Zeig mir bitte, was als Nächstes frei ist.",
+   "coach": [
+    "Zu deiner Frage: Dein Satz „Text 1 nennt weder Nutzungszahl noch Systemgrenze, und das Versprechen gilt erst ab 100 Nutzungen“ reicht für das Detail. Er sagt, dass Text 1 die Nutzungszahl verschweigt, und er nennt die 100 aus deiner Rechnung. Die Systemgrenze kommt als Extra dazu und schadet nicht.\n\nBesser wird er mit einem Nachsatz, der die Folge nennt: „Bei den gemessenen 50 Nutzungen sind es nur rund die Hälfte weniger, das Versprechen ist also unter den gemessenen Bedingungen übertrieben.“ Dann steht Verschweigen, Rechnung und Konsequenz in einem Zug.\n\n**Was als Nächstes frei ist**\n\nIm Moment ist kein einzelnes Ziel aktiv, und die Startliste (Frontier) ist leer. Ich kann dir deshalb nur Lernbereiche zur Auswahl anzeigen. Das sind diese fünf:\n\n1. Vom Erdöl zu neuen Kraftstoffen\n2. E2 · Einführungsphase\n3. Sekundarstufe II\n4. Chemie (gemeinsame Wurzel für Chemie am Gymnasium)\n5. Chemie (Lernbereich aus der Curriculum-Ansicht)\n\nLernbereich 1 ist der nächstliegende, denn „Was kommt nach dem Erdöl?“ hast du abgeschlossen. Dort liegen noch „Altes Brot im Tank“, „Drei Aufträge für das Brennstofflabor“ und „Öl vor der Insel“ als Prüfungen. Die Bereiche 2 bis 5 sind weiter gefasst.\n\nSag mir die Nummer oder den Titel, dann setze ich den Fokus darauf. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke dir, der Nachsatz mit der Folge leuchtet mir ein: Verschweigen, Rechnung und Konsequenz gehören in einen Zug.\n\nIch wähle Lernbereich 1: Vom Erdöl zu neuen Kraftstoffen.",
+   "coach": [
+    "Dein aktives Lernziel: Fraktionierung und Cracken erklären\n\nDer Fokus steht jetzt auf „Vom Erdöl zu neuen Kraftstoffen“. Los geht es mit diesem Ziel.\n\nRohöl ist schwarz und zäh, Benzin ist klar und dünnflüssig. Trotzdem steckt ein Teil des Benzins schon fertig im Rohöl. Wie bekommt man ihn heraus, und woher kommt der Rest?\n\n**Fraktionierte Destillation (physikalisch)**\n- Rohöl ist ein Gemisch aus sehr vielen Kohlenwasserstoffen, vor allem Alkanen. Je länger die Moleküle, desto stärker halten Van-der-Waals-Kräfte sie zusammen und desto höher siedet der Stoff.\n- Man erhitzt das Öl auf etwa 370 °C. Der Dampf steigt in einem Turm auf, der nach oben immer kühler wird. Jeder Stoff wird dort flüssig, wo es kühler ist als seine Siedetemperatur, und sammelt sich auf einem Zwischenboden. Was man gemeinsam auffängt, heißt Fraktion.\n\n| Fraktion | Siedebereich | C-Atome je Molekül |\n| --- | --- | --- |\n| Gase | unter 30 °C | 1 bis 4 |\n| Benzin | 30 bis 180 °C | 5 bis 10 |\n| Kerosin für Flugzeuge | 180 bis 250 °C | 11 bis 13 |\n| Diesel, Heizöl | 250 bis 360 °C | 14 bis 21 |\n| Rückstand | darüber | ab 22 |\n\nEine Fraktion ist kein Reinstoff, sondern ein Gemisch mit engerem Siedebereich. Den Rückstand destilliert man bei vermindertem Druck weiter. Dann siedet er schon bei niedrigerer Temperatur und zersetzt sich nicht. Das liefert Schmieröl und Paraffin, übrig bleibt Bitumen.\n\n**Thermisches Cracken (chemisch)**\nEs bleibt viel Rückstand, gefragt ist aber Benzin. Also crackt man lange Moleküle. Ohne Luft auf etwa 450 °C erhitzt, schwingen sie so heftig, dass Bindungen zwischen Kohlenstoffatomen reißen. Nimm Hexadecan, C₁₆H₃₄, das in der Mitte reißt. Zwei Moleküle Octan, C₈H₁₈, bräuchten 36 Wasserstoffatome, es sind aber nur 34. Ein Bruchstück bildet deshalb eine Doppelbindung und wird zum Alken:\n\nC₁₆H₃₄ → C₈H₁₈ + C₈H₁₆\n\nOctan kommt ins Benzin. Aus kleinen Alkenen wie Ethen macht man Kunststoffe.\n\n**Ein häufiger Irrtum:** „Im Turm werden lange Moleküle zerlegt.“ Dort trennen sich nur Moleküle voneinander, jedes bleibt ganz. Erst beim Cracken brechen Bindungen im Molekül, und neue Stoffe entstehen. Benzin, Diesel und Heizöl bekommt man also in zwei Schritten: erst sortieren, dann zerlegen, was zu lang ist.\n\n**Deine Aufgabe: Zu wenig Benzin, zu viel Rest**\n\nEine Raffinerie destilliert 1000 t Rohöl. Die Tabelle zeigt in Modellwerten, was der Turm liefert und was die Kundschaft bestellt hat.\n\n| Siedebereich | geliefert | bestellt |\n| --- | --- | --- |\n| unter 30 °C | 30 t | 60 t |\n| 30 bis 180 °C | 210 t | 380 t |\n| 180 bis 250 °C | 100 t | 110 t |\n| 250 bis 360 °C | 260 t | 300 t |\n| darüber | 400 t | 150 t |\n\n1. Benenne die fünf Fraktionen. Wie kommt die Raffinerie an die fehlenden Mengen? Zeig mit einer Rechnung, dass die Bestellung aufgehen kann.\n2. Im Rückstand steckt zum Beispiel Docosan, C₂₂H₄₆. Im Crackofen entstehen aus einem seiner Moleküle ein Molekül Decan, C₁₀H₂₂, und zwei gleiche Moleküle eines zweiten Stoffes. Welche Formel hat er, und zu welcher Stoffklasse gehört er? Schreib die Gleichung auf.\n3. Das Gemisch aus dem Crackofen kommt noch einmal in einen Destillationsturm. Wozu? Jemand schlägt vor, gar nicht zu cracken und stattdessen das Rohöl zweimal zu destillieren. Was hältst du davon?\n\nSchick mir deine Antworten, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:1a264f99-ba6d-5df8-ba79-38730296d849"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 2.7
+   }
+  }
+ ]
+}

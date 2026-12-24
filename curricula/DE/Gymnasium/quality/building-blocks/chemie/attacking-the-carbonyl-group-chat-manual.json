@@ -1,0 +1,1269 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "dce827ec-ef0f-5f04-a83c-1ab18d564243",
+ "label": "attacking-the-carbonyl-group",
+ "title": "Angriff auf die Carbonylgruppe",
+ "taskId": "912c3c06-8c20-5d42-94ed-f18882c91ff1",
+ "contentSha256": "sha256:eba54725267ec1998440f35ee929fcbe63a39ddc4286a5c26db613bd6cc71b6c",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order attacking-the-carbonyl-group: goals outside the block became active before its closing task: 6303e470-a790-542b-ac6a-17142e14ba16"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a74318f2f7f836e854ada091d0a4888d768dfe53fe1e404845a2b62c96dc5bcb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-7e93cfbc",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "attacking-the-carbonyl-group"
+  ],
+  "leftOpen": [
+   "Acyltransfer aus Strukturen und Vergleichsgrenzen erklären"
+  ],
+  "status": "complete",
+  "turns": 19,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-7e93cfbc/manual/walk-manual-transcript-19.json",
+   "finalSha256": "sha256:7e9489009cf4caba0ab9b40f20085be0f2d71e09f0978c77e83790f470613153",
+   "sha256": "sha256:41e59edce602e22ecf2782ffbb069c4a9a89b6440620bf595bfc123a88134d1c",
+   "bytes": 72177,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 36,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 2
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+     "completed": true,
+     "turn": 4,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "057a6826-f599-53b1-bdd1-5a83037a1494",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "6303e470-a790-542b-ac6a-17142e14ba16"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "912c3c06-8c20-5d42-94ed-f18882c91ff1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:298489543789ef0ece46e46bffd09cbbc78fb5276c99d9f2124b2243a6661af0",
+    "rubricRevision": "sha256:addd4f3f2167f58442591f21f3326db2b3ecd4e3cf2f18a4465d30e47c81dd0f",
+    "fingerprint": "sha256:fdcfd6006627ddb95309ada9548467fe6d400a0d569f5fac1e3931918e4339dd",
+    "passedAt": "2026-12-24T20:02:42.847175Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 14,
+   "taskCoverage": 0.872,
+   "handedInTurn": 15,
+   "evaluatedInTurn": 15,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 15,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 15,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:298489543789ef0ece46e46bffd09cbbc78fb5276c99d9f2124b2243a6661af0",
+    "rubricRevision": "sha256:addd4f3f2167f58442591f21f3326db2b3ecd4e3cf2f18a4465d30e47c81dd0f",
+    "fingerprint": "sha256:fdcfd6006627ddb95309ada9548467fe6d400a0d569f5fac1e3931918e4339dd",
+    "passedAt": "2026-12-24T20:02:42.847175Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+   "toTitle": "Ringbildung und Lactone",
+   "to": {
+    "outside": true
+   },
+   "turn": 18,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 2,
+   "goalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "057a6826-f599-53b1-bdd1-5a83037a1494",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "6303e470-a790-542b-ac6a-17142e14ba16",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "912c3c06-8c20-5d42-94ed-f18882c91ff1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:58:06.427Z",
+   "endedAt": "2026-12-24T19:59:21.720Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:59:23.053Z",
+   "endedAt": "2026-12-24T20:03:43.749Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6d3a2bad-8c67-5964-a720-375f138adaba": "Carbonylreaktivität bewerten",
+  "4da0839d-ab6d-53c1-ac21-c9872555ae16": "Alkalische Esterhydrolyse mechanistisch vertiefen (LK)",
+  "057a6826-f599-53b1-bdd1-5a83037a1494": "Carbonsäure-Derivate vergleichen",
+  "912c3c06-8c20-5d42-94ed-f18882c91ff1": "Die Spur im Duftstoff",
+  "6303e470-a790-542b-ac6a-17142e14ba16": "Acyltransfer aus Strukturen und Vergleichsgrenzen erklären",
+  "39c85aa0-b01f-56ec-a148-b8009bf650f5": "Ringbildung und Lactone"
+ },
+ "cost": {
+  "coachUsd": 1.2115,
+  "learnerUsd": 0.5052,
+  "totalUsd": 1.7167
+ },
+ "startedAt": "2026-12-24T19:58:06.427Z",
+ "finishedAt": "2026-12-24T20:03:43.749Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du lernst Chemie (Leistungskurs, Sekundarstufe II) und hast gerade kein aktives Lernziel. Zur Auswahl stehen:\n\n1. **Carbonylreaktivität bewerten**: Du begründest mechanistisch, warum vergleichbare Aldehyde und Ketone bei der nucleophilen Addition unter gleichen Bedingungen unterschiedlich reaktiv sind. Dabei geht es um elektronische und sterische Einflüsse.\n2. **Alkalische Esterhydrolyse mechanistisch vertiefen (LK)**: Du erklärst den Mechanismus an den Elektronenpaaren. Er reicht vom Angriff des Hydroxid-Ions über die tetraedrische Zwischenstufe und den Austritt des Alkoholat-Ions bis zur Protonenübertragung. Damit begründest du, warum die Reaktion praktisch unumkehrbar ist und Hydroxid-Ionen verbraucht.\n\nWelches möchtest du angehen? Dann lege ich los."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6d3a2bad-8c67-5964-a720-375f138adaba"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Carbonylreaktivität bewerten\n\nIm Apfelsaft steckt etwas Ethanal. Propanon kennst du vielleicht aus Nagellackentferner. Beide mischen sich mit Wasser. In verdünnter Lösung bei 25 °C bindet aber etwa die Hälfte der Ethanal-Moleküle ein Wassermolekül. Bei Propanon sind es nur rund 0,1 %. Woran liegt dieser Unterschied?\n\nEin Hinweis zum Einstieg: Das Carbonyl-C trägt eine positive Teilladung δ⁺, weil das Sauerstoffatom die Bindungselektronen zu sich zieht. Dort greift ein Nukleophil an, zum Beispiel OH⁻. Dabei geht das Kohlenstoffatom von der trigonal-planaren Form (120°) in die tetraedrische Form (rund 109,5°) über.\n\nWie würdest du den Unterschied zwischen Ethanal und Propanon erklären? Was meinst du, welche Rolle spielen die Elektronen und welche der Platz am Carbonyl-C? Schreib einfach deine erste Idee auf. Wenn du lieber zuerst eine Erklärung hättest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4da0839d-ab6d-53c1-ac21-c9872555ae16"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Beim Propanon sitzen am Carbonyl-C zwei Methylgruppen, beim Ethanal nur eine Methylgruppe und ein H. Die Alkylgruppen schieben Elektronen zum C (+I-Effekt) und schwächen so die positive Teilladung δ⁺, deshalb ist Propanon weniger elektrophil. Außerdem brauchen zwei Methylgruppen mehr Platz, und beim Übergang zum Tetraeder rücken die Gruppen enger zusammen (sterische Hinderung). Beim Ethanal ist der Platz größer und das Wasser kommt leichter heran, deshalb liegt das Gleichgewicht weiter auf der Seite des Hydrats.",
+   "coach": [
+    "Das ist eine gute erste Erklärung. Du hast beide Effekte richtig verbunden:\n\n- **Elektronisch:** Zwei Methylgruppen schieben per +I-Effekt mehr Elektronendichte zum Carbonyl-C. Dadurch ist δ⁺ kleiner und Propanon weniger elektrophil.\n- **Sterisch:** Beim Übergang von planar (120°) zu tetraedrisch (rund 109,5°) rücken die Gruppen enger zusammen. Zwei Methylgruppen stören dabei mehr als CH₃ und H.\n\nEine Feinheit gehört noch dazu: Der Hydratanteil im Gleichgewicht hängt nicht nur davon ab, wie leicht der Angriff gelingt. Er hängt auch davon ab, wie stabil das Hydrat ist und wie leicht es wieder Wasser abgibt. Die Angriffsgeschwindigkeit und die Lage des Gleichgewichts sind also zwei verschiedene Fragen.\n\nJetzt wendest du das selbst an:\n\nButanal, CH₃–CH₂–CH₂–CHO, und Butan-2-on, CH₃–CH₂–CO–CH₃, haben die gleiche Summenformel. Dasselbe Nukleophil Nu⁻ greift unter gleichen Bedingungen an. Nu⁻ steht für ein einfach negativ geladenes Ion, das mit einem freien Elektronenpaar eine Bindung bildet.\n\n1. Welchen Stoff greift Nu⁻ leichter an? Begründe mit der Elektronenverteilung und dem Platz am reagierenden Atom beim Übergang zur tetraedrischen Form.\n2. Gib für beide Stoffe das Ion direkt nach dem Angriff an, als Formel oder Beschreibung. Wo sitzt die neue Bindung und wo die negative Ladung?\n3. Nun ersetzt du im Keton die Methylgruppe direkt neben der Carbonylgruppe durch CF₃. Die Fluoratome ziehen stark Elektronen ab. Was ändert sich am elektronischen Einfluss? Reicht das für eine sichere Reihenfolge gegenüber Butanal?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welchen Stoff greift Nu⁻ leichter an?**\nButanal wird leichter angegriffen.\n- Elektronisch: Butanal hat am Carbonyl-C nur eine Alkylgruppe (Propylrest) und ein H. Butan-2-on hat zwei Alkylgruppen (CH₃ und C₂H₅). Zwei +I-Effekte schieben mehr Elektronendichte zum C, also ist δ⁺ im Keton kleiner und das Keton weniger elektrophil.\n- Sterisch: Beim Übergang von trigonal-planar (120°) zu tetraedrisch (rund 109,5°) rücken die Gruppen zusammen. Im Aldehyd steht dort ein kleines H, im Keton eine zweite Alkylgruppe. Das Keton ist daher stärker gehindert, der Angriff auf den Aldehyd ist leichter.\n- Beide Effekte weisen in dieselbe Richtung, also Butanal > Butan-2-on.\n\n**2. Ion direkt nach dem Angriff**\n- Butanal: CH₃–CH₂–CH₂–CH(Nu)–O⁻. Die neue C–Nu-Bindung sitzt am ehemaligen Carbonyl-C, das jetzt tetraedrisch ist. Die negative Ladung sitzt am Sauerstoff (Alkoholat-Ion). Das π-Elektronenpaar der C=O-Bindung ist zum O verschoben.\n- Butan-2-on: CH₃–CH₂–C(CH₃)(Nu)–O⁻. Auch hier sitzt Nu am ehemaligen Carbonyl-C, die Ladung am O. Das C trägt nun vier Substituenten (Nu, O⁻, CH₃, C₂H₅).\n\n**3. CF₃ statt CH₃**\nDie Methylgruppe schiebt Elektronen (+I). CF₃ zieht dagegen stark Elektronen ab (−I-Effekt). Dadurch wird δ⁺ am Carbonyl-C größer und das Keton deutlich elektrophiler. Das Alkoholat nach dem Angriff wird außerdem besser stabilisiert, weil die negative Ladung durch den Elektronenzug verteilt wird.\n\nFür eine sichere Reihenfolge gegenüber Butanal reicht das aber nicht. Der elektronische Effekt macht das Keton reaktiver, der sterische Effekt bleibt aber bestehen. CF₃ ist sogar größer als CH₃, das Keton ist also weiter stärker gehindert. Elektronik und Sterik wirken jetzt gegeneinander. Ohne Messwerte kann ich nicht sicher sagen, welcher Effekt überwiegt. Ich vermute, dass der elektronische Effekt bei CF₃ sehr groß ist und das Keton sogar reaktiver sein könnte als Butanal, aber das ist nur eine Vermutung.",
+   "coach": [
+    "Das Lernziel **Carbonylreaktivität bewerten** ist erreicht und gespeichert. Du hast alle drei Teile der Aufgabe selbstständig gelöst:\n\n- **Vergleich:** Butanal wird leichter angegriffen. Du hast das mit zwei Gründen belegt. Elektronisch gibt es bei Butanal weniger +I-Effekt und damit ein größeres δ⁺. Sterisch gibt es beim Übergang zum Tetraeder weniger Platzprobleme.\n- **Ionen nach dem Angriff:** Du hast beide Alkoholat-Ionen korrekt angegeben. Die neue Bindung sitzt am ehemaligen Carbonyl-C und die negative Ladung am Sauerstoff.\n- **CF₃-Fall:** Der −I-Effekt macht das Keton elektrophiler. Gleichzeitig bleibt die sterische Hinderung bestehen, und beides wirkt gegeneinander. Deshalb ist die Reihenfolge ohne Messwerte nicht sicher vorhersagbar. Dass du deine Vermutung als Vermutung gekennzeichnet hast, war genau richtig.\n\nAls Nächstes steht **Alkalische Esterhydrolyse mechanistisch vertiefen (LK)** an. Dort wendest du das Angriffsprinzip auf Ester an, mit tetraedrischer Zwischenstufe und Austritt des Alkoholat-Ions. Passt das für dich, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d3a2bad-8c67-5964-a720-375f138adaba",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4da0839d-ab6d-53c1-ac21-c9872555ae16"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n\nDu kennst die Bilanz der alkalischen Esterhydrolyse: Pro Estergruppe wird ein Hydroxid-Ion verbraucht. Hier geht es darum, den Weg dahin an den Elektronenpaaren zu verfolgen. Nimm als Beispiel Cetylpalmitat, den Wachsester R–C(=O)–O–R′ mit langen Kohlenwasserstoffketten R und R′.\n\nMein Gedankenanstoß ist der Weg über vier Schritte:\n1. Ein freies Elektronenpaar von OH⁻ greift das δ⁺-Carbonyl-C an, und ein Paar der C=O-Doppelbindung wandert zum Sauerstoff. Es entsteht eine tetraedrische Zwischenstufe.\n2. Ein freies Paar am O⁻ bildet die Doppelbindung zurück. Dabei löst sich die Bindung zur rechten Gruppe, und R′–O⁻ geht mit dem Bindungspaar ab.\n3. Es liegen die Carbonsäure R–COOH und das Alkoholat-Ion R′–O⁻ vor.\n4. Das Alkoholat-Ion nimmt das Proton der Säure auf. Es entstehen R–COO⁻ und R′–OH.\n\nEine Frage zum Mitdenken: Ist OH⁻ hier ein Katalysator? Wo bleibt sein Sauerstoffatom?\n\nJetzt bist du dran. Hier die Aufgabe:\n\nBei einem Ester ist die Estergruppe Teil eines Rings. Lies die Formel O–(CH₂)₄–C(=\\*O) von links nach rechts. Zwischen dem letzten Kohlenstoffatom und dem ersten Sauerstoffatom ergänzt du selbst noch eine Einfachbindung. Die tiefgestellte 4 steht für vier CH₂-Gruppen in Folge. Das doppelt gebundene Sauerstoffatom trägt einen Stern. Betrachte einen einzigen Spaltungsvorgang ohne Austausch von Sauerstoffatomen.\n\n1. Wie sieht die Zwischenstufe nach dem Angriff eines Hydroxid-Ions aus? Beschreibe die Elektronenpaare und die Ladung. Die Bindung, die den Ring schließt, kannst du in Worten angeben.\n2. Wie öffnet sich der Ring bei der alkalischen Spaltung? Verfolge die Elektronenpaare und den Stern bis zum Endprodukt. Erkläre, warum trotz der Spaltung nur ein organisches Teilchen entsteht und warum du für ein weiteres Molekül wieder ein Hydroxid-Ion brauchst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute **Carbonylreaktivität bewerten** abgeschlossen. Das war ein guter Fortschritt. Die alkalische Esterhydrolyse wartet dann auf dich. Schönen Tag und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n\nSchön, dass du weitermachst. Das Bild oben zeigt die vier Schritte des Mechanismus. Du kennst die Reaktion schon aus der Esterreaktion und der nukleophilen Substitution. Jetzt verfolgen wir die Elektronenpaare.\n\n**Ausgangsfrage:** Pro gespaltener Estergruppe wird ein Hydroxid-Ion verbraucht. Wo bleibt sein Sauerstoffatom? Wie würdest du den Mechanismus beschreiben? Wenn du magst, beginne mit deiner eigenen Idee. Ich erkläre dir auch gern einen Schritt, wenn er unklar ist.\n\n**Aufgabe: Ein Ester im Ring**\n\nBei diesem Ester ist die Estergruppe Teil eines Rings. Lies die Formel O–(CH₂)₄–C(=\\*O) von links nach rechts. Zwischen dem letzten Kohlenstoffatom und dem ersten Sauerstoffatom ergänzt du noch eine Einfachbindung. Die tiefgestellte Vier steht für vier CH₂-Gruppen in Folge. Das doppelt gebundene Sauerstoffatom trägt einen Stern. Betrachte einen einzigen Spaltungsvorgang ohne Austausch von Sauerstoffatomen.\n\n1. Wie sieht die Zwischenstufe nach dem Angriff eines Hydroxid-Ions aus? Beschreibe die Elektronenpaare und die Ladung. Die Bindung, die den Ring schließt, kannst du in Worten angeben.\n2. Wie öffnet sich der Ring bei der alkalischen Spaltung? Verfolge die Elektronenpaare und den Stern bis zum Endprodukt.\n3. Erkläre, warum trotz der Spaltung nur ein organisches Teilchen entsteht. Erkläre auch, warum du für ein weiteres Molekül wieder ein Hydroxid-Ion brauchst.\n\nAntworte in deinen eigenen Worten. Ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorbemerkung:** Ich lese die Formel als Sechserring (δ-Valerolacton). Er besteht aus dem Ring-O, vier CH₂-Gruppen und dem Carbonyl-C. Die Ringbindung ist die Einfachbindung C–O(Ring).\n\n**1. Zwischenstufe**\nDas Hydroxid-Ion greift mit einem freien Elektronenpaar das positivierte Carbonyl-C an und bildet eine neue C–O-Bindung. Gleichzeitig klappt das π-Elektronenpaar der C=O*-Doppelbindung auf das Sauerstoffatom mit dem Stern. Dieses wird zu O*⁻. Das C-Atom ist jetzt sp³-hybridisiert (tetraedrisch) und trägt vier Substituenten: O*⁻, OH, die Kette (CH₂) und das Ring-O. Der Ring ist noch geschlossen, die C–O(Ring)-Bindung besteht noch. Das Teilchen hat insgesamt die Ladung 1−, und sie sitzt am Stern-Sauerstoff.\n\n**2. Ringöffnung**\nEin freies Elektronenpaar von O*⁻ bildet die C=O*-Doppelbindung neu. Dafür bricht die C–O(Ring)-Bindung, und ihr Bindungselektronenpaar geht ganz an das Ring-O. Das ist die Abgangsgruppe, und der Ring ist offen. Es entsteht ein Alkoholat (–O⁻) am Kettenende und am anderen Ende eine Carbonsäure, HO–C(=O*)–. Das Alkoholat ist eine starke Base und nimmt sofort das saure H der Carbonsäure auf. Endprodukt: ⁻O*–C(=O)–(CH₂)₄–OH, also 5-Hydroxypentanoat. Der Stern bleibt am Carbonyl-Sauerstoff. Im Carboxylat sind aber beide O durch Mesomerie gleichwertig, die Ladung und damit der Stern verteilen sich also auf beide. Das O aus dem OH⁻ ist jetzt Teil der Carboxylatgruppe, das ehemalige Ring-O ist die OH-Gruppe.\n\n**3. Warum nur ein organisches Teilchen, und warum wieder OH⁻?**\nSäure- und Alkoholanteil des Esters hingen schon im selben Molekül zusammen, nämlich über die Kette. Wird die Ringbindung gespalten, bleiben beide Teile über die (CH₂)₄-Kette verbunden. Es entsteht kein getrenntes Alkohol-Molekül, sondern nur das eine Hydroxycarboxylat.\n\nDas Hydroxid-Ion ist kein Katalysator, sondern wird verbraucht: Die Gleichung lautet Lacton + OH⁻ → HO–(CH₂)₄–COO⁻. Die Deprotonierung der Säure ist praktisch irreversibel, weil die Carbonsäure (pK_S ≈ 5) viel saurer ist als Wasser (pK_S ≈ 15,7). Das OH⁻ landet als Carboxylat im Produkt und steht nicht mehr zur Verfügung. Für jedes weitere Ringmolekül braucht man daher ein neues OH⁻.",
+   "coach": [
+    "Das Lernziel „Alkalische Esterhydrolyse mechanistisch vertiefen (LK)“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Rückmeldung zu deiner Antwort:**\n- **Zwischenstufe:** Du hast Angriff und Elektronenpaare richtig beschrieben. Das C-Atom ist tetraedrisch und hat vier Einfachbindungen. Die Ladung 1− sitzt am Stern-Sauerstoff, und der Ring ist noch geschlossen.\n- **Ringöffnung:** Die C–O(Ring)-Bindung bricht, und ihr Elektronenpaar geht an das Ring-O. Das ist die Abgangsgruppe. Danach nimmt das Alkoholat das Proton der Säure auf.\n- **Stern und Mesomerie:** Dass sich der Stern im Carboxylat auf beide Sauerstoffatome verteilt, hast du genau beobachtet. Das war der feine Punkt der Aufgabe.\n- **Nur ein organisches Teilchen:** Du hast es richtig damit begründet, dass die Kette beide Enden verbindet.\n- **Verbrauch von OH⁻:** Du hast erklärt, dass OH⁻ kein Katalysator ist. Seine Sauerstoffatom steckt im Carboxylat. Die Irreversibilität hast du mit dem pKₛ-Unterschied zwischen Carbonsäure (≈ 5) und Wasser (≈ 15,7) begründet.\n\nAls nächstes Thema bietet sich **„Carbonsäure-Derivate vergleichen“** an. Dort ordnest du die Reaktivität von Säurechloriden, Anhydriden und Estern und begründest sie mit Carbonylgruppe und Abgangsgruppe.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du zur Esterhydrolyse noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4da0839d-ab6d-53c1-ac21-c9872555ae16",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "057a6826-f599-53b1-bdd1-5a83037a1494"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Carbonsäure-Derivate vergleichen\n\nButansäureethylester riecht nach Ananas und bleibt in Wasser lange erhalten. Butansäurechlorid reagiert mit Wasser sofort heftig. Solche Versuche gehören in den Fachraum unter den Abzug. Woher kommt der Unterschied? Zwei Faktoren erklären ihn:\n\n1. **Carbonylkohlenstoff:** Im Säurechlorid zieht Cl Elektronen ab, und seine freien Paare tragen wenig zur Carbonylgruppe bei. Der Kohlenstoff bleibt stark positiviert. Im Ester gibt das einfach gebundene Sauerstoffatom ein freies Paar in die Carbonylgruppe hinein. Der Elektronenmangel wird kleiner. Im Anhydrid teilt sich dieser Beitrag auf zwei Carbonylgruppen auf.\n2. **Abgangsgruppe:** Je schwächer die Base, desto leichter geht sie mit dem Bindungspaar ab. Chlorid ist eine sehr schwache Base und geht am besten. Das Carboxylat geht weniger gut, das Alkoholat schlecht.\n\nDer Ablauf ist immer Anlagerung und Abspaltung. Man nennt ihn nukleophile Acylsubstitution.\n\n**Aufgabe: Zwei Wege aus einer Zwischenstufe**\n\nIm Modell steht R für (CH₃)₂CH–CH₂–. Zur Wahl stehen:\n- das Säurechlorid R–COCl,\n- das Anhydrid R–CO–O–CO–R,\n- der Ester R–CO–O–CH₂–CH₂–CH₃.\n\nDie drei Stoffe reagieren getrennt mit demselben Nukleophil unter gleichen Bedingungen.\n\n1. Ordne die drei Stoffe nach ihrer Reaktivität. Begründe die Reihenfolge mit der Elektronendichte am Carbonylkohlenstoff und mit der Basenstärke der möglichen abgehenden Ionen.\n2. Beim Anhydrid greift ein Alkoholat-Ion an. Für seine Alkylgruppe steht T. In der Zwischenstufe R–C(O⁻)(O–T)–O–CO–R kann die neu gebundene Gruppe wieder als Alkoholat-Ion gehen. Ein anderer Austritt ist ebenfalls möglich. Welcher Austritt ist im Modell günstiger? Gib für beide Wege die Produkte an und erkläre, welche Bindungen sich dabei ändern.\n\nSchreib in deinen eigenen Worten. Ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "057a6826-f599-53b1-bdd1-5a83037a1494",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "057a6826-f599-53b1-bdd1-5a83037a1494",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "057a6826-f599-53b1-bdd1-5a83037a1494",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "057a6826-f599-53b1-bdd1-5a83037a1494",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reihenfolge der Reaktivität**\nSäurechlorid > Anhydrid > Ester\n\n*Carbonylkohlenstoff:* Im Säurechlorid zieht Cl Elektronen ab (−I-Effekt). Seine freien Paare überlappen schlecht mit dem Carbonyl-π-System (3p-Orbital von Cl und 2p von C passen nicht gut zusammen), der +M-Effekt ist also klein. Der Kohlenstoff bleibt stark positiviert. Im Anhydrid gibt das Brücken-O sein freies Paar auf zwei Carbonylgruppen ab, also nur etwa die Hälfte pro Gruppe. Der Kohlenstoff ist noch recht positiv. Im Ester gibt das O sein Paar nur in eine Carbonylgruppe. Der Elektronenmangel am C ist am kleinsten.\n\n*Abgangsgruppe:* Cl⁻ ist die Base der sehr starken Säure HCl (pK_S ≈ −7), also eine sehr schwache Base und die beste Abgangsgruppe. Das Carboxylat-Ion ist die Base einer Carbonsäure (pK_S ≈ 5), also eine mittelstarke Base, und geht noch gut. Das Alkoholat-Ion (Propanolat) ist die Base eines Alkohols (pK_S ≈ 16), also eine starke Base, und geht schlecht.\n\nBeide Faktoren zeigen in dieselbe Richtung, deshalb gilt: R–COCl > R–CO–O–CO–R > Ester.\n\n**2. Zwei Wege aus der Zwischenstufe**\nZwischenstufe: R–C(O⁻)(O–T)–O–CO–R. Das C ist tetraedrisch, die Ladung sitzt am O⁻.\n\n*Weg A (Rückweg):* O⁻ bildet die C=O-Doppelbindung neu, die C–O–T-Bindung bricht, und das Elektronenpaar geht an T–O. Es entsteht wieder T–O⁻ und das Anhydrid. Das ist nur eine Rückreaktion ohne Umsatz. Alkoholat ist eine starke Base und eine schlechte Abgangsgruppe.\n\n*Weg B (Austritt des Carboxylats):* O⁻ bildet die C=O-Doppelbindung neu, aber diesmal bricht die C–O-Bindung zur Acyl-Brücke. Das Bindungselektronenpaar geht an dieses O, und es entsteht das Carboxylat R–COO⁻. Das andere Produkt ist der Ester R–CO–O–T.\n\nWeg B ist günstiger, weil das Carboxylat (Base einer Säure mit pK_S ≈ 5) eine viel schwächere Base und damit eine bessere Abgangsgruppe ist als das Alkoholat (pK_S ≈ 16). Das Gleichgewicht liegt also auf der Seite von Ester + Carboxylat.\n\nBindungsänderungen insgesamt: Die C–O-Bindung zum Brücken-O (Anhydrid) wird gespalten, und eine neue C–O-Bindung zum Alkoholat-O (T–O) bildet sich. Die Carbonylgruppe wird zurückgebildet. Das ist also eine Acylübertragung vom Anhydrid auf das Alkoholat.\n\nKurzer Check: Der Ester ist weniger reaktiv als das Anhydrid, und genau deshalb läuft die Reaktion Anhydrid → Ester bevorzugt in diese Richtung ab.",
+   "coach": [
+    "Das Lernziel „Carbonsäure-Derivate vergleichen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Rückmeldung zu deiner Antwort:**\n- **Reihenfolge:** Säurechlorid > Anhydrid > Ester ist richtig. Du hast sie mit beiden Faktoren begründet. Der Carbonylkohlenstoff ist beim Chlorid am stärksten positiviert, weil Cl nur schlecht mit dem π-System überlappt. Beim Anhydrid teilt sich der Beitrag des Brücken-O auf zwei Carbonylgruppen auf. Beim Ester geht er nur in eine.\n- **Abgangsgruppen:** Cl⁻, Carboxylat und Alkoholat hast du über die pKₛ-Werte der zugehörigen Säuren richtig nach Basenstärke geordnet.\n- **Zwei Wege:** Weg A ist die Rückreaktion ohne Umsatz. Weg B setzt Ester und Carboxylat frei und überträgt die Acylgruppe. Beide hast du mit Bindungsänderungen und Produkten unterschieden. Den Weg B hast du richtig als bevorzugt begründet.\n- **Dein Check:** Dass die Richtung zum weniger reaktiven Ester verläuft, passt genau zur Reihenfolge aus Teil 1.\n\nAls Nächstes stehen zwei Prüfungsaufgaben zur Wahl:\n- **„Acyltransfer aus Strukturen und Vergleichsgrenzen erklären“:** eine materialgestützte Abschlussaufgabe zu den Carbonsäure-Derivaten, mit begründeten Schlussfolgerungen und benannten Geltungsgrenzen.\n- **„Die Spur im Duftstoff“:** Du beurteilst Wege zu einem Säureanhydrid, deutest die Spaltung eines markierten Esters und prüfst, wo ein Nukleophil an einem Molekül mit zwei Carbonylgruppen bevorzugt angreift.\n\nMagst du mit einer der beiden weitermachen? Dann sag mir, mit welcher. Oder möchtest du vorher noch etwas zu den Carbonsäure-Derivaten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "057a6826-f599-53b1-bdd1-5a83037a1494",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "057a6826-f599-53b1-bdd1-5a83037a1494",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6303e470-a790-542b-ac6a-17142e14ba16"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme die erste: „Acyltransfer aus Strukturen und Vergleichsgrenzen erklären“. Die geht hier im Chat, ohne Labor.",
+   "coach": [
+    "Dein aktives Lernziel: Acyltransfer aus Strukturen und Vergleichsgrenzen erklären\n\nDas ist eine schriftliche Prüfung, insgesamt **16 BE**. Du arbeitest allein und gibst alles auf einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen.\n\n---\n\n### Ergänztes Aufgabenmaterial\n\n**Zusatzkarte für den Transfer:**\n- Propanoylchlorid CH₃CH₂–C(=O)–Cl\n- Propansäureanhydrid CH₃CH₂–C(=O)–O–C(=O)–CH₂CH₃\n- Propansäuremethylester CH₃CH₂–C(=O)–O–CH₃\n\nFür den gemeinsamen Modellvergleich gelten dasselbe neutrale Methanol-Nucleophil, dieselbe Temperatur und dasselbe geeignete Medium, mit angemessener Protonenübertragung. Es werden keine gemessenen Geschwindigkeiten behauptet.\n\nUnvergleichbare Gegenfälle sind Acylchlorid in kaltem Wasser und Esterhydrolyse bei höherer Temperatur mit Katalyse. Dafür fehlen kontrollierte, vergleichbare Geschwindigkeitsdaten.\n\n**Mechanismuskarte:** Zeichne für CH₃COCl den Angriff eines freien O-Paares von CH₃OH auf das Carbonyl-C. Dazu gehören:\n- das π-Paar zum O,\n- der tetraedrische Zwischenzustand,\n- die Rückbildung von C=O mit Cl-Abgang,\n- die notwendige Protonenübertragung.\n\nEs ist nur ein Papiermodell.\n\n---\n\n### Aufgabe 1 (6 BE)\n\nGegeben sind CH₃COCl, (CH₃CO)₂O und CH₃COOCH₃ sowie ein Modellvergleich ihrer Umsetzung mit demselben Nucleophil unter vergleichbaren Bedingungen.\n\nMarkiere die Acylgruppen und die möglichen Abgangsgruppen. Als Stütze für die Basizität gegeben sind:\n- pKₐ(HCl) ≈ −7\n- pKₐ(CH₃COOH) ≈ 4,8\n- pKₐ(CH₃OH) ≈ 15,5\n\nBegründe die übliche Rangfolge und ihre Bedingungen. Begründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Aufgabe 2 (6 BE)\n\nGegeben sind die entsprechenden Propanoylderivate als Skelettformeln. Außerdem gibt es einen Acylchloridversuch in kaltem Wasser und daneben eine katalysierte Esterspaltung bei höherer Temperatur.\n\nÜbertrage die Strukturbegründung auf die vergleichbaren Propanoylfälle. Entscheide, ob die beiden anderen Versuche eine allgemeine Klassenrangfolge belegen. Begründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Zusätzlicher Mechanismusauftrag (4 BE)\n\nZeichne die in der Mechanismuskarte verlangte Pfeilfolge für Methanol und Acylchlorid mit Ladungs- und Atombilanz. Die 4 BE gibt es nur bei vollständiger, begründeter Darstellung.\n\n---\n\n**Hinweis zur Abgabe:** Die Zeichnung muss eine echte Zeichnung sein, zum Beispiel ein gut lesbares Foto im Chat. Eine reine Beschreibung ersetzt sie nicht. Die erklärenden Teile kannst du schriftlich beantworten.\n\nWenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen. Schick mir bitte alles zusammen, sobald du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6303e470-a790-542b-ac6a-17142e14ba16",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6303e470-a790-542b-ac6a-17142e14ba16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "912c3c06-8c20-5d42-94ed-f18882c91ff1"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6303e470-a790-542b-ac6a-17142e14ba16",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme die zweite Möglichkeit, „Die Spur im Duftstoff“. Die erste Prüfung brauche ich mit einer gezeichneten Pfeilfolge als Foto, das kann ich hier im Chat nicht liefern, die lasse ich vorerst offen.",
+   "coach": [
+    "Dein aktives Lernziel: Die Spur im Duftstoff\n\nDie erste Prüfung bleibt offen. Du kannst sie später mit einer gezeichneten Pfeilfolge wiederholen. Diese Prüfung hier hat **12 BE**. Du arbeitest allein und gibst alles auf einmal ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Alle Schritte darfst du in Worten und mit Teilgleichungen angeben.\n\n---\n\nEin Labor untersucht einen fruchtig riechenden Ester und zwei verwandte Stoffe. Alle drei enthalten denselben Rest R, eine Kette aus fünf Kohlenstoffatomen, CH₃–(CH₂)₄–. Für die Butylgruppe schreiben wir Bu, also –CH₂–CH₂–CH₂–CH₃. Die folgenden Versuche sind erfundene Beispiele aus dem Fachraum.\n\n| Probe | Halbstrukturformel |\n| --- | --- |\n| P | R–C(=O)–O–Bu |\n| Q | R–C(=O)–O–C(=O)–R |\n| S | R–C(=O)–Cl |\n\n### A · Die drei Proben\n\n**A1.** Wie leicht reagieren P, Q und S bei einer nukleophilen Acylsubstitution? Vergleiche bei gleichem Nukleophil, gleicher Temperatur und sonst gleichen Bedingungen. Begründe die Reihenfolge mit der Elektronendichte am Carbonylkohlenstoff und der Basenstärke der möglichen Abgangsgruppen.\n\n**A2.** Wende das auf einen Plan des Labors an. Das Ion R–COO⁻ soll in einem wasserfreien Lösemittel mit P oder S zu Q reagieren. Bei welchem Ausgangsstoff ist der direkte Austausch günstiger? Begründe deine Wahl und gib für diesen Weg die Gleichung an.\n\n**A3.** Nun geht es nur um P. In jedem Molekül ist das einfach gebundene Sauerstoffatom der Estergruppe markiert. Du erkennst es am Stern in R–C(=O)–\\*O–Bu. Für das Modell hat die Markierung keinen Einfluss auf die Reaktion. Nach der Spaltung mit Lauge findet das Labor die gesamte Markierung im Alkohol. Nimm an, dass genau eine der beiden Bindungen am Stern bricht und die andere durchgehend erhalten bleibt.\n- Welche der beiden Bindungen am markierten Atom wurde gespalten? Begründe mit dem Befund.\n- Wo würdest du den Stern bei Spaltung der anderen Bindung finden?\n- Ergibt sich aus dem Befund allein die Zahl der Reaktionsschritte? Erkläre.\n\n**A4.** Erkläre die Spaltung von P mit Lauge bis zu den beständigen Produkten.\n- Zeige die Zwischenstufe mit ihren Bindungen und Ladungen.\n- Verfolge die Elektronenpaare und den Stern.\n- Begründe am letzten Schritt, warum die Reaktion praktisch nicht zurückläuft.\n- Welche Rolle spielt das Hydroxid-Ion in der Bilanz?\n\n### B · Zwei Stellen in einem Molekül\n\nIn einem Modell für einen anderen Duftstoff hat ein Nukleophil Nu⁻ die Wahl. Betrachte nur den ersten Angriff auf das unveränderte Molekül, ohne Nebenreaktionen.\n\nH–C(=O)–(CH₂)₅–C(=O)–CH₃\n\nDie tiefgestellte Fünf steht für fünf CH₂-Gruppen in Folge.\n\n**B1.** Prüfe beide Sätze dieses erfundenen Lösungsvorschlags:\n„An beiden Stellen ist ein Kohlenstoffatom über eine polare Doppelbindung mit einem Sauerstoffatom verbunden. Bei gleicher Temperatur und demselben Nukleophil werden deshalb beide gleich leicht angegriffen.“\n\n**B2.** Begründe deine Vorhersage zum Angriff mit der Elektronenverteilung und dem Platz beim Übergang zur neuen räumlichen Form. Gib die Halbstrukturformel des bevorzugt gebildeten Ions direkt nach dem Angriff an.\n\n---\n\nSchick mir bitte alles zusammen, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst auch ohne Punktzahl aussteigen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "912c3c06-8c20-5d42-94ed-f18882c91ff1",
+      "expectedStateVersion": 16,
+      "redirect": true
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "912c3c06-8c20-5d42-94ed-f18882c91ff1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6303e470-a790-542b-ac6a-17142e14ba16"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "912c3c06-8c20-5d42-94ed-f18882c91ff1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Spur im Duftstoff**\n\n**A1. Reihenfolge**\nS > Q > P, also R–COCl > R–CO–O–CO–R > R–COO–Bu.\n\n- *Elektronendichte am Carbonyl-C:* Im Säurechlorid zieht Cl Elektronen ab (−I). Sein 3p-Paar überlappt schlecht mit dem 2p-System von C und O, der +M-Effekt ist also klein. Das C bleibt stark positiviert. Im Anhydrid teilt das Brücken-O sein Paar auf zwei Carbonylgruppen auf, pro Gruppe gibt es also weniger Donation. Im Ester gibt das O sein Paar nur in eine Carbonylgruppe, der Elektronenmangel ist hier am kleinsten.\n- *Abgangsgruppe:* Cl⁻ (pKₐ von HCl ≈ −7) ist eine sehr schwache Base. R–COO⁻ (pKₐ ≈ 5) ist mittelstark. BuO⁻ (pKₐ ≈ 16) ist eine starke Base und geht schlecht.\n- Beide Faktoren zeigen in dieselbe Richtung, daher gilt diese Reihenfolge.\n\n**A2. Plan des Labors**\nGünstiger ist S, das Säurechlorid. Cl⁻ ist die deutlich bessere Abgangsgruppe als BuO⁻. Außerdem ist Q reaktiver als P. Mit P wäre der Austausch bergauf, weil aus dem stabileren Ester das reaktivere Anhydrid entstünde und das starke Basen-Ion BuO⁻ abgehen müsste.\n\nGleichung: R–COO⁻ + R–COCl → R–CO–O–CO–R + Cl⁻\n\n**A3. Markierter Ester**\nEster: R–C(=O)–\\*O–Bu. Der Stern wird im Alkohol gefunden, also als Bu–\\*OH.\n\n- *Gespaltene Bindung:* Es wurde die Bindung zwischen Acyl-C und \\*O gespalten (Acyl–O-Spaltung). Die Bindung \\*O–Bu blieb erhalten, sonst wäre der Stern nicht beim Butylrest geblieben.\n- *Andere Bindung:* Bräche \\*O–Bu (Alkyl–O-Spaltung), würde der Stern im Carboxylat R–C(=O)–\\*O⁻ stecken. Dort wäre er wegen der Mesomerie auf beide O verteilt. Der Alkohol Bu–OH hätte dann sein O aus dem Hydroxid.\n- *Zahl der Schritte:* Das ergibt sich aus dem Befund allein nicht. Er zeigt nur, welche Bindung bricht. Ob das in einem Schritt (konzertiert) oder über eine tetraedrische Zwischenstufe geschieht, sagt er nicht. Dafür bräuchte man weitere Befunde.\n\n**A4. Spaltung von P mit Lauge**\n1. *Angriff:* Ein freies Paar von OH⁻ greift das Carbonyl-C an. Das π-Paar der C=O-Bindung klappt auf das Carbonyl-O. Zwischenstufe: R–C(O⁻)(OH)–\\*O–Bu. Das C ist tetraedrisch mit vier Einfachbindungen, die Ladung 1− sitzt am O⁻.\n2. *Austritt:* Ein freies Paar am O⁻ bildet C=O neu. Die C–\\*O-Bindung bricht, ihr Paar geht ganz an \\*O. Es entstehen R–COOH und Bu–\\*O⁻. Der Stern geht mit der Abgangsgruppe in den Alkohol.\n3. *Protonenübertragung:* Bu–\\*O⁻ nimmt das H⁺ der Carbonsäure auf. Es entstehen Bu–\\*OH und R–COO⁻.\n\n*Warum die Reaktion praktisch nicht zurückläuft:* Im letzten Schritt wird die Carbonsäure (pKₐ ≈ 5) vom starken Base-Ion BuO⁻ (konjugierte Säure pKₐ ≈ 16) deprotoniert. Das Gleichgewicht liegt weit auf der Carboxylatseite. Das mesomeriestabilisierte Carboxylat ist außerdem ein schlechtes Elektrophil. Der Alkohol greift es unter diesen Bedingungen nicht an.\n\n*Rolle von OH⁻:* Es ist kein Katalysator, sondern ein Reaktand. Es wird verbraucht und steckt am Ende im Carboxylat. Bilanz: R–COO–Bu + OH⁻ → R–COO⁻ + Bu–OH. Pro Estermolekül braucht man ein OH⁻.\n\n**B1. Lösungsvorschlag prüfen**\n- *Satz 1:* Er stimmt als Beobachtung. Beide C=O-Gruppen sind polar, und beide C sind positiviert.\n- *Satz 2:* Er ist falsch. Daraus folgt nicht, dass beide gleich leicht angegriffen werden. Die Polarität allein reicht nicht, die Umgebung des C zählt auch.\n\nDas Aldehyd-C trägt nur eine Alkylgruppe und ein H. Das Keton-C trägt zwei Alkylgruppen, die durch ihren +I-Effekt den Elektronenmangel am C verkleinern. Die Aldehydgruppe wird daher leichter angegriffen.\n\n**B2. Vorhersage**\nNu⁻ greift bevorzugt die Aldehydgruppe an.\n\n- *Elektronenverteilung:* Das Aldehyd-C ist stärker positiviert, weil nur eine Alkylgruppe Elektronen zuschiebt.\n- *Platz:* Beim Übergang vom planaren C (sp²) zum tetraedrischen C (sp³) rücken die Substituenten enger zusammen. Mit H statt einer zweiten Alkylgruppe ist dort mehr Platz. Der Übergang ist weniger gehindert, und die Zwischenstufe ist weniger gespannt.\n\nIon direkt nach dem Angriff: ⁻O–CH(Nu)–(CH₂)₅–C(=O)–CH₃\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**„Die Spur im Duftstoff“ hast du mit 12 von 12 BE bestanden.** Die Prüfung ist gespeichert. Bestanden war sie ab 10 BE.\n\n| Teil | BE | Bewertung |\n|---|---|---|\n| A1/A2: Reihenfolge und Laborplan | 3/3 | S > Q > P ist mit Elektronendichte und Basenstärke begründet. Du wählst S und gibst die Gleichung R–COCl + R–COO⁻ → Q + Cl⁻ an. |\n| A3: markierter Ester | 3/3 | Du hast richtig auf die Spaltung der Acyl–O-Bindung geschlossen. Du hast auch angegeben, wo der Stern bei der anderen Spaltung säße, und dass der Befund die Zahl der Schritte offenlässt. |\n| A4: Spaltung mit Lauge | 3/3 | Zwischenstufe, Elektronenpaare, Stern, Protonenübertragung und Irreversibilität stimmen. Du hast auch erkannt, dass OH⁻ verbraucht wird. |\n| B: zwei Carbonylstellen | 3/3 | Du hast Satz 2 als falsch erkannt und den Angriff an der Aldehydgruppe mit Elektronenverteilung und Platzbedarf begründet. Das Ion ⁻O–CH(Nu)–(CH₂)₅–C(=O)–CH₃ ist richtig. |\n\nDu hast die Fragen sauber getrennt. Zum Beispiel hast du erkannt, dass die Stern-Markierung nur die gespaltene Bindung zeigt und nicht den Reaktionsverlauf.\n\n**Offen ist noch** die Prüfung „Acyltransfer aus Strukturen und Vergleichsgrenzen erklären“. Dort fehlt nur die gezeichnete Pfeilfolge als Foto. Du kannst sie später jederzeit wiederholen.\n\nMöchtest du jetzt etwas zur Prüfung oder Musterlösung besprechen, oder möchtest du für heute Schluss machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "912c3c06-8c20-5d42-94ed-f18882c91ff1"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "912c3c06-8c20-5d42-94ed-f18882c91ff1",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "912c3c06-8c20-5d42-94ed-f18882c91ff1",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6303e470-a790-542b-ac6a-17142e14ba16"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 22.5
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat mir geholfen. Eine offene Frage habe ich noch: In B2 habe ich den Angriff an der Aldehydgruppe mit Elektronenverteilung und Platz begründet. Reicht es, beide Faktoren zu nennen, oder müsste man sagen, welcher davon wichtiger ist?\n\nIch habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "**Zu deiner Frage:** Beide Faktoren zu nennen reicht für die volle Punktzahl. Gefragt war nach Elektronenverteilung *und* Platzbedarf, und du hast beide richtig ausgeführt. Eine Gewichtung wurde nicht verlangt.\n\nFür ein tieferes Verständnis lohnt sich die Gewichtung trotzdem. Bei Aldehyd und Keton gilt:\n- **Elektronisch:** Die beiden Alkylgruppen des Ketons schieben Elektronendichte zum Carbonylkohlenstoff (+I). Das macht ihn weniger positiviert. Der Effekt ist spürbar, aber moderat.\n- **Sterisch:** Der Übergang von sp² zu sp³ drängt die Substituenten zusammen. Beim Keton sind das zwei Alkylgruppen, beim Aldehyd nur eine Alkylgruppe und ein H.\n\nBei kleinen Nukleophilen gilt der elektronische Effekt oft als der wichtigere. Bei großen Nukleophilen oder sperrigen Resten wächst der sterische Anteil. Eine allgemeine Rangfolge gibt es nicht. Beide Effekte zeigen hier in dieselbe Richtung, und deshalb ist die Vorhersage so sicher. Die Gewichtung bräuchte Daten zum konkreten Nucleophil und zu den Bedingungen.\n\n**Wie es weitergeht:** Im Moment kann ich dir kein neues Lernziel anbieten. Das einzige erreichbare Ziel ist die offene Prüfung „Acyltransfer aus Strukturen und Vergleichsgrenzen erklären“. Dafür brauchst du die gezeichnete Pfeilfolge als Foto.\n\nDu hast drei Möglichkeiten:\n1. **Die offene Prüfung später wiederholen**, sobald du die Zeichnung per Foto liefern kannst.\n2. **Den Lernbereich wechseln.** Zur Wahl stehen „Reaktive Gruppen im Molekül“, „Erweiterungen ohne festes Halbjahr“ und „Sekundarstufe II“. Welche Ziele dort anschließend erreichbar sind, zeigt sich erst nach der Wahl.\n3. **Für heute abschließen.**\n\nWelche möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6303e470-a790-542b-ac6a-17142e14ba16"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung zur Gewichtung, das hilft mir. Ich möchte gern weiterlernen und wähle den Lernbereich „Reaktive Gruppen im Molekül“, weil du ihn als Erstes genannt hast und er thematisch gut an Aldehyd, Keton und Acylderivate anschließt.",
+   "coach": [
+    "Der Fokus liegt jetzt auf „Reaktive Gruppen im Molekül“. Dort kannst du ab jetzt mit diesen Zielen weitermachen:\n\n1. **Ringbildung und Lactone.** Du erklärst die intramolekulare Esterbildung aus Hydroxycarbonsäuren anhand von Strukturformeln. Außerdem begründest du Bildungstendenz und Stabilität der Lactone mit Ringstruktur und Vergleichsdaten. Das knüpft direkt an deine Aufgabe mit dem Ring-Ester (δ-Valerolacton) an.\n2. **Di- und Tricarbonsäuren strukturell beschreiben (LK).** Du stellst sie mit Strukturformeln dar und zeigst an der Formel, wie viele Carboxygruppen das Molekül trägt und wo sie im Kohlenstoffgerüst sitzen. Das ist ein kürzerer Einstieg in die Struktur.\n3. **Die offene Prüfung** „Acyltransfer aus Strukturen und Vergleichsgrenzen erklären“. Sie braucht weiterhin deine Zeichnung als Foto.\n\nIch empfehle **„Ringbildung und Lactone“**, weil es thematisch am besten zu Aldehyd, Keton und Acylderivaten passt. Welches Ziel möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:a182e453-2a0a-55ca-be5d-690172e99e82"
+      ],
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6303e470-a790-542b-ac6a-17142e14ba16"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Ringbildung und Lactone“, weil du es empfiehlst und es direkt an den Ring-Ester δ-Valerolacton anknüpft. Ich fange gern damit an.",
+   "coach": [
+    "Dein aktives Lernziel: Ringbildung und Lactone\n\nZum Duft eines reifen Pfirsichs trägt das **γ-Decalacton** bei, ein Ester. Du kennst die Esterbildung aus Säure und Alkohol. Wie kann dafür ein einziges Molekül reichen? Das Bild oben zeigt den Ringschluss.\n\n**Die Idee:** Betrachte die 4-Hydroxydecansäure:\n\nHOOC–CH₂–CH₂–CH(OH)–(CH₂)₅–CH₃\n\nDie Carboxygruppe trägt das erste Kohlenstoffatom, die alkoholische OH-Gruppe sitzt am vierten. Die Kette kann sich biegen, und das O der OH-Gruppe erreicht das erste C. Dort entsteht eine neue C–O-Bindung. H aus der Alkoholgruppe und OH aus der Carboxygruppe bilden Wasser. Aus C₁₀H₂₀O₃ wird C₁₀H₁₈O₂.\n\nDer entstandene innere Ester heißt **Lacton**. Das γ steht für die OH-Gruppe an Stelle 4 der offenen Säure. Hier zählt das einfach gebundene Sauerstoffatom als fünftes Ringatom. Das doppelt gebundene O liegt außen.\n\n**Warum fünf- und sechsgliedrige Ringe?** Das Kohlenstoffatom mit vier Einfachbindungen hat idealerweise 109,5°. Ein regelmäßiges Fünfeck hat 108°, das passt gut. Ein Sechsring kann sich falten. Ein Vierring (90°) oder ein Dreiring (60°) muss die Winkel stark verformen. Das kostet Energie und heißt Ringspannung.\n\n**Bedingungen:**\n- Säure beschleunigt Schließen *und* Öffnen.\n- Wasserentzug begünstigt das Lacton, viel Wasser die offene Säure.\n- Bei der sauren Hydrolyse kommt OH an das erste C und H an den Ringsauerstoff.\n- Lauge öffnet den Ring zum Carboxylat-Ion, und Ansäuern macht daraus wieder die Säure.\n\n**Welcher Ring ist stabiler?** Vergleiche die Anteile in derselben verdünnten Lösung im Gleichgewicht. Der häufigere Ring ist stabiler. Eine frühe Probe allein zeigt das nicht, denn sie sagt eher etwas über das Tempo.\n\n---\n\n**Aufgabe: Was bleibt nach dem Öffnen?**\n\nBei zwei Säuren sitzt die alkoholische OH-Gruppe an verschiedenen Stellen. Vergleiche die Säuren in getrennten Lösungen bei gleicher Temperatur, gleichem Säuregrad und gleichem Wasseranteil. Die Tabelle enthält erfundene Modelldaten. Der Rest liegt jeweils als offene Säure vor.\n\n| Säure | Anteil Lacton im Gleichgewicht |\n| --- | --- |\n| X: HOOC–CH₂–CH(OH)–(CH₂)₄–CH₃ | unter 1 % |\n| Y: HOOC–(CH₂)₃–CH(OH)–CH₂–CH₂–CH₃ | 64 % |\n\n1. Beschreibe für beide Säuren die neue Bindung und die Abspaltung beim Ringschluss. Gib die Folge der Ringatome für Y als Halbstrukturformel an. Was bleibt außerhalb des Rings?\n2. Ein Quadrat hat Winkel von 90°. Erkläre damit den Unterschied in der Tabelle. Bei welcher Säure ist der Ring gegenüber der eigenen offenen Form stärker begünstigt? Wie viele Ringe kommen dort auf neun offene Moleküle? Was weißt du über das Tempo zu Beginn?\n3. Was entsteht, wenn das Lacton von Y mit überschüssiger Lauge reagiert? Gib die Halbstrukturformel an und erkläre, was sich beim Ansäuern ändert.\n\nAntworte in deinen eigenen Worten. Ich gebe dir danach Rückmeldung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6303e470-a790-542b-ac6a-17142e14ba16"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "39c85aa0-b01f-56ec-a148-b8009bf650f5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 2.2
+   }
+  }
+ ]
+}

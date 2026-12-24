@@ -1,0 +1,885 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f57129b7-491c-542b-aa86-b1951ca09db4",
+ "label": "metal-or-plastic",
+ "title": "Metall oder Kunststoff?",
+ "taskId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+ "contentSha256": "sha256:df2122498d7dc8270a2e44be06527c5667fcef4dc1a8e6c4e254dfdb303275d3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment metal-or-plastic: 2 learner message(s) before the hand-in",
+  "pause Metall oder Kunststoff?: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:64a650d7ec903201b85cace36b2f1f701337d02ca39a61e204c89be80f694d29"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b66b2f92",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "metal-or-plastic"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-b66b2f92/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:6af94692e634ca7ba0c64bc6c65d6049fd08a3201628222c56b8a247a6c3be99",
+   "sha256": "sha256:936c7d7f4e10fafe8b4a3ffd7fc669b2cfe9da48a86169e6548fdf436f7bd466",
+   "bytes": 49718,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 53,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "4d7554d4-3f89-5c64-8a67-4b73b55b4442",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4d7554d4-3f89-5c64-8a67-4b73b55b4442",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d978a3420731febf52dc52631a20244e091bef6568250276877daba82605acd9",
+    "rubricRevision": "sha256:3cde6b52c2a707d906dbb4ae7a5547c8bf636f31a3fdde99c9c528684a8bcc7d",
+    "fingerprint": "sha256:f486e4cba9e98c5f301e98211b48536b032f1d19ad89d92756a930ff26e5a9fd",
+    "passedAt": "2026-12-24T19:24:37.495765Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 0.993,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d978a3420731febf52dc52631a20244e091bef6568250276877daba82605acd9",
+    "rubricRevision": "sha256:3cde6b52c2a707d906dbb4ae7a5547c8bf636f31a3fdde99c9c528684a8bcc7d",
+    "fingerprint": "sha256:f486e4cba9e98c5f301e98211b48536b032f1d19ad89d92756a930ff26e5a9fd",
+    "passedAt": "2026-12-24T19:24:37.495765Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "toTitle": "Spannungsreihen nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "4d7554d4-3f89-5c64-8a67-4b73b55b4442",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:21:39.106Z",
+   "endedAt": "2026-12-24T19:23:30.069Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:23:31.320Z",
+   "endedAt": "2026-12-24T19:25:37.964Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4d7554d4-3f89-5c64-8a67-4b73b55b4442": "Kunststoffe und Metalle nachhaltig bewerten",
+  "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e": "Zweihundert Gießkannen",
+  "8be14f15-2258-58e6-ae4e-38953f5d0570": "Spannungsreihen nutzen",
+  "07879ea2-b6a1-5eb3-b548-15d45bbcb227": "Autoprotolyse und Ionenprodukt des Wassers erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8234,
+  "learnerUsd": 0.3027,
+  "totalUsd": 1.1261
+ },
+ "startedAt": "2026-12-24T19:21:39.106Z",
+ "finishedAt": "2026-12-24T19:25:37.964Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kunststoffe und Metalle nachhaltig bewerten\n\nStell dir zwei Trinkflaschen für je 0,6 L vor. Die Aluminiumflasche wiegt 100 g und wirbt mit „100 % recycelbar“. Die PP-Flasche wiegt 80 g. Ist Metall hier automatisch besser?\n\n**Ein Beispiel zum Einstieg**\n\n- **Klimawerte (KfW-Infoblatt „CO₂-Faktoren“, Juni 2026):** Pro kg ergibt das etwa 9,9 kg CO₂-Äquivalente für Aluminium aus Erz, 0,5 kg für Aluminium aus Schrott und 1,88 kg für PP.\n- **Gewichteter Wert für Aluminium:** Bei 40 % Schrottanteil rechnest du 0,60 · 9,9 + 0,40 · 0,5 ≈ 6,1 kg je kg Aluminium. Für die Flasche sind das etwa 0,61 kg.\n- **PP-Flasche:** 0,080 · 1,88 ≈ 0,15 kg.\n- **Pro Füllung:** Du musst die Metallflasche rund viermal so oft füllen, damit sie je Füllung gleichauf liegt. Bestünde sie ganz aus Altmetall, käme sie nur auf etwa 0,05 kg und läge vorn.\n- **Quellen prüfen:** „Recycelbar“ sagt nicht, wie viel Altmetall schon in der Flasche steckt. Es sagt auch nicht, ob sie später wirklich recycelt wird. Frag deshalb bei jeder Quelle nach Produkt, Jahr, Systemgrenze und Geldgeber. Die KfW-Werte gelten nur bis zum Werkstor. Formen, Spülen und Entsorgen fehlen.\n\n**Deine Aufgabe: Zwei Flaschen auf der Küchenwaage**\n\nVergleiche zwei gleich große Mehrwegflaschen, eine aus Edelstahl und eine aus PP. Wenn dir echte Flaschen oder eine Waage fehlen, nimm diese Beispieldaten. Beide fassen 0,65 L.\n\n- **Edelstahlflasche:** 216 g, vier Jahre alt, sechsmal pro Woche gefüllt.\n- **PP-Flasche:** 120 g, ein Jahr alt, zweimal pro Woche gefüllt.\n\n1. Halte Volumen, Masse, Material, Alter und Füllungen pro Woche fest. Kennzeichne Annahmen und Ersatzdaten.\n2. Nenne zwei Quellen für den Vergleich. Eine soll digital sein und von einer Behörde oder Forschungsstelle stammen. Die andere soll gedruckt sein, zum Beispiel ein Schulbuch oder ein Abfallkalender. Gib Herausgeber, Titel, Jahr und Internetadresse bzw. Seite an. Prüfe beide mit den vier Fragen: Was kannst du für dein Urteil nutzen, und was bleibt offen?\n3. Die KfW nennt für Stahl aus dem Konverter rund 2,1 kg CO₂-Äquivalente je kg und für Edelstahlblech 5,2 kg. Der Stahl der Beispielflasche enthält etwa 18 % Chrom und 8 % Nickel, und auch deren Gewinnung braucht Energie. Welcher Wert passt besser, und warum?\n4. Rechne mit 52 Wochen pro Jahr und nur mit dem Flaschenkörper. Berechne die CO₂-Äquivalente je Füllung für beide Flaschen. Bestimme, wie lange die Flasche mit dem höheren Wert insgesamt halten müsste, damit beide gleichauf liegen. Nenne eine Grenze deiner Rechnung.\n5. Entscheide, welche Flasche in deinem Fall nachhaltiger ist. Wäge das Klima gegen ein zweites Kriterium ab, zum Beispiel Kosten oder Alltagstauglichkeit, und sag, was dir wichtiger ist.\n\nDu kannst gern mit deiner ersten Idee oder einer Frage anfangen. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4d7554d4-3f89-5c64-8a67-4b73b55b4442"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4d7554d4-3f89-5c64-8a67-4b73b55b4442",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d7554d4-3f89-5c64-8a67-4b73b55b4442",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4d7554d4-3f89-5c64-8a67-4b73b55b4442",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d7554d4-3f89-5c64-8a67-4b73b55b4442",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**1. Daten (Beispieldaten, ich habe keine Waage und keine echten Flaschen benutzt)**\n\n| | Edelstahl | PP |\n|---|---|---|\n| Volumen | 0,65 L | 0,65 L |\n| Masse | 216 g | 120 g |\n| Material | Edelstahl (ca. 18 % Cr, 8 % Ni) | Polypropylen |\n| Alter | 4 Jahre | 1 Jahr |\n| Füllungen pro Woche | 6 | 2 |\n\nAnnahmen: 52 Wochen pro Jahr, nur der Flaschenkörper, ohne Deckel. Alle Werte stammen aus deinen Beispieldaten, nichts ist gemessen.\n\n**2. Quellen**\n\n*Digital, Behörde:*\n- Herausgeber: Umweltbundesamt. Titel: „Mehrwegflaschen sind umweltfreundlicher als Einwegvarianten“. Stand: 16. März 2026. Adresse: https://www.umweltbundesamt.de/en/mehrwegflaschen. Einen Autorennamen gibt es nicht.\n- Ich habe die Seite gelesen.\n- Produkt: Sie behandelt Glas- und PET-Mehrwegflaschen für Getränke. Sie nennt bis zu etwa 50 Füllungen bei Glas und etwa 20 bei PET. Edelstahl- oder PP-Trinkflaschen kommen nicht vor.\n- Jahr: Die Seite ist aktuell, verweist aber auf ein IFEU-Handbuch von 2010.\n- Systemgrenze: Sie wird nicht genannt. Die Seite führt Transportweg und Füllzahl als Einflüsse an. Zahlen zum Klima gibt es nur in Grafiken des Öko-Instituts.\n- Geldgeber: Das UBA ist eine Bundesbehörde. Interessen der Hersteller sind unwahrscheinlich.\n- Nutzbar: Je häufiger eine Flasche wiederbefüllt wird, desto besser. Offen: Es fehlen Zahlen zu Edelstahl und PP.\n\n*Gedruckt, als PDF-Datei gefunden:*\n- Herausgeber: Umweltbundesamt (Hrsg.). Titel: „Ökobilanz für Getränkeverpackungen für alkoholfreie Getränke und Wein II (Phase 2)“. Oktober 2002, 13 Seiten. Adresse: https://www.umweltbundesamt.de/system/files/medien/publikation/long/3591.pdf. Ein Autor ist nicht angegeben.\n- Ich habe nur die Seite zur Publikation gelesen. Der Text der PDF ließ sich bei mir nicht auslesen, deshalb kenne ich die Ergebnisse nicht. Ich habe nichts daraus verwendet.\n- Produkt: Es geht um Einweg-Kunststoff, Mehrweg-Glas und Getränkekartons, nicht um Trinkflaschen aus Edelstahl.\n- Jahr: 2002 ist sehr alt.\n- Systemgrenze: Sie steht nicht auf der Seite. Der Auftraggeber ist ebenfalls nicht angegeben.\n- Nutzbar: Es zeigt, dass man Verpackungen mit einer Ökobilanz vergleicht. Offen: Ergebnisse, Systemgrenze und Auftraggeber.\n\nFazit: Beide Quellen stützen mein Urteil nur indirekt. Für die Rechnung brauche ich die KfW-Werte aus deinem Text.\n\n**3. Welcher Wert passt?**\nIch nehme 5,2 kg CO₂e/kg für Edelstahlblech. Die 2,1 kg gelten für Stahl aus dem Konverter, also für normalen Stahl. Edelstahl enthält Chrom und Nickel, deren Gewinnung zusätzlich Energie braucht. Deshalb ist der höhere Wert realistischer.\n\n**4. Rechnung**\n- Edelstahl: 0,216 kg · 5,2 = 1,123 kg CO₂e.\n- Füllungen Edelstahl: 4 · 52 · 6 = 1248.\n- Edelstahl je Füllung: 1,123 / 1248 ≈ 0,0009 kg, also 0,90 g.\n- PP: 0,120 kg · 1,88 = 0,2256 kg CO₂e.\n- Füllungen PP: 1 · 52 · 2 = 104.\n- PP je Füllung: 0,2256 / 104 ≈ 0,00217 kg, also 2,17 g.\n\nDie PP-Flasche hat den höheren Wert. Bisher liegt sie etwa 2,4-mal so hoch.\n\nGleichstand: 0,2256 kg / 0,0009 kg ≈ 251 Füllungen. Bei 104 Füllungen pro Jahr sind das 251 / 104 ≈ **2,4 Jahre**. Die PP-Flasche müsste also insgesamt etwa 2,4 Jahre halten.\n\nProbe: 251 · 0,0009 kg ≈ 0,226 kg. Das passt zu 0,2256 kg.\n\nMit 2,1 kg/kg läge der Edelstahlwert bei 0,0004 kg je Füllung. Dann bräuchte PP etwa 6 Jahre. Die Wahl des Faktors ist also wichtig.\n\nGrenzen meiner Rechnung:\n- Die Werte gelten nur bis zum Werkstor. Spülen, Transport und Entsorgung fehlen.\n- Ob die Edelstahlflasche wirklich 4 Jahre hält und weiter genutzt wird, ist angenommen.\n- Der Deckel fehlt.\n- Wenn PP-Flaschen im Alltag schneller kaputtgehen, ist das nicht berücksichtigt.\n\n**5. Entscheidung**\nIn meinem Fall ist die Edelstahlflasche nachhaltiger. Sie liegt nach 4 Jahren schon bei 0,9 g je Füllung, und jede weitere Füllung senkt den Wert. Die PP-Flasche muss noch etwa 1,4 Jahre durchhalten, bis sie gleichauf liegt.\n\nAls zweites Kriterium nehme ich die Alltagstauglichkeit. Edelstahl ist mit 216 g fast doppelt so schwer wie PP mit 120 g. Außerdem kostet er meist mehr. Für den Schulweg wäre mir das Gewicht trotzdem weniger wichtig als eine lange Haltbarkeit. Ich würde die Flasche also behalten und nicht ersetzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe. Das Lernziel „Kunststoffe und Metalle nachhaltig bewerten“ ist nach meiner Einschätzung gemeistert, und ich habe es gespeichert.\n\n**Was überzeugt hat**\n- **Daten und Annahmen:** Du hast alles sauber dokumentiert und offen gesagt, dass die Werte nicht gemessen sind.\n- **Rechnung:** Sie stimmt durchgehend. Edelstahl liegt bei etwa 0,90 g CO₂e je Füllung, PP bei etwa 2,17 g. Der Gleichstand liegt bei rund 251 Füllungen, also etwa 2,4 Jahren. Die Probe und die Variante mit 2,1 kg/kg (etwa 6 Jahre) zeigen, dass du die Wirkung der Faktorwahl verstanden hast.\n- **Faktorwahl:** Du hast begründet, warum 5,2 kg/kg besser zu Edelstahl mit Chrom und Nickel passt.\n- **Quellenkritik:** Du hast beide Quellen nach Produkt, Jahr, Systemgrenze und Geldgeber geprüft. Dass du die PDF nicht lesen konntest und deshalb nichts daraus verwendet hast, war ehrlich und richtig.\n- **Entscheidung:** Du hast Klima und Alltagstauglichkeit gegeneinander gewichtet und die Grenzen deiner Rechnung benannt.\n\nFür später: Ein Faktor von 5,2 kg/kg für Edelstahlblech ist ein Wert bis zum Werkstor. Bei der Entscheidung zählt deshalb vor allem die tatsächliche Nutzungsdauer.\n\nAls Nächstes steht die Prüfung „Zweihundert Gießkannen“ an. Dort geht es darum, Klimaangaben zu deuten, Quellen zu prüfen, Gießkannen aus Stahl und Kunststoff zu vergleichen und eine Behauptung über das Einschmelzen zu prüfen. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Flaschenaufgabe fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4d7554d4-3f89-5c64-8a67-4b73b55b4442",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4d7554d4-3f89-5c64-8a67-4b73b55b4442",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Umweltbundesamt Mehrwegflasche Trinkflasche Edelstahl Kunststoff Ökobilanz",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Trinkflasche Edelstahl Kunststoff Ökobilanz Broschüre pdf Verbraucherzentrale",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/en/mehrwegflaschen",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/publikationen/oekobilanz-fuer-getraenkeverpackungen-fuer",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/system/files/medien/publikation/long/3591.pdf",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 52.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zweihundert Gießkannen\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal als vollständige Abgabe ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren. Die maximale Punktzahl beträgt 12 Punkte.\n\n**Aufgabe**\n\nAuf einem großen Friedhof stehen an den Wasserstellen Gießkannen für alle bereit, das ganze Jahr im Freien. Die Verwaltung will 200 neue kaufen, jede für 10 L Wasser. Fünfzehn Jahre lang sollen immer 200 brauchbare Kannen da sein. Viele, die dort gießen, sind über siebzig. Zur Wahl stehen verzinkter Stahl und der Kunststoff Polyethylen hoher Dichte, kurz PE. Die Kannen werden ohne Pfand ausgegeben. Fall, Firmen und Quellen 1, 3 und 4 sind erfunden. Auch die Lebensdauern und Kettenlängen sind Modellannahmen.\n\n| | Kanne aus Stahl | Kanne aus PE |\n| --- | --- | --- |\n| Masse | 1,2 kg | 0,45 kg |\n| Preis | 32 Euro | 9 Euro |\n\n**Quelle 1.** „Kannen fürs Leben! Unser Stahl kommt auf nur 1,19 kg CO₂-Äquivalente je Kilogramm.“ (Gedruckter Prospekt des Blechwerks, Januar 2026. Weitere Angaben zur Rechnung fehlen.)\n\n**Quelle 2.** Für einen Überschlag nutzt die Verwaltung folgende Werte in CO₂-Äquivalenten je Kilogramm Werkstoff.\n- Der Stahlverband worldsteel nennt für 2024 je Kilogramm Rohstahl 2,60 kg für den Weg über den Hochofen mit Eisenerz und 0,72 kg für den Weg über den Elektroofen mit überwiegend Schrott (Sustainability Indicators Report 2026, S. 5).\n- Für neues PE setzt die Verwaltung 1,90 kg an (KfW, Infoblatt „CO₂-Faktoren“, Juni 2026, Tabelle 5, HDPE).\n\nBehandle die Werte im Modell als vergleichbar bis zum Werkstor. Rechne die angegebene Masse ganz dem jeweiligen Grundwerkstoff zu. Formen, Verzinken, Nutzung und Entsorgung bleiben außerhalb der Rechnung.\n\n**Quelle 3.** „Unser PE hält und hält: 15 Jahre im täglichen Einsatz, und danach werden 98 % eingeschmolzen. Das belegt eine Ökobilanz von 2012 über Getränkekästen im Pfandsystem, bezahlt vom Kastenverband.“ (Kunststoffwerk, Gießkannen aus PE, Internetseite, gelesen im Februar 2026)\n\n**Quelle 4.** „Ab 2009 testeten wir von jedem angebotenen Modell 36 Gießkannen im täglichen Gebrauch im Freien. Die PE-Kannen wurden durch Risse im Mittel nach 5 Jahren undicht. An den Rissen maßen wir im Mittel 2000 Einheiten –CH₂–CH₂– pro Kette, im Neuzustand waren es 6000. Die Stahlkannen waren nach 15 Jahren angerostet, aber alle noch dicht.“ (Hochschulteam, Gießkannen im Dauertest, Fachzeitschrift, Heft 4/2024, bezahlt vom Land)\n\n**A · Stahl oder PE?**\n\n1. Die Lieferung besteht im Modell aus Stahl der beiden Herstellungswege aus Quelle 2. Welcher Massenanteil müsste aus dem Elektroofen kommen, damit das nach Masse gewichtete Mittel die Angabe aus Quelle 1 ergibt? Erkläre den höheren Wert des Hochofenwegs anhand der Reduktion von Fe₂O₃ mit Kohlenstoffmonooxid zu Eisen und Kohlenstoffdioxid. Stelle die Reaktionsgleichung auf.\n2. Prüfe, was Quelle 3 über Lebensdauer und Verwertung der PE-Kannen belegt. Berücksichtige Produkt und Einsatzbedingungen, Alter der Daten und mögliche Interessen des Geldgebers. Welchen Mittelwert für die Nutzungsdauer von PE wählst du im Vergleich mit Quelle 4? Begründe.\n3. Welche Kannen empfiehlst du? Berechne dafür die gesamten CO₂-Äquivalente der Materialien und die Kaufkosten beider Varianten für die fünfzehn Jahre. Nutze Quelle 1 für den Stahl und Quelle 2 für neues PE. Plane für alle PE-Kannen mit der von dir begründeten mittleren Nutzungsdauer, für Stahl mit der beobachteten Mindestdauer aus Quelle 4. Ersetze undichte Kannen sofort zum selben Preis. Bewerte Klima und Kosten zusammen mit einem sozialen Kriterium. Was gibt für dich den Ausschlag? Nenne eine Bedingung, unter der du anders entscheiden würdest.\n\n**B · Einfach einschmelzen?**\n\nIn der Sitzung sagt jemand: „Dass Kannen aus PE reißen, ist kein Problem. Man schmilzt sie ein. Beim Abkühlen verbinden sich die gerissenen Ketten wieder, und die neuen Kannen halten so lange wie die ersten. Bei Stahl wird ja aus alten Kannen auch immer wieder guter Stahl.“\n\nWas stimmt daran, was nicht? Was lässt sich über die Haltbarkeit neuer Kannen sagen? Begründe mit den Teilchen beider Werkstoffe und mit den Kettenlängen aus Quelle 4.\n\nSchreib deine Lösung gesammelt in den Chat. Wenn du etwas zeichnest, schick ein gut lesbares Foto. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Die Prüfung „Zweihundert Gießkannen“ bleibt für dich offen, und ohne Abgabe wird nichts bewertet. Dein Fortschritt ist gespeichert: Das Ziel „Kunststoffe und Metalle nachhaltig bewerten“ ist gemeistert.\n\nWenn du weitermachst, sag einfach Bescheid. Bis dahin: schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zweihundert Gießkannen\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kommentiere ich nichts und gebe keine Hinweise. Maximal erreichbar sind 12 Punkte.\n\n---\n\n**Aufgabe**\n\nAuf einem großen Friedhof stehen an den Wasserstellen Gießkannen für alle bereit, das ganze Jahr im Freien. Die Verwaltung will 200 neue kaufen, jede für 10 L Wasser. Fünfzehn Jahre lang sollen immer 200 brauchbare Kannen da sein. Viele, die dort gießen, sind über siebzig. Zur Wahl stehen verzinkter Stahl und der Kunststoff Polyethylen hoher Dichte, hier kurz PE. Die Kannen werden ohne Pfand ausgegeben. Fall, Firmen und Quellen 1, 3 und 4 sind erfunden. Auch die Lebensdauern und Kettenlängen sind Modellannahmen.\n\n| | Kanne aus Stahl | Kanne aus PE |\n| --- | --- | --- |\n| Masse | 1,2 kg | 0,45 kg |\n| Preis | 32 Euro | 9 Euro |\n\n**Quelle 1.** „Kannen fürs Leben! Unser Stahl kommt auf nur 1,19 kg CO₂-Äquivalente je Kilogramm.“ (Gedruckter Prospekt des Blechwerks, Januar 2026. Weitere Angaben zur Rechnung fehlen.)\n\n**Quelle 2.** Für einen Überschlag nutzt die Verwaltung folgende Werte in CO₂-Äquivalenten je Kilogramm Werkstoff.\n- Der Stahlverband worldsteel nennt für 2024 je Kilogramm Rohstahl 2,60 kg für den Weg über den Hochofen mit Eisenerz und 0,72 kg für den Weg über den Elektroofen mit überwiegend Schrott (Sustainability Indicators Report 2026, S. 5).\n- Für neues PE setzt die Verwaltung 1,90 kg an (KfW, Infoblatt „CO₂-Faktoren“, Juni 2026, Tabelle 5, HDPE).\n\nBehandle die Werte im Modell als vergleichbar bis zum Werkstor. Rechne die angegebene Masse ganz dem jeweiligen Grundwerkstoff zu. Formen, Verzinken, Nutzung und Entsorgung bleiben außerhalb der Rechnung.\n\n**Quelle 3.** „Unser PE hält und hält: 15 Jahre im täglichen Einsatz, und danach werden 98 % eingeschmolzen. Das belegt eine Ökobilanz von 2012 über Getränkekästen im Pfandsystem, bezahlt vom Kastenverband.“ (Kunststoffwerk, Gießkannen aus PE, Internetseite, gelesen im Februar 2026)\n\n**Quelle 4.** „Ab 2009 testeten wir von jedem angebotenen Modell 36 Gießkannen im täglichen Gebrauch im Freien. Die PE-Kannen wurden durch Risse im Mittel nach 5 Jahren undicht. An den Rissen maßen wir im Mittel 2000 Einheiten –CH₂–CH₂– pro Kette, im Neuzustand waren es 6000. Die Stahlkannen waren nach 15 Jahren angerostet, aber alle noch dicht.“ (Hochschulteam, Gießkannen im Dauertest, Fachzeitschrift, Heft 4/2024, bezahlt vom Land)\n\n**A · Stahl oder PE?**\n1. Die Lieferung besteht im Modell aus Stahl der beiden Herstellungswege aus Quelle 2. Welcher Massenanteil müsste aus dem Elektroofen kommen, damit das nach Masse gewichtete Mittel die Angabe aus Quelle 1 ergibt?\n2. Erkläre den höheren Wert des Hochofenwegs anhand der Reduktion von Fe₂O₃ mit Kohlenstoffmonooxid zu Eisen und Kohlenstoffdioxid. Stelle die Reaktionsgleichung auf.\n3. Prüfe, was Quelle 3 über Lebensdauer und Verwertung der PE-Kannen belegt. Berücksichtige Produkt und Einsatzbedingungen, Alter der Daten und mögliche Interessen des Geldgebers. Welchen Mittelwert für die Nutzungsdauer von PE wählst du im Vergleich mit Quelle 4? Begründe.\n4. Welche Kannen empfiehlst du? Berechne dafür die gesamten CO₂-Äquivalente der Materialien und die Kaufkosten beider Varianten für die fünfzehn Jahre. Nutze Quelle 1 für den Stahl und Quelle 2 für neues PE. Plane für alle PE-Kannen mit der von dir begründeten mittleren Nutzungsdauer, für Stahl mit der beobachteten Mindestdauer aus Quelle 4. Ersetze undichte Kannen sofort zum selben Preis.\n5. Bewerte Klima und Kosten zusammen mit einem sozialen Kriterium. Was gibt für dich den Ausschlag? Nenne eine Bedingung, unter der du anders entscheiden würdest.\n\n**B · Einfach einschmelzen?**\nIn der Sitzung sagt jemand: „Dass Kannen aus PE reißen, ist kein Problem. Man schmilzt sie ein. Beim Abkühlen verbinden sich die gerissenen Ketten wieder, und die neuen Kannen halten so lange wie die ersten. Bei Stahl wird ja aus alten Kannen auch immer wieder guter Stahl.“\n- Was stimmt daran, was nicht?\n- Was lässt sich über die Haltbarkeit neuer Kannen sagen?\n- Begründe mit den Teilchen beider Werkstoffe und mit den Kettenlängen aus Quelle 4.\n\n---\n\nSchick mir deine vollständige Lösung in einer Nachricht, schriftlich oder gesprochen. Wenn du nur Teile hast, kannst du sie so abgeben, und sie werden so bewertet, wie sie sind. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**A1**\nx sei der Massenanteil Elektroofen.\n2,60·(1 − x) + 0,72·x = 1,19\n2,60 − 1,88·x = 1,19\nx = 1,41 / 1,88 = 0,75\nProbe: 0,25·2,60 + 0,75·0,72 = 0,65 + 0,54 = 1,19 ✓\n**Es müssten 75 % des Stahls aus dem Elektroofen kommen.** Quelle 1 nennt dafür aber keine Angabe, also ist der Wert nicht belegt.\n\n**A2**\nFe₂O₃ + 3 CO → 2 Fe + 3 CO₂\nIm Hochofen liegt das Eisen als Oxid vor. Der Sauerstoff muss mit CO entfernt werden und verlässt den Ofen als CO₂. Das CO stammt aus Koks (Kohlenstoff). Die Reduktion setzt also zwangsläufig CO₂ frei.\nRechnung: 2 Fe = 111,7 g, 3 CO₂ = 132 g. Das sind rund 1,18 kg CO₂ je kg Eisen allein aus der Reaktion. Dazu kommen CO₂ aus der Kokserzeugung und aus der Wärme.\nDer Elektroofen schmilzt Schrott ein, der schon metallisches Eisen ist. Eine Reduktion entfällt, nur die Schmelzenergie wird gebraucht. Deshalb ist der Wert dort viel niedriger (0,72 statt 2,60).\n\n**A3**\nQuelle 3 belegt für Gießkannen nichts:\n- Sie bezieht sich auf Getränkekästen. Das ist ein anderes Produkt mit anderer Wandstärke und anderer Belastung. Kästen stehen nicht dauerhaft draußen, Kannen sind dagegen UV, Frost und Hitze ausgesetzt.\n- Die Daten gelten für ein Pfandsystem. Hier gibt es kein Pfand, deshalb wird die Rücklaufquote wohl niedriger sein und die 98 % Einschmelzen sind nicht übertragbar.\n- Die Ökobilanz ist von 2012 und damit über 10 Jahre alt.\n- Geldgeber ist der Kastenverband, also ein Interessenverband. Dazu kommt, dass der Hersteller selbst wirbt.\n\nIch wähle **5 Jahre**. Quelle 4 ist ein Test mit den passenden Kannen im Freien, mit 36 Stück je Modell, vom Land bezahlt und damit weitgehend unabhängig. Sie ist von 2024 und stützt sich auf Messungen an den Rissen. Einschränkung: Der Test begann 2009, die heutigen Modelle können sich unterscheiden.\n\n**A4**\nStahl (15 Jahre dicht, eine Beschaffung):\n- Masse: 200 · 1,2 kg = 240 kg\n- CO₂e: 240 · 1,19 = **285,6 kg**\n- Kosten: 200 · 32 € = **6400 €**\n\nPE (5 Jahre, also Käufe in Jahr 0, 5 und 10, zusammen 600 Kannen):\n- Masse: 600 · 0,45 kg = 270 kg\n- CO₂e: 270 · 1,90 = **513 kg**\n- Kosten: 600 · 9 € = **5400 €**\n\nZum Vergleich mit Quelle 2: Stahl nur über den Hochofen wären 240 · 2,60 = 624 kg, nur über den Elektroofen 172,8 kg.\nStahl ist besser als PE, wenn sein Faktor unter 513/240 = 2,14 kg/kg liegt. Das gilt ab einem Elektroofenanteil von etwa 25 %.\n\n**Empfehlung:** Stahl, wenn der Hersteller seinen Wert belegt.\n\n**A5**\n- **Klima:** Stahl spart etwa 227 kg CO₂e (rund 44 %).\n- **Kosten:** Stahl kostet 1000 € mehr (rund 16 %). Das sind etwa 4,40 € je eingesparten kg CO₂e.\n- **Sozial:** Eine volle Stahlkanne wiegt 11,2 kg, eine PE-Kanne 10,45 kg. Das sind 0,75 kg (ca. 7 %) mehr, was für Ältere spürbar, aber nicht entscheidend ist. Man kann die Kannen auch nur teilweise füllen. Rost und Kanten sind ein kleines Problem. Ohne Pfand ist Stahl zudem eher diebstahlgefährdet.\n\nDen Ausschlag gibt für mich der große Klimavorteil bei mäßigen Mehrkosten, das Gewicht lässt sich über die Füllmenge ausgleichen. Ich entscheide mich also für **Stahl**.\nIch würde anders entscheiden, wenn der Stahlhersteller seinen Wert nicht belegen kann und der Elektroofenanteil unter etwa 25 % liegt. Das gilt auch, wenn PE-Kannen tatsächlich 15 Jahre halten. Dann wären es nur 200 · 0,45 · 1,90 = 171 kg und 1800 €, und PE wäre klar besser.\n\n**B**\n**Was stimmt:**\n- PE ist ein Thermoplast und lässt sich einschmelzen und neu formen.\n- Stahl lässt sich ebenfalls beliebig oft einschmelzen, weil die Eisenatome erhalten bleiben (Metallbindung). Rost und Verunreinigungen verursachen allerdings Verluste.\n\n**Was nicht stimmt:**\n- Beim Abkühlen verbinden sich gerissene PE-Ketten nicht wieder. Das Reißen bedeutet gebrochene Kettenmoleküle (kovalente C–C-Bindungen). Beim Schmelzen lösen sich nur die Nebenvalenzkräfte (van-der-Waals) und die Verschlaufungen zwischen den Ketten. Neue C–C-Bindungen entstehen nicht von selbst.\n- In Quelle 4 sinkt die Kettenlänge von 6000 auf 2000 Einheiten –CH₂–CH₂–, also auf ein Drittel. Bei M = 28 g/mol je Einheit sind das etwa 168 000 g/mol gegenüber 56 000 g/mol.\n- Kürzere Ketten verschlaufen weniger und halten schlechter zusammen. Das Material ist spröder und reißt leichter.\n\n**Haltbarkeit neuer Kannen:** Kannen aus reinem Recyclat halten vermutlich kürzer als die ersten, also weniger als 5 Jahre. Eine Mischung mit Neuware kann das mildern. Belegt ist das aber nicht, denn Quelle 4 hat kein Recyclat getestet. Die Behauptung „halten so lange wie die ersten“ ist damit nicht gestützt.\nBeim Stahl bleibt die Teilchenstruktur dagegen erhalten. Metallgitter und Eisenatome werden nur neu geordnet, es gibt keine Kettenlänge, die verloren geht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Bewertung ist „Zweihundert Gießkannen“ damit gemeistert, und das ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3/3):** Dein Ansatz ist richtig. Die Rechnung 2,60·(1−x) + 0,72·x = 1,19 ergibt x = 0,75, also 75 % Elektroofen, und deine Probe stimmt. Du hast auch gesehen, dass Quelle 1 dafür keinen Beleg liefert. Die Gleichung Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂ ist korrekt. Dass beim Schrott die Reduktion entfällt, hast du richtig erklärt. Dein Hinweis auf zusätzliches CO₂ aus Koks und Wärme war ein guter Zusatz.\n- **A2 (3/3):** Du hast Quelle 3 sauber geprüft: andere Produktart (Getränkekästen), Pfandsystem gegen kein Pfand, Alter der Daten und Interesse des Geldgebers. Die 5 Jahre aus Quelle 4 hast du begründet, weil dort genau diese Kannen im Freien getestet wurden. Zusätzlich hast du die Grenzen von Quelle 4 genannt.\n- **A3 (3/3):** Deine Zahlen stimmen: Stahl 285,6 kg CO₂e und 6400 €, PE 513 kg CO₂e und 5400 € bei 600 Kannen. Du hast Klima, Kosten und das soziale Kriterium (11,2 kg gegen 10,45 kg Gewicht) gegeneinander abgewogen. Deine Umkehrbedingung ist nachvollziehbar. Die Schwelle von etwa 25 % Elektroofenanteil, ab der Stahl besser ist, ist richtig und über die Musterlösung hinaus gedacht.\n- **B (3/3):** Du hast zwischen dem Umformen (Thermoplast, Nebenvalenzkräfte) und gebrochenen C–C-Bindungen unterschieden. Das sinkende Kettenlängenverhältnis 6000 → 2000 hast du genutzt. Dass die Haltbarkeit neuer Kannen nicht belegt ist, hast du klar festgehalten. Beim Stahl hast du die Gitterneubildung erklärt. Die Einschränkung durch Rost und Verunreinigungen hast du ebenfalls genannt.\n\n**Vergleich mit der Musterlösung:** Dein Lösungsweg deckt sich in allen Kernpunkten mit ihr. Sie ergänzt nur zwei Dinge:\n- Auch das Recycling von Stahl hängt davon ab, dass der Schrott passend sortiert und die Zusammensetzung kontrolliert wird.\n- Die Kettenlänge wurde nur an den Rissstellen gemessen. Das ist ein weiterer Grund, warum die Haltbarkeit neuer Kannen offen bleibt.\n\nDas Hochofen-Szenario mit 624 kg hast du ebenfalls schon im Blick gehabt.\n\nDu kannst gern noch Fragen zur Aufgabe oder zur Lösung stellen. Sonst gibt es weitere Prüfungen und Lernziele. Möchtest du weitermachen, oder bleibst du noch kurz bei dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13518d66-84ff-53a2-a12c-cf8c2c5a4f4e",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 34.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Bei A3 hast du geschrieben, dass die Schwelle von etwa 25 % Elektroofenanteil richtig ist. Heißt das, dass die Verwaltung beim Stahl auf jeden Fall einen Beleg für den Herstellungsweg verlangen sollte, bevor sie bestellt? Das war für mich nicht ganz klar.\n\nDanach möchte ich gern weiterlernen, ich habe heute noch Zeit und würde mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Kurz gesagt: **Ja, ein Beleg ist sinnvoll, aber die 25 % sind kein Grenzwert, den die Verwaltung prüfen müsste.** Sie sind eine Rechenhilfe.\n\n- **Woher die 25 % kommen:** Stahl hat bei gleicher Beschaffung 240 kg Masse, PE 270 kg. Mit 513 kg CO₂e für PE ist Stahl besser, solange sein Faktor unter 513/240 ≈ 2,14 kg je kg liegt. Zwischen 2,60 (Hochofen) und 0,72 (Elektroofen) ist das ab etwa 25 % Elektroofenanteil der Fall.\n- **Warum trotzdem ein Beleg nötig ist:** Der Prospekt nennt 1,19 kg je kg, aber keine Systemgrenze und keinen Herstellungsweg. Der Wert passt zu 75 % Elektroofen, das ist aber nur eine Rückrechnung und kein Nachweis. Ohne Beleg weiß die Verwaltung nicht, ob sie über oder unter der Schwelle liegt.\n- **Warum die Entscheidung ziemlich robust ist:** Die Schwelle liegt weit unter 75 %. Selbst wenn die Angabe deutlich schlechter wäre, bliebe Stahl vorn. Nur wenn der Stahl fast ganz aus dem Hochofen käme, wäre PE klimafreundlicher. Das ist die Umkehrbedingung, die du genannt hast.\n- **Praktische Folge:** Die Verwaltung sollte den Beleg vor der Bestellung anfordern, zum Beispiel eine Umweltproduktdeklaration mit Systemgrenze und Anteil an Elektrostahl. Dieser Beleg ist eine Absicherung und keine Vorbedingung für die Empfehlung. Hinzu kommt, dass Formen und Verzinken in der Rechnung fehlen.\n\nJetzt zum Weiterlernen. Ich schaue nach, was als Nächstes angeboten wird.",
+    "Dein Lernplan hat kein festes „nächstes Thema“ vorgegeben. Deshalb musst du einen Bereich wählen. Zur Auswahl stehen:\n\n1. **Halbjahr Q3**: der geplante Lernbereich deines Leistungskurses. Dazu gehört zum Beispiel Elektrochemie, etwa Faraday-Gesetze, Korrosion und Titration.\n2. **Sekundarstufe II**: der gesamte Oberstufenbereich Chemie im Leistungskurs.\n3. **Chemie**: der gemeinsame Einstieg für das ganze Fach. Er erscheint zweimal in der Liste.\n\nAlternativ kannst du eine einzelne Prüfung direkt versuchen. Dann nenne mir einfach den Titel, zum Beispiel „Aus dem Kosmetikregal“ oder „Strom für ein Herz“.\n\nFür den Anfang empfehle ich **Halbjahr Q3**, weil es am dichtesten an dem liegt, was du gerade gemacht hast. Wofür entscheidest du dich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die klare Antwort, jetzt ist mir das mit dem Beleg und der Rechenhilfe verständlich. Ich entscheide mich für **Halbjahr Q3**, so wie du es empfiehlst.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Halbjahr Q3**. Diese Lernziele kannst du als Nächstes starten:\n\n**Zum Lernen (mit Erklärung und Übung):**\n1. Autoprotolyse und Ionenprodukt des Wassers erklären\n2. Spannungsreihen nutzen\n3. Primärzellen und Batterietypen fachlich beurteilen\n4. Elektrolyse einfacher Salze deuten\n5. Brennstoffzellen verstehen\n6. Photosynthese als Redoxprinzip beschreiben\n7. Redoxtitrationen am Beispiel der Manganometrie durchführen und auswerten\n8. Säuren und Basen nach Arrhenius erklären\n\n**Als Prüfung (alles auf einmal, ohne Hilfe):**\n- Strom für ein Herz\n- Die Rinnen am Brunnen\n\n**Mein Vorschlag:** Starte mit **Spannungsreihen nutzen**. Das passt gut an deine Stärken bei Redoxreaktionen, die du bei Fe₂O₃ + 3 CO gezeigt hast. Außerdem bildet es die Grundlage für Primärzellen, Elektrolyse und Brennstoffzellen, und auch für die Prüfung „Strom für ein Herz“.\n\nWelches Ziel soll es sein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-q3"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "07879ea2-b6a1-5eb3-b548-15d45bbcb227"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich starte mit **Spannungsreihen nutzen**, so wie du es vorschlägst. Danke für die Begründung, das mit den Redoxreaktionen passt gut. Ich bin gespannt, wie man daraus vorhersagen kann, ob eine Reaktion freiwillig abläuft.",
+   "coach": [
+    "Dein aktives Lernziel: Spannungsreihen nutzen\n\nDu fragst, wie man aus Potenzialen vorhersagt, ob eine Reaktion freiwillig abläuft. Das lässt sich mit einem Bergbild gut erklären.\n\n**Die Idee**\n- Jede Halbzelle bekommt ein Potenzial, so wie jeder Berg eine Höhe über dem Meeresspiegel hat. Messen kann man nur Unterschiede. Als Nullpunkt dient die Standard-Wasserstoffelektrode (H₂/2 H⁺), die auf 0 V festgelegt ist.\n- Das Standardpotenzial E⁰ eines Paars gibt an, wie leicht sein Akzeptor Elektronen aufnimmt. Je höher E⁰, desto stärker ist der Akzeptor. Ein negatives Vorzeichen heißt nur „liegt unter dem Nullpunkt“. Es bedeutet nicht „reagiert nicht“.\n- Beispiel Zink/Kupfer:\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| Cu/Cu²⁺ | +0,34 V |\n| H₂/2 H⁺ | 0 V |\n| Zn/Zn²⁺ | −0,76 V |\n\n- **Vorhersage:** Der Donator des Paars mit dem kleineren Potenzial gibt Elektronen an den Akzeptor des Paars mit dem größeren Potenzial ab. Zink gibt also Elektronen an Cu²⁺ ab.\n- **Zellspannung:** U = E⁰(Kathode) − E⁰(Anode) = 0,34 V − (−0,76 V) = 1,10 V. Das ist die Leerlaufspannung unter Standardbedingungen (25 °C, 1 mol/L). Die Reihe sagt aber nichts darüber aus, wie schnell die Reaktion abläuft.\n\nJetzt bist du dran. Hier ist die Aufgabe „Brom aus Meerwasser“:\n\nIm Meerwasser gibt es Bromid-Ionen, Br⁻. Um daraus Brom zu gewinnen, leitet man in geschlossenen Anlagen Chlor hinein. Chlor und Brom sind giftig, zu Hause geht das nicht.\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| 2 Cl⁻/Cl₂ | +1,36 V |\n| 2 Br⁻/Br₂ | +1,07 V |\n| 2 I⁻/I₂ | +0,54 V |\n\n**a)** Vergleiche die Standardpotenziale. Warum kann Chlor Bromid-Ionen zu Brom oxidieren? Warum eignet sich Iod dafür nicht? Schreib die Gleichung für die Reaktion mit Chlor auf.\n\n**b)** Betrachte eine Modellzelle unter Standardbedingungen. Zwei Grafitstäbe leiten den Strom, ohne selbst zu reagieren. Der eine steht in einer Lösung mit I⁻-Ionen in Kontakt mit festem I₂, der andere in einer Lösung mit Br⁻-Ionen in Kontakt mit flüssigem Br₂. Eine Salzbrücke verbindet die Lösungen. Welcher Stab ist der Minuspol? Ist er Anode oder Kathode? Berechne die Leerlaufspannung.\n\n**c)** Ein Spannungsmesser zeigt das Potenzial am roten Anschluss minus das am schwarzen an. Rot bleibt am Stab auf der Iodseite. Schwarz liegt zuerst an der Standard-Wasserstoffelektrode, dann am Stab auf der Bromseite. Welche Werte zeigt das Gerät jeweils an? Ein Mitschüler meint, bei negativer Anzeige könnten Iodid-Ionen keine Elektronen abgeben. Erkläre ihm das Vorzeichen und prüfe seine Aussage.\n\nVersuch es zuerst in eigenen Worten. Wenn du bei einem Schritt nicht weiterkommst, sag Bescheid. Dann erkläre ich dir diesen Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "07879ea2-b6a1-5eb3-b548-15d45bbcb227"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 2.3
+   }
+  }
+ ]
+}

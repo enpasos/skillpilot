@@ -1,0 +1,1335 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "acd87a34-9fa9-528e-b034-61c9666270ec",
+ "label": "from-tablet-to-effect",
+ "title": "Von der Tablette zur Wirkung",
+ "taskId": "3e9f27a1-5c04-5076-bc50-56f25c185bca",
+ "contentSha256": "sha256:731503023921126b06a6e1b77a39a6e21c7bb66bc9dfd7e6bcebe26e0050b185",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order from-tablet-to-effect: goals outside the block became active before its closing task: 9fea3d6f-9c43-5380-a2bc-ba06bf23b70e"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3cd0d70b7ade9ce2b39fabf3e57abd4698146777526bc362924926ba89409403"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-d8878461",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "from-tablet-to-effect"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 19,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-d8878461/manual/walk-manual-transcript-19.json",
+   "finalSha256": "sha256:568d5cd928441ab7f3c7b26f6208b471143f6605c5a40a480296548137749148",
+   "sha256": "sha256:67da39f9b418a94261fd462ed9a39509c41a380c96e676edc3348081db4df348",
+   "bytes": 86916,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 67,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a853069e-2ebb-5a19-8edf-b767cdb41ed7",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "9fea3d6f-9c43-5380-a2bc-ba06bf23b70e"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3e9f27a1-5c04-5076-bc50-56f25c185bca",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:35fe4fc6dfb44d9c343cb9ff338726f0a69db3ec2824625b26bf2094ebfd9478",
+    "rubricRevision": "sha256:cabf1fc414fa8fa1e54a1f6e4df01256c7db9a077850b9e081003f17af540ec2",
+    "fingerprint": "sha256:f5a9623a5620ecc83b3c34f36aff3a59a67b93646f70e1a0e7d1fd1d8d22c6f0",
+    "passedAt": "2026-12-24T20:16:27.880993Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 14,
+   "taskCoverage": 1,
+   "handedInTurn": 15,
+   "evaluatedInTurn": 15,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 15,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 15,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:35fe4fc6dfb44d9c343cb9ff338726f0a69db3ec2824625b26bf2094ebfd9478",
+    "rubricRevision": "sha256:cabf1fc414fa8fa1e54a1f6e4df01256c7db9a077850b9e081003f17af540ec2",
+    "fingerprint": "sha256:f5a9623a5620ecc83b3c34f36aff3a59a67b93646f70e1a0e7d1fd1d8d22c6f0",
+    "passedAt": "2026-12-24T20:16:27.880993Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "toTitle": "Magensäurebildung und Protonenpumpen-Hemmer erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 18,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "a853069e-2ebb-5a19-8edf-b767cdb41ed7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "9fea3d6f-9c43-5380-a2bc-ba06bf23b70e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "3e9f27a1-5c04-5076-bc50-56f25c185bca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:11:07.329Z",
+   "endedAt": "2026-12-24T20:12:25.848Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:12:27.209Z",
+   "endedAt": "2026-12-24T20:17:24.539Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1654b644-f03d-59db-9f31-d63998cb0439": "Schmerzentstehung und Cyclooxygenase-Hemmung erläutern",
+  "ce6cb788-54ff-5727-b263-aa40b7c7f613": "Wirkstoffe in Schmerzmitteln qualitativ und quantitativ auswerten",
+  "a853069e-2ebb-5a19-8edf-b767cdb41ed7": "Darreichungsformen von Arzneimitteln vergleichen",
+  "3e9f27a1-5c04-5076-bc50-56f25c185bca": "Zwei Platten und ein Zeitlimit",
+  "9fea3d6f-9c43-5380-a2bc-ba06bf23b70e": "Schmerzmittelmodelle, Analysen und Freisetzung getrennt beurteilen",
+  "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00": "Magensäurebildung und Protonenpumpen-Hemmer erklären",
+  "5f151e8c-a62e-5e8c-979d-dcf4eb025873": "Verdauungshilfsmittel chemisch beurteilen"
+ },
+ "cost": {
+  "coachUsd": 1.4134,
+  "learnerUsd": 0.6454,
+  "totalUsd": 2.0588
+ },
+ "startedAt": "2026-12-24T20:11:07.329Z",
+ "finishedAt": "2026-12-24T20:17:24.539Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du bist im Chemie-Leistungskurs (Sekundarstufe II) beim Thema „Von der Tablette zur Wirkung“. Es sind noch keine Lernziele offen, die schon begonnen wurden. Diese drei Ziele kannst du jetzt starten:\n\n1. **Schmerzentstehung und Cyclooxygenase-Hemmung erläutern**: Du beschreibst stark vereinfacht, wie Schmerz entsteht, und erklärst, wie Schmerzmittelwirkstoffe auf Cyclooxygenasen wirken.\n2. **Wirkstoffe in Schmerzmitteln qualitativ und quantitativ auswerten**: Du wertest Experimente zum Nachweis von Wirkstoffen in frei verkäuflichen Schmerzmitteln aus und vergleichst deren Zusammensetzung.\n3. **Darreichungsformen von Arzneimitteln vergleichen**: Du vergleichst Darreichungsformen nach Wirkungseintritt und Wirkungsdauer und beurteilst sie.\n\nIch würde mit Ziel 1 anfangen, weil es die Grundlage für die anderen beiden liefert. Welches möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1654b644-f03d-59db-9f31-d63998cb0439"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schmerzentstehung und Cyclooxygenase-Hemmung erläutern\n\n**Einstieg:** Du stößt dir das Schienbein an der Bettkante. Am nächsten Tag tut schon der leichte Druck der Jeans auf dem blauen Fleck weh. Am anderen Bein spürst du den Stoff kaum.\n\n**Was hat sich an der verletzten Stelle verändert?** Schreib mir deine erste Idee, auch wenn sie noch unvollständig ist. Du kannst auch sagen, dass du das Thema noch nicht kennst. Dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce6cb788-54ff-5727-b263-aa40b7c7f613"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Stelle ist entzündet: Sie ist geschwollen, warm und gerötet, und die Nerven dort reagieren empfindlicher. Wahrscheinlich werden dabei Stoffe freigesetzt, die den Schmerz verstärken, aber wie das genau funktioniert, weiß ich nicht mehr.",
+   "coach": [
+    "Das ist eine gute Grundlage. Die Entzündung, die empfindlicheren Nerven und die Stoffe, die den Schmerz verstärken, stimmen alle. Ich erkläre dir jetzt die fehlenden Zwischenschritte.\n\n**1. Wie die Entzündung den Schmerz verstärkt**\n- Im verletzten Gewebe setzen Zellen eine Fettsäure frei, die **Arachidonsäure**.\n- Sie ist das Substrat der Enzyme **Cyclooxygenasen (COX)**. Die COX setzen sie zu einer Vorstufe um.\n- Aus dieser Vorstufe bilden weitere Enzyme Botenstoffe, darunter bestimmte **Prostaglandine**.\n- Die Prostaglandine machen die Nervenenden **empfindlicher**. Schon ein schwacher Reiz wie der Jeansdruck löst dann Signale aus. Sie laufen über das Rückenmark zum Gehirn, und dort entsteht der Schmerz.\n\n**2. Wo Schmerzmittel eingreifen**\n- **Ibuprofen** besetzt die Bindestelle für Arachidonsäure. Solange es dort sitzt, kann die Fettsäure nicht binden. Es kann sich aber wieder lösen. Diese kompetitive Hemmung ist **umkehrbar**.\n- **ASS (Acetylsalicylsäure)** überträgt eine **Acetylgruppe** (CH₃–CO–) auf das Enzym. Dieses Enzymmolekül kann die Vorstufe dann **dauerhaft** nicht mehr bilden. Die Zelle kann aber **neue** Enzymmoleküle herstellen.\n- In beiden Fällen entsteht weniger Vorstufe, also werden weniger Prostaglandine nachgebildet. Der gleiche Druck tut dann weniger weh. Die Nerven werden dabei nicht abgeschaltet. Der Weg zum Gehirn bleibt offen, und ein kräftiger Stoß kann immer noch wehtun.\n\n**Jetzt bist du dran, mit einer Aufgabe („Nach dem Auswaschen“):**\n\nEin Labor untersucht drei Proben derselben Cyclooxygenase mit gleich viel Enzym. Eine Probe bekommt Ibuprofen, eine ASS, und eine bleibt unbehandelt zum Vergleich. Beide Wirkstoffe hemmen das Enzym zunächst deutlich. Dann entfernt das Labor alle frei beweglichen Wirkstoffmoleküle. Es wartet lange genug, dass sich auch locker gebundene Moleküle lösen, und entfernt diese ebenfalls. Die Enzyme bleiben im Gefäß, neue kommen nicht dazu.\n\nNun gibt das Labor zu allen drei Proben gleich viel Arachidonsäure. Nach 30 s misst es die Menge der Vorstufe. Bei F und in der Vergleichsprobe sind es jeweils 16 nmol, bei G nur 1 nmol.\n\na) Welcher Wirkstoff war in welchem Gefäß (F oder G)? Begründe beide Befunde am Enzym.\n\nb) Stell dir zwei gleich stark entzündete Stellen am Zahnfleisch vor. An der einen ist die Cyclooxygenase so aktiv wie in F nach dem Auswaschen, an der anderen wie in G. Die zuvor gebildeten Prostaglandine sind inzwischen abgebaut. An welcher Stelle könnte derselbe Druck einer Zahnbürste eher wehtun? Erkläre den Weg von der Entzündung bis zur Wahrnehmung.\n\nc) Warum könnte sich der Unterschied in lebendem Gewebe mit der Zeit verlieren, obwohl die Veränderung an den betroffenen Enzymmolekülen bestehen bleibt?\n\nAntworte in deinen eigenen Worten. Ein vollständiger Versuch reicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) In G war ASS, in F war Ibuprofen. Ibuprofen bindet nur umkehrbar in der Bindestelle. Nach dem Auswaschen und Warten haben sich alle Moleküle gelöst, das Enzym ist wieder frei und bildet genauso viel Vorstufe wie die unbehandelte Probe (16 nmol). ASS hat dagegen eine Acetylgruppe dauerhaft auf das Enzym übertragen. Diese Enzymmoleküle bleiben auch ohne freies ASS blockiert, und neue Enzyme kommen im Gefäß nicht dazu. Deshalb entsteht in G fast nichts (1 nmol).\n\nb) An der Stelle mit der Aktivität wie in F tut der Druck eher weh. Dort ist die COX wieder voll aktiv und bildet aus Arachidonsäure viel Vorstufe, daraus entstehen viele Prostaglandine. Diese machen die Nervenenden empfindlicher. Schon der schwache Druck der Zahnbürste löst dann Signale aus, die über das Rückenmark zum Gehirn laufen, und dort entsteht der Schmerz. An der Stelle wie in G werden nur wenige Prostaglandine gebildet, die Nerven sind weniger empfindlich, und derselbe Druck löst weniger oder keinen Schmerz aus.\n\nc) In lebendem Gewebe stellen die Zellen ständig neue COX-Moleküle her. Die durch ASS acetylierten Enzymmoleküle bleiben zwar blockiert, aber sie werden mit der Zeit durch neue, nicht acetylierte Enzyme ersetzt. Dann wird wieder mehr Vorstufe und mehr Prostaglandin gebildet, und der Unterschied zwischen beiden Stellen verschwindet allmählich.",
+   "coach": [
+    "Sehr gut, das war eine saubere Antwort. Nach meiner Einschätzung hast du das Lernziel „Schmerzentstehung und Cyclooxygenase-Hemmung erläutern“ gemeistert, und das ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Zuordnung (a):** Du hast ASS in G und Ibuprofen in F eingeordnet. Dabei hast du Ibuprofens umkehrbare Bindung gegen die dauerhafte Acetylgruppen-Übertragung von ASS gestellt. Dass keine neuen Enzyme dazukommen, hast du ebenfalls einbezogen.\n- **Weg zum Schmerz (b):** Du hast den Weg von der Arachidonsäure über COX, Vorstufe und Prostaglandine bis zu empfindlicheren Nervenenden und zum Gehirn richtig beschrieben. Die Stelle wie in F tut deshalb eher weh.\n- **Zeitverlauf (c):** Du hast erklärt, dass lebende Zellen neue, nicht acetylierte COX nachbilden. Dadurch gleicht sich der Unterschied mit der Zeit aus.\n\nAls Nächstes steht im Kurs entweder „Wirkstoffe in Schmerzmitteln qualitativ und quantitativ auswerten“ oder „Darreichungsformen von Arzneimitteln vergleichen“ an. Passt es für dich, mit dem nächsten Thema weiterzumachen, oder möchtest du vorher noch etwas zu COX oder den Wirkstoffen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1654b644-f03d-59db-9f31-d63998cb0439",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ce6cb788-54ff-5727-b263-aa40b7c7f613"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Zwei Ziele stehen zur Auswahl:\n\n1. **Wirkstoffe in Schmerzmitteln qualitativ und quantitativ auswerten**: Du wertest Experimente zum Nachweis von Wirkstoffen in frei verkäuflichen Schmerzmitteln aus und vergleichst deren Zusammensetzung.\n2. **Darreichungsformen von Arzneimitteln vergleichen**: Du vergleichst Darreichungsformen nach Wirkungseintritt und Wirkungsdauer und beurteilst sie.\n\nIch würde mit Ziel 1 weitermachen, weil es direkt an die Wirkstoffe anknüpft, die du gerade kennengelernt hast. Möchtest du mit Ziel 1 starten oder lieber mit Ziel 2?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich nehme das als Zustimmung zu meinem Vorschlag und starte Ziel 1.",
+    "Dein aktives Lernziel: Wirkstoffe in Schmerzmitteln qualitativ und quantitativ auswerten\n\n**Einstieg:** Zwei weiße Schmerztabletten wiegen gleich viel. Enthalten sie denselben Wirkstoff und gleich viel davon? Die Waage zeigt auch die Hilfsstoffe an, zum Beispiel Stärke. Deshalb sagt die Masse allein wenig über den Wirkstoff aus.\n\nDu kennst dafür schon zwei Methoden: die Dünnschichtchromatografie (DC) und die Säure-Base-Titration. Ich zeige dir an einem Beispiel, wie man sie kombiniert.\n\n**Qualitativ (welcher Wirkstoff?)**\n- Auf derselben DC-Platte laufen die Tablettenauszüge neben den Vergleichsstoffen. Die Hilfsstoffe bleiben unsichtbar.\n- Die Laufmittelfront läuft 50 mm, ASS 20 mm und Ibuprofen 40 mm. Beide Proben zeigen nur einen Fleck bei 40 mm. Ihr R<sub>f</sub>-Wert ist 40/50 = 0,80. Das passt hier nur zu Ibuprofen.\n\n**Quantitativ (wie viel?)**\n- Die Carboxygruppe des Ibuprofens gibt ein Proton an ein Hydroxid-Ion ab. Es gilt also n(Ibuprofen) = n(OH⁻).\n- Probe 1 braucht 19,4 mL Natronlauge (0,100 mol/L). Das sind 0,00194 mol, also m = 0,00194 mol · 206,3 g/mol ≈ 400 mg.\n- Probe 2 braucht 9,70 mL, also die Hälfte. Sie enthält rund 200 mg. Die zweite Tablette enthält also mehr Hilfsstoffe.\n\nSolche Versuche mit Arzneimitteln gehören ins Labor. Du wertest hier nur Daten aus.\n\n**Jetzt du („Ein zweiter Fleck“):**\n\nEin Labor vergleicht zwei rezeptfreie Schmerzmittel. In diesem erfundenen Fall kommen nur ASS und Coffein als Wirkstoffe infrage. Auf derselben DC-Platte wandert ASS 33 mm weit, Coffein 15 mm, die Front erreicht 55 mm. Der Auszug aus Tablette D zeigt einen Fleck bei 33 mm. Der aus Tablette E zeigt je einen bei 15 mm und bei 33 mm. Beide Wirkstoffe wären sichtbar, Hilfsstoffe bleiben unsichtbar.\n\na) Welche Wirkstoffe findest du in den Tabletten? Begründe mit den R<sub>f</sub>-Werten.\n\nb) Für die Titration liegen die Wirkstoffe jeder Tablette vollständig gelöst vor. Bei der raschen direkten Titration gibt nur die Carboxygruppe der ASS ein Proton ab. Die langsame Spaltung der Estergruppe kannst du vernachlässigen. Sonst verbraucht kein Stoff Lauge. Von der Lösung aus D titriert das Labor ein Fünftel, von der aus E die Hälfte. Es verbraucht für D 5,55 mL und für E 6,94 mL Natronlauge (0,100 mol/L). Die molare Masse der ASS beträgt 180,16 g/mol. Wie viel ASS steckt in jeder ganzen Tablette? Erkläre, warum ein Vergleich der verbrauchten Volumina allein täuscht.\n\nc) Lässt sich auch die Gesamtmasse aller Wirkstoffe in E angeben? Begründe.\n\nEin vollständiger Versuch in deinen eigenen Worten reicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a853069e-2ebb-5a19-8edf-b767cdb41ed7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Aufgabe „Ein zweiter Fleck“ bleibt offen, und du kannst sie beim nächsten Mal angehen. Bis dahin!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirkstoffe in Schmerzmitteln qualitativ und quantitativ auswerten\n\nWillkommen zurück. Die Vorkenntnisse dazu hast du schon: DC, Titration und molare Masse. Heute verbindest du sie.\n\n**Worum es geht:** Zwei weiße Tabletten wiegen gleich viel. Enthalten sie denselben Wirkstoff und gleich viel davon? Die Waage wiegt auch die Hilfsstoffe mit. Deshalb braucht man zwei Schritte:\n\n1. **Qualitativ (Welcher Stoff?):** Die DC liefert den R_f-Wert. Ein Beispiel: Die Front läuft 50 mm, ASS 20 mm, Ibuprofen 40 mm. Ein Fleck bei 40 mm gibt R_f = 40/50 = 0,80, und der passt nur zu Ibuprofen. Verglichen wird immer auf derselben Platte.\n2. **Quantitativ (Wie viel?):** Bei der Titration gibt die Carboxygruppe ein Proton ab, also gilt n(Wirkstoff) = n(OH⁻). Probe 1 verbraucht 19,4 mL NaOH (0,100 mol/L). Das sind 1,94 mmol, und mit M = 206,3 g/mol ergibt das etwa 400 mg Ibuprofen. Probe 2 verbraucht nur 9,70 mL, enthält also etwa 200 mg. Sie hat demnach mehr Hilfsstoffe.\n\n**Deine Aufgabe „Ein zweiter Fleck“** (erfundene Daten):\n\nEin Labor vergleicht zwei rezeptfreie Schmerzmittel. Es kommen nur ASS und Coffein als Wirkstoffe infrage. Auf derselben DC-Platte wandert ASS 33 mm weit, Coffein 15 mm. Die Front erreicht 55 mm. Der Auszug aus Tablette D zeigt einen Fleck bei 33 mm. Der Auszug aus E zeigt je einen Fleck bei 15 mm und bei 33 mm. Beide Wirkstoffe wären sichtbar, Hilfsstoffe bleiben unsichtbar.\n\na) Welche Wirkstoffe findest du in D und E? Begründe mit den R_f-Werten.\n\nb) Für die Titration liegen die Wirkstoffe jeder Tablette vollständig gelöst vor. Nur die Carboxygruppe der ASS gibt ein Proton ab. Die Esterspaltung kannst du vernachlässigen. Coffein verbraucht keine Lauge. Das Labor titriert von D ein Fünftel der Lösung und von E die Hälfte. Der Verbrauch an NaOH (0,100 mol/L) beträgt für D 5,55 mL und für E 6,94 mL. M(ASS) = 180,16 g/mol. Wie viel ASS steckt in jeder ganzen Tablette? Erkläre, warum ein Vergleich der verbrauchten Volumina allein täuscht.\n\nc) Lässt sich auch die Gesamtmasse aller Wirkstoffe in E angeben? Begründe.\n\nSchreib mir gern deinen Ansatz oder deine Lösung. Wenn du bei einem Schritt unsicher bist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a853069e-2ebb-5a19-8edf-b767cdb41ed7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** R_f(ASS) = 33/55 = 0,60 und R_f(Coffein) = 15/55 ≈ 0,27.\n- D: Es gibt nur einen Fleck bei 33 mm, also R_f = 0,60. D enthält nur ASS.\n- E: Es gibt Flecken bei 15 mm (R_f ≈ 0,27) und bei 33 mm (R_f = 0,60). E enthält ASS und Coffein.\n\n**b)** Es gilt n(ASS) = n(OH⁻), weil die Carboxygruppe pro ASS-Molekül ein Proton abgibt.\n\nD:\n- n(OH⁻) = 0,100 mol/L · 0,00555 L = 0,555 mmol, das ist ein Fünftel der Tablette.\n- Ganze Tablette: 5 · 0,555 mmol = 2,775 mmol.\n- m = 2,775 mmol · 180,16 g/mol ≈ 500 mg ASS.\n\nE:\n- n(OH⁻) = 0,100 mol/L · 0,00694 L = 0,694 mmol, das ist die Hälfte der Tablette.\n- Ganze Tablette: 2 · 0,694 mmol = 1,388 mmol.\n- m = 1,388 mmol · 180,16 g/mol ≈ 250 mg ASS.\n\nKurzer Check: 500 mg entspricht etwa 2,78 mmol, und 250 mg entspricht etwa 1,39 mmol. Das passt zu den Rechnungen.\n\nWarum der Volumenvergleich täuscht: E hat mit 6,94 mL den größeren Verbrauch als D mit 5,55 mL. Aber bei D wurde nur ein Fünftel der Lösung titriert, bei E die Hälfte. Rechnet man auf die ganze Tablette hoch, hat D doppelt so viel ASS wie E (500 mg gegenüber 250 mg). Man muss also immer den titrierten Anteil berücksichtigen.\n\n**c)** Nein. Die Titration erfasst nur die Carboxygruppe der ASS, denn Coffein verbraucht keine Lauge. Die Menge an Coffein kennen wir daher nicht. Die DC zeigt nur, dass Coffein vorhanden ist, aber nicht, wie viel. Die Gesamtmasse der Wirkstoffe in E lässt sich also nicht angeben. Bekannt sind nur die etwa 250 mg ASS.",
+   "coach": [
+    "Das war sauber gelöst, und deine Rechnungen stimmen.\n\n- **a)** Du hast die R_f-Werte richtig bestimmt (0,60 und etwa 0,27). Damit enthält D nur ASS und E enthält ASS und Coffein.\n- **b)** Du hast den titrierten Anteil von einem Fünftel bzw. der Hälfte jeweils hochgerechnet. Das ergibt etwa 500 mg ASS in D und etwa 250 mg in E. Du hast auch erklärt, warum der Volumenvergleich täuscht: Bei D wurde nur ein Fünftel titriert, bei E die Hälfte.\n- **c)** Du hast begründet, dass sich die Gesamtmasse der Wirkstoffe in E nicht angeben lässt. Die Titration erfasst nur die ASS, und die DC zeigt nur, dass Coffein vorhanden ist, nicht wie viel.\n\nNach meiner Einschätzung hast du das Lernziel „Wirkstoffe in Schmerzmitteln qualitativ und quantitativ auswerten“ damit gemeistert, und es ist gespeichert.\n\nAls Nächstes steht „Darreichungsformen von Arzneimitteln vergleichen“ an. Dabei vergleichst du, wie Darreichungsformen Wirkungseintritt und Wirkungsdauer beeinflussen. Passt es für dich, damit weiterzumachen, oder möchtest du noch beim aktuellen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce6cb788-54ff-5727-b263-aa40b7c7f613",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a853069e-2ebb-5a19-8edf-b767cdb41ed7"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Darreichungsformen von Arzneimitteln vergleichen\n\n**Worum es geht:** Warum wirkt eine Brausetablette schneller als eine Retardkapsel, obwohl beide gleich viel vom selben Wirkstoff enthalten?\n\n- **Brausetablette:** Der Wirkstoff ist schon im Glas gelöst. Gelöst kann er rasch durch die Darmwand ins Blut gelangen, so wie die Nährstoffe, die du kennst. Der Blutspiegel steigt schnell, und die Wirkung setzt früh ein.\n- **Retardkapsel:** Der Überzug der Körnchen gibt den Wirkstoff nach und nach frei. Der Körper baut gleichzeitig schon Wirkstoff ab. Der Blutspiegel steigt deshalb langsamer, kann sogar einen niedrigeren Höchstwert haben und bleibt länger über der Wirkschwelle. „Retard“ bedeutet also längere Dauer und nicht stärkere Wirkung.\n- **Magensaftresistenter Überzug:** Er bleibt im sauren Magen erhalten und löst sich erst beim höheren pH-Wert im Darm. Danach wird der Wirkstoff rasch frei. Die Wirkung beginnt dadurch später, dauert aber nicht länger.\n\n**Wirkungsdauer ablesen** (erfundenes Modell): Die Wirkschwelle liegt bei 9 mg/L. Der Spiegel erreicht sie nach 1 h und steigt bis 36 mg/L nach 2 h. Danach halbiert er sich alle 2 h, also 18 mg/L nach 4 h und 9 mg/L nach 6 h. Dann fällt er unter die Schwelle. Die Wirkung dauert somit 6 h − 1 h = 5 h.\n\n**Deine Aufgabe „Erst im Darm“:**\n\nZwei Tabletten enthalten gleich viel vom selben Wirkstoff. Eine zerfällt schon im Magen, die andere hat einen magensaftresistenten Überzug. Im erfundenen Modell unterscheiden sie sich nur darin, wann sie den Wirkstoff freigeben. Sobald der Überzug weg ist, zerfällt auch diese Tablette rasch.\n\nBei T erreicht der Blutspiegel die Wirkschwelle nach 25 min und fällt nach 205 min wieder darunter. Bei V sind es 115 min und 295 min.\n\na) Welche Tablette hat den Überzug? Begründe mit dem pH-Wert und der Aufnahme ins Blut. Vergleiche Wirkungseintritt und Wirkungsdauer.\n\nb) Für eine Simulation soll die Wirkung von Minute 140 bis Minute 260 ohne Unterbrechung anhalten. Welche Tablette erfüllt das Ziel? Belege deine Wahl mit den Zeiten.\n\nc) In einem zweiten Durchlauf bleibt die überzogene Tablette 40 min länger im Magen. Nach dem Wechsel in den Darm läuft alles wie zuvor. Prüfe deine Wahl erneut.\n\nSchreib mir gern deine Lösung oder deinen Ansatz."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a853069e-2ebb-5a19-8edf-b767cdb41ed7",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a853069e-2ebb-5a19-8edf-b767cdb41ed7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a853069e-2ebb-5a19-8edf-b767cdb41ed7",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a853069e-2ebb-5a19-8edf-b767cdb41ed7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Wirkdauer ist bei beiden gleich lang:\n- T: 205 min − 25 min = 180 min\n- V: 295 min − 115 min = 180 min\n\nDer Unterschied liegt nur im Wirkungseintritt. V beginnt 90 min später als T. Das passt zu einem magensaftresistenten Überzug. Er bleibt im sauren Magen (niedriger pH) intakt, und der Wirkstoff wird erst im Darm bei höherem pH frei. Erst dann kann er ins Blut aufgenommen werden. Die Wirkung setzt also später ein, dauert aber nicht länger. Die Tablette mit dem Überzug ist **V**. T zerfällt schon im Magen, der Wirkstoff ist früh gelöst und der Spiegel steigt schnell.\n\n**b)** Gesucht ist ein Wirkfenster, das mindestens von Minute 140 bis Minute 260 reicht.\n- T wirkt von 25 bis 205 min. Ab Minute 205 liegt der Spiegel unter der Schwelle, also ist 205 < 260 und das Ziel ist verfehlt.\n- V wirkt von 115 bis 295 min. Es gilt 115 ≤ 140 und 295 ≥ 260, also ist das Ziel erfüllt.\n\nDie passende Tablette ist **V**.\n\n**c)** Der Überzug bleibt 40 min länger im Magen. Dadurch verschiebt sich das ganze Fenster von V um 40 min:\n- Beginn: 115 + 40 = 155 min\n- Ende: 295 + 40 = 335 min\n\nDas Fenster von V ist jetzt 155 bis 335 min. Bei Minute 140 wirkt V noch nicht, weil 155 > 140 ist. Das Ziel ist also um 15 min verfehlt, obwohl das Ende (335 ≥ 260) passen würde. T ist unverändert und scheitert weiterhin am Ende (205 < 260). **Im zweiten Durchlauf erfüllt keine der beiden Tabletten das Ziel.** Die Wahl aus b) gilt nur, wenn der Magenaufenthalt nicht länger als 25 min über dem ursprünglichen Wert liegt (115 + 25 = 140).",
+   "coach": [
+    "Das war stark gelöst.\n\n- **a)** Du hast die Wirkdauer von T und V berechnet (je 180 min) und V als die Tablette mit Überzug erkannt, weil sie 90 min später beginnt. Deine Begründung mit dem pH-Wert und der Aufnahme ins Blut war richtig: Der Überzug bleibt im sauren Magen intakt, der Wirkstoff wird erst im Darm frei und kann dann erst aufgenommen werden. Dauer und Stärke hast du nicht verwechselt.\n- **b)** Du hast die Wirkfenster mit dem Zeitraum von Minute 140 bis 260 verglichen. T endet bei 205 min und scheitert, V (115 bis 295 min) erfüllt das Ziel.\n- **c)** Du hast das Fenster von V um 40 min verschoben (155 bis 335 min) und erkannt, dass nun der Beginn zu spät liegt. Deshalb erfüllt keine Tablette das Ziel. Dass bis zu 25 min Verzögerung noch ausreichen, ist eine schöne Grenzbetrachtung.\n\nNach meiner Einschätzung hast du das Lernziel „Darreichungsformen von Arzneimitteln vergleichen“ damit gemeistert, und es ist gespeichert.\n\nAls Nächstes stehen zwei Prüfungsaufgaben zur Auswahl. Beide verbinden die drei Lernziele dieser Einheit (Cyclooxygenase-Hemmung, Wirkstoffanalyse, Darreichungsformen):\n\n- „Zwei Platten und ein Zeitlimit“: Du vergleichst zwei Schmerztabletten anhand von Chromatogrammen und Titrationen, erklärst die Folgen einer veränderten Bindestelle an der Cyclooxygenase und beurteilst zwei Darreichungsformen.\n- „Schmerzmittelmodelle, Analysen und Freisetzung getrennt beurteilen“: eine materialgestützte Abschlussaufgabe, bei der du selbstständig begründete Schlussfolgerungen mit benannten Geltungsgrenzen ziehst.\n\nMöchtest du mit einer der beiden weitermachen (dann sag mir, mit welcher), oder möchtest du noch beim aktuellen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a853069e-2ebb-5a19-8edf-b767cdb41ed7",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a853069e-2ebb-5a19-8edf-b767cdb41ed7",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9fea3d6f-9c43-5380-a2bc-ba06bf23b70e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Da zwei Prüfungsaufgaben zur Auswahl stehen, sag mir bitte, welche du starten möchtest:\n\n1. **„Zwei Platten und ein Zeitlimit“**: Du vergleichst zwei Schmerztabletten anhand von Chromatogrammen und Titrationen. Du erklärst die Folgen einer veränderten Bindestelle an der Cyclooxygenase und beurteilst zwei Darreichungsformen anhand ihres zeitlichen Verlaufs.\n2. **„Schmerzmittelmodelle, Analysen und Freisetzung getrennt beurteilen“**: eine materialgestützte Abschlussaufgabe zu Schmerzentstehung und Cyclooxygenase-Hemmung, zur Wirkstoffanalyse und zu Darreichungsformen. Du ziehst selbstständig begründete Schlussfolgerungen und benennst deren Geltungsgrenzen.\n\nBeide Aufgaben bearbeitest du allein wie eine schriftliche Prüfung und gibst sie einmal komplett ab. Während der Bearbeitung gibt es keine Hinweise. Antworte einfach mit „1“ oder „2“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "2",
+   "coach": [
+    "Dein aktives Lernziel: Schmerzmittelmodelle, Analysen und Freisetzung getrennt beurteilen\n\nDas ist eine Prüfungsaufgabe. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einzelne Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen. Schriftlich oder gesprochen antworten geht beide.\n\n**Insgesamt 36 BE.** Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Für die fachliche Leistung je Aufgabe gibt es 4 BE nur bei vollständiger, stimmiger Bearbeitung (0–3 BE bei Lücken). Für die begründete Geltungsgrenze gibt es 2 BE (0–1 BE bei Lücken). Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n---\n\n### Aufgabe 1 (6 BE)\n**Daten und Bedingungen:** Chemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Primärbeleg: FDA Caldolor/ibuprofen label (https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/022348s018lbl.pdf), Abschnitt 12.1, paraphrasiert: COX-1/2-Hemmung ist beteiligt; Prostaglandine sensibilisieren afferente Nerven. Schulmodell: Ein Gewebereiz setzt Arachidonsäure frei. Der COX-Schritt liefert Prostanoidvorstufen, weitere Enzyme bilden Prostaglandine. Diese erhöhen bei gegebenem Reiz die sensorische Erregbarkeit, Signale werden im Nervensystem verarbeitet. Synthetischer Enzymtest unter gleichen Bedingungen: ohne Hemmer 100 Einheiten Prostanoidprodukt, mit Hemmer 25, inaktivierte Enzymkontrolle 0. Die Einheiten sind relative Modellgrößen, keine Schmerzskala.\n\n**Aufgaben:**\n1. Beschreibe die vereinfachte Schmerzkette und unterscheide Sensibilisierung von direkter Gewebereparatur.\n2. Verknüpfe den FDA-Mechanismusbeleg mit COX, Arachidonsäure und Prostaglandinen; gib den Quellenabschnitt an.\n3. Berechne die Produktverminderung und erkläre den Kontrollzweck sowie die Grenze einer Aussage „75 % weniger Schmerz“.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\n### Aufgabe 2 (6 BE)\n**Daten und Bedingungen:** Chemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Gleiches [FDA-Primärdossier](https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/022348s018lbl.pdf), Abschnitt 12.1. Die Modellkette wie in Fall 1 wird vollständig gegeben: Arachidonsäure → COX-Schritt → Prostanoidvorstufen → Prostaglandin → Sensibilisierung sensorischer Endigungen → Nervensystemverarbeitung. Synthetische Daten bei gleichem Testreiz: unbehandelt Sensorantwort 40, Hemmer vor der Mediatorsynthese 20, Hemmer plus extern zugegebenes Prostaglandin 39. Die relative Antwort misst ein Modell-Sensorsignal, keine menschliche Schmerzbewertung. Eine Aussage über den vollständig geklärten Mechanismus von Paracetamol wird nicht vorgegeben.\n\n**Aufgaben:**\n1. Erkläre die sensorische Antwortänderung als vereinfachte Sensibilisierungskette und nenne die Ebene menschlicher Schmerzverarbeitung.\n2. Deute den Wiederanstieg auf 39 bei externem Mediator mit der Position der COX-Hemmung; belege die Position aus dem FDA-Dossier.\n3. Bewerte die Aussagen „alle Schmerzmittel wirken gleich“ und „der Versuch beweist klinische Schmerzfreiheit“.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\n### Aufgabe 3 (6 BE)\n**Daten und Bedingungen:** Chemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Erfundene reine ASS-Kandidaten, keine weiteren säure- oder basereaktiven Stoffe. DC unter gleichen Bedingungen: ASS-Referenz R_f 0,62, Salicylsäure 0,30; Tablettenextrakte A und B jeweils 0,62, keine zweite detektierte Bande. Das gesamte ASS einer Tablette wird vollständig in 25,00 mL 0,2000 mol/L NaOH umgesetzt. Nettoprodukt ist Salicylat⁻ nach kontrollierter Aufarbeitung mit protoniertem Phenol-OH. Je ASS verbraucht die kontrollierte Methode 2 OH⁻ (COOH-Neutralisation plus Esterhydrolyse). Nach der festgelegten Aufarbeitung titriert 0,1000 mol/L HCl nur restliches freies OH⁻, ohne Phenolatbeitrag. Blindverbrauch 50,00 mL; A 22,25 mL, B 30,57 mL. M(ASS) = 180,16 g/mol. Die Volumina sind Modellwerte; der definierte selektive Endpunkt ist Teil des Datensatzes.\n\n**Aufgaben:**\n1. Ordne die DC-Befunde qualitativ zu und begründe die 2:1-OH⁻-Stöchiometrie mit einer bilanzierten ASS-Reaktion.\n2. Berechne aus Blindwertdifferenzen beide ASS-Massen pro Tablette, ohne den Faktor 2 zu verlieren.\n3. Vergleiche die Zusammensetzung und prüfe, ob diese Methode für ein Präparat mit zusätzlicher titrierbarer Säure automatisch ASS-selektiv bleibt.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\n### Aufgabe 4 (6 BE)\n**Daten und Bedingungen:** Chemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Erfundene HPLC-Daten: Vollständige Tabletten werden in einem geeigneten Methanol/Wasser-Gemisch auf 100,0 mL gelöst, danach 1,00 mL auf 100,0 mL verdünnt (Faktor 100), ohne Verlust. Referenzen: ASS Retentionszeit 4,0 min, Paracetamol 2,5 min, beide getrennt. Flächeneinheiten: ASS S = 20,0·c + 5,0; Paracetamol S = 10,0·c + 2,0, mit c in mg/L der verdünnten Messlösung. A zeigt ASS S = 1005, Paracetamol S = 252; B zeigt ASS S = 505, Paracetamol S = 502. Kalibrationsbereich 0–60 mg/L, der Matrixblank entspricht den Achsenabschnitten. Alle Modellproben liegen im Bereich.\n\n**Aufgaben:**\n1. Ordne die Peaks mit Referenzen qualitativ zu und erkläre, warum getrennte Kalibrationen gebraucht werden.\n2. Berechne beide Konzentrationen in der Messlösung und die Wirkstoffmassen je ursprünglicher Tablette für A und B.\n3. Vergleiche Gesamtmasse und Wirkstoffverhältnis und begrenze die Aussage bei einem koeluierenden unbekannten Stoff.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\n### Aufgabe 5 (6 BE)\n**Daten und Bedingungen:** Chemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Drei erfundene Präparate desselben Modellwirkstoffs mit identischer Gesamtwirkstoffmenge: Lösung L, sofort freisetzende Tablette I, Retardmatrix R. Modell-Plasmakonzentration in relativen Einheiten bei t = 0/1/2/4/8 h: L 0/4/3/1/0, I 0/2/4/2/0, R 0/1/2/2/1. Zwischen den Messpunkten gilt linearer Verlauf. Unterrichtskriterium „Modellwirkung“: c ≥ 2, ohne weitere Pharmakodynamik. R wird über Diffusion bzw. Matrixerosion langsamer freigesetzt, L muss nicht erst zerfallen; reale Löslichkeit, Resorption und Elimination können abweichen.\n\n**Aufgaben:**\n1. Erkläre die Freisetzungsunterschiede und warum die Konzentration zusätzlich Resorption und Elimination enthält.\n2. Bestimme mit linearer Interpolation Wirkungseintritt und Dauer oberhalb der Modellschwelle für L, I und R.\n3. Bewerte, welche Form im vorgegebenen Modell früher wirkt und ob daraus eine persönliche Wahl oder ein allgemeines Retardurteil folgt.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\n### Aufgabe 6 (6 BE)\n**Daten und Bedingungen:** Chemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Erfundene In-vitro-Freisetzung desselben Wirkstoffs; Zeit t = 0/1/2/4/6 h, zuerst pH 1,5 bis 2 h, dann pH 6,8. Magensaftresistente Form E: 0/0/0/100/100 %; Retard R: 0/20/40/70/100 %; zerkleinerte R-Modellmatrix Z: 0/90/100/100/100 %. Keine Plasmakonzentration. Gegebenes zusätzliches Wirkmodell: Resorption sofort nach Freisetzung, Wirkung ab 50 % kumulierter Freisetzung, kein Verlust, lineare Zwischenwerte. Dieses absichtlich vereinfachte Verlustfrei-Modell kann ein Ende der Wirkung nicht bestimmen. Primärquelle FDA (https://www.fda.gov/media/169646/download): Manipulation kann Retardeigenschaften beeinträchtigen; diese Unterrichtsdaten sind keine Anweisung, Medikamente zu zerkleinern.\n\n**Aufgaben:**\n1. Erkläre E gegenüber R mechanistisch und ordne die Z-Daten als veränderte Matrix ein.\n2. Berechne die 50-%-Zeit für E, R und Z und beurteile ausdrücklich, ob die Wirkungsdauer aus den gegebenen Daten bestimmbar ist.\n3. Prüfe die Aussage „magensaftresistent bedeutet immer Retard“ und die Übertragbarkeit der Z-Kurve anhand der FDA-Quelle.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nSchick mir deine Bearbeitung gesammelt, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9fea3d6f-9c43-5380-a2bc-ba06bf23b70e",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fea3d6f-9c43-5380-a2bc-ba06bf23b70e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3e9f27a1-5c04-5076-bc50-56f25c185bca"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fea3d6f-9c43-5380-a2bc-ba06bf23b70e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Platten und ein Zeitlimit\n\nDas ist die zweite Prüfungsaufgabe. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einzelne Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Schriftlich oder gesprochen antworten geht beide. **Maximal 12 BE.**\n\n---\n\n### A · Was steckt in den Tabletten?\n\nEin Labor untersucht zwei rezeptfreie Schmerztabletten P und Q. Alle Proben und Messwerte sind erfunden. Jede Tablette enthält nur einen Wirkstoff. Er ist einer der drei Vergleichsstoffe. Seine Carboxygruppe trägt noch ihr Proton. Die Hilfsstoffe bleiben auf den Dünnschichtplatten unsichtbar. Das Labor verwendet für jede Platte ein anderes Laufmittel. Alle Strecken zählen ab der Startlinie.\n\n| Platte | Front | Naproxen | Ketoprofen | Flurbiprofen | P | Q |\n| --- | --- | --- | --- | --- | --- | --- |\n| I | 60 mm | 27 mm | 27 mm | 42 mm | 27 mm | 27 mm |\n| II | 70 mm | 49 mm | 35 mm | 49 mm | 49 mm | 49 mm |\n\nWelcher Wirkstoff steckt jeweils in P und Q? Begründe, warum du beide Platten brauchst. Berechne auch die R_f-Werte der Proben auf beiden Platten.\n\nP wiegt 460 mg, Q wiegt 276 mg. Das Labor mahlt jede Tablette für sich und mischt das jeweilige Pulver gründlich. Aus je 92,0 mg Pulver gelangt der gesamte Wirkstoff in Lösung. Bei der direkten Titration verbraucht die Lösung aus P 8,00 mL Natronlauge, die aus Q 12,00 mL. Die Lauge hat die Konzentration 0,0250 mol/L. Jedes Wirkstoffmolekül gibt ein Proton ab. Sonst reagiert nichts mit der Lauge. Die molaren Massen betragen für Naproxen 230,3 g/mol, für Ketoprofen 254,3 g/mol und für Flurbiprofen 244,3 g/mol.\n\nEnthält die Tablette mit dem höheren Wirkstoffanteil im Pulver auch insgesamt mehr Wirkstoff? Begründe mit den Massenanteilen und den aus dem Laugenverbrauch berechneten Wirkstoffmassen pro Tablette. Zeig deinen Rechenweg. Um wie viele Milligramm unterscheiden sich die Tabletten im Wirkstoffgehalt?\n\nIm Modell einer Hautverletzung am Unterarm bindet der Wirkstoff aus P an der Stelle der Cyclooxygenase, an der sonst Arachidonsäure bindet. In einem zweiten Modell ist diese Stelle leicht verändert. Die Arachidonsäure passt weiterhin und reagiert wie zuvor. Der Wirkstoff passt nicht mehr. Alles andere bleibt gleich. In beiden Modellen trifft gleich viel Wirkstoff auf das verletzte Gewebe.\n\nIn welchem Modell kann die gleiche Wärme eher wehtun? Erkläre den Unterschied von der Verletzung über die Wirkung am Enzym bis zur Wahrnehmung im Gehirn. Begründe auch, wie der Vergleich ohne Wirkstoff ausfällt.\n\n---\n\n### B · Ein Zeitlimit für zwei Kapseln\n\nEine Simulation vergleicht eine schnell freisetzende Kapsel S mit einer Retardkapsel R. Beide enthalten gleich viel von einem erfundenen Wirkstoff Z. Im Modell wirkt Z ab einem Blutspiegel von 7 mg/L. Je höher der Spiegel, desto stärker ist hier die Wirkung. Der Spiegel steigt bis zum Höchstwert. Dann endet die Aufnahme und der Spiegel fällt mit einer Halbwertszeit von 90 min.\n\n| Kapsel | Schwelle erstmals erreicht nach | Höchstwert | Höchstwert erreicht nach |\n| --- | --- | --- | --- |\n| S | 11 min | 28 mg/L | 45 min |\n| R | 72 min | 14 mg/L | 270 min |\n\nDie Wirkung soll spätestens nach 75 min einsetzen. Ab ihrem Beginn soll sie mindestens 240 min anhalten. Im erfundenen Protokoll steht: „Nur die länger wirksame Kapsel erfüllt beide Zeitvorgaben. Damit müssen wir auch die stärkere Spitzenwirkung in Kauf nehmen.“\n\nPrüfe, ob die Zeitvorgaben wirklich die Wahl der Kapsel mit der stärkeren Spitzenwirkung erzwingen. Vergleiche dazu für S und R den Wirkungseintritt, die berechnete Wirkungsdauer und die Höchstwerte. Erkläre auch, wie die Freisetzung den späteren Höchstwert von R ermöglicht.\n\n---\n\nSchick mir deine Bearbeitung gesammelt, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3e9f27a1-5c04-5076-bc50-56f25c185bca",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e9f27a1-5c04-5076-bc50-56f25c185bca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e9f27a1-5c04-5076-bc50-56f25c185bca",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Zwei Platten und ein Zeitlimit\n\n## A · Was steckt in den Tabletten?\n\n**R_f-Werte** (R_f = Strecke/Front, nur innerhalb einer Platte vergleichbar, weil die Laufmittel verschieden sind):\n\n| Platte | Naproxen | Ketoprofen | Flurbiprofen | P | Q |\n|---|---|---|---|---|---|\n| I (Front 60 mm) | 27/60 = 0,45 | 0,45 | 42/60 = 0,70 | 0,45 | 0,45 |\n| II (Front 70 mm) | 49/70 = 0,70 | 35/70 = 0,50 | 0,70 | 0,70 | 0,70 |\n\n**Zuordnung:**\n- Platte I: P und Q liegen bei 0,45. Das passt zu Naproxen und Ketoprofen, nicht zu Flurbiprofen. Naproxen und Ketoprofen sind hier nicht unterscheidbar.\n- Platte II: P und Q liegen bei 0,70. Das passt zu Naproxen und Flurbiprofen, nicht zu Ketoprofen.\n- Nur Naproxen passt auf beiden Platten. **P und Q enthalten Naproxen.**\n- Eine Platte allein reicht nicht, weil jeweils zwei Stoffe denselben R_f haben. Platte I schließt Flurbiprofen aus, Platte II schließt Ketoprofen aus.\n- Ein direkter Vergleich der R_f-Werte zwischen den Platten ist nicht erlaubt.\n\n**Titration** (n(Wirkstoff) = n(OH⁻), M(Naproxen) = 230,3 g/mol):\n\nP:\n- n = 0,0250 mol/L · 0,00800 L = 0,200 mmol\n- m = 0,200 mmol · 230,3 g/mol = 46,06 mg in 92,0 mg Pulver\n- Massenanteil = 46,06/92,0 ≈ **50,1 %**\n- Tablette: 460 mg / 92,0 mg = 5 Portionen, also 5 · 46,06 mg ≈ **230,3 mg**\n\nQ:\n- n = 0,0250 mol/L · 0,01200 L = 0,300 mmol\n- m = 0,300 mmol · 230,3 g/mol = 69,09 mg in 92,0 mg Pulver\n- Massenanteil = 69,09/92,0 ≈ **75,1 %**\n- Tablette: 276 mg / 92,0 mg = 3 Portionen, also 3 · 69,09 mg ≈ **207,3 mg**\n\n**Antwort:** Nein. Q hat den höheren Wirkstoffanteil im Pulver (75,1 % gegenüber 50,1 %), aber die kleinere Tablette. P enthält insgesamt mehr Wirkstoff (230,3 mg gegenüber 207,3 mg). Der Unterschied beträgt 230,3 − 207,3 ≈ **23 mg**, genauer 23,03 mg. Der Anteil allein sagt nichts über die absolute Menge, man braucht auch die Tablettenmasse.\n\n**Cyclooxygenase-Modelle:**\n\n*Modell 1 (Stelle unverändert):*\n- Die Verletzung setzt Arachidonsäure frei.\n- Der Wirkstoff bindet an der Stelle, an der sonst Arachidonsäure bindet, und blockiert sie. Es entstehen weniger Prostanoidvorstufen und weniger Prostaglandine.\n- Die sensorischen Endigungen werden weniger sensibilisiert, ihre Schwelle bleibt höher. Weniger Signale erreichen Rückenmark und Gehirn, und die Wärme wird weniger schmerzhaft wahrgenommen.\n\n*Modell 2 (Stelle verändert):*\n- Der Wirkstoff passt nicht mehr, die Hemmung entfällt.\n- Arachidonsäure reagiert wie zuvor, es entstehen die normalen Mengen Prostaglandin. Die Nerven sind voll sensibilisiert, die Schwelle ist niedrig. Das Signal ist stärker, und das Gehirn verarbeitet mehr Schmerzinformation.\n\n**Antwort:** In **Modell 2** kann die gleiche Wärme eher wehtun.\n\n*Vergleich ohne Wirkstoff:* Beide Modelle sind gleich, denn Arachidonsäure passt in beiden und reagiert wie zuvor. Prostaglandinbildung, Sensibilisierung und Wahrnehmung unterscheiden sich dann nicht. Der Unterschied entsteht nur durch den Wirkstoff, der in Modell 1 hemmt und in Modell 2 nicht.\n\n*Grenze:* Das Modell sagt nichts über die Stärke der Schmerzempfindung beim Menschen. Die Verarbeitung im Nervensystem kommt zusätzlich dazu.\n\n## B · Ein Zeitlimit für zwei Kapseln\n\n**Wirkungsende** (Halbwertszeit 90 min, Schwelle 7 mg/L):\n\nS:\n- Höchstwert 28 mg/L bei 45 min.\n- 14 mg/L nach 90 min Abfall, also bei 135 min.\n- 7 mg/L nach weiteren 90 min, also bei 225 min.\n- Wirkungsdauer = 225 − 11 = **214 min**\n\nR:\n- Höchstwert 14 mg/L bei 270 min.\n- 7 mg/L nach 90 min Abfall, also bei 360 min.\n- Wirkungsdauer = 360 − 72 = **288 min**\n\n| | Eintritt | Dauer | Höchstwert | Eintritt ≤ 75 min | Dauer ≥ 240 min |\n|---|---|---|---|---|---|\n| S | 11 min | 214 min | 28 mg/L | ja | **nein** |\n| R | 72 min | 288 min | 14 mg/L | ja (72 ≤ 75) | ja |\n\n**Prüfung des Protokolls:** Die Zeitvorgaben erzwingen tatsächlich R, denn S scheitert an der Dauer (214 < 240 min). Aber R hat die **schwächere** Spitzenwirkung (14 gegenüber 28 mg/L). Die Aussage „länger wirksame Kapsel, damit stärkere Spitzenwirkung“ ist falsch. Die länger wirksame Kapsel hat den niedrigeren Höchstwert, ihre Wirkung ist also flacher. Es muss keine stärkere Spitze in Kauf genommen werden.\n\n**Freisetzung bei R:**\n- R gibt den Wirkstoff langsam und über lange Zeit frei. Die Aufnahme ins Blut dauert deshalb bis etwa 270 min.\n- Gleichzeitig wird schon Wirkstoff abgebaut. Der Spiegel steigt daher langsamer und bleibt niedrig (14 mg/L).\n- Der Höchstwert wird erst spät erreicht, wenn Aufnahme und Abbau sich ausgleichen. Danach fällt der Spiegel und liegt lange über der Schwelle.\n- S setzt schnell frei, und der Spiegel steigt rasch auf 28 mg/L. Er fällt aber auch früher wieder unter die Schwelle.\n\n**Grenze:** Das sind erfundene Modellwerte mit Schwelle und Halbwertszeit als Annahmen. Ich habe nur den Abfall nach dem Höchstwert berechnet und keine realen Kurven betrachtet. Daraus folgt keine Empfehlung für eine Person.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 BE, bestanden.** Nach meiner Einschätzung ist das Lernziel „Zwei Platten und ein Zeitlimit“ gemeistert, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte |\n|---|---|\n| A1: Zuordnung über beide Platten | 3/3 |\n| A2: Titration und Wirkstoffmassen | 3/3 |\n| A3: veränderte Bindestelle an der COX | 3/3 |\n| B: Zeitvorgaben und Kapselwahl | 3/3 |\n\n**Was du gezeigt hast:**\n- **A1:** Du hast alle R_f-Werte richtig berechnet (0,45 und 0,70 für die Proben). Aus den jeweils möglichen Stoffpaaren hast du Naproxen als einzigen gemeinsamen Treffer abgeleitet. Dass R_f-Werte nur innerhalb einer Platte vergleichbar sind, hast du ausdrücklich genannt.\n- **A2:** Du hast erkannt, dass der Massenanteil allein täuscht. Q hat zwar 75,1 % im Pulver gegenüber 50,1 % bei P, aber P ist die schwerere Tablette. P enthält deshalb mit etwa 230 mg gegenüber 207 mg insgesamt mehr Wirkstoff, ein Unterschied von etwa 23 mg.\n- **A3:** Du hast die Kette sauber erklärt: fehlende Hemmung, mehr Prostaglandine, empfindlichere Nervenenden, Verarbeitung im Gehirn. Dabei hast du die Hemmung der Prostaglandinbildung nicht mit einem Abschalten der Nerven verwechselt. Dass ohne Wirkstoff kein Unterschied besteht, hast du ebenfalls richtig begründet.\n- **B:** Du hast die Wirkungsdauern richtig berechnet (214 min für S, 288 min für R). Du hast erkannt, dass nur R beide Zeitvorgaben erfüllt, dass R aber die schwächere Spitze hat (14 gegenüber 28 mg/L). Den zweiten Satz des Protokolls hast du damit widerlegt. Den späteren Höchstwert von R hast du mit der langsamen Freisetzung und dem gleichzeitigen Abbau erklärt.\n\nMit diesem Ergebnis sind alle fünf Ziele dieser Einheit „Von der Tablette zur Wirkung“ gemeistert, ebenso die beiden Prüfungsaufgaben.\n\nIm Moment ist in dieser Sitzung kein weiteres Ziel direkt zur Auswahl veröffentlicht. Wie es im Personal Curriculum weitergeht, kannst du im SkillPilot-Cockpit auf skillpilot.com sehen. Dort kannst du auch eine neue Lernsitzung starten.\n\nMöchtest du noch etwas zu den Aufgaben oder zur Musterlösung besprechen, oder machen wir hier für heute Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3e9f27a1-5c04-5076-bc50-56f25c185bca"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e9f27a1-5c04-5076-bc50-56f25c185bca",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e9f27a1-5c04-5076-bc50-56f25c185bca",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 26.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist mir klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Gibt es ein nächstes Thema, mit dem ich anfangen kann?",
+   "coach": [
+    "Ja, du kannst weitermachen. Im Moment ist kein einzelnes nächstes Ziel vorgegeben. Du kannst aber einen Lernbereich wählen, auf den ich den Fokus setze. Danach zeigt mir das System, welche Ziele dort als Nächstes möglich sind. Zur Auswahl stehen:\n\n1. **Arzneimittel**: Hier sind wir gerade. Der Bereich enthält noch weitere Themen, zum Beispiel „Antazida und Verdauungshilfen chemisch unterscheiden“, „ASS und Amidwirkstoffe retrosynthetisch erschließen“ und „Wirkstoffentwicklung historisch und aktuell begründet bewerten“.\n2. **Erweiterungen ohne festes Halbjahr**: Das sind frei wählbare Vertiefungen und Anwendungsthemen, zum Beispiel „Campingseife in hartem Wasser“ oder „Das Fett in der Waffelfüllung“.\n3. **Sekundarstufe II**: der gesamte Lernbereich der Oberstufe.\n4. **Chemie**: das ganze Fach.\n\nDa du gerade in der Arzneimittelchemie warst, passt **Arzneimittel** am besten zum bisherigen Faden. Ich lege mich aber nicht fest. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Arzneimittel**, weil du das als passend zum bisherigen Faden empfiehlst. Gern starte ich dort mit dem nächsten Thema.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Arzneimittel**. Dort sind im Moment sieben Themen startbar. Kein Thema ist vom System als „nächstes“ vorgegeben, du wählst also selbst:\n\n1. **Magensäurebildung und Protonenpumpen-Hemmer erklären**: Wie entsteht Magensäure chemisch? Wie wirken Protonenpumpen-Hemmer, und worin unterscheiden sie sich vom Neutralisieren schon vorhandener Säure?\n2. **Verdauungshilfsmittel chemisch beurteilen**: Verdauungsenzyme, Entschäumer, Präbiotika und Probiotika recherchieren und chemisch begründet bewerten.\n3. **Wirkstoff-Moleküle retrosynthetisch erschließen**: Aus Strukturformeln mögliche Edukte und den Reaktionstyp ableiten.\n4. **Wirkstoff-Isolierung als Stofftrennung erklären**: An einem Naturstoff Extrakt, angereicherte Fraktion und unveränderte Wirkstoffmoleküle unterscheiden.\n5. **Wirkstoffforschung mit Analyse, Synthese und Molecular Modelling erklären**: Beiträge und Grenzen der Verfahren einer Forschungsfrage zuordnen.\n6. **Qualitätskontrolle von Arzneimitteln an Belegen beurteilen**: Chemische Analytik, gute Herstellungspraxis und Arzneimittelgesetz als Belegarten unterscheiden.\n7. **Wirkstoffentwicklung, Produktion und Vermarktung verknüpfen**: Den Weg von der Forschung bis zur Vermarktung fachlich erschließen.\n8. **Gesellschaftliche Folgen der Wirkstoffentwicklung historisch und aktuell bewerten**: Wirksamkeit, Zugang, Kosten, Sicherheit und Resistenzen abwägen.\n\nThema 1 oder 3 knüpft inhaltlich am nächsten an das an, was du heute schon gemacht hast (Wirkstoffe, Säure-Base-Chemie, Struktur und Reaktion). Das ist nur eine Anregung. Mit welchem Thema möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:cf5f5dab-4d6c-5bde-afbe-a2c2874ce772"
+      ],
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Magensäurebildung und Protonenpumpen-Hemmer erklären**, weil du das als nächsten Anknüpfungspunkt nennst. Ich starte gern damit.",
+   "coach": [
+    "Dein aktives Lernziel: Magensäurebildung und Protonenpumpen-Hemmer erklären\n\nIm Beipackzettel gegen Sodbrennen steht „Protonenpumpen-Hemmer“. Was hat eine Pumpe mit dem Brennen hinter dem Brustbein zu tun? Das klären wir jetzt.\n\n**Woher kommt die Säure?** Das passiert in den Belegzellen der Magenwand:\n\n1. In der Zelle entsteht aus CO₂ und Wasser Kohlensäure. Sie gibt ein Proton ab, zurück bleibt ein Hydrogencarbonat-Ion:\n CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻\n (H⁺ steht hier kurz für ein Proton. In wässriger Lösung nimmt ein Wassermolekül es auf.)\n2. Das Hydrogencarbonat-Ion geht ins Blut. Im Tausch kommt ein Chlorid-Ion in die Zelle und wandert durch einen eigenen Kanal weiter in den Magen.\n3. Die **Protonenpumpe**, ein Protein in der Membran, befördert das Proton auf die Magenseite und holt dafür ein Kalium-Ion in die Zelle.\n4. Im Magensaft nimmt Wasser das Proton auf. Dort treffen Oxonium-Ionen und Chlorid-Ionen zusammen, und das ist Salzsäure.\n\n**Warum braucht das eine Pumpe?** In der Zelle liegt der pH-Wert bei etwa 7,4, im leeren Magen bei 1,4. Das sind sechs pH-Stufen, also einen Faktor 10⁶ mehr Oxonium-Ionen im gleichen Volumen. Gegen diesen Unterschied zu pumpen kostet Energie.\n\n**Zwei Wege gegen Sodbrennen:**\n- **Antazidum:** Es neutralisiert die schon vorhandene Säure, oft binnen Minuten. Ist es aufgebraucht, bindet es keine weitere Säure.\n- **Protonenpumpen-Hemmer (z. B. Omeprazol):** Er wird erst auf der sauren Seite der Zelle aktiv und bindet fest an arbeitende Pumpen. Er neutralisiert keine vorhandene Säure, sondern bremst den Nachschub. Das setzt langsamer ein und hält länger an, weil die Zelle erst nach und nach neue Pumpen einbaut. Die Hemmung kann bis zu drei Tage anhalten, obwohl sich das Omeprazol im Blutplasma schon nach etwa einer halben bis einer Stunde halbiert.\n\n**Deine Aufgabe „Wenn Kalium-Ionen nicht zurückkommen“:**\n\nIn einer Belegzelle gelangen Kalium-Ionen durch Kanäle immer wieder zurück auf die Magenseite. In einem vereinfachten Modell schließen sich diese Kanäle. Auf der Magenseite sind noch 17 Kalium-Ionen. Die Pumpen tauschen jeweils ein Proton gegen ein Kalium-Ion. Weitere Wege für Kalium gibt es im Modell nicht. Alle anderen Teilchen sind reichlich vorhanden.\n\na) Wie viele Protonen können die Pumpen insgesamt noch nach außen befördern? Erkläre auch, woher die Protonen kommen und wie auf der Magenseite Salzsäure entsteht.\n\nb) Der Magensaft ist immer noch sauer, als die Pumpen stehen bleiben. Was geschieht, wenn sich die Kanäle wieder öffnen? Vergleiche mit einer zweiten Zelle, bei der ein Hemmer alle Pumpen fest blockiert hat.\n\nc) Welches Mittel kann in beiden Fällen schon vorhandene Säure neutralisieren? Erkläre seine Wirkung auf die Oxonium-Ionen.\n\nSchreib mir gern deine Lösung oder deinen Ansatz."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f151e8c-a62e-5e8c-979d-dcf4eb025873"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 2.3
+   }
+  }
+ ]
+}

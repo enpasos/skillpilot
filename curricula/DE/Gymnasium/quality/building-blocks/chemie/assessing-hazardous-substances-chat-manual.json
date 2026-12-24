@@ -1,0 +1,1421 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "a7a55e6e-74e7-5b82-b082-064e36f0c947",
+ "label": "assessing-hazardous-substances",
+ "title": "Gefahrstoffe einschätzen",
+ "taskId": "145558b9-e70c-50b7-a9b7-68089cd09e75",
+ "contentSha256": "sha256:11380d2e86f9139559df6d50a6fdb3fc6423014a3c2e59ca9354c814ae6fdff1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 10: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0b63a5c13c1bac4d2a4c17febf7947ed5ab70546e45068c051f0bdde4ced7c7a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-90dbb218",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "assessing-hazardous-substances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 19,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-90dbb218/manual/walk-manual-transcript-19.json",
+   "finalSha256": "sha256:a7536a7bac53c3e1efad48b755e62bb8b4809b1faf0f727c64dbabd8663fee0f",
+   "sha256": "sha256:76bd2b0485bf936162a149fbde696975c5aa5ca780996554e62fad489195b342",
+   "bytes": 61689,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 2,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4b6d1824-20e4-597e-b639-fae401f740f0",
+     "completed": true,
+     "turn": 7,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "805a2f58-29ce-55d0-8a85-42ee486239b3",
+     "completed": true,
+     "turn": 14,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 9,
+   "conversation": 1,
+   "stoppedAtGoalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 10,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "145558b9-e70c-50b7-a9b7-68089cd09e75",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8e6dd4b9821c5d43a8d2ab68ef7a0c0e2f74239f5ce9551ebcb461397e93a043",
+    "rubricRevision": "sha256:651f34f51b017ca9bbd57632050c482d5d5c3b8f28a206dd91aae8c31b7a411a",
+    "fingerprint": "sha256:a1851b4c84b6efa4cbdad2b47ed139027dd867c018059d211db56c750cc6865f",
+    "passedAt": "2026-12-24T19:43:47.029603Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 15,
+   "taskCoverage": 1,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:8e6dd4b9821c5d43a8d2ab68ef7a0c0e2f74239f5ce9551ebcb461397e93a043",
+    "rubricRevision": "sha256:651f34f51b017ca9bbd57632050c482d5d5c3b8f28a206dd91aae8c31b7a411a",
+    "fingerprint": "sha256:a1851b4c84b6efa4cbdad2b47ed139027dd867c018059d211db56c750cc6865f",
+    "passedAt": "2026-12-24T19:43:47.029603Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+   "toTitle": "Grundlegende Laborarbeitsweisen anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 18,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "4b6d1824-20e4-597e-b639-fae401f740f0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "805a2f58-29ce-55d0-8a85-42ee486239b3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "145558b9-e70c-50b7-a9b7-68089cd09e75",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:39:48.873Z",
+   "endedAt": "2026-12-24T19:41:54.215Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:41:54.921Z",
+   "endedAt": "2026-12-24T19:44:30.240Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten",
+  "4b6d1824-20e4-597e-b639-fae401f740f0": "Stoffbezogene Schutzmaßnahmen begründen",
+  "ebaae4f5-cc13-5493-98b1-10e1abeb638f": "Gefahrenpotenziale beurteilen und reduzieren",
+  "805a2f58-29ce-55d0-8a85-42ee486239b3": "Vorgegebene Entsorgungswege begründet auswählen",
+  "145558b9-e70c-50b7-a9b7-68089cd09e75": "Schnee fürs Schultheater",
+  "416dfd33-8b43-5c49-903c-9847b95e4208": "Grundlegende Laborarbeitsweisen anwenden",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 1.1762,
+  "learnerUsd": 0.3861,
+  "totalUsd": 1.5623
+ },
+ "startedAt": "2026-12-24T19:39:48.873Z",
+ "finishedAt": "2026-12-24T19:44:30.240Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gefahrstoffkennzeichnungen deuten\n\nWeiter geht's mit Chemie. Heute dreht sich alles um Etiketten auf Gefahrstoffen.\n\nStell dir den Rohrreiniger vor. Auf dem Etikett sind zwei Röhrchen zu sehen. Aus ihnen fallen Tropfen auf eine Hand und auf ein Stück Metall. Daneben steht das Signalwort „Gefahr“.\n\n**Deine erste Frage:** Was könnte ein Spritzer von diesem Mittel anrichten? Und woran erkennst du auf dem Etikett, wie ernst es ist?\n\nSchreib einfach deine Idee auf, auch wenn du unsicher bist. Wenn dir etwas neu ist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, ein Spritzer könnte auf der Haut oder im Auge Verätzungen machen, weil das Symbol mit den Tropfen auf Hand und Metall auf etwas Ätzendes hinweist. Wie ernst es ist, sehe ich wohl am Signalwort „Gefahr“, das glaube ich stärker ist als „Achtung“.",
+   "coach": [
+    "Das stimmt, und deine Begründung passt. Das Zeichen ist das Ätz-Piktogramm. „Gefahr“ ist das stärkere der beiden Signalwörter. „Achtung“ ist das schwächere. Der genaue Schaden steht im Text. Beim Rohrreiniger sagt H314, dass er schwere Verätzungen der Haut und schwere Augenschäden verursacht.\n\nJetzt kommt die Praxis. Du brauchst dafür einen Erwachsenen. Die Packungen bleiben geschlossen. Nichts wird geöffnet oder gemischt.\n\n**Aufgabe 1: Etiketten sammeln**\nLies die Etiketten von 3 bis 5 Packungen, zum Beispiel Waschmittel, Spülmittel und Spülmaschinentabs. Fotos gehen auch. Lege eine Tabelle an. Notiere für jedes Produkt:\n- das Zeichen\n- das Signalwort\n- einen H-Satz (sinngemäß reicht, auch ohne Nummer)\n- einen P-Satz\n- was auf dem Etikett fehlt\n\n**Aufgabe 2: Eine Gefahr genauer erklären**\nNimm eines deiner Etiketten. Welche Gefahr beschreibt erst der Text genauer, als es das Zeichen allein zeigt?\n\nWenn du gerade keine Packungen zur Hand hast, sag Bescheid. Dann bekommst du eine Ersatzaufgabe mit einem erfundenen Foto."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe mit meiner Mutter vier Packungen angeschaut. Sie blieben alle zu. Hier meine Tabelle:\n\n| Produkt | Zeichen | Signalwort | H-Satz (sinngemäß) | P-Satz (sinngemäß) | Was fehlt |\n|---|---|---|---|---|---|\n| Spülmaschinentabs | Ausrufezeichen | Achtung | Verursacht schwere Augenreizung | Bei Kontakt mit den Augen einige Minuten lang mit Wasser spülen | Kein Ätz-Zeichen |\n| Flüssigwaschmittel | Ausrufezeichen | Achtung | Kann allergische Hautreaktionen verursachen | Von Kindern fernhalten | Kein Hinweis, wie lange man bei Hautkontakt spülen soll |\n| WC-Reiniger | Ätz-Piktogramm | Gefahr | Verursacht schwere Verätzungen der Haut und schwere Augenschäden | Schutzhandschuhe und Augenschutz tragen | Kein Hinweis auf die Umwelt, das habe ich nicht gefunden |\n| Spülmittel | keines | keines | keiner | Von Kindern fernhalten | Zeichen, Signalwort und H-Satz fehlen, vermutlich weil es kaum gefährlich ist |\n\nBeim Spülmittel war ich unsicher. Ich habe zweimal nachgesehen, aber wirklich nichts gefunden. Vielleicht muss bei so einem Produkt einfach nichts draufstehen.\n\n**Aufgabe 2:** Ich nehme das Flüssigwaschmittel. Das Ausrufezeichen allein sagt nur, dass das Produkt reizen oder schaden kann. Erst der H-Satz erklärt, worum es genau geht, nämlich um allergische Hautreaktionen. Das sehe ich am Zeichen nicht. Deshalb muss man Zeichen und Text zusammen lesen.\n\nEine Frage: Bei den Tabs steht „Achtung“, beim WC-Reiniger „Gefahr“. Heißt das, dass die Signalwörter immer zum Zeichen passen? Oder kann es auch ein Ausrufezeichen mit „Gefahr“ geben?",
+   "coach": [
+    "Deine Tabelle ist sorgfältig, und die Erklärung zum Waschmittel stimmt. Das Zeichen sagt nur, dass es um eine Gefahr geht. Der H-Satz sagt, welche. Auch deine Zuordnung von Warnung (H-Satz) und Maßnahme (P-Satz) beim WC-Reiniger passt.\n\n**Zum Spülmittel:** Aus „kein Zeichen“ folgt nicht, dass nichts passieren kann. Auch kochendes Wasser trägt kein Zeichen und kann dich verbrühen. Dass bei dir alles fehlt, ist also eher ein Hinweis, genauer hinzusehen. Ein fehlendes Zeichen heißt nur, dass keine der neun Kennzeichnungen nötig war.\n\n**Zu deiner Frage:** Das Zeichen sagt, um welche Art von Gefahr es geht. Das Signalwort sagt, wie schwer sie ist. Die beiden sind nicht fest gekoppelt. Verlass dich deshalb nie auf das Zeichen allein und lies immer das Signalwort und den H-Satz mit.\n\n**Aufgabe 3: Fehlende Texte nachschlagen**\nHier ein erfundenes Foto von Spülmittel. Du siehst ein Ausrufezeichen, „Achtung“, **H319** und **P102**. Die Texte sind abgeschnitten. Dazu hast du dieses Verzeichnis:\n\n| Kürzel | Wortlaut | Zugehöriges Zeichen in diesen Beispielen |\n| --- | --- | --- |\n| H319 | Verursacht schwere Augenreizung. | Ausrufezeichen |\n| P102 | Darf nicht in die Hände von Kindern gelangen. | kein eigenes Zeichen |\n| H335 | Kann die Atemwege reizen. | Ausrufezeichen |\n\n1. Schlage H319 und P102 nach. Was bedeuten sie?\n2. Welcher der beiden Sätze beschreibt die Gefahr und welcher eine Schutzmaßnahme?\n3. Warum reicht das Ausrufezeichen allein als Warnung nicht aus? Nimm dazu H335 aus dem Verzeichnis als Beispiel."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 12
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 3**\n\n1. H319 bedeutet: „Verursacht schwere Augenreizung.“ P102 bedeutet: „Darf nicht in die Hände von Kindern gelangen.“\n\n2. H319 beschreibt die Gefahr, nämlich eine schwere Augenreizung. P102 ist die Schutzmaßnahme, weil er sagt, was man tun soll, damit nichts passiert. Das passt dazu, dass H für Gefahrenhinweis und P für Sicherheitshinweis steht.\n\n3. Das Ausrufezeichen steht bei H319 und bei H335. Bei H319 geht es um die Augen, bei H335 um die Atemwege. Am Zeichen allein sehe ich also nicht, welches Organ betroffen ist. Ich wüsste nicht, ob ich die Augen schützen oder lieber lüften soll. Erst der H-Satz sagt, welche Gefahr genau gemeint ist, und das Signalwort sagt, wie schwer sie ist. Deshalb muss ich Zeichen, Signalwort und Text zusammen lesen.\n\nKurze Rückfrage zu vorhin: Heißt „keine der neun Kennzeichnungen nötig“ beim Spülmittel, dass es nur nicht gefährlich genug für ein Zeichen ist, aber trotzdem im Auge brennen kann?",
+   "coach": [
+    "Genau so ist es. Ein fehlendes Zeichen heißt nur, dass keine der neun Kennzeichnungen vorgeschrieben war. Das Produkt kann trotzdem im Auge brennen oder die Haut reizen. Deshalb lohnt sich der Blick auf Hinweise wie Spülen bei Augenkontakt.\n\nDeine Aufgaben 1 bis 3 waren stark:\n- Du hast die Etiketten von vier Packungen in einer Tabelle erfasst und Lücken benannt.\n- Du hast am Waschmittel erklärt, was erst der Text über die Gefahr verrät.\n- Du hast H319 und P102 nachgeschlagen. Du hast Gefahr (H) und Schutzmaßnahme (P) sauber getrennt. Mit H335 hast du gezeigt, warum das Ausrufezeichen allein nicht reicht.\n\nIch sehe das Lernziel **„Gefahrstoffkennzeichnungen deuten“** damit als gemeistert, und es ist gespeichert.\n\nAls Nächstes sind 9 Lernkarten zu dieser Einheit fällig. Möchtest du sie jetzt durchgehen? Danach könnten wir mit einem neuen Thema weitermachen, etwa „Stoffbezogene Schutzmaßnahmen begründen“. Oder möchtest du noch bei Gefahrstoffkennzeichnungen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9e656697-fc05-5aa9-9aca-871af2e89eb7",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 9,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4b6d1824-20e4-597e-b639-fae401f740f0"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 9 Lernkarten zu „Gefahrstoffe einschätzen“ sind bereit. Du kannst sie jetzt im Kartenfenster durchgehen.\n\nSag mir danach Bescheid, wenn du fertig bist. Dann machen wir mit einem neuen Thema weiter, zum Beispiel „Stoffbezogene Schutzmaßnahmen begründen“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "a7a55e6e-74e7-5b82-b082-064e36f0c947",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 9,
+    "storedRatings": 9,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit den 9 Lernkarten fertig. Ich würde gern mit dem neuen Thema „Stoffbezogene Schutzmaßnahmen begründen“ weitermachen.",
+   "coach": [
+    "Zuerst lade ich den aktuellen Stand, weil sich durch die Karten etwas geändert hat.",
+    "Dein aktives Lernziel: Stoffbezogene Schutzmaßnahmen begründen\n\nHier lernst du, aus der Gefahr eines Stoffes und den Bedingungen am Arbeitsplatz die passende Schutzmaßnahme abzuleiten.\n\n**Einstiegsfrage:** Auf dem Etikett eines Nagellackentferners steht, dass sein Dampf Nase und Rachen reizen kann. Eine Lehrkraft will im Chemieraum eine Probe davon umfüllen. Reicht dafür eine Schutzbrille?\n\nSchreib deine Idee auf. Überleg dabei, auf welchem Weg der Stoff zu dir kommen könnte. Wenn dir etwas neu ist, erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4b6d1824-20e4-597e-b639-fae401f740f0"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4b6d1824-20e4-597e-b639-fae401f740f0",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b6d1824-20e4-597e-b639-fae401f740f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "805a2f58-29ce-55d0-8a85-42ee486239b3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4b6d1824-20e4-597e-b639-fae401f740f0",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b6d1824-20e4-597e-b639-fae401f740f0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, eine Schutzbrille allein reicht nicht. Sie schützt nur die Augen vor Spritzern, aber der Dampf kommt über die Luft und wird eingeatmet, also in Nase und Rachen. Ich würde im Abzug arbeiten oder gut lüften, damit der Dampf gar nicht erst bei der Lehrkraft ankommt.",
+   "coach": [
+    "Das ist richtig gedacht. Die Brille schützt nur vor dem Weg „Spritzer ins Auge“. Der Dampf nimmt den Weg über die Luft in die Atemwege, und dagegen hilft die Brille nicht.\n\nEine Korrektur gibt es bei „gut lüften“. Der Abzug saugt den Dampf direkt dort ab, wo er entsteht. Ein offenes Fenster tut das nicht. Der Luftzug könnte den Dampf sogar zur Person tragen. Der Abzug ist hier also die bessere Wahl.\n\nJetzt wendest du es an. Das ist eine erfundene Situation, die du nur durchdenkst.\n\n**Aufgabe: Ein freier Platz am Brenner**\nAuf einer Arbeitskarte steht: Die Lehrkraft will im Fachraum eine Flüssigkeit abmessen. Ihr Dampf ist leicht entzündbar und reizt beim Einatmen die Atemwege. Die Flüssigkeit kann durch dünne Einmalhandschuhe dringen und die Haut reizen.\n\nAm freien Tisch brennt ein Gasbrenner. Im Abzug ist keine Flamme, aber die Anzeige meldet, dass die Absaugung ausgefallen ist.\n\n1. Warum kann die Lehrkraft an keinem der beiden Plätze anfangen? Erkläre beide Plätze.\n2. Was muss sich am Abzug ändern?\n3. Was braucht die Lehrkraft zusätzlich zur Schutzbrille für die Hände? Und warum lösen Handschuhe das Problem am Brenner nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b6d1824-20e4-597e-b639-fae401f740f0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe: Ein freier Platz am Brenner**\n\n1. **Beide Plätze:**\n- Am freien Tisch brennt der Gasbrenner. Der Dampf der Flüssigkeit ist leicht entzündbar. Er kann sich in der Luft verteilen und an der Flamme zünden. Das wäre ein Brand- oder Verpuffungsrisiko. Außerdem würde die Lehrkraft den Dampf einatmen, weil dort nichts absaugt.\n- Im Abzug ist keine Flamme, aber die Absaugung ist ausgefallen. Dann zieht der Dampf nicht ab, sondern sammelt sich im Abzug und kann hinaus zur Lehrkraft gelangen. Der Abzug schützt also nur, wenn er auch läuft. Die Atemwege wären dann nicht geschützt.\n\n2. **Was muss sich am Abzug ändern?**\nDie Absaugung muss wieder funktionieren. Die Anzeige muss das anzeigen, bevor die Lehrkraft anfängt. Wenn sie nicht repariert werden kann, darf man dort nicht arbeiten. Dann braucht man einen anderen funktionierenden Abzug. Im Abzug sollte weiterhin keine Flamme sein.\n\n3. **Zusätzlich zur Schutzbrille:**\n- Für die Hände braucht die Lehrkraft Handschuhe, die für diesen Stoff geeignet sind, also nicht dünne Einmalhandschuhe, weil die Flüssigkeit hindurchdringt und die Haut reizt. Es braucht ein Material, das gegen diese Flüssigkeit beständig ist. Das steht im Sicherheitsdatenblatt oder in der Herstellerangabe zum Handschuh.\n- Handschuhe lösen das Problem am Brenner nicht, weil sie nur die Haut schützen. Die Gefahr dort ist der entzündbare Dampf an der Flamme. Der Weg ist hier die Luft und die Zündquelle, und dagegen hilft kein Handschuh. Man muss die Flamme löschen oder woanders arbeiten.\n\nKurze Rückfrage: Reicht es, den Brenner nur auszumachen, oder muss man auch warten, bis sich der Dampf verzogen hat, bevor man dort arbeitet?",
+   "coach": [
+    "Deine Antwort war sehr gut, und ich sehe das Lernziel **„Stoffbezogene Schutzmaßnahmen begründen“** als gemeistert. Es ist gespeichert.\n\n- **Beide Plätze:** Am Brenner kann die Flamme den entzündbaren Dampf zünden. Im Abzug ohne Absaugung sammelt sich der Dampf und kann zur Lehrkraft gelangen. Du hast gesehen, dass der Abzug nur schützt, wenn er läuft.\n- **Der Abzug:** Die Absaugung muss laufen, bevor die Arbeit beginnt. Sonst braucht es einen anderen funktionierenden Abzug.\n- **Die Handschuhe:** Dünne Einmalhandschuhe reichen nicht, weil der Stoff hindurchdringt. Das Material muss zum Stoff passen. Gegen den Brand am Brenner helfen Handschuhe nicht, denn sie schützen nur die Haut.\n\n**Zu deiner Rückfrage:** Ja, es reicht nicht, nur den Brenner auszumachen. Der Dampf kann noch in der Luft sein und sich entzünden, auch an heißen Teilen. Der sicherste Weg ist, gar nicht in der Nähe einer Zündquelle zu arbeiten. Das heißt: am funktionierenden Abzug arbeiten, ohne Flamme dort.\n\nAls Nächstes könnten wir mit „Gefahrenpotenziale beurteilen und reduzieren“ weitermachen. Eine Alternative ist „Vorgegebene Entsorgungswege begründet auswählen“. Passt es für dich, mit einem davon weiterzumachen? Oder möchtest du noch bei den Schutzmaßnahmen bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b6d1824-20e4-597e-b639-fae401f740f0",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b6d1824-20e4-597e-b639-fae401f740f0",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ebaae4f5-cc13-5493-98b1-10e1abeb638f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gefahrenpotenziale beurteilen und reduzieren\n\nIch habe „weiter“ so verstanden, dass wir mit dem Thema weitermachen, das ich zuerst genannt hatte. Wenn du lieber mit den Entsorgungswegen starten willst, sag Bescheid.\n\nZum Einstieg ein Bild aus dem Alltag. Ein Tropfen Tinte auf dem Tisch oder ein ganzes umgekipptes Tintenfass: Was wischst du lieber auf? Die Tinte ist in beiden Fällen dieselbe. Was unterscheidet die beiden Fälle trotzdem?\n\n**Deine Frage:** Was ist in diesem Beispiel gleich geblieben und was hat sich verändert? Versuch es mit den Wörtern „Gefahr“ und „Risiko“. Du darfst raten, ich helfe dir, wenn es noch unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "805a2f58-29ce-55d0-8a85-42ee486239b3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Du hast heute zwei Lernziele geschafft und die 9 Lernkarten durchgearbeitet. Das ist ein guter Stand.\n\nWenn du weitermachst, starte auf skillpilot.com ein neues „Lernen starten“. Dann geht es bei „Gefahrenpotenziale beurteilen und reduzieren“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gefahrenpotenziale beurteilen und reduzieren\n\nEin Tropfen Tinte auf dem Tisch oder ein ganzes umgekipptes Tintenfass: Was wischst du lieber auf? Die Tinte ist dieselbe. Verschieden ist, wie viel davon deine Hände oder Augen treffen kann.\n\n- **Gefahr** steckt im Stoff selbst. Zum Beispiel kann eine Tinte die Augen reizen.\n- **Risiko** fragt danach, wie leicht das hier passieren kann und wie schlimm die Folgen wären.\n\nJetzt bist du dran. Hier ist eine Aufgabe:\n\n**Ein Tropfen auf der Regenjacke**\n\nEine Klasse will sehen, ob Tropfen auf einem Stück Jackenstoff abperlen. Nach den erfundenen Vorversuchen sieht man das mit klarem Wasser genauso gut wie mit einer Prüfflüssigkeit, die die Augen reizt. Von beiden reicht ein Tropfen. Die Lehrkraft könnte eine große volle Schale oder eine kleine Tropfflasche mit wenigen Tropfen bereitstellen.\n\n1. Vergleiche bei der Prüfflüssigkeit das Risiko beim Umkippen der vollen Schale und der fast leeren Tropfflasche. Was bleibt gleich?\n2. Schlage eine möglichst sichere Wahl für Flüssigkeit und Gefäß vor. Begründe, warum der Test damit noch etwas zeigt.\n3. Darf im Fachraum die Schutzbrille abgesetzt werden? Begründe.\n\nSchreib einfach deine Ideen auf. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "805a2f58-29ce-55d0-8a85-42ee486239b3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+      "expectedStateVersion": "22"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Gefahr bleibt gleich, denn es ist dieselbe Flüssigkeit und sie reizt die Augen. Das Risiko ist aber verschieden. Bei der vollen Schale kann viel auslaufen und spritzen, also kann mehr in die Augen oder auf die Haut kommen. Bei der fast leeren Tropfflasche kommen nur wenige Tropfen heraus, deshalb ist die Folge kleiner und die Wahrscheinlichkeit für einen Treffer geringer.\n\n**2.** Ich würde klares Wasser nehmen, und zwar aus einer kleinen Tropfflasche mit nur wenigen Tropfen. Wasser reizt die Augen nicht, also gibt es keine Gefahr durch den Stoff. Der Test zeigt trotzdem etwas, weil man bei Wasser genauso gut sieht, ob der Tropfen abperlt. Das stand ja in den Vorversuchen.\n\n**3.** Nein, die Brille sollte im Fachraum aufbleiben. Auch wenn man nur Wasser nimmt, sind im Raum andere Stoffe und Versuche, und Spritzer können von anderen kommen. Die Brille kostet kaum Aufwand, aber ein Augenschaden wäre schlimm und bleibt vielleicht für immer. Das Risiko lässt sich also mit sehr wenig Aufwand senken.",
+   "coach": [
+    "Das ist gut durchdacht, besonders Teil 1. Du trennst Gefahr (bleibt gleich) und Risiko (Menge und Wahrscheinlichkeit) sauber. Auch bei der Brille argumentierst du richtig: wenig Aufwand, großer möglicher Schaden.\n\nBisher hast du den Fall gezeigt, dass sich der Stoff austauschen lässt. Im Alltag geht das nicht immer. Deshalb gibt es dazu noch eine zweite Aufgabe.\n\n**Die Farbstofflösung**\n\nDie Klasse soll beobachten, wie sich ein Farbstoff in Wasser ausbreitet. Dafür muss es genau diese Farbstofflösung sein. Ein harmloserer Ersatzstoff zeigt den Vorgang nicht. Die Lösung reizt die Augen und ist in unverdünntem Zustand kräftig gefärbt. Beim Ansetzen und Erwärmen entstehen außerdem leicht schädliche Dämpfe.\n\n1. Der Stoff lässt sich nicht ersetzen. Nenne mindestens zwei Maßnahmen, mit denen die Lehrkraft das **Risiko** trotzdem senkt. Erkläre bei jeder, *was* sie am Risiko verändert, also Menge, Wahrscheinlichkeit oder Folge.\n2. Was würdest du wegen der Dämpfe zusätzlich tun, auch wenn die Mengen klein sind?\n3. Muss die Lehrkraft vor dem Start noch etwas an der Schutzausrüstung prüfen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Zwei Maßnahmen:\n- Die Lehrkraft verwendet nur kleine Mengen, zum Beispiel wenige Milliliter in einer Tropfflasche, und verdünnt die Lösung, wenn der Versuch trotzdem klappt. Dadurch sinken die Menge und die Folge, denn weniger und schwächere Lösung kann weniger Schaden an den Augen machen.\n- Die Gefäße stehen sicher, zum Beispiel in einer Wanne oder einem Tablett, und sind eng oder haben einen Deckel. Das senkt die Wahrscheinlichkeit, dass etwas umkippt oder spritzt. Läuft doch etwas aus, bleibt es in der Wanne.\n- Außerdem könnte die Lehrkraft das Ansetzen vorher selbst machen und die Schüler nur die fertige, verdünnte Lösung benutzen lassen. Dann sinkt die Wahrscheinlichkeit, dass die Schüler mit dem unverdünnten Stoff in Kontakt kommen.\n\n**2.** Wegen der Dämpfe würde ich das Ansetzen und Erwärmen im Abzug machen oder zumindest bei guter Lüftung (Fenster auf). Die Lösung sollte nur kurz und nicht zu heiß erwärmt werden, denn dann entstehen weniger Dämpfe. Die Schüler bleiben mit Abstand weg. So sinkt die Wahrscheinlichkeit, dass jemand die Dämpfe einatmet. Auch kleine Mengen können empfindliche Personen, zum Beispiel Asthmatiker, stören.\n\n**3.** Ja, die Lehrkraft sollte vorher prüfen, ob die Schutzausrüstung vorhanden ist, passt und heil ist. Dazu gehören Schutzbrille (nicht zerkratzt, sitzt dicht genug für Spritzer), Schutzkittel und passende Handschuhe. Wichtig ist auch, ob der Augenreizstoff auf die Brille wirkt: Eine Bügelbrille ohne Seitenschutz schützt weniger gut als eine dicht sitzende Brille. Außerdem sollte man wissen, wo die Augendusche ist und ob sie funktioniert. Die Schutzausrüstung ist die letzte Sicherung, wenn die anderen Maßnahmen versagen. Wenn sie fehlt oder kaputt ist, ist die Folge eines Unfalls viel größer.",
+   "coach": [
+    "Das Lernziel „Gefahrenpotenziale beurteilen und reduzieren“ ist gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Gefahr und Risiko:** Du trennst beides sauber. Die Gefahr steckt im Stoff und bleibt gleich. Das Risiko hängt von Menge, Wahrscheinlichkeit und Folge ab.\n- **Stoff austauschen:** Wenn der Test mit Wasser genauso gut funktioniert, ist das die beste Lösung, weil die Gefahr dann gar nicht erst entsteht.\n- **Stoff nicht austauschbar:** Dann senkst du das Risiko mit kleinen Mengen, Verdünnen, einer Wanne und sicher stehenden Gefäßen. Du hast bei jeder Maßnahme gesagt, was sie verändert. Das Ansetzen der Lösung vorab durch die Lehrkraft war ein guter Zusatz.\n- **Dämpfe:** Abzug oder Lüftung und kurzes, mildes Erwärmen waren richtig.\n- **Schutzausrüstung:** Du hast daran gedacht, Brille, Sitz und Augendusche vorher zu prüfen. Sie ist die letzte Sicherung, wenn die anderen Maßnahmen versagen.\n\nAls Nächstes steht **„Vorgegebene Entsorgungswege begründet auswählen“** an. Dabei wählst du für einen bekannten Chemikalienrest den passenden Sammelweg und begründest die Wahl.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ebaae4f5-cc13-5493-98b1-10e1abeb638f",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "805a2f58-29ce-55d0-8a85-42ee486239b3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vorgegebene Entsorgungswege begründet auswählen\n\nEin Rest von Rohrreiniger steht in einer alten Flasche. Der Reiniger ist für den Abfluss gedacht. Darf der Rest dann einfach ins Waschbecken? Nein, und genau darum geht es hier. Das Ätzzeichen warnt vor einer Gefahr. Welcher Weg für einen Rest richtig ist, steht nicht auf der Flasche. Das legt die örtliche Anweisung fest, zum Beispiel das Abfallverzeichnis deiner Gemeinde oder der Plan im Fachraum. Und wenn der Name eines Gefäßes fehlt, ist der Weg noch nicht klar. Dann gilt: nichts öffnen, nichts zusammenschütten, nachfragen.\n\nJetzt eine Aufgabe für dich:\n\n**Was ist auf dem Tuch?**\n\nNach dem Polieren von Metall bleiben im Fachraum zwei Reste zurück. Das Poliermittel schadet Wasserlebewesen. Der erfundene Schulplan sieht Behälter T für damit verschmutzte Tücher und Behälter M für flüssige Reste dieses Mittels vor. Der Eintrag zum ersten Rest lautet „Tuch mit Metallpoliermittel“, der zweite nur „Metallpoliermittel“.\n\n1. Welchen Weg wählst du für den ersten Rest und warum?\n2. Welche Angabe fehlt beim zweiten Rest, und was tust du, bis du sie hast?\n3. Schau im Abfallverzeichnis deiner Gemeinde nach, wohin ein Haushalt flüssige Reste von Metallpoliermittel geben soll. Nenne die Quelle, das Suchwort und den dort genannten Weg. Gibt es keinen eindeutigen Eintrag, formuliere eine Frage an die örtliche Abfallberatung. Du brauchst keine Packung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "805a2f58-29ce-55d0-8a85-42ee486239b3",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "805a2f58-29ce-55d0-8a85-42ee486239b3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "805a2f58-29ce-55d0-8a85-42ee486239b3",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "805a2f58-29ce-55d0-8a85-42ee486239b3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Für „Tuch mit Metallpoliermittel“ wähle ich Behälter T. Der Schulplan nennt genau diesen Behälter für damit verschmutzte Tücher, und der Eintrag passt Wort für Wort. Das Mittel schadet Wasserlebewesen, deshalb darf das Tuch nicht in den Hausmüll und das Mittel nicht ins Waschbecken.\n\n**2.** Beim zweiten Rest steht nur „Metallpoliermittel“. Es fehlt die Angabe, ob es ein flüssiger Rest ist, denn Behälter M gilt nur für flüssige Reste dieses Mittels. Bis ich das weiß, öffne ich nichts, schütte nichts zusammen und gieße nichts weg. Ich stelle den Rest sicher zur Seite und frage die Lehrkraft.\n\n**3.** Ins Abfallverzeichnis meiner Gemeinde kann ich hier nicht schauen, deshalb erfinde ich keinen Eintrag. Stattdessen formuliere ich eine Frage an die örtliche Abfallberatung: „Guten Tag, wohin gebe ich als Haushalt flüssige Reste von Metallpoliermittel, das Wasserlebewesen schädigt? Gehören sie zum Schadstoffmobil oder zur Problemstoffsammlung, und darf ich sie in der Originalflasche abgeben?“",
+   "coach": [
+    "Das Lernziel „Vorgegebene Entsorgungswege begründet auswählen“ ist gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Erster Rest:** Du hast Behälter T gewählt. Der Eintrag passt genau zur Anweisung im Schulplan. Du hast außerdem die Eigenschaft des Mittels genannt, dass es Wasserlebewesen schädigt. Deshalb kommt weder Hausmüll noch Waschbecken infrage.\n- **Zweiter Rest:** Du hast erkannt, dass die Angabe fehlt, ob er flüssig ist. Bis dahin öffnest du nichts, schüttest nichts zusammen und fragst die Lehrkraft.\n- **Örtliche Suche:** Du hast keinen Eintrag erfunden. Stattdessen hast du eine genaue Frage an die Abfallberatung formuliert, auch dazu, ob die Originalflasche abgegeben werden darf.\n\nMerke dir noch: Auch bloßes Verdünnen oder Zusammenschütten macht aus einem unklaren Rest keinen geklärten Rest. Er braucht einen eindeutigen Namen und einen Weg aus der Anweisung.\n\nAls Nächstes steht die Aufgabe **„Schnee fürs Schultheater“** an. Das ist eine Prüfung, in der du mehrere Fähigkeiten aus diesem Abschnitt zusammen anwendest. Du löst sie allein, ohne Hinweise.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas fragen oder wiederholen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "805a2f58-29ce-55d0-8a85-42ee486239b3",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "805a2f58-29ce-55d0-8a85-42ee486239b3",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "145558b9-e70c-50b7-a9b7-68089cd09e75"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schnee fürs Schultheater\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal ab. Bis dahin kann ich nichts prüfen, bestätigen oder Hinweise geben. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Du erreichst höchstens **20 Punkte**.\n\n**Schnee fürs Schultheater**\n\nFür die Winterkulisse prüft eine Lehrkraft die Materialien im Chemieraum. Du arbeitest nur mit den erfundenen Unterlagen.\n\n**A · Hinter der Bühne**\n\nAuf einem Kleberetikett stand nur ein H-Satz mit dem zugehörigen Piktogramm. Auf dem Foto erkennst du das Ausrufezeichen und den Wortteil „…llerg…“. Bei einer Allergie reagiert der Körper überempfindlich auf einen Stoff. Wovor warnt der H-Satz? Begründe mit beiden Spuren und ergänze das Signalwort.\n\n| Mögliche H-Sätze für den Kleber, vereinfacht | Zeichen | Signalwort |\n| --- | --- | --- |\n| H315 Verursacht Hautreizungen. | Ausrufezeichen | Achtung |\n| H317 Kann allergische Hautreaktionen verursachen. | Ausrufezeichen | Achtung |\n| H334 Kann beim Einatmen eine Allergie oder Atembeschwerden auslösen. | Mensch mit Stern auf der Brust | Gefahr |\n\nEine Fachkraft soll Ballons füllen. Das Gas dafür ist in einer Flasche unter hohem Druck. Die Flasche kann bei starker Erwärmung platzen. Zur Wahl stehen zwei gut gelüftete Plätze mit Halterungen gegen das Umfallen. Am Fenster würde die Sonne die Flasche stark aufheizen. Am anderen Platz stünde sie im Schatten, aber im heißen Luftstrom eines Heizgeräts. Wie lässt sich einer der Plätze vor dem Füllen sicherer machen? Begründe und erkläre, warum auch der andere Platz so nicht passt.\n\nVom Bemalen der Kulisse ist flüssige Bühnenfarbe übrig. In den Notizen der Gruppe steht, dass sie nur den Zusatz „Glanz“ enthält. Welchen Behälter sieht der örtliche Plan vor? Begründe und nenne das Merkmal, das du zuerst prüfen würdest, wenn du nur „Bühnenfarbe mit Glanz“ wüsstest.\n\n| Örtlicher Plan für Bühnenfarbe, auch verdünnt | Behälter |\n| --- | --- |\n| vollständig feste Reste mit und ohne Glanz | F |\n| flüssig ohne Glanz | L |\n| flüssig mit Glanz | G |\n\n**B · Die Kostüme**\n\nFür die Kostüme hat die Gruppe einen von zwei blauen Farbstoffen verwendet. Laut Schulplan werden die Reste je nach Farbstoff getrennt gesammelt. Auf dem Zettel steht nur „Blaue Flüssigkeit übrig, mit Wasser verdünnt, gut verrührt und gleichmäßig auf zwei Gläser verteilt“.\n\n„Jetzt steckt in jedem Glas nur noch die Hälfte des Farbstoffs. Warnzeichen sehe ich auch keine. Also können wir beide Gläser ins Waschbecken leeren.“\n\nPrüfe die Aussage zur Menge und den Schluss aus den fehlenden Zeichen. Warum muss die Entsorgung warten, und welche Angabe muss die Lehrkraft klären?\n\n**C · Der Schneefall**\n\nDie Helfer sollen weißes Pulver vor einem dunklen Hintergrund wie Schnee herabrieseln lassen. Sein Staub reizt die Atemwege. Die Helfer auf der Bühne tragen Handschuhe. Ein Gebläse bläst von der Bühne in Richtung Publikum.\n\nVergleiche das Risiko mit und ohne Gebläse. Wen kann der Staub trotz der Handschuhe erreichen? Entwickle eine andere Idee, bei der man es schneien sieht, und erkläre, wie sie das Einatmen des Staubs verhindert.\n\nSchick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "145558b9-e70c-50b7-a9b7-68089cd09e75",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "145558b9-e70c-50b7-a9b7-68089cd09e75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "145558b9-e70c-50b7-a9b7-68089cd09e75",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Hinter der Bühne**\n\n*Kleber:* Die Spuren sind das Ausrufezeichen und der Wortteil „…llerg…“. Das Ausrufezeichen gehört zu H315 und H317. Der Wortteil „allerg“ steht nur bei H317 („allergische Hautreaktionen“). Bei H334 steht „Allergie“, aber dort wäre das Zeichen der Mensch mit Stern auf der Brust, nicht das Ausrufezeichen. H315 hat kein „allerg“. Also passt nur H317: Der Kleber kann allergische Hautreaktionen verursachen. Das Signalwort ist **Achtung**.\n\n*Gasflasche:* Beide Plätze passen so nicht. Am Fenster heizt die Sonne die Flasche stark auf. Am anderen Platz steht sie zwar im Schatten, aber im heißen Luftstrom des Heizgeräts, und auch das erwärmt sie stark. Wenn die Flasche stark erwärmt wird, steigt der Druck, und sie kann platzen. Sicherer machen: Ich nehme den Platz im Schatten und schalte das Heizgerät vorher aus oder stelle die Flasche so weit weg, dass kein heißer Luftstrom sie trifft. Dann sinkt die Wahrscheinlichkeit, dass sie sich stark erwärmt. Die Halterung gegen Umfallen und die gute Lüftung bleiben. Ich prüfe vor dem Füllen, ob die Flasche sich kühl anfühlt.\n\n*Bühnenfarbe:* Laut Notiz ist sie flüssig und enthält Glanz, also kommt sie in Behälter **G**. Wenn ich nur „Bühnenfarbe mit Glanz“ wüsste, würde ich zuerst prüfen, ob der Rest flüssig oder vollständig fest ist. Davon hängt ab, ob Behälter F oder G gilt. Verdünnt zählt nach dem Plan auch.\n\n**B · Die Kostüme**\n\nDie Aussage zur Menge stimmt nur halb. In jedem Glas ist zwar nur die Hälfte des Farbstoffs, aber insgesamt ist alles noch da. Verdünnen und Verteilen entfernt nichts. Der Farbstoff bleibt in der Summe gleich, nur die Konzentration sinkt. Der Schluss aus den fehlenden Zeichen ist falsch. Auf einem Glas mit Reststoff steht normalerweise kein Zeichen, und dass keins zu sehen ist, heißt nicht, dass der Stoff harmlos ist. Der Schulplan trennt die Reste je nach Farbstoff. Weil nur „blau“ auf dem Zettel steht, ist der Farbstoff nicht eindeutig benannt. Deshalb muss die Entsorgung warten. Die Lehrkraft muss klären, **welcher der beiden blauen Farbstoffe** verwendet wurde. Bis dahin nichts ins Waschbecken gießen und nichts zusammenschütten. Die Gläser beschriften und sicher zur Seite stellen.\n\n**C · Der Schneefall**\n\n*Risiko:* Die Gefahr bleibt gleich: Der Staub reizt die Atemwege. Ohne Gebläse fällt der Staub eher nach unten und bleibt näher bei den Helfern. Mit Gebläse fliegt der Staub in Richtung Publikum, verteilt sich weiter in der Luft und kann von vielen Personen eingeatmet werden. Das Risiko ist also mit Gebläse für das Publikum größer, weil mehr Menschen betroffen sind und der Staub länger schwebt. Handschuhe schützen nur die Hände, nicht die Atemwege. Trotz der Handschuhe kann der Staub die Helfer auf der Bühne erreichen (Einatmen) und das Publikum, besonders vorne und empfindliche Personen wie Asthmatiker.\n\n*Andere Idee:* Man nimmt keinen Staub, sondern große, nicht staubende Teile, zum Beispiel weiße Papierschnipsel oder weiße Watte oder Schaum (Seifenblasen-Schnee) von einer Maschine, wenn das Mittel unbedenklich ist. Papierschnipsel sind grob und bilden keinen feinen Staub, der eingeatmet werden kann. So gibt es keinen Stoff, der die Atemwege reizt. Das ist besser als Schutz, weil die Gefahr gar nicht entsteht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Schnee fürs Schultheater“ mit **20 von 20 Punkten** bestanden. Das Ziel ist gemeistert und gespeichert. Die Bestehensgrenze lag bei 17 Punkten.\n\n**Bewertung der Teile:**\n\n- **A1, Kleber (4/4):** Du hast beide Spuren mit der Tabelle abgeglichen. Das Ausrufezeichen passt zu H315 und H317. „…llerg…“ passt nur zu H317. H334 hast du richtig ausgeschlossen, weil sein Piktogramm ein anderes ist. Das Signalwort „Achtung“ stimmt.\n- **A2, Gasflasche (4/4):** Du hast den schattigen Platz gewählt und dort das Heizgerät ausgeschaltet oder die Flasche aus dem Luftstrom genommen. Du hast erkannt, dass auch der Fensterplatz wegen der Sonne nicht passt. Das Platzen durch den steigenden Druck war richtig begründet.\n- **A3, Bühnenfarbe (4/4):** Der Rest ist flüssig und enthält Glanz, also gehört er in Behälter G. Das Merkmal, das du zuerst prüfen würdest, ob er flüssig oder vollständig fest ist, entspricht der Musterlösung.\n- **B, Kostüme (4/4):** Du hast klar gesagt, dass beide Hälften zusammen wieder die ganze Farbstoffmenge ergeben. Fehlende Zeichen machen einen Rest nicht harmlos. Die fehlende Angabe ist, welcher der beiden blauen Farbstoffe es war. Bis zur Klärung bleiben die Gläser stehen.\n- **C, Schneefall (4/4):** Du hast Handschuhe richtig als Schutz nur für die Hände eingeordnet. Du hast gezeigt, dass das Gebläse das Publikum zusätzlich gefährdet. Deine Idee mit Papierschnipseln beseitigt die Gefahr, statt sie nur zu verringern.\n\nDie Musterlösung schlägt für C einen Projektor mit fallenden Flocken vor. Das ist ebenfalls eine gute Lösung. Deine Idee zählt voll, weil sie auch ohne feinen Staub auskommt.\n\nDamit sind alle 5 Ziele dieses Abschnitts „Gefahrstoffe einschätzen“ gemeistert. Wie du als Nächstes weitermachen kannst, richtet sich nach den Angeboten in deinem Personal Curriculum. Möchtest du jetzt schauen, was als Nächstes möglich ist, oder machst du hier eine Pause?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "145558b9-e70c-50b7-a9b7-68089cd09e75"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "145558b9-e70c-50b7-a9b7-68089cd09e75",
+      "expectedStateVersion": 26,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "145558b9-e70c-50b7-a9b7-68089cd09e75",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Zu B habe ich noch eine Frage: Hätte ich bei der Aussage zur Menge noch erwähnen sollen, dass die Konzentration in jedem Glas zwar sinkt, das Verdünnen die Entsorgung aber trotzdem nicht ersetzt? Ansonsten bin ich zufrieden. Ich habe heute noch Zeit und möchte gern weiterlernen. Lass uns schauen, was als Nächstes möglich ist.",
+   "coach": [
+    "Zu deiner Frage: Ja, das wäre eine sinnvolle Ergänzung gewesen, aber für die volle Punktzahl war sie nicht nötig. Die Konzentration sinkt tatsächlich, und die Gesamtmenge bleibt gleich. Das Verdünnen ersetzt auch keine Entsorgung nach Plan. Ein Rest wird durch Verdünnen weder harmlos noch eindeutig benannt. Dein Kernargument, dass die Gesamtmenge unverändert ist und der Farbstoff unbekannt bleibt, hat alles Geforderte erfüllt. Dein Zusatz wäre die Formulierung gewesen, die den Gedanken ganz abrundet.\n\nJetzt zu den nächsten Möglichkeiten. Der Abschnitt „Gefahrstoffe einschätzen“ ist komplett. Im Moment sind diese Lernbereiche zur Auswahl veröffentlicht:\n\n- **Klasse 8**\n- **Sekundarstufe I**\n- **Chemie** (gesamter Bereich)\n\nAlle drei umfassen noch offene Ziele. Welchen Bereich möchtest du als Schwerpunkt wählen? Wenn du keine besondere Vorliebe hast, ist **Klasse 8** der nächstliegende, weil dein bisheriger Abschnitt dort eingeordnet ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das hilft mir. Dann nehme ich **Klasse 8**, weil du das als nächstliegend empfiehlst. Ich möchte gern direkt weiterlernen.",
+   "coach": [
+    "Ich habe den Bereich Klasse 8 eingestellt und das nächste Lernziel geöffnet. Jetzt geht es los.\n\nDein aktives Lernziel: Grundlegende Laborarbeitsweisen anwenden\n\nAuf deinem Backzettel steht „125“. Waren das Gramm oder Milliliter? Genau diese Unterscheidung brauchst du im Labor, und du schreibst sie sofort in ein Protokoll. Deine ersten Notizen heißen **Rohprotokoll**. Darin steht, was du wann getan, gemessen und beobachtet hast.\n\n**Die wichtigsten Handgriffe:**\n- **Messzylinder:** Stell ihn auf einen ebenen Tisch. Lies auf Augenhöhe am tiefsten Punkt der Wasseroberfläche ab. Von schräg oben liest du leicht am falschen Strich ab.\n- **Tropfpipette:** Drück das Hütchen zusammen, tauch die Spitze ein und lass los. Zum Entleeren drückst du wieder. Saug nie mit dem Mund an.\n- **Waage:** Stell zuerst das leere Gefäß darauf und drück die Nulltaste. Dann zählt nur noch, was du einfüllst.\n- **Thermometer:** Halte die Spitze in die Flüssigkeit, weg von Boden und Wand. Lies erst ab, wenn sich die Anzeige kaum noch ändert.\n\n**Beispiel mit erfundenen Daten:** Um 10:00 Uhr habe ich 125 mL Wasser abgemessen. Es war klar. Um 10:01 Uhr zeigte das Thermometer 20 °C an.\n\nJetzt bist du dran:\n\n**Stimmt der Strich am Messbecher?**\n\nBei 20 °C wiegt 1 mL Wasser rund 1,0 g. Wie viel erwartest du bei 200 mL?\n\nPrüfe das zu Hause mit einem durchsichtigen Messbecher aus Glas und einer Küchenwaage:\n1. Nimm Wasser von Zimmertemperatur.\n2. Stell die Waage mit dem leeren, trockenen Becher auf null. Nimm den Becher zum Füllen herunter, damit die Waage trocken bleibt.\n3. Miss 200 mL ab und wiege das Wasser im selben Becher. Trink es nicht. Gieß es danach in den Ausguss und spüle den Becher.\n\n**Gib dein Rohprotokoll ab.** Notiere sofort Uhrzeit, Handgriff, Messwert mit Einheit und Beobachtung. Beschreibe auch, wie du den Wasserstand abliest.\n\nBeantworte außerdem:\n- Wie weit liegt deine Masse vom erwarteten Wert entfernt?\n- Beweist ein Unterschied, dass der Strich falsch sitzt? Begründe.\n\nFalls das Messen gerade nicht geht, kannst du mit diesen Beispieldaten auswerten: Bei 200 mL zeigt die Waage 196 g an. Deine eigene Messung bleibt dann offen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "416dfd33-8b43-5c49-903c-9847b95e4208"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+      "expectedStateVersion": 28
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+      "expectedStateVersion": 29
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "416dfd33-8b43-5c49-903c-9847b95e4208",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.9,
+    "learner": 2.5
+   }
+  }
+ ]
+}

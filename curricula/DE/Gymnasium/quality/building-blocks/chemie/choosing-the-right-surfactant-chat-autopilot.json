@@ -1,0 +1,806 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "39d4d8e1-4bb0-52ca-8943-dca3be565019",
+ "label": "choosing-the-right-surfactant",
+ "title": "Das passende Tensid wählen",
+ "taskId": "3071fa2e-7023-56a8-9742-88148aed2f44",
+ "contentSha256": "sha256:e2bab978a3e89dd3cf34ebac1653a6870655291cd36515e1f6c818ed1dadfac8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 8 the backend offered bf6c39f0-1e44-53b2-8ff6-025f2e36e125 with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:69a5ea9a15d8337f6a8f4e6461bc1b0ad286a02592649d68a98fc894bc293cab"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0be02798",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "choosing-the-right-surfactant"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-0be02798/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:01ed2f7fc707a9ecec08c8964a86ff50383546a785b1a5748a58f3a1a1cb43ca",
+   "sha256": "sha256:63fc4d879194b9c26cb0810f695482f45de38b41fd4e619ed1ab2789012934aa",
+   "bytes": 41855,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e874ee60-4569-5830-81bf-11f86f0c63ac",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e874ee60-4569-5830-81bf-11f86f0c63ac",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3071fa2e-7023-56a8-9742-88148aed2f44",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f4a5aff9ebec28a0d1c547b5c9bd6893bf8d3884f0c10d4f49b0aae2a1dc74ab",
+    "rubricRevision": "sha256:0e28c847c921c06b09e619ce7e40924124243435f4ca5c34149fc2693bdf74ff",
+    "fingerprint": "sha256:c4f046a3e7549629a422d90917efa9f5dab6ba7f438e0887c8ca21bbd121c576",
+    "passedAt": "2026-12-24T19:55:45.378824Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.975,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f4a5aff9ebec28a0d1c547b5c9bd6893bf8d3884f0c10d4f49b0aae2a1dc74ab",
+    "rubricRevision": "sha256:0e28c847c921c06b09e619ce7e40924124243435f4ca5c34149fc2693bdf74ff",
+    "fingerprint": "sha256:c4f046a3e7549629a422d90917efa9f5dab6ba7f438e0887c8ca21bbd121c576",
+    "passedAt": "2026-12-24T19:55:45.378824Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+   "toTitle": "Campingseife in hartem Wasser",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e874ee60-4569-5830-81bf-11f86f0c63ac",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "3071fa2e-7023-56a8-9742-88148aed2f44",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:53:41.235Z",
+   "endedAt": "2026-12-24T19:54:18.069Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:54:19.955Z",
+   "endedAt": "2026-12-24T19:56:38.558Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e874ee60-4569-5830-81bf-11f86f0c63ac": "Seifen und moderne Tenside vergleichen",
+  "0773a104-aaeb-5e96-a615-2a2bec3eb096": "Tensidstrukturen optimieren",
+  "3071fa2e-7023-56a8-9742-88148aed2f44": "Die Filter der Dunstabzugshaube",
+  "bf6c39f0-1e44-53b2-8ff6-025f2e36e125": "Campingseife in hartem Wasser",
+  "6765f741-42a6-55c5-a218-81b883b1f5ae": "Seifen herstellen"
+ },
+ "cost": {
+  "coachUsd": 0.7312,
+  "learnerUsd": 0.1827,
+  "totalUsd": 0.9139
+ },
+ "startedAt": "2026-12-24T19:53:41.235Z",
+ "finishedAt": "2026-12-24T19:56:38.558Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Seifen und moderne Tenside vergleichen\n\nDu hast den Lernstand schon weit gebracht, denn die Voraussetzung „Waschvorgänge beeinflussen“ ist erledigt. Wenn du an diesem Ziel schon einmal gearbeitet hast, sag mir kurz, was du dabei gelöst hast. Ich sehe frühere Gespräche nicht.\n\n**Der Einstieg:** Nach dem Händewaschen bleibt am Waschbecken ein grauer Rand. Mit einem seifenfreien Waschgel passiert das kaum. Wieso kann das Gel überhaupt waschen, wenn es keine Seife enthält?\n\nBeide Mittel haben den gleichen Grundaufbau. Eine unpolare Kette lagert sich an Fett an, und ein Kopf zieht Wasser an.\n- **Seife** ist ein Salz einer Fettsäure. Ihr Kopf ist die Carboxylatgruppe, zum Beispiel im Anion \\(\\mathrm{C_{15}H_{31}{-}COO^-}\\).\n- **Alkylethersulfat** steckt oft im Gel: \\(\\mathrm{R{-}O{-}(CH_2{-}CH_2{-}O)_2{-}SO_3^-}\\). Sein Kopf ist die Sulfatgruppe, dazu kommen Ethersauerstoffe. Beide Tenside sind anionisch.\n- **In hartem Wasser** bildet Seife mit Ca²⁺ schwer lösliche Kalkseife, den grauen Belag. Das Alkylethersulfat bleibt eher gelöst, auch weil Wasser an den Ethersauerstoffen Wasserstoffbrücken bildet.\n- **Abbau:** Seife ist aus nachwachsenden Ölen herstellbar und gut abbaubar. Trotzdem sind moderne Tenside nicht automatisch schlechter abbaubar, denn auch für sie gelten in der EU Abbauanforderungen.\n\n**Aufgabe „Flocken in der Saftpresse“:**\nIn einer Obstpresse bleiben saure Saftreste zurück. Für einen erfundenen Test löst man zwei Mittel getrennt in warmem, weichem Wasser. Beide Lösungen sind klar. P enthält \\(\\mathrm{C_{11}H_{23}{-}COO^-}\\), Q enthält \\(\\mathrm{C_{12}H_{25}{-}SO_3^-}\\). Die Ketten sind unverzweigt, die Natrium-Ionen sind weggelassen. Nun gibt man zu beiden Lösungen so viel klaren Saft, dass sie deutlich sauer werden. Bei Raumtemperatur sieht man in einer Probe Flocken. Ohne Saft bleiben beide Proben auch beim Abkühlen klar.\n\nEine Seifenlösung ist meist alkalisch, oft mit pH 9 bis 10. Sinkt der pH-Wert weit genug, nimmt der Carboxylatkopf ein Proton von einem Oxonium-Ion auf. Der Kopf von Q heißt Sulfonatgruppe und bleibt im Saft geladen.\n\n1. Welches Mittel enthält Seife? Vergleiche die Köpfe und zähle jeweils alle Kohlenstoffatome.\n2. Erkläre, bei welchem Mittel du im sauren Wasser Flocken erwartest. Gib die Formel des Stoffs in den Flocken an.\n3. Für P spricht, dass es aus Pflanzenöl hergestellt wurde. Für die Presse sollen vor allem Beläge vermieden werden. Welches Mittel wählst du?\n4. Würde ein Enthärter, der nur Calcium- und Magnesium-Ionen bindet, die Wahl ändern?\n\nSchreib gern, was du selbst herausbekommst. Wenn du irgendwo unsicher bist, erkläre ich dir die Stelle."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e874ee60-4569-5830-81bf-11f86f0c63ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0773a104-aaeb-5e96-a615-2a2bec3eb096"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e874ee60-4569-5830-81bf-11f86f0c63ac",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e874ee60-4569-5830-81bf-11f86f0c63ac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welches Mittel ist Seife?**\nP ist die Seife: Der Kopf –COO⁻ ist eine Carboxylatgruppe, also das Anion einer Fettsäure. Bei P zähle ich 11 C in der Kette (C₁₁H₂₃) plus 1 C im Kopf, also 12 C. Es ist das Anion der Laurinsäure. Q hat den Kopf –SO₃⁻ (Sulfonat) und 12 C in der Kette (C₁₂H₂₅), also ebenfalls 12 C. Beide haben gleich viele C-Atome, nur der Kopf unterscheidet sich.\n\n**2. Flocken im sauren Wasser**\nIch erwarte die Flocken bei P. Der Saft liefert H₃O⁺, und der Carboxylatkopf nimmt ein Proton auf:\nC₁₁H₂₃–COO⁻ + H₃O⁺ → C₁₁H₂₃–COOH + H₂O\nDie Flocken bestehen also aus Laurinsäure, C₁₁H₂₃–COOH (Dodecansäure). Sie ist ungeladen und hat nur eine schwach polare Kopfgruppe bei langer unpolarer Kette. Deshalb ist sie in Wasser schlecht löslich und fällt aus. Q bleibt klar, denn die Sulfonatgruppe ist der Rest einer starken Säure und bleibt auch im sauren Saft deprotoniert und geladen. Weil weiches Wasser verwendet wurde, ist Kalkseife hier nicht die Erklärung, sondern die Protonierung.\n\n**3. Auswahl für die Presse**\nIch wähle Q. In der Presse bleiben saure Reste, und dort würde P als Fettsäure ausflocken und selbst einen Belag bilden. Dass P aus Pflanzenöl stammt, spricht für P, aber das Ziel ist hier, Beläge zu vermeiden. Q bleibt gelöst und wirkt auch im Sauren.\n\n**4. Ändert ein Enthärter die Wahl?**\nNein, ich bleibe bei Q. Ein Enthärter bindet nur Ca²⁺ und Mg²⁺ und verhindert damit Kalkseife. Die Flocken in der Aufgabe entstehen aber schon in weichem Wasser durch die Protonierung, also durch den niedrigen pH-Wert. Dagegen hilft ein Enthärter nicht. Er würde P im sauren Saft also nicht retten.\n\nStimmt das so? Bei Aufgabe 2 bin ich nicht ganz sicher, ob ich bei der Löslichkeit der Laurinsäure etwas Wichtiges übersehe.",
+   "coach": [
+    "Ja, das stimmt so. Mit deiner Unsicherheit bei Aufgabe 2 liegst du nicht falsch, denn du hast nichts Wichtiges übersehen.\n\n- **Köpfe und Kohlenstoffatome:** Du hast P richtig als Seife erkannt, und beide Mittel haben 12 C-Atome.\n- **Flocken:** Du hast die Protonierung von C₁₁H₂₃–COO⁻ zu C₁₁H₂₃–COOH formuliert. Du hast die Flocken mit der fehlenden Ladung und der langen unpolaren Kette begründet. Dazu hast du erkannt, dass Q mit seinem Sulfonatkopf geladen bleibt.\n- **Wahl und Enthärter:** Du hast Belagsvermeidung gegen den Rohstoffvorteil abgewogen und dich für Q entschieden. Du hast auch sauber getrennt, dass der Enthärter nur Kalkseife verhindert und nicht die Protonierung im weichen Wasser.\n\nDieses Lernziel „Seifen und moderne Tenside vergleichen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas nächste Thema wäre „Tensidstrukturen optimieren“. Dort wählst du Tensidstrukturen für vorgegebene Waschbedingungen aus und begründest die Wahl. Passt es für dich weiterzumachen, oder möchtest du vorher noch etwas zu Seifen und Tensiden fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e874ee60-4569-5830-81bf-11f86f0c63ac",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e874ee60-4569-5830-81bf-11f86f0c63ac",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Das Lernziel „Seifen und moderne Tenside vergleichen“ ist gemeistert. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Tensidstrukturen optimieren**\n\nDieses Ziel baut auf „Zusammensetzung moderner Waschmittel“ auf. Dort hast du schon Nachweise. Jetzt geht es darum, Tenside für gegebene Waschbedingungen zu vergleichen und die Struktur begründet zu wählen.\n\n**Kurzer Einstieg:** Bei einem Natriumalkylsulfat mit längerer Kette haftet mehr Fett an der Kette. Trotzdem ist die kürzere Kette bei niedriger Temperatur oft die bessere Wahl. Prüfe zuerst, was unter den Waschbedingungen überhaupt in Frage kommt. Vergleiche erst danach die Fettentfernung.\n\n**Aufgabe: Ein Waschgang für die Handtücher?**\n\nEin Hotel wäscht Handtücher in weichem Wasser bei 40 °C. Zwei Natriumalkylsulfate stehen zur Wahl. Beim Salz mit 14 Kohlenstoffatomen in der Kette reicht die Löslichkeit für Micellen ab rund 30 °C. Beim Salz mit 18 Kohlenstoffatomen reicht sie ab rund 56 °C. Die Dosis reicht jeweils, wenn sich alles löst.\n\n1. Welches Salz eignet sich, wenn sich beim Waschen Micellen bilden sollen? Begründe den Unterschied mit dem Bau der Ionen.\n2. Was könntest du bei 60 °C allein aus diesen Angaben über Micellenbildung und Fettentfernung sagen?\n3. Damit die Handtücher weich werden, soll gleich ein kationisches Tensid mit in die Wäsche. Sein positiv geladener Kopf haftet an negativen Stellen der Fasern. Mit den beiden Alkylsulfaten bildet es schwer lösliche Salze. Wie änderst du den Ablauf, damit beide Tenside ihre Aufgabe erfüllen? Begründe mit den Ladungen.\n\nProbier es gern zuerst selbst. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir den Punkt, und wir gehen ihn gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:** Ich nehme das Salz mit 14 C-Atomen.\nBei 40 °C liegt es über seiner Grenze von 30 °C und löst sich, also können sich Micellen bilden. Das C18-Salz braucht rund 56 °C. Bei 40 °C löst es sich nicht ausreichend, also entstehen keine Micellen.\n\nZum Bau der Ionen: Beide haben einen negativ geladenen, hydrophilen Sulfatkopf und einen unpolaren, hydrophoben Alkylrest. Beim C18-Ion ist der unpolare Rest länger. Dadurch wirken stärkere van-der-Waals-Kräfte zwischen den Ketten, und der Feststoff ist schwerer aufzulösen. Der Sulfatkopf kann den langen Rest mit Wasser schlechter ausgleichen. Deshalb braucht man mehr Energie, also eine höhere Temperatur.\n\n**Teil 2:** Bei 60 °C liegen beide Temperaturen über ihren Grenzen (30 °C und 56 °C). Beide Salze lösen sich, und beide können Micellen bilden.\nZur Fettentfernung sagen die Angaben nichts Sicheres. Sie nennen nur die Löslichkeit. Ich vermute, dass das C18-Salz mit dem längeren Rest mehr Fett bindet. Das ist aus den Angaben aber nicht belegt, und einen Vergleich müsste man erst messen.\n\n**Teil 3:** Ich gebe die beiden Tenside nicht gleichzeitig, sondern nacheinander:\n1. Im Hauptwaschgang wasche ich nur mit dem Alkylsulfat (C14, bei 40 °C).\n2. Dann spüle ich gründlich, damit Schmutz und Tensidreste mit dem Wasser weggehen.\n3. Das kationische Tensid gebe ich erst im letzten Spülgang zu.\n\nZur Begründung mit den Ladungen: Der Sulfatkopf ist negativ, der Kopf des kationischen Tensids ist positiv. Im selben Bad ziehen sie sich an und fallen als schwer lösliches Salz aus. Dann fehlen beide Tenside, es gibt keine Micellen für die Reinigung und keine Tensidschicht auf den Fasern für die Weichheit. Die Fasern sind an der Oberfläche negativ. Das Anion wird dort eher abgestoßen. Erst im Spülgang, wenn das Anion weg ist, kann der positive Kopf des Kations an den Fasern haften.",
+   "coach": [
+    "Das Lernziel „Tensidstrukturen optimieren“ ist gemeistert und gespeichert. Du hast alle drei Teile selbstständig gelöst.\n\n- **Teil 1:** Die Wahl bei 40 °C war richtig, und du hast sie sauber begründet. Das C14-Salz liegt mit 30 °C unter 40 °C, das C18-Salz mit 56 °C darüber. Beim Bau der Ionen hast du die längere Kette mit den stärkeren van-der-Waals-Kräften im Feststoff verknüpft. Außerdem hast du erkannt, dass der Sulfatkopf den langen Rest schlechter ausgleicht.\n- **Teil 2:** Du hast Micellenbildung und Fettentfernung klar getrennt. Bei 60 °C können beide Salze Micellen bilden. Zur Fettentfernung sagen die Angaben nichts. Deine Vermutung zum C18-Salz hast du richtig als unbelegt gekennzeichnet.\n- **Teil 3:** Dein Ablauf stimmt. Du wäschst zuerst mit dem Anion, spülst, und das Kation kommt erst in den letzten Spülgang. Die Begründung mit den Ladungen war schlüssig. Im selben Bad fallen die entgegengesetzt geladenen Ionen als schwer lösliches Salz aus. Im Spülgang haftet der positive Kopf an den negativen Fasern.\n\nAls Nächstes steht eine **Prüfung** an: „Die Filter der Dunstabzugshaube“. Sie funktioniert wie eine Klausur. Du bekommst alle Teile auf einmal, arbeitest allein und gibst alles zusammen ab. Während der Bearbeitung gibt es keine Hinweise. Möchtest du damit weitermachen, oder möchtest du noch bei Fragen zum eben Gelernten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0773a104-aaeb-5e96-a615-2a2bec3eb096",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3071fa2e-7023-56a8-9742-88148aed2f44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3071fa2e-7023-56a8-9742-88148aed2f44",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung. Du kannst maximal **12 Punkte** erreichen. Arbeite alles allein durch und gib am Ende **einmal** alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren. Die Antworten kannst du schriftlich oder gesprochen geben.\n\n---\n\n**Die Filter der Dunstabzugshaube**\n\nEine Großküche lässt die waschbaren Filtermatten ihrer Dunstabzugshauben reinigen. Auf den dunklen Matten sieht man danach einen hellen Belag. Die folgenden Tests sind erfunden.\n\n**A · Auf der Suche nach einem Ersatz**\n\nIm alten Waschmittel steckt das Kaliumsalz mit dem Ion C₁₇H₃₃‑COO⁻. Zur Wahl stehen jetzt Tenside mit dem Bau R‑O‑(CH₂‑CH₂‑O)ₙ‑H. Die Klammer steht für eine Gruppe, die sich n Mal wiederholt. Bei den neuen Tensiden sind alle Reste R unverzweigte Kohlenwasserstoffketten mit lauter Einfachbindungen.\n\nIm warmen, weichen Wasser lösen sich alle Proben. In jede Probe kommt gleich viel vom selben Enthärter. Dann erhöht man die Wasserhärte schrittweise mit Calcium-Ionen. Bei geringer Härte bleiben alle Proben klar. Bei großer Härte bildet nur das alte Mittel Flocken.\n\n1. Erkläre anhand der beiden Köpfe und der begrenzten Menge an Enthärter, warum der Belag erst dann auftreten könnte. Welche Art von Tensid erkennst du im alten Mittel an der Kombination aus Kette und Kopf? Ordne beide Typen nach der Ladung ihres Kopfes ein.\n\n2. Bei zwei weiteren Proben der neuen Tensidreihe ist die Beschriftung verwischt. Jedes Molekül enthält insgesamt 29 Kohlenstoffatome. Bei einer Probe ist n = 6, bei der anderen n = 8. Man gibt gleiche Massen in gleiche Mengen desselben kalten Wassers und rührt, bis sich nichts mehr ändert. Nur Probe X löst sich vollständig. Welche Struktur erwartest du für X? Leite aus der Gesamtzahl und dem Verhalten beider Molekülteile die wahrscheinlichere Zuordnung ab. Wie viele Kohlenstoffatome gehören jeweils zum Rest?\n\n3. Der Betrieb prüft drei weitere Mittel derselben Reihe. Bei diesen drei ist der Kopf gleich, nur die Länge der Kette ist verschieden. Alle drei lösen sich bei beiden Temperaturen im harten Waschwasser vollständig. Die Tabelle zeigt Modellwerte bei gleicher Dosis und gleicher Fettmenge zu Beginn.\n\n| Kohlenstoffatome im Rest | Schaum bei 28 °C | Fett entfernt bei 28 °C | Schaum bei 48 °C | Fett entfernt bei 48 °C |\n| --- | --- | --- | --- | --- |\n| 8 | 6 mm | 78 % | 3 mm | 86 % |\n| 10 | 13 mm | 87 % | 7 mm | 92 % |\n| 13 | 19 mm | 91 % | 12 mm | 97 % |\n\nDie Maschine verträgt höchstens 15 mm Schaum. Für beide Programme soll der Betrieb dasselbe Mittel kaufen. Es soll in jedem Programm möglichst viel Fett entfernen, ohne je die Schaumgrenze zu überschreiten.\n   - Begründe deine Strukturwahl mit den Daten und den Kräften zwischen Kette und Fett.\n   - Wie viel mehr Fett könnte ein eigenes Mittel fürs warme Programm entfernen? Gib den Unterschied in Prozentpunkten an, also die Differenz der Prozentwerte.\n\n**B · Ein Argument beim Einkauf**\n\nEin anderes Angebot betrifft zwei Mittel für Bodenwischtücher. Bei gleicher Temperatur erreichen beide die geforderte Sauberkeit.\n- Im weichen Wasser braucht man pro Waschgang 34 g Seife aus Pflanzenöl oder 39 g eines Tensids aus Erdöl.\n- Im harten Wasser sind es 58 g Seife oder 41 g des anderen Tensids.\n- Beide sind biologisch abbaubar.\n\nIm erfundenen Einkaufsprotokoll steht: „Pflanzenöl wächst nach. Deshalb ist die Seife für jeden Standort die umweltfreundlichere Wahl.“\n\n4. Prüfe das Argument.\n5. Wie fällt die Wahl für beide Standorte aus, wenn die eingesetzte Masse Vorrang vor der Herkunft hat?\n6. Worin liegt der Vorteil der Seife, und welche Angabe fehlt für ein umfassendes Umwelturteil?\n\n---\n\nWenn du an einer Stelle nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen. Schick mir deine Antworten, sobald du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3071fa2e-7023-56a8-9742-88148aed2f44",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nDie Probe mit dem alten Mittel bleibt zuerst klar, weil der Enthärter die Calcium-Ionen bindet. Seine Menge ist aber begrenzt. Bei geringer Härte reicht er für alle Ca²⁺-Ionen. Bei großer Härte ist er aufgebraucht, und die übrigen Ca²⁺-Ionen treffen auf die Seifen-Anionen. Zwei Anionen R‑COO⁻ und ein Ca²⁺ bilden dann schwer lösliches Calciumsalz (Kalkseife). Das sind die Flocken und der helle Belag.\n\nDas alte Mittel hat eine lange unpolare Kette (C₁₇H₃₃, eine C=C-Doppelbindung) und einen negativ geladenen Carboxylatkopf. Es ist also eine Seife und ein **anionisches Tensid**.\n\nDie neuen Tenside haben einen Kopf aus der Ethergruppe und den (CH₂‑CH₂‑O)ₙ‑Einheiten mit der OH-Gruppe. Dieser Kopf ist hydrophil, aber ungeladen. Es sind **nichtionische Tenside**. Ohne Ladung können sie mit Ca²⁺ kein schwer lösliches Salz bilden, und deshalb bleiben die Proben klar.\n\nNach der Ladung des Kopfes geordnet gilt: alte Seife negativ (anionisch), neue Tenside ungeladen (nichtionisch). Ein kationisches Tensid wäre positiv, kommt hier aber nicht vor.\n\n**Teil 2**\n\nJede Einheit (CH₂‑CH₂‑O) enthält 2 C-Atome.\n- n = 6: 6 · 2 = 12 C im Kopf, also 29 − 12 = 17 C im Rest.\n- n = 8: 8 · 2 = 16 C im Kopf, also 29 − 16 = 13 C im Rest.\n\nDer Kopf ist hydrophil und macht lösliche Moleküle. Der Rest ist hydrophob und macht sie schlechter löslich. Das Molekül mit dem längeren hydrophilen Teil und dem kürzeren Rest löst sich in kaltem Wasser besser.\n\nProbe X ist daher wahrscheinlich die mit **n = 8 und einem Rest aus 13 C-Atomen** (unverzweigt, gesättigt, C₁₃H₂₇). Die andere Probe hat n = 6 und 17 C im Rest. Ihr großer hydrophober Teil wird vom kleineren Kopf schlechter ausgeglichen, und sie löst sich nicht vollständig.\n\n**Teil 3**\n\nZuerst prüfe ich die Schaumgrenze von höchstens 15 mm bei beiden Temperaturen:\n- C8: 6 mm und 3 mm, passt.\n- C10: 13 mm und 7 mm, passt.\n- C13: 19 mm bei 28 °C, das überschreitet die Grenze. C13 scheidet für ein gemeinsames Mittel aus.\n\nVon C8 und C10 entfernt C10 in beiden Programmen mehr Fett (87 % gegenüber 78 % und 92 % gegenüber 86 %).\n\n**Strukturwahl: das Tensid mit 10 C-Atomen im Rest.**\n\nBegründung: Fett ist unpolar. Zwischen der unpolaren Kette und dem Fett wirken van-der-Waals-Kräfte (London-Kräfte). Eine längere Kette hat mehr Kontaktfläche, bindet das Fett stärker und entfernt deshalb mehr davon. Eine längere Kette stabilisiert aber auch den Schaum, daher setzt die Schaumgrenze die obere Schranke. Bei 48 °C ist weniger Schaum vorhanden, und mehr Fett wird entfernt. Das passt zum Fett, das bei höherer Temperatur weicher und beweglicher ist.\n\n**Zusatzfrage:** Beim warmen Programm allein wäre C13 erlaubt (12 mm ≤ 15 mm) und entfernt 97 % Fett. Mit C10 sind es 92 %.\n97 % − 92 % = **5 Prozentpunkte mehr**.\n\n**Teil 4**\n\nDas Argument ist nur teilweise stichhaltig. „Pflanzenöl wächst nach“ ist ein Pluspunkt für die Rohstoffherkunft. Der Schluss „für jeden Standort“ stimmt nicht. Im harten Wasser fällt die Seife mit Ca²⁺ als Kalkseife aus, deshalb sind 58 g nötig statt 34 g. Das Erdöltensid braucht dort nur 41 g, weil es nicht ausfällt. Die Herkunft allein reicht für das Urteil nicht, und die Härte des Wassers am Standort ändert das Ergebnis.\n\n**Teil 5**\n\nBei Vorrang der eingesetzten Masse:\n- Weiches Wasser: 34 g Seife gegenüber 39 g, also **Seife** (5 g weniger).\n- Hartes Wasser: 41 g Erdöltensid gegenüber 58 g Seife, also **das Erdöltensid** (17 g weniger).\n\n**Teil 6**\n\nDer Vorteil der Seife liegt in ihrem nachwachsenden Rohstoff. Im weichen Wasser kommt sie außerdem mit weniger Masse aus als das andere Tensid.\n\nFür ein umfassendes Umwelturteil fehlt die Gesamtbilanz beider Produkte (Ökobilanz). Dazu gehören der Energie- und Flächenbedarf für Anbau, Herstellung und Transport sowie Wasser- und Düngemitteleinsatz. Ohne diese Angaben lässt sich nicht sagen, welches Mittel insgesamt weniger Umwelt belastet. Beide sind zwar biologisch abbaubar, aber das ist nur ein Teil des Bildes.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 12 von 12 Punkten.** Das Lernziel „Die Filter der Dunstabzugshaube“ ist gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Belag und Tensidtyp (3 von 3):** Du hast erklärt, dass der Enthärter bei großer Härte aufgebraucht ist. Dann bildet der Carboxylatkopf mit Ca²⁺ die schwer lösliche Kalkseife. Die alte Seife hast du als anionisch eingeordnet, die neuen Tenside als nichtionisch. Der ungeladene Kopf kann kein solches Salz bilden.\n- **A2, Rückwärtsfrage (3 von 3):** Du hast die Reste richtig berechnet: 17 C bei n = 6 und 13 C bei n = 8. Für Probe X hast du n = 8 gewählt, weil der hydrophile Teil größer und der Rest kürzer ist. In der Musterlösung steht zusätzlich, dass dieser Kopf mehr Sauerstoffatome für Wasserstoffbrücken mit Wasser hat. Dein Gedanke geht in dieselbe Richtung. Mit diesem Stichwort wird die Begründung noch präziser.\n- **A3, Strukturwahl (3 von 3):** C13 scheidet bei 28 °C mit 19 mm aus. Von C8 und C10 entfernt C10 in beiden Programmen mehr Fett. Du hast die Kettenlänge mit den van-der-Waals-Kräften zum Fett verknüpft und die 5 Prozentpunkte (97 % − 92 %) richtig angegeben.\n- **B, Einkaufsargument (3 von 3):** Du hast gesehen, dass „Seife für jeden Standort“ nicht stimmt. Im weichen Wasser gewinnt die Seife mit 34 g gegenüber 39 g, im harten Wasser das Erdöltensid mit 41 g gegenüber 58 g. Als fehlende Angabe hast du die Gesamtbilanz genannt, etwa den Energiebedarf.\n\nDamit sind in deinem aktuellen Lernkontext alle drei Ziele gemeistert. Im Moment ist kein weiteres Ziel zum Start freigegeben. Weitere Ziele und Pläne richtest du auf skillpilot.com im Cockpit ein. Möchtest du noch Fragen zur Prüfung oder zur Musterlösung besprechen, oder machen wir hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3071fa2e-7023-56a8-9742-88148aed2f44",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3071fa2e-7023-56a8-9742-88148aed2f44",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3071fa2e-7023-56a8-9742-88148aed2f44",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 24.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage hätte ich noch: Bei A2 hast du das Stichwort Wasserstoffbrücken ergänzt. Heißt das, dass beim Kopf mit n = 8 jede Ethergruppe Wasserstoffbrücken zum Wasser bilden kann und die OH-Gruppe am Ende zusätzlich? Dann wäre mir die Begründung klar.\n\nDanach möchte ich heute gern noch weiterlernen, ich habe noch Zeit. Gibt es ein nächstes Thema, mit dem wir anfangen können?",
+   "coach": [
+    "**Zu deiner Frage:** Ja, das stimmt, mit einer Ergänzung.\n\n- **Ethersauerstoffe:** Sie haben freie Elektronenpaare. Wassermoleküle können also ihre H‑Atome an sie binden. Der Sauerstoff ist hier nur **Akzeptor**, weil am Ether‑O kein H sitzt, das er abgeben könnte.\n- **Endständige OH‑Gruppe:** Sie kann beides, **Donor** und **Akzeptor**. Sie bindet also zusätzlich.\n- **Zählung:** Bei n = 8 sitzen im Kopf 8 Ethersauerstoffe aus den Wiederholungseinheiten. Dazu kommt der Sauerstoff der Verknüpfung R‑O‑, das sind 9 Ether‑O. Die OH‑Gruppe kommt oben drauf. Bei n = 6 sind es nur 7 Ether‑O plus OH.\n\nMehr Stellen für Wasserstoffbrücken bedeuten einen stärker hydrophilen Kopf. Zugleich ist der Rest bei n = 8 mit 13 C kürzer als bei n = 6 mit 17 C. Beides spricht für die bessere Löslichkeit von X. Damit ist deine Begründung vollständig.\n\n**Weiterlernen:** Gerade ist kein Ziel automatisch vorgeschlagen. Dein Lernplan ist ausgeschaltet, und es steht kein einzelnes Ziel zum direkten Start bereit. Ich kann den Fokus auf einen der Lernbereiche legen, die für dich veröffentlicht sind:\n\n1. **Seifen und Waschmittel**: der Bereich, in dem du gerade gearbeitet hast. Dort liegen viele weitere Aufgaben, zum Beispiel zu Campingseife in hartem Wasser, Tensiden mit CMC und Schaum oder zur Seifenherstellung.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (die gesamte Fachwurzel)\n\nIch würde dir **Seifen und Waschmittel** empfehlen, weil es thematisch direkt an das Heutige anschließt. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das macht die Begründung für mich klar: Die Ether-O sind nur Akzeptoren, die OH-Gruppe ist Donor und Akzeptor, und bei n = 8 gibt es mehr Stellen für Wasserstoffbrücken.\n\nIch nehme den Bereich, den du empfiehlst: **Seifen und Waschmittel**. Dort würde ich gern weiterlernen, am liebsten mit einer der Aufgaben, die du genannt hast, zum Beispiel Campingseife in hartem Wasser.",
+   "coach": [
+    "Dein aktives Lernziel: **Campingseife in hartem Wasser**\n\nDas ist eine Prüfung. Sie läuft wie eine Klausur: Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst alles zusammen ab. Vorher kann ich nichts prüfen oder kommentieren und gebe auch keine Hinweise. Du kannst maximal **40 Punkte (BE)** erreichen.\n\n---\n\n**Kontext:** Ein Trekking-Team testet eine biologisch abbaubare Seife für Touren in Regionen mit hartem Wasser.\n\n**Material 1 (Beobachtungen):**\n- in weichem Wasser: starke Schaumbildung\n- in hartem Wasser: kaum Schaum, sichtbare Rückstände\n\n**Material 2 (Reaktion mit Wasserhärte):**\n2 C₁₇H₃₅COO⁻ + Ca²⁺ → (C₁₇H₃₅COO)₂Ca\n\n**Material 3 (Mengenangaben):**\nIn einer Probe sind 0,020 mol Stearat-Ionen vorhanden. Das harte Wasser enthält 0,0060 mol Ca²⁺.\n\n**Material 4 (Praxisnotiz):**\nFür Geschirr auf Trekkingtouren ist gute Reinigungswirkung wichtig. Rückstände auf Oberflächen und hoher Seifenverbrauch sind unerwünscht.\n\n**Aufgaben:**\n1. Erklären Sie den Aufbau eines Seifenmoleküls und begründen Sie, wie Micellen Fette von Oberflächen lösen. (8 BE)\n2. Berechnen Sie mit Material 2 und 3, wie viel Stoffmenge an Calciumstearat maximal entstehen kann. (7 BE)\n3. Erklären Sie mithilfe von Material 1 und 2, warum hartes Wasser die Verfügbarkeit aktiver Seifenteilchen vermindert. Unterscheide Schaumbeobachtung von einem direkten Reinigungsnachweis. (7 BE)\n4. Beurteilen Sie mit Material 4, ob für Trekkingtouren in hartem Wasser klassische Seife oder eher ein anderes Tensidsystem sinnvoll ist. (8 BE)\n\n**Zusatzmaterial 5 – kontrollierte synthetische Modellreihe**\n\nDas Modell-Seifenanion ist C₁₇H₃₅–COO⁻: langer unpolarer Kohlenwasserstoffrest, negativ geladener polarer Carboxylatkopf. Na⁺ ist das Gegenion. Alle Ansätze verwenden gleich verschmutzte Modellflächen, gleiche Ölmenge, zehn Minuten gleiche Bewegung, dasselbe Seifengemisch und gleiche Flüssigkeitsmenge. Angegeben ist der unabhängig von Schaum bestimmte entfernte Ölanteil. Die Werte sind von den Autoren erfundene Papierdaten, keine Labor- oder Lernendenmessungen. Konzentration meint die vor dem Kontakt mit dem Schmutz eingesetzte Seifenmasse pro Volumen.\n\n| Ansatz | Temperatur/°C | Seife/(g/L) | Ca²⁺/(mmol/L) | entfernter Ölanteil/% |\n| --- | --- | --- | --- | --- |\n| A | 20 | 0,10 | 0 | 20 |\n| B | 20 | 1,00 | 0 | 65 |\n| C | 40 | 1,00 | 0 | 80 |\n| D | 40 | 1,00 | 0,50 | 45 |\n\n5. Beschreibe die Orientierung der Seifenanionen an einer Wasser-Luft-Grenzfläche und an der Wasser-Öl-Grenzfläche. Erkläre damit Grenzflächenaktivität, Verringerung der Oberflächenspannung und Stabilisierung dispergierter Fetttröpfchen. Grenze die Grenzflächenanordnung von einer Micelle ab. (4 BE)\n6. Vergleiche B mit A, C mit B und D mit C. Erkläre jeweils den isolierten Einfluss von Tensidkonzentration, Temperatur beziehungsweise Wasserhärte auf Dispergiervermögen/Waschwirkung unter Einbezug von Micellen und Kalkseifen. Begründe, warum aus den Daten weder „mehr Seife hilft immer“ noch „mehr Schaum beweist bessere Reinigung“ folgt. (6 BE)\n\nDie Fragen prüfen theoretische Auswertung, keine selbst durchgeführte Seifenherstellung. Eine biologische Abbaubarkeit wird als Anwendungskriterium genannt, aber durch diese Daten nicht nachgewiesen.\n\n---\n\nBearbeite alles allein und schick mir deine Antworten am Stück. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:74779a54-65b4-593b-b502-7c167aefede4"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bf6c39f0-1e44-53b2-8ff6-025f2e36e125"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+      "expectedStateVersion": 12,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6765f741-42a6-55c5-a218-81b883b1f5ae"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "bf6c39f0-1e44-53b2-8ff6-025f2e36e125",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.9,
+    "learner": 2.6
+   }
+  }
+ ]
+}

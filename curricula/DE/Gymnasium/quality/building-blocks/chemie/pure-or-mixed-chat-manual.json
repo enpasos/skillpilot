@@ -1,0 +1,870 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2c120bc6-fec9-5af6-965f-78f25686edc0",
+ "label": "pure-or-mixed",
+ "title": "Rein oder gemischt?",
+ "taskId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+ "contentSha256": "sha256:388b04dea4b5b71f343b16f23bdf6f3cc6e69679bd4c36955f0717694c603f99",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment pure-or-mixed: 2 learner message(s) before the hand-in",
+  "feedback pure-or-mixed: 11.5 of 12 points",
+  "pause Rein oder gemischt?: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All aspects shown; write mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:23eccb4e67f27e894c57de118d60a695b507fd6463d955dd01668d86569548cb"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-fc1dd21e",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "pure-or-mixed"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-fc1dd21e/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:5d1f7b474ca625c9f1aaad459bec4635692a2982726d7f4eeb0d69338f40e43f",
+   "sha256": "sha256:0d760cbbb832e18e8bf672b23576c4e839ae840884243301337d03f7bc9b6895",
+   "bytes": 35143,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 5,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2ab953f1-797d-5565-b3ba-640ea040effd",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2ab953f1-797d-5565-b3ba-640ea040effd",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aa9298bcb9945856cddb5b040a2e049ad407ccc005ae8d1cb083e48dcb845b8f",
+    "rubricRevision": "sha256:355e576f6077023efcb9f574d3a73735fa36fc5f517a88eceebd0889b02d82c8",
+    "fingerprint": "sha256:92c96a5253fb458355f46afe597f8c237900e34316788e8e73d9a37d0d0cde41",
+    "passedAt": "2026-12-24T19:42:06.987016Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 0.986,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:aa9298bcb9945856cddb5b040a2e049ad407ccc005ae8d1cb083e48dcb845b8f",
+    "rubricRevision": "sha256:355e576f6077023efcb9f574d3a73735fa36fc5f517a88eceebd0889b02d82c8",
+    "fingerprint": "sha256:92c96a5253fb458355f46afe597f8c237900e34316788e8e73d9a37d0d0cde41",
+    "passedAt": "2026-12-24T19:42:06.987016Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+   "toTitle": "Aggregatzustände mit dem Teilchenmodell beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2ab953f1-797d-5565-b3ba-640ea040effd",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All aspects shown; write mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:40:46.098Z",
+   "endedAt": "2026-12-24T19:41:35.834Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:41:36.517Z",
+   "endedAt": "2026-12-24T19:43:02.054Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2ab953f1-797d-5565-b3ba-640ea040effd": "Reinstoffe und Gemische unterscheiden",
+  "2cf10199-0637-5a65-ace7-8c2b20353028": "Füllungen für ein Wärmekissen",
+  "988888bb-1f88-55f9-9a44-f3f60469a297": "Aggregatzustände mit dem Teilchenmodell beschreiben",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen"
+ },
+ "cost": {
+  "coachUsd": 0.6806,
+  "learnerUsd": 0.1209,
+  "totalUsd": 0.8015
+ },
+ "startedAt": "2026-12-24T19:40:46.098Z",
+ "finishedAt": "2026-12-24T19:43:02.054Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein aktives Lernziel geladen und das Bild dazu angezeigt. Jetzt starten wir mit dem Thema.\n\n**Dein aktives Lernziel: Reinstoffe und Gemische unterscheiden**\n\nMeerwasser kann so klar aussehen wie reines Wasser. Wie würdest du den Unterschied erkennen, ohne zu kosten?\n\nKurz zur Orientierung:\n- **Reinstoff:** besteht nur aus einem Stoff. Beim Schmelzen oder Sieden bleibt die Temperatur konstant, solange sich nur der Zustand ändert. Reines Wasser siedet bei normalem Luftdruck bei 100 °C.\n- **Homogenes Gemisch:** mehrere Stoffe, gleichmäßig verteilt, ohne erkennbare getrennte Bereiche. Beispiel ist Salzwasser. Es sieht klar aus, ist aber nicht rein.\n- **Heterogenes Gemisch:** man erkennt verschiedene Bereiche, manchmal erst unter dem Mikroskop. Beispiel ist Wasser mit Sand.\n\nEin Beispiel mit Zahlen: 10 g Kochsalz in 100 g Wasser beginnen bei knapp 102 °C zu sieden. Die Temperatur steigt dann weiter, weil das Wasser entweicht und das Salz bleibt. Eine feste Siedetemperatur spricht also für einen Reinstoff, sie beweist es aber nicht, denn auch manche Gemische sieden bei gleichbleibender Temperatur.\n\n**Aufgabe: Drei Proben vom Frühstückstisch**\n\nIn einem Glas ist Milch. Sie sieht gleichmäßig weiß aus. Unter dem Mikroskop erkennt man viele kleine Fetttröpfchen. Im zweiten Glas ist klarer Sirup. Darin sind 65 g Zucker gleichmäßig in 90 g Wasser gelöst. Auf einem Teller liegt ein Stück Butter. Bei gleichbleibendem Luftdruck wird sie beim Erwärmen nach und nach weich und schmilzt über einen ganzen Temperaturbereich.\n\n1. Ordne Milch und Sirup ein. Welche Beobachtung gibt bei der Milch den Ausschlag? Warum reicht beim Sirup ein Blick ins Glas als Begründung nicht aus?\n2. Was spricht beim Schmelzen der Butter gegen einen Reinstoff? Kannst du allein am Schmelzverlauf erkennen, wie die Stoffe in der Butter verteilt sind?\n3. Ein genauerer Blick unter dem Mikroskop zeigt Wassertröpfchen im Fett der Butter. Wie ergänzt du jetzt dein Urteil? Was haben Milch und Butter gemeinsam, und woraus bestehen jeweils die Tröpfchen?\n\nSchreib mir gern deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir das genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ab953f1-797d-5565-b3ba-640ea040effd"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2ab953f1-797d-5565-b3ba-640ea040effd",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ab953f1-797d-5565-b3ba-640ea040effd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2ab953f1-797d-5565-b3ba-640ea040effd",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ab953f1-797d-5565-b3ba-640ea040effd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Milch und Sirup:**\nDie Milch ist ein heterogenes Gemisch. Den Ausschlag gibt, dass man unter dem Mikroskop viele kleine Fetttröpfchen sieht, also getrennte Bereiche. Der Sirup ist ein homogenes Gemisch: Zucker ist gleichmäßig im Wasser gelöst. Ein Blick ins Glas reicht nicht, weil Sirup klar aussieht wie ein Reinstoff. Man sieht nicht, dass zwei Stoffe drin sind. Man weiß es nur, weil die Angabe sagt, dass Zucker in Wasser gelöst ist (65 g Zucker + 90 g Wasser = 155 g Lösung).\n\n**2. Butter:**\nEin Reinstoff hätte beim Schmelzen eine feste Schmelztemperatur. Die Butter wird aber über einen ganzen Temperaturbereich nach und nach weich. Das spricht für ein Gemisch. Wie die Stoffe verteilt sind, kann ich allein am Schmelzverlauf nicht erkennen. Dafür bräuchte ich eine Beobachtung, zum Beispiel unter dem Mikroskop.\n\n**3. Butter unter dem Mikroskop:**\nMit den Wassertröpfchen im Fett sehe ich getrennte Bereiche, also ist Butter ein heterogenes Gemisch. Milch und Butter haben gemeinsam, dass in beiden kleine Tröpfchen in einer anderen Flüssigkeit verteilt sind. Bei der Milch bestehen die Tröpfchen aus Fett, die in Wasser verteilt sind. Bei der Butter bestehen die Tröpfchen aus Wasser, die im Fett verteilt sind.\n\nStimmt das so? Ich bin mir bei Teil 3 nicht ganz sicher, ob man das schon als Emulsion bezeichnet.",
+   "coach": [
+    "All aspects shown; write mastery.",
+    "Das stimmt so, und es ist gut durchdacht. Dieses Lernziel („Reinstoffe und Gemische unterscheiden“) ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Milch und Sirup:** Du hast beide mit passenden Begründungen eingeordnet. Bei der Milch gibt der Mikroskopbefund mit den Fetttröpfchen den Ausschlag. Beim Sirup erkennt man am Aussehen nicht, dass zwei Stoffe darin sind.\n- **Schmelzbereich der Butter:** Du hast ihn mit der festen Schmelztemperatur eines Reinstoffs verglichen. Du hast auch die Grenze des Befunds genannt: Der Schmelzverlauf allein sagt nichts darüber, wie die Stoffe verteilt sind.\n- **Butter unter dem Mikroskop:** Du hast sie als heterogenes Gemisch erkannt. Den Vergleich mit der Milch hast du genau beschrieben: Bei der Milch sind es Fetttröpfchen in Wasser, bei der Butter Wassertröpfchen in Fett.\n\n**Zu deiner Frage:** Ja, solche Gemische aus fein verteilten Tröpfchen einer Flüssigkeit in einer anderen nennt man **Emulsionen**. Milch und Butter sind Beispiele dafür. Das Wort musst du für dieses Ziel nicht kennen, aber deine Beschreibung war schon richtig.\n\nAls Nächstes steht die Aufgabe „Füllungen für ein Wärmekissen“ an. Dabei erschließt du die Zusammensetzung von Füllungen aus Schmelzdaten. Passt es dir, direkt weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ab953f1-797d-5565-b3ba-640ea040effd",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ab953f1-797d-5565-b3ba-640ea040effd",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2cf10199-0637-5a65-ace7-8c2b20353028"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Füllungen für ein Wärmekissen\n\nDas ist eine Prüfung (Klausurform). Du bearbeitest alles allein und gibst am Ende einmal alles ab. Vorher kann ich nichts prüfen, bestätigen oder Hinweise geben. Die maximale Punktzahl ist **12 Punkte**.\n\n**Aufgabe**\n\nEin Labor prüft Füllungen für Wärmekissen. Die Stoffe P und Q sind Reinstoffe. Es gibt genau vier mögliche Füllungen. Alle Messwerte sind Beispieldaten. Der Luftdruck bleibt gleich. Beim Schmelzen geht nichts verloren, und es entstehen keine neuen Stoffe.\n\n| Füllung | Erste Flüssigkeit sichtbar | Letztes festes Stück schmilzt |\n| --- | --- | --- |\n| P allein | 42 °C | 42 °C |\n| Q allein | 56 °C | 56 °C |\n| P mit wenig Q | 33 °C | 39 °C |\n| P mit viel Q | 33 °C | 47 °C |\n\n**A · Die Etiketten fehlen.**\n\nBei Probe X sieht man zum ersten Mal bei 42 °C Flüssigkeit. Noch bei derselben Temperatur schmilzt der letzte feste Rest.\n- Welche Füllung passt zu den Schmelzdaten?\n- Ordne X auch mitten im Schmelzen als Reinstoff oder Gemisch ein. Erkläre dazu, woraus die beiden sichtbaren Teile bestehen.\n- Verrät dir das Thermometer, wann genau die Hälfte geschmolzen ist?\n\nProbe Y beginnt bei 33 °C zu schmelzen. Bei 44 °C schwimmen noch feste Stücke in der Flüssigkeit.\n- Welche Füllung ist es?\n- Erkläre, was jede der beiden Beobachtungen zur Entscheidung beiträgt.\n- Bei welcher Temperatur sollte der letzte Rest schmelzen?\n\nBei 50 °C ist Y eine einzige klare Flüssigkeit. Sie ist überall gleich zusammengesetzt. Auch unter dem Mikroskop sind keine getrennten Bereiche zu erkennen.\n- Wie ordnest du Y bei 44 °C und bei 50 °C ein? Begründe beide Urteile.\n- Was bleibt beim Wechsel an der Zusammensetzung der ganzen Probe gleich?\n\n**B · Ein Vermerk im Laborheft.**\n\nBei einem anderen Versuch steht im Heft: „Beide Flüssigkeiten sind klar und sehen überall gleich aus. Beide sieden von Anfang bis Ende bei 84 °C. Das spricht für Reinstoffe. Es muss also derselbe Reinstoff sein.“ Auf der Rückseite stehen die Schmelztemperaturen der beiden Proben, −12 °C und −26 °C. Alle Messungen sind zuverlässig und gelten bei gleichem Druck.\n- Prüfe den Vermerk.\n- Was spricht für Reinstoffe?\n- Erkläre, ob Klarheit und Siedeverlauf ein Gemisch ausschließen und was die Rückseite über die Behauptung verrät.\n\nSchick mir deine vollständige Bearbeitung in einer Nachricht, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Die Prüfung „Füllungen für ein Wärmekissen“ bleibt offen, und du kannst sie jederzeit neu angehen. Dein Fortschritt bei „Reinstoffe und Gemische unterscheiden“ ist gespeichert. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Füllungen für ein Wärmekissen\n\nDas ist eine Prüfungsaufgabe, die du wie eine Klausur bearbeitest. Lies bitte die ganze Aufgabe und bearbeite alle Teile allein. Gib sie danach in einem Stück ab. Bevor du abgibst, kann ich keine Teile prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nEin Labor prüft Füllungen für Wärmekissen. Die Stoffe P und Q sind Reinstoffe. Es gibt genau vier mögliche Füllungen. Alle Messwerte in dieser Aufgabe sind Beispieldaten. Der Luftdruck bleibt gleich. Beim Schmelzen geht nichts verloren und es entstehen keine neuen Stoffe.\n\n| Füllung | Erste Flüssigkeit sichtbar | Letztes festes Stück schmilzt |\n| --- | --- | --- |\n| P allein | 42 °C | 42 °C |\n| Q allein | 56 °C | 56 °C |\n| P mit wenig Q | 33 °C | 39 °C |\n| P mit viel Q | 33 °C | 47 °C |\n\n**A · Die Etiketten fehlen.**\n\nBei Probe X sieht man zum ersten Mal bei 42 °C Flüssigkeit. Noch bei derselben Temperatur schmilzt der letzte feste Rest.\n- Welche Füllung passt zu den Schmelzdaten?\n- Ordne X auch mitten im Schmelzen als Reinstoff oder Gemisch ein.\n- Erkläre dazu, woraus die beiden sichtbaren Teile bestehen.\n- Verrät dir das Thermometer, wann genau die Hälfte geschmolzen ist?\n\nProbe Y beginnt bei 33 °C zu schmelzen. Bei 44 °C schwimmen noch feste Stücke in der Flüssigkeit.\n- Welche Füllung ist es?\n- Erkläre, was jede der beiden Beobachtungen zur Entscheidung beiträgt.\n- Bei welcher Temperatur sollte der letzte Rest schmelzen?\n\nBei 50 °C ist Y eine einzige klare Flüssigkeit. Sie ist überall gleich zusammengesetzt. Auch unter dem Mikroskop sind keine getrennten Bereiche zu erkennen.\n- Wie ordnest du Y bei 44 °C und bei 50 °C ein?\n- Begründe beide Urteile.\n- Was bleibt beim Wechsel an der Zusammensetzung der ganzen Probe gleich?\n\n**B · Ein Vermerk im Laborheft.**\n\nBei einem anderen Versuch steht im Heft: „Beide Flüssigkeiten sind klar und sehen überall gleich aus. Beide sieden von Anfang bis Ende bei 84 °C. Das spricht für Reinstoffe. Es muss also derselbe Reinstoff sein.“ Auf der Rückseite stehen die Schmelztemperaturen der beiden Proben, −12 °C und −26 °C. Alle Messungen sind zuverlässig und gelten bei gleichem Druck.\n\n- Prüfe den Vermerk.\n- Was spricht für Reinstoffe?\n- Erkläre, ob Klarheit und Siedeverlauf ein Gemisch ausschließen.\n- Was verrät die Rückseite über die Behauptung?\n\n---\n\nSchick mir deine vollständige Bearbeitung, wenn du fertig bist. Du kannst sie schreiben oder sprechen. Wenn du nicht weiterkommst, kannst du auch einfach abgeben, was du hast. Das bewerte ich dann so, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Etiketten**\n\n*Probe X*\n- Erste Flüssigkeit und letzter fester Rest bei 42 °C: Das passt zu „P allein“. Ein Reinstoff schmilzt bei einer festen Temperatur.\n- Mitten im Schmelzen ist X ein Reinstoff. Es gibt nur einen Stoff, P, der nur in zwei Zuständen vorliegt.\n- Die beiden sichtbaren Teile sind festes P und flüssiges P. Es ist derselbe Stoff, nur in verschiedenen Aggregatzuständen.\n- Nein, das Thermometer zeigt die ganze Zeit 42 °C. Man sieht daran nicht, wann die Hälfte geschmolzen ist, weil die zugeführte Wärme zum Schmelzen gebraucht wird und die Temperatur nicht steigt.\n\n*Probe Y*\n- Y beginnt bei 33 °C zu schmelzen. Das tun nur die beiden Gemische (P mit wenig Q und P mit viel Q). Bei 44 °C sind noch feste Stücke da. Bei „wenig Q“ ist schon bei 39 °C alles flüssig, also muss es „P mit viel Q“ sein.\n- Beitrag der Beobachtungen: Der Beginn bei 33 °C schließt die Reinstoffe aus (P 42 °C, Q 56 °C) und zeigt, dass es ein Gemisch ist. Die festen Reste bei 44 °C schließen „wenig Q“ aus, weil dort schon bei 39 °C alles flüssig wäre.\n- Der letzte Rest sollte bei 47 °C schmelzen.\n\n*Y bei 44 °C und 50 °C*\n- Bei 44 °C: Gemisch (heterogen), feste Stücke und Flüssigkeit nebeneinander. Bei 50 °C: Gemisch (homogen), eine einheitliche Flüssigkeit aus P und Q.\n- Begründung: Bei 44 °C sieht man getrennte Bereiche, nämlich fest und flüssig. Bei 50 °C ist alles überall gleich, auch unter dem Mikroskop sind keine Bereiche zu sehen, also homogen. Es ist aber trotzdem ein Gemisch, weil P und Q beide enthalten sind.\n- Gleich bleibt die Zusammensetzung der ganzen Probe: dasselbe Verhältnis von P und Q, weil beim Schmelzen nichts verloren geht und keine neuen Stoffe entstehen. (Die Zusammensetzung der festen und der flüssigen Teile einzeln kann sich dagegen unterscheiden.)\n\n**B · Laborheft**\n\n- Was für Reinstoffe spricht: Beide Flüssigkeiten sind klar und überall gleich, und sie sieden von Anfang bis Ende bei konstant 84 °C. Das ist typisch für Reinstoffe.\n- Klarheit und Siedeverlauf schließen ein Gemisch nicht sicher aus. Klar und überall gleich heißt nur homogen, und homogene Gemische (Lösungen) gibt es. Auch ein konstanter Siedepunkt kommt bei manchen Gemischen vor, deshalb ist er allein kein sicherer Beweis. Es spricht dafür, ist aber kein Beweis.\n- Die Rückseite: Die Schmelztemperaturen sind −12 °C und −26 °C, also verschieden. Ein bestimmter Reinstoff hat bei gleichem Druck eine feste Schmelztemperatur. Wären es derselbe Reinstoff, müssten beide gleich schmelzen. Die Behauptung „derselbe Reinstoff“ ist damit widerlegt, die beiden Proben sind verschiedene Stoffe. Mindestens eine Probe ist dabei zwar ein Reinstoff möglich, aber nicht beide als derselbe Stoff.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 11,5 von 12 Punkten. Bestanden, und das Ziel „Füllungen für ein Wärmekissen“ ist als gemeistert gespeichert.**\n\n**Bewertung nach Kriterien**\n- **A, Probe X (3/3):** Du hast X richtig als Reinstoff P eingeordnet, der in zwei Zuständen vorliegt. Du hast auch erkannt, dass das Thermometer nicht verrät, wann die Hälfte geschmolzen ist. Ein Reinstoff behält beim Schmelzen seine Temperatur.\n- **A, Probe Y (3/3):** Du hast „P mit viel Q“ richtig erschlossen. Dazu hast du geklärt, was jede Beobachtung beiträgt: Der Beginn bei 33 °C schließt die Reinstoffe aus, und die festen Reste bei 44 °C schließen „wenig Q“ aus. Du hast auch die 47 °C für den letzten Rest vorhergesagt.\n- **A, Wechsel von 44 °C zu 50 °C (3/3):** Du hast den Übergang vom heterogenen zum homogenen Gemisch richtig erklärt. Dabei hast du klar gesagt, dass „klar und einheitlich“ nicht „Reinstoff“ bedeutet. Dass das Mengenverhältnis in der ganzen Probe gleich bleibt, hast du auch genannt.\n- **B, Laborheft (2,5/3):** Der Kern stimmt. Der konstante Siedepunkt spricht für Reinstoffe, aber Klarheit und Siedeverlauf schließen ein Gemisch nicht aus. Die verschiedenen Schmelztemperaturen widerlegen „derselbe Reinstoff“.\n  - Den halben Punkt Abzug gibt es für den letzten Satz. „Mindestens eine Probe ist dabei zwar ein Reinstoff möglich“ ist sprachlich verunglückt und unklar. Die Musterlösung sagt es so: Ob beide Proben Reinstoffe sind, bleibt offen.\n\n**Zur Musterlösung:** Deine Lösung deckt sich fast vollständig mit ihr. Der einzige Unterschied ist die Schlussformulierung in B. Dort bleibt offen, ob die Proben Reinstoffe oder Gemische sind. Nur „beide sind derselbe Stoff“ ist sicher ausgeschlossen.\n\nMöchtest du mit dem nächsten Thema weitermachen? Oder hast du noch Fragen zur Aufgabe oder zur Musterlösung, bevor wir weitergehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+      "expectedStateVersion": 11,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2cf10199-0637-5a65-ace7-8c2b20353028",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch zu B: Heißt das, dass die beiden Proben auch zwei verschiedene Reinstoffe oder sogar Gemische sein könnten, solange sie nicht derselbe Stoff sind? Und warum ist ein konstanter Siedepunkt bei manchen Gemischen möglich?\n\nDanach würde ich gern mit dem nächsten Thema weitermachen, ich habe heute noch Zeit.",
+   "coach": [
+    "**Zur ersten Frage:** Ja, das stimmt. Die Rückseite zeigt nur, dass die beiden Proben nicht derselbe Stoff sind. Weiter reichen die Daten nicht. Es sind drei Fälle möglich:\n- Beide sind Reinstoffe, aber verschiedene. Die Schmelztemperaturen unterscheiden sich, die Siedetemperatur ist zufällig gleich.\n- Eine ist ein Reinstoff und eine ein Gemisch.\n- Beide sind Gemische.\n\nDas gilt aber nur, wenn die Messungen stimmen. Ein Reinstoff hat bei gleichem Druck eine feste Schmelztemperatur. Ein Gemisch schmilzt dagegen über einen Bereich. Hier sind zwei einzelne Schmelztemperaturen angegeben. Das spricht eher für zwei Reinstoffe, ist aber kein Beweis. Das Heft nennt nicht, ob die Schmelzpunkte scharf waren.\n\n**Zur zweiten Frage:** Die meisten Gemische sieden über einen Temperaturbereich. Das liegt daran, dass die leichter flüchtige Komponente zuerst verdampft. Dadurch ändert sich die Zusammensetzung der Flüssigkeit und mit ihr die Siedetemperatur.\n\nBei manchen Gemischen bleibt die Zusammensetzung beim Sieden gleich. Dann ist der Dampf genauso zusammengesetzt wie die Flüssigkeit, und die Siedetemperatur bleibt konstant. Solche Gemische heißen azeotrop. Ein bekanntes Beispiel ist Ethanol mit Wasser. Bei etwa 96 % Ethanol siedet das Gemisch wie ein Reinstoff bei einer festen Temperatur und lässt sich durch Destillieren nicht weiter trennen.\n\nDeshalb ist ein konstanter Siedepunkt nur ein Hinweis auf einen Reinstoff. Verlässlicher ist es, mehrere Eigenschaften zu prüfen, zum Beispiel auch den Schmelzvorgang.\n\nJetzt schaue ich, womit es weitergeht.",
+    "Zum Weitermachen musst du zuerst einen Lernbereich wählen. Im Moment ist kein Lernziel aktiv, und es gibt auch keinen automatischen Vorschlag. Diese Bereiche stehen zur Auswahl:\n\n1. **Klasse 8**: der Lernbereich, in dem „Rein oder gemischt?“ liegt.\n2. **Sekundarstufe I**: der gesamte Stoff der Sek I.\n3. **Chemie** (Gymnasium in Deutschland): das ganze Fach.\n\nIch würde mit **Klasse 8** weitermachen. Dort geht es nahtlos weiter, und Themen wie „Die Lücke im Laborbuch“ oder „Das zerrissene Etikett“ passen thematisch zu dem, was du gerade gemacht hast. Du kannst aber auch einen anderen Bereich nehmen.\n\nWelchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 8**, so wie du es empfiehlst. Danke für die Erklärungen zu B, jetzt ist mir klar, warum ein konstanter Siedepunkt allein kein sicherer Beweis ist. Ich würde gern weiterlernen.",
+   "coach": [
+    "Dein Fokus ist jetzt **Klasse 8**. Dort kannst du mit diesen Lernzielen starten:\n\n1. **Aggregatzustände mit dem Teilchenmodell beschreiben**: Du erklärst Abstand, Ordnung und Bewegung der Teilchen und warum die Teilchen beim Schmelzen dieselben bleiben. Das knüpft direkt an das an, was du gerade gemacht hast.\n2. **Massenanteile berechnen und deuten**\n3. **Volumenanteile berechnen und deuten**\n4. **Stoffgemische mit Trennverfahren trennen**: Filtration, Destillation und Extraktion. Hier kommt auch der Siedepunkt aus deiner Frage zu B wieder vor.\n5. **Löslichkeit und Sättigung aus Daten erklären**\n6. **Lösungen nach Arbeitsanweisung herstellen**\n7. **Chemische Reaktionen von physikalischen Vorgängen unterscheiden**\n8. **Angeleitete chemische Untersuchungen sicher durchführen**\n9. **Gefahrstoffkennzeichnungen deuten**\n10. **Chemische Daten nachvollziehbar dokumentieren**\n11. **Chemische Alltagsfragen und prüfbare Hypothesen formulieren**\n\nIch empfehle **Aggregatzustände mit dem Teilchenmodell beschreiben**. Das Teilchenmodell erklärt, warum Reinstoffe bei fester Temperatur schmelzen. Es ist auch die Grundlage für die Trennverfahren und die Löslichkeit.\n\nWelches Ziel möchtest du als Nächstes bearbeiten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Aggregatzustände mit dem Teilchenmodell beschreiben**, so wie du es empfiehlst. Das passt gut zu dem, was wir gerade gemacht haben, und ich möchte verstehen, warum die Teilchen beim Schmelzen dieselben bleiben. Ich bin bereit, loszulegen.",
+   "coach": [
+    "Dein aktives Lernziel: Aggregatzustände mit dem Teilchenmodell beschreiben\n\nDu wolltest wissen, warum die Teilchen beim Schmelzen dieselben bleiben. Dazu zuerst ein Rätsel: Ein Eiswürfel schwimmt im Glas. Das feste Eis sieht so dicht aus. Wie kann dieselbe Masse als Eis mehr Platz brauchen als als flüssiges Wasser?\n\nProbier es zuerst mit deiner eigenen Idee. Stell dir dazu Wasser als lauter winzige Kugeln vor, die Teilchen. Das ist ein Modell, ein vereinfachtes Bild. Einzelne Teilchen sieht man auch mit der Lupe nicht. Was könnten die Kugeln im Eis anders machen als im flüssigen Wasser? Denk an Abstand, Ordnung und Bewegung.\n\nWenn du nicht sicher bist, sag es einfach. Dann erkläre ich dir das Bild Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 2.3
+   }
+  }
+ ]
+}

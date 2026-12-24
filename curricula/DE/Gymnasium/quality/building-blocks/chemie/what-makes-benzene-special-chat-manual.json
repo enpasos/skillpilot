@@ -1,0 +1,1412 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "caa8a3a0-1aff-55cd-8ca6-b5b81c14b4b1",
+ "label": "what-makes-benzene-special",
+ "title": "Das besondere Benzol",
+ "taskId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+ "contentSha256": "sha256:fd8cc998227f86ceddb932b25ada009e5f4ea8c85716b7b020f3c8478937bfad",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback what-makes-benzene-special: 19 of 20 points"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0ad417b7dd5d62edac3af0ecbe3a28c8e3c3d714327a4a71c317be7fbabb007e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f2936831",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-makes-benzene-special"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 18,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w2-what-makes-benzene-special/manual/walk-manual-transcript-18.json",
+   "finalSha256": "sha256:a3a340cc012cb7f4af88e3c80c2287839b665cb401b4bc68f72a06fb4580086f",
+   "sha256": "sha256:3c554ee6670c6b31e79309be475b5bda5830641fe27499e90c083cdfab34d5d0",
+   "bytes": 70315,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b44f460b-3399-5c3c-94b2-fa5fc6c027f2",
+     "completed": true,
+     "turn": 6,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 8,
+   "conversation": 1,
+   "stoppedAtGoalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 9,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:1ceca833f28c263b97eb7f8512c1aeceb514a072a742eea37baadbab5c34b7e0",
+    "rubricRevision": "sha256:0f2bf289f11330ea6981c62990361bc5243d48ad0d69845e4f68f56112e1a24a",
+    "fingerprint": "sha256:7e91afb271d7b5a10be355a243d47dbaae22a97766de1a82ea2e28f05370e37c",
+    "passedAt": "2026-12-24T19:53:28.042661Z"
+   },
+   "earnedPoints": 19,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 13,
+   "taskCoverage": 0.983,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 19,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:1ceca833f28c263b97eb7f8512c1aeceb514a072a742eea37baadbab5c34b7e0",
+    "rubricRevision": "sha256:0f2bf289f11330ea6981c62990361bc5243d48ad0d69845e4f68f56112e1a24a",
+    "fingerprint": "sha256:7e91afb271d7b5a10be355a243d47dbaae22a97766de1a82ea2e28f05370e37c",
+    "passedAt": "2026-12-24T19:53:28.042661Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+   "toTitle": "Elektrophile Substitution am Aromaten modellieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 17,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "b44f460b-3399-5c3c-94b2-fa5fc6c027f2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:48:40.438Z",
+   "endedAt": "2026-12-24T19:51:07.178Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:51:08.446Z",
+   "endedAt": "2026-12-24T19:54:40.455Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4bdbdf32-3021-5a0a-b412-b611166b2d21": "Benzolstruktur deuten",
+  "b44f460b-3399-5c3c-94b2-fa5fc6c027f2": "Mesomere Grenzstrukturen aromatischer Systeme bewerten",
+  "b8d3b453-d638-5518-aab0-d84ec2e8567c": "Reaktivität aromatischer Systeme begründen",
+  "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d": "Bindungsverhältnisse aromatischer Systeme modellieren",
+  "a845ac31-549e-5ecf-bd1b-993030cea197": "Wasserstoff ohne Druckflasche",
+  "17ab1148-7383-5cab-8b91-73aff795f1e4": "Elektrophile Substitution am Aromaten modellieren",
+  "b98f89e2-39f3-595b-9653-83e9412eecd1": "Halogenierung und Nitrierung am Aromaten beschreiben"
+ },
+ "cost": {
+  "coachUsd": 1.4088,
+  "learnerUsd": 0.4835,
+  "totalUsd": 1.8923
+ },
+ "startedAt": "2026-12-24T19:48:40.438Z",
+ "finishedAt": "2026-12-24T19:54:40.455Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe das nächste Lernziel aktiviert und lade jetzt den aktuellen Stand, damit ich sauber einsteigen kann.",
+    "Dein aktives Lernziel: Benzolstruktur deuten\n\n**Einstieg:** Benzin darf in der EU höchstens 1 % Benzol enthalten, weil Benzol krebserregend ist. Das Molekül C₆H₆ ist ein Sechserring aus C-Atomen. Zeichnet man abwechselnd Einfach- und Doppelbindungen, müsste Benzol braune Bromlösung sofort entfärben, so wie Cyclohexen. Die Lösung bleibt aber braun.\n\nZwei Messwerte passen ebenfalls nicht zu dieser Formel:\n- **Bindungslängen:** Eine C–C-Einfachbindung misst 154 pm und eine C=C-Doppelbindung 134 pm. Im Benzol sind alle sechs Bindungen 139 pm lang.\n- **Hydrierwärme:** Für drei feste Doppelbindungen würdest du 3 · 120 = 360 kJ/mol erwarten. Gemessen sind nur 208 kJ/mol.\n\n**Meine Frage an dich:** Was stimmt deiner Meinung nach an der Formel mit festen Doppelbindungen nicht? Schreib einfach deine erste Idee auf. Wenn dir das Thema neu ist oder du unsicher bist, erkläre ich es dir gern Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4bdbdf32-3021-5a0a-b412-b611166b2d21"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4bdbdf32-3021-5a0a-b412-b611166b2d21"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Elektronen der Doppelbindungen sitzen nicht fest an einer Stelle, sondern sind über den ganzen Ring verteilt. Deshalb sind alle Bindungen gleich lang (139 pm, zwischen Einfach- und Doppelbindung) und das Molekül ist stabiler als erwartet, was die kleinere Hydrierwärme zeigt.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du hast drei Dinge richtig verbunden:\n- Die π-Elektronen sind delokalisiert.\n- Deshalb sind alle Bindungen gleich lang (139 pm).\n- Deshalb ist Benzol stabiler als erwartet.\n\nEine Kleinigkeit dazu: Die 152 kJ/mol sind nicht die kleinere Hydrierwärme selbst. Sie sind der Unterschied zwischen erwartet (360 kJ) und gemessen (208 kJ). Dieser Unterschied zeigt, wie viel energieärmer Benzol schon vorher ist.\n\nJetzt prüfen wir, ob du das auch selbst anwenden kannst. Die Aufgabe heißt **„Ein Stoff oder zwei?“**:\n\nIm Molekül von ortho-Dichlorbenzol trägt ein Benzolring zwei Cl-Atome an benachbarten C-Atomen. Die vier anderen C-Atome tragen je ein H-Atom. Man kennt genau einen solchen Stoff. Er siedet bei 180 °C.\n\n1. Angenommen, im Ring wechselten sich feste Einfachbindungen und feste Doppelbindungen ab. Wie viele verschiedene Moleküle würden dann auf die Beschreibung passen? Zeichne sie oder beschreibe sie in Worten. Was folgt daraus, dass es nur einen Stoff gibt?\n2. Erkläre den Befund mit Grenzstrukturen. Was zeigt jede von ihnen richtig, und was zeigt keine?\n3. Verbrennt gasförmiges Benzol, werden rund 3300 kJ je Mol frei. Stell dir einen Ring C₆H₆ mit drei festen Doppelbindungen vor. Er hätte je Mol 152 kJ mehr Energie als Benzol. Wie viel Wärme gäbe er beim Verbrennen ab? Begründe.\n\nNimm dir Zeit und schreib deine Antworten in eigenen Worten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\nIch nummeriere die Ring-C-Atome 1 bis 6, die Cl-Atome sitzen an C1 und C2.\n- Molekül A: Zwischen C1 und C2 liegt eine Doppelbindung. Dann folgen abwechselnd Einfach- und Doppelbindungen (C1=C2, C3=C4, C5=C6).\n- Molekül B: Zwischen C1 und C2 liegt eine Einfachbindung. Die Doppelbindungen liegen dann bei C2=C3, C4=C5 und C6=C1.\n\nEs gäbe also zwei verschiedene Moleküle (Isomere). Sie müssten verschiedene Eigenschaften haben, zum Beispiel verschiedene Siedetemperaturen. Man kennt aber nur einen Stoff. Daraus folgt, dass die Annahme fester Einfach- und Doppelbindungen nicht stimmt. Die Bindung zwischen C1 und C2 ist nicht einmal Einfach- und einmal Doppelbindung, sondern in jedem Molekül gleich.\n\n**Teilaufgabe 2**\nDie beiden Strukturen A und B (Kekulé-Formeln) sind Grenzstrukturen. Sie stehen durch einen Doppelpfeil ↔ verbunden und sind keine Gleichgewichtsreaktion.\n- Richtig zeigen sie: das C-Gerüst (Sechserring, eben), die Bindungsverhältnisse der H- und Cl-Atome und die Anzahl der π-Elektronen (6).\n- Falsch zeigt jede einzelne: die feste Lage der Doppelbindungen. Dadurch erscheinen Bindungen ungleich lang, und es sieht so aus, als gäbe es zwei Stoffe.\n\nDas reale Molekül ist ein Hybrid (Mesomerie) aus beiden. Die 6 π-Elektronen sind über den ganzen Ring delokalisiert, alle C–C-Bindungen sind gleich lang (139 pm), und es gibt nur einen Stoff. Das Molekül springt nicht zwischen A und B hin und her. Es ist immer der eine Zustand dazwischen, den man mit keiner einzelnen Formel ganz zeichnen kann.\n\n**Teilaufgabe 3**\nRechnung: 3300 kJ/mol + 152 kJ/mol = 3452 kJ/mol, also rund 3450 kJ je Mol.\n\nBegründung: Beim Verbrennen entstehen aus beiden Ringen dieselben Produkte (CO₂ und H₂O). Der Endzustand hat also dieselbe Energie. Der hypothetische Ring startet 152 kJ/mol höher, also wird auch 152 kJ/mol mehr Wärme frei.\nKontrolle: Der Wert ist größer als bei Benzol. Das passt dazu, dass der Ring ohne Delokalisierung weniger stabil wäre.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel **Benzolstruktur deuten** ist gemeistert und gespeichert. Du hast alles selbstständig gezeigt:\n\n- **Teilaufgabe 1:** Du hast zwei Moleküle (A und B) für feste Doppelbindungen beschrieben. Dazu hast du richtig geschlossen, dass es nur einen Stoff gibt und die Ringbindungen deshalb alle gleichartig sein müssen.\n- **Teilaufgabe 2:** Du hast die beiden Zeichnungen als Grenzstrukturen eines einzigen Moleküls gedeutet. Die sechs π-Elektronen sind verteilt, das Molekül springt nicht hin und her, und du hast genau gesagt, was jede Formel zeigt und was nicht.\n- **Teilaufgabe 3:** Du hast mit 3452 kJ/mol, also rund 3450 kJ/mol, richtig gerechnet. Dass beide Ringe dieselben Verbrennungsprodukte und damit denselben Endzustand haben, hast du als Begründung genannt.\n\nAls Nächstes könntest du mit einem dieser beiden Ziele weitermachen:\n1. Mesomere Grenzstrukturen aromatischer Systeme bewerten\n2. Reaktivität aromatischer Systeme begründen\n\nMöchtest du weitermachen? Dann sag mir, mit welchem der beiden Ziele. Oder möchtest du erst noch Fragen zu Benzol klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b44f460b-3399-5c3c-94b2-fa5fc6c027f2"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 13
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es gibt zwei mögliche nächste Ziele. Welches möchtest du?\n\n1. **Mesomere Grenzstrukturen aromatischer Systeme bewerten:** Du stellst Elektronenverteilungen mit Grenzstrukturen dar, beurteilst die Modellhaftigkeit dieser Darstellung und erkennst wahrscheinliche Grenzstrukturformeln an ihrem energetischen Zustand.\n2. **Reaktivität aromatischer Systeme begründen:** Du begründest mit der Elektronendelokalisierung, wie aromatische Systeme reagieren. Das knüpft an die Frage mit der Bromlösung an.\n\nNenn mir einfach die Nummer. Wenn du keine Präferenz hast, würde ich mit 1 anfangen. Das baut direkt auf dem auf, was du gerade gezeigt hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mesomere Grenzstrukturen aromatischer Systeme bewerten\n\n**Einstieg:** Alte Mottenkugeln rochen nach Naphthalin, C₁₀H₈. Sein Molekül sieht aus wie zwei Benzolringe, die sich eine Seite teilen. Trotzdem sind die Bindungen nicht alle gleich lang. Zwischen den Plätzen 1 und 2 sind es 137 pm, zwischen 2 und 3 dagegen 141 pm. Woher kommt das?\n\n**So ist das Molekül aufgebaut:** Zeichne zwei Sechsecke nebeneinander mit einer gemeinsamen senkrechten Kante. Die obere Ecke dieser Kante heißt 8a, die untere 4a. Rechts liegen von oben nach unten die Plätze 1 bis 4, links von unten nach oben die Plätze 5 bis 8. Jedes C-Atom hat drei Partner, braucht aber vier Bindungen. Deshalb hat jedes genau eine Doppelbindung. Dafür gibt es drei Möglichkeiten:\n\n| Formel | Doppelbindungen zwischen |\n| --- | --- |\n| I | 1 und 2, 3 und 4, 4a und 8a, 5 und 6, 7 und 8 |\n| II | 1 und 2, 3 und 4, 4a und 5, 6 und 7, 8 und 8a |\n| III | 2 und 3, 4 und 4a, 8a und 1, 5 und 6, 7 und 8 |\n\nKeine davon ist das Molekül. Erst alle zusammen beschreiben es.\n\n**Meine Fragen an dich:**\n1. Zwischen 1 und 2 steht in zwei von drei Formeln eine Doppelbindung, zwischen 2 und 3 nur in einer. Was bedeutet das für die Bindungslängen?\n2. Zählt jede Formel gleich viel? Stell dir eine Formel vor, in der die zwei Elektronen der Doppelbindung zwischen 1 und 2 ganz bei Platz 1 sitzen. Wie sehen die Ladungen und die Außenelektronen aus, und wie beurteilst du diese Formel energetisch?\n\nSchreib deine erste Idee dazu auf. Wenn dir etwas unklar ist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b44f460b-3399-5c3c-94b2-fa5fc6c027f2",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b44f460b-3399-5c3c-94b2-fa5fc6c027f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8d3b453-d638-5518-aab0-d84ec2e8567c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b44f460b-3399-5c3c-94b2-fa5fc6c027f2",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b44f460b-3399-5c3c-94b2-fa5fc6c027f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Bindung zwischen 1 und 2 ist in zwei von drei Formeln eine Doppelbindung, die zwischen 2 und 3 nur in einer. Sie hat also mehr Doppelbindungscharakter und ist kürzer (137 pm). Die zwischen 2 und 3 hat weniger davon und ist länger (141 pm). Beide liegen zwischen 134 pm und 154 pm.\n\n2. Wenn die zwei Elektronen der Doppelbindung ganz bei Platz 1 sitzen, hat C1 ein Elektronenpaar mehr, also 5 Außenelektronen im Bindungsmodell, und trägt eine negative Ladung. C2 hat dann nur noch 3 Außenelektronen, also eine positive Ladung und eine Elektronenlücke (kein Oktett). Die Formel hat also getrennte Ladungen und ein Atom ohne Oktett. Das ist energetisch ungünstig, weil man Ladungen trennen muss und das Oktett verletzt wird. Sie trägt deshalb nur sehr wenig zum realen Molekül bei, die drei Formeln I, II und III ohne Ladungen zählen am meisten.\n\nIst das so richtig gedacht, dass ich bei C1 mit 5 statt 4 Außenelektronen die negative Ladung bekomme?",
+   "coach": [
+    "Ja, so ist es richtig gedacht. Das Zählen geht so:\n\n- **C1:** Das Atom hat ein freies Elektronenpaar. Das sind 2 Elektronen, die ganz zu C1 gehören. Dazu kommt je 1 Elektron aus den drei Bindungen (zu C8a, H und C2). Zusammen sind das 5 Elektronen. Ein neutrales C-Atom hat 4. Das eine Elektron zu viel ergibt die Ladung −1. Um C1 liegen 8 Elektronen, das Oktett ist also erfüllt.\n- **C2:** Das Atom hat kein freies Paar und nur drei Bindungen. Es kommt auf 3 Elektronen, also ein Elektron zu wenig und die Ladung +1. Um C2 liegen nur 6 Elektronen, es hat also eine Lücke.\n\nBeide Antworten stimmen. Du hast die Längen aus dem Anteil der Doppelbindung begründet und die Formel mit Ladungen als energiereich und kaum beteiligt beurteilt. Auch die Rolle von I, II und III hast du richtig gesehen.\n\nAls Nächstes darfst du das selbst auf einem größeren Molekül anwenden. Die Aufgabe heißt **„Drei Ringe in einer Reihe“**:\n\nAnthracen, C₁₄H₁₀, leuchtet unter UV-Licht blau. Sein Molekül besteht aus drei Sechsecken in einer Reihe. Nachbarn teilen sich je eine senkrechte Kante. Rechts außen liegen von oben nach unten die Plätze 1 bis 4, links außen von unten nach oben die Plätze 5 bis 8. Der mittlere Ring hat ganz oben Platz 9 und ganz unten Platz 10. Die rechte gemeinsame Kante verbindet 9a (oben) mit 4a (unten), die linke 8a (oben) mit 10a (unten).\n\nEine Grenzstruktur hat Doppelbindungen zwischen 1 und 2, 3 und 4, 4a und 9a, 10 und 10a, 9 und 8a, 5 und 6, 7 und 8.\n\n1. Stell alle weiteren Grenzstrukturen auf, die ohne Ladungen auskommen.\n2. Drei Bindungen sind 137 pm, 140 pm und 142 pm lang. Welcher Wert gehört zur Bindung zwischen 1 und 2, welcher zu der zwischen 2 und 3 und welcher zu der zwischen 9 und 9a? Begründe mit deinen Formeln.\n3. Jemand schlägt noch eine Formel vor: Platz 9 ist positiv, Platz 10 ist negativ, und jeder äußere Ring hat drei Doppelbindungen wie im Benzol. Wie stark trägt sie bei? Begründe mit der Energie.\n4. Was kannst du aus allen Formeln zusammen ablesen und was nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b44f460b-3399-5c3c-94b2-fa5fc6c027f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\nIch suche alle Möglichkeiten, jedem der 14 C-Atome genau eine Doppelbindung zuzuweisen. Der rechte äußere Ring hat zwei Varianten: (1=2, 3=4) oder (2=3, 1=9a, 4=4a). Der linke äußere Ring hat ebenfalls zwei: (5=6, 7=8) oder (6=7, 5=10a, 8=8a). Der Rest folgt aus den übrigen C-Atomen.\n\n- Rechts (1=2, 3=4) und links (5=6, 7=8): Im mittleren Ring bleiben 4a, 9a, 9, 8a, 10a, 10 übrig. Dafür gibt es zwei Möglichkeiten.\n  - Struktur 1 (die gegebene): 4a=9a, 9=8a, 10=10a.\n  - Struktur 2: 9=9a, 8a=10a, 10=4a.\n- Struktur 3: rechts 2=3, 1=9a, 4=4a. Links 5=6, 7=8. Dazu 9=8a und 10=10a.\n- Struktur 4: rechts 1=2, 3=4. Links 6=7, 5=10a, 8=8a. Dazu 9=9a und 10=4a.\n- Rechts und links beide in der zweiten Variante geht nicht, denn dann hätten 9 und 10 keinen Partner mehr.\n\nEs gibt also drei weitere ladungsfreie Grenzstrukturen, insgesamt vier.\n\n**Teilaufgabe 2**\nIch zähle, in wie vielen der 4 Formeln die Bindung eine Doppelbindung ist:\n- 1–2: Doppelbindung in Struktur 1, 2 und 4, also in 3 von 4. Sie hat den größten Doppelbindungsanteil und ist die kürzeste: **137 pm**.\n- 9–9a: Doppelbindung in Struktur 2 und 4, also in 2 von 4. Das liegt dazwischen: **140 pm**.\n- 2–3: Doppelbindung nur in Struktur 3, also in 1 von 4. Sie ist die längste: **142 pm**.\n\nJe häufiger eine Bindung in den Formeln doppelt ist, desto kürzer ist sie.\n\n**Teilaufgabe 3**\nIn dieser Formel hat C9 nur 3 Elektronen (Ladung +1, nur 6 Elektronen um das Atom, also kein Oktett). C10 hat ein freies Paar (Ladung −1). Die Formel braucht also getrennte Ladungen und ein Atom ohne Oktett. Das ist energiereich und ungünstig. Die beiden benzolartigen äußeren Ringe sind zwar ein kleiner Vorteil, der gleicht das aber nicht aus. Die Formel trägt nur sehr wenig zum realen Molekül bei. Die vier ladungsfreien Formeln zählen viel mehr.\n\n**Teilaufgabe 4**\nAblesen kann ich:\n- Die π-Elektronen sind über das ganze Molekül verteilt.\n- Die Bindungen sind unterschiedlich lang. Die Reihenfolge der Längen folgt aus dem Anteil der Doppelbindung.\n- Die energiearmen Formeln ohne Ladungen zählen am meisten, die mit Ladungen kaum.\n\nNicht ablesen kann ich:\n- Das Molekül springt nicht zwischen den Formeln hin und her. Es ist ein einziger Zustand, den keine Formel allein zeigt.\n- Die Zählung (3 von 4 usw.) liefert nur eine Tendenz, keine genauen Bindungslängen oder Gewichte.\n- Wie groß die Energie genau ist, sagen die Formeln auch nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel **Mesomere Grenzstrukturen aromatischer Systeme bewerten** ist gemeistert und gespeichert. Das hast du gezeigt:\n\n- **Grenzstrukturen aufstellen:** Du hast systematisch alle vier ladungsfreien Formeln von Anthracen gefunden. Du hast auch begründet, warum es keine fünfte gibt.\n- **Bindungslängen zuordnen:** Mit den Anteilen 3 von 4, 2 von 4 und 1 von 4 hast du 137 pm, 140 pm und 142 pm richtig zugeordnet.\n- **Energie beurteilen:** Du hast die Formel mit Ladungen und ohne Oktett als energiereich und kaum beteiligt eingestuft.\n- **Grenzen des Modells:** Du hast gesagt, was man aus den Formeln nicht ablesen kann. Das Molekül springt nicht zwischen den Formeln hin und her, und die Zählung gibt nur eine Tendenz an, keine genauen Längen oder Energien.\n\nAls Nächstes steht **Reaktivität aromatischer Systeme begründen** an. Dort geht es darum, mit der Delokalisierung zu erklären, wie aromatische Systeme reagieren. Das passt zur Bromlösung vom Anfang.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b44f460b-3399-5c3c-94b2-fa5fc6c027f2",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b44f460b-3399-5c3c-94b2-fa5fc6c027f2",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b8d3b453-d638-5518-aab0-d84ec2e8567c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reaktivität aromatischer Systeme begründen\n\n**Einstieg:** Bleibt Benzin monatelang im Rasenmäher, wird es zäh und verklebt den Vergaser. Schuld sind vor allem die Alkene darin, denn sie reagieren mit Sauerstoff und miteinander. Das Benzol im selben Benzin bleibt fast unverändert, obwohl man es mit drei Doppelbindungen zeichnet. Warum ist es so träge?\n\n**Hinweis für die Frage:** Bei einem Aromaten, also einem Ring mit delokalisierten Elektronen, fragst du immer: *Was wird aus seinem delokalisierten System, wenn er reagiert?*\n\n**Meine Fragen an dich:**\n1. Warum reagiert ein Alken leicht mit Brom, Benzol aber nicht? Denk an die Elektronen und an die Energie.\n2. Warum ist Benzol trotzdem nicht unangreifbar?\n\nSchreib deine erste Idee dazu auf. Dazu hast du schon einiges gelernt: Die Hydrierwärme zeigte dir, dass Benzol 152 kJ/mol Stabilität durch die Delokalisierung gewinnt. Wenn du magst, erkläre ich dir den Rest Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Heute hast du zwei Lernziele geschafft und gespeichert: **Benzolstruktur deuten** und **Mesomere Grenzstrukturen aromatischer Systeme bewerten**. Beim nächsten Mal machst du mit **Reaktivität aromatischer Systeme begründen** weiter.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reaktivität aromatischer Systeme begründen\n\nEin Hinweis vorab: Ein Lernplan ist noch nicht eingerichtet. Das kannst du auf skillpilot.com unter „Kurse planen“ tun. Zum Weiterlernen brauchst du ihn nicht.\n\n**Einstieg:** Benzin im Rasenmäher wird nach Monaten zäh, weil die Alkene darin reagieren. Das Benzol im selben Benzin bleibt fast unverändert, obwohl man es mit drei Doppelbindungen zeichnet. Warum ist es so träge?\n\nDu kennst schon die Benzolstruktur. Mit einem Satz kannst du mir deine erste Idee sagen. Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt.\n\n**Aufgabe: Eine Bromlösung, drei Aromaten**\n\nNaphthalin besteht aus zwei Benzolringen, die sich eine Seite teilen. Anthracen besteht aus drei solchen Ringen in einer Reihe. In der Kälte tropft man Bromlösung zu Benzol, zu Naphthalin und zu Anthracen. Nur das Anthracen entfärbt sie rasch. Jedes seiner Moleküle lagert dabei ein Br₂ an, und zwar an den beiden CH-Gruppen des mittleren Rings.\n\nDie Tabelle zeigt gerundet, wie viel Energie jedem Molekül die delokalisierten Elektronen ersparen, verglichen mit festen Doppelbindungen:\n\n| Aromat | Ringe | Ersparnis je Mol |\n| --- | --- | --- |\n| Benzol | 1 | 150 kJ |\n| Naphthalin | 2 | 255 kJ |\n| Anthracen | 3 | 350 kJ |\n\n1. Welche delokalisierten Systeme bleiben übrig, wenn Anthracen das Brom am mittleren Ring anlagert? Wie viel von seiner Ersparnis geht dabei verloren?\n2. Warum lagert Anthracen das Brom nicht an einem äußeren Ring an? Vergleiche die Verluste.\n3. Wie groß wäre der Verlust, wenn Naphthalin das Brom an einem seiner Ringe anlagern würde, wie groß bei Benzol? Erkläre damit, was man beobachtet.\n\nSchreib deine Gedanken und Rechnungen einfach hier in den Chat."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Wenn Br₂ an den beiden CH-Gruppen des mittleren Rings angelagert wird, ist dieser Ring nicht mehr durchgehend delokalisiert. Es bleiben zwei getrennte Benzolringe übrig, jeweils mit einem eigenen aromatischen System.\nErsparnis danach: 2 · 150 kJ = 300 kJ\nVerlust: 350 kJ − 300 kJ = **50 kJ**\n\n**2.** Bei einer Anlagerung an einem äußeren Ring bliebe ein Naphthalin-System aus den zwei übrigen Ringen. Das spart 255 kJ.\nVerlust: 350 kJ − 255 kJ = **95 kJ**\n95 kJ ist fast doppelt so viel wie 50 kJ. Am mittleren Ring geht also am wenigsten aromatische Stabilisierung verloren, deshalb reagiert Anthracen dort.\n\n**3.** Naphthalin: Nach einer Anlagerung an einem Ring bleibt ein Benzolring mit 150 kJ. Verlust: 255 kJ − 150 kJ = **105 kJ**.\nBenzol: Der einzige Ring wäre nicht mehr aromatisch, es bliebe 0 kJ. Verlust: **150 kJ**.\n\nZusammenfassung der Verluste: Anthracen 50 kJ, Naphthalin 105 kJ, Benzol 150 kJ.\n\nErklärung der Beobachtung: Je mehr Aromatizität bei der Addition verloren ginge, desto unwilliger reagiert das Molekül. Bei Anthracen ist der Verlust klein, deshalb entfärbt es die Bromlösung schon in der Kälte rasch. Bei Naphthalin und Benzol wäre der Verlust viel größer, daher bleibt die Bromlösung dort unverändert. Das passt auch zum Einstieg: Benzol ist träge, weil seine delokalisierten Elektronen 150 kJ sparen und es diese bei einer Addition ganz verlieren würde.\n\nKurzer Check: 300 + 50 = 350, 255 + 95 = 350 und 150 + 105 = 255. Die Rechnungen stimmen.",
+   "coach": [
+    "Das hast du sauber gelöst, und deine Rechnungen stimmen alle.\n\n- **Mittlerer Ring:** Du hast erkannt, dass nach der Anlagerung zwei getrennte Benzolringe übrig bleiben. Der Verlust beträgt 350 − 300 = 50 kJ.\n- **Äußerer Ring:** Du hast den Verlust von 95 kJ mit dem von 50 kJ verglichen. Damit hast du begründet, warum das Brom in der Mitte bindet.\n- **Naphthalin und Benzol:** Du hast die Verluste von 105 kJ und 150 kJ berechnet. Damit hast du erklärt, warum diese beiden die Bromlösung in der Kälte nicht rasch entfärben.\n\nDu hast die Reaktivität also selbstständig aus dem Verlust an Delokalisierungsenergie begründet. Nach meiner Einschätzung ist dieses Lernziel damit gemeistert, und ich habe es gespeichert.\n\nAls Nächstes steht „Bindungsverhältnisse aromatischer Systeme modellieren“ an. Dabei beschreibst du die Bindung in aromatischen Systemen mit dem Mesomeriemodell und dem erweiterten Orbitalmodell, auch unter energetischen Aspekten. Passt es dir weiterzumachen, oder möchtest du noch beim jetzigen Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8d3b453-d638-5518-aab0-d84ec2e8567c",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bindungsverhältnisse aromatischer Systeme modellieren\n\n**Einstieg:** Eine Bleistiftmine leitet Strom. In ihr steckt Graphit, und der besteht nur aus Kohlenstoff. Diamant besteht auch nur aus Kohlenstoff, leitet aber nicht. Was ist im Graphit anders? Der Benzolring zeigt es dir im Kleinen.\n\n**Die Idee in Kürze**\n- Jedes C-Atom im Benzol hat drei Partner: zwei C-Atome und ein H-Atom. Diese Bindungen liegen in einer Ebene, jeweils 120° auseinander, der Ring ist also flach.\n- Das vierte Außenelektron steckt in einem p-Orbital. Es hat eine Hälfte über und eine unter der Ringebene.\n- Sechs parallele p-Orbitale überlappen seitlich mit beiden Nachbarn. So entsteht ein gemeinsamer Raum über und unter dem ganzen Ring, in dem die sechs π-Elektronen delokalisiert sind.\n- Pro Bindung gibt es ein σ-Paar (2 Elektronen) und ein π-Elektron. Das sind 3 Elektronen, also zwischen einer Einfachbindung (2) und einer Doppelbindung (4). Dazu passen die 139 pm. Im Mesomeriemodell sagt man dasselbe so: Die Bindung ist in einer von zwei Grenzstrukturen doppelt.\n- Energetisch liegen Elektronen mit mehr Raum tiefer, beim Benzol um 152 kJ/mol.\n- Zwei Bedingungen müssen erfüllt sein: Jedes Ringatom steuert ein p-Orbital bei, und der Ring ist flach. Dazu muss die Zahl der π-Elektronen passen, nämlich 4n+2 (Hückel-Regel).\n- Häufiger Irrtum: „drei Elektronen oben, drei unten“ stimmt nicht. Jedes Elektron ist oben und unten anzutreffen.\n- Graphit hat pro C-Atom drei Partner, und die p-Orbitale überlappen über eine ganze Schicht, deshalb leitet er. Im Diamant hat jedes C-Atom vier Partner, alle Elektronen sitzen in festen Bindungen, und es fließt kein Strom.\n\n**Aufgabe: Acht im Kreis**\n\nCyclooctatetraen, C₈H₈, ist ein Ring aus acht CH-Gruppen. Auf dem Papier wechseln sich darin vier Doppelbindungen und vier Einfachbindungen ab. Wie beim Benzol lassen sich zwei solche Formeln zeichnen.\n\nMessungen zeigen aber:\n- Die Bindungen sind abwechselnd 134 pm und 147 pm lang.\n- Der Ring ist nicht flach, sondern gebogen wie eine Wanne.\n- Bromlösung entfärbt sich.\n- Bindet Cyclooctatetraen vier H₂, werden 410 kJ je Mol frei. Ein Achtring mit nur einer Doppelbindung bindet ein H₂ und gibt 96 kJ je Mol ab.\n\n1. Vergleiche die gemessene Wärme mit der für vier gewöhnliche Doppelbindungen. Was sagt das über die Stabilität?\n2. Erkläre mit dem Orbitalmodell, warum die Elektronen hier nicht über den Ring verteilt sind.\n3. Darfst du die zwei Formeln als Grenzstrukturen eines Moleküls deuten, so wie beim Benzol? Begründe mit den Bindungslängen.\n\nSchreib deine Antworten einfach in den Chat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wärme und Stabilität**\nVier gewöhnliche Doppelbindungen würden 4 · 96 kJ = 384 kJ freisetzen. Gemessen sind 410 kJ. Das sind 410 − 384 = 26 kJ mehr.\nEs wird also mehr Energie frei, als man erwartet. Das Cyclooctatetraen liegt energetisch etwas höher als vier isolierte Doppelbindungen. Es ist nicht stabilisiert, sondern eher leicht destabilisiert. Beim Benzol ist es umgekehrt: Dort wird weniger Wärme frei, weil das Molekül um etwa 150 kJ stabilisiert ist.\n\n**2. Orbitalmodell**\nFür eine Delokalisierung müssen alle acht p-Orbitale parallel stehen und seitlich überlappen. Das geht nur in einem flachen Ring. Cyclooctatetraen ist aber wannenförmig gebogen, deshalb stehen die p-Orbitale benachbarter C-Atome nicht parallel, und die Überlappung ist schlecht. Die π-Elektronen bleiben daher jeweils in einer Doppelbindung zwischen zwei Atomen. Außerdem passt die Elektronenzahl nicht: Es sind 8 π-Elektronen. Die Hückel-Regel verlangt 4n+2, also 6 oder 10. Mit 8 = 4n liegt keine aromatische Stabilisierung vor. Das passt dazu, dass Brom wie bei einem Alken addiert wird.\n\n**3. Grenzstrukturen?**\nNein. Grenzstrukturen eines Moleküls dürfen sich nur in der Verteilung der Elektronen unterscheiden, die Atomkerne müssen an derselben Stelle bleiben. Beim Benzol sind alle Bindungen gleich lang (139 pm), und das passt zu beiden Formeln zusammen. Hier sind die Bindungen abwechselnd 134 pm (typisch Doppelbindung) und 147 pm (typisch Einfachbindung). Die Formeln beschreiben also zwei wirklich verschiedene Zustände, bei denen die Bindungen an anderen Stellen kurz und lang wären. Das Molekül hat feste Doppel- und Einfachbindungen. Deshalb sind die zwei Formeln keine Grenzstrukturen, sondern es gilt nur eine davon.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch diese Aufgabe hast du überzeugend gelöst.\n\n- **Stabilität:** Du hast 4 · 96 = 384 kJ mit den gemessenen 410 kJ verglichen. Daraus hast du richtig geschlossen, dass Cyclooctatetraen keine besondere Stabilität hat. Die 26 kJ Differenz zeigen sogar eine leichte Destabilisierung.\n- **Orbitalmodell:** Der Ring ist wannenförmig gebogen, deshalb stehen die p-Orbitale nicht parallel. Die π-Elektronen bleiben paarweise in ihren Doppelbindungen. Dein Hinweis auf die Hückel-Regel ist ein guter Zusatz: Mit 8 = 4n passt die Elektronenzahl nicht.\n- **Grenzstrukturen:** Du hast mit den abwechselnd 134 pm und 147 pm langen Bindungen begründet, dass die zwei Formeln keine Grenzstrukturen sind. Beim Benzol sind alle Bindungen gleich lang. Hier liegen feste Einfach- und Doppelbindungen vor.\n\nNach meiner Einschätzung ist das Lernziel „Bindungsverhältnisse aromatischer Systeme modellieren“ damit gemeistert, und ich habe es gespeichert.\n\nAls Nächstes steht die Prüfung „Wasserstoff ohne Druckflasche“ an. Sie funktioniert wie eine schriftliche Klausur: Du bekommst alle Teilaufgaben auf einmal, arbeitest allein und gibst einmal ab. Es geht um Reaktionswärmen und Bindungslängen ringförmiger Kohlenwasserstoffe, um den Schluss auf eine Struktur aus dem Verhalten gegenüber Brom und Wasserstoff und um die Prüfung einer fremden Erklärung. Passt es dir weiterzumachen, oder möchtest du noch bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0f67a7a-b06a-50b9-8edc-1f2a0d97520d",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a845ac31-549e-5ecf-bd1b-993030cea197"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wasserstoff ohne Druckflasche\n\nDas ist eine Prüfung. Du arbeitest alleine und gibst einmal komplett ab. Vorher kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Du kannst höchstens **20 Punkte** erreichen. Strukturen darfst du zeichnen, als Halbstrukturformel schreiben oder in Worten beschreiben.\n\n---\n\n**Wasserstoff ohne Druckflasche**\n\nWasserstoff ist ein Gas und braucht viel Platz. Man kann ihn aber an eine Flüssigkeit binden und bei Bedarf wieder abspalten. Dafür eignen sich ringförmige Kohlenwasserstoffe. Beim Binden wird Wärme frei. Beim Abspalten muss man genauso viel Wärme wieder zuführen. Beides läuft nur mit einem Katalysator. So heißt ein Stoff, der eine Reaktion beschleunigt und am Ende unverändert vorliegt.\n\nDie Tabelle vergleicht drei Flüssigkeiten, die so viel Wasserstoff binden, wie sie können. Alle Wärmen gelten je Mol.\n\n| Stoff | Summenformel | Bau des Moleküls | bindet | Wärme |\n| --- | --- | --- | --- | --- |\n| X, Toluol | C₇H₈ | Benzolring, an dem eine CH₃-Gruppe ein H-Atom ersetzt | drei H₂ | 205 kJ |\n| Y, Cycloheptatrien | C₇H₈ | Ring aus sieben C-Atomen, sechs CH-Gruppen mit drei Doppelbindungen und eine CH₂-Gruppe | drei H₂ | 302 kJ |\n| Z | C₈H₈ | unbekannt | vier H₂ | 320 kJ |\n\nZum Vergleich: Eine einzelne gewöhnliche Doppelbindung in einem Molekül dieser Größe bindet ein H₂ und gibt dabei rund 115 kJ ab.\n\n**A · Drei Flüssigkeiten und ein Feststoff**\n\nX und Y haben dieselbe Summenformel, und in beide Ringe zeichnet man drei Doppelbindungen. Trotzdem gibt X viel weniger Wärme ab. Erkläre den Unterschied mit den p-Orbitalen der Ringatome. Prüfe außerdem, ob du die Doppelbindungen in Y so um den Ring verschieben kannst wie in X, ohne Ladungen zu schreiben.\n\nTropft man im Dunkeln Bromlösung zu Z, bindet jedes Molekül genau ein Br₂. X bindet unter denselben Bedingungen keines. Welche Struktur hat Z? Leite sie aus der Bromprobe und aus den Wärmen her. Welches Produkt entsteht mit Brom, und warum bindet Z nicht noch mehr davon?\n\nAuch der Feststoff Biphenyl kann Wasserstoff binden. Sein Molekül besteht aus zwei Benzolringen, die eine Bindung verbindet: C₆H₅–C₆H₅. Sie ist 149 pm lang. Eine reine Einfachbindung zwischen zwei solchen Ringen wäre 150 pm lang. Beschreibe alle Grenzstrukturen ohne Ladungen und nenne ihre Zahl. Versuche dann, eine Grenzstruktur mit einer Doppelbindung zwischen den Ringen aufzustellen, in der alle Elektronen Paare bilden. Was geschieht dabei mit den übrigen π-Elektronen? Welche Grenzstrukturen beschreiben Biphenyl gut, welche kaum? Begründe mit der Energie und prüfe dein Urteil an den beiden Längen.\n\n**B · Immer in Bewegung?**\n\nJemand erklärt die Werte von X so: „In Toluol tauschen die drei Doppelbindungen ständig ihre Plätze. Mal liegt die eine Grenzstruktur vor, mal die andere. Beim Messen erhält man für alle sechs Ringbindungen denselben Mittelwert. Und weil keine Doppelbindung lange an ihrem Platz bleibt, gibt X so wenig Wärme ab.“\n\nWas stimmt, was nicht? Widerlege den Fehler mit Werten aus der Tabelle und dem Vergleichswert. Erkläre dann richtig, was die Grenzstrukturen über das Molekül aussagen.\n\n**C · Halb beladen**\n\nMan lässt X Wasserstoff binden und bricht nach einiger Zeit ab. In der Flüssigkeit findet man unverändertes Toluol und fertiges Methylcyclohexan, C₇H₁₄. Moleküle, die erst ein oder zwei H₂ gebunden haben, findet man kaum. Erkläre das mit den Elektronen im Ring. Welche der beiden Flüssigkeiten X und Y würdest du als Speicher wählen, wenn das Abspalten möglichst wenig Wärme kosten soll? Begründe mit der Tabelle.\n\n---\n\nSchick deine Lösung gesammelt in einer Nachricht, schriftlich oder gesprochen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Drei Flüssigkeiten und ein Feststoff**\n\n*X und Y*\nErwartet für drei gewöhnliche Doppelbindungen: 3 · 115 = 345 kJ.\n- X (Toluol): 345 − 205 = 140 kJ weniger als erwartet. Alle sechs Ringatome sind sp²-hybridisiert, der Ring ist flach, und jedes Atom hat ein p-Orbital. Die sechs parallelen p-Orbitale überlappen im ganzen Ring. Die sechs π-Elektronen (4n+2 mit n = 1) sind delokalisiert und sparen etwa 140 kJ.\n- Y (Cycloheptatrien): 345 − 302 = 43 kJ weniger als erwartet. Die CH₂-Gruppe ist sp³-hybridisiert und hat kein p-Orbital für das π-System. Die p-Orbitale bilden also keinen geschlossenen Ring. Die drei Doppelbindungen sind nur offenkettig konjugiert, das spart wenig.\n- Verschieben der Doppelbindungen in Y: Ich nummeriere C1=C2, C3=C4, C5=C6, C7 ist CH₂. Verschiebe ich auf C2=C3 und C4=C5, bleiben C1 und C6 ohne Partner, weil C7 keine Doppelbindung eingehen kann. Ohne Ladungen geht das also nicht. Y hat keine zweite Grenzstruktur, X hat zwei.\n\n*Z*\n- Erwartet für vier gewöhnliche Doppelbindungen: 4 · 115 = 460 kJ. Gemessen sind 320 kJ, also 140 kJ weniger. Das ist genau die Ersparnis eines Benzolrings (wie bei Toluol).\n- Z bindet in der Kälte im Dunkeln nur ein Br₂. Also gibt es eine echte, isolierte C=C-Bindung und einen Benzolring, der nicht addiert.\n- Struktur: Styrol (Phenylethen), C₆H₅–CH=CH₂.\n- Kontrolle: Das ergibt C₈H₈. Für die Hydrierung gilt 115 kJ (Vinylgruppe) + 205 kJ (Ring wie Toluol) = 320 kJ, das passt zur Messung. Es bindet 1 + 3 = 4 H₂.\n- Produkt mit Brom: 1,2-Dibrom-1-phenylethan, C₆H₅–CHBr–CH₂Br.\n- Warum nicht mehr Brom: Eine Addition am Ring würde die Aromatizität zerstören und etwa 140 kJ kosten. Ohne Katalysator und ohne Licht passiert das nicht.\n\n*Biphenyl*\n- Grenzstrukturen ohne Ladungen mit Einfachbindung zwischen den Ringen: Jeder Ring hat 2 Kekulé-Formeln, das ergibt 2 · 2 = **4** Grenzstrukturen.\n- Versuch mit Doppelbindung zwischen den Ringen: Das C-Atom 1 und das C-Atom 1' bilden eine Doppelbindung. Im Ring bleiben dann 5 C-Atome (C2 bis C6) mit 5 π-Elektronen. Ich kann nur C2=C3 und C4=C5 setzen, C6 bleibt allein. Dasselbe passiert im zweiten Ring. Es bleiben zwei ungepaarte Elektronen, also eine Diradikal-Struktur. Eine Struktur mit lauter Elektronenpaaren gibt es nicht.\n- Bewertung: Die vier Strukturen mit Einfachbindung beschreiben das Molekül gut. Beide Ringe sind aromatisch und sparen 2 · 150 kJ. Die Diradikal-Struktur ist energiereich, denn beide Ringe verlieren ihre Aromatizität, und sie hat ungepaarte Elektronen. Sie trägt kaum bei.\n- Längenprüfung: Die gemessenen 149 pm entsprechen fast der reinen Einfachbindung von 150 pm. Die Bindung hat also kaum Doppelbindungscharakter. Das passt zum Urteil.\n\n**B · Immer in Bewegung?**\n\n*Falsch:*\n- Die Doppelbindungen tauschen nicht ständig ihre Plätze. Es gibt kein Hin und Her zwischen zwei Zuständen.\n- Selbst wenn es so wäre, würde das nichts erklären. Drei Doppelbindungen, die nur wandern, würden weiterhin 3 · 115 = 345 kJ abgeben. Gemessen sind aber nur 205 kJ.\n\n*Richtig:*\n- Die Grenzstrukturen sind nur Hilfsformeln. Das reale Molekül hat eine einzige Elektronenverteilung, ein Hybrid.\n- Die sechs π-Elektronen sind über den ganzen Ring delokalisiert. Alle sechs Bindungen sind gleich (139 pm), mit einer Bindungsordnung von etwa 1,5.\n- Dieser Zustand liegt energetisch tiefer als jede einzelne Grenzstruktur. Die Differenz von 345 − 205 = 140 kJ ist die Delokalisierungsenergie. Dafür ist keine Bewegung nötig.\n\n**C · Halb beladen**\n\n- Im Toluol ist der Ring aromatisch. Bindet er das erste H₂, entsteht ein Cyclohexadien. Dabei geht die Delokalisierung verloren, und die Reaktion verliert etwa 140 kJ an Stabilisierung. Dieser erste Schritt ist der schwierige.\n- Danach sind die Doppelbindungen gewöhnlich, und die beiden weiteren H₂ werden rasch gebunden. Zwischenstufen mit ein oder zwei H₂ verschwinden schnell. Man findet daher nur Toluol und fertiges Methylcyclohexan.\n- Wahl als Speicher: **X (Toluol)**. Das Abspalten kostet genauso viel Wärme, wie beim Binden frei wurde, bei X also 205 kJ, bei Y 302 kJ. X braucht weniger Wärme, weil der aromatische Ring schon stabil ist und beim Binden weniger Energie abgibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 19 von 20 Punkten. Bestanden** (Grenze: 17). Ich habe es gespeichert, nach meiner Einschätzung ist das Lernziel „Wasserstoff ohne Druckflasche“ damit gemeistert.\n\n**A · X und Y (4/4):** Du hast mit den p-Orbitalen erklärt, dass in X sechs Elektronen über den geschlossenen Ring verteilt sind. In Y unterbricht die sp³-CH₂-Gruppe den Kreis. Dass sich die Doppelbindungen in Y ohne Ladungen nicht verschieben lassen, hast du richtig gezeigt.\n\n**A · Z (4/4):** Du hast aus dem einen gebundenen Br₂ auf genau eine gewöhnliche Doppelbindung geschlossen. Die übrigen 205 kJ passen zu einem Benzolring. Daraus folgt Styrol. Das Produkt C₆H₅–CHBr–CH₂Br und den Grund, warum der Ring kein Brom bindet, hast du ebenfalls richtig genannt.\n\n**A · Biphenyl (3/4):**\n- **Richtig:** Du hast die 4 Grenzstrukturen ohne Ladungen gefunden. Dein Urteil über gute und schlechte Strukturen hast du mit der Energie und mit den Längen 149 pm und 150 pm belegt.\n- **Abzug:** Bei der Doppelbindung zwischen den Ringen hast du ein Diradikal mit ungepaarten Elektronen erhalten und geschrieben, eine Struktur mit lauter Elektronenpaaren gebe es nicht. Die Aufgabe verlangte aber, dass alle Elektronen Paare bilden. Das geht: Die beiden übrigen π-Elektronen gehen beide an das einzelne C-Atom des einen Rings, das wird negativ. Das einzelne C-Atom des anderen Rings geht leer aus und wird positiv. Die Struktur hat also getrennte Ladungen und eine Doppelbindung weniger. Das macht sie energiereich, und deshalb trägt sie kaum bei. Dein Fazit war richtig, nur der Weg dorthin nicht ganz.\n\n**B (4/4):** Du hast das Tauschen der Doppelbindungen mit den Zahlen widerlegt. Auch bei ständigem Wechsel kämen 345 kJ heraus, gemessen sind aber 205 kJ. Du hast richtig erklärt, dass Toluol ein einziges Molekül mit verteilten Elektronen ist und dass die Grenzstrukturen nur Hilfsformeln sind.\n\n**C (4/4):** Schon das erste H₂ zerstört die Delokalisierung, deshalb ist dieser Schritt schwer. Die beiden weiteren H₂ folgen rasch, weil dann gewöhnliche Doppelbindungen vorliegen. Als Speicher hast du X gewählt und mit 205 kJ gegenüber 302 kJ begründet.\n\nDu hast damit alle Lernziele dieses Abschnitts erreicht. Das Curriculum zeigt aktuell kein weiteres Ziel an. Möchtest du zu dieser Prüfung noch Fragen besprechen, etwa zum Biphenyl-Teil? Oder wir machen hier Schluss. Ich starte ohne dein Okay nichts Neues."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 19
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 29.6,
+    "learner": 29.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Erklärung zum Biphenyl-Teil. Ich habe dazu noch eine Frage: Bei der Struktur mit Doppelbindung zwischen den Ringen hatte ich 5 π-Elektronen pro Ring gezählt. Wenn die beiden übrigen Elektronen jetzt beide an ein C-Atom gehen, das dadurch negativ wird, wo steht dann die Doppelbindung zwischen den Ringen im Vergleich zu den übrigen Doppelbindungen in den Ringen? Ich möchte sicher sein, dass ich die Elektronen richtig zähle.\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zur Elektronenzählung**\n\nDeine Zählung war richtig. Pro Ring hast du 5 π-Elektronen übrig. Wenn man die Elektronen komplett mitzählt, sieht es so aus:\n\n- Beide Ringe zusammen haben 12 π-Elektronen, eines pro C-Atom.\n- Die Doppelbindung zwischen den Ringen (C1=C1′) belegt 2 davon, je eines von C1 und C1′. Es ist eine ganz gewöhnliche Doppelbindung mit einem Elektronenpaar. Sie steht formal gleichberechtigt neben den anderen.\n- In jedem Ring bleiben 5 C-Atome (C2 bis C6) mit je einem Elektron. Vier von ihnen bilden zwei Doppelbindungen, zusammen 8 Elektronen für 4 Doppelbindungen in beiden Ringen.\n- Ein C-Atom pro Ring bleibt übrig. Es kann nur ein ortho- oder para-Atom sein, also C2, C4 oder C6. Bliebe C3 oder C5 übrig, stünde daneben noch ein weiteres C-Atom allein.\n- Damit sind 2 + 8 = 10 der 12 Elektronen verbraucht, und **2 Elektronen sind noch frei**. Mehr gibt es nicht zu zählen.\n\nDie Verteilung dieser zwei Elektronen auf die zwei einzelnen C-Atome unterscheidet deine Lösung von der Musterlösung:\n\n- **Dein Weg:** Jedes einzelne C-Atom behält sein Elektron. Das gibt zwei ungepaarte Elektronen, also ein Diradikal. Das ist gezählt richtig, aber es erfüllt nicht die Aufgabenbedingung, dass alle Elektronen Paare bilden.\n- **Musterlösung:** Beide Elektronen gehen an dasselbe C-Atom und bilden dort ein freies Paar. Es hat dann 8 Außenelektronen und wird negativ. Das andere C-Atom hat nur 6 Außenelektronen und wird positiv.\n\nIn beiden Fällen gibt es 5 Doppelbindungen statt 6, also keinen Benzolring mehr mit Delokalisierung. Deshalb tragen diese Formeln kaum etwas zur Beschreibung von Biphenyl bei.\n\n**Wie es weitergeht**\n\nIm Moment ist kein Lernziel aktiv, und es gibt keinen automatischen Vorschlag. Du wählst den Bereich, in dem es weitergehen soll. Ich kann dir diese anbieten:\n\n- **Benzol und seine Verwandten**: der Bereich, in dem wir gerade waren, und der nächstliegende\n- **Halbjahr Q1**\n- **Sekundarstufe II**\n- **Chemie** (Gesamtübersicht)\n\nWelchen möchtest du? Ich würde mit „Benzol und seine Verwandten“ anfangen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Erklärung, jetzt habe ich die Zählung verstanden: 12 π-Elektronen, 2 für die Doppelbindung zwischen den Ringen, 8 für vier Doppelbindungen in den Ringen, und die übrigen 2 bilden entweder zwei Einzelelektronen (Diradikal) oder ein freies Paar an einem C-Atom. Ich möchte gern weiterlernen und wähle „Benzol und seine Verwandten“, wie du es empfohlen hast.",
+   "coach": [
+    "Der Bereich „Benzol und seine Verwandten“ ist jetzt dein Fokus. Hier kannst du als Nächstes starten:\n\n1. **Elektrophile Substitution am Aromaten modellieren**: Du modellierst, wie ein Elektrophil am aromatischen Ring angreift. Das knüpft direkt an unser Thema an: Der Ring behält am Ende seine Delokalisierung.\n2. **Halogenierung und Nitrierung am Aromaten beschreiben**: Du erläuterst den Mechanismus der elektrophilen Substitution an diesen beiden Beispielen und diskutierst die Reaktionsbedingungen.\n3. **Acidität und Basizität mit induktiven und mesomeren Effekten begründen**: Du vergleichst die Acidität und Basizität ausgewählter Teilchen mithilfe der induktiven und mesomeren Effekte.\n\nMein Vorschlag ist Nr. 1. Es ist der allgemeine Mechanismus, und Nr. 2 baut darauf auf. Du kannst aber jedes der drei Ziele wählen. Welches möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:bb0bab81-7f70-56ee-b343-1933d3bb0037"
+      ],
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b98f89e2-39f3-595b-9653-83e9412eecd1"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Elektrophile Substitution am Aromaten modellieren“, so wie du es empfiehlst. Das passt gut zu dem, was wir gerade gemacht haben: Der Ring soll seine Delokalisierung behalten, und ich möchte verstehen, warum das Elektrophil trotzdem angreifen kann und am Ende substituiert statt addiert wird.",
+   "coach": [
+    "Dein aktives Lernziel: Elektrophile Substitution am Aromaten modellieren\n\nDeine Frage passt genau zum Thema: Der Ring greift nicht an, sondern wird angegriffen. Das geht, weil die Delokalisierung nur kurz verloren geht und danach zurückkommt.\n\n**Das Modell für jedes Elektrophil E⁺**\n\nDer Austausch läuft immer in zwei Schritten ab:\n\n1. C₆H₆ + E⁺ → [C₆H₆E]⁺\n2. [C₆H₆E]⁺ → C₆H₅E + H⁺\n\n**Elektronen zählen**\n- **Vorher:** Der Ring hat 6 verteilte Elektronen.\n- **Schritt 1:** Zwei davon bilden die Bindung zu E. Den fünf anderen C-Atomen bleiben 4 Elektronen. Das C-Atom mit E hat vier Partner und gehört nicht mehr zum delokalisierten System. Das kostet die besondere Stabilität, deshalb ist dieser Schritt der langsame.\n- **Schritt 2:** Am selben C-Atom löst sich das H-Atom als H⁺ ab. Sein Bindungspaar kehrt in den Ring zurück. Es sind wieder 6 Elektronen, und der Ring ist so stabil wie vorher. Dieser Schritt ist schnell.\n\n**Ein echtes Beispiel: der Weg zum Ibuprofen**\n\nHier muss Kohlenstoff an den Ring. Das Elektrophil entsteht so:\n\nCH₃–CO–Cl + AlCl₃ → CH₃–CO⁺ + AlCl₄⁻\n\nMit CH₃–CO⁺ als E⁺ liefert das Modell aus Benzol C₆H₅–CO–CH₃ und ein Proton. AlCl₄⁻ nimmt es auf, dabei entsteht HCl. Auch ein Alken kann ein Elektrophil liefern: CH₂=CH₂ + H⁺ → CH₃–CH₂⁺.\n\n**Drei Fragen für jeden neuen Fall**\n1. Welches Teilchen ist das Elektrophil, und woher kommt es?\n2. Welches Produkt entsteht, wenn es ein H-Atom ersetzt?\n3. Wer nimmt das Proton auf?\n\n**Häufiger Fehler:** Im zweiten Schritt bindet ein Anion an den Ring, wie beim Alken. Dann blieben dem Ring nur vier Elektronen in zwei gewöhnlichen Doppelbindungen, und die besondere Stabilität käme nicht zurück. Gibt er dagegen das Proton ab, gewinnt er sie wieder. Ein Elektrophil greift an, ein H-Atom wird ersetzt. Deshalb heißt es Substitution.\n\n**Aufgabe: Schwerer Wasserstoff am Ring**\n\nDeuterium, D, ist Wasserstoff, dessen Kern zusätzlich ein Neutron enthält. Es reagiert wie gewöhnlicher Wasserstoff, ist aber schwerer. Deshalb kann man messen, wie viele D-Atome ein Molekül trägt.\n\nMan mischt Benzol mit einer sehr starken Säure, die nur D⁺ abgeben kann. Von der Säure ist viel mehr da als vom Benzol. Zuerst findet man C₆H₅D, später immer schwerere Moleküle und am Ende fast nur C₆D₆. Das Anion der Säure findet man an keinem Ring.\n\n1. Setz D⁺ in das Modell ein. Beschreibe den ersten Austausch in zwei Teilschritten. Wie viele verteilte Elektronen hat der Ring vorher, dazwischen und nachher?\n2. Im Teilchen dazwischen sitzen ein H-Atom und ein D-Atom am selben C-Atom. Was entsteht, wenn sich nicht H⁺ ablöst, sondern D⁺? Warum sind am Ende trotzdem fast alle H-Atome ersetzt?\n3. Warum bindet das Anion der Säure nicht an den Ring?\n\nSchreib deine Antworten einfach in den Chat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b98f89e2-39f3-595b-9653-83e9412eecd1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 2.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,832 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2ba7e69f-8bcf-5a5d-9c88-eea97f5a0b33",
+ "label": "atoms-as-the-building-blocks-of-substances",
+ "title": "Atome als Bausteine der Stoffe",
+ "taskId": "67c86633-d704-5494-b211-d0990aa51d8e",
+ "contentSha256": "sha256:c3596c2af1398ad15c30bb203a23abd0ae95fbc480fe44f7b5ceeea9483b662c",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 4: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7b020ccc97ca8f9497c715f8942bade6e31d4fa27207a41d48fbf1ceb249df7d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-d7363667",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "atoms-as-the-building-blocks-of-substances"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-d7363667/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:01b0a6a8fdd0b28549bd38c2cbc1d983728cca072b79838da2d27ba8ac1c22d2",
+   "sha256": "sha256:33b4bc12d3804edcdd56a34a738422cf0cd3873799f87f5df8e096d9a6d3b2a0",
+   "bytes": 33469,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 8,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "67c86633-d704-5494-b211-d0990aa51d8e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:864b38f402087d7868ce810a512ba573dea4a70613368961e818ed72bdbfb6a2",
+    "rubricRevision": "sha256:f9b21fbf5e73fcaf4db155aa74c5c97d65a0117ee424af68c93c7090b79b9425",
+    "fingerprint": "sha256:b243c40361c06905d6ea5b95fd3d57ab6c01be94bc7e2cebcab3dc8787aeb667",
+    "passedAt": "2026-12-24T19:48:58.046305Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:864b38f402087d7868ce810a512ba573dea4a70613368961e818ed72bdbfb6a2",
+    "rubricRevision": "sha256:f9b21fbf5e73fcaf4db155aa74c5c97d65a0117ee424af68c93c7090b79b9425",
+    "fingerprint": "sha256:b243c40361c06905d6ea5b95fd3d57ab6c01be94bc7e2cebcab3dc8787aeb667",
+    "passedAt": "2026-12-24T19:48:58.046305Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "toTitle": "Angeleitete chemische Untersuchungen sicher durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "67c86633-d704-5494-b211-d0990aa51d8e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:47:23.819Z",
+   "endedAt": "2026-12-24T19:47:54.417Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:47:55.191Z",
+   "endedAt": "2026-12-24T19:49:34.390Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e0d05c36-eaac-4c75-8ead-3fd5bdafefca": "Konstante Massenverhältnisse beschreiben",
+  "9b5d6326-d27c-4ece-8c72-debda705464a": "Dalton-Modell und Modellcharakter erläutern",
+  "67c86633-d704-5494-b211-d0990aa51d8e": "Das zerrissene Etikett",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.6232,
+  "learnerUsd": 0.1523,
+  "totalUsd": 0.7755
+ },
+ "startedAt": "2026-12-24T19:47:23.819Z",
+ "finishedAt": "2026-12-24T19:49:34.390Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konstante Massenverhältnisse beschreiben\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Einstieg:** Saft kannst du mit beliebig viel Wasser mischen. Aber kannst du auch den Schwefelanteil in einem bestimmten Kupfersulfid beliebig ändern?\n\nEin Beispiel mit Magnesium und Sauerstoff:\n- Probe 1: 3 g Magnesium + 2 g Sauerstoff → 5 g Magnesiumoxid\n- Probe 2: 6 g Magnesium + 4 g Sauerstoff → 10 g Magnesiumoxid\n\nTeilst du die Massen aus Probe 2 durch zwei, bekommst du wieder 3 g und 2 g. Das Massenverhältnis von Magnesium zu Sauerstoff bleibt also bei rund 3 : 2.\n\nBei Kupfer(I)-sulfid kommen auf 4 g Kupfer rund 1 g Schwefel. Nun liegen 8 g Kupfer und 3 g Schwefel bereit, und es entsteht nur dieses Sulfid.\n\n**Deine erste Idee:** Wie viel Schwefel reagiert, und was passiert mit dem Rest? Schreib mir einfach, was du denkst. Wenn dir das noch unklar ist, erkläre ich es dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b5d6326-d27c-4ece-8c72-debda705464a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, es reagieren nur 2 g Schwefel, weil auf 4 g Kupfer ja 1 g Schwefel kommen und 8 g Kupfer genau das Doppelte sind. Dann bleibt 1 g Schwefel übrig, der nicht reagiert.",
+   "coach": [
+    "Richtig. 8 g Kupfer sind das Doppelte von 4 g. Also reagieren 2 g Schwefel, und 1 g Schwefel bleibt übrig. Es entstehen 10 g Sulfid. Das Verhältnis Kupfer zu Schwefel bleibt dabei 4 : 1. Dein Gedanke, dass nur zählt, was reagiert, stimmt.\n\nJetzt eine Aufgabe, die du allein löst. Sie ist aus dem Fachraum:\n\nIn beiden Versuchen entsteht dasselbe Eisensulfid. Der gesamte Schwefel reagiert. Die Daten sind gerundet.\n\n| Versuch | Eisen zu Beginn | Eisen übrig | Reines Eisensulfid |\n| --- | --- | --- | --- |\n| Klein | 7,8 g | 0,8 g | 11 g |\n| Groß | 14 g | nichts | 22 g |\n\n1. Wie viel Schwefel hat jeweils reagiert? Zeige an beiden Versuchen, in welchem Massenverhältnis sich Eisen und Schwefel verbinden.\n2. Jemand vergleicht im kleinen Versuch die Masse des Eisens zu Beginn mit deiner berechneten Schwefelmasse. Was ist an diesem Verhältnis für das Sulfid falsch?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schwefelmasse**\n\nKleiner Versuch: Eisen, das reagiert hat: 7,8 g − 0,8 g = 7,0 g. Das Sulfid wiegt 11 g, also Schwefel: 11 g − 7,0 g = 4,0 g.\nVerhältnis Eisen : Schwefel = 7,0 : 4,0 = 7 : 4.\n\nGroßer Versuch: Alles Eisen reagiert, also 14 g. Sulfid 22 g, also Schwefel: 22 g − 14 g = 8 g.\nVerhältnis Eisen : Schwefel = 14 : 8 = 7 : 4.\n\nKontrolle: 14 : 8 geteilt durch 2 ergibt 7 : 4. Beide Versuche haben dasselbe Verhältnis, das passt zu einem Stoff mit konstanter Zusammensetzung.\n\n**2. Fehler im Vergleich**\n\nWer 7,8 g Eisen zu Beginn mit 4,0 g Schwefel vergleicht, rechnet 7,8 : 4,0 = 1,95 : 1, also etwa 39 : 20. Das ist falsch, weil 0,8 g Eisen gar nicht reagiert haben und nicht im Sulfid stecken. Für das Sulfid zählt nur das Eisen, das wirklich reagiert hat (7,0 g). Dann stimmt das Verhältnis 7 : 4 wieder.",
+   "coach": [
+    "Das hast du sauber gelöst:\n\n- **Schwefelmassen:** Du hast richtig mit dem Eisen gerechnet, das wirklich reagiert hat. Im kleinen Versuch sind das 7,8 g − 0,8 g = 7,0 g Eisen und damit 4,0 g Schwefel. Im großen Versuch sind es 14 g Eisen und 8 g Schwefel.\n- **Gleiches Verhältnis:** In beiden Versuchen kommst du auf Eisen : Schwefel = 7 : 4. Das passt zu einem Stoff mit konstanter Zusammensetzung.\n- **Fehleranalyse:** Du hast erklärt, dass die 0,8 g übriges Eisen nicht im Sulfid stecken. Deshalb darf man nur mit dem umgesetzten Eisen rechnen.\n\nNach meiner Einschätzung hast du dieses Lernziel („Konstante Massenverhältnisse beschreiben“) damit gemeistert. Es ist gespeichert.\n\nDas nächste Thema ist „Dalton-Modell und Modellcharakter erläutern“. Dort geht es darum, wie Daltons Atomhypothese das feste Massenverhältnis erklärt. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e0d05c36-eaac-4c75-8ead-3fd5bdafefca",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Mitmachen! Dein Fortschritt ist gespeichert. Bis zum nächsten Mal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dalton-Modell und Modellcharakter erläutern\n\nSchön, dass du weiterlernst! Du kennst schon die Massenerhaltung und das Teilchenmodell. Darauf bauen wir jetzt auf.\n\n**Worum geht es?** Bei einer chemischen Reaktion entstehen neue Stoffe, und trotzdem bleibt die Gesamtmasse gleich. John Dalton wollte das erklären. Seine Idee: Alle Stoffe bestehen aus winzigen Bausteinen, den Atomen. Jede Atomart hat dabei ihre eigene feste Masse. Bei einer Reaktion ordnen sich die Atome nur neu an. Keines entsteht und keines verschwindet. Deshalb bleibt die Masse gleich. Und weil in einer Verbindung immer dieselbe Zahl von Atomen jeder Art zusammentritt, bleibt auch das Massenverhältnis fest.\n\nWichtig ist, drei Dinge auseinanderzuhalten:\n- **Gesetz:** Es fasst viele Messungen zusammen.\n- **Hypothese:** Sie erklärt das Gesetz als prüfbare Vermutung.\n- **Modell:** Es stellt Atome vereinfacht dar und hat Grenzen. Zum Beispiel sind Atome nicht bunt. Die Farben helfen nur beim Zählen.\n\n**Deine Aufgabe: Die Tüte mit den Schrauben**\n\nIn einer Tüte liegen fünf gleiche Schrauben und zehn gleiche Muttern. Eine Schraube wiegt 10 g, eine Mutter 4 g. Stell dir vor, du drehst auf jede Schraube zwei Muttern. Schrauben stehen für eine Atomart, Muttern für eine andere.\n\n1. Wie viel wiegen die Schrauben und die Muttern jeweils für sich? Vergleiche eine Schraube mit ihren beiden Muttern und alle fünf Schrauben mit ihren Muttern.\n2. Warum bleibt das Massenverhältnis gleich? Erkläre das mit der Zahl der Muttern pro Schraube und der Masse der einzelnen Teile.\n3. Bei vielen Proben derselben reinen Verbindung findet man immer dasselbe Massenverhältnis der Elemente. Was ist hier das Gesetz, was ist Daltons Hypothese und was ist dein Modell? Nenne außerdem eine Grenze des Modells.\n\nProbier es gern zuerst allein. Wenn du magst, schreib mir auch deine ersten Ideen, auch unfertige. Wenn etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Massen**\n- 5 Schrauben: 5 · 10 g = 50 g\n- 10 Muttern: 10 · 4 g = 40 g\n- Eine Schraube mit ihren zwei Muttern: 10 g + 2 · 4 g = 18 g\n- Alle fünf Schrauben mit ihren Muttern: 50 g + 40 g = 90 g. Probe: 5 · 18 g = 90 g. ✓\n\n**2. Warum bleibt das Massenverhältnis gleich?**\nJede Schraube bekommt immer genau zwei Muttern. Das Verhältnis Schrauben zu Muttern ist bei einer Schraube 10 g : 8 g = 5 : 4. Bei fünf Schrauben ist es 50 g : 40 g, also auch 5 : 4. Weil jedes Teil immer dieselbe Masse hat und immer dieselbe Zahl Muttern auf eine Schraube kommt, ändert sich das Verhältnis nicht, egal wie viele Schrauben ich nehme. Bei Atomen ist es genauso: Jede Atomart hat eine feste Masse, und in der Verbindung treten immer dieselben Zahlen zusammen.\n\n**3. Gesetz, Hypothese, Modell**\n- Gesetz: Bei vielen Proben derselben reinen Verbindung findet man immer dasselbe Massenverhältnis der Elemente. Das ist eine Zusammenfassung von Messungen.\n- Hypothese: Daltons Vermutung, dass Stoffe aus Atomen mit je fester Masse bestehen und sich in einer Verbindung immer in derselben Zahl verbinden. Damit erklärt er das Gesetz.\n- Modell: Meine Schrauben und Muttern (oder farbige Kugeln), die Atome vereinfacht darstellen.\n- Grenze: Atome sind keine Schrauben oder Kugeln mit Farbe und fester Form, und sie werden nicht mit Gewinde zusammengedreht. Das Modell zeigt zum Beispiel nicht, wie die Atome wirklich zusammenhalten.\n\nMeine Rechnung ist durch die Probe 5 · 18 g = 90 g geprüft.",
+   "coach": [
+    "Alle Kriterien sind gezeigt. Ich speichere das.",
+    "Das hast du sauber gelöst, und in meiner Einschätzung ist dieses Lernziel (Dalton-Modell und Modellcharakter erläutern) damit gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Rechnung:** Du hast alle Massen richtig bestimmt (50 g, 40 g, 18 g und 90 g). Die Probe 5 · 18 g = 90 g war ein guter Kontrollschritt.\n- **Erklärung:** Du hast das feste Verhältnis 5 : 4 mit der festen Zahl der Muttern pro Schraube und den gleichen Einzelmassen begründet. Außerdem hast du den Bogen zu den Atomen geschlagen.\n- **Gesetz, Hypothese, Modell:** Du hast die drei Begriffe klar getrennt und eine sinnvolle Grenze des Modells genannt.\n\nAls Nächstes steht eine Prüfung an: „Das zerrissene Etikett“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bearbeitest alle Teile allein und gibst sie einmal ab. Währenddessen gibt es keine Hinweise.\n\nPasst das für dich, oder möchtest du vorher noch bleiben und Fragen zum Dalton-Modell klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b5d6326-d27c-4ece-8c72-debda705464a",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "67c86633-d704-5494-b211-d0990aa51d8e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "67c86633-d704-5494-b211-d0990aa51d8e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir die Prüfung **„Das zerrissene Etikett“**. Du bearbeitest alles allein und gibst es einmal komplett ab. Bis dahin kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nEin Labor stellt zwei weiße Pulver her. Die Tabelle enthält vereinfachte Beispieldaten. Rechne mit diesen Werten.\n\n| Pulver | Zink im Pulver | Pulver insgesamt |\n| --- | --- | --- |\n| Zinkoxid | 6,5 g | 8,1 g |\n| Zinkoxid | 19,5 g | 24,3 g |\n| Zinksulfid | 6,5 g | 9,7 g |\n| Zinksulfid | 26 g | 38,8 g |\n\n**A · Die Pulver**\n\nWelches Massenverhältnis von Zink zum zweiten Element erkennst du bei jeder Verbindung? Zeige deinen Rechenweg für alle Proben. Vergleiche dann die beiden Pulver bei gleicher Zinkmasse. Mit welchem Faktor musst du die Sauerstoffmasse im Oxid multiplizieren, um die Schwefelmasse im Sulfid zu erhalten?\n\nAuf einem weiteren Glas steht nur noch „Zink…“. Darin sind 19,4 g eines der beiden reinen Pulver. Laut Protokoll waren anfangs 15,7 g Zink im Gefäß. Davon blieben 2,7 g übrig. Das Labor hat das übrige Zink entfernt und das gesamte entstandene Pulver in dieses Glas gefüllt. Welcher Name gehört aufs Glas? Begründe mit den Massen und gib auch an, wie viel Zink im Glas ist.\n\nWie erklärt Daltons Atomhypothese dein Ergebnis für die beiden Proben Zinkoxid? Stell dir vor, bei der Herstellung steht mehr Zink zur Verfügung, als mit dem vorhandenen Sauerstoff reagieren kann. Begründe, ob sich dadurch die Zusammensetzung des Zinkoxids ändert. Was geschieht mit den übrigen Zinkatomen?\n\n**B · Der Vorschlag**\n\nIn einem erfundenen Gespräch sagt jemand über eine andere Verbindung aus zwei Elementen: „Die Massen beider Elemente sind in ganzen Gramm angegeben. Ich gebe jedem Element eine eigene Farbe. Für jedes Gramm nehme ich eine Kugel in dieser Farbe. So kann ich das Massenverhältnis zeigen. Damit zeigt mein Modell genau, wie viele Atome der einen Sorte auf ein Atom der anderen kommen.“\n\nWas stimmt daran? Prüfe, ob der Schluss aus dem Modell folgt. Erkläre dazu, wie sich das Kugelmodell von einem Gesetz und von Daltons Hypothese unterscheidet. Welche Angabe fehlt, um aus dem Massenverhältnis das Zahlenverhältnis der Atome zu bestimmen?\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Du kannst sie schreiben oder sprechen. Wenn du sie in mehreren Nachrichten schickst, sag mir am Ende, dass du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "67c86633-d704-5494-b211-d0990aa51d8e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Pulver**\n\nZuerst berechne ich die Masse des zweiten Elements: Pulver insgesamt minus Zink.\n\nZinkoxid:\n- Probe 1: 8,1 g − 6,5 g = 1,6 g Sauerstoff. Zn : O = 6,5 : 1,6 = 65 : 16 (≈ 4,06 : 1).\n- Probe 2: 24,3 g − 19,5 g = 4,8 g Sauerstoff. Zn : O = 19,5 : 4,8 = 195 : 48 = 65 : 16. Das Verhältnis ist gleich. ✓\n\nZinksulfid:\n- Probe 3: 9,7 g − 6,5 g = 3,2 g Schwefel. Zn : S = 6,5 : 3,2 = 65 : 32 (≈ 2,03 : 1).\n- Probe 4: 38,8 g − 26 g = 12,8 g Schwefel. Zn : S = 26 : 12,8 = 260 : 128 = 65 : 32. Das Verhältnis ist gleich. ✓\n\nVergleich bei gleicher Zinkmasse (6,5 g): Im Oxid sind es 1,6 g Sauerstoff, im Sulfid 3,2 g Schwefel. Faktor: 3,2 g : 1,6 g = **2**. Man muss die Sauerstoffmasse mit 2 multiplizieren.\n\nDas Glas mit „Zink…\":\n- Zink, das reagiert hat: 15,7 g − 2,7 g = 13,0 g.\n- Masse des zweiten Elements: 19,4 g − 13,0 g = 6,4 g.\n- Verhältnis: 13,0 : 6,4 = 130 : 64 = 65 : 32. Das passt zu Zinksulfid.\n- Probe: Bei Zinkoxid wären zu 13,0 g Zink nur 13,0 g · 16/65 = 3,2 g Sauerstoff gehörig, also 16,2 g Pulver, nicht 19,4 g.\n\nAuf das Glas gehört **Zinksulfid**. Im Glas sind **13,0 g Zink**.\n\nDalton und Zinkoxid: Jedes Zinkatom hat eine feste Masse, jedes Sauerstoffatom auch. In Zinkoxid verbinden sich Zink- und Sauerstoffatome immer in derselben Zahl, zum Beispiel jeweils eins zu eins. Deshalb ist das Massenverhältnis in beiden Proben gleich (65 : 16), auch wenn die Probe dreimal so groß ist.\n\nBei zu viel Zink ändert sich die Zusammensetzung des Zinkoxids nicht. Es reagieren nur so viele Zinkatome, wie Sauerstoffatome als Partner da sind, und die Atome verbinden sich weiter im gleichen Zahlenverhältnis. Die übrigen Zinkatome finden keinen Sauerstoff. Sie bleiben unverändert als Zink übrig, wie die 2,7 g im Protokoll.\n\n**Teil B · Der Vorschlag**\n\nWas stimmt: Wenn man pro Gramm eine Kugel nimmt, zeigt das Kugelmodell das Massenverhältnis der Elemente richtig. Das ist als Veranschaulichung sinnvoll.\n\nDer Schluss folgt nicht: Eine Kugel steht hier für 1 g, nicht für ein Atom. Wie viele Atome in einem Gramm stecken, hängt davon ab, wie schwer das einzelne Atom ist. Zwei Elemente haben verschieden schwere Atome. Gleich viele Gramm bedeuten also nicht gleich viele Atome. Das Kugelmodell zeigt deshalb nicht das Zahlenverhältnis der Atome.\n\nUnterschied der drei Begriffe:\n- Das **Gesetz** fasst Messungen zusammen: Bei einer reinen Verbindung ist das Massenverhältnis immer gleich.\n- **Daltons Hypothese** erklärt das Gesetz mit Atomen fester Masse, die sich in festen Zahlen verbinden. Sie ist eine prüfbare Vermutung.\n- Das **Kugelmodell** stellt etwas vereinfacht dar und hat Grenzen. Hier steht eine Kugel für Gramm statt für Atome, das ist eine Grenze.\n\nEs fehlt die **Masse eines einzelnen Atoms** jeder Sorte, also das Verhältnis der Atommassen. Man teilt jede Elementmasse durch die Masse eines Atoms. Die Atomzahlen verhalten sich dann wie m₁/m_Atom1 : m₂/m_Atom2.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Das zerrissene Etikett“ ist bestanden, und in meiner Einschätzung ist das Lernziel gemeistert und gespeichert. Das war eine sehr starke Abgabe.\n\n**Bewertung nach Teilen**\n- **A, Massenverhältnisse (3/3):** Du hast die Masse des zweiten Elements für alle vier Proben aus „insgesamt minus Zink“ berechnet. Dabei hast du 65 : 16 beim Zinkoxid und 65 : 32 beim Zinksulfid gefunden. Dein Faktor 2 bei gleicher Zinkmasse stimmt (1,6 g Sauerstoff gegen 3,2 g Schwefel).\n- **A, das Glas (3/3):** Du hast nur das umgesetzte Zink gerechnet (15,7 g − 2,7 g = 13,0 g) und damit 6,4 g für das zweite Element erhalten. Das Verhältnis passt zu Zinksulfid. Deine Gegenprobe mit Zinkoxid (nur 16,2 g Pulver) war ein zusätzlicher Beleg.\n- **A, Dalton bei Zinküberschuss (3/3):** Du hast mit festen Atommassen und festem Zahlenverhältnis argumentiert. Die Zusammensetzung des Zinkoxids ändert sich nicht, und die überzähligen Zinkatome bleiben unverändert als Zink übrig.\n- **B, Der Vorschlag (3/3):** Du hast erkannt, dass die Kugeln hier Gramm darstellen und keine Atome. Das Modell zeigt deshalb nur das Massenverhältnis. Du hast es auch sauber von Gesetz und Hypothese abgegrenzt. Als fehlende Angabe hast du das Verhältnis der Atommassen genannt.\n\nEin kleiner Hinweis zur Formulierung: Dein „zum Beispiel eins zu eins“ bei Zinkoxid war nur ein Beispiel. Das tatsächliche Zahlenverhältnis lässt sich ohne die Atommassen nicht bestimmen. Das hast du in Teil B selbst richtig begründet.\n\nDamit sind in diesem Abschnitt alle drei Lernziele gemeistert. Im Moment gibt es kein weiteres Lernziel, das ich dir direkt vorschlagen kann.\n\nMöchtest du hier einen Punkt abschließen oder noch Fragen zur Aufgabe oder zur Musterlösung besprechen? Wenn du weiterlernen willst, sag einfach Bescheid, dann schaue ich nach, was als Nächstes offen ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "67c86633-d704-5494-b211-d0990aa51d8e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "67c86633-d704-5494-b211-d0990aa51d8e",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "67c86633-d704-5494-b211-d0990aa51d8e",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 17.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Bitte schau nach, was als Nächstes offen ist.",
+   "coach": [
+    "Ich habe nachgesehen: Im Moment ist kein Lernziel direkt als Nächstes vorgeschlagen. Der Abschnitt „Atome als Bausteine der Stoffe“ mit seinen drei Lernzielen ist komplett gemeistert. Damit es weitergehen kann, musst du einen Lernbereich auswählen. Zur Wahl stehen:\n\n1. **Klasse 8**: der Lernbereich, in dem dein bisheriger Abschnitt liegt. Hier sind noch weitere Themen offen.\n2. **Sekundarstufe I**: der breitere Bereich über alle Klassenstufen.\n3. **Chemie**: die gesamte Chemie am Gymnasium (Wurzel des Curriculums).\n\nIch würde dir **Klasse 8** empfehlen, weil das am besten an das anschließt, was du gerade gelernt hast. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Klasse 8**, weil du das empfiehlst und es am besten an den Abschnitt zu den Atomen anschließt. Danke für die Übersicht! Dort würde ich gern mit dem nächsten offenen Thema weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Angeleitete chemische Untersuchungen sicher durchführen\n\nDer Fokus steht jetzt auf Klasse 8. Hier geht es darum, wie man einen Versuch so plant und protokolliert, dass er eine Vermutung wirklich prüft. Die Sicherheitsregeln und die Laborarbeitsweisen kennst du schon.\n\n**Ein Beispiel:** Zwei gleich große Eiswürfel liegen auf gleichen Tellern, einer in der Sonne, einer im Schatten. Die Hypothese lautet: „In der Sonne schmilzt das Eis schneller.“ Beide Würfel stammen aus derselben Eisform und starten gleichzeitig. Gemessen wird, wann das letzte Stück Eis verschwindet. Nach 18 min ist in der Sonne kein Eis mehr zu sehen, im Schatten liegt noch ein Stück. Das stützt die Vermutung. Es zählt aber nur, wenn alles andere gleich war. Wäre der Würfel im Schatten größer gewesen, könnte das allein die längere Zeit erklären.\n\n**Deine Aufgabe: Wann ist das letzte Korn weg?**\n\nPrüfe die Hypothese, dass fester Zucker beim Rühren schneller verschwindet. Du kannst den Versuch zu Hause machen. Falls das nicht geht, findest du unten Beispieldaten.\n\n1. Stell zwei gleiche, durchsichtige Trinkgläser sicher in die Tischmitte. Gib in jedes Glas 200 mL Wasser aus demselben Krug bei Zimmertemperatur. Nimm zwei gleich große Stücke Würfelzucker aus derselben Packung, je etwa 3 g.\n2. Teste die Gläser nacheinander. Starte die Stoppuhr, sobald der Würfel im Wasser ist.\n   - Lass das erste Glas ruhig stehen.\n   - Rühre im zweiten gleichmäßig und vorsichtig mit einem Löffel, ohne den Würfel zu zerdrücken.\n3. Stoppe, wenn kein fester Zucker mehr zu sehen ist. Siehst du nach 10 min noch Körner, brich den Versuch für dieses Glas ab. Koste nichts. Gieß das Zuckerwasser in den Ausguss und spüle alles nach.\n\n**Gib dein Rohprotokoll ab:**\n- Schreib für jedes Glas sofort auf, wann und wie du angefangen hast.\n- Halte fest, was in beiden Gläsern gleich war.\n- Notiere beim Stoppen die Zeit und was du siehst.\n- Warum prüft der Vergleich die Hypothese?\n- Was weißt du über die Zeiten, wenn beim Abbruch nur in einem Glas noch Körner liegen? Und was, wenn in beiden noch welche liegen?\n\n**Beispieldaten**, falls der Versuch nicht gelingt: Ohne Rühren sind nach 10 min noch Körner am Boden. Mit Rühren ist nach 74 s kein Korn mehr zu sehen. Diese Daten ersetzen dein Protokoll aber nicht.\n\nSchick mir dein Protokoll, wenn du so weit bist. Bei Fragen helfe ich dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 2.2
+   }
+  }
+ ]
+}

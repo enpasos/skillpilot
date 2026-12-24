@@ -1,0 +1,832 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "de6b27b6-dcbf-5f6d-b48f-152573c11ae5",
+ "label": "hydrogen-without-a-flame",
+ "title": "Wasserstoff ohne Flamme",
+ "taskId": "cc306ec8-27a5-5b39-a979-4eed935583be",
+ "contentSha256": "sha256:7e00e7aae81193e6751bd978ce253f8fefcaadca670c342d9ac8a65b9fe08a64",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"I mistyped the tool name, so I'm retrying with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b849e97c1b99f3c92caf66e03262df72ea19e363efaf4a45b0f9a8042894dce5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f17088b4",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "hydrogen-without-a-flame"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f17088b4/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:d04725f6a6fb62284a11ab3f7b15d7b6ecfad1ca67e079e5381d800b2d5b6c76",
+   "sha256": "sha256:e750c7eae10004cd78f6880bec6dc344954478c65c7d95f93b11494c6de7f6e7",
+   "bytes": 37602,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cc306ec8-27a5-5b39-a979-4eed935583be",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0ca2ca1446f83e3e33c0173eda059c762cfbdd233569fdef03d5babe501f589d",
+    "rubricRevision": "sha256:2f01be961ba07acc0ba6c196b102d4f5efa8e8b0229ae9df8c56b37a27f646d3",
+    "fingerprint": "sha256:bef101e2e1b55e52e64a84261e1f7ed269574f8497e39fddf0f9862c151b6a24",
+    "passedAt": "2026-12-24T19:15:09.832199Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0ca2ca1446f83e3e33c0173eda059c762cfbdd233569fdef03d5babe501f589d",
+    "rubricRevision": "sha256:2f01be961ba07acc0ba6c196b102d4f5efa8e8b0229ae9df8c56b37a27f646d3",
+    "fingerprint": "sha256:bef101e2e1b55e52e64a84261e1f7ed269574f8497e39fddf0f9862c151b6a24",
+    "passedAt": "2026-12-24T19:15:09.832199Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+   "toTitle": "Elektrolyse einfacher Salze deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "cc306ec8-27a5-5b39-a979-4eed935583be",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I mistyped the tool name, so I'm retrying with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:13:12.233Z",
+   "endedAt": "2026-12-24T19:13:57.678Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:13:58.443Z",
+   "endedAt": "2026-12-24T19:15:52.951Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b759d50d-0e82-5b10-89a2-fe5271106e50": "Brennstoffzellen verstehen",
+  "ecce0306-13dc-5563-a097-afe69805a8d6": "Brennstoffzellen bewerten",
+  "cc306ec8-27a5-5b39-a979-4eed935583be": "Die Funkfeuer auf der Klippe",
+  "70b12d1c-abaf-45c6-ae9e-b571e9cbc126": "Elektrolyse einfacher Salze deuten",
+  "1051c091-a044-5a09-8946-60a4b5e5d185": "Photosynthese als Redoxprinzip beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.6542,
+  "learnerUsd": 0.185,
+  "totalUsd": 0.8392
+ },
+ "startedAt": "2026-12-24T19:13:12.233Z",
+ "finishedAt": "2026-12-24T19:15:52.951Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I mistyped the tool name, so I'm retrying with the correct one.",
+    "Dein aktives Lernziel: Brennstoffzellen verstehen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nAn der Haltestelle steht ein Wasserstoffbus. Auf dem Dach sitzt der Tank, und im Bus brennt keine Flamme. Wie kommt der Strom aus dem Wasserstoff?\n\nDu baust auf „Galvanische Elemente deuten“ auf. Mit Anode, Kathode und Elektronenfluss kennst du also schon die Grundlagen. Wenn du an eine einzelne Brennstoffzelle denkst:\n\n- Was passiert deiner Meinung nach an der Anode (Minuspol) mit dem Wasserstoff?\n- Wohin gehen die Elektronen, und wohin gehen die Protonen?\n\nSchreib mir einfach, was du schon weißt oder vermutest. Wenn das Thema neu ist, erkläre ich es dir gern Schritt für Schritt mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass an der Anode der Wasserstoff Elektronen abgibt, also H₂ → 2 H⁺ + 2 e⁻ (Oxidation). Die Elektronen gehen dann über den äußeren Stromkreis zur Kathode, und die Protonen wandern durch eine Membran dorthin, wo sie mit Sauerstoff zu Wasser reagieren. Stimmt das so?",
+   "coach": [
+    "Ja, das stimmt, und es ist ein guter Anfang. Du hast Folgendes richtig erkannt:\n\n- An der Anode wird H₂ oxidiert: H₂ → 2 H⁺ + 2 e⁻.\n- Die Elektronen fließen außen durch den Verbraucher zur Kathode.\n- Die Protonen wandern durch die Membran zur Kathode.\n- Dort entsteht mit Sauerstoff Wasser.\n\nZwei Dinge fehlen noch:\n\n1. **Die Kathodenreaktion.** Sie lautet O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O. Damit die Elektronenzahl stimmt, brauchst du an der Anode 2 H₂ → 4 H⁺ + 4 e⁻. Beide Teilgleichungen ergeben zusammen 2 H₂ + O₂ → 2 H₂O. Das ist dieselbe Bilanz wie bei einer Flamme. Hier laufen die Teilschritte aber getrennt ab, deshalb kann die Energie direkt als Strom genutzt werden.\n2. **Die Membran.** Sie lässt nur Protonen durch, keine Elektronen. Darum müssen die Elektronen außen durch den Motor fließen. Die Zelle ist eine Energiewandler: Sie wird nicht aufgeladen, und der Wasserstoff im Tank ist der gespeicherte Energieträger.\n\nJetzt kommt eine Aufgabe, bei der du das anwenden kannst. Löse sie bitte selbst:\n\n**Der Stapler bleibt stehen.** Im Modell sind 80 saure Brennstoffzellen in Reihe geschaltet. Der Motor eines Gabelstaplers hängt direkt an den beiden freien Polen. Jede Zelle liefert beim Fahren 0,60 V. Ein voller Tank reicht für 90 gleiche Fahrten.\n\na) Welche Spannung liegt am Motor an? Stell für eine Zelle beide Teilgleichungen und die Gesamtgleichung auf. Beschreibe den Weg der Protonen in einer Zelle und den der Elektronen zwischen den Zellen und am Motor.\n\nb) Nach 30 Fahrten lässt die Membran einer Zelle keine Protonen mehr durch. Es gibt keinen Weg um diese Zelle herum. Warum bleibt der Stapler trotz Wasserstoff im Tank stehen?\n\nc) Eine baugleiche Zelle ersetzt die defekte. Es geht kein Gas verloren. Wie viele Fahrten sind jetzt noch möglich? Erkläre, warum der Austausch die Zahl der noch möglichen Fahrten nicht wieder auf 90 bringt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Spannung: 80 · 0,60 V = **48 V** (bei Reihenschaltung addieren sich die Spannungen).\n\nEine Zelle:\n- Anode (Oxidation): 2 H₂ → 4 H⁺ + 4 e⁻\n- Kathode (Reduktion): O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O\n- Gesamt: 2 H₂ + O₂ → 2 H₂O\n\nWeg der Teilchen:\n- Protonen: Sie entstehen an der Anode und wandern in der Zelle durch die Membran zur Kathode derselben Zelle.\n- Elektronen: Sie fließen vom Minuspol (freie Anode der ersten Zelle) außen durch den Motor zum Pluspol (freie Kathode der letzten Zelle). Zwischen den Zellen geben die Anoden ihre Elektronen über die leitende Verbindung an die Kathode der Nachbarzelle ab. Dort werden sie bei der O₂-Reduktion verbraucht. Die Kathode der letzten Zelle bekommt ihre Elektronen vom Motor.\n\n**b)** In der Reihenschaltung fließt derselbe Strom durch alle Zellen, und es gibt keinen Weg um die defekte Zelle. Bei ihr können keine Protonen mehr zur Kathode wandern. Die Kathodenreaktion braucht aber H⁺, und an der Anode würden sich Ladungen anstauen. Deshalb laufen in dieser Zelle keine Reaktionen mehr ab, und der Stromkreis ist wie durch einen Schalter unterbrochen. Der Wasserstoff ist zwar im Tank, kann aber nicht umgesetzt werden und liefert keinen Strom. Der Stapler bleibt stehen.\n\n**c)** Der Tank wurde nicht nachgefüllt. 30 von 90 Fahrten sind verbraucht, also sind noch 90 − 30 = **60 Fahrten** möglich. Die neue Zelle stellt den Stromkreis wieder her. Sie ist aber nur ein Energiewandler und kein Speicher. Der Wasserstoff aus den ersten 30 Fahrten ist schon zu Wasser reagiert und kommt nicht zurück. Nur ein neuer Tank bringt wieder 90 Fahrten.",
+   "coach": [
+    "Das war sauber gelöst. Nach meiner Einschätzung hast du das Lernziel „Brennstoffzellen verstehen“ gemeistert, und es ist gespeichert.\n\n- **a)** Du hast 80 · 0,60 V = 48 V richtig berechnet. Beide Teilgleichungen und die Gesamtgleichung stimmen. Den Weg der Elektronen hast du über die Verbindungen zwischen den Zellen und den Motor verfolgt.\n- **b)** Du hast erkannt, dass in einer Reihenschaltung derselbe Strom durch alle Zellen fließt. Ist der Protonenweg zur Kathode blockiert, kann dort keine Reaktion mehr ablaufen. Der Stromkreis ist dann unterbrochen, obwohl noch Wasserstoff im Tank ist.\n- **c)** Du kommst auf 60 Fahrten. Dein Grund stimmt: Die Zelle wandelt Energie nur um, und verbrauchter Wasserstoff kommt nicht zurück.\n\nDas nächste Lernziel wäre „Brennstoffzellen bewerten“. Dabei vergleichst du saure und alkalische Zellen. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu Brennstoffzellen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b759d50d-0e82-5b10-89a2-fe5271106e50",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 14.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für dein Mitmachen heute. Das Lernziel „Brennstoffzellen verstehen“ ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Brennstoffzellen bewerten\n\nSchön, dass du weitermachst. Das Ziel ist, begründet zu entscheiden, ob eine saure oder eine alkalische Brennstoffzelle für einen Einsatz besser passt. Dafür brauchst du die Elektrodenreaktionen beider Bauarten und eine Abwägung ihrer Vor- und Nachteile.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon allein gelöst hast. Dann knüpfe ich daran an.\n\n**Aufgabe: Eine Kamera unter Wasser**\n\nEine Tauchkamera bekommt ihren Strom aus einer Brennstoffzelle. Wasserstoff und reiner Sauerstoff sind an Bord. Zwei Anlagen stehen zur Wahl. Beide versorgen die Kamera gleich gut. Die Elektroden der alkalischen Anlage mit Nickel sind günstiger als die der sauren mit Platin. Sonst kosten beide gleich viel.\n\n1. Verfolge in einem Teilchenmodell 16 Elektronen durch den äußeren Stromkreis. Verwende für Protonen die Kurzform H⁺. Stell für jede Bauart beide Teilgleichungen für diese Elektronenzahl auf. Welche Ionen wandern jeweils wohin?\n2. Wie viele Wassermoleküle entstehen dabei an jeder Elektrode, und wie viele werden verbraucht? Kannst du die Bauart am gesamten Wasserzuwachs erkennen?\n3. Welche Anlage würdest du für die Tauchkamera kaufen, wenn es auf die Kosten ankommt? Später soll die Kamera an Land mit Luft laufen. Erkläre, warum du dann vor dem Kauf auch den Preis für die Reinigung der Luft wissen möchtest.\n\nWenn du bei einem Teil nicht weiterkommst, sag Bescheid. Ich erkläre es dir dann an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: 16 Elektronen**\n\nSaure Zelle:\n- Anode: 8 H₂ → 16 H⁺ + 16 e⁻\n- Kathode: 4 O₂ + 16 H⁺ + 16 e⁻ → 8 H₂O\n- Die 16 H⁺ wandern durch den Elektrolyten von der Anode zur Kathode.\n\nAlkalische Zelle:\n- Anode: 8 H₂ + 16 OH⁻ → 16 H₂O + 16 e⁻\n- Kathode: 4 O₂ + 8 H₂O + 16 e⁻ → 16 OH⁻\n- Die 16 OH⁻ wandern von der Kathode zur Anode.\n\nLadungsprüfung: Bei der Anode der alkalischen Zelle steht links 16−, rechts 16 e⁻, das passt. Bei der sauren Kathode steht links 16+ und 16−, also 0, und rechts 8 H₂O, also 0. Das passt auch.\n\n**Zu 2: Wassermoleküle**\n\nSauer:\n- Anode: 0 entstehen, 0 verbraucht.\n- Kathode: 8 entstehen, 0 verbraucht.\n- Netto: +8.\n\nAlkalisch:\n- Anode: 16 entstehen.\n- Kathode: 8 verbraucht.\n- Netto: 16 − 8 = +8.\n\nDer Gesamtzuwachs ist in beiden Fällen 8 H₂O. Das passt zur Gesamtgleichung 8 H₂ + 4 O₂ → 8 H₂O. Man erkennt die Bauart also nicht am gesamten Wasserzuwachs, sondern nur daran, an welcher Elektrode das Wasser entsteht oder verbraucht wird. Bei der sauren Zelle entsteht es an der Kathode, bei der alkalischen an der Anode.\n\n**Zu 3: Kauf**\n\nUnter Wasser mit reinem Sauerstoff würde ich die alkalische Anlage kaufen. Sie versorgt die Kamera genauso gut und ist wegen des Nickels günstiger. Reiner Sauerstoff enthält kein CO₂, deshalb gibt es kein Problem.\n\nAn Land mit Luft ist das anders. Luft enthält CO₂, und das reagiert mit dem alkalischen Elektrolyten: CO₂ + 2 OH⁻ → CO₃²⁻ + H₂O. Dabei werden OH⁻-Ionen verbraucht und Carbonat entsteht. Das kann die Leitfähigkeit senken und die Elektroden verstopfen. Man müsste das CO₂ vor der Zelle aus der Luft entfernen. Dieser Filter kostet zusätzlich. Wenn er teurer ist als das, was man beim Nickel spart, wäre die saure Anlage mit Platin insgesamt besser. Ich brauche also den Preis für die Luftreinigung, um beide Anlagen fair zu vergleichen.",
+   "coach": [
+    "Das ist vollständig richtig, und ich habe das Lernziel gespeichert. Nach meiner Einschätzung beherrschst du „Brennstoffzellen bewerten“.\n\n- **Teilgleichungen:** Für beide Bauarten sind die Gleichungen für 16 Elektronen ausgeglichen. Auch die Ladungsprüfung stimmt. Die Wege der Ionen sind richtig: H⁺ wandert in der sauren Zelle von der Anode zur Kathode, OH⁻ in der alkalischen Zelle von der Kathode zur Anode.\n- **Wasserbilanz:** Du hast Bildung und Verbrauch an jeder Elektrode getrennt gezählt. Dabei kommst du bei beiden Bauarten auf netto +8 H₂O, passend zur Gesamtgleichung. Du hast außerdem erkannt, dass nicht der Gesamtzuwachs die Bauart verrät, sondern der Ort, an dem das Wasser entsteht oder verbraucht wird.\n- **Abwägung:** Unter Wasser mit reinem Sauerstoff wählst du die günstigere alkalische Anlage. An Land mit Luft begründest du über die CO₂-Reaktion mit OH⁻, warum der Preis der Luftreinigung den Vergleich entscheidet.\n\nAls Nächstes steht eine Prüfung an: „Die Funkfeuer auf der Klippe“. Sie ist ein Test in einem Stück, den du allein bearbeitest und einmal abgibst. Passt es für dich, damit weiterzumachen? Du kannst auch noch bei diesem Thema bleiben und Fragen stellen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ecce0306-13dc-5563-a097-afe69805a8d6",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc306ec8-27a5-5b39-a979-4eed935583be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc306ec8-27a5-5b39-a979-4eed935583be",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Funkfeuer auf der Klippe\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst einmal ab. Bis dahin kann ich nichts prüfen, bestätigen oder kommentieren. Die Höchstpunktzahl ist 12.\n\n---\n\nZwei Sender auf einer Klippe helfen Schiffen, ihren Kurs zu finden. Für die Stromversorgung kommen eine saure und eine alkalische Wasserstoff-Sauerstoff-Brennstoffzelle infrage. Die folgenden Daten sind erfunden.\n\n**A · Auf dem Prüfstand.** Im Modell versorgt eine einzelne Zelle den Sender gleichmäßig mit Strom. Zwei Zähler erfassen, wie viele Elektronen im selben Zeitraum in den Sender hineinfließen und wie viele ihn verlassen. In dieser Zeit reagieren fünf Sauerstoffmoleküle. Muss man beide Zählerstände addieren, um zu erfahren, wie viele Elektronen durch den Sender geflossen sind? Begründe die Zahl für jede Bauart mit ausgeglichenen Teilgleichungen für beide Pole. Gib auch an, in welche Richtung die Elektronen durch den Sender fließen.\n\nIn einem Teilchenmodell sind die Namen der Zellen verdeckt. Für Protonen verwendet das Modell die Kurzform H⁺. Es zählt nur die Reaktionen an den Elektroden. In Zelle M reagieren 17 Sauerstoffmoleküle, in N sind es 10. Für beide Pluspole zusammen zeigt das Modell an, dass die Reaktionen dort insgesamt 14 Wassermoleküle mehr verbrauchen als bilden. Jede Bauart kommt einmal vor. Welche Zelle ist welche? Rechne beide Zuordnungen durch. Wie viele Wassermoleküle kommen in beiden Zellen zusammen hinzu, wenn du auch die Minuspole mitzählst?\n\nDie Klippe ist im Winter 15 Wochen lang unzugänglich. Beide Angebote nutzen Außenluft. Die saure Anlage mit Platin kostet mehr. Die günstigere alkalische Anlage mit Nickel braucht einen Filter, der Kohlenstoffdioxid aus der Luft entfernt. Er hält 9 Wochen. Ein Ersatzfilter liegt bereit. Man muss ihn von Hand einsetzen, doch im Winter ist niemand dort. Sonst reicht bei beiden alles für den Winter. Welche Anlage empfiehlst du, wenn die Sender durchlaufen müssen und dann der Preis entscheidet? Wäge Preis und Betrieb gegeneinander ab. Erkläre mit einer Reaktionsgleichung, warum der Filter wichtig ist.\n\n**B · Mehr Zeit für den Sender?** Bei einem weiteren Sender reichen 36 Zellen in Reihe mit einer Tankfüllung für 18 Tage. Nun sollen weitere Zellen dazukommen. In beiden Fällen liefert jede Zelle im Betrieb 0,64 V. Ein Gerät passt die Spannung an den Sender an. Er braucht jeden Tag gleich viel elektrische Energie. Aus der gleichen Menge Wasserstoff erhält der Sender in beiden Fällen gleich viel elektrische Energie. Luft ist reichlich vorhanden.\n\nIm erfundenen Prüfbericht liest du diesen Vorschlag:\n\n„Mit 54 Zellen in Reihe steigt die Spannung vor dem Gerät. Damit speichern wir auch mehr Energie in den Zellen und kommen mit derselben Tankfüllung auf 27 Tage.\"\n\nPrüfe beide Aussagen. Berechne die beiden Spannungen. Erkläre anhand der Aufgaben von Zellen und Wasserstoff, wie lange der Vorrat reicht. Wie viel Wasserstoff brauchst du im Vergleich zur bisherigen Füllung für 27 Tage?\n\n---\n\nDu kannst schriftlich antworten. Schick am besten alle Teile in einer Nachricht. Wenn du nur einen Teil schaffst, kannst du ihn abgeben und er wird so bewertet, wie er ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc306ec8-27a5-5b39-a979-4eed935583be",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Elektronen durch den Sender**\nFünf O₂ nehmen je 4 e⁻ auf, das sind 5 · 4 = 20 e⁻. Diese 20 Elektronen fließen vom Minuspol (Anode) durch den Sender zum Pluspol (Kathode). Die Elektronen gehen im Stromkreis nicht verloren. Es fließen so viele in den Sender hinein wie hinaus, also 20 und 20. Man darf die Zählerstände nicht addieren, sonst würde man dieselben 20 Elektronen doppelt zählen. Durch den Sender sind 20 Elektronen geflossen.\n\nSaure Zelle:\n- Anode: 10 H₂ → 20 H⁺ + 20 e⁻\n- Kathode: 5 O₂ + 20 H⁺ + 20 e⁻ → 10 H₂O\n\nAlkalische Zelle:\n- Anode: 10 H₂ + 20 OH⁻ → 20 H₂O + 20 e⁻\n- Kathode: 5 O₂ + 10 H₂O + 20 e⁻ → 20 OH⁻\n\nDie Ladungen sind jeweils ausgeglichen.\n\n**Zuordnung M und N**\nDer Pluspol ist die Kathode. Pro O₂ entstehen dort in der sauren Zelle netto 2 H₂O (+2). In der alkalischen Zelle werden netto 2 H₂O verbraucht (−2).\n- Variante 1: M sauer, N alkalisch. Das ergibt +34 − 20 = +14. Das ist ein Überschuss und passt nicht zu \"14 mehr verbraucht\".\n- Variante 2: M alkalisch, N sauer. Das ergibt −34 + 20 = −14. Das passt.\n\nAlso ist M die alkalische und N die saure Zelle.\n\n**Wasser insgesamt (mit Minuspolen)**\n- M alkalisch: Anode +4 pro O₂, also +68. Kathode −34. Netto +34.\n- N sauer: Anode 0, Kathode +20. Netto +20.\n- Zusammen: 34 + 20 = 54 H₂O.\n\nKontrolle: Gesamtgleichung 2 H₂ + O₂ → 2 H₂O. Bei 27 O₂ sind das 54 H₂O. ✓\n\n**Empfehlung**\nDie alkalische Anlage ist zwar günstiger. Ihr Filter hält aber nur 9 Wochen, der Winter dauert 15 Wochen. Ab Woche 9 müsste der Ersatzfilter von Hand eingesetzt werden, und im Winter ist niemand dort. Danach kommt CO₂ in die Zelle, und die Sender würden nicht durchlaufen.\n\nDer Preis entscheidet nur zwischen Anlagen, die die Bedingung \"durchlaufen\" erfüllen. Das schafft hier nur die saure Anlage mit Platin, weil sie keinen CO₂-Filter braucht. Ich empfehle deshalb die saure Anlage, auch wenn sie mehr kostet.\n\nWarum der Filter wichtig ist: CO₂ + 2 OH⁻ → CO₃²⁻ + H₂O. Das CO₂ verbraucht die OH⁻-Ionen des alkalischen Elektrolyten. Es entsteht Carbonat, das die Leitfähigkeit senkt und Elektroden oder Poren verstopfen kann.\n\n**Teil B**\n\nSpannungen bei Reihenschaltung:\n- 36 Zellen: 36 · 0,64 V = 23,04 V\n- 54 Zellen: 54 · 0,64 V = 34,56 V\n\nAussage 1 (\"die Spannung vor dem Gerät steigt\") stimmt.\n\nAussage 2 (\"mehr Energie in den Zellen gespeichert\") stimmt nicht. Die Zellen speichern keine Energie, sie wandeln nur um. Die Energie steckt im Wasserstoff im Tank. Die Zellen sorgen dafür, dass aus dem Wasserstoff Strom wird. Aus der gleichen Menge Wasserstoff kommt in beiden Fällen gleich viel elektrische Energie, und der Sender braucht täglich gleich viel. Dieselbe Tankfüllung reicht also weiterhin 18 Tage, nicht 27.\n\nWasserstoff für 27 Tage: 27 / 18 = 1,5. Man braucht das 1,5-Fache der bisherigen Füllung, also 50 % mehr Wasserstoff.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist das Lernziel „Die Funkfeuer auf der Klippe“ gemeistert, und es ist gespeichert.\n\n**Teil A, Elektronen und Teilgleichungen (3/3):** Du hast die 20 Elektronen richtig bestimmt (5 O₂ · 4 e⁻). Du hast begründet, dass man die Zählerstände nicht addiert, weil sonst derselbe Strom doppelt gezählt wird. Die Teilgleichungen beider Bauarten sind ausgeglichen, und der Elektronenweg von Minuspol zu Pluspol stimmt.\n\n**Teil A, Zuordnung M und N (3/3):** Du hast beide Zuordnungen durchgerechnet. Mit M sauer und N alkalisch ergibt sich +14, mit M alkalisch und N sauer −14. Also ist M alkalisch und N sauer. Der Gesamtzuwachs von 54 H₂O stimmt, und du hast ihn über die Gesamtgleichung kontrolliert.\n\n**Teil A, Empfehlung (3/3):** Du empfiehlst die saure Anlage, weil der Dauerbetrieb Vorrang hat und der Filter nur 9 der 15 Wochen hält. Die Gleichung CO₂ + 2 OH⁻ → CO₃²⁻ + H₂O ist richtig, und du hast ihre Folge für die Hydroxid-Ionen und die Leitfähigkeit benannt.\n\n**Teil B (3/3):** Die Spannungen (23,04 V und 34,56 V) stimmen. Du hast erkannt, dass nicht die Zellen Energie speichern, sondern der Wasserstoff im Tank. Die Laufzeit bleibt deshalb bei 18 Tagen, und für 27 Tage brauchst du das 1,5-Fache an Wasserstoff.\n\nEin Hinweis zum Vergleich mit der Musterlösung: Dort steht, dass die Zellen chemische Energie in elektrische Energie und Wärme umwandeln. Deine Begründung „Zellen wandeln um, speichern nicht“ trifft den Kern. Die Wärme als Nebenprodukt kannst du beim nächsten Mal noch ergänzen.\n\nDamit sind alle drei Ziele in diesem Abschnitt gemeistert. Im Moment gibt es keinen weiteren Lernschritt, den ich dir direkt anbieten könnte. Wie es weitergeht, legst du auf skillpilot.com im Cockpit fest. Möchtest du noch Fragen zur Prüfung oder zu den Lösungen besprechen, oder machst du für heute Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc306ec8-27a5-5b39-a979-4eed935583be"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc306ec8-27a5-5b39-a979-4eed935583be",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc306ec8-27a5-5b39-a979-4eed935583be",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Hinweise, besonders den zur Wärme als Nebenprodukt, den ergänze ich beim nächsten Mal. Eine offene Frage habe ich noch: Warum wandeln die Zellen einen Teil der Energie in Wärme um, und heißt das, dass aus derselben Menge Wasserstoff nie die ganze chemische Energie als Strom ankommt?\n\nDanach möchte ich heute gern weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Zuerst zu deiner Frage.\n\n**Warum entsteht Wärme?**\nEine Brennstoffzelle kann nie die ganze chemische Energie des Wasserstoffs als Strom abgeben. Dafür gibt es zwei Gründe:\n\n1. **Die Reaktion setzt Wärme frei.** Bei 2 H₂ + O₂ → 2 H₂O gibt das System Energie ab. Elektrische Arbeit ist davon nur ein Teil. Dass der Rest zwangsläufig als Wärme übrig bleibt, folgt aus der Thermodynamik (Entropie). Das ist eine Grenze des Prinzips. Eine bessere Zelle verschiebt sie nicht.\n2. **Im Betrieb kommen Verluste dazu.** Die Elektrodenreaktionen laufen nur mit einer Art „Anschubenergie\" (Überspannung) ab. Die Ionen wandern durch den Elektrolyten gegen einen Widerstand, und die Leitungen haben ebenfalls Widerstand. All das wird zu Wärme. Deshalb liefert eine Zelle im Betrieb weniger Spannung als im theoretischen Idealfall. Die 0,64 V in deiner Aufgabe liegen deutlich unter dem Idealwert von etwa 1,2 V.\n\nAus derselben Menge Wasserstoff kommt also nie die ganze chemische Energie als Strom an. Typisch sind etwa 40 bis 60 % als Strom, der Rest ist Wärme. Das ist trotzdem meist besser als bei einer Wärmekraftmaschine, die erst verbrennen und dann Wärme in Bewegung umwandeln muss. Wenn die Wärme genutzt wird, etwa zum Heizen, steigt die Gesamtausnutzung.\n\nIn deiner Prüfung ändert das nichts am Ergebnis. Ein größerer Zellstapel erhöht die Spannung, aber nicht die Energie, die im Wasserstoff steckt.\n\n**Wie es weitergeht**\nIm Moment ist kein Lernziel aktiv, und das System bietet mir auch keines zum Starten an. Ich kann also nicht von mir aus das nächste Thema beginnen. Du kannst aber auf skillpilot.com bei „Lernen starten\" den Lernkontext neu wählen, oder du wählst einen Bereich, auf den ich den Fokus setzen kann. Zur Auswahl stehen:\n\n- Strom speichern und nutzen\n- Halbjahr Q3\n- Sekundarstufe II\n- Chemie (die gemeinsame Wurzel)\n\nSag mir, welchen Bereich du möchtest. Dann setze ich den Fokus und schaue, welches Ziel dort als Nächstes ansteht. Mein Vorschlag wäre „Strom speichern und nutzen\", weil es direkt an Brennstoffzellen anknüpft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Erklärung, das hat meine Frage geklärt. Dass die Wärme eine grundsätzliche Grenze ist und nicht nur an schlechten Zellen liegt, war mir vorher nicht klar.\n\nIch möchte gern weiterlernen und wähle deinen Vorschlag: „Strom speichern und nutzen\".",
+   "coach": [
+    "Dein aktives Lernziel: Elektrolyse einfacher Salze deuten\n\nDer Fokus steht jetzt auf „Strom speichern und nutzen\". Das nächste Ziel ist die Elektrolyse. Sie ist quasi die Umkehrung der Brennstoffzelle: Statt dass eine Reaktion Strom liefert, erzwingt Strom eine Reaktion. Die Teilgleichungen, die du schon sicher beherrschst, helfen dir dabei.\n\nEin Beispiel: In einer Lösung von Kupfer(II)-bromid sind schon vor dem Einschalten Cu²⁺- und Br⁻-Ionen vorhanden. Beim Einschalten wandern die Cu²⁺-Ionen zur Elektrode am Minuspol (Kathode) und nehmen dort Elektronen auf. Die Br⁻-Ionen wandern zur Elektrode am Pluspol (Anode) und geben dort Elektronen ab.\n\n- Kathode: Cu²⁺ + 2 e⁻ → Cu\n- Anode: 2 Br⁻ → Br₂ + 2 e⁻\n\nIn der Lösung tragen die wandernden Ionen die Ladung, im Draht fließen die Elektronen. Elektrolysen gehören in den Fachraum oder in den Film. Probiere sie nie zu Hause aus, weil giftige Stoffe entstehen können.\n\n**Aufgabe: Die vertauschten Kabel**\n\nIn einem Film aus dem Fachraum siehst du die Elektrolyse einer Zinkiodid-Lösung. Sie enthält Zn²⁺ und I⁻. Links bildet sich ein grauer Belag aus Zink. Rechts färbt Iod (I₂) die Lösung braun.\n\n1. Welcher Stab ist die Kathode, welcher die Anode? Erkläre das mit der Wanderung der Ionen.\n2. Schreibe für jeden Stab die Gleichung mit Elektronen auf. Wie viele Iodmoleküle entstehen, wenn sich im Modell sieben Zinkatome bilden und nur diese beiden Vorgänge ablaufen? Begründe mit der Zahl der Elektronen.\n3. In einer zweiten Szene sind beide Stäbe frisch und die Kabel vertauscht. Erkläre, auf welcher Seite der graue Belag jetzt erscheint und in welche Richtung die Elektronen dort im Draht fließen.\n\nSchreib deine Lösung ruhig in einem Zug. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid. Dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:6802db24-01e4-5d4b-8968-54f6e69e6d2c"
+      ],
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1051c091-a044-5a09-8946-60a4b5e5d185"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 2.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,1129 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "0949ac64-4464-5c69-a0a2-a9a5163297cd",
+ "label": "sodium-and-its-relatives",
+ "title": "Natrium und seine Verwandten",
+ "taskId": "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf",
+ "contentSha256": "sha256:e245b64c8fcbcf8f81fef718dbb731a7154c0450a6152f09c2f40ee17d8c76cb",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:03a4417de534bb3f352b09b58ebfe61dcbe6817dbbfc1b6fbb0d2ad51eed2704"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f902b3b6",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "sodium-and-its-relatives"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f902b3b6/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:15f78f28ac5df9adbe738f8baf1ac93767505a46e4759c5749df7735a6113183",
+   "sha256": "sha256:53ac08b155ec5332498f4b6db54c72331a7d203bf68d440aa01af68168659ee0",
+   "bytes": 42030,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a049ca204f5b13d670d87ae562d78885c01212463c83925a07920974e7093a14",
+    "rubricRevision": "sha256:88af092e55b8a417870eebb9627ef08900286c68e258a7fdcba259397ad862ce",
+    "fingerprint": "sha256:1654a87d4e82ee261bab39ebe2f8c30f9c72e6543d6bf78677be30abf6cbcf75",
+    "passedAt": "2026-12-24T19:37:03.638747Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a049ca204f5b13d670d87ae562d78885c01212463c83925a07920974e7093a14",
+    "rubricRevision": "sha256:88af092e55b8a417870eebb9627ef08900286c68e258a7fdcba259397ad862ce",
+    "fingerprint": "sha256:1654a87d4e82ee261bab39ebe2f8c30f9c72e6543d6bf78677be30abf6cbcf75",
+    "passedAt": "2026-12-24T19:37:03.638747Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+   "toTitle": "Kern-Hülle-Modell und Atombausteine beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:35:05.018Z",
+   "endedAt": "2026-12-24T19:35:57.733Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:35:58.395Z",
+   "endedAt": "2026-12-24T19:38:04.703Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e0e201bd-a1fd-5985-ab08-fd24c8655f3d": "Alkalimetalle und ihre Verbindungen charakterisieren",
+  "16a80de2-b5e0-5467-a9b3-5860730d7d8b": "Reaktionen von Alkalimetallen und Alkalimetalloxiden mit Wasser deuten",
+  "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf": "Die fehlenden Startkarten",
+  "72236f2c-771e-4ab6-933a-e549ee49d15b": "Kern-Hülle-Modell und Atombausteine beschreiben",
+  "e46ebb02-7e0c-5390-8371-34ff99d852b0": "Die Duftausstellung",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.8763,
+  "learnerUsd": 0.2111,
+  "totalUsd": 1.0874
+ },
+ "startedAt": "2026-12-24T19:35:05.018Z",
+ "finishedAt": "2026-12-24T19:38:04.703Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alkalimetalle und ihre Verbindungen charakterisieren\n\nAuf der Mineralwasserflasche steht „Natrium“. Im Chemieraum liegt unter Öl ein Stück Natriummetall. Warum braucht das Metall diesen Schutz, obwohl Natrium im Trinkwasser vorkommt?\n\nSchreib mir gern deine erste Idee dazu. Ich baue darauf auf. Wenn dir das Thema neu ist, erkläre ich es dir auch direkt mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0e201bd-a1fd-5985-ab08-fd24c8655f3d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Im Trinkwasser ist Natrium nicht als Metall, sondern als Natrium-Ion (Na⁺) gelöst, also schon als Salz. Das Metall selbst ist, glaube ich, extrem reaktiv und reagiert heftig mit Wasser, deshalb darf es nicht mit Luft oder Feuchtigkeit in Kontakt kommen. Das Öl hält das wohl fern.",
+   "coach": [
+    "Das stimmt. Im Trinkwasser liegt Natrium nicht als Metall vor, sondern gebunden in gelösten Salzen. Das Metall reagiert mit Wasser und schon mit der Luftfeuchtigkeit. Das Paraffinöl hält beides vom Metall fern. Ein Detail kannst du noch ergänzen: An der Luft verliert das Metall auch seinen Glanz, weil es mit Sauerstoff reagiert und sich eine matte Schicht bildet.\n\nJetzt kommt eine Aufgabe, die du allein löst:\n\n**Gelbes Licht und klares Glas**\n\nIn einer älteren Straßenlampe leuchtet Natriumdampf gelb, wenn Strom durch ihn fließt. Für das Glas der Lampe kann man unter anderem Soda verwenden. Soda ist ein weißes Salz aus Natrium, Kohlenstoff und Sauerstoff.\n\n1. Schreib für die Lampe und für die Glasherstellung je einen Satz. Wozu dient der jeweilige Stoff? Wo kommt Natrium als Element vor und wo in einer Verbindung?\n2. In einem Modell der ausgeschalteten, kalten Lampe soll das reine Natrium zu sehen sein. Es schmilzt bei 98 °C. Wie würdest du es bei 21 °C darstellen? Beschreibe Zustand, Aussehen einer frischen Schnittfläche und Härte.\n3. Für das Modell schlägt jemand weißes Natron vor, weil es ebenfalls Natrium enthält. Natron ist ein Salz. Beurteile, wie gut es das Aussehen von frischem Natrium wiedergibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lampe und Glas**\nLampe: Hier liegt Natrium als Element vor (Na-Atome im Dampf). Es leuchtet gelb, wenn Strom durch den Dampf fließt, und dient als Lichtquelle.\nGlas: Soda (Natriumcarbonat, Na₂CO₃) ist eine Verbindung, in der Natrium als Na⁺-Ion vorliegt. Es dient als Zutat bei der Glasherstellung, ich glaube, es senkt die Schmelztemperatur des Sands.\n\n**2. Modell der kalten Lampe bei 21 °C**\nBei 21 °C liegt Natrium fest vor, weil 21 °C unter dem Schmelzpunkt von 98 °C liegen. Eine frische Schnittfläche glänzt silbrig-metallisch, läuft aber an der Luft schnell matt und grau an. Natrium ist sehr weich und lässt sich mit dem Messer schneiden, ähnlich wie kalte Butter. Im Modell würde ich es deshalb unter Öl zeigen.\n\n**3. Natron als Modell**\nNatron (Natriumhydrogencarbonat) ist ein weißes, pulvriges bis kristallines Salz. Es hat keinen metallischen Glanz und ist nicht weich schneidbar, sondern spröde. Als Modell für das Aussehen von frischem Natrium ist es deshalb schlecht geeignet. Es zeigt nur, dass Natrium in Verbindungen vorkommt, nicht wie das Metall aussieht. Besser wäre ein silbrig glänzendes, weiches Metallstück, z. B. Blei, auch wenn es kein Natrium ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Alkalimetalle und ihre Verbindungen charakterisieren“ ist für mich gemeistert und gespeichert.\n\n- **Lampe und Glas:** Du hast Natrium als Element (Na-Atome im Dampf, Lichtquelle) und als Verbindung (Soda, Na⁺-Ionen im Glas) sauber getrennt.\n- **Modell bei 21 °C:** Du hast aus den beiden Temperaturen abgeleitet, dass Natrium fest ist. Dazu hast du Weichheit (wie kalte Butter), silbrigen Glanz und das schnelle Mattwerden an der Luft beschrieben.\n- **Natron:** Du hast es am Aussehen geprüft: weiß, spröde, ohne Metallglanz. Deshalb taugt es nicht als Modell für frisches Natrium.\n\nEin Hinweis zu deinem Ersatzvorschlag: Blei ist zwar weich und glänzt frisch silbrig, aber es ist giftig. Außerdem läuft es grau an. Für ein Modell zählt hier vor allem das Aussehen.\n\nAls Nächstes wäre „Reaktionen von Alkalimetallen und Alkalimetalloxiden mit Wasser deuten“ dran. Dabei geht es um die Produkte der Reaktionen und darum, warum alkalische Lösungen entstehen. Passt das für dich, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e0e201bd-a1fd-5985-ab08-fd24c8655f3d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "16a80de2-b5e0-5467-a9b3-5860730d7d8b"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionen von Alkalimetallen und Alkalimetalloxiden mit Wasser deuten\n\nStell dir einen Film aus dem Fachraum vor. Ein Indikator zeigt zweimal eine alkalische Lösung an, aber nur einmal entsteht ein Gas. Im ersten Fall reagiert Natrium mit Wasser, im zweiten Natriumoxid (Na₂O). Beide Male ist reichlich Wasser da.\n\n**Deine Idee:** Wie kann es sein, dass beide Lösungen alkalisch werden, obwohl nur eine Gas bildet? Schreib mir gern deine Vermutung. Wenn dir das Thema neu ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Arbeit heute. Das Ziel „Alkalimetalle und ihre Verbindungen charakterisieren“ ist gespeichert. Beim nächsten Mal machst du mit „Reaktionen von Alkalimetallen und Alkalimetalloxiden mit Wasser deuten“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionen von Alkalimetallen und Alkalimetalloxiden mit Wasser deuten\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nZum Einstieg ein Rätsel. Ein Indikator zeigt zweimal eine alkalische Lösung an. Nur einmal entsteht dabei ein Gas. Wie kann das sein?\n\n- **Natrium + Wasser:** 2 Na + 2 H₂O → 2 NaOH + H₂. Dabei entsteht Wasserstoffgas.\n- **Natriumoxid + Wasser:** Na₂O + H₂O → 2 NaOH. Hier entsteht kein Gas.\n\nIn beiden Fällen entsteht gelöstes Natriumhydroxid (NaOH). Das macht die Lösung alkalisch. Wasserstoffgas ist dafür nicht nötig. Das Muster gilt auch für andere Alkalimetalle und ihre Oxide. Diese Reaktionen sind heftig, und die Laugen verätzen die Haut. Es bleibt deshalb bei einer reinen Denkaufgabe, probiere sie nie selbst aus.\n\n**Aufgabe: Gleich viele Lithiumatome**\n\nIn zwei Zeichnungen reagieren mit reichlich Wasser:\n- einmal sechs Lithiumatome, Li,\n- einmal drei Einheiten Lithiumoxid, Li₂O. Eine Einheit steht für die Atome in der Formel.\n\nLithiumhydroxid hat die Formel LiOH.\n\n1. Schreib beide Reaktionsgleichungen auf. Wie viele Wassermoleküle reagieren jeweils, und wie viele Einheiten LiOH entstehen?\n2. Für welche Zeichnung brauchst du zusätzlich Wasserstoffmoleküle auf der Produktseite? Wie viele? Prüfe das, indem du die Wasserstoffatome zählst.\n3. Neben jeder Zeichnung soll die Indikatorfarbe der Lösung stehen. Rot bedeutet sauer, Grün neutral und Blau alkalisch. Welche Farbe passt jeweils? Begründe.\n\nWenn du magst, sag mir zuerst, was du schon weißt. Wenn du unsicher bist, erkläre ich dir gern einen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reaktionsgleichungen**\n\nZeichnung A (Lithium): 2 Li + 2 H₂O → 2 LiOH + H₂\nFür sechs Li-Atome mal 3: 6 Li + 6 H₂O → 6 LiOH + 3 H₂\nAlso reagieren 6 Wassermoleküle, es entstehen 6 Einheiten LiOH.\n\nZeichnung B (Lithiumoxid): Li₂O + H₂O → 2 LiOH\nFür drei Li₂O mal 3: 3 Li₂O + 3 H₂O → 6 LiOH\nAlso reagieren 3 Wassermoleküle, es entstehen ebenfalls 6 Einheiten LiOH.\n\nPrüfung Li: A: 6 = 6, B: 3·2 = 6 = 6. Passt.\nPrüfung O: A: 6 = 6, B: 3 + 3 = 6 = 6. Passt.\n\n**2. Wasserstoff**\n\nNur bei Zeichnung A brauche ich H₂ auf der Produktseite, und zwar 3 Moleküle.\nWasserstoffatome zählen: links 6 H₂O → 12 H. Rechts 6 LiOH → 6 H, dazu 3 H₂ → 6 H, zusammen 12 H. Passt.\nBei B: links 3 H₂O → 6 H, rechts 6 LiOH → 6 H. Das passt ohne H₂.\n\n**3. Indikatorfarbe**\n\nBeide Lösungen sind blau, weil in beiden Fällen gelöstes LiOH entsteht, und das macht die Lösung alkalisch. In beiden sind es 6 LiOH, ob Gas entsteht oder nicht, spielt für die Farbe keine Rolle.",
+   "coach": [
+    "Sehr sauber gelöst, das war eine starke Antwort.\n\n- **Gleichungen:** 6 Li + 6 H₂O → 6 LiOH + 3 H₂ und 3 Li₂O + 3 H₂O → 6 LiOH sind richtig. Du hast auch den Wasserverbrauch (6 und 3) und die 6 LiOH-Einheiten in beiden Fällen korrekt bestimmt.\n- **Wasserstoff:** Du hast die H-Atome gezählt. Bei Zeichnung A sind es links 12 H und rechts 6 + 6 = 12 H, also 3 H₂. Bei B sind es 6 H auf jeder Seite, also entsteht kein Gas.\n- **Indikatorfarbe:** Beide Lösungen sind blau. Das gelöste LiOH macht sie alkalisch, ob Gas entsteht oder nicht.\n\nNach meiner Einschätzung hast du dieses Lernziel („Reaktionen von Alkalimetallen und Alkalimetalloxiden mit Wasser deuten“) gemeistert, und es ist gespeichert.\n\nAls Nächstes steht „Die fehlenden Startkarten“ an. Das ist eine Prüfung: Du unterscheidest Kalium von seinen Verbindungen und rekonstruierst aus den Produkten zweier Reaktionen mit Wasser die Ausgangsstoffe. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16a80de2-b5e0-5467-a9b3-5860730d7d8b",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Startkarten\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst am Ende alles auf einmal ab. Vorher kann ich keine Teile prüfen und dir keine Hinweise geben. Du kannst maximal 12 Punkte erreichen.\n\n**Aufgabe**\n\nIn einem Kartenspiel steht jede Karte für die Atome in der aufgedruckten Formel. Es geht um das Alkalimetall Kalium, K, und um Kaliumoxid, K₂O. Ihr spielt nur auf Papier. Die echten Stoffe reagieren gefährlich mit Wasser.\n\n**A · Zwei Spielrunden**\n\nAuf der Metallkarte siehst du zwei gleich alte Schnittflächen von festem Kalium. Eine war der Luft ausgesetzt, die andere nur einem Gas, das mit Kalium nicht reagiert. Links glänzt die Fläche silbrig, rechts ist sie matt. Welche war an der Luft? Erkläre den Unterschied und beschreibe, wie leicht sich das Metall schneiden lässt.\n\nIn einer Runde reagiert Kalium mit Wasser, in der anderen Kaliumoxid mit Wasser. In beiden Fällen ist reichlich Wasser da. Ihr legt nur Karten für das Wasser, das mitreagiert. Das passende Hydroxid heißt Kaliumhydroxid, KOH.\n\n- Schreib beide Gleichungen ausgeglichen auf und vergleiche die Produkte.\n- Jetzt deckt ihr alle Karten für Gase ab. Könnt ihr die Runden noch daran unterscheiden, ob die Lösung alkalisch ist? Begründe mit den sichtbaren und den verdeckten Produkten.\n\nJede Runde kann dieselbe Reaktion mehrmals zeigen. Am Ende liegen alle Produktkarten beider Runden wieder offen zusammen auf dem Tisch. Nach Stoffen sortiert ergeben sie einen Stapel mit 22 Karten und einen mit sieben.\n\n- Welcher Stapel gehört zu welchem Stoff?\n- Alle Startkarten wurden verbraucht. Wie viele Metallkarten und wie viele Oxidkarten waren es? Begründe die Aufteilung.\n- Wie viele Wasserkarten wurden insgesamt verbraucht?\n- Vergleiche zur Probe die Zahl der Wasserstoffatome auf diesen Karten mit der auf den Produktkarten.\n\n**B · Im Schulgarten**\n\nAuf einem erfundenen Düngersack steht „Kaliumchlorid für die Kaliumversorgung der Pflanzen“. Kaliumchlorid ist ein wasserlösliches Salz aus Kalium und Chlor. Pflanzenwurzeln können Kalium aus dem Bodenwasser aufnehmen. Jemand sagt: „Der Dünger liefert Kalium. Dann stecken im Salz winzige Metallstücke, die beim Gießen heftig reagieren.“\n\n- Prüfe beide Sätze.\n- Erkläre, in welcher Form der Dünger Kalium liefert und warum er sich dafür eignet.\n\nSchick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die fehlenden Startkarten**\n\n**A · Zwei Spielrunden**\n\n**Schnittflächen:** Die matte Fläche rechts war an der Luft. Kalium reagiert mit Sauerstoff (und Feuchtigkeit) der Luft, und es bildet sich eine matte Schicht aus Kaliumoxid und weiteren Verbindungen. Links schützt das Gas, das nicht reagiert, deshalb glänzt das Metall dort silbrig. Kalium ist sehr weich und lässt sich leicht mit dem Messer schneiden. Die frische Schnittfläche läuft an der Luft schnell an.\n\n**Gleichungen:**\n- Kalium: 2 K + 2 H₂O → 2 KOH + H₂\n- Kaliumoxid: K₂O + H₂O → 2 KOH\n\n*Probe Kalium:* K 2 = 2, O 2 = 2, H links 4, rechts 2 + 2 = 4.\n*Probe Oxid:* K 2 = 2, O 1 + 1 = 2, H 2 = 2.\n\n**Vergleich:** In beiden Runden entsteht KOH. Nur bei der Metallrunde entsteht zusätzlich H₂.\n\n**Gaskarten abgedeckt:** Dann kann man die Runden nicht mehr unterscheiden. In beiden Fällen liegt gelöstes KOH vor, also sind beide Lösungen alkalisch und der Indikator färbt sich gleich blau. Der Unterschied liegt nur im verdeckten Produkt H₂.\n\n**Stapel:** Es gibt nur zwei Stoffe, KOH und H₂. Pro 2 KOH entsteht höchstens 1 H₂, also gibt es mindestens doppelt so viele KOH wie H₂. Der Stapel mit 22 Karten ist KOH, der mit 7 Karten ist H₂. (Umgekehrt ginge es nicht, denn 22 H₂ bräuchten mindestens 44 KOH.)\n\n**Startkarten:**\n- 7 H₂ entstehen nur in der Metallrunde, und jede Reaktion liefert 1 H₂. Das sind 7 Reaktionen mit 7 · 2 = 14 K und 14 KOH.\n- Die restlichen 22 − 14 = 8 KOH stammen aus dem Oxid. Jede Reaktion liefert 2 KOH, also sind es 4 K₂O.\n- Es waren **14 Metallkarten (K) und 4 Oxidkarten (K₂O)**.\n- Probe Kalium: 14 + 4 · 2 = 22 K, und es gibt 22 KOH. Das passt.\n\n**Wasserkarten:** Metallrunde 14 (7 · 2), Oxidrunde 4 (4 · 1). Insgesamt sind es **18 H₂O**.\n\n**Wasserstoffprobe:**\n- Links: 18 H₂O haben 36 H.\n- Rechts: 22 KOH haben 22 H, und 7 H₂ haben 14 H. Zusammen sind das 36 H.\n- Das passt. Zur Kontrolle der Sauerstoff: links 18 + 4 = 22 O, rechts 22 O in KOH.\n\n**B · Im Schulgarten**\n\n**Prüfung der Sätze:**\n- „Der Dünger liefert Kalium“ stimmt, aber nicht als Metall.\n- „Im Salz stecken winzige Metallstücke, die beim Gießen heftig reagieren“ ist falsch. KCl ist eine Verbindung aus K⁺-Ionen und Cl⁻-Ionen. Es sind keine Metallstücke darin. Die Eigenschaften der Verbindung unterscheiden sich völlig von denen des Metalls. KCl löst sich einfach in Wasser, ohne Gas, Hitze oder Lauge zu bilden.\n\n**Form des Kaliums:** Der Dünger liefert Kalium als gelöste K⁺-Ionen. Sie sind im Bodenwasser frei beweglich, und die Wurzeln können sie aufnehmen. Er eignet sich, weil KCl wasserlöslich und ungefährlich ist und weil Pflanzen Kalium nur in dieser Ionenform brauchen können. Kaliummetall wäre dafür gefährlich und ungeeignet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist „Die fehlenden Startkarten“ gemeistert, und das ist gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Schnittflächen (3 von 3):** Du hast die matte Fläche rechts der Luft zugeordnet. Du hast erklärt, dass Kalium mit Bestandteilen der Luft reagiert und dabei eine Schicht entsteht. Dass Kalium weich ist und sich leicht schneiden lässt, hast du auch genannt.\n- **A2, alkalische Wirkung (3 von 3):** Beide Gleichungen sind ausgeglichen: 2 K + 2 H₂O → 2 KOH + H₂ und K₂O + H₂O → 2 KOH. Dein Argument stimmt: KOH liegt in beiden Runden vor und macht beide Lösungen alkalisch. Der Wasserstoff ist nur in der Metallrunde dabei. Er ist deshalb nicht der Grund für die alkalische Wirkung.\n- **A3, Rückwärtsfrage (3 von 3):** Du hast die Stapel richtig zugeordnet: 22 Karten KOH und 7 Karten H₂. Die Aufteilung stimmt auch: 14 Metallkarten und 4 Oxidkarten, zusammen 18 Wasserkarten. Du hast sie mit den 36 Wasserstoffatomen geprüft. Auch deine Sauerstoffprobe stimmt.\n- **B, Schulgarten (3 von 3):** Du hast erkannt, dass im Kaliumchlorid kein Metall steckt. Das Kalium liegt als gelöstes K⁺-Ion vor, und die Wurzeln können es aufnehmen. Deshalb ist der Dünger geeignet und ungefährlich.\n\nDein Rückwärtsschluss bei den Stapeln war besonders elegant: Aus 7 H₂ kommen 14 K und damit 14 KOH, und die restlichen 8 KOH ergeben 4 K₂O.\n\nDamit ist der Abschnitt „Natrium und seine Verwandten“ abgeschlossen. Im Moment gibt es kein weiteres Ziel, das ich direkt vorschlagen kann. Möchtest du noch etwas zu dieser Prüfung oder zur Lösung besprechen? Oder wollen wir für heute Schluss machen? Wenn du weiterlernen willst, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8a0749cd-dd66-50eb-9423-15a7e0dc8bdf",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 17.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung, ich habe alles verstanden und habe dazu keine offene Frage. Ich habe heute noch Zeit und möchte gern weiterlernen. Gibt es ein nächstes Thema, mit dem wir anfangen können?",
+   "coach": [
+    "Die Prüfung war das letzte offene Ziel in „Natrium und seine Verwandten“. Alle drei Ziele dieses Abschnitts sind jetzt erledigt. Im Moment kann ich dir deshalb kein einzelnes nächstes Thema direkt vorschlagen.\n\nIch kann den Lernfokus auf einen größeren Bereich ausweiten. Dann zeigt mir das System, welche Ziele dort als Nächstes möglich sind. Diese Bereiche stehen zur Auswahl:\n\n- **Klasse 9**\n- **Sekundarstufe I**\n- **Chemie** (gesamtes Fach, es gibt zwei gleichnamige Einträge)\n\nMein Vorschlag ist **Klasse 9**. Dein Abschnitt gehört dazu, und dort liegen die nächsten Themen am nächsten. Welchen Bereich möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deinen Vorschlag: **Klasse 9**. Dann können wir von dort aus mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Klasse 9**.\n\n**Zuerst die Karteikarten:** In dieser Einheit sind 4 Karteikarten fällig. Möchtest du sie zuerst durchgehen?\n\n**Danach kannst du ein Thema wählen.** Das sind die Ziele, die jetzt zur Auswahl stehen:\n\n1. Kern-Hülle-Modell und Atombausteine beschreiben\n2. Chemische Erkenntniswege und ihre Reichweite erklären\n3. Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen\n4. Halogene und ihre Verwendung charakterisieren\n5. Leitfähigkeit von Stoffen vergleichen\n6. Chemische Informationen aus Quellen erschließen\n7. Partikelgröße und Oberflächen-Volumen-Verhältnis deuten\n8. Prüfung „Die Duftausstellung“\n9. Prüfung „Zwei Filme über Ammoniak“\n\nMein Vorschlag ist Nr. 1, **Kern-Hülle-Modell und Atombausteine**. Es ist ein Grundlagenthema, auf dem viele andere Themen aufbauen.\n\nSag mir, ob du zuerst die Karten willst und welches Thema du danach nehmen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich möchte zuerst die 4 Karteikarten durchgehen. Danach nehme ich deinen Vorschlag, Nr. 1: **Kern-Hülle-Modell und Atombausteine beschreiben**.",
+   "coach": [
+    "Die Karteikarten sind jetzt bereit. Du siehst sie im Kartenfenster, dort bearbeitest du sie und bewertest dich selbst. Die Karten selbst zeige ich hier nicht.\n\nSag mir Bescheid, wenn du fertig bist. Danach starten wir wie besprochen mit **Kern-Hülle-Modell und Atombausteine beschreiben**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j9",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den 4 Karteikarten fertig. Jetzt können wir mit **Kern-Hülle-Modell und Atombausteine beschreiben** anfangen.",
+   "coach": [
+    "Zuerst lade ich den aktuellen Stand neu.",
+    "Dein aktives Lernziel: Kern-Hülle-Modell und Atombausteine beschreiben\n\n**Einstiegsfrage:** Wirfst du eine Murmel gegen Alufolie, kann sie ein Loch hineinreißen. Wie konnten dann winzige Alphateilchen fast ungehindert durch eine geschlossene Goldfolie fliegen?\n\n**Rutherfords Streuversuch**\n- Alphateilchen sind winzig, schnell und positiv geladen. Sie trafen auf hauchdünnes Gold.\n- Fast alle flogen praktisch geradeaus weiter. Wenige wurden merklich abgelenkt. Nur eines von vielen Tausend flog zurück.\n- Plus stößt Plus ab, Minus stößt Minus ab, und Plus und Minus ziehen sich an. Ein Alphateilchen, das direkt auf einen positiven Kern zufliegt, kann deshalb schon vor dem Kern umkehren.\n- Ein leichter Kern würde weggestoßen, und das Alphateilchen flöge weiter. Die Umkehr zeigt also, dass der Kern schwerer ist als das Alphateilchen.\n- Dass fast alle nahezu geradeaus flogen, spricht für einen winzigen Kern und fast leeren Raum um ihn.\n\n**Das Kern-Hülle-Modell**\n- Fast die ganze Masse steckt im Kern. Wäre ein Atom so breit wie ein 100 m langes Fußballfeld, wäre sein Kern nur etwa 1 cm breit.\n- Der große Raum darum heißt Hülle. Darin sind die negativ geladenen Elektronen. Sie sind viel leichter als Atome und haben keine festen Bahnen wie Planeten.\n- Im Kern sitzen positive Protonen und meist auch ungeladene Neutronen. Die Neutronen entdeckte man erst 1932, der Streuversuch zeigte sie nicht.\n- Die Protonenzahl legt das Element fest. Bei Kohlenstoff sind es sechs. Jedes Elektron gleicht die Ladung eines Protons aus, also braucht das Atom sechs Elektronen und ist neutral.\n- Die Neutronenzahl ändert nur die Masse. Solche Varianten heißen Isotope.\n\n**Aufgabe: Ein Boratom für die Turnhalle**\n\nFür ein Modell eines neutralen Boratoms hast du fünf Protonen und fünf Neutronen.\n\n1. Welche Teilchen fehlen noch zum Ladungsausgleich? Gib für jede Sorte Anzahl, Ort und Ladung an.\n2. Das Modell soll 10 m breit werden. Wie breit sollte der Kern etwa sein, wenn du den Größenvergleich vom Fußballfeld verwendest? Wo müsste fast die ganze Masse des Modells stecken?\n3. Zwei gleich schnelle Alphateilchen fliegen auf das Boratom zu. Eines zielt knapp am Kern vorbei, das andere weit daran vorbei. Erkläre mit den Ladungen, wie sich ihre Wege im Modell unterscheiden. Welche der beiden Situationen kam bei Rutherfords Versuch viel häufiger vor?\n\nProbiere nichts davon selbst aus, das ist eine reine Denkaufgabe. Schreib mir deine Antwort, oder sag mir, wo du Hilfe brauchst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 2.1
+   }
+  }
+ ]
+}

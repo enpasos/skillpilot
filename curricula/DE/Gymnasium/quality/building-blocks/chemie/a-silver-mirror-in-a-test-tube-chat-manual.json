@@ -1,0 +1,896 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "90f6012a-1358-58ad-93f6-b837465fb59e",
+ "label": "a-silver-mirror-in-a-test-tube",
+ "title": "Der Silberspiegel im Reagenzglas",
+ "taskId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+ "contentSha256": "sha256:541c38583e9057a72d0a5baa94c828d268731c6026e78a98612fdf3b9b793fbd",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4aec25d8e37a13c3cc3cfebed53d38870b1dce481c67c6eeb575b2846e565f99"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-7946c659",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "a-silver-mirror-in-a-test-tube"
+  ],
+  "leftOpen": [
+   "Fehling- und Tollens-Probe: typische Befunde abrufen"
+  ],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-7946c659/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:f2a9e4b662f1f1e137ea07f453d742d4f1c2592d3a6281a74dd2f61772469a3c",
+   "sha256": "sha256:b7c7d6f4cf4f5550715a3a0e56c12da55186a0faba0f69e2b2f1e0ef70c66126",
+   "bytes": 40802,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 31,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b2649fdf84b98ee2010617952d1370989ef95983e924ec55cee1ef052964adcf",
+    "rubricRevision": "sha256:b7c5b19d2e40edd1c6b905196e95b5b4f7ed033fcc364cac7ae14aa7086051a6",
+    "fingerprint": "sha256:3e4ead26cfcbb3326389e73020828ea8c51e1ecd2007ef891cedb59b5ed331d7",
+    "passedAt": "2026-12-24T19:07:17.798778Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 8,
+   "taskCoverage": 0.99,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b2649fdf84b98ee2010617952d1370989ef95983e924ec55cee1ef052964adcf",
+    "rubricRevision": "sha256:b7c5b19d2e40edd1c6b905196e95b5b4f7ed033fcc364cac7ae14aa7086051a6",
+    "fingerprint": "sha256:3e4ead26cfcbb3326389e73020828ea8c51e1ecd2007ef891cedb59b5ed331d7",
+    "passedAt": "2026-12-24T19:07:17.798778Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+   "toTitle": "Fehling- und Tollens-Probe: typische Befunde abrufen",
+   "to": {
+    "deck": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:04:19.167Z",
+   "endedAt": "2026-12-24T19:04:50.950Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:04:51.710Z",
+   "endedAt": "2026-12-24T19:07:37.443Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "973c12d9-d863-5292-8c68-9c80cdacf9e2": "Aldehyd- und Keton-Nachweise durchführen und deuten",
+  "6697efaa-5ab3-5dec-acfa-ecaacf89456c": "Zwei Flaschen ohne Etikett",
+  "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439": "Fehling- und Tollens-Probe: typische Befunde abrufen",
+  "27045f71-10ed-57d3-ac99-cfbe5d6b515a": "Propanal und Propanon praktisch nachweisen und unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.7274,
+  "learnerUsd": 0.2739,
+  "totalUsd": 1.0013
+ },
+ "startedAt": "2026-12-24T19:04:19.167Z",
+ "finishedAt": "2026-12-24T19:07:37.443Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich aktiviere gerade dein nächstes Lernziel und lade den Kontext dafür neu.",
+    "Dein aktives Lernziel: Aldehyd- und Keton-Nachweise durchführen und deuten\n\nGlaskugeln am Weihnachtsbaum glänzen oft, weil innen eine dünne Silberschicht sitzt. Dieselbe Reaktion hilft dir, zwei klare Flüssigkeiten zu unterscheiden: Butanal und Butanon. Beide haben die Formel C₄H₈O und eine C=O-Gruppe.\n\n**Einstiegsfrage:** Was unterscheidet das Kohlenstoffatom der C=O-Gruppe im Aldehyd vom Kohlenstoffatom im Keton? Warum könnte das für eine Oxidation wichtig sein? Schreib einfach deine erste Idee auf. Wenn du unsicher bist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "973c12d9-d863-5292-8c68-9c80cdacf9e2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "973c12d9-d863-5292-8c68-9c80cdacf9e2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beim Aldehyd sitzt die C=O-Gruppe am Kettenende, das C-Atom hat also noch ein H-Atom gebunden. Beim Keton sitzt sie mitten in der Kette, das C-Atom hat zwei Kohlenstoffreste und kein H. Ich vermute, dass man das H-Atom beim Aldehyd leichter oxidieren kann, sodass daraus eine Carbonsäure wird, beim Keton aber nicht.",
+   "coach": [
+    "Das stimmt. Beim Aldehyd trägt das C-Atom noch ein H-Atom und hat die Oxidationszahl +I. Es lässt sich leicht zur Carbonsäure (bzw. zum Carboxylat-Ion) oxidieren. Beim Keton hängen am C-Atom zwei Kohlenstoffreste. Eine weitere Oxidation müsste die C–C-Kette aufbrechen, und das schaffen schwache Oxidationsmittel nicht.\n\nJetzt wendest du das an. Das sind zwei Aufgaben:\n\n**Aufgabe 1: Bilanz.** In der Tollens-Probe wird der Aldehyd R–CHO in alkalischer Lösung (OH⁻) von Ag⁺-Ionen zum Carboxylat-Ion R–COO⁻ oxidiert. Dabei entsteht elementares Silber.\n- Gib an, wie sich die Oxidationszahl des Carbonyl-C-Atoms ändert und wie viele Elektronen es abgibt.\n- Stelle daraus die vollständige Reaktionsgleichung auf, mit Ag⁺, OH⁻ und H₂O.\n\n**Aufgabe 2: Auswerten.** Du hast zwei unbeschriftete klare Flüssigkeiten, Butanal und Butanon, und stellst beide ins warme Wasserbad mit Tollens-Reagenz. In Glas 1 bildet sich ein Silberspiegel, Glas 2 bleibt klar.\n- Welche zwei Kontrollgläser stellst du zusätzlich ins selbe Wasserbad? Was enthält jedes, und was soll es zeigen?\n- Warum wäre der Schluss „kein Spiegel, also ein Keton\" allein nicht sicher?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Mitarbeit. Deine Überlegung zu Aldehyd und Keton war schon richtig stark. Wenn du weitermachst, starten wir mit den beiden Aufgaben zur Tollens-Probe. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aldehyd- und Keton-Nachweise durchführen und deuten\n\nWillkommen zurück! Wir machen mit dem Silberspiegel weiter. Du hast „Oxidationsprodukte von Alkanolen erklären“ schon geschafft, und darauf baut das hier auf.\n\n**Der Einstieg:** Die Glaskugeln am Weihnachtsbaum glänzen oft, weil innen eine dünne Silberschicht sitzt. Dieselbe Reaktion hilft dir, zwei klare Flüssigkeiten zu unterscheiden. Beide haben die Formel C₄H₈O, eine ist Butanal und eine Butanon.\n\nZuerst eine Frage zu deinem Vorwissen: Hast du schon einmal etwas zur Tollens- oder Fehling-Probe gemacht oder gelöst? Wenn ja, sag mir kurz, was.\n\nDann kommt eine Aufgabe, die du selbst löst:\n\n1. Beide Moleküle haben eine C=O-Gruppe. Was ist am Kohlenstoffatom dieser Gruppe bei Butanal anders als bei Butanon? Warum lässt sich nur eines von beiden leicht oxidieren?\n2. Welche Beobachtung erwartest du bei der Tollens-Probe im warmen Wasserbad, jeweils für Butanal und für Butanon?\n3. Ein Mitschüler sagt: „Kein Spiegel, also ein Keton.“ Warum ist das ein zu schneller Schluss? Wie würdest du die vier Gläser im Wasserbad ansetzen, um sicher zu urteilen? Was kommt in die Blindprobe und was in die Positivprobe?\n\nSchreib mir deine Gedanken. Wenn dir etwas unklar ist, erkläre ich es dir gern zuerst mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zum Vorwissen: Die Tollens-Probe habe ich im Unterricht nur als Vorführung gesehen. Glucose gab einen Silberspiegel im Reagenzglas. Fehling kenne ich nur dem Namen nach, da gibt es einen roten Niederschlag.\n\n**1.** Bei Butanal sitzt die C=O-Gruppe am Kettenende. Das C-Atom trägt dort ein H-Atom und nur einen C-Rest (–CHO, Aldehyd). Bei Butanon sitzt die C=O-Gruppe in der Kettenmitte, das C-Atom hat zwei C-Reste und kein H (Keton). Beim Aldehyd kann das H-Atom durch eine OH-Gruppe ersetzt werden, es entsteht die Carbonsäure (Butansäure). Beim Keton gibt es dieses H nicht. Man müsste eine C–C-Bindung spalten, das passiert unter milden Bedingungen nicht. Deshalb ist nur Butanal leicht oxidierbar.\n\n**2.** Bei Butanal oxidiert der Aldehyd, und die Ag⁺-Ionen werden zu elementarem Silber reduziert. Ich erwarte einen silbrig glänzenden Spiegel an der Glaswand, bei zu schmutzigem Glas auch graue Flocken. Bei Butanon erwarte ich keine Veränderung. Die Lösung bleibt klar und farblos, ein Spiegel bildet sich nicht.\n\n**3.** „Kein Spiegel“ muss nicht heißen, dass es ein Keton ist. Der Test kann auch aus anderen Gründen fehlschlagen:\n- Das Glas war nicht sauber oder fettig, dann haftet das Silber nicht.\n- Das Tollens-Reagenz war alt oder falsch angesetzt.\n- Das Wasserbad war zu kalt oder die Zeit zu kurz.\n\nIch würde vier Gläser mit gleichem Tollens-Reagenz ansetzen und gemeinsam ins Wasserbad (ca. 60 °C) stellen:\n- Glas 1: Reagenz + Probe A\n- Glas 2: Reagenz + Probe B\n- Glas 3, Blindprobe: Reagenz + Wasser statt Probe. Hier darf kein Spiegel entstehen. Sonst zersetzt sich das Reagenz von allein oder das Glas ist verunreinigt.\n- Glas 4, Positivprobe: Reagenz + ein sicheres Aldehyd, z. B. Glucoselösung. Hier muss ein Spiegel entstehen. Sonst funktioniert das Reagenz nicht und ein fehlender Spiegel in Glas 1 oder 2 sagt nichts aus.\n\nErst wenn Blindprobe klar und Positivprobe spiegelnd ist, kann ich sicher urteilen: Spiegel heißt Aldehyd, kein Spiegel heißt Keton.",
+   "coach": [
+    "Das war stark. Du hast den Unterschied am C-Atom und das Argument mit der C–C-Bindung richtig erklärt. Auch dein Kontrollaufbau stimmt: Blindprobe und Positivprobe, dazu der Grund, warum „kein Spiegel“ allein nichts beweist. Glucose passt als Positivprobe gut, weil sie in Lösung teilweise als offenkettiger Aldehyd vorliegt.\n\nZwei Dinge fehlen noch. Das eine ist die Bilanz mit Oxidationszahlen, das andere ist die Fehling-Probe als zweite Methode. Dazu kommt eine Frage: Was sagt ein Spiegel wirklich aus?\n\n**Aufgabe 2** (nur mit Text lösbar):\n\n1. **Bilanz:** Gib die Oxidationszahl des C-Atoms der Carbonylgruppe in R–CHO und in R–COO⁻ an. Wie viele Elektronen gibt es ab? Wie viele Ag⁺ braucht man dafür? Stelle damit die Reaktionsgleichung für die Tollens-Probe auf. Die Lösung ist alkalisch, du brauchst also OH⁻ und H₂O. Lass die Ladungen und Atome aufgehen.\n2. **Fehling:** Du setzt dieselben vier Gläser mit Fehling-Lösung an (tiefblau, Cu²⁺). Was siehst du bei Butanal und was bei Butanon? Welches Teilchen wird reduziert, und was fällt aus?\n3. **Was beweist die Probe?** Im Wasser, in dem geschwefelte Trockenaprikosen lagen, steckt Schwefeldioxid. Es entfärbt Iod, und es würde auch Tollens-Reagenz reduzieren. Eine Probe zeigt Spiegel, obwohl sie gar keinen Aldehyd enthält. Was darf man aus einem positiven Ergebnis also nur schließen? Wie würdest du dein Urteil „Butanal“ deshalb absichern?\n4. **Sicherheit:** Wo gehören diese Nachweise hin, und was passiert mit der Silberlösung nach dem Versuch?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 13.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bilanz**\n\nOxidationszahl des Carbonyl-C-Atoms:\n- In R–CHO: C=O gibt +2, C–H gibt −1, C–C gibt 0. Die Summe ist **+1**.\n- In R–COO⁻: C=O gibt +2, C–O⁻ gibt +1, C–C gibt 0. Die Summe ist **+3**.\n\nDas C-Atom gibt also 2 e⁻ ab. Ag⁺ nimmt je 1 e⁻ auf (Ag⁺ + e⁻ → Ag), also brauche ich 2 Ag⁺.\n\nOxidation: R–CHO + 3 OH⁻ → R–COO⁻ + 2 H₂O + 2 e⁻\nReduktion: 2 Ag⁺ + 2 e⁻ → 2 Ag\n\nGesamt: **R–CHO + 2 Ag⁺ + 3 OH⁻ → R–COO⁻ + 2 Ag + 2 H₂O**\n\nKontrolle:\n- Ladung links: +2 − 3 = −1, rechts: −1.\n- H: links 1 + 3 = 4, rechts 4.\n- O: links 1 + 3 = 4, rechts 2 + 2 = 4.\n\nDas geht auf. In Wirklichkeit liegt das Silber als Diamminsilber-Komplex vor, das habe ich hier vereinfacht.\n\n**2. Fehling**\n- Butanal: Die tiefblaue Lösung wird beim Erwärmen trüb und es fällt ein ziegelroter bis orangeroter Niederschlag aus. Das ist Kupfer(I)-oxid, Cu₂O.\n- Butanon: Die Lösung bleibt tiefblau, es fällt nichts aus.\n- Reduziert wird Cu²⁺ zu Cu⁺. Der Aldehyd wird zur Carbonsäure bzw. zum Carboxylat oxidiert.\n\nGleichung: R–CHO + 2 Cu²⁺ + 5 OH⁻ → R–COO⁻ + Cu₂O + 3 H₂O\n\nKontrolle:\n- Ladung links: +4 − 5 = −1, rechts: −1.\n- H: links 6, rechts 6.\n- O: links 1 + 5 = 6, rechts 2 + 1 + 3 = 6.\n\nDas Cu²⁺ ist in der Lösung durch Tartrat komplexiert, damit es im Alkalischen nicht als Cu(OH)₂ ausfällt.\n\n**3. Was beweist die Probe?**\n\nEin positives Ergebnis zeigt nur, dass in der Probe ein Reduktionsmittel steckt, das stark genug ist. Das kann ein Aldehyd sein, aber auch SO₂/Sulfit oder Glucose und andere Stoffe. Der Spiegel beweist also keinen Aldehyd.\n\nSo würde ich „Butanal“ absichern:\n- Ich mache zusätzlich die Fehling-Probe. Sie sollte ebenfalls positiv sein, aber SO₂ würde auch hier stören.\n- Ich teste die Probe auf SO₂, zum Beispiel mit Iod-Stärke-Lösung. Wird sie entfärbt, ist Schwefeldioxid im Spiel.\n- Ich vergleiche mit einer bekannten Butanal-Probe (Positivprobe) und mit der Blindprobe.\n- Ich nutze eine weitere Methode, etwa Brady-Test oder Siedepunkt/IR. Der Brady-Test zeigt nur eine Carbonylgruppe an, Butanon wäre dort auch positiv. Er unterscheidet also nicht zwischen Aldehyd und Keton, und nur zusammen mit Tollens gibt er ein sicheres Bild.\n\n**4. Sicherheit**\n- Die Versuche gehören in den Fachraum, mit Schutzbrille, Handschuhen und Kittel. Butanal ist leicht entzündlich und riecht stark, also im Abzug arbeiten und keine offene Flamme verwenden. Das Wasserbad ist elektrisch geheizt.\n- Tollens-Reagenz setzt man frisch an und lagert es nie. Beim Stehen kann sich explosives Silbernitrid („Knallsilber“) bilden.\n- Nach dem Versuch säuert man die Silberreste sofort mit verdünnter Säure an. Dann gehören sie in den Schwermetallabfall (Silber) und nicht in den Ausguss. Die Kupferreste der Fehling-Probe kommen ebenfalls in den Schwermetallabfall.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Aldehyd- und Keton-Nachweise durchführen und deuten“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Struktur:** Du hast den Unterschied zwischen Aldehyd und Keton am Carbonyl-C-Atom erklärt. Dein Argument war, dass beim Keton eine C–C-Bindung gespalten werden müsste.\n- **Kontrollen:** Dein Aufbau mit vier Gläsern, Blindprobe und Positivprobe war richtig. Du hast außerdem begründet, warum „kein Spiegel“ allein nichts beweist.\n- **Bilanz:** Die Oxidationszahlen +1 und +3 stimmen. Deine Tollens-Gleichung geht bei Atomen und Ladung auf.\n- **Fehling:** Beobachtung, Cu²⁺ → Cu₂O und die Gleichung sind richtig.\n- **Deutung:** Eine positive Probe zeigt nur ein Reduktionsmittel an, etwa SO₂. Deshalb braucht es Absicherung. Das ist genau der Kern der Aufgabe.\n- **Sicherheit:** Du kennst Fachraum, frischen Ansatz, die Gefahr durch Knallsilber und die Entsorgung.\n\nEine kleine Präzisierung: Den Brady-Test nennst du zu Recht nur als Carbonyl-Nachweis. Zur Unterscheidung von Aldehyd und Keton dienen Tollens und Fehling.\n\n**Wie geht es weiter?** Zu dieser Einheit sind 1 Lernkarte zu Fehling- und Tollens-Befunden fällig. Ich schlage vor, damit zu beginnen. Danach kämen die nächsten Ziele, zum Beispiel „Zwei Flaschen ohne Etikett“.\n\nIst das für dich in Ordnung, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 18.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Sie ist in der Kartenansicht geöffnet. Dort siehst du sie und kannst sie bewerten.\n\nSag mir danach einfach Bescheid, wenn du fertig bist. Dann machen wir mit dem nächsten Ziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+      "practiceScopeId": "90f6012a-1358-58ad-93f6-b837465fb59e",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Lernkarte ist fertig bewertet. Ich bin bereit für das nächste Ziel.",
+   "coach": [
+    "Die Karte ist bewertet, danke. Diese Ziele stehen jetzt zur Auswahl:\n\n1. **Zwei Flaschen ohne Etikett:** Du planst eine Fehling-Probe mit passenden Kontrollen und deutest sie mit Oxidationszahlen und Gleichung. Dazu schließt du aus einer negativen Probe auf eine Struktur und prüfst eine Erklärung für das Ausbleiben der Reaktion. Das ist eine Prüfungsaufgabe, die du allein bearbeitest, und sie baut direkt auf dem auf, was du gerade gezeigt hast.\n2. **Propanal und Propanon praktisch nachweisen und unterscheiden:** Du führst eine kontrollierte Nachweisreaktion selbst durch, dokumentierst deine Beobachtungen und deutest die Nachweisgrenzen. Auch das ist eine Prüfung. Sie verlangt einen eigenen praktischen Versuch.\n3. **Fehling- und Tollens-Probe: typische Befunde abrufen:** Das ist ein Gedächtnisziel mit der Lernkarte, die du eben bewertet hast.\n\nIch würde mit **„Zwei Flaschen ohne Etikett“** weitermachen. Welches Ziel möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Flaschen ohne Etikett\n\nDas ist eine Prüfung, die du wie eine Klausur allein bearbeitest. Du kannst höchstens **20 Punkte** erreichen. Bitte gib alles auf einmal ab. Bis dahin kann ich nichts prüfen oder kommentieren und keine Hinweise geben. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast.\n\n---\n\n**Aufgabe**\n\nIn einem Aromalabor stehen zwei Flaschen ohne Etikett, X und Y. In einer ist 3-Methylbutanal, das nach Malz riecht. In der anderen ist Pentan-2-on, das in manchem Käse vorkommt. Beide Stoffe sind farblose Flüssigkeiten mit der Formel C₅H₁₀O.\n\n**A · Planen, deuten, schließen**\n\nIm Fachraum stehen bereit: vier Reagenzgläser, ein Wasserbad mit 60 °C, Fehling-Lösung, Wasser, Ethanol und Hexanal. Fehling-Lösung enthält Cu²⁺- und viele OH⁻-Ionen. X und Y mischen sich schlecht mit Wasser. Deshalb löst man fünf Tropfen davon in etwas Ethanol, bevor sie zur Fehling-Lösung kommen.\n\n1. Plane den Versuch: Was kommt in jedes der vier Gläser, und was hältst du gleich? Begründe für jede Kontrolle, vor welchem falschen Schluss sie schützt. Überleg dabei genau, was in die Blindprobe gehört. Warum macht man den Versuch nur im Fachraum?\n2. Der Versuch gelingt. Nach zehn Minuten ist im Glas mit X ein rotbrauner Stoff ausgefallen, Kupfer(I)-oxid Cu₂O. Das Glas mit Y ist blau. Auch die beiden Kontrollen zeigen, was sie zeigen sollen. Welche Farben haben sie? Welcher Stoff ist in X, welcher in Y?\n3. Gib für den Stoff in X an, wie sich die Oxidationszahl des Kohlenstoffatoms mit dem Sauerstoff ändert. Stell die Gleichung für diese Reaktion auf. Kürze den Rest des Moleküls mit R ab.\n4. Eine dritte Flasche Z enthält ebenfalls einen Stoff mit der Formel C₅H₁₀O. Er wurde durch Oxidation aus einem Alkanol mit unverzweigter Kette hergestellt. Seine Fehling-Probe bleibt blau, und die Kontrollen sind wieder in Ordnung. Er ist weder der Stoff aus X noch der aus Y. Welche Struktur hat er, und aus welchem Alkanol entstand er? Schließ Schritt für Schritt.\n\n**B · Nur eine Frage der Zeit?**\n\nOle sieht das blaue Glas und sagt: „Beide Moleküle haben eine C=O-Gruppe, und genau dort läuft die Reaktion ab. Also reagieren am Ende beide. Der eine Stoff braucht nur länger, wir haben zu früh aufgehört.“\n\nWas stimmt daran? Erklär mit dem Bau der Moleküle, wo der Gedanke falsch wird. Mit welchem Versuch im Fachraum würdest du Oles Vorhersage prüfen, und was erwartest du?\n\n**C · Dein eigener Nachweis**\n\nLeg das Protokoll eines Nachweises vor, den du selbst mit zwei unbekannten Proben durchgeführt hast. Das kann die Fehling-Probe oder der Silberspiegel aus dem Unterricht sein oder der Iodversuch aus der Übung. Der weist keinen Aldehyd nach, zeigt aber, dass du mit Kontrollen arbeiten kannst.\n\nWas kam in jedes Glas, was hast du gesehen, und wie hast du die Proben zugeordnet? Welcher Stoff gab Elektronen ab, welcher nahm sie auf? Nenne eine Störung, die dein Ergebnis hätte verfälschen können. An welchem Glas hättest du sie bemerkt?\n\n---\n\nSchick mir deine vollständige Abgabe, sobald du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Zwei Flaschen ohne Etikett**\n\n## A · Planen, deuten, schließen\n\n**1. Versuchsplan**\n\nGleich halte ich in allen vier Gläsern: Menge Fehling-Lösung, Menge Ethanol, Tropfenzahl (5), gleiche Gläser, 60 °C im selben Wasserbad und 10 Minuten Zeit.\n\n- **Glas 1:** Fehling + 5 Tropfen X, gelöst in Ethanol.\n- **Glas 2:** Fehling + 5 Tropfen Y, gelöst in Ethanol.\n- **Glas 3 (Blindprobe):** Fehling + dieselbe Menge reines Ethanol, ohne Probe. Wasser allein wäre falsch, weil das Ethanol in allen Gläsern steckt. Die Blindprobe zeigt, dass weder Ethanol noch Reagenz noch Wärme oder ein schmutziges Glas allein einen Niederschlag erzeugen. Sie schützt vor dem falschen Schluss „Niederschlag = Aldehyd“ (falsch positiv).\n- **Glas 4 (Positivprobe):** Fehling + 5 Tropfen Hexanal in Ethanol. Hier muss Cu₂O ausfallen. Sie schützt vor dem falschen Schluss „blau = Keton“, wenn das Reagenz verdorben, das Bad zu kalt oder die Ethanol-Lösung ungeeignet war (falsch negativ).\n\nDer Versuch gehört in den Fachraum. Fehling-Lösung ist stark alkalisch und ätzend, und Kupfersalze sind gesundheits- und umweltschädlich. Ethanol und Aldehyde sind leicht entzündlich und riechen stark. Man braucht Schutzbrille, Handschuhe und Kittel, und die Reste kommen in den Schwermetallabfall.\n\n**2. Deutung**\n\n- Blindprobe: blau, kein Niederschlag.\n- Positivprobe: rotbrauner Niederschlag (Cu₂O).\n- **X = 3-Methylbutanal** (Aldehyd, gibt Cu₂O).\n- **Y = Pentan-2-on** (Keton, bleibt blau).\n\n**3. Oxidationszahl und Gleichung**\n\nDas Carbonyl-C-Atom von X geht von **+1** (R–CHO) auf **+3** (R–COO⁻) und gibt 2 e⁻ ab.\nCu²⁺ nimmt je 1 e⁻ auf (Cu²⁺ → Cu⁺), also werden 2 Cu²⁺ gebraucht.\n\nR–CHO + 2 Cu²⁺ + 5 OH⁻ → R–COO⁻ + Cu₂O + 3 H₂O\n\nHier ist R = (CH₃)₂CH–CH₂–.\n\nKontrolle:\n- Ladung: links +4 − 5 = −1, rechts −1.\n- H: links 1 + 5 = 6, rechts 6.\n- O: links 1 + 5 = 6, rechts 2 + 1 + 3 = 6.\n\n**4. Flasche Z**\n\n- Fehling bleibt blau, also ist Z kein Aldehyd, sondern ein Keton.\n- Z entstand aus einem unverzweigten Alkanol mit C₅H₁₀O. Pentan-1-ol würde zu Pentanal oxidiert, einem Aldehyd. Das wäre Fehling-positiv und scheidet aus.\n- Ein Keton entsteht nur aus einem sekundären Alkanol. Das sind Pentan-2-ol und Pentan-3-ol.\n- Pentan-2-ol ergäbe Pentan-2-on. Das ist aber Y, und Z ist laut Aufgabe nicht Y.\n- Also bleibt Pentan-3-ol, und Z ist **Pentan-3-on**, CH₃CH₂–CO–CH₂CH₃.\n\n## B · Nur eine Frage der Zeit?\n\n**Was stimmt:** Beide Moleküle haben eine polare C=O-Gruppe, deren C-Atom positiv polarisiert ist.\n\n**Wo es falsch wird:** Die Fehling-Reaktion ist eine Oxidation, keine bloße Reaktion an der C=O-Gruppe.\n- Beim Aldehyd sitzt am Carbonyl-C ein H-Atom, das durch OH ersetzt werden kann. So entsteht die Carbonsäure bzw. das Carboxylat.\n- Das Keton hat zwei C-Reste und kein H am Carbonyl-C. Eine Oxidation müsste eine C–C-Bindung spalten, und das schafft Cu²⁺ unter diesen milden Bedingungen nicht.\n- Der Keton-Ansatz reagiert also nicht langsamer, sondern praktisch gar nicht. Mehr Zeit ändert daran nichts.\n\n**Prüfung im Fachraum:** Ich setze Pentan-2-on mit Fehling an, wieder mit Blindprobe (Fehling + Ethanol) und Positivprobe (Hexanal). Alles läuft bei 60 °C, aber deutlich länger, etwa 60 Minuten.\n- **Erwartung:** Hexanal gibt schon nach wenigen Minuten Cu₂O. Das Keton bleibt blau.\n- Die Blindprobe muss mitlaufen, weil Fehling-Lösung bei langem Erwärmen von selbst etwas zerfallen kann. Nur der Vergleich zeigt dann, ob wirklich das Keton reagiert hat.\n\n## C · Mein eigener Nachweis (Iodversuch zu Hause, mit Lebensmitteln)\n\n**Ziel:** Zwei unbekannte Proben (A und B) auf ein Reduktionsmittel prüfen.\n\n**Ansatz:** Ich löse 1 Teelöffel Speisestärke in heißem Wasser und lasse sie abkühlen. Dann gebe ich Iodtinktur aus der Hausapotheke tropfenweise dazu, bis die Lösung tief blauviolett ist (Iod-Stärke-Komplex). Davon gebe ich je 10 mL in vier Gläser:\n\n- **Glas 1:** + 10 Tropfen Probe A.\n- **Glas 2:** + 10 Tropfen Probe B.\n- **Glas 3 (Blindprobe):** + 10 Tropfen Wasser.\n- **Glas 4 (Positivprobe):** + 10 Tropfen einer gelösten Vitamin-C-Brausetablette.\n\n**Beobachtung nach 2 Minuten:**\n- Glas 4 war nach etwa 5 s farblos.\n- Glas 1 wurde nach etwa 20 s farblos.\n- Glas 2 und Glas 3 blieben blauviolett.\n\n**Zuordnung:** Probe A ist die vitaminhaltige Probe, nämlich Zitronensaft. Probe B ist der Haushaltszucker in Wasser, der nicht entfärbt.\n\n**Redox:** Ascorbinsäure gibt Elektronen ab und wird zu Dehydroascorbinsäure oxidiert. I₂ nimmt Elektronen auf und wird zu I⁻ reduziert. Ohne I₂ ist der blaue Stärke-Komplex weg.\n\n**Was schiefging:** Beim ersten Versuch war meine Lösung fast schwarz, weil ich zu viel Iod genommen hatte. Dann war kein Farbumschlag sicher abzulesen. Ich habe neu angesetzt und mehr Wasser genommen. Außerdem war die Blindprobe nach etwa 15 Minuten leicht heller geworden, vermutlich durch Licht und Luft. Deshalb lese ich nur nach 2 Minuten ab.\n\n**Mögliche Störung:** Spülmittelreste oder Chlor im Leitungswasser könnten Iod ebenfalls verbrauchen und fälschlich eine Entfärbung zeigen. Das hätte ich an Glas 3 bemerkt, weil dort dann ohne Probe eine Entfärbung eingetreten wäre. Bei Zuckerwasser in Glas 2 wäre das nur durch den Vergleich mit Glas 3 aufgefallen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht und die Prüfung „Zwei Flaschen ohne Etikett“ bestanden. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Versuchsplan | 4/4 | Ethanol steckt in der Blindprobe, nicht reines Wasser. Hexanal dient als Positivprobe. Du hast für jede Kontrolle den falschen Schluss genannt, vor dem sie schützt. Gleich gehaltene Bedingungen und Gründe für den Fachraum standen auch dabei. |\n| A2 Deutung und Gleichung | 4/4 | X ist 3-Methylbutanal und Y ist Pentan-2-on. Die Oxidationszahl geht von +I auf +III. Die Gleichung mit 2 Cu²⁺ und 5 OH⁻ geht auf, und du hast die Farben beider Kontrollen genannt. |\n| A3 Flasche Z | 4/4 | Aus der negativen Probe folgt ein Keton. Pentan-2-on ist Y, es bleibt also Pentan-3-on. Es entsteht aus Pentan-3-ol. |\n| B Oles Idee | 4/4 | Du hast das fehlende H-Atom am Carbonyl-C und die C–C-Spaltung genannt. Dein Versuch mit langer Wartezeit hat Blind- und Positivprobe und eine klare Erwartung. |\n| C Eigener Nachweis | 4/4 | Dein Protokoll hat vier Gläser mit Beobachtungen und Zuordnung. Du hast Donator und Akzeptor genannt, dazu eine Störung und das Glas, an dem du sie bemerkt hättest. |\n\n**Vergleich mit der Musterlösung:** Alle Kernpunkte stimmen überein. Dein Iod-Stärke-Versuch in C ist ein anderer Weg als das Beispiel mit reiner Iod-Lösung. Er zählt gleichwertig. Besonders gut finde ich, dass du die Blindprobe in B auch bei langer Wartezeit mitlaufen lässt, weil sich die Fehling-Lösung selbst verändern kann.\n\nAls Nächstes stehen diese Ziele zur Auswahl:\n- **Propanal und Propanon praktisch nachweisen und unterscheiden:** eine Prüfung mit eigener Durchführung und Dokumentation.\n- **Fehling- und Tollens-Probe: typische Befunde abrufen:** das Gedächtnisziel mit der Lernkarte.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+      "expectedStateVersion": 13,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6697efaa-5ab3-5dec-acfa-ecaacf89456c",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 36.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die Punkte freuen mich. Ich habe keine offene Frage dazu.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Die Prüfung „Propanal und Propanon praktisch nachweisen und unterscheiden“ verlangt einen echten Versuch unter Aufsicht im Fachraum. Genau diese Prüfung kann ich hier nicht machen, ich lasse sie offen. Ich würde stattdessen mit **„Fehling- und Tollens-Probe: typische Befunde abrufen“** weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Fehling- und Tollens-Probe: typische Befunde abrufen\n\nDein Plan ist in Ordnung. Die Praxisprüfung bleibt offen und steht weiter zur Auswahl, wenn du im Fachraum bist.\n\nFür dieses Gedächtnisziel gibt es zwei Wege:\n\n1. **Karteikarten lernen:** Du übst im Karteikartenbereich mit Wiederholung. Das ist locker und ohne Prüfung.\n2. **Mit Lerncoach prüfen:** Das ist eine harte Abfrage ohne Hilfestellung. Ich frage dich die typischen Befunde ab, und du antwortest allein. Dieser Weg zählt für das Lernziel.\n\nWelchen Weg möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.8
+   }
+  }
+ ]
+}

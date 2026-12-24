@@ -1,0 +1,934 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "4212c339-f769-52e1-bd80-ccd904e160f8",
+ "label": "three-gases-and-their-tests",
+ "title": "Drei Gase und ihre Nachweise",
+ "taskId": "52164e40-1b1e-529d-b13d-f91feabfabc9",
+ "contentSha256": "sha256:04019cbf94a8808c6d35d1f739dd8d53486750cf9291a0cde09b4766368a1989",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:07503cf5ee3341fea0eae72a25e34e8b8f500c2274ee19bd47cb23adb477a5f7"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-07e5e32a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "three-gases-and-their-tests"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-07e5e32a/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:24a5d1040e57d29df48c427db26ee5039c17a46f293ad59cbbc529a1ee3f5282",
+   "sha256": "sha256:da3bc3c038191c75cb62d94e9833640b5f391b29fda26d5d42a08cd57ba05d78",
+   "bytes": 36232,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 7,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "52164e40-1b1e-529d-b13d-f91feabfabc9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d72d6a68f2517be586c5dc9a5b3c47a3a46baced4534a2b2228cb22e2f7fede3",
+    "rubricRevision": "sha256:7b517982c03628b6abca562e0570303db2fe02dc4501274c27fd9a6d613676ba",
+    "fingerprint": "sha256:11ea11c09865cd41a105fa0125a989a23b2036122e32ef6b2b78428c91fa1301",
+    "passedAt": "2026-12-24T19:48:28.905600Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d72d6a68f2517be586c5dc9a5b3c47a3a46baced4534a2b2228cb22e2f7fede3",
+    "rubricRevision": "sha256:7b517982c03628b6abca562e0570303db2fe02dc4501274c27fd9a6d613676ba",
+    "fingerprint": "sha256:11ea11c09865cd41a105fa0125a989a23b2036122e32ef6b2b78428c91fa1301",
+    "passedAt": "2026-12-24T19:48:28.905600Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+   "toTitle": "Einfache Verbrennungsvorgänge chemisch deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "52164e40-1b1e-529d-b13d-f91feabfabc9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:46:33.619Z",
+   "endedAt": "2026-12-24T19:46:58.035Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:46:58.719Z",
+   "endedAt": "2026-12-24T19:49:13.095Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "580b3616-f121-5d82-ac6b-fc24f145fbdc": "Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen",
+  "52164e40-1b1e-529d-b13d-f91feabfabc9": "Die verrutschte Tonspur",
+  "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3": "Einfache Verbrennungsvorgänge chemisch deuten",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen"
+ },
+ "cost": {
+  "coachUsd": 0.7521,
+  "learnerUsd": 0.1643,
+  "totalUsd": 0.9164
+ },
+ "startedAt": "2026-12-24T19:46:33.619Z",
+ "finishedAt": "2026-12-24T19:49:13.095Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen\n\nAus Sprudel steigen Bläschen auf. Die Lehrkraft fängt das Gas in einem Reagenzglas auf. Alle drei Gase (Sauerstoff, Wasserstoff, Kohlenstoffdioxid) sind farblos. Woran könntest du erkennen, welches Gas im Glas ist?\n\nSchreib mir gern deine erste Idee. Wenn du unsicher bist, erkläre ich dir die drei Nachweisreaktionen mit Beispielen, und wir üben sie danach an einer Aufgabe.\n\n(Die Versuche gehören in den Fachraum, mit Lehrkraft und Schutzbrille. Wir werten hier nur Beobachtungen aus.)"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "580b3616-f121-5d82-ac6b-fc24f145fbdc"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, man kann die Gase mit einem Holzspan testen: Bei Sauerstoff glüht er stärker auf oder brennt wieder, bei Wasserstoff gibt es einen kleinen Knall. Bei Kohlenstoffdioxid könnte man Kalkwasser nehmen, das wird trüb. Ganz sicher bin ich bei der Zuordnung aber nicht.",
+   "coach": [
+    "Das ist ein guter Start. Zwei Drittel stimmen schon, und beim dritten fehlt nur eine Kleinigkeit.\n\n**Was stimmt**\n- **Sauerstoff (Glimmspanprobe):** Ein glimmender Span flammt wieder auf. Im Sauerstoff verbrennt das Holz viel heftiger als in Luft.\n- **Kohlenstoffdioxid (Kalkwasserprobe):** Das Kalkwasser wird milchig. Kohlenstoffdioxid reagiert mit dem gelösten Stoff zu weißem, festem Calciumcarbonat. Dessen feine Körnchen trüben die Flüssigkeit.\n\n**Was du noch genauer machen kannst**\n- **Wasserstoff (Knallgasprobe):** Man hält nicht den Span an das Gas, sondern prüft die Probe an einer Flamme. Reiner Wasserstoff brennt oft mit einem leisen *Plopp*. Ein Pfeifen deutet auf beigemischte Luft hin. Wasserstoff reagiert dabei mit Sauerstoff zu Wasser, deshalb beschlägt das Glas innen.\n\n**Zwei Dinge, die man leicht verwechselt**\n- Ein Span, der in einem Gas erlischt, beweist noch nichts. Er erlischt in Kohlenstoffdioxid, aber auch in Stickstoff. Beweisend ist nur das Wiederaufflammen.\n- Bei einem Vergleich braucht man eine Blindprobe mit Raumluft. Dabei sind Gasmenge, Kalkwassermenge und Zeit gleich. Raumluft trübt das Kalkwasser in der kurzen Zeit nicht.\n\n**Aufgabe: Was steckt noch in der Atemluft?**\nEine Klasse vergleicht ausgeatmete Luft mit Raumluft. Außerdem prüft die Lehrkraft zwei Gase aus dem Vorrat. Eines ist Sauerstoff, das andere Wasserstoff.\n\n| Probe | Beobachtung |\n| --- | --- |\n| Raumluft | Der Span glimmt weiter. Das Kalkwasser bleibt kurzzeitig klar. |\n| Ausgeatmete Luft | Der Span flammt nicht auf. Das Kalkwasser wird rasch milchig. |\n| Vorrat links | An der Luft brennt das Gas mit einem leisen Plopp. |\n| Vorrat rechts | Der glimmende Span flammt auf. |\n\nFür beide Luftproben waren Gasmenge, Kalkwassermenge und Beobachtungszeit gleich.\n\n1. Welches Gas weist du in der ausgeatmeten Luft nach? Erkläre den Unterschied zur Raumluft.\n2. Ordne die beiden Vorräte zu. Erkläre jeweils, was mit Sauerstoff reagiert und woher der Sauerstoff kommt.\n3. Ein Messgerät zeigt in der ausgeatmeten Luft noch 16 % Sauerstoff an. Passt das zur Beobachtung am Span? Begründe mit der Raumluft als Vergleich.\n\nAntworte gern in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Du hast schon die Glimmspanprobe und die Kalkwasserprobe richtig erklärt. Wenn du weitermachst, schauen wir uns die Aufgabe an. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen\n\nSauerstoff, Kohlenstoffdioxid und Wasserstoff sind alle farblos. Wie erkennt man trotzdem, welches Gas in einem Reagenzglas ist? Dafür gibt es drei einfache Proben:\n\n- **Kalkwasserprobe:** Das Gas wird durch klares Kalkwasser geleitet. Wird es milchig, ist es Kohlenstoffdioxid. Es bildet sich weißes Calciumcarbonat. Als Vergleich dient die Blindprobe mit Raumluft, bei der das Kalkwasser kurzzeitig klar bleibt.\n- **Glimmspanprobe:** Ein glimmender Holzspan flammt in Sauerstoff wieder auf. In Kohlenstoffdioxid oder Stickstoff erlischt er. Ein Erlöschen beweist also noch nichts.\n- **Knallgasprobe:** Wasserstoff brennt an einer Flamme oft mit einem leisen Plopp. Dabei reagiert er mit Sauerstoff zu Wasser, und das Glas beschlägt innen.\n\nDiese Versuche gehören in den Fachraum, mit Lehrkraft und Schutzbrille. Zu Hause wertest du nur Beobachtungen aus.\n\n**Aufgabe: Was steckt noch in der Atemluft?**\n\nEine Klasse vergleicht ausgeatmete Luft mit Raumluft. Die Lehrkraft prüft außerdem zwei Gase aus dem Vorrat. Eines ist Sauerstoff, das andere Wasserstoff.\n\n| Probe | Beobachtung |\n| --- | --- |\n| Raumluft | Der Span glimmt weiter. Das Kalkwasser bleibt kurzzeitig klar. |\n| Ausgeatmete Luft | Der Span flammt nicht auf. Das Kalkwasser wird rasch milchig. |\n| Vorrat links | An der Luft brennt das Gas mit einem leisen Plopp. |\n| Vorrat rechts | Der glimmende Span flammt auf. |\n\nFür beide Luftproben waren Gasmenge, Kalkwassermenge und Beobachtungszeit gleich.\n\n1. Welches Gas weist du in der ausgeatmeten Luft nach? Erkläre den Unterschied zur Raumluft.\n2. Ordne die Vorräte zu. Erkläre jeweils, was mit Sauerstoff reagiert und woher der Sauerstoff kommt.\n3. Ein Messgerät zeigt in der ausgeatmeten Luft noch 16 % Sauerstoff an. Passt das zur Beobachtung am Span? Begründe mit der Raumluft als Vergleich.\n\nVersuch es zuerst selbst. Wenn du bei einem Teil unsicher bist, sag mir Bescheid, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\nIch weise Kohlenstoffdioxid nach. Das Kalkwasser wird bei der ausgeatmeten Luft rasch milchig, weil sich weißes Calciumcarbonat bildet. Bei der Raumluft bleibt es kurzzeitig klar, weil sie nur sehr wenig CO₂ enthält (etwa 0,04 %). Die ausgeatmete Luft enthält also deutlich mehr CO₂. Weil Gasmenge, Kalkwassermenge und Zeit gleich waren, ist der Vergleich fair.\n\n**Teilaufgabe 2**\n- **Vorrat links: Wasserstoff.** Er brennt an der Luft mit einem leisen Plopp. Dabei reagiert der Wasserstoff mit Sauerstoff aus der Luft (etwa 21 % der Luft) zu Wasser.\n- **Vorrat rechts: Sauerstoff.** Der glimmende Span flammt auf. Hier reagiert das Holz (v. a. Kohlenstoff) mit dem Sauerstoff. Dieser kommt aus dem Gas selbst, das fast reiner Sauerstoff ist. Deshalb brennt es viel heftiger als in Luft.\n\n**Teilaufgabe 3**\nJa, das passt. Raumluft hat etwa 21 % Sauerstoff, und dort glimmt der Span nur weiter. Die ausgeatmete Luft hat mit 16 % etwas weniger Sauerstoff. Also kann der Span dort nicht aufflammen. Er flammt ja schon in der Raumluft mit 21 % nicht auf, sondern erst bei viel höherem Sauerstoffanteil. Die Luft enthält noch Sauerstoff, nur etwas weniger, dafür mehr CO₂. Das Erlöschen oder Nichtaufflammen beweist also nicht, dass kein Sauerstoff mehr da ist.\n\nKurze Kontrolle: 21 % − 16 % = 5 %. Etwa so viel Sauerstoff wurde beim Atmen verbraucht, und dafür ist CO₂ entstanden.",
+   "coach": [
+    "Das hast du sehr gut gelöst. Meiner Einschätzung nach hast du das Lernziel „Sauerstoff, Kohlenstoffdioxid und Wasserstoff nachweisen“ gemeistert, und es ist gespeichert.\n\n- **Teilaufgabe 1:** Du hast die rasche Trübung durch weißes Calciumcarbonat richtig als Nachweis von Kohlenstoffdioxid gedeutet. Du hast sie mit der Raumluft verglichen und erkannt, dass der Vergleich fair ist, weil Gasmenge, Kalkwassermenge und Zeit gleich waren.\n- **Teilaufgabe 2:** Du hast beide Vorräte richtig zugeordnet. Links ist Wasserstoff, der mit dem Sauerstoff der Luft zu Wasser reagiert. Rechts ist Sauerstoff, in dem das Holz heftiger brennt, weil das Gas fast reiner Sauerstoff ist.\n- **Teilaufgabe 3:** Du hast gut begründet, dass 16 % Sauerstoff zur Beobachtung passen. Schon in der Raumluft mit 21 % flammt der Span nicht auf. Ein fehlendes Aufflammen heißt also nicht, dass kein Sauerstoff mehr da ist.\n\nAls Nächstes sind 3 Lernkarten dieser Einheit fällig. Ich würde sie dir zuerst anbieten. Danach käme die Prüfung „Die verrutschte Tonspur“, bei der du drei Gase anhand von Filmbeobachtungen identifizierst.\n\nPasst es für dich, weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "580b3616-f121-5d82-ac6b-fc24f145fbdc",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "52164e40-1b1e-529d-b13d-f91feabfabc9"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 3 fälligen Lernkarten zu „Drei Gase und ihre Nachweise“ sind jetzt bereit. Du bearbeitest sie direkt in der Lernkarten-Ansicht.\n\nSag mir danach einfach Bescheid, dann machen wir weiter mit der Prüfung „Die verrutschte Tonspur“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "4212c339-f769-52e1-bd80-ccd904e160f8",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die verrutschte Tonspur\n\nDas ist eine Prüfung, wie eine schriftliche Arbeit. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie am Ende einmal komplett ab. Vorher kommentiere oder prüfe ich nichts und gebe keine Hinweise. Auswerten und besprechen können wir danach.\n\n---\n\n**A · Der Filmschnitt.** In einem erfundenen Schulfilm führt die Lehrkraft drei Gasproben vor. Gesucht sind Sauerstoff, Wasserstoff und Kohlenstoffdioxid. Zu jedem Gas gibt es eine Szene. In einem Reagenzglas war noch etwas Luft. Jede Szene hat einen andersfarbigen Rahmen. Probiere nichts davon selbst aus.\n\n| Szene | Was du siehst |\n| --- | --- |\n| Grün | Ein Holzspan glimmt erst nur an der Spitze. Im Gas brennt er plötzlich mit heller Flamme. |\n| Blau | Ein Glas ist innen trocken. An der Öffnung ist kurz eine Flamme zu sehen. Danach beschlägt das Glas innen. |\n| Rot | Gasblasen steigen durch klares Kalkwasser. Schon nach kurzer Zeit wird die Flüssigkeit weiß und trüb. |\n\nBeim Schnitt ist der Ton verrutscht. Beim Zünden einer Probe ist ein kurzes Pfeifen zu hören. Ordne den Ton einer Szene zu und nenne die Probe. Welches Gas reagiert hier mit welchem Bestandteil der Luft? Erkläre, wie der Beschlag entsteht und was auf beigemischte Luft hindeutet. Würde das Bild allein dafür reichen?\n\nVon der grünen Szene soll nur das Schlussbild mit der Flamme bleiben. Erkläre, warum man für den Nachweis auch den Anfang braucht. Welches Gas erkennst du an der Veränderung und was genau brennt hier? Ergänze, was man in einer Blindprobe mit Raumluft sehen sollte.\n\nErkläre für die rote Szene, welches Gas die Trübung verursacht und wie sie entsteht. Beim ersten Dreh war schon die Blindprobe trüb. Weshalb lässt sich die Trübung der Gasprobe dann schwer deuten? Beschreibe eine passende Blindprobe für den zweiten Dreh samt erwartetem Ergebnis.\n\n**B · Doppelt gefilmt?** In zwei weiteren Aufnahmen erlischt jeweils ein glimmender Span in einem farblosen Gas. Auch das Kalkwasser wird in beiden Fällen rasch milchig. Zur Auswahl stehen reiner Stickstoff, ein anderes reines Gas und ein Gemisch aus gleichen Teilen dieser beiden Gase. Stickstoff verändert Kalkwasser nicht. Im erfundenen Schnittplan steht „Beide Tests fallen gleich aus. Also waren die Proben gleich zusammengesetzt und wir können eine Aufnahme streichen.“ Was ist an dem Eintrag richtig? Wähle ein passendes zweites Gas. Prüfe den Schluss anhand der beiden Tests und erkläre, welche der drei Möglichkeiten ausscheidet.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "52164e40-1b1e-529d-b13d-f91feabfabc9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "52164e40-1b1e-529d-b13d-f91feabfabc9",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52164e40-1b1e-529d-b13d-f91feabfabc9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52164e40-1b1e-529d-b13d-f91feabfabc9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**Blaue Szene, Ton und Probe:** Das Pfeifen gehört zur blauen Szene. Es ist die Knallgasprobe auf Wasserstoff.\n\n- **Reaktion:** Wasserstoff reagiert mit dem Sauerstoff der Luft zu Wasser. Wasserstoff + Sauerstoff → Wasser (2 H₂ + O₂ → 2 H₂O).\n- **Beschlag:** Bei der Reaktion entsteht heißer Wasserdampf. An der kühleren Glaswand kondensiert er zu feinen Tröpfchen. Weil das Glas vorher trocken war, kommt das Wasser aus der Reaktion.\n- **Beigemischte Luft:** Das kurze Pfeifen oder Plopp und die schnelle Flamme an der Öffnung zeigen, dass schon Luft und damit Sauerstoff im Glas war. Das Wasserstoff-Luft-Gemisch verbrennt schnell.\n- **Reicht das Bild allein?** Nein. Flamme und Beschlag gibt es auch bei anderen brennbaren Gasen, denn viele bilden beim Verbrennen Wasser. Erst Ton, trockenes Glas und Beschlag zusammen sprechen für Wasserstoff.\n\n**Grüne Szene:**\n\n- **Warum der Anfang nötig ist:** Der Anfang zeigt, dass der Span in Luft nur glimmt. Erst der Vergleich vorher und nachher zeigt, dass das Gas das Aufflammen verursacht. Nur mit dem Schlussbild wüsste man nicht, ob der Span nicht schon vorher brannte.\n- **Gas:** Es ist Sauerstoff (Glimmspanprobe).\n- **Was brennt:** Das Holz, vor allem sein Kohlenstoff, reagiert mit dem Sauerstoff.\n- **Blindprobe mit Raumluft:** Der Span glimmt nur weiter und flammt nicht auf.\n\n**Rote Szene:**\n\n- **Gas und Trübung:** Kohlenstoffdioxid verursacht die Trübung. Es reagiert mit dem gelösten Calciumhydroxid im Kalkwasser zu Calciumcarbonat und Wasser (CO₂ + Ca(OH)₂ → CaCO₃ + H₂O). Calciumcarbonat ist weiß und kaum löslich, daher wird die Flüssigkeit trüb.\n- **Trübe Blindprobe:** Wenn schon die Blindprobe trüb ist, war das Kalkwasser vermutlich verbraucht oder verunreinigt, etwa durch CO₂ aus der Luft. Dann weiß man nicht, ob die Trübung der Gasprobe vom Gas kommt. Der Vergleich ist wertlos.\n- **Neue Blindprobe:** Ich nehme frisches, klares Kalkwasser, gleiche Menge, gleiches Gefäß und gleiche Zeit. Dann leite ich gleich viel Raumluft durch. Erwartet wird, dass es kurzzeitig klar bleibt.\n\n**Teil B**\n\n- **Was richtig ist:** Richtig ist, dass beide Tests gleich ausfallen. Der Schluss, die Proben seien gleich zusammengesetzt, ist aber falsch. Gleiche Testergebnisse heißen nur, dass die Tests die Proben nicht unterscheiden.\n- **Zweites Gas:** Ich wähle Kohlenstoffdioxid. Die drei Möglichkeiten sind dann reiner Stickstoff, reines CO₂ und ein Gemisch aus gleichen Teilen N₂ und CO₂.\n- **Prüfung der Tests:**\n  - Reiner Stickstoff scheidet aus. Er verändert Kalkwasser nicht, aber es wurde rasch milchig.\n  - Reines CO₂ passt: Der Span erlischt und das Kalkwasser wird milchig.\n  - Das Gemisch passt ebenfalls: Es enthält CO₂, das Kalkwasser trübt, und der Span erlischt auch.\n- **Schluss:** Die beiden Aufnahmen können reines CO₂ und das Gemisch sein. Mit diesen zwei Tests lassen sie sich nicht unterscheiden. Man darf also keine Aufnahme streichen, nur weil die Tests gleich ausfielen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die verrutschte Tonspur“ mit **12 von 12 Punkten** bestanden, und das Ergebnis ist gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n**Bewertung der Kriterien**\n\n- **A1 (3 von 3), blaue Szene:** Du hast das Pfeifen richtig als Hinweis auf beigemischte Luft gedeutet und die Knallgasprobe benannt. Du hast die Reaktion von Wasserstoff mit Sauerstoff zu Wasser erklärt und den Beschlag durch Kondensation am kühleren Glas. Du hast auch gesehen, dass Flamme und Beschlag allein nicht reichen.\n- **A2 (3 von 3), grüne Szene:** Du hast erklärt, dass man den Anfang braucht, weil erst der Vergleich von Glimmen und Aufflammen das Gas als Ursache zeigt. Das Gas ist Sauerstoff, und es brennt das Holz mit dem Kohlenstoff. In der Blindprobe mit Raumluft glimmt der Span nur weiter.\n- **A3 (3 von 3), rote Szene:** Du hast Kohlenstoffdioxid als Ursache der Trübung genannt. Es bildet mit dem Kalkwasser weißes, kaum lösliches Calciumcarbonat. Du hast begründet, warum eine trübe Blindprobe den Vergleich wertlos macht. Deine neue Blindprobe stimmt: frisches Kalkwasser, gleiche Menge, gleiche Zeit, Raumluft, und es bleibt kurzzeitig klar.\n- **B (3 von 3):** Du hast den Schluss „gleiche Tests, also gleiche Zusammensetzung“ widerlegt. Mit CO₂ als zweitem Gas passen sowohl reines CO₂ als auch das CO₂-Stickstoff-Gemisch zu beiden Tests. Nur reiner Stickstoff scheidet aus, weil er das Kalkwasser nicht trüben würde. Man darf also keine Aufnahme streichen.\n\nZwei kleine Anmerkungen aus der Musterlösung, die dein Ergebnis nicht verändern:\n\n- Auch fast reiner Wasserstoff bildet beim Verbrennen Wasser und beschlägt das Glas. Erst der Pfeifton weist auf die Luft hin.\n- Bei der trüben Blindprobe war vermutlich das Kalkwasser verunreinigt oder die Gläser waren es. Das hast du ähnlich gesagt.\n\nDamit hast du beide Ziele dieser Einheit gemeistert. Die 3 Lernkarten sind für heute erledigt. Aktuell ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du hier für heute abschließen, oder hast du noch Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "52164e40-1b1e-529d-b13d-f91feabfabc9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "52164e40-1b1e-529d-b13d-f91feabfabc9",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "52164e40-1b1e-529d-b13d-f91feabfabc9",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung und die Anmerkungen, das ist für mich verständlich. Ich habe heute noch Zeit und möchte gern weiterlernen. Gibt es ein nächstes Thema, mit dem wir anfangen können?",
+   "coach": [
+    "Ja, es gibt weitere Themen. Die Einheit „Drei Gase und ihre Nachweise“ ist abgeschlossen. Die nächsten Lernziele liegen in größeren Lernbereichen deines Curriculums. Zur Auswahl stehen:\n\n- **Klasse 8:** Das ist der nächstgrößere Bereich, der deine fertige Einheit enthält. Dort liegen Themen wie Energieprofile von Katalyse und Erwärmung oder Reaktionen mit Waagen und Gasen. Ich würde hier anfangen.\n- **Sekundarstufe I:** Das ist der gesamte Lernstufenbereich, also breiter als Klasse 8.\n- **Chemie:** Das ist das ganze Fach. Hier wäre die Auswahl am breitesten.\n\nWelchen Bereich möchtest du? Wenn du nichts Besonderes im Sinn hast, nimm „Klasse 8“. Dann suche ich dir von dort das nächste passende Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Klasse 8“, wie du es empfiehlst. Bitte such mir von dort das nächste passende Lernziel heraus, ich möchte gern damit weitermachen.",
+   "coach": [
+    "Ich habe „Klasse 8“ als Schwerpunkt gesetzt und das passende nächste Lernziel für dich ausgewählt. Es knüpft an die Gasnachweise an. Jetzt starte ich damit.\n\nDein aktives Lernziel: Einfache Verbrennungsvorgänge chemisch deuten\n\nAuf einem Gasherd wird der Topf heiß, und das Gas strömt in die blaue Flamme. Aber wo bleibt es? Unter dem Topf liegt hinterher kein Häufchen Asche.\n\nErdgas besteht zum größten Teil aus Methan. Verbrennt es vollständig, reagiert es in der Flamme mit Sauerstoff. Es entstehen Kohlenstoffdioxid und Wasser. Als Wortgleichung steht links die Edukte, rechts die Produkte:\n\nMethan + Sauerstoff → Kohlenstoffdioxid + Wasser\n\n- **Neue Stoffe:** Das Wasser ist in der heißen Flamme gasförmig und kann an einer kalten Fläche als feine Tröpfchen kondensieren. Kohlenstoffdioxid ist farblos. Beide steigen unbemerkt mit der warmen Luft auf. Aus Methan und Sauerstoff sind also neue Stoffe geworden.\n- **Energie:** Die Flamme leuchtet und der Topf wird heiß. Daran erkennst du, dass die Reaktion Energie abgibt. Wärme und Licht sind aber keine Stoffe. Hinter den Produkten steht deshalb höchstens „+ Energie“ als Hinweis, dass Energie frei wird.\n- **Beweis:** Für eine chemische Reaktion sprechen die neuen Stoffe. Licht allein genügt als Beweis so wenig wie ein heißer Topf.\n\n**Aufgabe: Was verrät das weiße Pulver?**\n\nIn einem erfundenen Film aus dem Fachraum verbrennt ein dünner Streifen Aluminiumfolie in reinem Sauerstoff. Im Film siehst du einen hellen Lichtschein. Nach dem Abkühlen bleibt ein weißes Pulver. Das Labor hat es als Aluminiumoxid bestimmt. Im Modell sinkt das Volumen des Sauerstoffs von 250 mL auf 190 mL. Beide Werte gelten bei gleicher Temperatur und gleichem Druck. Es entweicht kein Gas und es strömt keines nach.\n\n1. Schreibe die Wortgleichung und berechne, wie viel Sauerstoff reagiert hat.\n2. Welche Beobachtung passt zur Energieabgabe, und welcher Befund belegt, dass ein neuer Stoff entstanden ist?\n3. Im Film ist auch ein zweites Stück Aluminiumfolie zu sehen. Es wurde nur in silbrige Schnipsel geschnitten. „Aus dem Streifen wurden kleine Stücke“, steht zum ersten Stück im Protokoll. Warum reicht das nicht?\n\nVersuch es zuerst selbst. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.6,
+    "learner": 2.1
+   }
+  }
+ ]
+}

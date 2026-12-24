@@ -1,0 +1,785 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "17e19f30-aaf0-5460-9339-be3975853c38",
+ "label": "sorting-colourants",
+ "title": "Farbmittel ordnen",
+ "taskId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+ "contentSha256": "sha256:70c0497b8bf4344b0de7684b15f98a57c30961dabecfdde5f7532f5e27d443bc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order sorting-colourants: goals outside the block became active before its closing task: 000af080-6908-5c7b-b792-a91796968022",
+  "pause Farbmittel ordnen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 7: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before render_skillpilot_goal_visualization: \"I typed the tool name wrong. I'll retry with the correct name.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c2e0e06edfffdc9e368c65609ef1f19335feab48760d8f33c4a3079d52c0863c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c30db98c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "sorting-colourants"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-c30db98c/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:8c6facabe0c79469deb26f0c605ce4c550e12dfe3d764560a1f78f2deab7e1a5",
+   "sha256": "sha256:fa39daafddc8b4cc50dbc2ea1e53c589021fd49b42d97f8a5822776969ccd1a2",
+   "bytes": 45333,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 27,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "000af080-6908-5c7b-b792-a91796968022"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:85f7fa18503fe853ef2340c5baef735d575e4f620afe574a88eafc6c3f28c0df",
+    "rubricRevision": "sha256:b37835156c1df366dd338a0db3034cfe0d4cd7b65a95c52375bd4cb2cc3db2f0",
+    "fingerprint": "sha256:83312743374e3ec95c9356053ebe1d6ce809673e1d261a80cf70b5650c7fbe7d",
+    "passedAt": "2026-12-24T20:24:05.871769Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.969,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:85f7fa18503fe853ef2340c5baef735d575e4f620afe574a88eafc6c3f28c0df",
+    "rubricRevision": "sha256:b37835156c1df366dd338a0db3034cfe0d4cd7b65a95c52375bd4cb2cc3db2f0",
+    "fingerprint": "sha256:83312743374e3ec95c9356053ebe1d6ce809673e1d261a80cf70b5650c7fbe7d",
+    "passedAt": "2026-12-24T20:24:05.871769Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+   "toTitle": "Azofarbstoff-Synthese mechanistisch darstellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "000af080-6908-5c7b-b792-a91796968022",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the tool name wrong. I'll retry with the correct name."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:21:42.353Z",
+   "endedAt": "2026-12-24T20:23:18.432Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:23:19.845Z",
+   "endedAt": "2026-12-24T20:24:46.208Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d72cbb62-0b65-5b9a-aece-70c23d4e618a": "Organische Farbmittel nach Kriterien einteilen",
+  "9aeac7ba-7bcd-54e1-ba8b-704a65018190": "Die Schubladen im Museum",
+  "000af080-6908-5c7b-b792-a91796968022": "Übung: Organische Farbmittel nach Kriterien einteilen",
+  "981242bb-a729-5701-b02d-c2f7f489e5af": "Azofarbstoff-Synthese mechanistisch darstellen",
+  "53db04a0-ea76-5810-9526-c8639100e497": "Triphenylmethanfarbstoff-Synthese mechanistisch darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.7013,
+  "learnerUsd": 0.16,
+  "totalUsd": 0.8613
+ },
+ "startedAt": "2026-12-24T20:21:42.353Z",
+ "finishedAt": "2026-12-24T20:24:46.208Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the tool name wrong. I'll retry with the correct name.",
+    "Dein aktives Lernziel: Organische Farbmittel nach Kriterien einteilen\n\nWillkommen zurück! Wir arbeiten heute an einer Frage, die sich einfacher anhört, als sie ist: Auf einem Tütchen steht „Indigo, Naturfarbstoff“, im Malkasten liegt er bei den Pigmenten, und die Färberin nennt ihn Küpenfarbstoff. Wer hat recht?\n\n**Alle drei können recht haben.** Es kommt darauf an, wonach man ordnet. Dieses Merkmal heißt *Kriterium*:\n\n- **Herkunft:** Indigo aus Pflanzen ist ein Naturfarbstoff. Heute wird er meist synthetisch hergestellt. Am Molekülbau erkennst du die Herkunft nicht.\n- **Löslichkeit:** In Wasser bleibt Indigo praktisch ungelöst. Dort ist er ein Pigment. Ein Farbmittel, das sich in der Flüssigkeit löst, ist dort ein Farbstoff.\n- **Färbemethode:** In der Küpe wird Indigo in eine lösliche Form umgewandelt. An der Luft bildet sich wieder blauer Indigo. Das ist ein Küpenfarbstoff. Bei der Beizenfärbung hält ein Metallsalz den Farbstoff fest. Bei der Direktfärbung nimmt die Faser den gelösten Farbstoff ohne Beize auf.\n- **Molekülbau:** Hier gibt es drei Strukturklassen:\n\n| Klasse | Erkennungsmerkmal |\n| --- | --- |\n| Carbonylfarbstoffe (z. B. Indigo) | C=O-Gruppen gehören zum Ringsystem |\n| Azofarbstoffe und Azopigmente | mindestens eine Azogruppe −N=N− verbindet zwei Ringe |\n| Triarylmethanfarbstoffe | drei Benzolring-artige Ringe am selben C-Atom |\n\nEine Azogruppe allein sagt nichts über die Wasserlöslichkeit. Eine Sulfonatgruppe −SO₃⁻ am Ring erleichtert das Lösen. Und „Lebensmittelfarbe“ ist eine Klasse nach der **Verwendung**, nicht nach dem Bau. Ein Stoff kann also zugleich Azofarbstoff und Lebensmittelfarbe sein.\n\n**Deine Aufgabe: „Was verrät der rote Faden?“**\n\nIn einem erfundenen Schullabor stehen zwei Gläser mit klaren, farbigen Lösungen. Daneben liegt ein roter Baumwollfaden.\n\n- **Faden:** Ein Metallsalz half, das Alizarin am Faden zu halten. Bei Alizarin gehören zwei Carbonylgruppen im mittleren Ring zum farbgebenden Teil. Man kann es aus Krappwurzeln gewinnen oder synthetisch herstellen. Der Lieferschein fehlt.\n- **Beide Gläser:** Je ein synthetisch hergestellter Stoff ist in Wasser gelöst. Beide wechseln die Farbe, wenn die Flüssigkeit sauer genug wird. Sie dienen deshalb als Indikatoren.\n- **Gelb:** −N=N− verbindet zwei Benzolringe. Einer trägt −SO₃⁻.\n- **Violett:** Drei Benzolringe hängen am selben Kohlenstoffatom.\n\nJede Probe zeigt genau eines der drei Merkmale aus der Tabelle.\n\n1. Stell die drei Strukturklassen mit ihrem Merkmal vor und ordne die Proben zu. Welche Gruppe bei Gelb begünstigt das Lösen in Wasser?\n2. Welche Proben gehören nach Herkunft, Löslichkeit und Verwendung sicher zusammen? Welche Färbemethode erkennst du beim Faden? Welche Angaben zu Herkunft und Löslichkeit fehlen dort?\n3. Auf beiden Etiketten steht nur „Indikator“. Kannst du die Stoffe daran unterscheiden? Welche Frage zum Bau würde dir helfen, wenn du die Farbe nicht sehen könntest?\n\nWenn du magst, sag mir zuerst, was du von früher schon kannst. Dann setze ich dort an. Du kannst auch direkt antworten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die drei Klassen und die Zuordnung**\n\n- Carbonylfarbstoffe: C=O-Gruppen gehören zum Ringsystem (wie bei Indigo).\n- Azofarbstoffe/Azopigmente: mindestens eine Azogruppe −N=N− verbindet zwei Ringe.\n- Triarylmethanfarbstoffe: drei Benzolring-artige Ringe hängen am selben C-Atom.\n\nZuordnung:\n- Faden (Alizarin): zwei C=O im mittleren Ring, also Carbonylfarbstoff.\n- Gelb: −N=N− zwischen zwei Benzolringen, also Azofarbstoff.\n- Violett: drei Benzolringe an einem C, also Triarylmethanfarbstoff.\n\nDas Lösen in Wasser begünstigt bei Gelb die Sulfonatgruppe −SO₃⁻.\n\n**2. Was gehört zusammen?**\n\n- Herkunft: Gelb und Violett sind beide synthetisch, gehören also zusammen. Beim Faden ist die Herkunft offen, weil Alizarin aus Krapp stammen oder synthetisch sein kann.\n- Löslichkeit: Gelb und Violett sind beide in Wasser gelöst, also dort Farbstoffe. Beim Faden steht nichts dazu.\n- Verwendung: Gelb und Violett dienen beide als Indikatoren. Der Faden dient zum Färben, also nicht dazu.\n- Färbemethode beim Faden: Beizenfärbung, denn ein Metallsalz hält das Alizarin am Faden.\n- Es fehlen beim Faden: die Herkunft (Lieferschein fehlt, also Natur oder synthetisch unklar) und die Löslichkeit des Alizarins in Wasser. Dass eine Beize nötig war, spricht eher für schlechte Haftung, aber gelöst oder nicht, wissen wir nicht sicher.\n\n**3. Unterscheidung der Indikatoren**\n\nAm Etikett „Indikator“ allein nicht, denn das nennt nur die Verwendung, nicht den Bau. Beide sind synthetisch, gelöst und wechseln die Farbe in Säure, das hilft auch nicht.\n\nHilfreiche Frage zum Bau: „Verbindet eine −N=N−-Gruppe zwei Ringe, oder hängen drei Ringe an einem C-Atom?“ Damit trennt man Azo (Gelb) von Triarylmethan (Violett). Zusätzlich könnte man fragen, ob eine −SO₃⁻-Gruppe vorhanden ist, die spricht für Azo.",
+   "coach": [
+    "Das Lernziel „Organische Farbmittel nach Kriterien einteilen“ ist gemeistert und gespeichert.\n\n**Feedback zu deiner Lösung**\n- **Strukturklassen:** Du hast alle drei Klassen mit ihrem Merkmal vorgestellt und die Proben richtig zugeordnet. Der Faden ist ein Carbonylfarbstoff, Gelb ein Azofarbstoff, Violett ein Triarylmethanfarbstoff. Die Sulfonatgruppe hast du als Hilfe beim Lösen erkannt.\n- **Getrennte Kriterien:** Du hast Herkunft, Löslichkeit, Verwendung und Färbemethode sauber auseinandergehalten. Die Lücken beim Alizarin hast du genau benannt: Herkunft und Löslichkeit sind offen. Die Beizenfärbung hast du richtig erkannt.\n- **Etiketten:** Du hast gesehen, dass „Indikator“ nur die Verwendung nennt. Deine Frage zum Bau trennt Azo und Triarylmethan.\n\nEinen Punkt solltest du dir merken: Eine Sulfonatgruppe spricht nicht automatisch für Azo. Sie sagt nur etwas über die Löslichkeit, nicht über die Strukturklasse.\n\n**Wie geht es weiter?**\nAls Nächstes steht eine Übung zum selben Thema an. Das ist eine Prüfung mit mehreren Fällen. Du bearbeitest sie allein und gibst sie am Stück ab. Währenddessen gibt es keine Hinweise.\n\nPasst es dir, damit weiterzumachen? Oder möchtest du vorher noch Fragen zum Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "000af080-6908-5c7b-b792-a91796968022",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "000af080-6908-5c7b-b792-a91796968022",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fall 1**\n\n1. Strukturklassen:\n- Azofarbstoffe: aromatischer Chromophor mit –N=N–.\n- Triarylmethanfarbstoffe: zentrales C mit drei Arylresten.\n- Anthocyanine: glycosyliertes Flavylium-Gerüst (O-haltiger, positiv geladener Heterocyclus, aromatisch).\n\nZuordnung: A hat Ph–N=N–C₆H₄–OH, also Azo. B hat [C(C₆H₄–NMe₂)₃]⁺, also Triarylmethan. C hat O-glycosyliertes Flavylium, also Anthocyanin.\n\n2. Getrennte Zuordnung:\n- Löslichkeit: A, B und C sind jeweils im genannten Medium gelöst, also dort Farbstoffe (A im alkalischen Bad, B in der Tinte, C im wässrig-sauren Medium). Keine Aussage zu Wasserlöslichkeit allgemein.\n- Herkunft: A und B synthetisch, C natürlich (aus Beeren extrahiert).\n- Färbemethode: A direkte Aufbringung aus dem Bad, also Direktfärbung. Bei B und C ist keine Färbemethode angegeben, das bleibt offen.\n- Verwendung: A Textilfärbung (nur aus dem Aufbringen auf Textil geschlossen), B Schreibtinte, C pH-Indikator.\n- Fehlende Daten: Färbemethode bei B und C, Lebensmittel-/Sicherheitsfreigabe bei allen.\n\n3. „pH-Indikator\" beschreibt eine Verwendung, nämlich die Farbänderung mit dem pH. Eine Strukturklasse wird über den Molekülbau definiert. Indikatoren können sehr verschieden gebaut sein: C ist ein Anthocyanin, ähnlich wie bei anderen Karten könnte auch ein Azo- oder Triarylmethanfarbstoff Indikator sein. Deshalb ist es keine vierte Strukturklasse.\n\n4. Transfer: Wenn C bei identischer Struktur synthetisch hergestellt wird:\n- Sicher ändert sich die Herkunft: synthetisch statt natürlich.\n- Sicher gleich bleibt die Strukturklasse (Anthocyanin), weil die Struktur identisch ist.\n- Nicht sicher ist, ob Löslichkeit, Verwendung, Reinheit oder Färbemethode gleich bleiben. Das hängt vom Medium und der Formulierung ab, dazu gibt die Karte nichts an.\n\n**Fall 2**\n\n1. Klassen wie in Fall 1. P hat zwei –N=N–, also Azo. Q hat zentrales C mit drei Arylresten, also Triarylmethan. R hat glycosyliertes Flavylium, also Anthocyanin.\n\n2. Getrennte Zuordnung:\n- Löslichkeit: P unlöslich dispergiert im Wasserlack, also dort Pigment. Q gelöst in der Drucktinte, also Farbstoff. R gelöst in saurem Wasser, also Farbstoff.\n- Herkunft: P und Q synthetisch, R natürlich (Pflanzenextrakt).\n- Färbemethode: Für alle offen, die Sammlung enthält keine Methodenangaben zur Textilfärbung.\n- Verwendung: P Beschichtung, Q Druck, R Indikator.\n- Datenlücken: Färbemethode bei allen, Sicherheits- oder Echtheitsdaten.\n\n3. P und P′: Die Strukturklasse bleibt Azo, die Herkunft bleibt synthetisch. Es ändern sich die Löslichkeit (P′ ist im Bad gelöst, also Farbstoff statt Pigment), die Verwendung (Textilfärben statt Beschichtung) und die Färbemethode: direkt zum Textilfärben eingesetzt, also Direktfärbung. Die Sulfonatgruppe passt zur besseren Löslichkeit, ist aber nur ein Hinweis, die Löslichkeit steht auf der Karte. Die Sulfonatgruppe ändert nicht die Strukturklasse.\n\n4. P ist eine Azoverbindung, aber im Wasserlack unlöslich dispergiert, also Pigment, und wird für Beschichtung verwendet, nicht zum Textilfärben. Damit ist die Aussage widerlegt.\n\n**Fall 3**\n\n1. Zuordnung:\n- Rotkohl: Strukturklasse Anthocyanine, Herkunft natürlich, Gewinnung durch Wasserextraktion und Filtration, Verwendung begrenzt als Indikator.\n- Synthetische Azofarbstoffe: Strukturklasse Azo (–N=N–), Herkunft synthetisch, Gewinnung über Amin, Diazonium-Zwischenstufe, Kupplung, Aufarbeitung. Verwendung Textil nur mit Faser-/Echtheitsdaten.\n- β-Carotin: Strukturklasse Polyen (mehrere C=C, ausgedehnt konjugiert), Herkunft Pflanzen oder synthetisch, Verwendung nicht angegeben.\n\n2. Azo, Triarylmethan und Anthocyanin bleiben wie oben. Rotkohl ist Anthocyanin. Neu kommen Polyene dazu, erkennbar an mehreren C=C-Bindungen. Triarylmethan kommt in Fall 3 nicht als Beispiel vor.\n\n3. Isolierung ist ein physikalischer Vorgang: Wasserextraktion und Filtration trennen ein Gemisch, es entstehen keine neuen Farbstoffmoleküle. Bei der Synthese entstehen durch chemische Reaktion (Diazotierung, Kupplung) neue Moleküle. Einzelstofftrennung beim Rotkohl braucht weitere Aufarbeitung.\n\n4. Es fehlen: Reinheit, Formulierung, Lebensmittel-/Sicherheitsfreigabe, Faser- und Echtheitsdaten (Textil), Stabilität, Ausbeute, Energieaufwand/Ökobilanz (LCA), Verwendung von β-Carotin.\n\n**Fall 4**\n\nSicher ändert sich nur die Herkunft/Gewinnungsart: synthetisch statt extrahiert. Die Strukturklasse (Polyen) bleibt gleich, weil die Struktur identisch ist. Offen bleiben Reinheit, Energieaufwand/LCA, Formulierung, Eignung und Verwendung, denn Identität allein bestimmt das nicht.\n\nZur zweiten Kette: Mehrere isolierte C=C sind zwar mehrere Doppelbindungen, aber nicht geeignet konjugiert, also koppeln die π-Elektronen nicht wirksam. Sie ist formal ein Polyen, aber ohne ausgedehntes konjugiertes System, sodass man keine Farbe wie beim β-Carotin erwarten kann. Das passt zum Modellvergleich (sp³-Unterbrechung, Absorption bei 300 nm statt 450 nm).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Übung bestanden. Aus meiner Bewertung ist das Lernziel „Übung: Organische Farbmittel nach Kriterien einteilen“ gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **Strukturklassen (2/2):** Azo, Triarylmethan und Anthocyanin hast du mit ihrem Merkmal vorgestellt. A/B/C und P/Q/R hast du richtig zugeordnet und begründet.\n- **Löslichkeit und Herkunft (2/2):** Du hast „im genannten Medium gelöst oder unlöslich“ getrennt von „synthetisch oder pflanzlich“ zugeordnet. Du hast keine allgemeine Wasserlöslichkeit aus der Strukturklasse erraten.\n- **Verwendung und Färbemethode (2/2):** Textil, Tinte, Beschichtung und Indikator hast du von Struktur und Methode getrennt. Fehlende Methodenangaben hast du als offen markiert.\n- **Änderungen (2/2):** Beim synthetischen C ändert sich nur die Herkunft, nicht die Struktur. P′ bleibt Azo und synthetisch. Dagegen ändern sich Löslichkeit, Verwendung und Methode. Mit P hast du außerdem die Aussage „jede Azoverbindung ist ein wasserlöslicher Textilfarbstoff“ widerlegt.\n- **Rotkohl, Azo und β-Carotin (2/2):** Du hast sauber getrennt zwischen physikalischer Isolierung (Extraktion und Filtration) und chemischer Synthese. Die fehlenden Qualitäts- und Verwendungsdaten hast du benannt.\n- **Identisches β-Carotin und die zweite Kette (2/2):** Die Strukturklasse bleibt gleich, nur die Herkunft wechselt. Reinheit, Energieaufwand und Verwendung bleiben offen.\n\nEin Hinweis zur zweiten Kette mit isolierten C=C: Deine Aussage, dass man dort keine Farbe wie beim β-Carotin erwarten kann, passt zum Modellvergleich. Die Musterlösung geht aber vorsichtiger vor. Aus der Klasse „Polyen“ allein folgt weder eine Farbe noch eine Anwendung.\n\n**Wie geht es weiter?**\nAls Nächstes steht die Prüfung „Die Schubladen im Museum“ an. Wieder arbeitest du allein, ohne Hinweise, und gibst am Ende alles auf einmal ab. Es geht darum, Farbmittel nach ihrem Bau zu ordnen, eine Sortierregel zu rekonstruieren und zu prüfen, welche Angaben für eine Anwendung ausreichen.\n\nPasst es dir, damit weiterzumachen? Oder möchtest du vorher noch Fragen zur eben bestandenen Übung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "000af080-6908-5c7b-b792-a91796968022"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "000af080-6908-5c7b-b792-a91796968022",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "000af080-6908-5c7b-b792-a91796968022",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.6,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Mitarbeit, [name]! Die bestandene Übung ist gespeichert. Wenn du weitermachen möchtest, starte einfach wieder über skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Schubladen im Museum\n\nDas ist eine Prüfung wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Du kannst maximal **12 Punkte** erreichen.\n\n**Aufgabe**\n\nEin erfundenes Museum sammelt Stempelabdrücke auf Papier und gefärbte Garne. Auf einer Karte steht jeweils, wie das Muster entstand. Jede Karte nennt alle Merkmale des farbgebenden Molekülteils, die du für die Einteilung brauchst.\n\n| Probe | Bau | Herkunft und Muster |\n| --- | --- | --- |\n| K | Zwischen Benzolringen steht –N=N–. | Synthetisch hergestellt. Das Farbmittel bleibt in der Stempelfarbe als feste Körnchen verteilt. |\n| L | Am mittleren Ring sitzen gegenüberliegende C=O-Gruppen. | Aus Baumrinde gewonnen. Ein Metallsalz hielt das Farbmittel am Wollgarn fest. |\n| M | An einem Kohlenstoffatom hängen drei Benzolringe. Einer trägt eine Gruppe –NH₂. | Synthetisch hergestellt. Das Farbmittel ist in der Stempelfarbe gelöst. |\n| N | Im Ringsystem sitzen Carbonylgruppen. | Aus Insekten gewonnen. Beim Färben verband ein Metallion aus einem Salz das Farbmittel mit der Faser des Garns. |\n| P | In der Kette aus Benzolringen steht zwischen benachbarten Ringen jeweils –N=N–. | Synthetisch hergestellt. Das Garn nahm den gelösten Stoff unverändert aus dem Bad auf. Eine Beize wurde nicht verwendet. |\n| R | Zum Ringsystem gehören Carbonylgruppen. | Synthetisch hergestellt. Erst eine chemisch veränderte, lösliche Form drang ins Garn ein. An der Luft entstand der ursprüngliche feste Stoff wieder. |\n\n**A · Die Sammlung**\n\n1. Schreib für die Ausstellung eine kurze Übersicht nach dem Molekülbau. Stell jede passende Klasse mit ihrem Merkmal vor und ordne alle Proben zu. Warum reicht es bei M und K nicht, nach Stickstoff zu suchen?\n2. Die Schilder an den Schubladen fehlen. Sortiert wurde entweder nach Herkunft (natürlich oder synthetisch) oder nach Verwendung (Stempelfarbe oder Garn). Früher lagen K und M links, L und N rechts. Warum genügen diese Angaben nicht? Später wurde R rechts einsortiert. Welche Schilder musst du anbringen? Begründe und ordne auch P ein.\n3. Für eine Vorführung sucht das Museum ein Farbmittel, mit dem nachweislich schon einmal eine Direktfärbung von Garn gelungen ist. Welche Karte belegt das? Begründe auch, warum die übrigen Karten dafür nicht ausreichen. Benenne die Färbemethoden, soweit möglich. Wie ordnest du K und M nach ihrer Löslichkeit in der Stempelfarbe ein?\n\n**B · Ein Eintrag für jede Probe?**\n\nZu einer weiteren Probe gibt es nur ein Versuchsprotokoll. In flüssigem Wachs löst sich das Farbmittel vollständig. In der wässrigen Malfarbe bleiben alle Körnchen fest. Die Moleküle bleiben in beiden Fällen unverändert.\n\n„Die Moleküle sind gleich geblieben“, heißt es im Katalogentwurf. „Wenn wir nach der Löslichkeit ordnen, gehört die Probe deshalb beide Male in dieselbe Klasse.“\n\n1. Prüfe den Vorschlag.\n2. Formuliere passende Einträge mit dem entscheidenden Kriterium.\n3. Schließt der Befund in der wässrigen Malfarbe aus, dass die Probe zur Azoklasse gehört? Begründe.\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage nach, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A1 Übersicht nach dem Molekülbau**\n- **Azofarbstoffe:** Azogruppe –N=N– zwischen Benzolringen. Zuordnung: K und P. P ist eine Kette mit mehreren Azogruppen, also ein Polyazofarbstoff.\n- **Anthrachinonfarbstoffe:** zwei gegenüberliegende C=O-Gruppen am mittleren Ring. Zuordnung: L.\n- **Triphenylmethanfarbstoffe:** ein zentrales C-Atom mit drei Benzolringen, hier mit Aminogruppe als Auxochrom. Zuordnung: M.\n- **Carbonylfarbstoffe (Oberklasse):** Carbonylgruppen im Ringsystem. Zuordnung: N und R. Auf den Karten steht nicht, ob die C=O-Gruppen gegenüberliegen. Ich kann sie deshalb nur der Oberklasse zuordnen und nicht sicher als Anthrachinon- oder Indigofarbstoff einordnen.\n\nWarum nicht nach Stickstoff suchen? K und M enthalten beide N, aber an ganz anderer Stelle. Bei K ist N=N die chromophore Gruppe. Bei M ist –NH₂ nur ein Auxochrom (Substituent), und das Gerüst aus dem zentralen C mit drei Ringen bestimmt die Klasse. Ein bloßes „enthält N“ trennt die Klassen also nicht. Außerdem gehören N und R zu Klassen ohne N im Chromophor.\n\n**A2 Schubladen**\nNach Herkunft und Verwendung zusammen betrachtet gilt:\n- K und M sind synthetisch und Stempelfarbe.\n- L und N sind natürlich und Garn.\n\nBeide Einteilungen liefern also dieselbe Aufteilung links/rechts, daher genügen diese Angaben nicht.\n\nR ist synthetisch, wird aber für Garn verwendet. Wäre nach Herkunft sortiert, müsste R links liegen. R liegt aber rechts, also ist nach **Verwendung** sortiert.\n- **Schild links:** „Stempelfarbe“\n- **Schild rechts:** „Garn“\n\nP ist synthetisch und wird für Garn verwendet, gehört also nach Verwendung nach **rechts**. Nach Herkunft wäre es links.\n\n**A3 Direktfärbung**\nKarte **P** belegt sie: Das Garn nahm den gelösten Stoff unverändert auf, und es wurde keine Beize verwendet.\n\nWarum die übrigen nicht reichen:\n- **K:** Pigment, unlöslich (feste Körnchen), nur in der Stempelfarbe belegt. Zum Garn gibt es keine Aussage.\n- **M:** gelöst, aber nur in der Stempelfarbe belegt. Eine Garnfärbung steht nicht auf der Karte.\n- **L:** Beizenfärbung, weil ein Metallsalz nötig war.\n- **N:** ebenfalls Beizenfärbung, weil ein Metallion die Faser bindet.\n- **R:** Küpenfärbung, weil erst die lösliche, reduzierte Form eindringt und an der Luft durch Oxidation wieder der feste Stoff entsteht.\n\nLöslichkeit: K ist unlöslich und damit ein **Pigment**. M ist gelöst und damit ein **Farbstoff**.\n\n**B1 Prüfung des Vorschlags**\nDer Vorschlag ist falsch. Die Löslichkeit hängt nicht nur vom Molekül ab, sondern auch vom Medium, in dem das Farbmittel angewendet wird. Gleiche Moleküle können in einem Medium gelöst und in einem anderen ungelöst vorliegen. Die Probe gehört deshalb nicht beide Male in dieselbe Klasse.\n\n**B2 Einträge**\n- **In Wachs:** Das Farbmittel löst sich vollständig und wirkt hier als **Farbstoff**.\n- **In wässriger Malfarbe:** Die Körnchen bleiben fest und wirken hier als **Pigment**.\n\nDas entscheidende Kriterium ist die Löslichkeit im jeweiligen Anwendungsmedium.\n\n**B3 Azoklasse?**\nNein, der Befund schließt die Azoklasse nicht aus. Die Azoklasse wird über den Molekülbau (–N=N–) bestimmt, nicht über die Löslichkeit. Azoverbindungen gibt es als Pigmente (wie K) und als Farbstoffe (wie P). Unlöslichkeit in Wasser sagt also nichts über die Klasse nach dem Bau. Der Befund belegt allerdings auch nicht, dass die Probe zur Azoklasse gehört.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkte. Bestanden. Nach meiner Bewertung ist „Die Schubladen im Museum“ gemeistert, und das ist gespeichert.**\n\n**Bewertung nach Kriterien**\n- **A1, Zuordnung nach dem Bau (3/3):** Du hast K und P den Azofarbstoffen zugeordnet, L, N und R den Carbonylfarbstoffen und M den Triarylmethanfarbstoffen. Du hast auch gesehen, dass die Karten bei N und R nicht festlegen, ob die C=O-Gruppen gegenüberliegen. Du hast die –NH₂-Gruppe bei M als Auxochrom von der chromophoren N=N-Gruppe bei K abgegrenzt. Damit ist die Stickstoff-Frage sauber beantwortet.\n- **A2, Schilder (3/3):** Du hast erkannt, dass Herkunft und Verwendung anfangs dieselbe Ordnung ergeben. Aus dem Platz von R hast du auf die Verwendung geschlossen. Die Schilder lauten links „Stempelfarbe“ und rechts „Garn“. P kommt wie R nach rechts.\n- **A3, Direktfärbung (3/3):** Du hast P gewählt und die Beizenfärbungen (L, N) und die Küpenfärbung (R) abgegrenzt. K und M belegen keine Garnfärbung. K ist ein Pigment, M ein gelöster Farbstoff.\n- **B, Katalogvorschlag (3/3):** Du hast den Vorschlag widerlegt, weil die Löslichkeit vom Medium abhängt. Die Einträge lauten „Farbstoff in Wachs“ und „Pigment in wässriger Malfarbe“. Die Azoklasse bleibt offen, weil der Befund sie weder ausschließt noch belegt.\n\n**Zur Musterlösung:** Deine Lösung deckt sich inhaltlich mit ihr. Ein kleiner Zusatz: Das Protokoll sagt nichts über eine Azogruppe, und eine Azogruppe allein legt die Wasserlöslichkeit nicht fest. Das hast du in B3 schon treffend formuliert.\n\nAktuell ist in deinem Kontext kein weiteres Lernziel direkt verfügbar. Möchtest du noch etwas zur Aufgabe besprechen, oder soll ich schauen, wie es weitergeht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9aeac7ba-7bcd-54e1-ba8b-704a65018190",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 22.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Du schreibst, M gehöre zu den Triarylmethanfarbstoffen. Ich hatte „Triphenylmethanfarbstoffe“ geschrieben, weil auf der Karte drei Benzolringe stehen. Ist das als Klassenname gleichwertig, oder ist „Triarylmethan“ der Oberbegriff?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Triarylmethan ist der Oberbegriff. Bei Triphenylmethanfarbstoffen sind alle drei Aryl-Reste Phenylgruppen. Das ist der klassische Fall, etwa bei Malachitgrün oder Kristallviolett. Bei Triarylmethanfarbstoffen können die Reste auch andere aromatische Systeme sein, zum Beispiel Naphthylgruppen. Bei M stehen auf der Karte drei Benzolringe, also ist „Triphenylmethanfarbstoff“ hier korrekt und sogar die genauere Bezeichnung. Ich habe den Oberbegriff nur als Klassennamen verwendet. Deine Antwort hat vollen Punkt bekommen, weil sie beides abdeckt.\n\nJetzt schaue ich, wie es weitergeht.",
+    "Aktuell ist bei dir kein Lernziel offen, und der Plan führt dich nicht automatisch weiter. Das Thema, mit dem es weitergeht, musst du deshalb wählen. Zur Wahl stehen diese Lernbereiche:\n\n1. **Farbstoffe**: Hier bist du gerade. Offen sind noch u. a. „Die blassen Bänder“, „Welches Atom sitzt wo?“, „Küpenfärbung und Direktfarbstoff“ und die Syntheseübungen für Azo- und Triphenylmethanfarbstoffe.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie**: der gesamte Bereich.\n\nMit „Farbstoffe“ bleibst du beim Thema, und es würde gut an die Museumsaufgabe anschließen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar. Ich nehme **Farbstoffe**, weil du sagst, dass es gut an die Museumsaufgabe anschließt, und ich gern weiterlernen möchte.",
+   "coach": [
+    "Render required next.",
+    "Dein aktives Lernziel: Azofarbstoff-Synthese mechanistisch darstellen\n\nDu siehst Methylorange im Schullabor. Wie entsteht aus fast farblosen Stoffen ein leuchtendes Orange? Wir verfolgen das nur auf dem Papier, denn manche aromatische Amine sind giftig, einige krebserzeugend. Die Route hat zwei Stufen. Zuerst wird das Amin diazotiert, danach folgt die Azokupplung. Das knüpft an deine Museumsaufgabe an, denn die –N=N–-Gruppe, die du bei K und P gefunden hast, entsteht genau hier.\n\nVorab eine Frage zum Einstieg: Was ist deine Idee, was bei der Diazotierung mit dem Stickstoff am Amin passiert? Ein Satz oder eine Vermutung reicht. Wenn dir das Thema neu ist, sag es einfach. Dann erkläre ich es dir Schritt für Schritt mit einem Beispiel, bevor du selbst eine Aufgabe löst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:f1849a73-554e-5033-8200-63c494df0e32"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "53db04a0-ea76-5810-9526-c8639100e497"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 2.3
+   }
+  }
+ ]
+}

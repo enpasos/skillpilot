@@ -253,6 +253,8 @@ class ProductTest(unittest.TestCase):
     def test_saved_snapshot_is_immediate_and_safe_to_embed(self):
         with TemporaryDirectory() as out, patch.object(dashboard, "OUTPUT", Path(out)):
             self.assertIsNone(dashboard.snapshot("home")["root"])
+            dashboard.save_snapshot("measuring", {"step": 1, "done": 20, "total": 396})
+            self.assertEqual(dashboard.snapshot("home")["measuring"]["done"], 20)
             data = {"root": {"label": "</script>"}, "measuredAt": "2026-12-12T12:00:00+01:00"}
             dashboard.save_snapshot("home", data)
             snapshot = dashboard.snapshot("home", True)
@@ -260,6 +262,29 @@ class ProductTest(unittest.TestCase):
             self.assertTrue(snapshot["refreshing"])
             self.assertNotIn('"</script>"', dashboard.page(snapshot))
             self.assertEqual(dashboard.snapshot("home", error="failed")["root"], data["root"])
+
+    def test_a_stopped_first_measurement_goes_on_where_it_was(self):
+        commits = [{"sha": f"c{i}", "time": i, "merge": False, "title": ""} for i in range(50)]
+        counted = []
+
+        def measure(sha, *_):
+            if len(counted) == 45:
+                raise RuntimeError("stopped")
+            counted.append(sha)
+            return {"counts": sha}
+
+        plan = {"historyStart": "2026-12-01"}
+        with TemporaryDirectory() as out, patch.object(dashboard, "OUTPUT", Path(out)), \
+                patch.object(dashboard, "measurement_key", return_value="rules"), \
+                patch.object(dashboard, "main_commits", return_value=commits), \
+                patch.object(dashboard, "Objects"), patch.object(dashboard, "measure", measure):
+            with self.assertRaises(RuntimeError):
+                dashboard.history(plan, "main", lambda _: None)
+            self.assertEqual(dashboard.snapshot("home")["measuring"], {"step": 1, "done": 40, "total": 50})
+            counted.clear()
+            log = dashboard.history(plan, "main", lambda _: None)
+        self.assertEqual(counted, [f"c{i}" for i in range(40, 50)])
+        self.assertEqual([entry["counts"] for entry in log], [c["sha"] for c in commits])
 
 
 if __name__ == "__main__":

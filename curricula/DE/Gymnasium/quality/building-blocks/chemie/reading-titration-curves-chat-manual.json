@@ -1,0 +1,1001 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "4c5ca9b8-da30-50c5-a26b-b779833420cc",
+ "label": "reading-titration-curves",
+ "title": "Titrationskurven lesen",
+ "taskId": "a80e7422-c580-5f29-9107-faebfae9317b",
+ "contentSha256": "sha256:6f7fd585ab37ce2ba625202e4bb0f8a4df77798a088173d316ac28fbc22073ec",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1840b04a43aa5e0766422c886610ee3f6598dd11271b3d3726586bd30a7c04b0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-9dfb626b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "reading-titration-curves"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-9dfb626b/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:240f2021819c27a34e601edf452de785c9ebd12cc9c36ef0659017ed803eda38",
+   "sha256": "sha256:d08824223bcb6bf6a2bdc96facfad50356d5c6991c0a012b8f399631cff9797c",
+   "bytes": 49014,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 32,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a80e7422-c580-5f29-9107-faebfae9317b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:dd31e8a122301fea0c10b335e1ea03ffb34d34fcae1167f9a216317c2c15a28c",
+    "rubricRevision": "sha256:b6d8c0254700fb7695c9c61d1a6717338144ab69c3f3061855adc03a3ba34752",
+    "fingerprint": "sha256:a453e73b169fd864290978368e469845e28669017497bd7d1d7f6d19e4b7fabb",
+    "passedAt": "2026-12-24T19:24:23.715507Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:dd31e8a122301fea0c10b335e1ea03ffb34d34fcae1167f9a216317c2c15a28c",
+    "rubricRevision": "sha256:b6d8c0254700fb7695c9c61d1a6717338144ab69c3f3061855adc03a3ba34752",
+    "fingerprint": "sha256:a453e73b169fd864290978368e469845e28669017497bd7d1d7f6d19e4b7fabb",
+    "passedAt": "2026-12-24T19:24:23.715507Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+   "toTitle": "pH-Werte starker und schwacher einprotoniger Säuren berechnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "a80e7422-c580-5f29-9107-faebfae9317b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:21:23.093Z",
+   "endedAt": "2026-12-24T19:22:38.664Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:22:39.909Z",
+   "endedAt": "2026-12-24T19:25:24.451Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "28c90c6a-3020-5c51-ac40-d802f3f12d2d": "Titrationskurven datengestützt deuten",
+  "059acb11-29b3-5645-ac4c-b4214dc41a2d": "Halbtitration zur pK-Bestimmung nutzen",
+  "a80e7422-c580-5f29-9107-faebfae9317b": "Aus dem Kosmetikregal",
+  "acdfc7d7-6d6b-5a1f-837c-79449c29a305": "pH-Werte starker und schwacher einprotoniger Säuren berechnen",
+  "edcfc5f0-900d-5819-830f-3b14af2bc369": "pH-Werte starker und schwacher einprotoniger Basen berechnen"
+ },
+ "cost": {
+  "coachUsd": 0.9387,
+  "learnerUsd": 0.3075,
+  "totalUsd": 1.2462
+ },
+ "startedAt": "2026-12-24T19:21:23.093Z",
+ "finishedAt": "2026-12-24T19:25:24.451Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Titrationskurven datengestützt deuten\n\nIch habe das Lernziel für dich aktiviert und das Bild dazu angezeigt. Jetzt starten wir mit dem Inhalt.\n\n**Ausgangslage:** Zwei Gläser im Labor haben ihre Etiketten verloren. Eines enthält Salzsäure, das andere Essigsäure. Je 20,0 mL (0,10 mol/L) werden mit Natronlauge (0,10 mol/L) titriert. Die pH-Werte bei 25 °C:\n\n| Lauge in mL | 0 | 10,0 | 19,0 | 20,0 | 21,0 | 30,0 |\n|---|---|---|---|---|---|---|\n| Glas 1 | 1,0 | 1,5 | 2,6 | 7,0 | 11,4 | 12,3 |\n| Glas 2 | 2,9 | 4,8 | 6,0 | 8,7 | 11,4 | 12,3 |\n\n**Deine erste Aufgabe:**\n1. Welches Glas enthält die Salzsäure und welches die Essigsäure? Nenne zwei Belege aus den Daten.\n2. Wo liegt jeweils der Äquivalenzpunkt?\n\nHast du schon eine Idee? Wenn dir das Thema neu ist oder du nicht sicher bist, sag es kurz. Dann erkläre ich es dir an diesem Beispiel Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28c90c6a-3020-5c51-ac40-d802f3f12d2d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Glas 1 ist die Salzsäure, Glas 2 die Essigsäure.\n\nBelege:\n1. Der Start-pH ist bei Glas 1 mit 1,0 genau −lg(0,10), die Säure ist also stark und vollständig dissoziiert. Bei Glas 2 ist er mit 2,9 viel höher, also eine schwache Säure, die nur teilweise dissoziiert.\n2. Der Äquivalenzpunkt liegt bei Glas 1 bei pH 7,0, bei Glas 2 bei pH 8,7 (basisch, weil das Acetat als schwache Base reagiert). Außerdem ist bei Glas 2 bei 10 mL (Halbäquivalenz) der pH 4,8, was zum pKs von Essigsäure passt.\n\nÄquivalenzpunkt: n(HX) = 0,020 L · 0,10 mol/L = 2,0 mmol, dafür braucht man V(NaOH) = 2,0 mmol / 0,10 mol/L = 20,0 mL. Beide Äquivalenzpunkte liegen also bei 20,0 mL, bei Glas 1 mit pH 7,0 und bei Glas 2 mit pH 8,7.\n\nBei Glas 1 passt auch die Kontrolle bei 19,0 mL: c(H⁺) ≈ 1,0 mmol/... also 0,10 mmol / 39 mL ≈ 2,6·10⁻³ mol/L, pH ≈ 2,6. Das stimmt mit der Tabelle überein.",
+   "coach": [
+    "Das ist eine saubere Antwort. Mit Start-pH und Äquivalenzpunkt-pH hast du die beiden Gläser sicher zugeordnet. Die Stoffmengenrechnung für 20,0 mL stimmt. Deine Kontrolle bei 19,0 mL passt ebenfalls: 0,10 mmol Rest-H₃O⁺ in 39 mL ergeben pH ≈ 2,6. Bei Glas 2 hast du den pH 4,8 bei 10 mL schon mit dem pKs verknüpft.\n\nFür das ganze Lernziel fehlt noch, **welche Teilchen** den pH-Wert bestimmen, und die Frage nach Indikator und Aussagegrenze.\n\n**Aufgabe 2 (nur Glas 2, Essigsäure):**\n1. Welche Teilchen bestimmen den pH-Wert bei 0 mL, bei 10 mL, bei 20 mL und bei 30 mL? Nenne jeweils die Teilchen und erkläre kurz, warum.\n2. Bei 19,0 mL sind es pH 6,0 bei Glas 2, aber 2,6 bei Glas 1. Erkläre den Unterschied mit den Teilchen im Glas.\n3. Welcher dieser Indikatoren passt zu welchem Glas oder zu beiden? Phenolphthalein (Umschlag 8,2 bis 10,0) oder Methylrot (Umschlag 4,4 bis 6,2)? Was würdest du beim Zutropfen mit dem unpassenden Indikator beobachten?\n4. Kannst du allein aus der Kurve von Glas 2 sagen, dass es Essigsäure ist? Was lässt die Kurve offen?\n\nAntworte ruhig knapp und in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 2 (Glas 2, Essigsäure, HAc)**\n\n**1. Teilchen, die den pH bestimmen**\n- **0 mL:** Es liegt fast nur HAc vor. Es dissoziiert nur wenig, deshalb stammen H₃O⁺ und Ac⁻ aus der Protolyse. Mit pKs = 4,8 ergibt sich c(H₃O⁺) ≈ √(10⁻⁴·⁸·0,10) ≈ 1,1·10⁻³ mol/L, also pH ≈ 2,9. Das passt.\n- **10 mL:** 1,0 mmol HAc und 1,0 mmol Ac⁻ bilden einen Puffer. Es gilt pH = pKs + lg(c(Ac⁻)/c(HAc)) = pKs = 4,8.\n- **20 mL:** Alle HAc sind zu Ac⁻ umgesetzt (2,0 mmol in 40 mL). Ac⁻ reagiert als schwache Base: Ac⁻ + H₂O ⇌ HAc + OH⁻. Deshalb ist der pH mit 8,7 basisch.\n- **30 mL:** 1,0 mmol NaOH ist überschüssig, c(OH⁻) = 1,0 mmol / 50 mL = 0,020 mol/L. Es ergibt sich pOH 1,7 und pH 12,3, was zur Tabelle passt. Das Acetat spielt jetzt kaum noch eine Rolle.\n\n**2. Unterschied bei 19,0 mL**\n- **Glas 2:** Es liegen 1,9 mmol Ac⁻ und 0,1 mmol HAc vor, also ein Puffer. Die zugegebene OH⁻-Menge wird von HAc abgefangen. Es gilt pH = 4,8 + lg(19) ≈ 6,1, die Tabelle sagt 6,0.\n- **Glas 1:** Es gibt keinen Puffer. Die 0,1 mmol H₃O⁺ sind frei in 39 mL, das ergibt pH 2,6.\n\n**3. Indikatoren**\n- **Phenolphthalein (8,2–10,0)** passt zu beiden Gläsern. Bei Glas 2 liegt der Äquivalenzpunkt (8,7) in seinem Umschlagbereich. Bei Glas 1 springt der pH zwischen 19 und 21 mL von 2,6 auf 11,4, also über den ganzen Bereich.\n- **Methylrot (4,4–6,2)** passt nur zu Glas 1, wo der Sprung ihn komplett überstreicht. Bei Glas 2 liegt er im Pufferbereich. Die Farbe würde sich dort schon ab etwa 8 mL langsam ändern und bei 19 mL (pH 6,0) fast fertig umgeschlagen sein. Man würde also zu früh abbrechen und den Äquivalenzpunkt deutlich unterschätzen. Außerdem wäre der Umschlag verwaschen statt scharf.\n\n**4. Kann man allein aus der Kurve sagen, dass es Essigsäure ist?**\nNein. Die Kurve zeigt nur, dass es eine schwache einprotonige Säure mit pKs ≈ 4,8 ist (Start-pH 2,9, Halbäquivalenzpunkt 4,8, Äquivalenzpunkt basisch). Das passt zu Essigsäure (pKs 4,76). Andere Säuren mit ähnlichem pKs, z. B. Propansäure (ca. 4,87), kann man damit aber nicht sicher ausschließen. Auch die Konzentration muss man kennen oder aus dem Äquivalenzpunkt berechnen. Die Kurve liefert also den pKs, aber nicht die Identität.",
+   "coach": [
+    "Das Lernziel „Titrationskurven datengestützt deuten“ ist nach meiner Einschätzung gemeistert, und ich habe es gespeichert.\n\nDu hast alles selbstständig gezeigt:\n- Du hast beide Gläser über den Start-pH und den pH am Äquivalenzpunkt zugeordnet.\n- Du hast die Teilchen an vier Punkten der Essigsäure-Kurve richtig benannt: HAc bei 0 mL, den Puffer mit pH = pKs bei 10 mL, Ac⁻ als schwache Base bei 20 mL und den OH⁻-Überschuss bei 30 mL.\n- Du hast den pH-Unterschied bei 19 mL mit der Pufferwirkung erklärt.\n- Du hast die Indikatoren passend gewählt und gesehen, dass Methylrot bei Glas 2 zu früh umschlägt.\n- Du hast die Grenze benannt: Die Kurve liefert den pKs, aber nicht den Namen der Säure.\n\nAls Nächstes schlägt das System **„Halbtitration zur pK-Bestimmung nutzen“** vor. Dabei bestimmst du pKs- oder pKB-Werte aus den Daten am Halbäquivalenzpunkt. Das baut direkt auf deinem pH = pKs bei 10 mL auf.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zu den Titrationskurven fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28c90c6a-3020-5c51-ac40-d802f3f12d2d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "059acb11-29b3-5645-ac4c-b4214dc41a2d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Halbtitration zur pK-Bestimmung nutzen\n\nBei deiner Essigsäure-Kurve hast du schon gesehen, dass bei 10 mL pH = pKs gilt. Heute geht es darum, **warum** das so ist und wie man damit pK-Werte aus Messdaten bestimmt, auch bei Basen.\n\n**Das Prinzip:** Am Halbäquivalenzpunkt ist die Hälfte der Säure HA zu A⁻ umgesetzt, also c(HA) ≈ c(A⁻). Dann kürzt sich der Quotient in der Säurekonstante weg:\n\nK_S = c(H₃O⁺) · c(A⁻) / c(HA) ≈ c(H₃O⁺), also pKs ≈ pH.\n\nBei einer schwachen Base B titrierst du mit Salzsäure. Am Halbäquivalenzpunkt gilt c(B) ≈ c(BH⁺), also pK_B ≈ pOH. Achtung: Das Gerät zeigt den pH, du musst also noch 14,0 − pH rechnen.\n\n**Aufgabe: „Die Dose ohne Etikett“**\nIn einem Vorratskeller steht eine Dose mit weißem Pulver zum Einmachen von Obst. Das Pulver ist eine reine Säure. Infrage kommen:\n- Salicylsäure (pKs = 2,97)\n- Benzoesäure (4,20)\n- Sorbinsäure (4,76)\n- Vitamin C (4,25)\n\nBetrachte jeweils nur die Abgabe eines Protons pro Molekül.\n\nEin Labor löst das Pulver in Wasser und teilt die Lösung in zwei gleiche Portionen. Zur ersten Portion gibt es Natronlauge bis zum ersten Äquivalenzpunkt. Das Volumen schreibt niemand auf. Dann gießt es die zweite Portion dazu und rührt um. Die Anzeige ist pH 4,2 mit höchstens 0,1 Abweichung. Die Lösungen sind für die Halbtitration ausreichend konzentriert.\n\n1. Schreib HA für die Säure. Welche Teilchen der Säure sind nach dem Zusammengießen da, und in welchem Verhältnis? Erkläre mit der Säurekonstante, was der pH-Wert verrät, obwohl niemand ein Volumen kennt.\n2. Welche der vier Säuren schließt du aus? Begründe, was offenbleibt.\n3. Danach untersucht das Labor auf dieselbe Weise eine schwache Base B. Nenne eine geeignete Maßlösung. Am Ende zeigt das Gemisch bei 25 °C pH 8,1. Bestimme den pK_B-Wert und begründe deinen Weg.\n4. Jemand will so auch den pKs-Wert von Salzsäure bestimmen. Warum gelingt das nicht?\n\nWenn dir etwas unklar ist, sag es einfach. Ich erkläre es dir dann gern anders."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. „Titrationskurven datengestützt deuten“ ist gespeichert. Bei „Halbtitration zur pK-Bestimmung nutzen“ geht es dann weiter, mit der Aufgabe „Die Dose ohne Etikett“.\n\nFür den nächsten Start brauchst du eine frische Lernsitzung über „Lernen starten“ auf skillpilot.com."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halbtitration zur pK-Bestimmung nutzen\n\nDas Ziel schließt direkt an „Titrationskurven datengestützt deuten“ an, das du schon gemeistert hast.\n\n**Die Idee in Kürze:** Gibst du einer schwachen Säure HA genau die Hälfte der Natronlauge zu, die bis zum Äquivalenzpunkt nötig ist, dann gilt c(HA) ≈ c(A⁻). Der Quotient im Ausdruck für die Säurekonstante ist dann fast 1:\n\nK_S = c(H₃O⁺)·c(A⁻)/c(HA) ≈ c(H₃O⁺)\n\nAlso gilt pK_S ≈ pH. Bei einer schwachen Base B titrierst du mit Salzsäure. Dort ist c(B) ≈ c(BH⁺), also pK_B ≈ pOH = 14,0 − pH (bei 25 °C).\n\n**Deine Aufgabe: „Die Dose ohne Etikett“**\n\nIn einem alten Vorratskeller steht eine Dose mit einem weißen Pulver zum Einmachen von Obst. Das Etikett ist verblasst. In diesem Beispiel ist das Pulver eine reine Säure. Infrage kommen Salicylsäure (pK_S = 2,97), Benzoesäure (4,20), Sorbinsäure (4,76) und Vitamin C (4,25). Bis zum ersten Äquivalenzpunkt betrachten wir jeweils nur die Abgabe eines Protons pro Molekül.\n\nEin Labor löst das Pulver in Wasser und teilt die Lösung in zwei gleiche Portionen. Zur ersten gibt es Natronlauge bis zum ersten Äquivalenzpunkt. Das Volumen schreibt niemand auf. Dann gießt es die zweite Portion dazu und rührt um. Die Anzeige ist pH 4,2 mit höchstens 0,1 Abweichung. Für die Halbtitration sind die Lösungen ausreichend konzentriert.\n\nSchreib HA für die Säure.\n1. Welche Teilchen der Säure sind nach dem Zusammengießen da, und in welchem Verhältnis? Erkläre mit der Säurekonstante, was der pH-Wert verrät, obwohl niemand ein Volumen kennt.\n2. Welche der vier Säuren schließt du aus? Begründe, was offenbleibt.\n3. Danach untersucht das Labor auf dieselbe Weise eine schwache Base B. Nenne eine geeignete Maßlösung. Am Ende zeigt das Gemisch bei 25 °C pH 8,1. Bestimme den pK_B-Wert und begründe deinen Weg.\n4. Jemand will so auch den pK_S-Wert von Salzsäure bestimmen. Warum gelingt das nicht?\n\nNimm dir Zeit und antworte in eigenen Worten. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\nDie erste Portion enthält n₀ HA und wird bis zum ersten Äquivalenzpunkt titriert. Dann ist alles HA zu A⁻ umgesetzt, also n(A⁻) = n₀. Die zweite Portion enthält ebenfalls n₀ HA. Nach dem Zusammengießen liegen n(HA) = n₀ und n(A⁻) = n₀ vor, das Verhältnis ist 1 : 1.\n\nAus K_S = c(H₃O⁺)·c(A⁻)/c(HA) folgt pH = pK_S + lg(c(A⁻)/c(HA)). Beide Teilchen sind im selben Gesamtvolumen gelöst. Das Volumen kürzt sich deshalb im Quotienten heraus, und c(A⁻)/c(HA) = n(A⁻)/n(HA) = 1. Der Logarithmus ist 0, also gilt pH = pK_S. Das unbekannte Natronlaugevolumen spielt keine Rolle, weil nur das Verhältnis zählt. Also ist pK_S ≈ 4,2 ± 0,1, das heißt zwischen 4,1 und 4,3.\n\n**Teilaufgabe 2**\n- Salicylsäure (2,97) schließe ich aus, denn sie liegt weit unter 4,1.\n- Sorbinsäure (4,76) schließe ich aus, denn sie liegt über 4,3.\n- Benzoesäure (4,20) und Vitamin C (4,25) passen beide in den Bereich 4,1 bis 4,3.\n\nOffen bleibt, ob es Benzoesäure oder Vitamin C ist. Ihre pK_S-Werte liegen zu nah beieinander, und die Messunsicherheit von 0,1 reicht nicht, um sie zu trennen. Man bräuchte eine andere Methode, zum Beispiel die Molmasse oder einen Nachweis von Vitamin C als Reduktionsmittel.\n\n**Teilaufgabe 3**\nAls Maßlösung eignet sich Salzsäure, eine starke Säure, zum Beispiel c = 0,1 mol/L. Sie protoniert die Base: B + H₃O⁺ → BH⁺ + H₂O.\n\nDer Weg ist analog. Eine Portion wird bis zum Äquivalenzpunkt titriert, es liegt also nur BH⁺ vor (n₀). Die zweite Portion enthält n₀ B. Im Gemisch gilt c(B) = c(BH⁺), also pOH = pK_B.\n\nRechnung: pOH = 14,0 − 8,1 = 5,9, also pK_B = 5,9.\nProbe: Der pK_S des BH⁺ ist 8,1, und 8,1 + 5,9 = 14,0. Das passt.\n\n**Teilaufgabe 4**\nSalzsäure ist eine starke Säure (pK_S etwa −6). Sie dissoziiert in Wasser praktisch vollständig, es bleibt kein HCl übrig. Deshalb gibt es kein Gemisch mit c(HA) = c(A⁻), also keinen Pufferbereich und keinen Halbtitrationspunkt, an dem pH = pK_S gilt. Bei halber Titration hängt der pH nur von der noch vorhandenen Menge H₃O⁺ ab, nicht von K_S. Der pK_S-Wert kann so nicht bestimmt werden. Der Wert liegt zudem außerhalb des Bereichs, den Wasser unterscheiden kann (Nivellierung durch H₃O⁺).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Halbtitration zur pK-Bestimmung nutzen“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Säure:** Du hast sauber hergeleitet, dass nach dem Zusammengießen n(HA) = n(A⁻) gilt. Du hast außerdem erkannt, dass sich das unbekannte Volumen im Quotienten herauskürzt. Daraus folgt pK_S ≈ 4,2 ± 0,1.\n- **Ausschluss:** Salicylsäure und Sorbinsäure scheiden aus. Benzoesäure und Vitamin C bleiben offen, weil ihre Werte innerhalb der Messunsicherheit liegen.\n- **Base:** Mit Salzsäure als Maßlösung und dem Paar B/BH⁺ kommst du über pOH = 14,0 − 8,1 auf pK_B = 5,9. Die Probe mit pK_S + pK_B = 14 war ein schöner Zusatz.\n- **Salzsäure:** Du hast richtig begründet, dass sie als starke Säure vollständig dissoziiert. Es gibt also kein HA/A⁻-Paar und keinen Halbäquivalenzpunkt, an dem pH = pK_S gilt.\n\nAls Nächstes steht die Prüfung „Aus dem Kosmetikregal“ an. Dabei deutest du zwei Titrationskurven, bestimmst die Stärke einer Säure und einer Base, schließt auf eine Säure und prüfst die Wahl eines Indikators.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Halbtitration besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "059acb11-29b3-5645-ac4c-b4214dc41a2d",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a80e7422-c580-5f29-9107-faebfae9317b"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 14.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aus dem Kosmetikregal\n\nDas ist eine Prüfung mit insgesamt **20 Punkten**. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder mit Hinweisen begleiten. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt. Ein Taschenrechner ist erlaubt.\n\n---\n\nEine erfundene Kosmetikfirma lässt zwei Proben bei 25 °C prüfen. Die Tabellen zeigen berechnete Beispieldaten. Rechne bei den angegebenen pH-Werten mit einer Unsicherheit von ±0,1.\n\nProbe 1 ist eine Lösung für ein Peeling. Auf dem Kanister steht nur: „100 mL enthalten 9,88 g Fruchtsäure.“ Fruchtsäure ist ein Sammelname. Drei Säuren kommen infrage, jedes Molekül gibt beim Titrieren genau ein Proton ab:\n\n| Säure | Halbstrukturformel | pK_S |\n| --- | --- | --- |\n| Mandelsäure | C₆H₅–CH(OH)–COOH | 3,41 |\n| Glycolsäure | HO–CH₂–COOH | 3,83 |\n| Milchsäure | CH₃–CH(OH)–COOH | 3,86 |\n\nDas Labor verdünnt die Lösung auf ein Zehntel ihrer Konzentration. Es titriert 12,0 mL der verdünnten Lösung mit Natronlauge der Konzentration 0,120 mol/L.\n\n| Lauge in mL | 0 | 2,0 | 4,0 | 6,5 | 9,0 | 12,0 | 12,8 | 13,0 | 13,2 | 14,5 | 22,0 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| pH-Wert | 2,4 | 3,1 | 3,5 | 3,8 | 4,2 | 4,9 | 5,6 | 8,3 | 11,0 | 11,8 | 12,5 |\n\n**A · Die Fruchtsäure.**\nBeschreibe den Kurvenverlauf mit Pufferbereich und Äquivalenzpunkt. Erkläre ihn mit den Teilchen, die am Anfang, bei 4,0 mL, am Äquivalenzpunkt und bei 22,0 mL den pH-Wert bestimmen. Begründe den pH-Wert am Äquivalenzpunkt mit einer Reaktionsgleichung. Schreib HA für die Säure.\n\nBei einer Wiederholung mit einer gleich großen Portion derselben verdünnten Probe hat die Natronlauge nur 0,080 mol/L. Nach welcher Zugabe lässt sich dann der pK_S-Wert ablesen? Bestimme seinen Wert aus der ersten Kurve und begründe die Wahl der Ablesestellen mit der Säurekonstante. Welche Säure scheidet damit aus?\n\nWelche Säure passt zum Laugenverbrauch und zur Aufschrift? Begründe rechnerisch mit den relativen Atommassen von H (1), C (12) und O (16). Welche Annahme über die Zusammensetzung ist für deinen Schluss nötig?\n\n**B · Ein Indikator statt des Messgeräts.**\nBei der nächsten Lieferung der Fruchtsäure soll ein Indikator das Messgerät ersetzen. Bromphenolblau ist bis pH 3,0 gelb und ab 4,6 blau. Thymolphthalein ist bis pH 9,3 farblos und ab 10,5 blau.\n\nJonas sagt: „Der Indikator muss zur Kurve passen. Mit Bromphenolblau kann ich den Farbwechsel über viele Tropfen verfolgen. Das macht den Endpunkt besonders genau. Thymolphthalein schlägt erst im Basischen um. Das kann bei einer Säure nicht richtig sein.“\n\nWas stimmt daran, was nicht? Beschreibe für Bromphenolblau den Farbwechsel und seine Auswirkung auf die berechnete Säurekonzentration. Begründe deine Indikatorwahl mit der ersten Kurve.\n\n**C · Das Haargel.**\nDas Haargel der Firma wird erst dick, wenn eine Base dazukommt. Die Firma hat dafür eine schwache Base mit dem pK_B-Wert 5,2 bestellt. Probe 2 enthält nur die gelieferte schwache Base in Wasser. Jedes Basenmolekül kann ein Proton aufnehmen. Das Labor tropft Salzsäure zu.\n\n| Salzsäure in mL | 0 | 3,5 | 8,5 | 15,3 | 16,8 | 17,0 | 17,2 | 30,6 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| pH-Wert | 11,4 | 10,3 | 9,7 | 8,8 | 7,8 | 5,4 | 3,0 | 1,3 |\n\nBestimme den pK_B-Wert der gelieferten Base und begründe deine Ablesestelle mit dem korrespondierenden Säure-Base-Paar. Hat die Firma bekommen, was sie bestellt hat? Kannst du mit der Kurve auch sagen, welche Base es ist? Begründe beide Urteile.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil hast, kannst du ihn auch einreichen, und er wird so bewertet, wie er ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a80e7422-c580-5f29-9107-faebfae9317b",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a80e7422-c580-5f29-9107-faebfae9317b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a80e7422-c580-5f29-9107-faebfae9317b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe A: Die Fruchtsäure**\n\n*Kurvenverlauf:*\n- Anfangs-pH ist 2,4, steigt dann langsam an und ist bei 12,0 mL erst 4,9.\n- Zwischen 12,8 mL (pH 5,6) und 13,2 mL (pH 11,0) springt der pH steil. Der Äquivalenzpunkt liegt bei 13,0 mL mit pH 8,3.\n- Danach flacht die Kurve ab und erreicht bei 22,0 mL pH 12,5.\n- Der Pufferbereich liegt ungefähr bei pH 2,9 bis 4,9 (pK_S ± 1), also etwa zwischen 1,5 und 11,5 mL.\n\n*Teilchen, die den pH bestimmen:*\n- **Anfang:** Es liegt nur HA in Wasser vor. Die Säure protolysiert schwach: HA + H₂O ⇌ A⁻ + H₃O⁺. Deshalb ist der pH nur 2,4.\n- **4,0 mL:** n(OH⁻) = 0,48 mmol, also n(A⁻) = 0,48 mmol und n(HA) = 1,08 mmol. Das ist ein Puffer aus HA und A⁻ mit pH = pK_S + lg(0,48/1,08) = 3,85 − 0,35 ≈ 3,5.\n- **Äquivalenzpunkt:** HA ist vollständig zu A⁻ umgesetzt. A⁻ ist die korrespondierende Base: A⁻ + H₂O ⇌ HA + OH⁻. Es entstehen OH⁻-Ionen, daher ist der pH mit 8,3 basisch.\n- **22,0 mL:** OH⁻ ist im Überschuss, n = 2,64 − 1,56 = 1,08 mmol in 34 mL, also c ≈ 0,032 mol/L und pH ≈ 12,5. Der Überschuss bestimmt den pH, A⁻ spielt kaum noch eine Rolle.\n\n*Wiederholung mit 0,080 mol/L:*\n- Der Verbrauch bis zum Äquivalenzpunkt ist 1,56 mmol / 0,080 mol/L = 19,5 mL. Abgelesen wird nach der halben Menge, also bei etwa 9,75 mL.\n- Aus der ersten Kurve lese ich bei der halben Menge (6,5 mL) pH 3,8 ab. Dort gilt n(HA) = n(A⁻), der Logarithmus ist null und pH = pK_S.\n- Kontrolle mit anderen Punkten: Bei 4,0 mL ergibt sich pK_S = 3,5 + 0,35 = 3,85, bei 9,0 mL pK_S = 4,2 − 0,35 = 3,85.\n- Ergebnis: pK_S ≈ 3,85 ± 0,1.\n- Mandelsäure (3,41) scheidet aus. Glycolsäure (3,83) und Milchsäure (3,86) passen beide.\n\n*Welche Säure?*\n- Verdünnt (1:10) sind 12,0 mL Probe mit 13,0 mL Lauge titriert worden. n(NaOH) = 0,0130 L · 0,120 mol/L = 1,56 mmol = n(HA).\n- c(verdünnt) = 1,56 mmol / 12,0 mL = 0,130 mol/L, also c(Kanister) = 1,30 mol/L.\n- 100 mL enthalten 0,130 mol. M = 9,88 g / 0,130 mol = 76,0 g/mol.\n- Glycolsäure C₂H₄O₃: 24 + 4 + 48 = 76 g/mol. Das passt.\n- Milchsäure C₃H₆O₃ hat 90 g/mol und Mandelsäure C₈H₈O₃ hat 152 g/mol. Beide passen nicht.\n- Es ist also Glycolsäure.\n- Nötige Annahme: Es ist nur eine der drei Säuren enthalten (keine Mischung) und sie ist rein. Es gibt keine weiteren sauren Stoffe, und jedes Molekül gibt genau ein Proton ab.\n\n**Teilaufgabe B: Indikator**\n\n*Was bei Jonas stimmt:* Der Indikator muss zur Kurve passen, und der Umschlagbereich muss im steilen Sprung liegen.\n\n*Was nicht stimmt:*\n- Ein Farbwechsel über viele Tropfen macht den Endpunkt nicht genauer, sondern ungenauer. Man will einen scharfen Umschlag.\n- Dass Thymolphthalein im Basischen umschlägt, ist hier richtig. Am Äquivalenzpunkt ist der pH basisch (8,3), weil A⁻ eine Base ist.\n\n*Bromphenolblau:*\n- Es wechselt bei pH 3,0 bis 4,6 von gelb über grün zu blau. Das liegt mitten im Pufferbereich.\n- Der Wechsel zieht sich über viele mL hin. pH 4,6 ist schon bei etwa 11 mL erreicht (n(A⁻)/n(HA) = 10^0,75 ≈ 5,6, also etwa 85 % von 13,0 mL).\n- Man hört also etwa 2 mL zu früh auf. Der Verbrauch ist zu klein, und die berechnete Säurekonzentration fällt etwa 15 % zu niedrig aus.\n\n*Thymolphthalein:*\n- Es schlägt bei pH 9,3 bis 10,5 um. Das liegt im steilen Sprung zwischen 13,0 und 13,2 mL.\n- Der Fehler beträgt höchstens etwa 0,2 mL, also rund 1,5 %. Thymolphthalein ist geeignet.\n\n**Teilaufgabe C: Haargel**\n\n- Der Äquivalenzpunkt liegt bei 17,0 mL (Sprung zwischen 16,8 und 17,2 mL, pH 5,4). Die Hälfte ist 8,5 mL mit pH 9,7.\n- Dort gilt n(B) = n(BH⁺). Mit dem Paar BH⁺/B ist pH = pK_S(BH⁺) = 9,7.\n- Daraus folgt pK_B = 14,0 − 9,7 = 4,3.\n- Kontrolle bei 3,5 mL: BH⁺ = 3,5 und B = 13,5 (in Volumeneinheiten), pH = 9,7 + lg(13,5/3,5) = 10,3. Das stimmt. Bei 15,3 mL ergibt sich 9,7 − 0,95 = 8,75 ≈ 8,8. Das stimmt ebenfalls.\n\n*Urteile:*\n- Die Firma hat nicht bekommen, was sie bestellt hat. Bestellt war pK_B = 5,2, geliefert wurde 4,3. Der Unterschied von 0,9 liegt weit außerhalb der Unsicherheit von ±0,1. Die gelieferte Base ist stärker.\n- Welche Base es ist, kann ich mit der Kurve nicht sagen. Der pK_B-Wert ist nur eine Stoffeigenschaft und passt eventuell zu mehreren Basen. Ohne Vergleichstabelle und ohne Einwaage oder Molmasse lässt sich die Base nicht eindeutig bestimmen. Ich kann nur sagen, dass es nicht die bestellte ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Aus dem Kosmetikregal“ mit **20 von 20 Punkten** bestanden. Nach meiner Bewertung ist sie damit gemeistert, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A1 Kurvenverlauf und Teilchen | 4/4 | Du hast Teilprotolyse, Puffer, den basischen Äquivalenzpunkt bei 13,0 mL und den Laugenüberschuss mit den jeweils pH-bestimmenden Teilchen erklärt. Die Gleichung A⁻ + H₂O ⇌ HA + OH⁻ war dabei. |\n| A2 pK_S-Wert | 4/4 | Du hast den Halbäquivalenzpunkt für beide Laugenkonzentrationen richtig bestimmt (6,5 mL und 9,75 mL). Mit der Säurekonstante hast du pK_S ≈ 3,85 begründet und nur Mandelsäure ausgeschlossen. Die Kontrolle an zwei weiteren Punkten war ein starker Zusatz. |\n| A3 Welche Säure? | 4/4 | Du bist über n = 1,56 mmol und M = 76 g/mol auf Glycolsäure gekommen. Die nötige Annahme (nur eine einzige Säure, die den gesamten Verbrauch erklärt) hast du genannt. |\n| B Indikator | 4/4 | Du hast Jonas richtig korrigiert. Bromphenolblau schlägt langsam und zu früh um, deshalb fällt die berechnete Konzentration zu klein aus. Thymolphthalein liegt im steilen Sprung bei 13,0 bis 13,2 mL. |\n| C Haargel | 4/4 | Du hast bei 8,5 mL pOH = 14,0 − 9,7 = 4,3 abgelesen und nicht pH 9,7 als pK_B übernommen. Die Firma hat nicht das Bestellte bekommen, und welche Base es ist, bleibt offen. |\n\n**Zur Musterlösung:** Dein Ergebnis stimmt in allen Punkten mit ihr überein, auch in Zahlen wie 9,75 mL, 76 g/mol und pK_B = 4,3. Deine Abschätzung bei Bromphenolblau war sogar konkreter als die Musterlösung. Dort steht nur, dass der Endpunkt zu früh erreicht wird. Du hast gerechnet, dass er bei etwa 11 mL liegt und die Konzentration rund 15 % zu klein ausfällt.\n\nAktuell ist kein weiteres Lernziel zur Auswahl veröffentlicht. Den weiteren Verlauf deines Curriculums kannst du auf skillpilot.com im Cockpit ansehen. Möchtest du noch Fragen zur Prüfung oder zu einer Teilaufgabe besprechen, oder machen wir hier Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a80e7422-c580-5f29-9107-faebfae9317b"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a80e7422-c580-5f29-9107-faebfae9317b",
+      "expectedStateVersion": 14,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a80e7422-c580-5f29-9107-faebfae9317b",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 34.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat mir viel gebracht. Eine offene Frage habe ich noch: Bei Bromphenolblau habe ich die 15 % mit dem Verhältnis 5,6 : 1 abgeschätzt. Ist es in Ordnung, dass ich den Farbumschlag dafür bei pH 4,6 festgelegt habe, obwohl man das Ende des Wechsels eigentlich nicht scharf sieht?\n\nDanach würde ich heute gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Ja, das ist in Ordnung, wenn du die Annahme dazusagst. Dein Wert ist als **bestmöglicher Fall** zu lesen.\n\n- **Warum pH 4,6 passt:** Der Hersteller gibt „ab 4,6 blau“ an. Das ist der späteste Punkt, an dem man noch in den Farbwechsel hineinschaut. Wer erst bei reinem Blau aufhört, hat die Säure also höchstens zu 85 % umgesetzt. Mit pK_S ≈ 3,85 ergibt sich lg(c(A⁻)/c(HA)) = 4,6 − 3,85 = 0,75. Das Verhältnis ist also etwa 5,6 : 1, und der Anteil an A⁻ beträgt 5,6/6,6 ≈ 85 %. Das sind etwa 11 mL statt 13 mL.\n- **Warum der Wert eher eine Untergrenze für den Fehler ist:** Weil das Ende des Wechsels nicht scharf zu sehen ist, wird man in der Praxis oft schon bei Grün aufhören. Dann ist der Fehler größer als 15 %.\n- **Wie unsicher die Zahl ist:** Die Angabe ±0,1 für den pH-Wert und der Streubereich von pK_S verschieben das Verhältnis ein wenig. Bei pH 4,5 bis 4,7 liegt der Anteil bei etwa 82 bis 88 %. Der Fehler liegt also grob bei 12 bis 18 %. Mehr als „etwa 15 %“ würde ich nicht behaupten.\n\nDas reicht für die Aussage, die du gebraucht hast: Der Indikator hört zu früh auf, und die berechnete Konzentration fällt zu klein aus. Jetzt schaue ich nach dem nächsten Thema.",
+    "Dein aktueller Lernbereich ist abgeschlossen. Im aktuellen Fokus ist kein weiteres Lernziel mehr offen, deshalb kann ich nicht automatisch ein nächstes Thema starten. Der Fokus „Titrationskurven lesen“ ist komplett: Alle 3 Ziele sind gemeistert, die Prüfung eingeschlossen.\n\nIch kann den Fokus auf einen größeren Lernbereich erweitern. Zur Auswahl stehen:\n\n1. **pH-Werte berechnen und halten**, also der Bereich, in dem du gerade warst. Laut Curriculum gehören noch drei Prüfungen dazu: „Ein Wasserfleck im Protokoll“, „Hartes Wasser im Labor“ und „Nachts in der Molkerei“.\n2. **Halbjahr Q3**, das nächstgrößere Halbjahr mit 73 Zielen.\n3. **Sekundarstufe II**, der gesamte Leistungskurs mit 736 Zielen.\n4. **Chemie** insgesamt, also die gemeinsame Wurzel des Fachs.\n\nIch würde mit Nr. 1 anfangen, weil es thematisch direkt an Puffer, Titration und pH-Berechnung anschließt. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „pH-Werte berechnen und halten“, so wie du es empfiehlst. Das schließt direkt an Puffer, Titration und pH-Berechnung an, und ich möchte heute gern damit weiterlernen.",
+   "coach": [
+    "Der Fokus „pH-Werte berechnen und halten“ ist gesetzt. In diesem Bereich sind schon 3 von 11 Zielen gemeistert. Es gibt drei Einstiegsmöglichkeiten:\n\n1. **pH-Werte starker und schwacher einprotoniger Säuren berechnen.** Du unterscheidest Säurestärke und Konzentration, wählst das Modell der vollständigen oder unvollständigen Protolyse, leitest Näherungen aus dem Massenwirkungsgesetz her und prüfst, ob sie zulässig sind.\n2. **pH-Werte starker und schwacher einprotoniger Basen berechnen.** Das ist dasselbe für Basen, mit pOH und dem temperaturabhängigen Ionenprodukt des Wassers.\n3. **Säure-Base-Puffer erklären, auswählen und bewerten.** Du erklärst die Pufferwirkung, vergleichst pK_S-Werte mit dem gewünschten pH-Wert und prüfst Aussagen über Puffer quellenkritisch.\n\nIch empfehle **Nr. 1**. Die Rechenwege für schwache Säuren brauchst du bei den Basen und bei den Puffern wieder, und du hast sie in der Halbtitration schon von der anderen Seite gesehen. Welches Ziel möchtest du bearbeiten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:09c8c4d6-9ac4-5f1c-be18-543885c1b42c"
+      ],
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "acdfc7d7-6d6b-5a1f-837c-79449c29a305"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „pH-Werte starker und schwacher einprotoniger Säuren berechnen“, so wie du es empfiehlst. Die Rechenwege für schwache Säuren brauche ich bei den Basen und den Puffern wieder, und ich möchte heute gern damit weiterlernen.",
+   "coach": [
+    "Dein aktives Lernziel: pH-Werte starker und schwacher einprotoniger Säuren berechnen\n\nDafür brauchst du „pK-Werte nutzen“, das du schon beherrschst. Der Kern in drei Schritten:\n\n**1. Stark oder schwach?** Bei einer starken Säure gibt fast jedes Molekül sein Proton ab, also gilt c(H₃O⁺) = c₀. Bei einer schwachen Säure reagiert nur ein Teil. Entstehen x Oxonium-Ionen, entstehen auch x Anionen, und es bleiben c₀ − x Säuremoleküle übrig:\n\nK_S = x² / (c₀ − x)\n\n**2. Näherung.** Ist x viel kleiner als c₀, darf man im Nenner c₀ schreiben. Dann gilt x ≈ √(K_S · c₀) und pH = −lg x. Prüfe danach immer den Anteil x/c₀. Bis etwa 5 % ist die Näherung brauchbar. Darüber löst man die quadratische Gleichung x² + K_S·x − K_S·c₀ = 0 vollständig.\n\n**3. Verdünnen.** Bei Salzsäure steigt der pH-Wert bei hundertfacher Verdünnung um 2. Bei Essigsäure steigt er nur um etwa 1. Beim Verdünnen reagiert nämlich ein größerer Anteil der schwachen Säure. Die Säurestärke (K_S) ändert sich dabei nicht.\n\n**Deine Aufgabe: „Benzoesäure in Preiselbeeren“**\n\nPreiselbeeren enthalten von Natur aus Benzoesäure, C₆H₅–COOH. Das ist eine schwache Säure mit pK_S = 4,20. Vor allem die ungeladenen Moleküle können das Wachstum von Schimmelpilzen bremsen. Die Benzoat-Ionen, C₆H₅–COO⁻, gelangen schlechter in die Zellen der Pilze. Du untersuchst reine Lösungen von Benzoesäure in Wasser (25 °C).\n\na) Die erste Lösung ist mit c₀ = 0,0050 mol/L angesetzt. Berechne ihren pH-Wert. Leite den Weg aus K_S her und prüfe, ob du vereinfachen darfst.\n\nb) Nun wird sie auf das Zehnfache verdünnt. Welcher Anteil der Benzoesäure liegt vorher als Molekül vor, welcher nachher? Bleibt von den schützenden Molekülen je Liter ein Zehntel übrig, mehr oder weniger?\n\nc) Eine dritte Lösung von Benzoesäure hat den pH-Wert 3,0. Mit welchem c₀ wurde sie angesetzt? Vergleiche c₀ mit dem Wert für eine starke Säure bei gleichem pH-Wert. Nimm an, dass jedes Molekül der starken Säure ein Proton abgibt. Erkläre den Unterschied.\n\nNimm dir Zeit, und schreib deinen Rechenweg mit auf. Wenn dir bei einem Schritt etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "edcfc5f0-900d-5819-830f-3b14af2bc369"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "acdfc7d7-6d6b-5a1f-837c-79449c29a305",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2.2
+   }
+  }
+ ]
+}

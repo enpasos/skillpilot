@@ -1,0 +1,667 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "9249a49b-481f-591f-90f5-ba001518e013",
+ "label": "soap-from-fat",
+ "title": "Seife aus Fett",
+ "taskId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+ "contentSha256": "sha256:9f6363d274e4df089d664ea24ce3165daf00b82c658b73aad44a1a1a48030213",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 10 the backend offered 27cb969b-dc9a-597b-927b-b1f42f56173d with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "assessment soap-from-fat: 2 learner message(s) before the hand-in",
+  "order soap-from-fat: goals outside the block became active before its closing task: ac75b416-70d5-50f8-a913-475943d21a55",
+  "pause Seife aus Fett: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in German before render_skillpilot_goal_visualization: \"Der Tool-Name war falsch geschrieben, ich versuche es mit dem richtigen.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e0c64119bc0956be1308b2f224cc4505b6423900e9a30f977314585003fde8d1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-28f93640",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "soap-from-fat"
+  ],
+  "leftOpen": [
+   "Seife praktisch herstellen und durch Aussalzen abtrennen"
+  ],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-28f93640/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:9fc9c4287b1c24a699d787aa2d73a26719d43c06609e0ae3a7ad02d2b9953a29",
+   "sha256": "sha256:27d4a9c62edbacfdebec3d3fe2a933d86837400cdb1535ee480945e4635c7fcc",
+   "bytes": 54309,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 27,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "ac75b416-70d5-50f8-a913-475943d21a55"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 11,
+   "conversation": 1,
+   "stoppedAtGoalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 12,
+   "newLearningSession": true,
+   "resumedAtGoalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:697864b6fe4de394be2e226e2171368a4413e4d790c67e2d989e28bf7ce381a4",
+    "rubricRevision": "sha256:a051b74dd01e761724625d58f02825fe1b132cf8d8c1a0151b5a1e2cf39f3c6e",
+    "fingerprint": "sha256:9a4758c39a08bc29f56bf3c028f4bdb79fda27e3a121dd83e9dcc21154a49d97",
+    "passedAt": "2026-12-24T19:55:12.888895Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:697864b6fe4de394be2e226e2171368a4413e4d790c67e2d989e28bf7ce381a4",
+    "rubricRevision": "sha256:a051b74dd01e761724625d58f02825fe1b132cf8d8c1a0151b5a1e2cf39f3c6e",
+    "fingerprint": "sha256:9a4758c39a08bc29f56bf3c028f4bdb79fda27e3a121dd83e9dcc21154a49d97",
+    "passedAt": "2026-12-24T19:55:12.888895Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ac75b416-70d5-50f8-a913-475943d21a55",
+   "toTitle": "Seife praktisch herstellen und durch Aussalzen abtrennen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "ac75b416-70d5-50f8-a913-475943d21a55",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "ac75b416-70d5-50f8-a913-475943d21a55",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "de",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Der Tool-Name war falsch geschrieben, ich versuche es mit dem richtigen."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:51:21.683Z",
+   "endedAt": "2026-12-24T19:54:03.138Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:54:04.888Z",
+   "endedAt": "2026-12-24T19:55:21.709Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6765f741-42a6-55c5-a218-81b883b1f5ae": "Seifen herstellen",
+  "27cb969b-dc9a-597b-927b-b1f42f56173d": "Was verrät der Rührversuch?",
+  "ac75b416-70d5-50f8-a913-475943d21a55": "Seife praktisch herstellen und durch Aussalzen abtrennen"
+ },
+ "cost": {
+  "coachUsd": 0.5639,
+  "learnerUsd": 0.1422,
+  "totalUsd": 0.7061
+ },
+ "startedAt": "2026-12-24T19:51:21.683Z",
+ "finishedAt": "2026-12-24T19:55:21.709Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Der Tool-Name war falsch geschrieben, ich versuche es mit dem richtigen.",
+    "Dein aktives Lernziel: Seifen herstellen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nAuf einer Seifenbanderole steht „aus Sonnenblumenöl“. Wie wird aus flüssigem Öl feste Seife? Dahinter steckt die Verseifung. Im Fettmolekül hängen drei Fettsäurereste über drei Estergruppen an einem Glycerinrest. Natronlauge spaltet diese Estergruppen. Dabei entstehen Glycerin und die Natriumsalze der Fettsäuren, und diese Salze sind die Seife. Mit reichlich Kochsalz lässt sich die Seife anschließend aussalzen.\n\nWir arbeiten das an einer Aufgabe durch. Die Aufgabe heißt **„Zwei Proben aus dem Kessel“**:\n\nEine Seifensiederei verarbeitet Rapsöl mit Kalilauge. Die Lauge enthält Kalium-Ionen K⁺ und Hydroxid-Ionen. Im Modell verfolgst du acht Fettmoleküle. Alle ihre Fettsäurereste sind hier C₁₇H₃₃–COO–. Die Lauge liefert 28 Hydroxid-Ionen. Nur die Verseifung verbraucht sie.\n\n1. Bei der ersten Probe hat die Hälfte der Fettmoleküle genau einen Rest verloren, die andere Hälfte genau zwei.\n   - Wie viele Hydroxid-Ionen bleiben übrig?\n   - Wie viele freie Glycerinmoleküle gibt es jetzt?\n   - Begründe das am Bau der Moleküle.\n2. In der zweiten Probe sind alle Estergruppen gespalten.\n   - Welche Teilchen sind aus den Fettmolekülen entstanden, und wie viele jeweils?\n   - Welches Salz ist die Seife?\n   - Wie viele Hydroxid-Ionen bleiben jetzt?\n3. Ein zweiter Kessel lief bei niedrigerer Temperatur, sonst unter gleichen Bedingungen. Am Ende sind auch dort alle Estergruppen gespalten.\n   - Reichen die beiden Endproben aus, um zu entscheiden, ob Wärme die Reaktion beschleunigt hat?\n   - Wie könntest du das prüfen?\n\nWenn du magst, erzähl mir zuerst, was du schon über die Verseifung weißt. Wenn dir etwas unklar ist, erkläre ich es dir gern an einem Beispiel. Danach kannst du die Aufgabe in deinen eigenen Worten lösen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich weiß, dass bei der Verseifung ein Fett (Ester aus Glycerin und drei Fettsäuren) mit Lauge reagiert und dabei Glycerin und Salze der Fettsäuren entstehen, also die Seife. Wie viele Hydroxid-Ionen dabei verbraucht werden, habe ich mir noch nicht klargemacht, das möchte ich in der Aufgabe selbst herausfinden.",
+   "coach": [
+    "Deine Beschreibung stimmt. Für die Zählung brauchst du nur noch eine Regel: **Jede Spaltung einer Estergruppe verbraucht genau ein Hydroxid-Ion.** Dabei bricht die Bindung zwischen dem Sauerstoffatom am Glycerinrest und dem Carbonyl-Kohlenstoffatom. Am Glycerinrest entsteht wieder eine OH-Gruppe. Auf der anderen Seite bleibt ein Fettsäure-Ion, **R–COO⁻**.\n\nZwei Tipps für die Aufgabe:\n- Zähle zuerst, wie viele Estergruppen insgesamt gespalten wurden. Daraus ergibt sich der Verbrauch an Hydroxid-Ionen.\n- Freies Glycerin gibt es erst, wenn **alle drei** Estergruppen eines Moleküls gespalten sind.\n\nVersuch jetzt die drei Teile der Aufgabe. Schreib mir deine Zahlen und deine Begründungen am Bau der Moleküle auf. Auch den Teil mit den beiden Kesseln beantwortest du bitte selbst, mit deiner Idee für eine Messung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: erste Probe**\n\nAcht Fettmoleküle, davon 4 mit genau einem verlorenen Rest und 4 mit genau zwei verlorenen Resten.\n- Gespaltene Estergruppen: 4·1 + 4·2 = 4 + 8 = 12\n- Pro Spaltung wird ein OH⁻ verbraucht, also 12 OH⁻ weg. Übrig: 28 − 12 = **16 Hydroxid-Ionen**.\n- Freies Glycerin: **0 Moleküle**. Begründung: Im Fettmolekül hängen drei Reste über drei Estergruppen am Glycerinrest. Bei den Molekülen mit einem oder zwei verlorenen Resten hängen noch zwei bzw. ein Rest am Glycerinrest. Das Glycerin ist also noch nicht frei. Dafür müssten alle drei Estergruppen gespalten sein.\n\nKontrolle: Es sind 12 Fettsäure-Ionen entstanden, genauso viele wie verbrauchte OH⁻. Das passt.\n\n**Teil 2: zweite Probe**\n\nAlle Estergruppen gespalten: 8 · 3 = 24 Spaltungen.\n- Entstanden sind **8 Glycerinmoleküle** und **24 Fettsäure-Ionen C₁₇H₃₃–COO⁻** (Ölsäure-Anionen).\n- Die Seife ist das Kaliumsalz: **Kaliumoleat, C₁₇H₃₃–COO⁻ K⁺**. Die 24 K⁺ der Lauge sind die Gegenionen. Es entstehen also 24 Seifenteilchen. Weil Kalilauge benutzt wurde, ist es eine Kaliseife, also eine Schmierseife.\n- Verbrauch: 24 OH⁻. Übrig: 28 − 24 = **4 Hydroxid-Ionen**.\n\nKontrolle: 24 + 4 = 28. Das passt.\n\n**Teil 3: zwei Kessel**\n\n- Nein, die beiden Endproben reichen nicht aus. Wenn in beiden Kesseln am Ende alle Estergruppen gespalten sind, sind die Endzustände gleich: 8 Glycerin, 24 Fettsäure-Ionen, 4 OH⁻. Die Endproben sagen nur etwas darüber, wo die Reaktion endet, nicht darüber, wie schnell sie dorthin kommt. Eine Beschleunigung durch Wärme betrifft die Geschwindigkeit, also die Zeit bis zum Ziel.\n- Prüfung: Ich würde in beiden Kesseln während der Reaktion in gleichen Zeitabständen Proben nehmen, zum Beispiel alle 10 Minuten. Dann messe ich, wie viel OH⁻ noch da ist, etwa durch Titration mit einer Säure wie Salzsäure, oder ich verfolge den pH-Wert. Ich trage die OH⁻-Konzentration gegen die Zeit auf. Wenn sie im wärmeren Kessel schneller sinkt, hat Wärme die Reaktion beschleunigt. Wichtig ist, dass alles andere gleich bleibt: gleiche Mengen Öl und Lauge, gleiches Rühren, gleiche Konzentrationen.\n\nDas ist meine vollständige Lösung. Passt die Begründung in Teil 3 so?",
+   "coach": [
+    "Deine Lösung ist richtig, und deine Begründung in Teil 3 passt. Nach meiner Einschätzung hast du das Lernziel „Seifen herstellen“ gemeistert, und das ist gespeichert.\n\n**Das hast du gezeigt:**\n- **Teil 1:** Du hast 4·1 + 4·2 = 12 Spaltungen gezählt und daraus 28 − 12 = 16 übrige OH⁻ berechnet. Du hast richtig begründet, dass noch kein freies Glycerin vorliegt. Dafür müssen alle drei Estergruppen eines Moleküls gespalten sein.\n- **Teil 2:** Du hast 8 Glycerinmoleküle und 24 Fettsäure-Ionen gezählt. Die Seife hast du als Kaliumoleat erkannt, also als Kaliseife. Die 4 übrigen OH⁻ hast du über den Verbrauch von 24 hergeleitet.\n- **Teil 3:** Du hast gesehen, dass gleiche Endzustände nichts über die Geschwindigkeit sagen. Dein Messplan ist sauber: gleiche Zeitabstände, Titration oder pH-Wert, OH⁻ gegen die Zeit aufgetragen, alle anderen Bedingungen gleich.\n\nAls Nächstes folgt die praktische Prüfung **„Seife praktisch herstellen und durch Aussalzen abtrennen“**. Sie findet nur im betreuten Fachraum statt. Dort stellst du selbst Seife her und trennst sie durch Aussalzen ab. Du führst ein eigenes Protokoll und wertest es fachlich aus.\n\nMöchtest du damit weitermachen, oder bleibst du noch bei Fragen zur Verseifung?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac75b416-70d5-50f8-a913-475943d21a55",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac75b416-70d5-50f8-a913-475943d21a55",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Was verrät der Rührversuch?“. Das schließt direkt an die Verseifung an. Bitte zeig mir die ganze Aufgabe, dann sehen wir, ob sich alles im Chat bearbeiten lässt.",
+   "coach": [
+    "Dein aktives Lernziel: Was verrät der Rührversuch?\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alle Teile einmal ab. Vorher gibt es keine Hinweise und keine Rückmeldung. Insgesamt sind **20 Punkte** möglich. Teil C ist ein kleiner Versuch, den du selbst mit Kernseife, Wasser und Kochsalz durchführst. Alles andere kannst du im Chat schreiben.\n\n---\n\nEine Klasse will wissen, ob Rühren die Verseifung beschleunigt. Bei der Versuchstemperatur ist das Fett flüssig. Ohne Rühren schwimmt es anfangs als Schicht auf der Natronlauge. Beim Rühren zerfällt die Schicht in viele kleine Tropfen. Zusammen haben sie eine größere Oberfläche als die Schicht.\n\n**A · Der Vergleich im Fachraum**\n\nDie Verseifung mit Natronlauge gehört unter fachkundige Aufsicht in den Fachraum. Ihre eigene Durchführung bleibt hier offen. Bewertet werden deine Planung, deine begründete Vorhersage und das Aussalzen gekaufter Kernseife in Teil C. Das Labor kann zu einem gewählten Zeitpunkt messen, wie viele Hydroxid-Ionen noch übrig sind. Nur die Spaltung der Estergruppen verbraucht hier solche Ionen.\n\nWie würdest du mit zwei beheizbaren Gefäßen prüfen, ob Rühren die Verseifung beschleunigt? Plane einen fairen Vergleich mit dieser Messung. Begründe mit dem Kontakt der Stoffe, welchen Unterschied du erwartest. Wie schützt man sich vor der heißen Lauge?\n\nIm Modell trägt jedes Fettmolekül am selben Glycerinrest zweimal C₁₃H₂₇–COO– und einmal C₁₅H₃₁–COO–.\n- Welche Produkte erwartest du bei vollständiger Verseifung mit Natronlauge?\n- Leite aus den Bindungen am Glycerinrest ab, wie viele Hydroxid-Ionen ein Fettmolekül verbraucht und wie viele Teilchen jeder Art entstehen.\n- Gib die Formeln mit den Ionenladungen an.\n- Welche Produkte sind die Seifen, und wie viele positive Ionen gehören dazu?\n\nHier sind erfundene Beispieldaten für eine Zwischenprobe aus dem gerührten Gefäß. Alle Zahlen beziehen sich auf denselben Ausschnitt im Teilchenmodell. Zu Beginn waren darin 32 Fettmoleküle und 106 Hydroxid-Ionen. Jetzt sind noch 29 Hydroxid-Ionen übrig. Von 19 Fettmolekülen sind schon alle Fettsäurereste abgespalten. Kein Fettmolekül ist mehr ganz unverändert.\n- Von wie vielen der ursprünglichen Moleküle ist genau ein Rest abgespalten, von wie vielen sind es genau zwei? Zeig deinen Weg.\n- Wie viele Estergruppen sind insgesamt noch intakt?\n\n**B · Die feuchten Flocken**\n\nNach vollständiger Verseifung mit überschüssiger Natronlauge hat eine andere Gruppe die Seife ausgesalzen und abfiltriert. Im erfundenen Protokoll liest du den Eintrag: „Die Seife hat sich als Flocken abgetrennt. Also hat das Kochsalz die übrige Lauge unschädlich gemacht. Wir können das Nachwaschen weglassen.“\n\nWas stimmt daran? Prüfe den Schluss anhand der Flüssigkeit, die an den Flocken haftet. Womit würdest du nachwaschen und warum?\n\n**C · Was bleibt im Filter?**\n\nHier arbeitest du selbst, nur mit gekaufter Kernseife, Wasser und Kochsalz. Prüfe, ob sich beim Abkühlen mit Salz mehr Flocken abtrennen lassen als ohne Salz. Nimm reine, fein geraspelte Kernseife und handwarmes, möglichst mineralarmes Wasser. Vermeide Spritzer in die Augen.\n\nRühre in zwei gleichen Gläsern jeweils 1 g Seife in 100 mL Wasser ein. Rühre einige Minuten, bis die Seife möglichst gleichmäßig verteilt ist. Die Flüssigkeit darf trüb sein. Rühre in ein Glas nach und nach 30 g feines Kochsalz ein, bis du keine Salzkörner mehr siehst. Rühre im anderen mit einem zweiten Löffel ebenso lange. Lass beide nebeneinander abkühlen. Gieße jede Mischung durch einen eigenen Kaffeefilter. Vergleiche die Filter nach gleicher Abtropfzeit. Die Flüssigkeiten und aufgelöste Seifenreste dürfen mit viel Wasser in den Ausguss. Wirf die Filter mit festen Resten in den Restmüll.\n\nReiche dein eigenes Rohprotokoll ein. Notiere beim Arbeiten die tatsächlichen Mengen, die Abtropfzeit und für jedes Glas, was du vor der Salzzugabe, nach dem Abkühlen und im Filter siehst. Vermerke auch Abweichungen und mögliche Störungen wie sichtbare Seifenraspel oder einen verstopften Filter.\n- Was kannst du aus deinem Vergleich über die Wirkung des Salzes schließen?\n- Begründe, ob dabei neue Seife entstanden ist.\n\nWenn der Unterschied unklar bleibt, nutze für die Auswertung diese Beispieldaten. Beide Mischungen waren anfangs gleichmäßig trüb. Mit Salz schwammen helle Flocken oben und blieben als dicke Schicht im Filter. Ohne Salz blieb nur ein dünner Belag. Trenne diese Daten von deinen Beobachtungen. Sie ersetzen dein Protokoll nicht.\n\n---\n\nZur Frage, ob sich alles im Chat bearbeiten lässt: Teil A und B sind reine Denk- und Rechenaufgaben. Teil C braucht einen kleinen Versuch mit haushaltsüblichem Material. Dein Rohprotokoll schreibst du in den Chat. Wenn du fertig bist, schick mir alle Teile zusammen. Falls du nur einen Teil abgibst, frage ich nach, ob noch etwas folgt. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+      "expectedStateVersion": 9,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac75b416-70d5-50f8-a913-475943d21a55"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die gute Arbeit heute. Das Lernziel „Seifen herstellen“ ist gespeichert. Die Prüfung „Was verrät der Rührversuch?“ ist noch nicht begonnen, und bei der praktischen Prüfung im Fachraum hat sich nichts geändert.\n\nWenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis dahin: schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Was verrät der Rührversuch?\n\nDas ist eine Prüfung, so ähnlich wie eine Klausur. Du bekommst die ganze Aufgabe auf einmal und bearbeitest sie allein. Du gibst alles zusammen ab. Vorher prüfe, bestätige oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst insgesamt **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nEine Klasse will wissen, ob Rühren die Verseifung beschleunigt. Bei der Versuchstemperatur ist das Fett flüssig. Ohne Rühren schwimmt es anfangs als Schicht auf der Natronlauge. Beim Rühren zerfällt die Schicht in viele kleine Tropfen. Zusammen haben sie eine größere Oberfläche als die Schicht.\n\n**A · Der Vergleich im Fachraum.** Die Verseifung mit Natronlauge gehört unter fachkundige Aufsicht in den Fachraum. Ihre eigene Durchführung bleibt hier offen. Bewertet werden deine Planung, deine begründete Vorhersage und das Aussalzen gekaufter Kernseife in Teil C. Das Labor kann zu einem gewählten Zeitpunkt messen, wie viele Hydroxid-Ionen noch übrig sind. Nur die Spaltung der Estergruppen verbraucht hier solche Ionen.\n\n1. Wie würdest du mit zwei beheizbaren Gefäßen prüfen, ob Rühren die Verseifung beschleunigt? Plane einen fairen Vergleich mit dieser Messung. Begründe mit dem Kontakt der Stoffe, welchen Unterschied du erwartest. Wie schützt man sich vor der heißen Lauge?\n2. Im Modell trägt jedes Fettmolekül am selben Glycerinrest zweimal \\(\\mathrm{C_{13}H_{27}{-}COO{-}}\\) und einmal \\(\\mathrm{C_{15}H_{31}{-}COO{-}}\\). Welche Produkte erwartest du bei vollständiger Verseifung mit Natronlauge? Leite aus den Bindungen am Glycerinrest ab, wie viele Hydroxid-Ionen ein Fettmolekül verbraucht und wie viele Teilchen jeder Art entstehen. Gib die Formeln mit den Ionenladungen an. Welche Produkte sind die Seifen und wie viele positive Ionen gehören dazu?\n3. Hier sind erfundene Beispieldaten für eine Zwischenprobe aus dem gerührten Gefäß. Alle Zahlen beziehen sich auf denselben Ausschnitt im Teilchenmodell. Zu Beginn waren darin 32 Fettmoleküle und 106 Hydroxid-Ionen. Jetzt sind noch 29 Hydroxid-Ionen übrig. Von 19 Fettmolekülen sind schon alle Fettsäurereste abgespalten. Kein Fettmolekül ist mehr ganz unverändert. Von wie vielen der ursprünglichen Moleküle ist genau ein Rest abgespalten, von wie vielen sind es genau zwei? Zeig deinen Weg. Wie viele Estergruppen sind insgesamt noch intakt?\n\n**B · Die feuchten Flocken.** Nach vollständiger Verseifung mit überschüssiger Natronlauge hat eine andere Gruppe die Seife ausgesalzen und abfiltriert. Im erfundenen Protokoll liest du den Eintrag: „Die Seife hat sich als Flocken abgetrennt. Also hat das Kochsalz die übrige Lauge unschädlich gemacht. Wir können das Nachwaschen weglassen.“ Was stimmt daran? Prüfe den Schluss anhand der Flüssigkeit, die an den Flocken haftet. Womit würdest du nachwaschen und warum?\n\n**C · Was bleibt im Filter?** Hier arbeitest du selbst, nur mit gekaufter Kernseife, Wasser und Kochsalz. Prüfe, ob sich beim Abkühlen mit Salz mehr Flocken abtrennen lassen als ohne Salz. Nimm reine, fein geraspelte Kernseife und handwarmes, möglichst mineralarmes Wasser. Vermeide Spritzer in die Augen.\n\n- Rühre in zwei gleichen Gläsern jeweils \\(1\\,\\mathrm{g}\\) Seife in \\(100\\,\\mathrm{mL}\\) Wasser ein. Rühre einige Minuten, bis die Seife möglichst gleichmäßig verteilt ist. Die Flüssigkeit darf trüb sein.\n- Rühre in ein Glas nach und nach \\(30\\,\\mathrm{g}\\) feines Kochsalz ein, bis du keine Salzkörner mehr siehst. Rühre im anderen mit einem zweiten Löffel ebenso lange.\n- Lass beide nebeneinander abkühlen. Gieße jede Mischung durch einen eigenen Kaffeefilter. Vergleiche die Filter nach gleicher Abtropfzeit.\n- Die Flüssigkeiten und aufgelöste Seifenreste dürfen mit viel Wasser in den Ausguss. Wirf die Filter mit festen Resten in den Restmüll.\n\nReiche dein eigenes Rohprotokoll ein. Notiere beim Arbeiten die tatsächlichen Mengen, die Abtropfzeit und für jedes Glas, was du vor der Salzzugabe, nach dem Abkühlen und im Filter siehst. Vermerke auch Abweichungen und mögliche Störungen wie sichtbare Seifenraspel oder einen verstopften Filter. Was kannst du aus deinem Vergleich über die Wirkung des Salzes schließen? Begründe, ob dabei neue Seife entstanden ist.\n\nWenn der Unterschied unklar bleibt, nutze für die Auswertung diese Beispieldaten. Beide Mischungen waren anfangs gleichmäßig trüb. Mit Salz schwammen helle Flocken oben und blieben als dicke Schicht im Filter. Ohne Salz blieb nur ein dünner Belag. Trenne diese Daten von deinen Beobachtungen. Sie ersetzen dein Protokoll nicht.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ac75b416-70d5-50f8-a913-475943d21a55"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A · Vergleich im Fachraum**\n\n**A1 Planung.** Ich nehme zwei gleiche beheizbare Gefäße im Wasserbad auf dieselbe Temperatur, die über dem Schmelzpunkt des Fetts liegt (z. B. 70 °C). In beide kommen gleich viel Fett und gleich viel Natronlauge derselben Konzentration. Der einzige Unterschied ist das Rühren:\n- Gefäß 1 wird mit konstanter Drehzahl gerührt, z. B. mit Magnetrührer.\n- Gefäß 2 wird nicht gerührt.\n\nZu gleichen Zeitpunkten (z. B. nach 5, 10, 20 und 30 min) nehme ich gleich große Proben und lasse im Labor die übrigen Hydroxid-Ionen messen. Die Proben kühle ich vorher ab, damit die Reaktion nicht weiterläuft. Ich wiederhole den Versuch zur Sicherheit.\n\nMeine Vorhersage: Im gerührten Gefäß sinkt die Zahl der OH⁻-Ionen schneller. Fett und Lauge mischen sich nicht. Die Reaktion läuft nur an der Grenzfläche ab. Beim Rühren entstehen viele Tropfen mit größerer Gesamtoberfläche. Dadurch treffen pro Zeit mehr OH⁻-Ionen auf Estergruppen. Ohne Rühren bleibt die Grenzfläche klein, und die Reaktion verläuft langsamer. Am Ende sollte bei beiden alles verseift sein, nur dauert es ohne Rühren länger.\n\nSchutz: Schutzbrille, Handschuhe, Kittel, geschlossene Schuhe und lange Haare zusammenbinden. Erhitzt wird im Wasserbad und ohne offene Flamme, die Gefäße stehen standsicher. Spritzer auf die Haut spüle ich sofort mit viel Wasser ab, bei Augenkontakt nutze ich die Augendusche. Die Aufsicht informiere ich sofort.\n\n**A2 Produkte.** Das Fettmolekül hat drei Esterbindungen am Glycerinrest. Jede wird von einem OH⁻ gespalten, also verbraucht ein Fettmolekül 3 OH⁻. Pro Fettmolekül entstehen:\n- 1 Glycerin, C₃H₅(OH)₃\n- 2 C₁₃H₂₇–COO⁻\n- 1 C₁₅H₃₁–COO⁻\n\nDie Seifen sind die Carboxylat-Ionen mit ihren Natrium-Ionen: 2 C₁₃H₂₇–COO⁻Na⁺ und 1 C₁₅H₃₁–COO⁻Na⁺. Dazu gehören 3 Na⁺. Glycerin ist keine Seife.\n\n**A3 Rechnung.**\n- Verbrauchte OH⁻: 106 − 29 = 77. Jede Spaltung verbraucht ein OH⁻, also gab es 77 Spaltungen.\n- 19 Moleküle sind vollständig gespalten: 19 · 3 = 57 Spaltungen.\n- Übrig bleiben 77 − 57 = 20 Spaltungen auf 32 − 19 = 13 Moleküle. Kein Molekül ist unverändert, also hat jedes dieser 13 entweder 1 oder 2 Spaltungen.\n- Mit x = Moleküle mit einer Spaltung und y = Moleküle mit zwei Spaltungen gilt: x + y = 13 und x + 2y = 20. Daraus folgt y = 7 und x = 6.\n- Probe: 6 + 14 = 20 ✓.\n\nVon 6 Molekülen ist genau ein Rest abgespalten, von 7 sind es genau zwei.\n\nIntakte Estergruppen: 32 · 3 = 96 insgesamt, minus 77 gespaltene = **19**. Kontrolle: 6 · 2 + 7 · 1 = 19 ✓.\n\n**B · Feuchte Flocken**\n\nRichtig ist, dass die Seife als Flocken ausgesalzen wurde. Durch die vielen Na⁺-Ionen im Kochsalz löst sich die Seife schlechter und fällt aus. Falsch ist der Schluss, dass das Kochsalz die Lauge unschädlich gemacht hat. NaCl ist neutral und reagiert nicht mit OH⁻. Die Lauge ist weiterhin vorhanden.\n\nAn den Flocken haftet die Restflüssigkeit. Das ist salzige, stark alkalische Lösung mit Natronlauge, Glycerin und NaCl. Ohne Nachwaschen bleibt die Lauge also in der Seife, das Nachwaschen darf nicht entfallen. Ich würde mit kalter, gesättigter Kochsalzlösung nachwaschen. Sie spült die Lauge ab, löst aber kaum Seife. Reines Wasser würde zu viel Seife wieder auflösen. Am Ende prüfe ich mit Indikator, ob das Waschwasser noch alkalisch ist.\n\n**C · Rohprotokoll (zu Hause durchgeführt)**\n\nGlas A war mit Salz, Glas B ohne Salz.\n\n*Mengen:*\n- Je 1,0 g geraspelte Kernseife (Küchenwaage, Ungenauigkeit etwa ±0,1 g) in 100 mL handwarmem Wasser (ca. 35 °C, abgekochtes Leitungswasser, abgekühlt).\n- Gerührt wurde 5 min.\n- In Glas A habe ich 30 g Kochsalz nach und nach eingerührt. Es waren am Ende noch 3–4 Körner am Boden zu sehen.\n- Glas B habe ich 5 min mit dem zweiten Löffel gerührt.\n\n*Vor der Salzzugabe:* Beide Gläser waren gleichmäßig trüb. In beiden schwammen einige kleine Raspelstückchen, die sich nicht ganz gelöst hatten (Störung).\n\n*Nach dem Abkühlen (ca. 40 min):*\n- A: Helle, weiße Flocken schwammen oben, die Flüssigkeit darunter war deutlich klarer.\n- B: Es blieb leicht trüb, nur wenige feine Flöckchen waren zu sehen.\n\n*Im Filter (Abtropfzeit je 5 min):*\n- A: Es blieb ein dicker, weißer, feuchter Belag. Der Filter lief gegen Ende langsamer, vermutlich leicht verstopft. Ein paar Salzkörner lagen auch dabei.\n- B: Es blieb nur ein dünner, hauchdünner Belag, und die Flüssigkeit lief schneller durch.\n\n*Abweichungen und Störungen:*\n- Die Seifenraspel waren nicht ganz gelöst.\n- Die Salzkörner in A stören das Bild.\n- Ich konnte die Filter nicht wiegen, der Vergleich ist nur visuell.\n- Ich habe nur einen Durchgang gemacht.\n\n*Entsorgung:* Die Flüssigkeiten kamen mit viel Wasser in den Ausguss, die Filter in den Restmüll.\n\n*Auswertung (nur meine eigenen Beobachtungen):* Mit Salz haben sich deutlich mehr Flocken abgetrennt als ohne. Das Salz senkt also die Löslichkeit der Seife, sie wird ausgesalzen. Neue Seife ist dabei nicht entstanden. Es waren keine Fettmoleküle und keine Lauge mehr im Ansatz, und es fand keine Esterspaltung statt. Die 1 g Seife war von Anfang an da, nur lag sie vorher teils gelöst oder fein verteilt vor und wurde durch das Salz als Feststoff abtrennbar. Wegen der Störungen und des nur einen Durchgangs ist der Schluss mit Vorsicht zu ziehen, passt aber zur Theorie.\n\n*Beispieldaten:* Sie zeigen dasselbe (dicke Schicht mit Salz, dünner Belag ohne Salz). Ich habe sie nur zum Vergleich genutzt und nicht als Ersatz für mein Protokoll.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden.** Ich habe das Lernziel „Was verrät der Rührversuch?“ als gemeistert gespeichert.\n\n**Bewertung nach Teilaufgaben**\n\n- **A1, Planung (4/4):** Dein Vergleich ist fair. Du hältst Temperatur, Mengen und Konzentration gleich, und nur das Rühren unterscheidet die Ansätze. Du misst zu mehreren frühen Zeitpunkten die übrigen OH⁻-Ionen und sagst begründet voraus, dass das Rühren die Grenzfläche vergrößert. Der Spritzschutz ist vollständig.\n- **A2, Produkte (4/4):** Du hast richtig hergeleitet, dass 3 OH⁻ pro Fettmolekül verbraucht werden. Es entstehen 1 Glycerin, 2 C₁₃H₂₇COO⁻ und 1 C₁₅H₃₁COO⁻, dazu 3 Na⁺. Die Seifen sind die Natriumsalze, und Glycerin ist keine Seife.\n- **A3, Rückwärtsfrage (4/4):** Du bekommst 77 Spaltungen, 57 davon an den 19 vollständig gespaltenen Molekülen. Das Gleichungssystem liefert 6 Moleküle mit einem und 7 mit zwei abgespaltenen Resten. Es sind noch 19 Estergruppen intakt, und deine Probe stimmt.\n- **B, feuchte Flocken (4/4):** Du hast erkannt, dass NaCl die Lauge nicht neutralisiert und dass an den Flocken alkalische Restlösung haftet. Du wäschst mit kalter, gesättigter NaCl-Lösung nach, weil dabei kaum Seife verloren geht.\n- **C, eigenes Protokoll (4/4):** Du hast die tatsächlichen Mengen, die Abtropfzeit und die Beobachtungen für jedes Glas notiert. Auch die Störungen stehen drin, etwa die Raspel, die Salzkörner und der einzelne Durchgang. Du schließt vorsichtig und erklärst richtig, dass keine neue Seife entstanden ist. Die Seife war schon vorhanden und wurde nur abtrennbar.\n\n**Vergleich mit der Musterlösung:** Deine Antworten decken sich fachlich mit ihr. Ein Zusatz aus der Musterlösung: Bei A lohnt es sich, ausdrücklich frühzeitig zu messen. Wartet man bis zur vollständigen Verseifung, kann der Unterschied zwischen den Gefäßen schon verschwunden sein. Du hast mehrere frühe Zeitpunkte geplant, das passt also.\n\nAls Nächstes steht die praktische Prüfung „Seife praktisch herstellen und durch Aussalzen abtrennen“ an. Sie findet im betreuten Fachraum statt, du brauchst dafür also Lehrkraft und Fachraum. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur eben bewerteten Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27cb969b-dc9a-597b-927b-b1f42f56173d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac75b416-70d5-50f8-a913-475943d21a55",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac75b416-70d5-50f8-a913-475943d21a55",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 36
+   }
+  }
+ ]
+}

@@ -1,0 +1,892 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2ad86ac4-fda4-54ea-862f-0571bd28b302",
+ "label": "solar-power-for-the-winter",
+ "title": "Sonnenstrom für den Winter",
+ "taskId": "63399c42-9474-568f-97b0-264cd1ed5baa",
+ "contentSha256": "sha256:3bf49f80f9d2964d15d2a041aefb5317c81feee1445c22ad8733edccedd499a1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 1: working note in English before set_skillpilot_mastery: \"All criteria are met: chemical storage with a backward calculation, physical storage with the 300 kWh saving, and the justified choice. I'm saving mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:618c1f4f9b6655de60acb4147cf5160b4b6bcebd3f005648a2820eb1752423cf"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-78be4a51",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "solar-power-for-the-winter"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w2-solar-power-for-the-winter/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:461d972a9f42ab69045e50fa774b2da4e834f23da1b30e2f6477cbcef4f86f71",
+   "sha256": "sha256:eeac7026dea646981f8fa34065a71cd525e98b69f4867d145f179903c375ee4a",
+   "bytes": 49095,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 36,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "93b914d4-747d-5b22-90ff-ac6320514b44",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "93b914d4-747d-5b22-90ff-ac6320514b44",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7dc80ee2-64e3-50c1-8aaa-0fef0ed0919d",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "63399c42-9474-568f-97b0-264cd1ed5baa",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ac5f696467635ef6247426369d52a696b2f1499281a8236d4c46c623a26ac81d",
+    "rubricRevision": "sha256:d87b403429ab096df888e334429377d53536960d48132ce72f20d5e9881cbb8e",
+    "fingerprint": "sha256:d973f6a2b36a77806a01e6160a9977ea15350f7a029e0e85b3726542e07b977c",
+    "passedAt": "2026-12-24T19:47:38.675938Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.981,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:ac5f696467635ef6247426369d52a696b2f1499281a8236d4c46c623a26ac81d",
+    "rubricRevision": "sha256:d87b403429ab096df888e334429377d53536960d48132ce72f20d5e9881cbb8e",
+    "fingerprint": "sha256:d973f6a2b36a77806a01e6160a9977ea15350f7a029e0e85b3726542e07b977c",
+    "passedAt": "2026-12-24T19:47:38.675938Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+   "toTitle": "Freiwillige und erzwungene Redoxreaktionen vergleichen",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "93b914d4-747d-5b22-90ff-ac6320514b44",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "7dc80ee2-64e3-50c1-8aaa-0fef0ed0919d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "63399c42-9474-568f-97b0-264cd1ed5baa",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria are met: chemical storage with a backward calculation, physical storage with the 300 kWh saving, and the justified choice. I'm saving mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:45:08.819Z",
+   "endedAt": "2026-12-24T19:45:41.149Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:45:41.960Z",
+   "endedAt": "2026-12-24T19:48:24.740Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "93b914d4-747d-5b22-90ff-ac6320514b44": "Wasserstoff als Energieträger beurteilen",
+  "1051c091-a044-5a09-8946-60a4b5e5d185": "Photosynthese als Redoxprinzip beschreiben",
+  "7dc80ee2-64e3-50c1-8aaa-0fef0ed0919d": "Künstliche Photosynthese und Wasserstoffspeicherung bewerten",
+  "63399c42-9474-568f-97b0-264cd1ed5baa": "Frost im Botanischen Garten",
+  "efa24b77-0f98-5835-9d82-3e539ab20253": "Freiwillige und erzwungene Redoxreaktionen vergleichen",
+  "ecce0306-13dc-5563-a097-afe69805a8d6": "Brennstoffzellen bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.792,
+  "learnerUsd": 0.2977,
+  "totalUsd": 1.0897
+ },
+ "startedAt": "2026-12-24T19:45:08.819Z",
+ "finishedAt": "2026-12-24T19:48:24.740Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wasserstoff als Energieträger beurteilen\n\nDu kennst Elektrolyse und Brennstoffzelle schon. Heute geht es um die Frage, wie gut sich Wasserstoff eignet, um Sonnen- und Windstrom zu speichern.\n\n**Kurz zur Idee:** Überschüssiger Strom spaltet Wasser durch Elektrolyse. Den Wasserstoff speicherst du. Später macht eine Brennstoffzelle wieder Strom daraus. Es gibt zwei Arten der Speicherung:\n- **Physikalisch:** Der Stoff bleibt H₂ und wird nur verdichtet oder verflüssigt.\n- **Chemisch:** Der Wasserstoff steckt in einer neuen Verbindung, zum Beispiel Ammoniak.\n\nBei jedem Schritt geht Energie verloren. Du multiplizierst die Wirkungsgrade der Schritte. In der Berghütte kommen so von 1 000 kWh nur etwa 32 % als Strom zurück.\n\n**Aufgabe: Windstrom für die Hafenbeleuchtung**\n\nBei kräftigem Wind liefern die Windräder am Hafen mehr Strom, als das Netz aufnehmen kann. In einer windstillen Woche sollen die Lampen am Kai 432 kWh Strom aus einer Brennstoffzelle bekommen. Der Wirkungsgrad der Brennstoffzelle ist 50 %, der der Elektrolyse 60 %. Alle Werte sind Beispiele.\n\n1. Im ersten Plan reagiert der Wasserstoff mit einem Öl. Mit Wärme lässt er sich wieder abspalten. Nach Abzug des Aufwands für den Speicher sind noch 80 % der Energie des Wasserstoffs nutzbar.\n   Wie speichert das Öl den Wasserstoff? Wie viel Windstrom muss dafür zur Verfügung stehen? Rechne vom Strom für die Lampen aus zurück.\n2. Der Hafen könnte stattdessen einen Hohlraum in einem Salzstock mitnutzen. Dort lagert der Wasserstoff als Gas unter Druck. Nach dem Speichern sind 96 % nutzbar.\n   Wie unterscheidet sich diese Speicherung von der im Öl? Wie viel Windstrom spart sie?\n3. Für die ganze Woche kann der Hafen nur den Überschuss eines einzigen windigen Tages speichern. Das sind 1 620 kWh. Fehlenden Strom für die Elektrolyse müsste ein Kohlekraftwerk liefern.\n   Welchen Plan würdest du mit Blick auf den Ausstoß von Kohlenstoffdioxid beim Betrieb wählen? Begründe.\n\nWenn du magst, fang mit deiner ersten Idee an. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93b914d4-747d-5b22-90ff-ac6320514b44",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1051c091-a044-5a09-8946-60a4b5e5d185"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "93b914d4-747d-5b22-90ff-ac6320514b44",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93b914d4-747d-5b22-90ff-ac6320514b44",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Ideen und Rechnungen:\n\n**1.** Das Öl speichert den Wasserstoff chemisch: H₂ reagiert mit dem Öl zu einer neuen Verbindung. Mit Wärme wird er wieder abgespalten.\nRückwärts gerechnet:\n- Strom für die Lampen: 432 kWh\n- Wasserstoffenergie nach der Speicherung: 432 kWh : 0,50 = 864 kWh\n- Wasserstoffenergie vor der Speicherung: 864 kWh : 0,80 = 1 080 kWh\n- Windstrom für die Elektrolyse: 1 080 kWh : 0,60 = 1 800 kWh\n\nProbe: 1 800 · 0,60 · 0,80 · 0,50 = 432 kWh ✓\n\nEs braucht also 1 800 kWh Windstrom.\n\n**2.** Im Salzstock bleibt der Stoff H₂. Er wird nur als Gas unter Druck gelagert, das ist also physikalische Speicherung. Es entsteht keine neue Verbindung.\nRechnung:\n- Nach der Brennstoffzelle: 864 kWh Wasserstoffenergie werden benötigt (wie oben).\n- Vor der Speicherung: 864 kWh : 0,96 = 900 kWh\n- Windstrom: 900 kWh : 0,60 = 1 500 kWh\n\nProbe: 1 500 · 0,60 · 0,96 · 0,50 = 432 kWh ✓\n\nDie Speicherung im Salzstock spart 1 800 − 1 500 = 300 kWh Windstrom.\n\n**3.** Ich würde den Salzstock wählen.\n- Der Überschuss von 1 620 kWh reicht für den Salzstock (1 500 kWh). Es bleiben sogar 120 kWh übrig. Es muss also kein Kohlestrom zugekauft werden. Beim Betrieb entsteht dann kein zusätzliches CO₂.\n- Beim Öl-Plan fehlen 1 800 − 1 620 = 180 kWh. Diese würde das Kohlekraftwerk liefern und dabei CO₂ ausstoßen.",
+   "coach": [
+    "All criteria are met: chemical storage with a backward calculation, physical storage with the 300 kWh saving, and the justified choice. I'm saving mastery.",
+    "Das war sauber gelöst, [name]. Ich schätze das Lernziel „Wasserstoff als Energieträger beurteilen“ als gemeistert ein, und das ist gespeichert.\n\n- **Öl-Speicher:** Du hast ihn als chemische Speicherung eingeordnet. Die Rückrechnung stimmt: 432 → 864 → 1 080 → 1 800 kWh. Die Probe hast du auch gemacht.\n- **Salzstock:** Du hast ihn als physikalische Speicherung erkannt, weil H₂ nur unter Druck gelagert wird. Die 1 500 kWh und die Ersparnis von 300 kWh stimmen.\n- **Entscheidung:** Du hast den Salzstock gewählt und mit den Zahlen begründet. 1 620 kWh Überschuss reichen für 1 500 kWh. Beim Öl-Plan fehlen 180 kWh, die ein Kohlekraftwerk mit CO₂-Ausstoß liefern müsste.\n\nAls Nächstes steht „Photosynthese als Redoxprinzip beschreiben“ an. Dort verfolgst du Elektronen und Oxidationszahlen, um zu klären, woher der Sauerstoff stammt. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Wasserstoff fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "93b914d4-747d-5b22-90ff-ac6320514b44",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "93b914d4-747d-5b22-90ff-ac6320514b44",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, [name]. Dein Fortschritt ist gespeichert. Beim nächsten Mal machst du mit der Photosynthese weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Photosynthese als Redoxprinzip beschreiben\n\nIm Herbst beißt du in einen süßen Apfel. Den Zucker hat der Baum mithilfe von Sonnenlicht aufgebaut, und seine Blätter haben dabei Sauerstoff abgegeben. Woher stammen die Sauerstoffatome in diesem Gas? Aus dem Kohlenstoffdioxid, aus dem Wasser oder aus beidem?\n\nUm das zu klären, verfolgen wir die Elektronen. Du kennst schon, wie man Oxidationszahlen bestimmt und Redoxgleichungen aus Teilgleichungen aufstellt. Das wenden wir jetzt auf die Photosynthese an.\n\n**Wasser wird oxidiert.** Im Licht werden Elektronen angeregt. Als Ersatz liefert die Spaltung von Wasser neue Elektronen:\n\n\\[\n\\mathrm{2\\,H_2O\\rightarrow O_2+4\\,H^++4\\,e^-}\n\\]\n\nDie Oxidationszahl des Sauerstoffs steigt von −II auf 0. Das Gas entsteht also schon hier.\n\n**Kohlenstoffdioxid wird reduziert.** Die Elektronen gelangen über Zwischenstufen zum CO₂. Als Zuckerbaustein rechnen wir mit CH₂O:\n\n\\[\n\\mathrm{CO_2+4\\,H^++4\\,e^-\\rightarrow CH_2O+H_2O}\n\\]\n\nDie Oxidationszahl des Kohlenstoffs sinkt von +IV auf im Mittel 0, das sind vier Elektronen pro C-Atom.\n\n**Gesamtbilanz.** Beide Gleichungen sechsmal genommen und addiert, ergeben sich nach dem Kürzen von Elektronen und H⁺:\n\n\\[\n\\mathrm{6\\,CO_2+6\\,H_2O\\rightarrow C_6H_{12}O_6+6\\,O_2}\n\\]\n\nDie Gesamtgleichung zeigt nur die Mengen. Erst die Teilreaktionen zeigen, dass der Sauerstoff aus dem Wasser stammt.\n\n**Deine Aufgabe: Gasblasen an einer Wasserpflanze**\n\nEine Wasserpflanze im Aquarium gibt im Licht Sauerstoff ab. Stell dir vor, nur die Sauerstoffatome im Wasser tragen am Anfang eine Markierung. Im Modell wechseln die Atome vor der Reaktion nicht zwischen Wasser und CO₂.\n\n1. Findest du die Markierung im frisch gebildeten Sauerstoffgas? Begründe mit der Teilgleichung und den Oxidationszahlen, was im Licht mit dem Wasser geschieht.\n2. Verfolge die Elektronen, die beim Bilden von **neun** O₂-Molekülen frei werden. Für wie viele CO₂-Moleküle reichen sie beim Zuckeraufbau? Begründe mit der Änderung der mittleren Oxidationszahl des Kohlenstoffs.\n3. Im zweiten Fall stehen für dieselbe Elektronenzahl nur **fünf** CO₂-Moleküle bereit. Kann die Pflanze alle diese Elektronen für den Zuckeraufbau aus diesen Molekülen nutzen? Belege deine Antwort mit Zahlen.\n\nSchreib deine Antworten einfach hier in den Chat. Wenn du bei einem Schritt unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Markierung im Sauerstoff?**\nJa. Teilgleichung: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. Der Sauerstoff im O₂ stammt aus dem Wasser, weil die markierten O-Atome aus H₂O direkt zu O₂ werden. Die Oxidationszahl von O steigt von −II (in H₂O) auf 0 (in O₂). Das Wasser wird also oxidiert und gibt Elektronen ab. Die Markierung finde ich im frisch gebildeten Sauerstoffgas wieder.\n\n**2. Neun O₂-Moleküle**\nPro O₂ werden 4 e⁻ frei: 9 · 4 = 36 e⁻.\nPro CO₂ zu CH₂O braucht man 4 e⁻, weil die mittlere Oxidationszahl von C von +IV auf 0 sinkt (Änderung um 4).\nRechnung: 36 e⁻ : 4 e⁻ pro CO₂ = 9 CO₂.\nDie Elektronen reichen also für 9 CO₂-Moleküle.\nKontrolle: 9 CO₂ + 9 H₂O → 9 CH₂O + 9 O₂, das passt.\n\n**3. Nur fünf CO₂-Moleküle**\nVerfügbar sind 36 e⁻. Fünf CO₂ können höchstens 5 · 4 = 20 e⁻ aufnehmen, wenn C von +IV auf 0 reduziert wird.\nNein, die Pflanze kann nicht alle Elektronen für den Zuckeraufbau aus diesen Molekülen nutzen. Es bleiben 36 − 20 = 16 e⁻ übrig. Mit diesen 16 e⁻ könnte man noch 4 weitere CO₂ reduzieren, aber die sind nicht da. Die Elektronen werden dann nicht für den Zuckeraufbau genutzt (sie bleiben in Zwischenträgern gespeichert oder es entsteht kein weiterer Zucker).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war sauber gelöst, und ich habe das Lernziel „Photosynthese als Redoxprinzip beschreiben“ als gemeistert gespeichert.\n\n- **Teil 1:** Du hast die Markierung im O₂ richtig aus der Teilgleichung abgeleitet. Die Oxidationszahl von Sauerstoff steigt von −II auf 0, das Wasser wird oxidiert und gibt die Elektronen ab.\n- **Teil 2:** 9 · 4 = 36 Elektronen. Weil die mittlere Oxidationszahl von Kohlenstoff um 4 sinkt, brauchst du pro CO₂ vier Elektronen. Die 36 Elektronen reichen damit für 9 CO₂.\n- **Teil 3:** Fünf CO₂ nehmen höchstens 20 Elektronen auf, also bleiben 16 übrig. Das passt zu den 4 CO₂, die fehlen.\n\nAls Nächstes steht das Ziel „Künstliche Photosynthese und Wasserstoffspeicherung bewerten“ an. Dort überträgst du das Redoxprinzip auf die Frage, wie sich aus Licht gespeicherter Wasserstoff gewinnen lässt. Du vergleichst dabei Kosten, Rohstoffbedarf und nutzbare Energie.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zur Photosynthese klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1051c091-a044-5a09-8946-60a4b5e5d185",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7dc80ee2-64e3-50c1-8aaa-0fef0ed0919d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7dc80ee2-64e3-50c1-8aaa-0fef0ed0919d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Künstliche Photosynthese und Wasserstoffspeicherung bewerten\n\nÜber den Fahrradständern der Schule ist Platz für ein Sonnendach, auf dem Wasserstoff entstehen soll. Braucht man dafür unbedingt Solarzellen?\n\n**Zwei Wege zur Wasserspaltung**\n- **Elektrochemisch:** Solarzellen liefern Strom, und die Elektrolyse spaltet damit das Wasser. An einer Elektrode entsteht H₂, an der anderen O₂.\n- **Photokatalytisch (künstliche Photosynthese):** Eine Platte im Wasser trägt einen Halbleiter. Licht hebt dort Elektronen auf eine höhere Energiestufe. Diese Elektronen reduzieren H⁺ zu H₂. Wo Elektronen fehlen, gibt Wasser welche ab, und es entsteht O₂. Das Licht treibt die Elektronenübertragung also direkt an, wie im Blatt. Statt Zucker entsteht hier Wasserstoff.\n\n**Wirkungsgrade verketten**\nMan multipliziert die Wirkungsgrade der Stufen. Bei 20 % Solarzelle und 65 % Elektrolyse ergibt das 0,20 · 0,65 = 13 %. Eine photokatalytische Versuchsanlage von 2021 erreichte höchstens 0,76 %. Das ist keine Obergrenze für alle Platten. „Die Platte spart einen Umweg, also liefert sie mehr Wasserstoff“ stimmt also nicht automatisch.\n\n**Mehr als nur die Energie**\n- **Rohstoffe:** Saure Elektrolyse nutzt oft Platin und Iridium. Alkalische Elektrolyse kann auch Nickel verwenden. Platten brauchen ebenfalls Material, und bei jedem Austausch zählt es erneut.\n- **Speicherung:** Ein Drucktank kostet Energie zum Verdichten. Ein chemischer Speicher braucht Wärme zum Freisetzen. Steht ohnehin ungenutzte Wärme in passender Temperatur bereit, kann sich die Wahl ändern.\n\n**Deine Aufgabe: Wie viele Platten braucht die Insel?**\n\nAuf einer Insel soll eine Versuchsanlage Wasserstoff für eine Fähre liefern. Die Angebote sind erfunden. Alle Platten sind gleich groß, und auf jede fallen im Sommer 4 000 kWh Lichtenergie.\n\n- **S:** Eine Solarplatte wandelt 18 % der Lichtenergie in Strom um, die Elektrolyse erreicht 70 %. Der Wasserstoff wird durch Kühlen flüssig. Nach Abzug des Speicheraufwands sind 70 % der Energie im Wasserstoff nutzbar.\n- **L:** Ein beleuchteter Halbleiter spaltet Wasser. Im Wasserstoff kommen 0,5 % der Lichtenergie an. Der Wasserstoff reagiert mit Magnesium zu Magnesiumhydrid. Ein heißer Ofen in einer Werkstatt liefert die Wärme, um ihn wieder freizusetzen. Nach Abzug des Speicheraufwands sind 84 % nutzbar.\n\n1. Bei welchem Weg treibt Licht die Wasserspaltung ähnlich an wie im Blatt? Vergleiche, wie die Energie bei S und L zur Wasserspaltung gelangt und wie der Wasserstoff jeweils gespeichert wird.\n2. Wie viel Energie steckt bei jedem Weg nach dem Speichern je Platte im nutzbaren Wasserstoff? Wie viele Platten von L ersetzen eine von S?\n3. Für einen Sommer kostet S mit einer Platte 3 900 EUR, L je Platte 210 EUR, jeweils mit Speicher. Für die Katalysatoren braucht S je Platte 84 mg eines seltenen Metalls, L je Platte 3 mg desselben Metalls. Der Abbau hinterlässt belasteten Boden. Platz ist genug da. Welchen Weg empfiehlst du für dieselbe nutzbare Energie? Wäge Kosten und Rohstoffbedarf ab.\n\nSchreib deine Antworten einfach hier in den Chat. Wenn du irgendwo unsicher bist, erkläre ich dir den Schritt gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7dc80ee2-64e3-50c1-8aaa-0fef0ed0919d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7dc80ee2-64e3-50c1-8aaa-0fef0ed0919d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welcher Weg ähnelt dem Blatt?**\nL. Dort treibt das Licht die Wasserspaltung direkt am Halbleiter an: Licht hebt Elektronen auf eine höhere Energiestufe, sie reduzieren H⁺ zu H₂, und Wasser gibt Elektronen ab, sodass O₂ entsteht. Das ist wie im Blatt.\nBei S gelangt die Energie erst als Strom aus der Solarzelle zur Elektrolyse, das Licht wirkt nur indirekt. Der Wasserstoff wird bei S durch Kühlen verflüssigt, also physikalisch gespeichert. Bei L wird er chemisch als Magnesiumhydrid gebunden, und zum Freisetzen braucht man Wärme, die hier aus dem ohnehin heißen Werkstattofen kommt.\n\n**2. Energie je Platte**\nS: 4 000 kWh · 0,18 · 0,70 = 504 kWh im Wasserstoff, davon 70 % nutzbar: 504 · 0,70 = 352,8 kWh.\nL: 4 000 kWh · 0,005 = 20 kWh im Wasserstoff, davon 84 % nutzbar: 20 · 0,84 = 16,8 kWh.\nVerhältnis: 352,8 : 16,8 = 21.\nKontrolle: 16,8 · 21 = 352,8. Es ersetzen also 21 Platten von L eine von S.\n\n**3. Empfehlung**\nFür dieselbe nutzbare Energie:\n- Kosten: S 1 Platte = 3 900 EUR. L 21 Platten = 21 · 210 = 4 410 EUR. S ist etwas billiger (510 EUR Unterschied).\n- Seltenes Metall: S 84 mg. L 21 · 3 mg = 63 mg. L braucht also weniger, 21 mg weniger (25 % weniger).\nAbwägung: Der Kostenunterschied ist mit rund 13 % mehr bei L klein, der Rohstoffbedarf bei L aber um ein Viertel niedriger. Weil der Abbau den Boden belastet und Platz genug da ist, empfehle ich L. Dabei gilt: L ist nur sinnvoll, solange die Abwärme des Ofens wirklich bereitsteht, sonst fällt der Vorteil beim Speichern weg. Die Angaben sind erfunden, in der Praxis würde ich die Wirkungsgrade und die Haltbarkeit der Platten noch prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch dieses Lernziel, „Künstliche Photosynthese und Wasserstoffspeicherung bewerten“, ist gemeistert und gespeichert.\n\n- **Teil 1:** Du hast L als den Weg erkannt, der dem Blatt ähnelt, weil das Licht dort direkt die Elektronenübertragung antreibt. Bei S läuft die Energie als Strom über die Elektrolyse. Die Speicherarten hast du richtig zugeordnet: S speichert physikalisch (flüssig durch Kühlen), L chemisch (Magnesiumhydrid mit Werkstattwärme).\n- **Teil 2:** Die nutzbare Energie je Platte stimmt: 352,8 kWh bei S und 16,8 kWh bei L. Daraus folgen 21 Platten von L für eine von S.\n- **Teil 3:** Du hast Kosten (3 900 EUR gegen 4 410 EUR) und Metallbedarf (84 mg gegen 63 mg) sauber gegeneinander abgewogen. Dabei hast du die Bedingung genannt, dass die Abwärme des Ofens verfügbar sein muss.\n\nAls Nächstes folgt die Prüfung „Frost im Botanischen Garten“. Das ist eine Klausuraufgabe, die du allein bearbeitest und einmal vollständig abgibst. Ich zeige dir die ganze Aufgabe auf einmal und gebe vor der Abgabe keine Hinweise.\n\nIst das für dich in Ordnung, oder möchtest du vorher noch Fragen zu den Themen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7dc80ee2-64e3-50c1-8aaa-0fef0ed0919d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7dc80ee2-64e3-50c1-8aaa-0fef0ed0919d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "63399c42-9474-568f-97b0-264cd1ed5baa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63399c42-9474-568f-97b0-264cd1ed5baa",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Frost im Botanischen Garten\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vor der Abgabe prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Alle Angaben sind erfunden.\n\n---\n\nIn einem Botanischen Garten müssen bei Frost Pumpen laufen. Sie verteilen warmes Wasser im Gewächshaus. Für die Pumpen fehlen im Winter noch 663 kWh Strom. Der Garten plant einen Versuch.\n\n**A · Die Pumpen im Winter.** Im Sommer liefert das Dach 3 100 kWh Solarstrom. Davon braucht der Garten 600 kWh sofort. Der Rest würde ungenutzt bleiben. Mit diesem Strom soll eine Elektrolyse Wasser spalten. Ihr Wirkungsgrad beträgt 68 %, der der Brennstoffzelle im Winter 52 %. Dazwischen liegt der Speicher. Sein Wirkungsgrad berücksichtigt den gesamten Energieaufwand für das Einlagern, Lagern und Entnehmen.\n\nWelchen Wirkungsgrad muss der Speicher mindestens erreichen? Rechne vom fehlenden Winterstrom zurück. Welche Rolle spielt der Wasserstoff in dieser Energiebilanz? Begründe auch, warum du einen Teil des Solarstroms von vornherein aus der Rechnung nimmst. Welcher Anteil des Stroms für die Elektrolyse kommt bei diesem Mindestwirkungsgrad als Strom für die Pumpen zurück? Beurteile damit, wie gut sich Wasserstoff hier als nachhaltiger Speicher eignet.\n\nZwei Speicher passen in den Keller und fassen jeweils den ganzen Vorrat. In K steht der Wasserstoff unter Druck und wird stark gekühlt. Der Behälter enthält Aktivkohle. Diese Kohle hat winzige Hohlräume. An deren Wänden haften Wasserstoffmoleküle. Die Moleküle bleiben dabei ganz. Bei M reagiert der Wasserstoff mit einem festen Werkstoff aus Eisen und Titan. Beim Erwärmen gibt die neue Verbindung wieder Wasserstoff ab.\n\n| Speicher | Wirkungsgrad | Kosten pro Jahr |\n| --- | --- | --- |\n| K | 78 % | 940 EUR |\n| M | 86 % | 1 180 EUR |\n\nDen übrigen Winterstrom kann der Garten nach dem Betrieb der Pumpen an anderer Stelle nutzen. Damit ersetzt er Strom aus einem Gaskraftwerk, das Kohlenstoffdioxid ausstößt. Wie viel Strom wäre das bei jedem Speicher, wenn der Garten den ganzen Sommerüberschuss nutzt? Welchen Speicher empfiehlst du für den Wasserstoff aus der Elektrolyse? Vergleiche dazu die physikalische und die chemische Speicherung anhand der Vorgänge im Keller. Wäge die jährlichen Kosten gegen den Nutzen für den Klimaschutz im Betrieb ab.\n\nFür einen Neubau vergleicht der Garten zwei Anlagen zur Wasserstoffgewinnung. Bei E versorgen Solarzellen ein getrenntes Gerät zur Elektrolyse mit Strom. Bei P spalten photokatalytische Platten Wasser. Beide Anlagen laufen gleich viele Jahre und liefern jeden Sommer gleich viel reinen Wasserstoff.\n\nEin Dach soll nur die Stelle beschatten, an der das Wasser gespalten wird. Bei welcher Anlage könnte diese Stelle sogar ganz im Dunkeln liegen? Begründe mit dem Weg der Energie bei E und P. Erkläre dabei, worin die künstliche Photosynthese bei P der Photosynthese im Blatt ähnelt. Wie entsteht an der Platte der Wasserstoff?\n\n**B · Die Zuckerrübe.** Auf einem Schild im Garten steht dieser erfundene Text: „Für ein Molekül Rübenzucker, C₁₂H₂₂O₁₁, verbraucht die Pflanze bei der Photosynthese insgesamt elf Wassermoleküle. Dabei gibt sie zwölf Sauerstoffmoleküle ab. Elf Wassermoleküle liefern dafür zu wenige Sauerstoffatome. Ein Teil des Gases muss also aus Kohlenstoffdioxid stammen.\"\n\nPrüfe die Zahlen und den Schluss. Zeige mit zwei ausgeglichenen Teilgleichungen für ein Molekül Rübenzucker, woher der abgegebene Sauerstoff kommt und was mit den Elektronen geschieht. Erkläre dabei, wofür die Pflanze Licht braucht. Gib auch an, wie viele Wassermoleküle du beim Addieren kürzt.\n\n**C · Die Angebote für den Neubau.** Für E und P stehen bereits gepflasterte Flächen zur Verfügung. Die Kosten umfassen jeweils die ganze Laufzeit, auch den Austausch der Katalysatorschichten. Für jede neue Schicht muss dasselbe seltene Metall frisch abgebaut werden. Je mehr davon abgebaut wird, desto stärker werden die Gewässer belastet. Aus gebrauchten Schichten gewinnt der Garten nichts davon zurück.\n\n| Angebot | genutzte Fläche | Kosten insgesamt | Metall je vollständiger Schicht | Schichten über die ganze Laufzeit, erste mitgezählt |\n| --- | --- | --- | --- | --- |\n| E, Solarzellen und Elektrolyse | 34 m² | 28 000 EUR | 15 g | zwei |\n| P, photokatalytische Platten | 720 m² | 23 000 EUR | 7 g | acht |\n\nWelches Angebot würdest du für den gleichen Wasserstoffvorrat annehmen? Wäge die Gesamtkosten gegen die Folgen des Metallabbaus für die Gewässer ab. Berechne dazu den Metallbedarf für alle Katalysatorschichten über die ganze Laufzeit. Welche Rolle spielt die Fläche für deine Wahl?\n\n---\n\nSchreib deine Antworten in den Chat und sag am Ende, dass dies deine vollständige Abgabe ist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "63399c42-9474-568f-97b0-264cd1ed5baa",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Pumpen im Winter**\n\n*Mindestwirkungsgrad des Speichers, rückwärts gerechnet:*\n- Fehlender Winterstrom: 663 kWh. Dafür muss die Brennstoffzelle 663 : 0,52 = 1 275 kWh Wasserstoffenergie liefern.\n- Strom für die Elektrolyse: 3 100 − 600 = 2 500 kWh. Die 600 kWh braucht der Garten sofort, sie gehen ohne Umweg direkt in die Nutzung und stehen nicht für die Speicherkette zur Verfügung. Nur der Überschuss würde sonst ungenutzt bleiben, deshalb zählt nur er.\n- Wasserstoffenergie aus der Elektrolyse: 2 500 · 0,68 = 1 700 kWh.\n- Mindestwirkungsgrad des Speichers: 1 275 : 1 700 = 0,75, also **75 %**.\n- Kontrolle: 2 500 · 0,68 · 0,75 · 0,52 = 663 kWh ✓.\n\n*Rolle des Wasserstoffs:* Er ist nur der Energieträger zwischen Sommer und Winter und keine Energiequelle. Die Energie stammt aus dem Solarstrom, der Wasserstoff trägt sie in den Winter.\n\n*Rückgewinn:* 663 : 2 500 = **26,5 %** des Elektrolysestroms kommen als Pumpenstrom zurück. Fast drei Viertel gehen als Verluste verloren. Als Speicher ist Wasserstoff hier nachhaltig nutzbar, weil sonst ungenutzter Sommerüberschuss gespeichert wird und der Wasserstoff aus Wasser und Sonnenstrom entsteht. Er ist aber verlustreich und sollte nur für solchen Überschuss dienen.\n\n*Speicher K und M (Strom nach der Brennstoffzelle):*\n- K: 1 700 · 0,78 = 1 326 kWh, mal 0,52 = 689,5 kWh. Nach den 663 kWh für die Pumpen bleiben **26,5 kWh** übrig.\n- M: 1 700 · 0,86 = 1 462 kWh, mal 0,52 = 760,2 kWh. Nach den Pumpen bleiben **97,2 kWh** übrig.\n- M liefert 70,7 kWh mehr und kostet 240 EUR im Jahr mehr, das sind etwa 3,40 EUR je zusätzlicher kWh.\n\n*Vergleich der Vorgänge im Keller:*\n- K ist physikalisch. Die H₂-Moleküle bleiben ganz und haften nur an der Aktivkohle. Das Verdichten und Kühlen kostet Energie, die im Wirkungsgrad steckt.\n- M ist chemisch. H₂ reagiert mit der Eisen-Titan-Legierung zu einem Hydrid, die H-Atome sitzen im Metallgitter. Zum Freisetzen braucht man Wärme.\n\n*Empfehlung:* K. Es liegt mit 78 % über dem Mindestwert von 75 % und deckt die Pumpen. M spart zwar mehr Gaskraftwerksstrom und damit mehr CO₂, aber für etwa 3,40 EUR je kWh ist das ein teurer Klimaschutz. Wenn die Reserve bei K zu knapp ist (nur 26,5 kWh Spielraum), wäre M die Alternative.\n\n*E gegen P:* Bei **E** kann die Elektrolyse im Dunkeln liegen. Das Licht wirkt nur in den Solarzellen, die Energie kommt als Strom über Kabel zur Elektrolyse. Bei P muss das Licht direkt auf die Platte fallen, weil der Halbleiter dort die Wasserspaltung antreibt.\n\n*Ähnlichkeit mit dem Blatt:* Licht regt Elektronen an (im Blatt im Chlorophyll, bei P im Halbleiter). Wasser wird oxidiert: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. Der Wasserstoff entsteht durch Reduktion: 2 H⁺ + 2 e⁻ → H₂. Im Blatt gehen die Elektronen dagegen an CO₂, und es entsteht Zucker.\n\n**B · Die Zuckerrübe**\n\n*Gesamtgleichung:* 12 CO₂ + 11 H₂O → C₁₂H₂₂O₁₁ + 12 O₂. Die Zahlen auf dem Schild stimmen: 11 H₂O und 12 O₂. Kontrolle der O-Atome: links 24 + 11 = 35, rechts 11 + 24 = 35 ✓.\n\n*Der Schluss ist falsch:* In den Teilgleichungen werden 24 Wassermoleküle gespalten, und 11 davon werden zurückgebildet.\n\n- Oxidation: 24 H₂O → 12 O₂ + 48 H⁺ + 48 e⁻\n- Reduktion: 12 CO₂ + 48 H⁺ + 48 e⁻ → C₁₂H₂₂O₁₁ + 13 H₂O\n\n*Kontrolle der Reduktion:*\n- O: links 24, rechts 11 + 13 = 24 ✓\n- H: links 48, rechts 22 + 26 = 48 ✓\n- Ladung ✓\n- Oxidationszahl von C: von +IV auf 0 (denn 12x + 22 − 22 = 0), das sind 12 · 4 = 48 e⁻ ✓\n\nBeim Addieren kürze ich **13 Wassermoleküle**. Es bleiben 24 − 13 = 11 H₂O übrig. Der gesamte abgegebene Sauerstoff (24 O-Atome) stammt aus dem Wasser, nicht aus CO₂. Die 48 Elektronen wandern vom Wasser zum Kohlenstoff.\n\n*Wofür Licht:* Die Elektronenübertragung vom Wasser zum CO₂ läuft nicht von selbst ab. Das Licht liefert die Energie, um Elektronen anzuregen. Die Energie bleibt im Zucker gespeichert.\n\n**C · Die Angebote**\n\n- Metallbedarf E: 15 g · 2 = **30 g**\n- Metallbedarf P: 7 g · 8 = **56 g**\n- Kosten: E 28 000 EUR, P 23 000 EUR, also ist P 5 000 EUR billiger.\n- P braucht 26 g mehr Metall, 56 statt 30 g. Das sind etwa 87 % mehr, E spart also etwa 46 % des Metalls. Die 5 000 EUR Ersparnis bei P entsprechen etwa 190 EUR je zusätzlichem Gramm Metall.\n\n*Fläche:* Beide Flächen sind schon gepflastert. Der Platz kostet also nichts extra und versiegelt nichts Neues. Die 720 m² sprechen deshalb nicht gegen P, sie sind aber auch kein Vorteil für P. Die Fläche ist für meine Wahl nicht entscheidend.\n\n*Entscheidung:* Ich nehme **E**. Der Aufpreis von 5 000 EUR (etwa 22 %) ist überschaubar, und E halbiert fast den Metallabbau, der die Gewässer belastet. Wenn das Budget sehr knapp wäre, wäre P wegen der Kosten vertretbar. Die Folgen des Abbaus wiegen für mich aber schwerer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Frost im Botanischen Garten“ mit **20 von 20 Punkten** bestanden. Ich habe sie als gemeistert gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A, Rückwärtsrechnung | 4 von 4 | Du kommst richtig auf mindestens 75 % Speicherwirkungsgrad: 663 : 0,52 = 1 275 kWh, 2 500 · 0,68 = 1 700 kWh und 1 275 : 1 700 = 0,75. Du hast die 600 kWh sinnvoll begründet herausgenommen und Wasserstoff als Energieträger eingeordnet, nicht als Quelle. Dazu kommen die rund 27 % Rückgewinn (26,5 %) und die Einordnung, dass der Überschuss sonst ungenutzt bliebe. |\n| A, Speicher K und M | 4 von 4 | Die Speicherarten sind richtig zugeordnet, K physikalisch und M chemisch. Die ersetzten Strommengen stimmen mit 26,5 kWh und 97,2 kWh. Deine Empfehlung für K begründest du mit den Kosten (rund 3,40 EUR je zusätzlicher kWh bei M). |\n| A, E gegen P | 4 von 4 | Du sagst richtig, dass bei E die Elektrolyse im Dunkeln liegen darf, weil nur die Solarzellen Licht brauchen. Bei P regt das Licht direkt den Halbleiter an, und H⁺ nimmt Elektronen auf. |\n| B, Zuckerrübe | 4 von 4 | Beide Teilgleichungen sind ausgeglichen (24 H₂O → 12 O₂ + 48 H⁺ + 48 e⁻ und 12 CO₂ + 48 H⁺ + 48 e⁻ → C₁₂H₂₂O₁₁ + 13 H₂O). Du kürzt 13 Wassermoleküle und widerlegst den Schluss auf dem Schild. |\n| C, Neubau | 4 von 4 | Du hast den Metallbedarf über alle Schichten gerechnet (30 g gegen 56 g) und die Kosten abgewogen. Du hast auch erkannt, dass die Fläche hier nicht entscheidend ist, weil beide Flächen schon gepflastert sind. |\n\nDie Musterlösung wählt bei A ebenfalls K, weil es 240 EUR im Jahr billiger ist. Bei C wählt sie E. Auch hier stimmt deine Wahl mit der Musterlösung überein.\n\nDamit sind alle vier Ziele dieses Abschnitts gemeistert. Aktuell ist kein weiteres Lernziel zur Auswahl veröffentlicht. Weitere Prüfungen aus deinem Personal Curriculum sind im Moment nicht startbar. Wenn du magst, schau im Cockpit auf skillpilot.com, welche Ziele als Nächstes freigeschaltet werden.\n\nGibt es noch Fragen zur Prüfung oder zu einer der Aufgaben, die du besprechen möchtest?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "63399c42-9474-568f-97b0-264cd1ed5baa"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "63399c42-9474-568f-97b0-264cd1ed5baa",
+      "expectedStateVersion": 11,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "63399c42-9474-568f-97b0-264cd1ed5baa",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 33.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die Rückmeldung hilft mir sehr. Eine Frage habe ich noch: Bei A hatte ich die Empfehlung für K mit den Kosten begründet, obwohl M mehr Strom für das Gaskraftwerk ersetzt. Wäre die Entscheidung anders ausgefallen, wenn der Garten für M einen Aufpreis von weniger als 100 EUR im Jahr gehabt hätte?\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zur Frage:** Ja, bei weniger als 100 EUR Aufpreis im Jahr würde ich eher M empfehlen. Die Aufgabe nennt allerdings keine feste Grenze. Es bleibt eine Abwägung.\n\n- **Rechnung:** M ersetzt 70,7 kWh mehr Gaskraftwerksstrom als K (97,2 statt 26,5 kWh). Bei 100 EUR Aufpreis wären das etwa 1,41 EUR je zusätzlicher kWh, bei weniger entsprechend weniger. Bei 240 EUR Aufpreis waren es rund 3,40 EUR je kWh.\n- **Wirkung:** Der Klimaschutz im Betrieb wäre dann gut doppelt so günstig zu haben. Der Vorteil von M wiegt dann schwerer als der Kostenunterschied.\n- **Sicherheit:** M hat 97,2 kWh Reserve statt 26,5 kWh. Das ist ein Puffer, falls die Wirkungsgrade in der Praxis etwas schlechter ausfallen.\n\nMit 240 EUR Aufpreis blieb K die bessere Wahl, weil beide Speicher die Pumpen sicher versorgen. Die Entscheidung hängt hier also vom Preis je vermiedener Kilowattstunde ab. Deine Begründung über die Kosten war deshalb schlüssig. Die Aufgabe belohnt, dass die Abwägung nachvollziehbar ist.\n\n**Zum Weiterlernen:** Im Moment ist kein weiteres Lernziel zum Start freigegeben. Die Prüfung war das letzte Ziel dieses Abschnitts, und die Liste der startbaren Ziele ist leer. Einen Lernplan gibt es nicht, der mich automatisch weiterführen könnte. Ich möchte auch kein Ziel erfinden oder Voraussetzungen umgehen.\n\nIch kann dir aber den Lernfokus auf einen dieser Bereiche setzen und danach nachsehen, ob dort ein Ziel startbar ist:\n\n- Strom speichern und nutzen\n- Halbjahr Q3\n- Sekundarstufe II\n- Chemie\n\nWelchen Bereich möchtest du wählen? Alternativ kannst du auf skillpilot.com im Cockpit nachsehen, welche Ziele als Nächstes freigeschaltet werden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar. Ich möchte gern weiterlernen und wähle den zuerst genannten Bereich: Strom speichern und nutzen. Bitte schau, ob dort ein Ziel startbar ist.",
+   "coach": [
+    "Active goal set; render first.",
+    "Im Bereich „Strom speichern und nutzen“ ist ein Ziel startbar. Es ist jetzt dein aktives Lernziel.\n\nDein aktives Lernziel: Freiwillige und erzwungene Redoxreaktionen vergleichen\n\n„Mein Akku ist leer.“ Das klingt, als wäre der Akku eine Flasche, die du am Ladegerät wieder mit Strom füllst. Was kommt beim Laden wirklich hinzu?\n\n**Eine Zelle im Fachraum**\nEin U-Rohr enthält eine farblose Lösung von Zinkiodid (Zn²⁺ und I⁻). In jeden Schenkel taucht ein Grafitstab.\n\n- **Laden (erzwungen):** Die Stromquelle drückt Elektronen in den linken Stab. Dort wächst ein Zinkbelag: Zn²⁺ + 2 e⁻ → Zn. Rechts entzieht sie Elektronen, und Iod färbt die Lösung braun: 2 I⁻ → I₂ + 2 e⁻.\n- **Entladen (freiwillig):** Nach dem Abklemmen misst man rund 1,3 V. Mit einem Motor laufen die Reaktionen von selbst rückwärts. Zink gibt Elektronen ab, sie fließen durch den Motor zum Iod, und es entstehen wieder Zn²⁺ und I⁻.\n\n| | Laden | Entladen |\n| --- | --- | --- |\n| Reaktion | erzwungen | freiwillig |\n| elektrische Energie | wird aufgenommen | wird abgegeben |\n| linker Stab | Minuspol, Kathode | Minuspol, Anode |\n| rechter Stab | Pluspol, Anode | Pluspol, Kathode |\n\nDer Minuspol bleibt links, aber Anode und Kathode tauschen die Seiten. Links werden beim Laden Elektronen aufgenommen und beim Entladen abgegeben.\n\n**Was ist nach dem Laden mehr?**\nBeim Laden fließen 0,0040 mol Elektronen links hinein und rechts genauso viele heraus. Die Zelle hat also kein Elektron mehr als vorher und ist neutral. Neu sind 0,0020 mol Zink und 0,0020 mol Iod. In diesen Stoffen steckt mehr chemische Energie als vorher in den Ionen.\n\n„Leer“ heißt, dass die Reaktion unter Last nicht mehr genug Energie pro Zeit liefert. Oft ist ein nötiger Stoff weitgehend aufgebraucht. Das Laden funktioniert nur, wenn sich die Reaktion umkehren lässt. Deshalb darf man eine Einwegbatterie nie laden: Es entstehen andere Stoffe, oft Gase, und sie kann auslaufen oder platzen.\n\n**Deine Aufgabe: Der heiße Speicher im Keller**\n\nIn manchen Kellern steht ein geschlossener Stromspeicher, der innen rund 270 °C heiß ist. Im geladenen Zustand enthält er links flüssiges Natrium und rechts Nickel(II)-chlorid, NiCl₂, in einer Salzschmelze. Dazwischen steht eine Wand aus Keramik, durch die nur Natrium-Ionen passen. Beim Entladen läuft links die erste, rechts die zweite Reaktion ab:\n\nNa → Na⁺ + e⁻  und  NiCl₂ + 2 e⁻ → Ni + 2 Cl⁻\n\n1. Stell beide Gleichungen für das Laden auf. Vergleiche Laden und Entladen. Welcher Vorgang läuft freiwillig ab, welcher ist erzwungen? Wo liegen jeweils Minuspol und Anode? In welche Richtung wandern die Natrium-Ionen beim Laden durch die Wand, und warum?\n2. Beim Laden fließen 0,60 mol Elektronen. Wie viel Mol Natrium und wie viel Mol Nickel(II)-chlorid entstehen? Begründe.\n3. Jemand sagt: „Voll ist der Speicher schwerer als leer, man hat ja Strom hineingesteckt.“ Beurteile den Satz. Was ist nach dem Laden wirklich mehr geworden?\n\nSchreib deine Antworten einfach hier in den Chat. Wenn du irgendwo unsicher bist, erkläre ich dir den Schritt gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:6802db24-01e4-5d4b-8968-54f6e69e6d2c"
+      ],
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ecce0306-13dc-5563-a097-afe69805a8d6"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 2.2
+   }
+  }
+ ]
+}

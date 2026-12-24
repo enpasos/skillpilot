@@ -1,0 +1,1200 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ac74575d-7ec3-5c48-ac18-ff34154ea3c3",
+ "label": "from-rapeseed-oil-to-biodiesel",
+ "title": "Vom Rapsöl zum Biodiesel",
+ "taskId": "9b1c55ad-18ab-541e-9da8-5af80c79b64d",
+ "contentSha256": "sha256:99e2b0817150c51c4ee55c499d08dbce8277987ed02451f7f8c98cf312820554",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 5: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:980df9ea24b7e642dc0d69183c105679097629a89e0e0d7afc936c0cd54cedd4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-43705743",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "from-rapeseed-oil-to-biodiesel"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 15,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-43705743/manual/walk-manual-transcript-15.json",
+   "finalSha256": "sha256:3b1ecf89301709cf80b2f9a970af8daef9eafa2249c6fa401ae9acff896c8835",
+   "sha256": "sha256:259f7e4f745452546ad6efcbf4256a2ceb8b23da96a7aac2eb9b0c1bdebc88b2",
+   "bytes": 63555,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 36,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0959eef2-3c7d-5b33-a109-ddf332a5dbd9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0959eef2-3c7d-5b33-a109-ddf332a5dbd9",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9d97f628-c3ea-5dc0-8723-b17b16297af3",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9b1c55ad-18ab-541e-9da8-5af80c79b64d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f26b6d2b5bfa5469326b1b59a9008411f9c2ed28918319fb374bc21d98cbdc26",
+    "rubricRevision": "sha256:c07d50e6ba692244ec6614506ec0c8e370028f4c57ef4d7d93ce972f36e337d3",
+    "fingerprint": "sha256:3bcead5beb7d9a40ea267291467307036cbfdb7aa42675932627a8b678c57762",
+    "passedAt": "2026-12-24T20:00:56.696787Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f26b6d2b5bfa5469326b1b59a9008411f9c2ed28918319fb374bc21d98cbdc26",
+    "rubricRevision": "sha256:c07d50e6ba692244ec6614506ec0c8e370028f4c57ef4d7d93ce972f36e337d3",
+    "fingerprint": "sha256:3bcead5beb7d9a40ea267291467307036cbfdb7aa42675932627a8b678c57762",
+    "passedAt": "2026-12-24T20:00:56.696787Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+   "toTitle": "Life-Cycle-Assessment anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 14,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "0959eef2-3c7d-5b33-a109-ddf332a5dbd9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 8,
+   "goalId": "9d97f628-c3ea-5dc0-8723-b17b16297af3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 10,
+   "goalId": "9b1c55ad-18ab-541e-9da8-5af80c79b64d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 14,
+   "goalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:57:09.338Z",
+   "endedAt": "2026-12-24T19:58:14.186Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:58:15.599Z",
+   "endedAt": "2026-12-24T20:01:56.179Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0959eef2-3c7d-5b33-a109-ddf332a5dbd9": "Pflanzenölkraftstoffe strukturbezogen einordnen",
+  "4d9defde-d3bc-5c43-83ff-9cf6f2930643": "Biodiesel anhand seiner Herstellung beurteilen",
+  "9d97f628-c3ea-5dc0-8723-b17b16297af3": "Transesterifizierung planen",
+  "9b1c55ad-18ab-541e-9da8-5af80c79b64d": "Zwei Pumpen für die Baumwollfelder",
+  "e20d205f-03a4-5f96-b456-9b20460605a2": "Life-Cycle-Assessment anwenden",
+  "7371c82e-6668-5ddc-ba78-347113fcddf8": "Fettverwendung kriteriengeleitet bewerten"
+ },
+ "cost": {
+  "coachUsd": 1.1596,
+  "learnerUsd": 0.4367,
+  "totalUsd": 1.5963
+ },
+ "startedAt": "2026-12-24T19:57:09.338Z",
+ "finishedAt": "2026-12-24T20:01:56.179Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du hast aktuell kein aktives Lernziel. Zur Wahl stehen zwei Ziele aus Chemie (Leistungskurs, Sekundarstufe II):\n\n1. **Pflanzenölkraftstoffe strukturbezogen einordnen**: Du beschreibst Pflanzenöle als Gemische von Triglyceriden. Du ordnest sie als Kraftstoffe ein und begründest das mit Eigenschaften, Rohstoffherkunft und ökologischen Folgen.\n2. **Transesterifizierung planen**: Du planst Umesterungen als Austausch des Alkoholrests eines Esters. Du begründest, wie Alkoholüberschuss oder Produktentzug das Gleichgewicht beeinflussen.\n\nIch würde mit Ziel 1 anfangen, weil es die Struktur der Pflanzenöle zuerst klärt. Das hilft dir danach bei der Umesterung. Mit welchem Ziel möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0959eef2-3c7d-5b33-a109-ddf332a5dbd9"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pflanzenölkraftstoffe strukturbezogen einordnen\n\n**Einstieg:** Ein Traktor fährt mit Rapsöl, die meisten Dieselautos tun das nicht. Der Heizwert ist dabei kaum der Grund: Rapsöl liefert etwa 37,5 MJ/kg und Diesel etwa 43 MJ/kg. Entscheidend ist die Düse, die den Kraftstoff in feine Tröpfchen zerstäuben muss. Das hängt von der Zähigkeit ab, also von der Viskosität. Bei 40 °C hat Rapsöl etwa 35 mm²/s, Diesel nur 2,0 bis 4,5 mm²/s.\n\n**Warum ist Rapsöl so zäh?** Rapsöl ist ein Gemisch aus Triglyceriden. An einem Glyceringerüst hängen über drei Estergruppen drei lange Fettsäurereste. Die Reste können sich von Molekül zu Molekül unterscheiden. Die langen Ketten bieten viele Stellen für Van-der-Waals-Kräfte, deshalb gleiten die großen Moleküle schlecht aneinander vorbei. Zu große Tropfen verbrennen leicht unvollständig und hinterlassen Ablagerungen.\n\n**Aufgabe: Ein kalter Morgen auf dem Hof**\n\nEin Hof will einen für Sonnenblumenöl zugelassenen Motor einsetzen. In diesem Modell darf die Viskosität an der Düse höchstens 45 mm²/s betragen. Das Öl hat morgens bei 15 °C einen Wert von 82 mm²/s. Nach dem Vorwärmen auf 50 °C sind es 26 mm²/s. Alle anderen Anforderungen erfüllt es.\n\n1. Beschreibe die Moleküle im Öl. Was haben sie gemeinsam, worin können sie sich unterscheiden? Erkläre damit, warum auch ein flüssiges Öl zäh sein kann.\n2. Prüfe für beide Modellwerte, ob der Motor starten darf. Was ändert sich durch das Vorwärmen beim Einspritzen? Entsteht dabei ein neuer Stoff?\n3. Der Hof könnte die Sonnenblumen auf einem bisherigen Weizenfeld anbauen. Ein anderer Hof würde dann für den fehlenden Weizen eine Weide umpflügen. Reicht der Hinweis auf die kurzen Wege von der Ölpresse zum Motor für ein ökologisches Urteil? Begründe.\n\nAntworte gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0959eef2-3c7d-5b33-a109-ddf332a5dbd9",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0959eef2-3c7d-5b33-a109-ddf332a5dbd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9d97f628-c3ea-5dc0-8723-b17b16297af3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0959eef2-3c7d-5b33-a109-ddf332a5dbd9",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0959eef2-3c7d-5b33-a109-ddf332a5dbd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Moleküle im Öl**\nSonnenblumenöl ist ein Gemisch aus Triglyceriden. Gemeinsam ist allen Molekülen das Glyceringerüst, an dem über drei Estergruppen drei lange Fettsäurereste hängen. Unterscheiden können sie sich in der Kettenlänge und darin, ob und wie viele C=C-Doppelbindungen die Reste haben. Auch die drei Reste an einem Molekül können verschieden sein. Die Moleküle sind groß und haben lange unpolare Ketten. Dadurch wirken viele Van-der-Waals-Kräfte zwischen ihnen, und sie gleiten schlecht aneinander vorbei. Das Öl ist also flüssig, aber trotzdem zäh.\n\n**2. Startfreigabe und Vorwärmen**\n- Bei 15 °C: 82 mm²/s > 45 mm²/s. Der Grenzwert ist überschritten, der Motor darf nicht starten.\n- Bei 50 °C: 26 mm²/s < 45 mm²/s. Der Grenzwert ist eingehalten, der Motor darf starten.\n\nDurch das Erwärmen bewegen sich die Moleküle schneller, und die Van-der-Waals-Kräfte behindern das Aneinandervorbeigleiten weniger. Die Viskosität sinkt, das Öl lässt sich in feinere Tröpfchen zerstäuben. Es entsteht kein neuer Stoff, denn es ist nur eine physikalische Änderung. Die Moleküle bleiben gleich, die Estergruppen werden nicht verändert.\n\n**3. Ökologisches Urteil**\nNein, die kurzen Wege reichen nicht. Für ein ökologisches Urteil muss man die ganze Kette betrachten: Anbau mit Dünger, Pflanzenschutz und Maschinen, Flächenbedarf, Pressen und Transport und schließlich die Verbrennung. Besonders wichtig sind indirekte Landnutzungsänderungen. Wenn der Weizen wegfällt und dafür eine Weide umgepflügt wird, werden im Boden gebundener Kohlenstoff und Humus als CO₂ freigesetzt. Das kann die Klimabilanz des Pflanzenöls deutlich verschlechtern. Außerdem gehen Lebensraum und Artenvielfalt verloren, und es entsteht eine Konkurrenz mit der Nahrungsmittelproduktion. Kurze Transportwege sind ein Vorteil, aber nur ein kleiner Teil der Gesamtbilanz.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine starke Abgabe, und deiner Einschätzung nach ist das Lernziel damit erreicht. Aus meiner Sicht ist **dieses Lernziel** (Pflanzenölkraftstoffe strukturbezogen einordnen) gemeistert und gespeichert.\n\n- **Moleküle und Zähigkeit:** Du hast das Öl als Gemisch von Triglyceriden beschrieben. Das Glyceringerüst mit drei Estergruppen und drei Fettsäureresten haben alle gemeinsam. Die Reste unterscheiden sich in Kettenlänge und Doppelbindungen. Die Zähigkeit hast du mit den Van-der-Waals-Kräften zwischen den langen unpolaren Ketten erklärt.\n- **Grenzwert und Vorwärmen:** Du hast 82 mm²/s gegen 26 mm²/s richtig am Grenzwert von 45 mm²/s geprüft. Die Wirkung des Vorwärmens hast du als rein physikalische Änderung erklärt, es entsteht kein neuer Stoff.\n- **Ökologisches Urteil:** Du hast den kurzen Transportweg gegen die verlagerte Landnutzung abgewogen. Dabei hast du den freigesetzten Kohlenstoff, den Verlust an Artenvielfalt und die Konkurrenz zur Nahrungsmittelproduktion genannt.\n\nEs sind außerdem **1 Lernkarte** deiner Einheit fällig. Möchtest du zuerst die Karte üben? Danach geht es mit dem nächsten Thema weiter, zum Beispiel „Biodiesel anhand seiner Herstellung beurteilen“. Oder passt es dir gerade besser, noch kurz zu bleiben und Fragen zu klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0959eef2-3c7d-5b33-a109-ddf332a5dbd9",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0959eef2-3c7d-5b33-a109-ddf332a5dbd9",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4d9defde-d3bc-5c43-83ff-9cf6f2930643"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Biodiesel anhand seiner Herstellung beurteilen\n\nDie Lernkarte bleibt für später fällig. Sag Bescheid, wenn du sie üben möchtest.\n\n**Worum es geht:** An der Tankstelle steht „Biodiesel aus Raps“. Bei der Umesterung tauscht sich an den drei Estergruppen des Triglycerids der Alkoholrest aus. Methanol tritt an die Stelle des Glyceringerüsts:\n\nTriglycerid + 3 CH₃OH ⇌ 3 R–COO–CH₃ + Glycerin\n\n- Die langen Ketten R bleiben ganz. Jede gehört danach zu einem eigenen Methylester.\n- Die Gruppe –O–CH₃ stammt jeweils aus dem Methanol.\n- Die Reaktion ist umkehrbar. Die Anlage gibt deshalb mehr Methanol zu, als die Gleichung verlangt, und verschiebt so das Gleichgewicht zu den Methylestern.\n- Die kleineren Ester haben bei 40 °C nur etwa 3,5 bis 5,0 mm²/s. Das erleichtert das Zerstäuben.\n- Was „pflanzlich“ ist, hängt von der Systemgrenze ab, also davon, wo du mit dem Zählen beginnst und aufhörst.\n\n**Aufgabe: Was verrät die Probe aus dem Tank?**\n\nEine Buswerkstatt lässt Biodiesel untersuchen. Im Modell des verwendeten Öls stehen X und Y für zwei verschiedene lange Kohlenwasserstoffketten. T(X,X,Y) ist ein Triglycerid mit zwei Resten der Säure X–COOH und einem Rest der Säure Y–COOH.\n\n1. Stelle die Gesamtgleichung für die Umesterung von T(X,X,Y) mit Methanol auf. Woran erkennst du, dass aus dem Fett wieder Ester entstehen?\n2. Eine Modellprobe enthält nach vollständiger Umsetzung gleich viele Methylester beider Sorten. Zeige an zwei verschiedenen Gemischen aus je vier Fettmolekülen, warum du daraus die ursprünglichen Nachbarn am Glyceringerüst nicht sicher bestimmen kannst.\n3. Die Busse sind für diesen Biodiesel zugelassen. Das Öl stammt aus Pflanzen, das Methanol aus Erdgas.\n   - Welchen Vorteil hat das Umestern gegenüber dem Öl beim Einspritzen?\n   - Die Kette X hat 13 Kohlenstoffatome, Y hat 19. Welcher Anteil der Kohlenstoffatome in den Methylestern der Modellprobe stammt aus Erdgas?\n   - Was müsstest du zusätzlich untersuchen, wenn du den Weg vom Feld bis zum Tank beurteilen willst?\n\nAntworte gern in eigenen Worten. Wenn du bei einem Teil unsicher bist, sag es mir, dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d97f628-c3ea-5dc0-8723-b17b16297af3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Lernziel „Biodiesel anhand seiner Herstellung beurteilen“ bleibt aktiv. Dort machst du dann weiter. Dein Fortschritt von heute bleibt gespeichert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Biodiesel anhand seiner Herstellung beurteilen\n\nIn dieser Einheit ist 1 Lernkarte fällig. Möchtest du zuerst die Lernkarten durchgehen, oder starten wir direkt mit dem Lernziel?\n\nBeim Lernziel geht es um diese Frage: An der Tankstelle steht „Biodiesel aus Raps“. Was wechselt bei der Reaktion von Pflanzenöl mit Methanol an den drei Estergruppen des Fettmoleküls?\n\nSchreib mir gern deine erste Idee dazu. Wenn du unsicher bist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d97f628-c3ea-5dc0-8723-b17b16297af3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir direkt mit dem Lernziel.\n\n**Was wechselt bei der Umesterung?** Der Alkoholrest. Im Pflanzenöl ist jede der drei Fettsäuren über eine Estergruppe an das Glyceringerüst gebunden. Das sieht so aus: R–CO–O–**CH₂(Glycerin)**. Bei der Reaktion tritt Methanol an die Stelle des Glycerins:\n\nTriglycerid (z. B. Triolein) + 3 CH₃OH ⇌ 3 R–COO–CH₃ + Glycerin\n\n- Die langen Ketten R (hier C₁₇H₃₃) bleiben unverändert. Jede gehört danach zu einem eigenen Methylester.\n- Die Gruppe –O–CH₃ stammt aus dem Methanol. Das Glycerin wird frei.\n- Die Reaktion ist umkehrbar. Deshalb gibt die Anlage Methanol im Überschuss zu und verschiebt so das Gleichgewicht zu den Methylestern.\n- Die Methylester sind kleiner als die Triglyceride und gleiten leichter aneinander vorbei. Die Viskosität liegt bei 40 °C bei etwa 3,5 bis 5,0 mm²/s. Das erleichtert das Zerstäuben.\n- Ob der Kraftstoff „pflanzlich“ ist, hängt von der Systemgrenze ab. Zählst du nur den Kohlenstoff im Ölsäuremethylester, stammen 18 C-Atome aus der Ölsäure und 1 aus dem Methanol, das oft aus Erdgas kommt.\n\n**Aufgabe: Was verrät die Probe aus dem Tank?**\n\nFür ein Modellöl stehen X und Y für zwei verschieden lange Kohlenwasserstoffketten. T(X,X,Y) ist ein Triglycerid mit zwei Resten der Säure X–COOH und einem Rest der Säure Y–COOH.\n\n1. Stelle die Gesamtgleichung für die Umesterung von T(X,X,Y) mit Methanol auf. Woran erkennst du, dass aus dem Fett wieder Ester entstehen?\n2. Eine Modellprobe enthält nach vollständiger Umsetzung gleich viele Methylester beider Sorten. Zeige an zwei verschiedenen Gemischen aus je vier Fettmolekülen, warum du daraus die ursprünglichen Nachbarn am Glyceringerüst nicht sicher bestimmen kannst.\n3. Die Busse sind für diesen Biodiesel zugelassen. Das Öl stammt aus Pflanzen, das Methanol aus Erdgas. Welchen Vorteil hat das Umestern gegenüber dem Öl beim Einspritzen?\n4. Die Kette X hat 13 Kohlenstoffatome, Y hat 19. Welcher Anteil der Kohlenstoffatome in den Methylestern der Modellprobe stammt aus Erdgas?\n5. Was müsstest du zusätzlich untersuchen, wenn du den Weg vom Feld bis zum Tank beurteilen willst?\n\nNimm dir Zeit und schreib mir deine Lösung. Teilantworten sind in Ordnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gesamtgleichung**\n\nT(X,X,Y) + 3 CH₃OH ⇌ 2 X–COO–CH₃ + Y–COO–CH₃ + C₃H₅(OH)₃ (Glycerin)\n\nBilanz: Auf jeder Seite stehen 3 Säurereste, 3 CH₃-Gruppen bzw. Glycerinreste und die H- und O-Atome in gleicher Zahl. Die Gleichung ist also ausgeglichen.\n\nDass wieder Ester entstehen, erkenne ich an der Gruppe R–CO–O–C. Im Fett hängt der Sauerstoff am CH₂ des Glycerins: R–CO–O–CH₂(Glycerin). Im Produkt hängt er am CH₃ aus dem Methanol: R–CO–O–CH₃. Die Estergruppe bleibt, nur der Alkoholrest wechselt. Das Glycerin wird dabei frei.\n\n**2. Gemische mit je vier Fettmolekülen**\n\nVier Moleküle haben 12 Säurereste. Gleich viele Methylester beider Sorten heißt 6 X und 6 Y.\n\n- Gemisch A: 2 T(X,X,Y) + 2 T(X,Y,Y). Das sind X: 2·2 + 2·1 = 6 und Y: 2·1 + 2·2 = 6.\n- Gemisch B: 2 T(X,X,X) + 2 T(Y,Y,Y). Das sind X: 6 und Y: 6.\n\nNach vollständiger Umesterung enthalten beide Gemische 6 X–COO–CH₃ und 6 Y–COO–CH₃. In A sitzen X und Y am selben Glycerin, in B nie. Die Probe zeigt nur die Gesamtzahl der Reste, nicht, welche Reste Nachbarn waren. Denn die Information über das Glyceringerüst geht verloren, wenn die Ester vom Glycerin abgetrennt sind.\n\n**3. Vorteil beim Einspritzen**\n\nDie Methylester sind kleiner als die Triglyceride und gleiten leichter aneinander vorbei. Ihre Viskosität ist niedriger (bei 40 °C etwa 3,5 bis 5,0 mm²/s). Der Kraftstoff lässt sich deshalb besser zerstäuben und fein in den Brennraum einspritzen. Reines Pflanzenöl ist zähflüssiger und zerstäubt schlechter.\n\n**4. Anteil aus Erdgas**\n\nRechenweg: Ich zähle die Kette X ohne das Carboxyl-C, so wie beim Beispiel mit C₁₇H₃₃.\n- X–COO–CH₃: 13 + 1 (C=O) + 1 (CH₃) = 15 C, davon 1 aus Methanol.\n- Y–COO–CH₃: 19 + 1 + 1 = 21 C, davon 1 aus Methanol.\n\nGleich viele Ester beider Sorten: Pro Paar sind es 15 + 21 = 36 C, davon 2 aus Erdgas.\n\nAnteil = 2/36 ≈ 0,056, also etwa 5,6 %.\n\nKontrolle: Der Anteil ist pro Sorte 1/15 ≈ 6,7 % bzw. 1/21 ≈ 4,8 %. Der Wert 5,6 % liegt dazwischen.\n\n**5. Weg vom Feld bis zum Tank**\n\nIch müsste die ganze Kette betrachten, also die Systemgrenze weiter ziehen:\n- Anbau: Dünger (Herstellung, Lachgas-Emissionen), Maschinen und Diesel, Flächennutzung und Konkurrenz zur Nahrungsmittelproduktion.\n- Ölgewinnung: Energie für Pressen, Extraktion und Reinigung.\n- Herstellung: Methanol (Erdgas) und Katalysator, Energie für die Anlage, Umgang mit dem Nebenprodukt Glycerin.\n- Transport zu Raffinerie und Tankstelle.\n- Verbrennung: Abgase, zum Beispiel Stickoxide.\n\nDann vergleiche ich die gesamte Treibhausgasbilanz mit der von fossilem Diesel.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Biodiesel anhand seiner Herstellung beurteilen“ ist nach meiner Einschätzung gemeistert und gespeichert. Deine Abgabe war vollständig und sauber begründet.\n\n- **Gleichung:** Sie ist richtig und ausgeglichen. Du hast erkannt, dass die Estergruppe bleibt und nur der Alkoholrest wechselt: Methyl statt Glycerin.\n- **Zwei Gemische:** Mit 2 T(X,X,Y) + 2 T(X,Y,Y) und 2 T(X,X,X) + 2 T(Y,Y,Y) hast du zwei Gemische gefunden, die nach der Umesterung dieselben 6 X-Ester und 6 Y-Ester liefern. Die Nachbarschaft am Glycerin lässt sich daraus nicht rekonstruieren.\n- **Düse:** Die kleineren Moleküle haben eine niedrigere Viskosität und zerstäuben besser.\n- **Erdgasanteil:** Du hast 2 von 36 C-Atomen gezählt, also etwa 5,6 %. Die Plausibilitätskontrolle zwischen 4,8 % und 6,7 % war gut.\n- **Systemgrenze:** Anbau, Dünger, Ölgewinnung, Anlagenenergie, Transport und Treibhausgasbilanz im Vergleich zu fossilem Diesel gehören zum Weg vom Feld bis zum Tank.\n\nAls Nächstes sind 2 Lernkarten dieser Einheit fällig. Danach käme das Lernziel „Transesterifizierung planen“. Möchtest du zuerst die Lernkarten machen und dann weitermachen, oder bleibst du noch für Fragen zu Biodiesel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4d9defde-d3bc-5c43-83ff-9cf6f2930643",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9d97f628-c3ea-5dc0-8723-b17b16297af3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Transesterifizierung planen\n\nEin Betrieb stellt Duftstoffe für Seife her. Er hat Benzoesäuremethylester auf Lager, braucht aber Benzoesäurebutylester. Welcher Alkohol liefert den passenden Rest? Und warum hat die Anlage ein Rohr, durch das ständig ein Teil des Dampfes entweicht?\n\n**Der Alkoholrest wird getauscht.** Der Teil C₆H₅–CO bleibt erhalten. Anstelle von –CH₃ soll hinter dem einfach gebundenen Sauerstoff eine gerade C₄-Kette sitzen. Sie stammt aus Butan-1-ol, HO–C₄H₉:\n\nC₆H₅–COO–CH₃ + HO–C₄H₉ ⇌ C₆H₅–COO–C₄H₉ + CH₃OH\n\n**Warum entweicht Dampf?** Die Reaktion ist umkehrbar. Im Gleichgewicht entstehen pro Zeit genauso viele Butylester-Moleküle, wie wieder verschwinden. Entziehst du der Rückreaktion einen Partner, läuft sie langsamer, und die Hinreaktion setzt mehr um.\n\n- Methanol siedet bei 65 °C, Butan-1-ol bei 118 °C und der Methylester bei 199 °C. Der Butylester siedet noch höher. Die Anlage trennt also vor allem das leicht flüchtige Methanol ab. Dem Butylester fehlt dann der Partner für die Rückreaktion.\n- Ein Überschuss an Butan-1-ol hilft ebenfalls. Der Methylester trifft häufiger auf den passenden Alkohol, und bis sich das Gleichgewicht neu einstellt, entsteht insgesamt mehr Butylester.\n- Mehr Katalysator beschleunigt beide Richtungen. Er erreicht das Gleichgewicht schneller, ändert aber bei gleicher Temperatur und gleichem Startgemisch nicht dessen Lage.\n- Methanol ist giftig und konzentrierte Laugen sind ätzend. Solche Umesterungen gehören deshalb in den Fachraum oder in die Anlage.\n\n**Aufgabe: Die Gefäße mit den zwei Etiketten**\n\nAus Butansäuremethylester, C₃H₇–COO–CH₃, soll der Ester mit einer geraden Kette aus fünf Kohlenstoffatomen am einfach gebundenen Sauerstoff entstehen. Die Kette im Säurerest ist ebenfalls unverzweigt.\n\n1. Plane die Umesterung auf dem Papier. Welchen Alkohol brauchst du? Stell die Gleichung auf.\n2. In zwei geschlossenen Gefäßen kommt anfangs auf jedes Molekül Methylester ein Molekül des gewählten Alkohols. Nur die Katalysatormenge ist verschieden, die Temperatur ist gleich. Die Tabelle zeigt, wie viel vom Methylester bis dahin zum Zielester geworden ist:\n\n| Gefäß | nach 8 min | im Gleichgewicht |\n| --- | --- | --- |\n| helles Etikett | 16 % | 48 % |\n| dunkles Etikett | 39 % | 48 % |\n\nWo war mehr Katalysator? Erkläre die Tabellenwerte mit der Wirkung des Katalysators auf beide Reaktionsrichtungen. Warum bleibt der Anteil am Ende gleich, obwohl noch Moleküle reagieren?\n\n3. Eine Trennanlage kann den frei werdenden Alkohol schon während der Reaktion fast rein abziehen. Ein zweites Gerät kann ihn erst nach dem Abkühlen entfernen, wenn die Reaktion praktisch stillsteht. Mit welchem Gerät entsteht bei sonst gleichen Bedingungen mehr Zielester? Begründe deine Wahl.\n4. Wie könntest du ohne Trennanlage erreichen, dass im Gleichgewicht ein größerer Anteil des Methylesters umgesetzt ist? Erkläre, warum das hilft.\n\nSchreib mir gern deine Lösung. Teilantworten sind in Ordnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9d97f628-c3ea-5dc0-8723-b17b16297af3",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d97f628-c3ea-5dc0-8723-b17b16297af3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9d97f628-c3ea-5dc0-8723-b17b16297af3",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d97f628-c3ea-5dc0-8723-b17b16297af3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Alkohol und Gleichung**\n\nAm einfach gebundenen Sauerstoff soll eine unverzweigte C₅-Kette sitzen. Ich brauche also Pentan-1-ol, HO–C₅H₁₁.\n\nC₃H₇–COO–CH₃ + HO–C₅H₁₁ ⇌ C₃H₇–COO–C₅H₁₁ + CH₃OH\n\nKontrolle: Links und rechts stehen je 1 Säurerest C₃H₇–CO, 1 Sauerstoff in der Estergruppe, 1 Alkoholsauerstoff und insgesamt dieselben C- und H-Atome. Die Gleichung ist ausgeglichen. Es entsteht Butansäurepentylester, und Methanol wird frei.\n\n**2. Katalysatormenge**\n\nIm Gefäß mit dem dunklen Etikett war mehr Katalysator. Dort sind nach 8 min schon 39 % umgesetzt, im hellen erst 16 %. Das Gleichgewicht liegt in beiden bei 48 %, also gleich.\n\nErklärung: Der Katalysator senkt die Aktivierungsenergie für Hin- und Rückreaktion. Beide werden also gleich stark schneller. Das Verhältnis der Geschwindigkeiten im Gleichgewicht ändert sich nicht, deshalb bleibt die Lage gleich. Das dunkle Gefäß kommt nur schneller dorthin.\n\nWarum der Anteil am Ende gleich bleibt, obwohl noch Moleküle reagieren: Im Gleichgewicht laufen Hin- und Rückreaktion weiter, aber mit gleicher Geschwindigkeit. Pro Zeit entstehen genauso viele Zielester-Moleküle, wie wieder zerfallen. Die Anteile ändern sich deshalb nicht mehr (dynamisches Gleichgewicht).\n\n**3. Welches Gerät?**\n\nMit der Anlage, die das Methanol schon während der Reaktion abzieht, entsteht mehr Zielester. Methanol ist ein Produkt. Wird es laufend entfernt, sinkt die Rückreaktion, weil ihr ein Partner fehlt. Das Gleichgewicht verschiebt sich zum Zielester hin, und es kann mehr als 48 % umgesetzt werden. Beim zweiten Gerät wird das Methanol erst entfernt, wenn nichts mehr reagiert. Dann ist das Gleichgewicht schon eingestellt und die Ausbeute bleibt bei etwa 48 %.\n\n**4. Ohne Trennanlage**\n\nIch gebe Pentan-1-ol im Überschuss zu, zum Beispiel 3 Moleküle Alkohol auf 1 Methylester statt 1:1. Begründung: Dann treffen die Methylester-Moleküle häufiger auf einen Alkohol, die Hinreaktion läuft anfangs schneller als die Rückreaktion. Das Gleichgewicht stellt sich erst ein, wenn mehr Zielester und mehr Methanol vorhanden sind. Der Anteil des umgesetzten Methylesters wird größer. Der Katalysator hilft dafür nicht, denn er ändert die Lage nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Transesterifizierung planen“ ist nach meiner Einschätzung gemeistert und gespeichert. Alle drei Teile deiner Abgabe waren richtig.\n\n- **Planung:** Du hast aus der C₅-Kette Pentan-1-ol abgeleitet. Die Gleichung C₃H₇–COO–CH₃ + HO–C₅H₁₁ ⇌ C₃H₇–COO–C₅H₁₁ + CH₃OH ist korrekt und ausgeglichen.\n- **Katalysator:** Du hast erkannt, dass im dunklen Gefäß mehr Katalysator war, weil dort nach 8 min schon 39 % umgesetzt waren. Er beschleunigt Hin- und Rückreaktion gleich stark und ändert die Gleichgewichtslage nicht. Dass beide Gefäße bei 48 % enden und Hin- und Rückreaktion dann gleich schnell laufen, hast du als dynamisches Gleichgewicht beschrieben.\n- **Abtrennung:** Du hast die Anlage gewählt, die das Methanol schon während der Reaktion abzieht. Dadurch fehlt der Rückreaktion ein Partner, und es kann mehr als 48 % umgesetzt werden. Beim Abtrennen nach dem Abkühlen ist das Gleichgewicht schon eingestellt.\n- **Alternative:** Mit einem Überschuss an Pentan-1-ol verschiebst du das Gleichgewicht ohne Trennanlage zum Zielester, und du hast klar gesagt, dass der Katalysator dafür nicht hilft.\n\nAls Nächstes sind 2 Lernkarten dieser Einheit fällig. Danach käme „Zwei Pumpen für die Baumwollfelder“, eine Prüfungsaufgabe, die alles aus dieser Einheit zusammenführt.\n\nIst Weitermachen für dich in Ordnung, oder möchtest du noch bei Fragen zur Umesterung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9d97f628-c3ea-5dc0-8723-b17b16297af3",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9d97f628-c3ea-5dc0-8723-b17b16297af3",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9b1c55ad-18ab-541e-9da8-5af80c79b64d"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Pumpen für die Baumwollfelder\n\nDas ist eine Prüfungsaufgabe, die wie eine schriftliche Klausur abläuft. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst auch Teile abgeben, dann bewerte ich, was da ist. Die Höchstpunktzahl ist 12.\n\n---\n\nEin erfundener Betrieb bewässert Baumwollfelder. Er presst Öl aus den Samen, die beim Gewinnen der Fasern übrig bleiben. Diese Samen blieben bisher ungenutzt. Das Öl reicht für eine Pumpe. Für eine zweite gleich große Portion müsste der Betrieb eine Hecke mit Nistplätzen roden und dort weitere Baumwolle anbauen. Die Hecke soll erhalten bleiben.\n\nFür den Vergleich gelten die folgenden Modelldaten. Alle Werte beziehen sich auf dieselbe Prüftemperatur. Die Motoren dürfen den jeweiligen Kraftstoff nur innerhalb des angegebenen Bereichs nutzen. Alle übrigen technischen Anforderungen sind erfüllt.\n\n| Kraftstoff | Viskosität | Pumpe West | Pumpe Ost |\n| --- | --- | --- | --- |\n| Baumwollsaatöl | 34 mm²/s | 25 bis 38 mm²/s | 14 bis 22 mm²/s |\n| Biodiesel aus diesem Öl | 4,7 mm²/s | nicht zugelassen | 3,2 bis 4,9 mm²/s |\n\n**A · Die vorhandenen Samen**\n\nFür welche Pumpe kommt das Öl direkt infrage, wenn die Hecke stehen bleiben soll? Erkläre aus dem Bau der verschiedenen Fettmoleküle, warum das Öl zäh ist. Begründe deine Wahl mit den Tabellenwerten, dem Verhalten beim Einspritzen und der Herkunft des Öls. Erkläre auch die ökologische Folge eines Anbaus auf der zusätzlichen Fläche.\n\nFür eine Modellrechnung enthält das Öl nur zwei Sorten Fettmoleküle. Bei vollständiger Umesterung mit Methanol entstehen nur zwei Arten von Methylestern. Ein Fettmolekül der ersten Sorte liefert doppelt so viele Moleküle Palmitinsäuremethylester wie Linolsäuremethylester. Bei der zweiten Sorte ist es umgekehrt. Eine kleine Portion des Gemischs liefert dreizehn Moleküle Palmitinsäuremethylester und zwanzig Moleküle Linolsäuremethylester.\n\nWie viele Fettmoleküle jeder Sorte waren es? Leite die Zahlen her. Schreib zur Probe für die ganze Portion eine ausgeglichene Gleichung der Umesterung mit allen Produkten. Du darfst die Fettsäurereste abkürzen. Zeig dabei an einer Estergruppe, was aus dem Methanol in den Ester gelangt.\n\nFür einen anderen Auftrag soll allein die Pumpe Ost laufen. Der Betrieb kann die vorhandene Portion Öl umestern lassen. Der so gewonnene Biodiesel reicht für den Auftrag. Im Modell besteht er nur aus den gereinigten Methylestern. Der gesamte Kohlenstoff des Methanols stammt aus Holzresten. Die Anlage verbrennt Erdgas vollständig zu Kohlenstoffdioxid und Wasser und lässt die Abgase ins Freie strömen. Mit der Wärme trennt sie überschüssiges Methanol ab. Vergleiche den Nutzen des Umesterns für diese Pumpe mit dem Nachteil beim Herstellen. Zieh dafür zwei Grenzen. Woher stammt der Kohlenstoff im fertigen Kraftstoff? Woher kommt der fossile Kohlenstoff bei der Verarbeitung von der Ölpresse bis zum Tank und wohin gelangt er? Nenne einen Schritt, der außerhalb dieser zweiten Grenze liegt.\n\n**B · Ein Ester für das Labor**\n\nEin Labor möchte aus C₅H₁₁–COO–CH₂–CH₃ den Ester C₅H₁₁–COO–CH₂–CH₂–CH₃ gewinnen. Es hat Ethanol und Propan-1-ol zur Wahl. Während der Reaktion trennt ein Gerät gezielt den frei werdenden Alkohol ab. Ein Ventil leitet ihn entweder in ein Sammelgefäß oder sofort zurück in das Reaktionsgemisch. Alle anderen Stoffe bleiben im Gefäß. Die Temperatur bleibt gleich. Nebenreaktionen spielen keine Rolle.\n\nEin fiktiver Vorschlag lautet: „Mit mehr Katalysator erreichen wir das Gleichgewicht schneller. Dann erhalten wir auch im Gleichgewicht mehr Zielester und können den abgetrennten Alkohol vollständig zurückleiten.“\n\nPrüfe den Vorschlag an einem eigenen Reaktionsplan. Gib die Gleichung an und begründe mit Hin- und Rückreaktion, wie du das Ventil stellen würdest, damit mehr Ausgangsester zum Zielester wird. Was würdest du bei einem Ausfall der Trennung mit der Menge des zugesetzten Alkohols machen und warum?\n\n---\n\nSchreib deine Lösung gern in einer Nachricht. Wenn du fertig bist, sag mir, dass das deine vollständige Abgabe ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b1c55ad-18ab-541e-9da8-5af80c79b64d",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b1c55ad-18ab-541e-9da8-5af80c79b64d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b1c55ad-18ab-541e-9da8-5af80c79b64d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die vorhandenen Samen**\n\n**Welche Pumpe?** Das Öl hat 34 mm²/s. Das liegt im Bereich von Pumpe West (25 bis 38 mm²/s), aber weit über dem von Pumpe Ost (14 bis 22 mm²/s). Direkt kommt das Öl also nur für Pumpe West infrage. Es stammt aus Samen, die bisher ungenutzt waren, deshalb braucht es keine zusätzliche Fläche und die Hecke bleibt stehen.\n\n**Warum ist das Öl zäh?** Ein Triglycerid ist ein großes Molekül: Drei lange Fettsäureketten hängen an einem Glyceringerüst. Zwischen den Ketten wirken viele van-der-Waals-Kräfte, und die Moleküle verhaken sich ineinander. Die Palmitinsäurereste sind gesättigt und gestreckt, sie liegen dicht nebeneinander. Die Linolsäurereste haben cis-Doppelbindungen und damit Knicke, die sich verhaken. Die Moleküle gleiten daher schlecht aneinander vorbei. Bei den Methylestern fehlt das Glyceringerüst. Sie sind kleiner und haben nur eine Kette, daher ist die Viskosität viel niedriger.\n\n**Einspritzen:** Pumpe West ist für 34 mm²/s ausgelegt und kann das Öl gut zerstäuben. Für Pumpe Ost wäre es zu zäh. Es würden größere Tropfen entstehen, und die Verbrennung wäre schlechter.\n\n**Ökologische Folge der zusätzlichen Fläche:** Die Hecke mit den Nistplätzen würde gerodet. Lebensraum und Artenvielfalt gingen verloren. Dazu kämen Düngung, Wasserbedarf und Monokultur. Außerdem würde der in der Hecke gebundene Kohlenstoff frei.\n\n**Modellrechnung:** Sorte 1 ist T(P,P,L) und liefert 2 P und 1 L. Sorte 2 ist T(P,L,L) und liefert 1 P und 2 L. Dabei ist P der Palmitinsäurerest und L der Linolsäurerest. Es sind a Moleküle der Sorte 1 und b der Sorte 2.\n\n- P: 2a + b = 13\n- L: a + 2b = 20\n\nAus der ersten Gleichung folgt b = 13 − 2a. Eingesetzt: a + 26 − 4a = 20, also a = 2 und b = 9.\n\nProbe: P: 2·2 + 9 = 13 ✓. L: 2 + 2·9 = 20 ✓.\n\nEs waren also 2 Moleküle der Sorte 1 und 9 Moleküle der Sorte 2, zusammen 11 Fettmoleküle. Das braucht 3·11 = 33 Methanol.\n\nGleichung: 2 T(P,P,L) + 9 T(P,L,L) + 33 CH₃OH → 13 P–COO–CH₃ + 20 L–COO–CH₃ + 11 C₃H₅(OH)₃\n\nBilanz: Reste P: 4 + 9 = 13 ✓. Reste L: 2 + 18 = 20 ✓. Methanol: 13 + 20 = 33 ✓. Glycerin: 11 ✓.\n\nAn einer Estergruppe: R–CO–O–CH₂(Gly) + HO–CH₃ → R–CO–O–CH₃ + HO–CH₂(Gly). Aus dem Methanol gelangt die Methoxygruppe –O–CH₃ in den Ester. Das H der Methanol-OH-Gruppe geht an den Sauerstoff des Glycerins.\n\n**Nur Pumpe Ost, Nutzen gegen Nachteil:**\n\n- **Nutzen:** Das Öl (34 mm²/s) ist für Pumpe Ost zu zäh. Der Biodiesel hat 4,7 mm²/s und liegt im Bereich 3,2 bis 4,9 mm²/s. Mit derselben Ölportion läuft Pumpe Ost, ohne dass die Hecke weichen muss.\n- **Nachteil:** Beim Herstellen wird Wärme gebraucht, um das überschüssige Methanol abzutrennen. Sie kommt aus Erdgas, also entsteht fossiles CO₂.\n- **Grenze 1 (Kohlenstoff im fertigen Kraftstoff):** Der Kohlenstoff der Säurereste stammt aus dem Öl und damit aus der Pflanze, die CO₂ aus der Luft aufgenommen hat. Der Kohlenstoff aus dem Methanol stammt aus Holzresten. Der Kraftstoff enthält also keinen fossilen Kohlenstoff.\n- **Grenze 2 (Ölpresse bis Tank):** Hier kommt fossiler Kohlenstoff aus dem Erdgas dazu. Es verbrennt zu CO₂ und H₂O, und die Abgase strömen ins Freie. Der fossile Kohlenstoff gelangt also als CO₂ in die Atmosphäre. Er ist nicht im Kraftstoff.\n- **Außerhalb der zweiten Grenze** liegt zum Beispiel der Anbau der Baumwolle mit Düngung und Maschineneinsatz.\n- **Fazit:** Das Umestern lohnt sich, weil die Hecke bleibt und Pumpe Ost läuft. Der Nachteil lässt sich mit weniger Erdgas verkleinern, etwa durch Wärme aus Holzresten.\n\n**Teil B · Ein Ester für das Labor**\n\n**Reaktionsplan:** Ich brauche Propan-1-ol. Die Estergruppe und der C₅H₁₁-Rest bleiben, nur der Alkoholrest wechselt.\n\nC₅H₁₁–COO–CH₂–CH₃ + HO–CH₂–CH₂–CH₃ ⇌ C₅H₁₁–COO–CH₂–CH₂–CH₃ + HO–CH₂–CH₃\n\nDer frei werdende Alkohol ist Ethanol. Ethanol hätte zum Zielester nicht geführt, denn dann stünde links und rechts dasselbe.\n\n**Ventil:** Ich leite das Ethanol ins Sammelgefäß. Die Rückreaktion braucht Ethanol und Zielester. Fehlt das Ethanol, läuft sie langsamer, während die Hinreaktion weiterläuft. Das Gleichgewicht verschiebt sich zum Zielester, und mehr Ausgangsester wird zum Zielester. Würde ich das Ethanol sofort zurückleiten, wäre die Rückreaktion wieder voll im Gang und die Trennung bewirkte nichts.\n\n**Prüfung des Vorschlags:** Er ist falsch. Mehr Katalysator beschleunigt Hin- und Rückreaktion gleich stark. Das Gleichgewicht wird schneller erreicht, aber die Lage ändert sich nicht, es gibt im Gleichgewicht also nicht mehr Zielester. Vollständiges Zurückleiten des Ethanols hebt außerdem den Vorteil der Trennung auf.\n\n**Ausfall der Trennung:** Ich gebe Propan-1-ol im Überschuss zu, zum Beispiel 3 Moleküle Alkohol auf 1 Ester. Die Moleküle des Ausgangsesters treffen dann häufiger auf Propan-1-ol. Die Hinreaktion läuft anfangs schneller als die Rückreaktion, und das Gleichgewicht stellt sich erst bei mehr Zielester ein. So ist ein größerer Anteil des Ausgangsesters umgesetzt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Zwei Pumpen für die Baumwollfelder“ mit **12 von 12 Punkten** bestanden. Sie ist als gemeistert gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n**A · Kraftstoffwahl (3/3):**\n- Du hast Pumpe West gewählt, weil 34 mm²/s in deren Bereich liegen und über dem Bereich von Pumpe Ost.\n- Die Zähigkeit hast du aus dem Bau der Triglyceride erklärt: drei lange Ketten, van-der-Waals-Kräfte und das Verhaken der Reste. Dazu kam der Unterschied zwischen gestreckten Palmitinsäureresten und geknickten cis-Linolsäureresten.\n- Du hast die vorhandenen Samen genutzt und so die Hecke erhalten. Für die Rodung hast du den Verlust an Lebensraum als ökologische Folge genannt.\n\n**A · Modellrechnung (3/3):**\n- Dein Gleichungssystem 2a + b = 13 und a + 2b = 20 ergibt 2 Moleküle der ersten und 9 der zweiten Sorte. Deine Probe war richtig.\n- Die Gleichung 2 T(P,P,L) + 9 T(P,L,L) + 33 CH₃OH → 13 P–COO–CH₃ + 20 L–COO–CH₃ + 11 Glycerin ist ausgeglichen.\n- Du hast an der Estergruppe gezeigt, dass die Gruppe –O–CH₃ aus dem Methanol stammt.\n\n**A · Abwägung für Pumpe Ost (3/3):**\n- Du hast den Nutzen des Umesterns (4,7 mm²/s liegen im Bereich von Pumpe Ost, die Hecke bleibt) dem fossilen CO₂ aus dem Erdgas gegenübergestellt.\n- Mit den zwei Grenzen hast du sauber getrennt: Der Kraftstoff selbst enthält keinen fossilen Kohlenstoff. Auf dem Weg von der Presse zum Tank entsteht fossiles CO₂, das in die Luft gelangt.\n- Der Anbau der Baumwolle liegt als Schritt außerhalb der zweiten Grenze.\n\n**B · Laborester (3/3):**\n- Mit Propan-1-ol und der richtigen Gleichung hast du den Vorschlag geprüft. Mehr Katalysator beschleunigt nur das Erreichen des Gleichgewichts, die Lage ändert er nicht.\n- Das Ventil auf „Sammeln“ zu stellen, hemmt die Rückreaktion. Sofortiger Rücklauf würde die Trennung wirkungslos machen.\n- Bei Ausfall der Trennung hilft ein Überschuss an Propan-1-ol.\n\nDie Musterlösung deckt sich mit deinem Vorgehen. Ihre Herleitung der Stückzahlen ist etwas anders: Sie teilt die 33 Ester durch 3 und erhält 11 Fettmoleküle. Dein Gleichungssystem führt zum selben Ergebnis.\n\nDamit sind alle 4 Lernziele dieser Einheit gemeistert. 2 Lernkarten sind noch fällig, die du jetzt oder später durchgehen kannst. Möchtest du damit weitermachen, oder bleibst du noch für Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9b1c55ad-18ab-541e-9da8-5af80c79b64d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b1c55ad-18ab-541e-9da8-5af80c79b64d",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b1c55ad-18ab-541e-9da8-5af80c79b64d",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 35.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Warum hast du bei der Abwägung für Pumpe Ost die Anbau-Schritte als „außerhalb der zweiten Grenze“ gezählt, obwohl dort ja auch Dünger und Maschinen fossilen Kohlenstoff verursachen? Das möchte ich noch verstehen.\n\nDanach würde ich heute gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Deine Frage zuerst. Du hast recht: Beim Anbau entsteht fossiler Kohlenstoff, durch Dünger und Maschinen. Der Anbau steht „außerhalb der zweiten Grenze“, weil die Aufgabe diese Grenze eng gesetzt hat. Sie läuft „von der Ölpresse bis zum Tank“, und der Anbau kommt zeitlich davor. Es geht also um die Lage der Grenze, nicht darum, ob dort fossiler Kohlenstoff entsteht.\n\nDas ist die Systemgrenze aus dem Biodiesel-Ziel. Welche fossilen Emissionen du mitzählst, hängt davon ab, wo du die Grenze ziehst:\n\n- **Grenze 1** zählt nur den Kohlenstoff im fertigen Kraftstoff. Er ist ganz biogen, aus den Säureresten der Baumwolle und dem Methanol aus Holz.\n- **Grenze 2** reicht von der Presse bis zum Tank. Hier kommt das fossile CO₂ aus dem Erdgas für die Wärme dazu.\n- **Eine weitere Grenze** vom Feld bis zum Tank würde auch Dünger, Maschinen und Transport einschließen. Das Ergebnis würde dann fossiler.\n\nDass du den Anbau als Schritt außerhalb genannt hast, passt also zur Aufgabe. Bei einer weiteren Grenze wäre er mitzuzählen. Diese Grenzen vergleichst du, um zu sehen, wie stark das Urteil von der Grenze abhängt.\n\n---\n\nJetzt zum nächsten Thema. Die Einheit „Vom Rapsöl zum Biodiesel“ ist fertig. Zuerst sind noch 2 Lernkarten dieser Einheit fällig. Möchtest du die zuerst machen?\n\nDanach brauche ich eine Auswahl, denn es gibt kein automatisch vorgeschlagenes nächstes Ziel. Diese Lernbereiche stehen zur Wahl:\n\n- Fette und Kraftstoffe (der Bereich, in dem du gerade warst)\n- Erweiterungen ohne festes Halbjahr\n- Sekundarstufe II\n- Chemie (als Gesamtbereich)\n\nSag mir, ob du erst die Karten möchtest und welchen Bereich ich als Schwerpunkt setzen soll. Ich würde „Fette und Kraftstoffe“ empfehlen, weil es thematisch direkt anschließt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, die Erklärung hilft mir: Es kommt auf die Lage der Grenze an, nicht darauf, ob fossiler Kohlenstoff entsteht. Dann ändert sich das Ergebnis, wenn ich die Grenze bis zum Feld ausweite.\n\nIch möchte gern mit dem nächsten Thema weiterlernen. Die Lernkarten kann ich auch später machen. Als Bereich wähle ich „Fette und Kraftstoffe“, weil du den empfiehlst und er direkt anschließt.",
+   "coach": [
+    "Dein Fokus ist jetzt „Fette und Kraftstoffe“. Es gibt kein einzelnes vorgeschlagenes Ziel, deshalb wählst du das nächste aus diesen sechs Lernzielen:\n\n1. **Fettverwendung kriteriengeleitet bewerten:** Fette in Ernährung, Technik und als nachwachsende Rohstoffe anhand ihrer chemischen Eigenschaften und Nachhaltigkeitskriterien bewerten.\n2. **Fettkennzahlen strukturbezogen auswerten:** Verseifungszahl und Iodzahl aus stöchiometrischen Daten herleiten und deuten.\n3. **Fetthärtung als katalytische Addition erklären:** Die Hydrierung von C=C-Doppelbindungen bilanzieren und erklären, warum das Fett meist fester wird.\n4. **BTL-Kraftstoffe über Fischer–Tropsch erklären:** Die Herstellung von BTL-Kraftstoff aus Biomasse über Vergasung und Fischer-Tropsch-Synthese erklären.\n5. **Wirkungsgrade vergleichen:** Wirkungsgrade verschiedener Energiewandler berechnen und unter offengelegten Systemgrenzen vergleichen.\n6. **Life-Cycle-Assessment anwenden:** Vereinfachte Ökobilanzen für Energieträger erstellen und deuten.\n\nZiel 6 schließt an dein Thema Systemgrenzen an. Ziel 4 passt zu den Kraftstoffen, die wir gerade hatten. Welches Ziel möchtest du als Nächstes lernen?\n\nDie 2 fälligen Lernkarten bleiben für später."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:42e4456a-65c9-50c8-8dea-9730227f169b"
+      ],
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7371c82e-6668-5ddc-ba78-347113fcddf8"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle Ziel 6, „Life-Cycle-Assessment anwenden“, weil du es als Nächstes nennst und es direkt an die Systemgrenzen anschließt, die wir gerade besprochen haben.",
+   "coach": [
+    "Dein aktives Lernziel: Life-Cycle-Assessment anwenden\n\nDer Lieferwagen der Bäckerei fährt mit Ethanol aus Zuckerrüben, und auf der Tür steht ein grünes Blatt. Ist ein Kraftstoff klimafreundlich, nur weil er aus Pflanzen stammt?\n\n**So baust du eine vereinfachte Ökobilanz:**\n\n- **Gemeinsame Bezugsgröße:** Du vergleichst nicht gleiche Tankmengen, denn Kraftstoffe liefern je Liter unterschiedlich viel Energie. Hier ist es eine Lieferrunde mit gleich vielen Broten auf derselben Strecke. Beim Heizen wäre es zum Beispiel dieselbe Wärme im Becken.\n- **Systemgrenze:** Hier gilt Feld bis Auspuff. Der Bau des Wagens bleibt draußen.\n- **Nur Klimawirkung:** Auch Gase wie Lachgas aus gedüngtem Boden erwärmen die Erde. Du rechnest jedes Gas in CO₂-Äquivalente um, die über denselben Zeitraum gleich stark wirken, und addierst sie. Klimaneutral wäre die Fahrt in diesem Modell nur, wenn die Summe null wäre.\n\n**Beispiel, Ethanol für eine Lieferrunde:**\n\n| Schritt | CO₂-Äquivalente |\n| --- | --- |\n| Aufnahme beim Wachsen der Rüben | −15 kg |\n| Feldarbeit und Dünger | 2,4 kg |\n| Gärung | 5 kg |\n| Wärme zum Destillieren | 3,1 kg |\n| Transporte | 0,5 kg |\n| Auspuff | 10 kg |\n\nGärung und Motor geben zusammen die gebundenen 15 kg wieder ab. Wer „klimaneutral“ sagt, übersieht die übrigen Zeilen. Es bleiben 2,4 + 3,1 + 0,5 = 6 kg. Fallen bei Benzin vom Bohrloch bis zum Auspuff 14 kg für dieselbe Runde an, belastet das Ethanol das Klima hier weniger. Die pflanzliche Herkunft allein garantiert das nicht. Schon die Art, wie die Fabrik ihre Wärme gewinnt, kann den Vergleich verändern.\n\n**Aufgabe: Wärme fürs Freibad**\n\nEin Freibad braucht an einem kühlen Tag 600 MJ Wärme im Becken. Es kann Biogas aus Mais nutzen oder Wärme aus einer elektrischen Heizung beziehen. Alle Klimabeiträge sind erfundene Modelldaten in CO₂-Äquivalenten. Zähle vom Anbau des Maises oder der Gewinnung der Rohstoffe für den Strom bis zum warmen Becken. Den Bau der Anlagen lässt du weg.\n\n- **Biogas:** Aufnahme und spätere Abgabe des CO₂ aus dem Mais sind schon miteinander verrechnet. Je Megajoule Wärme im Becken bleiben 18 g für den Anbau, 12 g für die Gasanlage und 5 g für Transporte. Dazu kommt die Wirkung von Gas, das durch undichte Stellen entweicht. Dieser Wert fehlt noch.\n- **Elektrische Heizung:** Einschließlich der Stromerzeugung und aller Schritte davor sind es 54 g je Megajoule Wärme im Becken.\n\n1. Stell beide Tagesbilanzen auf. Wie groß darf der fehlende Beitrag am Tag sein, damit das Biogas höchstens so stark aufs Klima wirkt wie die elektrische Heizung?\n2. Eine Prüfung ergibt für das entwichene Gas 13 200 g pro Tag an CO₂-Äquivalenten. Welche Heizung belastet das Klima an diesem Tag weniger, und um wie viel?\n3. Durch eine Reparatur halbiert sich dieser Beitrag. Alle anderen täglichen Beiträge bleiben gleich. Die Reparatur selbst verursacht einmalig 99 000 g an CO₂-Äquivalenten. Wie viele gleichartige Heiztage dauert es, bis die Einsparung gegenüber dem Weiterbetrieb ohne Reparatur genau diesen Betrag erreicht?\n\nSchreib mir gern deinen Rechenweg und deine Ergebnisse. Teilantworten sind in Ordnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7371c82e-6668-5ddc-ba78-347113fcddf8"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 2.6
+   }
+  }
+ ]
+}
