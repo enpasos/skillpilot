@@ -514,14 +514,6 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 linear.insert(i, row)
                 self.assertEqual(authored_places(view, n)[goal]['place'], ('SekI', 'J8'))
 
-            # The current catalogue links conditional probability to the opening.
-            # In year 8 the opening no longer orders the two upper topics.
-            # Account for exactly this edge in the independent reconstruction.
-            after = groups['math-layout-sekii-j11-12']['childOrder']['after']
-            edge = dict(unit='stochastics-sekii-j11-12', after='analysis-basics-sekii-j11-12')
-            self.assertEqual(after.count(edge), 1)
-            after.remove(edge)
-
         for state, year, exam_year in [('ni', 'J5', 'J7'), ('nw', 'J5_6', 'J7_8'), ('sn', 'J5', 'J7')]:
             # Reconstruct the previous full courses and the excerpt derived from GK.
             # Reproduce the intended substitutions independently in the source tree.
@@ -1384,7 +1376,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                              'target')
 
     def test_foreign_acquisition_policy_has_current_atomic_witnesses(self):
-        from generate_physics_circuit_places import physics_view_before_math_course, physics_view_before_physics_course
+        from generate_physics_circuit_places import physics_view_before_math_course, physics_view_before_physics_course, walk
         n = self.normalizer
         predecessor_path = ROOT / 'app/scripts/config/math-foreign-acquisition-demand.json'
         successor_path = ROOT / 'app/scripts/config/math-foreign-acquisition-demand-v2.json'
@@ -1466,12 +1458,21 @@ class MathematicsStageViewsTest(unittest.TestCase):
 
         with patch('normalize_mathematics_stage_views.read', prior_catalog):
             historical = Normalizer()
+        # A section before a goal repeats its title, and corrected titles are newer than the pins.
+        physics = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'
+        former = {goal['id']: goal['title'] for goal in prior_catalog(ROOT / physics)['goals']}
+        renamed = [(goal['id'], former[goal['id']], goal['title']) for goal in read(ROOT / physics)['goals']
+                   if former.get(goal['id'], goal['title']) != goal['title']]
         places_by_view = {}
         for path, digest in policy['currentPhysicsSourcePins'].items():
             view = read(ROOT / path)
             self.assertEqual((ROOT / path).read_bytes(), encode(view).encode(), path)
             before_physics = physics_view_before_physics_course(view)
             original = physics_view_before_math_course(before_physics)
+            for key, former, title in renamed:
+                for row in walk(original['rootNodes']):
+                    if 'children' in row and row['id'].endswith(key):
+                        row['label'] = row['label'].replace(title, former)
             self.assertEqual(hashlib.sha256(encode(original).encode()).hexdigest(), digest, path)
             places_by_view[view['viewId']] = authored_places(before_physics, historical)
         rows = [row for values in policy['views'].values() for row in values]
@@ -1517,8 +1518,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
         # This includes both revised wave paths and the first-use semesters.
         # In the course without a Land the new closing task on circular motion
         # extends the path of ten witnesses by one step (23 December 2026).
+        # There the closing tasks on standing waves and on the wave equation are
+        # now the first use for two and eight witnesses (24 December 2026).
         self.assertEqual(hashlib.sha256(json.dumps(sorted(live.items()), sort_keys=True).encode()).hexdigest(),
-                         'bcdd9a677cb7bc1e4a1cd22dcb4f45b93254ac6c44979103b4b177a5a8dc03d4')
+                         '9aee946547355cb7a778b9efa46205ae9ddefaabfd9ab76db570c5cd188117b3')
 
     def test_planar_source_target_keeps_one_earlier_learning_place(self):
         policy = read(ROOT / 'app/scripts/config/math-planar-vector-placements.json')
@@ -3187,12 +3190,24 @@ class MathematicsStageViewsTest(unittest.TestCase):
             '52e57eb5-7cd1-5df0-a8c6-7b090f097d9f': 1,  # Vierfeldertafeln
             '70efdec0-110c-5564-849b-bc05cfff0f6a': 1,  # Kombinationen
             '935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e': 1,  # Fakultäten
+            '976def9e-c81c-5875-9d87-a1024318ce48': 4,  # Raumgerade am Punkt spiegeln (Hessen LK)
             'c3b9c561-dd83-5903-9ec6-49c7f51bafd5': 1,  # Bedingte
             'd711bc18-c27c-4739-8289-edac53dc8ba3': 5,  # Zufallsgrößen
             'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a': 3,  # Binomialkoeffizienten
         })
+        # Parallel and perpendicular edges of simple bodies no longer need vectors,
+        # so the two Hessian Sek I views lose the chain behind them (24 December 2026).
+        self.assertEqual(retired_by_path, {key: 2 for key in (
+            '3b6fa042-af1e-5c48-a9d0-798a2ab876d0',  # Betrag in der Ebene
+            '50eb5156-5046-5887-80dc-3128c5f8cbd6',  # Längen und Winkel einfacher Körper
+            '68d4faef-1a56-5898-9c31-80b7d5d2e430',  # Abstand zweier Punkte im Raum
+            '69eda7f9-1898-5220-932d-e7bec839b7af',  # Streckenlängen im Raum
+            '9460c3ff-e72d-4107-bc73-087d217200aa',  # Skalarprodukt und Orthogonalität
+            'be0e8715-3c3a-5ffb-937a-0b6bce4f01d8',  # Vektoren im Raum
+            'bffb05f4-9887-54d8-99f0-5ec670e8e04c',  # Rechnen mit ebenen Vektoren
+            'fb7a4fa0-03b5-53b4-bd86-608480b748a1',  # Betrag im Raum
+        )})
         # The two counting skills still prepare the hypergeometric model.
-        self.assertEqual(retired_by_path, {})
         unordered = '1b67aeb4-2a55-531f-94da-283b4e3df5f1'
         self.assertIn(unordered, n.goals['1462c189-8679-5f32-bf58-6e81e99e4635']['requires'])
         self.assertNotIn(unordered, n.prerequisite_closure('0408ac7f-0530-5de5-b248-cf581c9b5a17'))
