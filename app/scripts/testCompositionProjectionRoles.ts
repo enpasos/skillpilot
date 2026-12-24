@@ -703,9 +703,9 @@ const pyramidPreparationWitnesses = [
     '5390691d-1b7c-5572-9589-a69c2bba9a27',
   ],
   [
-    q2VolumeExam.id, '5f548596-9bc3-532e-88a0-81d5029809e9',
-    '636b3e2d-c687-5469-8850-e085df06878d', 'b4fd63de-1e36-5efd-ae0a-6c5e7741b0d2',
-    'eb070ed2-7ef4-5afe-b203-190ebb0116af', '50eb5156-5046-5887-80dc-3128c5f8cbd6',
+    q2VolumeExam.id, '288633c1-f61c-5b48-af7e-a80357f96cad',
+    '1e77bb2f-0cd6-5961-b0fb-230317c73fce', '79c4cd21-af64-5925-968e-9bc1f74cd0ad',
+    '66a96282-340d-5220-91a6-cc97e2ec2220', 'ec6447d1-97da-5b77-94ae-4973b43f094e',
     '9460c3ff-e72d-4107-bc73-087d217200aa',
   ],
 ]
@@ -847,6 +847,13 @@ for (const [target, previous, current] of [
     assert(learnerFacingGoalById.has(id), `${target}: missing goal in the Hessen LK lookup: ${id}`)
   }
 }
+// Direct edges that a certified two-edge path replaced: target, intermediary, prerequisite.
+const hesseLkReplacedDirectEdges = [
+  // Atomic tail[521].
+  ['508292f2-671b-4fd3-acbf-53d705e44693', 'efc3506a-5f35-4d77-9498-d70a091a470b', '4ac925cf-3862-4810-be2a-d92efff7d735'],
+  // The distance of two lines first asks for their relative position (24 December 2026).
+  ['509ae03b-96b1-4bb1-b015-b83d14569dae', '69beb31d-5d02-4505-9500-3ec81af86f1e', 'effe43eb-cabe-56cb-a228-35887d7915c1'],
+] as const
 hesseLkDirectPrerequisiteClosure.forEach(([targetGoalId, prerequisiteGoalId]) => {
   assert.equal(
     compositionViewExposesGoal(
@@ -857,11 +864,11 @@ hesseLkDirectPrerequisiteClosure.forEach(([targetGoalId, prerequisiteGoalId]) =>
     true,
     `The reviewed Hessen LK target ${targetGoalId} must stay learner-facing.`,
   )
-  if (targetGoalId === '508292f2-671b-4fd3-acbf-53d705e44693'
-      && prerequisiteGoalId === '4ac925cf-3862-4810-be2a-d92efff7d735') {
-    // Atomic tail[521] replaces only this redundant direct edge with its
-    // certified two-edge path. Every other pair below remains directly authored.
-    const witness = [targetGoalId, 'efc3506a-5f35-4d77-9498-d70a091a470b', prerequisiteGoalId]
+  const witness = hesseLkReplacedDirectEdges.find(
+    ([target, , prerequisite]) => target === targetGoalId && prerequisite === prerequisiteGoalId,
+  )
+  if (witness) {
+    // Every other pair of the closure remains directly authored.
     for (const [scope, goalById] of [
       ['canonical', canonicalGoalById],
       ['learner-facing Hessen LK', learnerFacingGoalById],
