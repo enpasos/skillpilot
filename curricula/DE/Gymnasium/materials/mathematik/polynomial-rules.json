@@ -106,23 +106,23 @@
       "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
       "de": {
         "title": "Wie schnell steigt die Last zwischen zwei Signalen?",
-        "prompt": "Ein kleiner Kran hebt eine Last. Die Höhe in Zentimetern ist in den ersten fünf Sekunden $s(t)=20+t^3-6t^2+15t$, die Zeit $t$ in Sekunden. Der Kran gibt jeweils bei einer Aufwärtsgeschwindigkeit von 12 cm/s ein Signal. Bestimme die beiden Zeiten und die zugehörigen Höhen. Wie schnell steigt die Last zwischen den Signalen im Mittel?",
-        "hint": "In welcher Gleichung kommt die Geschwindigkeit vor? Stelle sie so um, dass du eine quadratische Gleichung lösen kannst. Mit welchen beiden Messpunkten kannst du anschließend rechnen?",
-        "solution": "Glied für Glied erhalte ich $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. Bei der gesuchten Geschwindigkeit gilt $3t^2-12t+15=12$, also $(t-2)^2=3$. Die Zeiten sind $2-\\sqrt3$ und $2+\\sqrt3$ Sekunden. Für die Probe schreibe ich $s^\\prime(t)=3(t-2)^2+3$. Beide Zeiten liefern 12. Setze ich sie in die Höhe ein, erhalte ich etwa 23,6 cm und 44,4 cm. Die Last gewinnt in etwa 3,46 Sekunden rund 20,8 cm an Höhe. Das sind im Mittel ungefähr 6 cm/s. Genau gerechnet ergibt sich $\\frac{12\\sqrt3}{2\\sqrt3}=6$. An beiden Enden beträgt die Geschwindigkeit 12 cm/s, dazwischen ist sie kleiner.",
+        "prompt": "Ein kleiner Kran hebt eine Last. Die Höhe in Zentimetern ist in den ersten fünf Sekunden $s(t)=20+t^3-6t^2+15t$, die Zeit $t$ in Sekunden. Nach einer Sekunde und nach drei Sekunden gibt der Kran ein Signal. Wie schnell steigt die Last genau in diesen beiden Augenblicken? Wie schnell steigt sie zwischen den Signalen im Mittel? Erkläre, warum die Werte nicht übereinstimmen.",
+        "hint": "Welche Funktion gibt die Geschwindigkeit in einem Augenblick an? Für das Mittel brauchst du nur die beiden Höhen. Was macht die Geschwindigkeit in der Mitte zwischen den Signalen?",
+        "solution": "Glied für Glied erhalte ich $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. Beim ersten Signal ist $s^\\prime(1)=3-12+15=6$, beim zweiten $s^\\prime(3)=27-36+15=6$. Die Last steigt in beiden Augenblicken mit 6 cm/s. Für das Mittel brauche ich die Höhen $s(1)=30$ und $s(3)=38$. Die Last gewinnt in zwei Sekunden 8 cm, das sind im Mittel $\\frac{38-30}{3-1}=4$ cm/s. Zwischen den Signalen muss sie also langsamer gewesen sein als an den beiden Enden. Die Probe in der Mitte bestätigt das. Dort ist $s^\\prime(2)=12-24+15=3$, die Last steigt nur noch mit 3 cm/s.",
         "evidenceCriteria": [
           "Erkläre die Ableitung jedes Summanden und vereinfache.",
-          "Finde alle Zeiten mit der gemessenen Geschwindigkeit.",
+          "Bestimme die Geschwindigkeit in beiden Augenblicken aus der Ableitung.",
           "Vergleiche die momentane Geschwindigkeit mit dem Mittelwert zwischen den Signalen."
         ]
       },
       "en": {
         "title": "How fast does the load rise between two signals?",
-        "prompt": "A small crane lifts a load. During the first five seconds its height in centimetres is $s(t)=20+t^3-6t^2+15t$, with $t$ in seconds. The crane beeps each time the upward velocity is 12 cm/s. Find both times and the corresponding heights. How fast does the load rise on average between the beeps?",
-        "hint": "Which equation involves the velocity? Rearrange it to obtain a quadratic equation. Which two points can you then use?",
-        "solution": "Term by term I get $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. For the given velocity $3t^2-12t+15=12$, so $(t-2)^2=3$. The times are $2-\\sqrt3$ and $2+\\sqrt3$ seconds. To check I write $s^\\prime(t)=3(t-2)^2+3$. Both times give 12. Substituting into the height function gives about 23.6 cm and 44.4 cm. The load rises about 20.8 cm in about 3.46 seconds, giving an average of about 6 cm/s. Using exact values gives $\\frac{12\\sqrt3}{2\\sqrt3}=6$. At both ends the velocity is 12 cm/s, and in between it is lower.",
+        "prompt": "A small crane lifts a load. During the first five seconds its height in centimetres is $s(t)=20+t^3-6t^2+15t$, with $t$ in seconds. The crane beeps after one second and after three seconds. How fast is the load rising at exactly these two instants? How fast does it rise on average between the beeps? Explain why the values differ.",
+        "hint": "Which function gives the velocity at an instant? For the average you only need the two heights. What does the velocity do halfway between the beeps?",
+        "solution": "Term by term I get $s^\\prime(t)=0+3t^2-6\\cdot2t+15=3t^2-12t+15$ in cm/s. At the first beep $s^\\prime(1)=3-12+15=6$, at the second $s^\\prime(3)=27-36+15=6$. The load is rising at 6 cm/s at both instants. For the average I need the heights $s(1)=30$ and $s(3)=38$. The load gains 8 cm in two seconds, which is $\\frac{38-30}{3-1}=4$ cm/s on average. So between the beeps it must have been slower than at the two ends. Checking the midpoint confirms this. There $s^\\prime(2)=12-24+15=3$, so the load is rising at only 3 cm/s.",
         "evidenceCriteria": [
           "Explain the derivative of each term and simplify.",
-          "Find all times with the recorded velocity.",
+          "Find the velocity at both instants from the derivative.",
           "Compare the instantaneous velocity with the average velocity between the beeps."
         ]
       }
