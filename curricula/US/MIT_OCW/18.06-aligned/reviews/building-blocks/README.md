@@ -137,7 +137,7 @@ The readings of 21 December had the texts of these ten comics but not their pict
 |---|---|---|
 | `u10-eigenvalues` | [path](u10-eigenvalues-path-2026-12-24.md), two calls | [approval](u10-eigenvalues-acceptance-2026-12-24.md) |
 | `u11-differential-equations` | [path](u11-differential-equations-path-2026-12-24.md), two calls | [approval](u11-differential-equations-acceptance-2026-12-24.md) |
-| `u11-markov` | [path](u11-markov-path-2026-12-24.md), two calls | [approval](u11-markov-acceptance-2026-12-24.md) |
+| `u11-markov` | [path](u11-markov-path-2026-12-24.md), three calls | [approval](u11-markov-acceptance-2026-12-24.md) |
 
 **What the readings found.** No comic kept a learner from walking the path, and the worked numbers were right. The readings named nine errors to fix:
 

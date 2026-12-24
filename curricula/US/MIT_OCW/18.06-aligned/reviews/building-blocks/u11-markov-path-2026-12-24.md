@@ -12,7 +12,7 @@
 | Verdict | confirmed |
 | English edition | equivalent |
 | Occasion | The first reading of this block that included the pictures of its idea comics: u11-05-markov-matrices, u11-06-markov-steady-state. The rest of the block has not changed since the [reading of 21 December 2026](u11-markov-path-2026-12-21.md). |
-| Method | Claude Code 2.1.356, effort high, no tools. Two fresh calls. Call 1 read the learner packet A and the full prior knowledge in both languages, the German grading packet B, the package entries of the comics, and every comic as a picture in both languages (comicsSha256 `sha256:bf5b3717c39ccf02597741192721a4c8d196aa8cc130993237652d0ed89499a0`). Call 2 got that answer, what was done with each finding, the corrected packet A in both languages, the package entries and all pictures of the comics (the comicsSha256 above). |
+| Method | Claude Code 2.1.356, effort high, no tools. Three fresh calls. Call 1 read the learner packet A and the full prior knowledge in both languages, the German grading packet B, the package entries of the comics, and every comic as a picture in both languages (comicsSha256 `sha256:bf5b3717c39ccf02597741192721a4c8d196aa8cc130993237652d0ed89499a0`). Call 2 got that answer, what was done with each finding, the corrected packet A in both languages, the package entries and all pictures of the comics (the comicsSha256 above). Call 3 got both answers, what was done with each open finding, packet A in both languages, the package entries and all pictures of the comics (the comicsSha256 above). |
 
 The pictures the reader confirmed, all in `comics/u11/`:
 
@@ -241,6 +241,57 @@ The German and English comics state the same mathematics, with the same numbers 
 ## 4. The path
 
 The path can be walked. The corrected comics need nothing beyond the lessons and prior knowledge. The hypotheses now shown beside the bound argument are already in the lesson of goal 1, so they give away nothing new for the closing task. That the lessons and closing task are unchanged rests on the program comparison you describe.
+
+Comics correct: yes
+Editions of the comics: equivalent
+Closing task untouched: yes
+Path: confirmed
+
+## Corrections after call 2
+
+- **Package sentence of comic 1**: Shortened in both languages, because the package allows at most 300 characters per sentence. "Without a determinant" and "lies in N(A − I)" are gone; the reason, the condition and the two statements on real eigenvalues and on λ ≠ 1 stayed. German: "Eine Markov-Matrix A (aᵢⱼ ≥ 0, Spaltensummen 1) hat stets den Eigenwert 1, weil sich die Zeilen von A − I zur Nullzeile addieren; ein Eigenvektor dazu ist meist nicht (1,…,1). Reelle Eigenwerte erfüllen |λ| ≤ 1, und Eigenvektoren zu λ ≠ 1 haben ∑ xᵢ = 0!" Nothing else has changed since your last reading, and all pictures are the same.
+
+## Call 3 · the last changes
+
+# Check of the corrections: Markov matrices and steady states
+
+**Result:** All fix findings from reading 1 are resolved in both editions. The shortened package sentence of comic 1 introduces no error, and nothing blocks the path.
+
+## 1. My findings, one by one
+
+| Finding | Status | Why |
+|---|---|---|
+| **F1** (fix): "(1,…,1) is not the eigenvector" without its condition | **resolved** | The sign asks "Ist / Is A·(1,…,1) = (1,…,1)?". The bubbles say "nicht immer" / "always", the titles "selten" / "Rarely", and the package sentences "meist nicht" / "usually not". The left card computes the row sums for its own A, and the core idea states the exact condition. |
+| **F2** (fix): titles differed | **resolved** | Both pictures and both package titles say "selten" / "Rarely". |
+| **F3** (fix): "Zeilensumme 0 in A − I" | **resolved** | The shortened sentence still says that the rows of A − I add up to the zero row, in both languages. For the comic's A the three rows do add to (0, 0, 0). |
+| **F4** (note): x not named | **left as a note, acceptable** | N(A − I) is no longer in the package sentence. The sentence still speaks only of A, its eigenvalues and "ein Eigenvektor dazu" / "an eigenvector for it", so the later "eigenvectors" reads as eigenvectors of A. The panel 1 board is unchanged, and panel 3 states A·x = λ·x. |
+| **F5** (note): bound line without a reason | **resolved** | Both right cards name "all aᵢⱼ ≥ 0, column sums 1" with the estimate. |
+| **F6** (note): loose wording | page text **resolved**; bubbles **left as a note, acceptable** | The page text says "always" for Aᵀ and "usually not" for A. The bubbles differ in wording, and each is true. |
+| **F7** (note): A not called Markov | **resolved** | Both package sentences of comic 2 say "Markov matrix". |
+| **F8** (note): \|λ₂\| = 1 given as the cause | **resolved** | Both right cards give λ₂ = −1 as the cause. "\|λ₂\| = 1" in the heading is true for P. |
+| **F9** (note): limit matrix read as a general rule | **resolved** | The pictures say "Das A links" / "The left A", and the texts say "this A". |
+| **F10** (note): the picture omits some things | **left as a note, acceptable** | "Expected" in panels 3 and 4, u₁ and "daily" are omissions. The page text and lesson supply them. |
+| **F11** (note): garbled English bubble | **resolved** | "while swap P has a steady p, yet (1, 0) never settles?!" is understandable. |
+| **F12** (note): two unclear characters | **resolved** | The German sign shows a multiplication dot, and the English subscript reads ij. |
+
+## 2. New errors
+
+I found none. In the shortened sentence of comic 1:
+
+- **Eigenvalue 1:** A Markov matrix is square, and its columns sum to 1. So the rows of A − I add to the zero row, and A − I is singular.
+- **Eigenvector:** "usually not (1,…,1)" is right, since A·(1,…,1) = (1,…,1) holds only when all row sums are 1.
+- **Bound:** \|λ\| ≤ 1 for real eigenvalues is right.
+- **Zero sum:** ∑xᵢ = λ·∑xᵢ, so λ ≠ 1 forces ∑xᵢ = 0.
+
+The removed wording takes no hypothesis with it. "Without a determinant" is still in the package titles, and N(A − I) is still on the panel 1 board and in panel 3.
+
+## 3. Two editions
+
+The German and English comics state the same mathematics, with the same numbers and hypotheses, in text, pictures and package entries. The two shortened sentences correspond clause by clause.
+
+## 4. The path
+
+The path can be walked with the comics as they are. They need nothing beyond the lessons and prior knowledge. That the lessons and closing task are unchanged rests on the program comparison you describe.
 
 Comics correct: yes
 Editions of the comics: equivalent
