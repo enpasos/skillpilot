@@ -508,6 +508,18 @@ the geometric tangent. The same check applies to the individually reviewed
 cards in other courses. Preserve the existing release checks and the learner's
 schedule and results. See the [course comparison](curricula/DE/Gymnasium/quality/learning-units/math-physics-learning-flow-20261213-motion-v1/projections/README.md#karten).
 
+**Cards outside the learner's curriculum (built 24 December 2026).** In
+Mathematics and Physics a card whose understanding goals all lie outside the
+learner's curriculum of the subject is neither offered nor counted. The
+curriculum here is every goal of the learner's view, targets and
+preparations. Before, such a card was released at once and untaught: nine
+upper stage cards in the lower stage of Baden-Württemberg, and with one
+common lower stage deck 30 to 109 cards per Land. The national courses keep
+their stricter rule, a counted origin. A card without a named origin stays.
+Nothing stored is rewritten. A card returns when a change of course brings
+its goal in. The rule is `SrsCardScope.withinCurriculum`, applied by
+`LearnerService.baseCardScope`; other subjects are unchanged.
+
 ## Product decision of 9 December 2026: the extremum criterion with the second derivative has its own goal
 
 The Product Owner reported a gross error in Hessian G9 E.3: no goal text of

@@ -378,6 +378,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         cls.path_b_former = released & editions.keys()
         cls.path_b_tasks = {editions.get(task, task) for task in released}
         cls.course_tasks = {row['goalId'] for row in replay['courseTasks']['tasks']}
+        cls.course_goals = {row['goalId'] for row in replay['courseGoals']['goals']}
         # The tasks of an advanced block belong to the advanced course only.
         course = read(ROOT / 'scripts/config/canonical-course-mathematik.json')
         cls.advanced_tasks = {task for block in course['blocks'] if block['level'] == 'L'
@@ -389,7 +390,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(self.path_b['previousCatalogSha256WithoutLearningUnits'],
                          'cfc001b7891eaa37f6b4734f7721962f4033292c03e4842c66b619270af6edfc')
         root_additions = self.path_b_tasks | self.course_tasks | {HARMONIC_TASK}
-        additions = root_additions | PREVIOUS_Q3.keys()
+        additions = root_additions | self.course_goals | PREVIOUS_Q3.keys()
         self.assertTrue(additions <= live.atoms(root))
         for task in root_additions:
             self.assertEqual(live.depths(root)[task], 1)

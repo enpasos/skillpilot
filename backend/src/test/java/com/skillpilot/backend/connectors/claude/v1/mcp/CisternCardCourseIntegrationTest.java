@@ -142,16 +142,22 @@ class CisternCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSuppor
         var targets = learners.getLearningPlanCompletionContext(learnerId).level2TargetGoalIds();
         assertThat(targets).contains(DECK).doesNotContain(MEAN, STOCK, BALANCE);
         var initial = learners.getClientState(learnerId, DECK);
-        assertThat(initial.excludedCardIds()).containsExactlyInAnyOrder(MEAN_CARD, STOCK_CARD, BALANCE_CARD);
+        // Upper stage goals are no part of this lower stage curriculum, so their cards are neither asked nor counted.
+        var outsideTheLowerStage = java.util.Set.of(MEAN_CARD, STOCK_CARD, BALANCE_CARD,
+                "math_analysis_c02", "math_analysis_c03", "math_analysis_c04", "math_analysis_c05", "math_analysis_c08",
+                "math_analysis_c10", "math_analysis_c13", "math_analysis_c14", "math_analysis_c15");
+        assertThat(initial.excludedCardIds()).containsExactlyInAnyOrderElementsOf(outsideTheLowerStage);
         assertThat(initial.lockedCardIds()).contains(MEAN_CARD, STOCK_CARD, BALANCE_CARD);
 
         learned(MEAN);
         learned(STOCK);
         learned(BALANCE);
+        learned("d2b8f4e7-2418-412b-881f-917f04d26fca");
         assertThat(learners.getClientState(learnerId, DECK).excludedCardIds())
-                .containsExactlyInAnyOrder(MEAN_CARD, STOCK_CARD, BALANCE_CARD);
+                .containsExactlyInAnyOrderElementsOf(outsideTheLowerStage);
         var practice = learners.startMemoryPractice(learnerId, "de", new MemoryPracticeStartRequest(DECK));
-        assertThat(practice.progress().totalCards()).isEqualTo(9);
-        assertThat(practice.cards()).extracting(c -> c.cardId()).doesNotContain(MEAN_CARD, STOCK_CARD, BALANCE_CARD);
+        assertThat(practice.cards()).extracting(c -> c.cardId())
+                .containsExactlyInAnyOrder("math_analysis_c17", "math_analysis_c18", "math_analysis_c19");
+        assertThat(practice.progress().totalCards()).isEqualTo(3);
     }
 }

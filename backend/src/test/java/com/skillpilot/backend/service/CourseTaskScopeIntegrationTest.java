@@ -950,12 +950,14 @@ class CourseTaskScopeIntegrationTest {
         List<SrsCard> cards = deckCards(target, deck);
         SrsCardRelease counting = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", projection, deck, SrsCardRelease.all());
         List<SrsCard> counted = counting.countedCards(cards);
-        // Measured on 5 December 2026: 12 of the deck's 16 cards count for the Grundkurs; the deck stays completable.
-        assertThat(cards).hasSize(16);
+        // Measured on 24 December 2026: 12 of the deck's 18 cards count for the Grundkurs; the deck stays completable.
+        // The cards c17 and c18 belong to goals outside the Hessian course, so they are neither asked nor counted.
+        Set<String> outsideHesse = Set.of("physics_q2_c17", "physics_q2_c18");
+        assertThat(cards).hasSize(18);
         assertThat(counted).hasSize(12);
         Set<String> countedOrigins = ReflectionTestUtils.invokeMethod(target, "countedCardOriginGoals", projection);
         for (SrsCard card : cards) {
-            if (counted.contains(card)) continue;
+            if (counted.contains(card) || outsideHesse.contains(card.id())) continue;
             assertThat(card.understandingGoalIds()).as("origins of %s", card.id()).anyMatch(excluded::contains)
                     .noneMatch(countedOrigins::contains);
         }
@@ -968,7 +970,7 @@ class CourseTaskScopeIntegrationTest {
             assertThat(card.understandingGoalIds()).as("origins of %s", card.id()).anyMatch(targets::contains);
             assertThat(release.isReleased(card)).as("%s without learning", card.id()).isFalse();
         }
-        // The Leistungskurs counts every card.
+        // The Leistungskurs counts every card of a goal that Hesse teaches.
         Object advanced = projection(learner(PHYSICS, "DE-HE", "SekII", null, "LK"));
         SrsCardRelease all = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", advanced, deck, SrsCardRelease.all());
         assertThat(all.countedCards(cards)).hasSize(16);

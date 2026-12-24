@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `app/public/data/goal-source-rationales-math-public.json`
 
-Generated: 2026-12-24T10:17:19.687Z
+Generated: 2026-12-24T14:09:45.697Z
 
 Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung schon skaliert. Er ist ein Status- und Arbeitslisten-Artefakt: offene Eintraege blockieren die Runtime nicht, machen aber sichtbar, welche Ziel- und Relationstexte noch aufgebaut werden muessen.
 
@@ -16,22 +16,22 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 
 | Metric | Value |
 | --- | --- |
-| Alle Mathematik-Ziele | 1464 |
-| Atomare Blattleernziele | 1186 |
-| Davon relevant fuer Quellenbegruendung | 814 |
-| Memory-/Nicht-Content-Blattziele | 372 |
+| Alle Mathematik-Ziele | 1466 |
+| Atomare Blattleernziele | 1188 |
+| Davon relevant fuer Quellenbegruendung | 815 |
+| Memory-/Nicht-Content-Blattziele | 373 |
 | Clusterziele | 278 |
 | Runtime-Quellenbegruendungen | 759 |
 | Runtime-Ziele mit klassischem Quellenweg | 759 |
 | Runtime-Ziele mit MEM/FWU-konsistenter Route | 265 |
-| Relevante Blattziele mit klassischem Quellenweg | 759/814 (93.2%) |
-| Relevante Blattziele mit MEM/FWU-konsistenter Route | 265/814 (32.6%) |
-| Relevante Blattziele ohne Runtime-Quellenbegruendung | 55 |
+| Relevante Blattziele mit klassischem Quellenweg | 759/815 (93.1%) |
+| Relevante Blattziele mit MEM/FWU-konsistenter Route | 265/815 (32.5%) |
+| Relevante Blattziele ohne Runtime-Quellenbegruendung | 56 |
 | Relevante Blattziele mit Runtime-Classic-Gap | 0 |
 | Cluster mit direkter Runtime-Quellenbegruendung | 0/278 |
 | Cluster ohne direkte Runtime-Quellenbegruendung | 278 |
-| contains-Relationen mit Begruendungstext | 0/1598 |
-| requires-Relationen mit Begruendungstext | 0/1968 |
+| contains-Relationen mit Begruendungstext | 0/1600 |
+| requires-Relationen mit Begruendungstext | 0/1971 |
 
 ## Interpretation
 
@@ -45,7 +45,7 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | --- | --- | --- | --- | --- |
 | Q4 | 164 | 125 (76.2%) | 43 (26.2%) | 39 |
 | E | 97 | 89 (91.8%) | 27 (27.8%) | 8 |
-| Q3 | 76 | 73 (96.1%) | 19 (25.0%) | 3 |
+| Q3 | 77 | 73 (94.8%) | 19 (24.7%) | 4 |
 | J9 | 54 | 51 (94.4%) | 23 (42.6%) | 3 |
 | Q2 | 141 | 139 (98.6%) | 20 (14.2%) | 2 |
 | J10 | 61 | 61 (100.0%) | 30 (49.2%) | 0 |
@@ -63,7 +63,7 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | unknown | 385 | 338 (87.8%) | 79 (20.5%) | 47 |
 | Analysis | 133 | 128 (96.2%) | 51 (38.3%) | 5 |
 | Mathematik | 4 | 2 (50.0%) | 0 (0.0%) | 2 |
-| Stochastics | 2 | 1 (50.0%) | 1 (50.0%) | 1 |
+| Stochastics | 3 | 1 (33.3%) | 1 (33.3%) | 2 |
 | Geometry | 89 | 89 (100.0%) | 45 (50.6%) | 0 |
 | LinearAlgebra | 70 | 70 (100.0%) | 7 (10.0%) | 0 |
 | Algebra | 56 | 56 (100.0%) | 36 (64.3%) | 0 |
@@ -137,6 +137,7 @@ Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung sch
 | Differentialrechnung in Sachzusammenhängen auswählen und anwenden (canonical_math_sek2_q4_diff_integral_methods_context_validate_by_differential_context) | Q4 | Analysis | CANONICAL.MATH.SEK2.Q4.DIFF_INTEGRAL_CONTEXT_VALIDATE_BY.DIFFERENTIAL_CONTEXT | Mathematik > Integralrechnung und Differenzialgleichungen > Integralbegriffe, Rekonstruktion und Kontextdeutung (Sek II) > Anwendungen der Integralrechnung > Differential- und Integralrechnung in Sachzusammenhängen reflektiert anwenden > Differentialrechnung in Sachzusammenhängen auswählen und anwenden |
 | Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten (canonical_math_sek1_j9_read_quadratic_axes_and_signs) | J9 | Analysis | CANONICAL.MATH.SEK1.J9.2A2A | Mathematik > Jahrgangsstufe 9 > Quadratische Funktionen beschreiben und anwenden > Quadratische Funktionen und Gleichungen grundlegend untersuchen > Quadratische Funktionen in Darstellungen deuten > Quadratische Funktionen in Graphen, Darstellungen und Parametern deuten > Eigenschaften quadratischer Funktionen aus Graphen ablesen > Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten |
 | Statistische Erhebungen exemplarisch planen und dokumentieren | Q3 | Stochastics | CANONICAL.MATH.SEK2.STATISTICS.SURVEYS.PLAN_AND_DOCUMENT | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Statistik und weitere Wahrscheinlichkeitsverteilungen > Q3.5 Statistik: Datenanalyse und Modellvergleich > Zufallsexperimente statistisch auswerten > Statistische Erhebungen planen, auswerten und kritisch beurteilen > Statistische Erhebungen planen und Daten aufbereiten > Statistische Erhebungen exemplarisch planen und dokumentieren |
+| Einen unbekannten Anteil aus einer Stichprobe schätzen (canonical_math_estimate_population_proportion) | Q3 | Stochastics | CANONICAL.MATH.SEK2.STATISTICS.ESTIMATE_PROPORTION | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Stichprobenkennwerte, Bernoulli-Modelle und Binomialverteilungen > Einen unbekannten Anteil aus einer Stichprobe schätzen |
 | Empirische und theoretische Wahrscheinlichkeit unterscheiden (canonical_math_q3_distinguish_empirical_and_theoretical_probability) | Q3 | unknown | - | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Wahrscheinlichkeiten und Verteilungen (Sek II) > Grundlegende Begriffe und Methoden der Stochastik > Statistischen Wahrscheinlichkeitsbegriff anwenden > Empirische und theoretische Wahrscheinlichkeit unterscheiden |
 | Relative Streuung binomialverteilter Zufallsgrößen berechnen (LK) | Q3 | unknown | - | Mathematik > Wahrscheinlichkeitsverteilungen, Hypothesentests und Statistik > Stochastik, Tests und Statistik (Sek II) > Wahrscheinlichkeiten und Verteilungen (Sek II) > Wahrscheinlichkeitsverteilungen (Überblick) > Relative Streuung binomialverteilter Zufallsgrößen berechnen (LK) |
 | Zwischen Komponenten und Richtungswinkel umrechnen (planar_vector_direction_angle) | J9 | Mathematik | PLANAR_VECTOR_DIRECTION_ANGLE | Mathematik > Zwischen Komponenten und Richtungswinkel umrechnen |

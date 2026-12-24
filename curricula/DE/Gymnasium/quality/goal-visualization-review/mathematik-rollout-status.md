@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-24T06:16:31.102Z
+Generated: 2026-12-24T14:07:46.634Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1464 |
-| Atomare Ziele im Visualisierungs-Scope | 814 |
-| Ziele mit primaerem Visualisierungslink | 814 |
+| Alle Ziele in der Landschaft | 1466 |
+| Atomare Ziele im Visualisierungs-Scope | 815 |
+| Ziele mit primaerem Visualisierungslink | 815 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 814 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 815 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -31,7 +31,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | Provider-Quota-blockierte Ledger | 2 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
 | Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 0 |
-| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 67 |
+| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 68 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -41,7 +41,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | `accepted` | 23 |
 | `ai-reviewed` | 7 |
 | `approved` | 9 |
-| `pilot` | 775 |
+| `pilot` | 776 |
 
 ## Ledger Decisions
 
@@ -192,6 +192,7 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `3017e774-8d9f-5129-828f-7684db5afc1e` | Dreiecke aus Kongruenzangaben konstruieren | `deferred_provider_limitation` | `sha256:90cc10eb382f715b7cfc217685d2ee8c86eef357d7d651b7d71ef31877799a71` |
 | `570d5931-f126-5bb4-8b7f-db236d6b727f` | Eine Kreistangente im Berührpunkt konstruieren | `deferred_provider_limitation` | `sha256:48971c7fddbb8ab7fdf890a2a65f0063ad7ea617df5341823ae5c23f84031778` |
 | `976def9e-c81c-5875-9d87-a1024318ce48` | Eine Raumgerade an einem Punkt spiegeln (LK) | - | `sha256:a88da81e42825ebffe3a81e5cbc811116e820bce467b320d65d53f99e4aaf2a9` |
+| `e712d450-9fd7-5f99-8148-4ae27f4f777e` | Einen unbekannten Anteil aus einer Stichprobe schätzen | - | `sha256:405a1b3bb1769e8e37cfa93fd3066e50739db6a9d177ab8491fb1a83b05b126b` |
 | `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `deferred_provider_limitation` | `sha256:4fbd8328581da6ab5f79903b9d874bcf0c5d2f765c4582897e222c4b4240332e` |
 | `a1c79897-6ded-57f8-bee1-2d365a5083c9` | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen | - | `sha256:8697ead37c9f52e0dbf5474a6a2f964fb249118e0f52b3d29134dbf660d57a23` |
 | `53d52b0c-1fd7-4a36-bc14-ba41e7dc6d5d` | Fixgeraden affiner Abbildungen untersuchen (LK, A1) | - | `sha256:cf5253f1819d27b671c6d780fc3e22b46ff24b127508603bb069771aa890863c` |
@@ -202,9 +203,8 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `ad26e4d9-b025-57ec-8f25-df4a2415cc62` | Größen mit geeigneten Messmitteln erfassen | `deferred_provider_limitation` | `sha256:110889b4aa70f56e8cc5803ca3cf482bb5400f2a48ea90d4abdf98dcc73f82c1` |
 | `04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8` | Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK) | `deferred_provider_limitation` | `sha256:579872722ce77aea68631aabadb72d185737051401e5cb884fb92ce70e77ece5` |
 | `8823e26e-694c-581b-9adf-4db7db6f43c9` | Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen | `deferred_provider_limitation` | `sha256:1d1942cdde3d42dd8086ad98ded83431986b4f6e27487e9f88c450a3d0cfc8a7` |
-| `d2b8f4e7-2418-412b-881f-917f04d26fca` | Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen | - | `sha256:8e5eb6aaaa0ed3fc7833f86d98c22b09945fa5eb2394dcbb7cfe34ed6a0bc8ae` |
 
-Weitere 37 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 38 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Linked Without Accepted Ledger Review or Current AI QA
 

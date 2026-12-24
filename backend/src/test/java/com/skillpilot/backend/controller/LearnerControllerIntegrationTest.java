@@ -2211,6 +2211,7 @@ public class LearnerControllerIntegrationTest {
         applyReviewedAccelerationChanges(scopes);
         attachReviewedPreparations(scopes, "/course-order-reviewed-preparations.json", 20, 56, 131);
         attachReviewedPreparations(scopes, "/path-b-reviewed-preparations.json", 8, 6, 20);
+        attachReviewedPreparations(scopes, "/q2-q3-reviewed-preparations.json", 9, 4, 18);
         return scopes;
     }
 
@@ -2466,6 +2467,15 @@ public class LearnerControllerIntegrationTest {
                 default -> { }
             }
         }
+        // The basic level of the KMK standards names the product rule, simple compositions of functions and parameters
+        // in context. The three goals are regular in the Grundkurs since 24 December 2026.
+        String parameterGoal = "91e2f564-3bc8-4924-af85-2a3fa84c1471";
+        boolean basicLevelGoals = CANONICAL_MATH_ID.equals(landscapeId) && "CrossStage".equals(stage) && "GK".equals(course)
+                && Set.of("DE-RP", "DE-SH").contains(jurisdiction);
+        if (basicLevelGoals) {
+            additions.addAll(Set.of(parameterGoal, "cf48c918-f6c1-5429-8da6-14df43f2f550",
+                    "d8f1fd06-785e-5d15-a8e5-7d8b36f91287"));
+        }
         Set<String> preparationsNow = CANONICAL_CHEMISTRY_ID.equals(landscapeId) && "SekI".equals(stage)
                 ? CHEMISTRY_SEK_I_PREPARATIONS.getOrDefault(jurisdiction, Set.of()) : Set.of();
         if (CANONICAL_PHYSICS_ID.equals(landscapeId) && "SekI".equals(stage)) {
@@ -2486,6 +2496,8 @@ public class LearnerControllerIntegrationTest {
         seeds.addAll(additions);
         softly.assertThat(projection.seedAtomicGoalIds()).as(key + " exact reviewed seed identities")
                 .containsExactlyInAnyOrderElementsOf(seeds);
+        // SH already learned the parameter goal as a preparation.
+        if (basicLevelGoals && "DE-SH".equals(jurisdiction)) additions.remove(parameterGoal);
         if (CANONICAL_MATH_ID.equals(landscapeId) && "SekI".equals(stage)) {
             // Only preparation changes. A statistical survey needs no differentiation.
             if (Set.of("DE-BB", "DE-BE").contains(jurisdiction)) {
@@ -2672,12 +2684,14 @@ public class LearnerControllerIntegrationTest {
         // The cistern task adds one target in each sampled cross-stage course.
         // In HE, GK gains the core exam and LK replaces one combined exam with two.
         // Path A adds ten shared assessment targets. HE G8 and SH also gain prerequisites.
+        // The basic level of the KMK standards adds the product rule, simple compositions and parameters to the
+        // Grundkurse of RP and SH (24 December 2026).
         String[][] scopes = {
                 { "DE-HE", "GK", "779", "793" },
                 { "DE-HE", "LK", "937", "951" },
-                { "DE-RP", "GK", "714", "724" },
+                { "DE-RP", "GK", "717", "727" },
                 { "DE-RP", "LK", "843", "853" },
-                { "DE-SH", "GK", "719", "723" },
+                { "DE-SH", "GK", "722", "726" },
                 { "DE-SH", "LK", "822", "826" }
         };
         SoftAssertions softly = new SoftAssertions();
