@@ -111,3 +111,38 @@ The digest `contentSha256` of a block now leaves its comics out. The records of 
 The change can be checked on the seven blocks above: without comics, each has exactly the digest its path reading of 21 December is bound to.
 
 The next comics need a new path reading and approval: [Adding comics](../../../../../../docs/concept/idea-comics.md#adding-comics).
+
+## Idea comics of U15, 23 December 2026
+
+All six learning goals of the two U15 blocks got an idea comic (pull request #625). Under rules version 2 the blocks lost only criteria 1 and 5. Claude Sonnet 5.6 read both paths again, with the texts and pictures in both languages and the package entries, and approved both blocks.
+
+| Block | Path | Approval |
+|---|---|---|
+| `u15-complex` | [path](u15-complex-path-2026-12-23.md), two calls | [approval](u15-complex-acceptance-2026-12-23.md) |
+| `u15-fourier` | [path](u15-fourier-path-2026-12-23.md), three calls | [approval](u15-fourier-acceptance-2026-12-23.md) |
+
+**What the readings found.** No comic kept a learner from walking the path, and the worked numbers were right. The readings still named twelve errors to fix:
+
+- claims that are false as stated, for example that $|x_k|^2$ is positive, or that a matrix that is not Hermitian has nonreal eigenvalues;
+- wrong or misreadable lettering, for example $w^{ik}$ for $w^{jk}$ and a dot that looked like a minus sign;
+- a missing step: one split of the FFT was credited with the full saving, which needs the split repeated down to size 1.
+
+All twelve pictures, the texts of three comics and three package entries were corrected, some of them for a note only. The reader checked every correction. The facts on what the coach gets stood in every question from the start.
+
+## Idea comics of U10 and U11, 24 December 2026
+
+The readings of 21 December had the texts of these ten comics but not their pictures, and one sentence of comic u10-03 has been corrected since. Claude Sonnet 5.6 therefore read the paths of the three blocks again, with the texts and pictures in both languages and the package entries, and approved the blocks.
+
+| Block | Path | Approval |
+|---|---|---|
+| `u10-eigenvalues` | [path](u10-eigenvalues-path-2026-12-24.md), two calls | [approval](u10-eigenvalues-acceptance-2026-12-24.md) |
+| `u11-differential-equations` | [path](u11-differential-equations-path-2026-12-24.md), two calls | [approval](u11-differential-equations-acceptance-2026-12-24.md) |
+| `u11-markov` | [path](u11-markov-path-2026-12-24.md), three calls | [approval](u11-markov-acceptance-2026-12-24.md) |
+
+**What the readings found.** No comic kept a learner from walking the path, and the worked numbers were right. The readings named nine errors to fix:
+
+- claims that are false as stated, for example that every eigenvector is $(\lambda, 1)$, or that a singular matrix becomes invertible in the exponential;
+- a missing condition: $(1, \dots, 1)$ is an eigenvector of a Markov matrix exactly when all row sums are 1;
+- a wrong exponent in one picture, an unlabelled drawing that was not to scale, and two editions that said different things.
+
+Sixteen of the twenty pictures, the texts of four comics and five package entries were corrected, many of them for a note only. The reader checked every correction.

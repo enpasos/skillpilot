@@ -89,7 +89,9 @@ class CircuitSourceGraphTest(unittest.TestCase):
         archive = "72c22362-17b9-5b6a-804e-286819e380ef"
         replacements = list(Q3_ASSESSMENT_EDITIONS.values())
         archived = [*Q3_ASSESSMENT_EDITIONS, *editions]
-        appended = [*physics, harmonic, *path_b, *course_tasks, *replacements, *editions]
+        physics_delta = json.loads((generator.ROOT / "app/scripts/config/physics-course-prerequisite-replay-20261217.json").read_text())
+        course_goals = [row["goalId"] for row in [*physics_delta["courseGoals"], *math_replay["courseGoals"]["goals"]]]
+        appended = [*physics, harmonic, *path_b, *course_tasks, *replacements, *editions, *course_goals]
         live = generator.GOALS.copy()
         # These two appended atoms replace Q3 entries in place. Neither belongs at the subject root.
         self.assertEqual(len(replacements), 2)
@@ -104,7 +106,7 @@ class CircuitSourceGraphTest(unittest.TestCase):
             for task in tasks:
                 self.assertEqual(generator.prerequisites(task), CIRCUITS.current_requires(task))
         self.assertEqual(CIRCUITS.math_requires(harmonic), CIRCUITS.current_requires(harmonic))
-        for task in [*physics, *path_b, *course_tasks, *replacements, *editions]:
+        for task in [*physics, *path_b, *course_tasks, *replacements, *editions, *course_goals]:
             with self.assertRaises(KeyError):
                 CIRCUITS.math_requires(task)
         with self.assertRaisesRegex(RuntimeError, "interrupted"):

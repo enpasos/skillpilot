@@ -103,6 +103,7 @@ class CompositionViewServiceTest {
     private static final String CANONICAL_GYMNASIUM_OVERVIEW_ID = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String CANONICAL_MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String CANONICAL_PHYSICS_ID = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+    private static final String CANONICAL_CHEMISTRY_ID = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     private static final String CANONICAL_HISTORY_ID = "92406d94-e3c1-58ec-b7c6-12122278d25a";
 
     @Test
@@ -656,6 +657,49 @@ class CompositionViewServiceTest {
 
         assertThat(match).isNotNull();
         assertThat(match.get("viewId")).isEqualTo("de-he-gym-sekii-math-lk");
+    }
+
+    /**
+     * The course without a Land follows the national standards and leaves out what a single Land adds. Each Land
+     * decides its own compulsory topics, so its learners read a view of their Land in every stage and course.
+     */
+    @Test
+    void findLearnerScopeView_neverServesTheCourseWithoutALandToALand() {
+        CompositionViewService service = createService();
+        for (String landscapeId : List.of(CANONICAL_MATH_ID, CANONICAL_PHYSICS_ID, CANONICAL_CHEMISTRY_ID)) {
+            for (String land : List.of("DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-MV",
+                    "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH")) {
+                for (String stage : List.of("SekI", "SekII", "CrossStage")) {
+                    for (String course : "SekI".equals(stage) ? List.of("") : List.of("GK", "LK", "GK+LK")) {
+                        Map<String, String> scope = new LinkedHashMap<>(Map.of(
+                                "schoolForm", "Gymnasium", "jurisdiction", land, "stage", stage, "durationModel", "G9"));
+                        if (!course.isEmpty()) scope.put("courseProfile", course);
+                        Map<String, Object> match = service.findLearnerScopeView(landscapeId, scope);
+                        assertThat(match).as(landscapeId + " " + scope).isNotNull();
+                        List<?> sources = match.get("mergedFromViewIds") instanceof List<?> ids && !ids.isEmpty()
+                                ? ids : List.of(match.get("viewId"));
+                        assertThat(sources).as(landscapeId + " " + scope).allSatisfy(id ->
+                                assertThat(service.findViewById(String.valueOf(id)).get("scope"))
+                                        .asInstanceOf(org.assertj.core.api.InstanceOfAssertFactories.MAP)
+                                        .containsEntry("jurisdiction", land));
+                    }
+                }
+            }
+        }
+    }
+
+    /** Both courses in Bavaria keep the one course their advanced view describes, as before the basic view existed. */
+    @Test
+    void findLearnerScopeView_readsBothBavarianChemistryCoursesFromOneAuthoredView() {
+        CompositionViewService service = createService();
+        Map<String, String> scope = Map.of("schoolForm", "Gymnasium", "jurisdiction", "DE-BY", "stage", "CrossStage");
+        Map<String, String> advanced = new LinkedHashMap<>(scope);
+        advanced.put("courseProfile", "LK");
+        Map<String, String> both = new LinkedHashMap<>(scope);
+        both.put("courseProfile", "GK+LK");
+
+        assertThat(service.findLearnerScopeView(CANONICAL_CHEMISTRY_ID, both).get("rootNodes"))
+                .isEqualTo(service.findLearnerScopeView(CANONICAL_CHEMISTRY_ID, advanced).get("rootNodes"));
     }
 
     @Test

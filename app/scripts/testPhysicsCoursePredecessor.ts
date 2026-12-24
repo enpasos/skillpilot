@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import type { SkillLandscape } from '../src/landscapeTypes'
+import { removeCourseGoals } from './lib/courseGoalAdditions'
 import { physicsBeforeAssessments } from './lib/physicsCoursePredecessor'
 
 const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value, null, 2) + '\n').digest('hex')
@@ -35,3 +36,22 @@ for (const [field, value] of [['reviewStatus', 'draft'], ['points', 11]] as cons
   assert.throws(() => replay({ goals: [parent, earlier, tasks[0], changed] }), /Physics assessment:/)
 }
 assert.deepEqual(live, saved)
+
+// An ordinary goal the course received later leaves by its pin, wherever it stands. Both subjects share this rule.
+const cluster = { id: 'cluster', type: 'cluster', contains: ['earlier'] }
+const added = { id: 'added', type: 'atomic', contains: [], requires: ['earlier'] }
+const pin = { goalId: 'added', parentId: 'cluster', currentSha256: digest(added) }
+const without = (goals: object[], pins = [pin]) => {
+  const catalog = structuredClone({ goals })
+  removeCourseGoals(catalog, pins, (goal, row) => digest(goal) !== row.currentSha256)
+  return catalog.goals
+}
+const holder = { ...cluster, contains: ['earlier', 'added'] }
+assert.deepEqual(without([holder, added, earlier]), [cluster, earlier])
+const task = { ...added, nodeKind: 'exam', examData: {} }
+for (const [goals, pins] of [
+  [[holder, { ...added, title: 'other' }, earlier], [pin]], [[cluster, added, earlier], [pin]], [[holder, earlier], [pin]],
+  [[holder, added, earlier], [{ ...pin, parentId: 'earlier' }]], [[holder, added, earlier], [pin, pin]], [[holder, added, earlier], []],
+  [[holder, task, earlier], [{ ...pin, currentSha256: digest(task) }]],
+] as [object[], typeof pin[]][]) assert.throws(() => without(goals, pins), /Invalid course goal/)
+assert.throws(() => without([holder, added, { ...earlier, requires: ['added'] }]), /An earlier goal needs/)

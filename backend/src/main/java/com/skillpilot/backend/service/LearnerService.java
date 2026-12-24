@@ -15604,11 +15604,10 @@ public class LearnerService {
         Set<String> courseExcluded = courseExcludedGoalIds(curriculumId,
                 withAll(projection.courseExcludedGoalIds(), cutRequirements), projection.structuralGoals(),
                 learningScope.learningAtomicGoalIds(), resolver);
-        if (!courseExcluded.isEmpty()) {
-            // A cluster target none of whose goals is left in the learning basis after the course rule is no target:
-            // it holds nothing to learn, and the completion of a plan could not resolve it.
-            targets.removeIf(id -> !isAtomicGoal(structural.get(id)) && !canonical.containsKey(id));
-        }
+        // A cluster target none of whose goals is left in the learning basis is no target: it holds nothing to learn,
+        // and the completion of a plan could not resolve it. The course, its rule for tasks or a view that names every
+        // goal of the cluster as a preparation can leave it that way.
+        targets.removeIf(id -> !isAtomicGoal(structural.get(id)) && !canonical.containsKey(id));
         LinkedHashSet<String> support = new LinkedHashSet<>(projection.prerequisiteOnlyGoalIds());
         support.removeAll(learningScope.learningAtomicGoalIds());
         Set<String> extensionPreparations = new LinkedHashSet<>(projection.extensionPreparations());

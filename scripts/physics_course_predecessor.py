@@ -4,6 +4,7 @@ from copy import deepcopy
 import hashlib
 import json
 
+from course_goal_additions import remove_course_goals
 from curriculum_learning_units import project_out_learning_units
 
 
@@ -70,6 +71,8 @@ def catalog_before_physics_course(catalog, root):
                 or any(not isinstance(text, str) or goals[goal_id][k] == text for k, text in fields.items())):
             raise ValueError('Invalid earlier Physics wording: ' + goal_id)
         goals[goal_id].update(fields)
+    if 'courseGoals' in delta:
+        remove_course_goals(previous, delta['courseGoals'], _sha256)
     if _sha256(project_out_learning_units(previous)) != delta['previousCatalogSha256WithoutLearningUnits']:
         raise ValueError('Physics course changes do not restore the previous catalog')
     return previous

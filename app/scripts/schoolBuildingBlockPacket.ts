@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Reader packets for the recorded criteria of M9: one building block of the canonical Mathematics or Physics course,
+ * Reader packets for the recorded criteria of M9: one building block of the canonical Mathematics, Physics or Chemistry course,
  * for a reader who did not build it.
  *
  *   tsx scripts/schoolBuildingBlockPacket.ts --out <directory outside the repository> --block <unitId prefix>... [--lang de|en]
@@ -21,6 +21,7 @@ import { blockCards, buildingBlockPriorKnowledge } from './lib/buildingBlockQual
 import { evaluateSchoolCourse, withLesson } from './lib/schoolBuildingBlocks'
 
 type Language = 'de' | 'en'
+const courseNames: Record<string, string> = { mathematik: 'Mathematics', physik: 'Physics', chemie: 'Chemistry' }
 type Goal = LearningGoal & { titleEn?: string; descriptionEn?: string; semanticKind?: string; resourceLinks?: ResourceLink[]
   examData?: { taskContent?: string; taskContentEn?: string; solutionContent?: string; solutionContentEn?: string
     scoring?: { maxPoints: number; passingPoints: number; steps: { id: string; points: number; description?: string; descriptionEn?: string }[] } } }
@@ -44,7 +45,7 @@ export function schoolPackets(prefixes: string[], language: Language) {
         buildingBlockPriorKnowledge(input.knowledge, block.goalIds, result.taskId)
       assert.equal(priorKnowledgeSha256, result.priorKnowledgeSha256)
       const a = [`# Part A · What the learner has · ${text({ ...block }, 'title')}`, '',
-        `Course: ${course.subject === 'mathematik' ? 'Mathematics' : 'Physics'}, German Gymnasium, canonical course without a Land.`,
+        `Course: ${courseNames[course.subject]}, German Gymnasium, canonical course without a Land.`,
         `Place: ${block.term}, level ${block.level} (I grades 5 to 10, E introductory phase, G basic course, L advanced course, X extension).`,
         `Unit: ${block.id}. contentSha256 ${result.contentSha256}. priorKnowledgeSha256 ${priorKnowledgeSha256}.`, '',
         '## Big question of the block', '', text({ ...block }, 'question'), '', '## Learning goals in learning order', '',
