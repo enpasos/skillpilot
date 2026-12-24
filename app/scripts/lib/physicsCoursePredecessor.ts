@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { SkillLandscape } from '../../src/landscapeTypes'
 import { projectOutLearningUnits } from '../learningUnitLayerProjection'
+import { removeCourseGoals, type CourseGoalPin } from './courseGoalAdditions'
 
 type Additions = {
   currentCatalogSha256WithoutLearningUnits: string
@@ -16,6 +17,7 @@ type CourseDelta = {
   previousRequiresByGoalId: Record<string, string[]>
   bohrModelGoalId: string
   previousTextByGoalId: Record<string, Record<string, string>>
+  courseGoals?: CourseGoalPin[]
 }
 const physicsRoot = 'bf980fff-b62b-4ea4-a20d-31681a7ad785'
 const quantumTask = 'b585ff81-6332-5d11-ae63-ee6a9928c00d'
@@ -75,6 +77,7 @@ export function physicsBeforeCourse(repoRoot: string, live: SkillLandscape) {
     }
     Object.assign(goal, fields)
   }
+  if (delta.courseGoals) removeCourseGoals(prior, delta.courseGoals, (goal, pin) => digest(goal) !== pin.currentSha256)
   assert.equal(digest(prior), delta.previousCatalogSha256WithoutLearningUnits, 'Invalid Path A Physics catalog')
   return { prior, assessments: additions.assessments }
 }

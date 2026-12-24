@@ -99,14 +99,14 @@ class Normalizer:
                     prior, previous = math_course_editions(current, self.root)
                     self.q3_editions = Q3_ASSESSMENT_EDITIONS
                     published = previous['goals']
+                    live = {g['id']: g for g in current['goals']}
                     self.changed_demands = {
-                        older['id'] for older, live in zip(prior['goals'], current['goals'])
-                        if older.get('requires') != live.get('requires')
+                        older['id'] for older in prior['goals'] if older.get('requires') != live[older['id']].get('requires')
                     }
                     goals = published if before_course else current['goals']
                     if not before_course:
                         self.course_predecessor = {g['id']: g for g in published}
-                        appended = {g['id'] for g in goals[len(published):]}
+                        appended = live.keys() - self.course_predecessor.keys()
             else:
                 goals = read(path).get('goals', [])
             self.goals.update({g['id']: g for g in goals})
