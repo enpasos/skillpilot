@@ -1,0 +1,671 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "11af7be1-d646-5cc5-b2a9-70ebb4592175",
+ "label": "checking-new-ways-to-store-energy",
+ "title": "Neue Energiespeicher prüfen",
+ "taskId": "4a3f31aa-9002-5bac-bcca-054103031201",
+ "contentSha256": "sha256:5158bb2d73271c117e0d4c2867a4f0d56eea0cf12ad2e470fd0a5518e9914a6e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback checking-new-ways-to-store-energy: 11.5 of 12 points",
+  "pause Neue Energiespeicher prüfen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9d29e6b099737ff58e694789eb1e7f4ef734278056f27f2229dad7315f2f2e06"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-00aaa566",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "checking-new-ways-to-store-energy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-00aaa566/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:6039ba3a3a2ffc5c30129c1112418fc7ccfdc8ab2dd5e5cb25b8bb48cc16fe73",
+   "sha256": "sha256:920c5cc2a6a2021ec5ba4dae63b0adff5cc5a9f85796d21e8f1642d0392f9467",
+   "bytes": 30131,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ceda84ff-f48a-5e16-84fd-ad681de7e460",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ceda84ff-f48a-5e16-84fd-ad681de7e460",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4a3f31aa-9002-5bac-bcca-054103031201",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fbe6f9c6906538d3ca0151d4a7b761edf0a4c841ea91fb535fd28e4c23b36056",
+    "rubricRevision": "sha256:faa7b6efb141f8320759b283b65ab0f81fa720d87bf97a98548b9fa126af1ef7",
+    "fingerprint": "sha256:f56cbe7c59e5df76a084056744629b75e25d928667fa74677cf77ff13be6f423",
+    "passedAt": "2026-12-24T19:26:24.521211Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fbe6f9c6906538d3ca0151d4a7b761edf0a4c841ea91fb535fd28e4c23b36056",
+    "rubricRevision": "sha256:faa7b6efb141f8320759b283b65ab0f81fa720d87bf97a98548b9fa126af1ef7",
+    "fingerprint": "sha256:f56cbe7c59e5df76a084056744629b75e25d928667fa74677cf77ff13be6f423",
+    "passedAt": "2026-12-24T19:26:24.521211Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+   "toTitle": "Autoprotolyse und Ionenprodukt des Wassers erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "ceda84ff-f48a-5e16-84fd-ad681de7e460",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:24:57.918Z",
+   "endedAt": "2026-12-24T19:25:38.965Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:25:40.200Z",
+   "endedAt": "2026-12-24T19:27:03.691Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ceda84ff-f48a-5e16-84fd-ad681de7e460": "Energietechnologien mit Donator-Akzeptor- und Energiekonzept erklären",
+  "4a3f31aa-9002-5bac-bcca-054103031201": "Zwei Tanks in der alten Mühle",
+  "07879ea2-b6a1-5eb3-b548-15d45bbcb227": "Autoprotolyse und Ionenprodukt des Wassers erklären",
+  "f81fdd93-360c-5863-8a5a-ac3bf86abc85": "Strom für ein Herz"
+ },
+ "cost": {
+  "coachUsd": 0.5588,
+  "learnerUsd": 0.1216,
+  "totalUsd": 0.6804
+ },
+ "startedAt": "2026-12-24T19:24:57.918Z",
+ "finishedAt": "2026-12-24T19:27:03.691Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energietechnologien mit Donator-Akzeptor- und Energiekonzept erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nWillkommen zurück. Dieses Ziel baut auf deinem Wissen über Wasserstoff als Energieträger und über Sekundärzellen auf.\n\n**Worum es geht:** Eine erfundene Meldung behauptet, ein E-Bike-Akku liefere „750 Wh pro Kilogramm“. Die Elektroden sind Grafit und Cobaltoxid, die mittlere Zellspannung beträgt 3,7 V. Mit dem Donator-Akzeptor-Prinzip und dem Energiekonzept kannst du so eine Aussage prüfen. Beim Entladen gibt der lithiumbeladene Grafit Elektronen ab, er ist der Donator. Das Cobaltoxid nimmt sie auf, es ist der Akzeptor.\n\nHast du dieses Ziel schon einmal bearbeitet? Falls ja, sag mir kurz, was du dabei schon gelöst hast. Dann knüpfe ich daran an.\n\n**Aufgabe: Strom für die Messboje**\n\nEine Messboje soll tagsüber Sonnenstrom speichern. Zur Wahl stehen zwei Versuchszellen. Bei Zelle Z reagiert beim Entladen am Minuspol Zink zu Zn²⁺. Am Pluspol wird Brom (Br₂) zu Bromid-Ionen (Br⁻). Die Tabelle gibt die theoretisch übertragbare Ladung an. Sie bezieht sich nur auf das jeweilige Metall.\n\n| Metall | Ladung je Gramm |\n| --- | --- |\n| Lithium | 3,86 Ah/g |\n| Natrium | 1,17 Ah/g |\n| Zink | 0,82 Ah/g |\n\n1. Stelle die Teilgleichungen und die Gesamtgleichung für das Entladen von Z auf. Wer gibt beim Laden Elektronen ab, wer nimmt sie auf? Beschreibe den äußeren Elektronenweg für Entladen und Laden.\n2. Die geladene Zelle Z enthält 11 g umsetzbares Zink. Das Brom kann insgesamt 6 Ah aufnehmen. Welche Seite begrenzt die Ladung? Wie viel Zink müsste mindestens vorhanden sein, um das Brom ganz umzusetzen? Runde auf Hundertstel Gramm. Warum kannst du aus der Tabelle allein keinen besseren Akku auswählen?\n3. Z liefert im Mittel 1,6 V. Zum Laden braucht sie bei gleicher Ladungsmenge im Mittel 2,1 V. Die andere Zelle liefert 4 Ah bei einer mittleren Spannung von 1,9 V. Beide können die Boje bis zum Abschalten mit derselben konstanten Leistung versorgen. Welche hält länger? Wie viel Prozent der elektrischen Energie, die du beim Laden in Z steckst, gehen im ganzen Durchlauf als Wärme ab? Runde auf ganze Prozent. Rechne mit den Tabellenwerten als genauen Werten. Nach dem Durchlauf ist die Zelle wieder im Anfangszustand. Vernachlässige Nebenreaktionen und weitere Verluste.\n\nSchreib deinen Rechenweg und deine Überlegungen auf. Wenn du bei einem Teil nicht weiterkommst, sag Bescheid. Dann erkläre ich dir den Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ceda84ff-f48a-5e16-84fd-ad681de7e460",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ceda84ff-f48a-5e16-84fd-ad681de7e460",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ceda84ff-f48a-5e16-84fd-ad681de7e460",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter, ich habe dieses Ziel noch nicht bearbeitet. Hier ist mein Rechenweg:\n\n**1. Entladen von Z**\n- Minuspol (Oxidation, Zn ist Donator): Zn → Zn²⁺ + 2 e⁻\n- Pluspol (Reduktion, Br₂ ist Akzeptor): Br₂ + 2 e⁻ → 2 Br⁻\n- Gesamt: Zn + Br₂ → Zn²⁺ + 2 Br⁻\n\nBeim Laden laufen die Reaktionen umgekehrt:\n- Br⁻ gibt Elektronen ab: 2 Br⁻ → Br₂ + 2 e⁻ (am Pluspol)\n- Zn²⁺ nimmt Elektronen auf: Zn²⁺ + 2 e⁻ → Zn (am Minuspol)\n\nElektronenweg:\n- Beim Entladen fließen die Elektronen vom Minuspol (Zink) durch den äußeren Leiter und den Verbraucher zum Pluspol (Brom).\n- Beim Laden pumpt das Ladegerät sie in die Gegenrichtung, vom Pluspol zum Minuspol.\n\n**2. Begrenzung**\n- Zink: 11 g · 0,82 Ah/g = 9,02 Ah\n- Brom: 6 Ah\n- Die Bromseite begrenzt die Ladung, denn 6 Ah < 9,02 Ah. Es können nur 6 Ah fließen.\n- Mindestmenge Zink: m = 6 Ah / 0,82 Ah/g = 7,317 g, also **7,32 g**.\n- Prüfung: 7,32 g · 0,82 Ah/g ≈ 6,0 Ah. Das passt.\n- Aus der Tabelle allein kann ich keinen besseren Akku wählen:\n  - Sie gibt nur die Ladung je Gramm Metall an.\n  - Gespeichert wird aber Energie, also Ladung mal Spannung (E = Q · U).\n  - Die Spannung hängt vom Redoxpaar am Pluspol ab, und die Tabelle sagt nichts darüber.\n  - Außerdem fehlen die Massen von Gegenelektrode, Elektrolyt und Gehäuse. Eine Aussage zur Energie pro Kilogramm der ganzen Zelle ist deshalb nicht möglich.\n\n**3. Energie**\n- Entladeenergie von Z: 6 Ah · 1,6 V = 9,6 Wh\n- Andere Zelle: 4 Ah · 1,9 V = 7,6 Wh\n- Bei gleicher konstanter Leistung gilt t = E / P. Z liefert mehr Energie und **hält daher länger**.\n- Ladeenergie von Z: 6 Ah · 2,1 V = 12,6 Wh\n- Wärme: 12,6 Wh − 9,6 Wh = 3,0 Wh\n- Anteil: 3,0 / 12,6 = 0,238, also etwa **24 %**.\n- Prüfung: Der Wirkungsgrad ist 9,6 / 12,6 = 76 %, und 100 % − 76 % = 24 %. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Abgabe ist vollständig richtig. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und der Fortschritt ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Donator und Akzeptor:** Du hast die Teilgleichungen für Zn und Br₂ richtig aufgestellt und die Gesamtgleichung korrekt gebildet. Beim Laden hast du die Rollen sauber vertauscht (Br⁻ gibt Elektronen ab, Zn²⁺ nimmt sie auf). Auch den äußeren Elektronenweg für beide Richtungen hast du richtig beschrieben.\n- **Begrenzung:** Aus 9,02 Ah gegenüber 6 Ah hast du erkannt, dass die Bromseite begrenzt. Die Mindestmenge von 7,32 Zink hast du richtig berechnet. Dass die Tabelle allein nicht reicht, hast du gut begründet: Es fehlen die Spannung und die Massen der übrigen Zellbestandteile.\n- **Energiebilanz:** Du hast die Laufzeiten über Q·U verglichen (9,6 Wh gegenüber 7,6 Wh). Den Wärmeanteil hast du richtig auf die zugeführte Ladeenergie bezogen (3,0 / 12,6 ≈ 24 %) und mit dem Wirkungsgrad gegengeprüft.\n\nEs geht weiter mit dem nächsten Thema „Zwei Tanks in der alten Mühle“. Das ist eine Prüfungsaufgabe zu einem Eisen-Chrom-Speicher. Sie wird wie eine schriftliche Klausur bearbeitet: Du bekommst die ganze Aufgabe auf einmal, arbeitest allein und gibst einmal ab.\n\nPasst es für dich, jetzt dort weiterzumachen, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ceda84ff-f48a-5e16-84fd-ad681de7e460",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ceda84ff-f48a-5e16-84fd-ad681de7e460",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Dein Fortschritt zu diesem Lernziel ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Tanks in der alten Mühle\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Die Höchstpunktzahl ist 12 Punkte.\n\n---\n\n**In einer alten Mühle** soll Strom vom Wasserrad für den Abend gespeichert werden. Ein Team untersucht dafür eine einzelne Zelle im Labor. Die Messberichte und die Meldung sind erfunden.\n\n**A · Der Prüfstand.** Zwei Pumpen fördern getrennte Lösungen aus zwei Tanks an den Elektroden vorbei und wieder zurück. So arbeitet ein Redox-Flow-Akku. Durch eine Trennwand wandern Ionen zum Ladungsausgleich. Im Modell bleiben Eisen und Chrom auf ihrer jeweiligen Seite. Die Elektroden selbst reagieren nicht. Nebenreaktionen bleiben im Modell aus. Rechne so, als bliebe die Spannung jeweils auf dem angegebenen Mittelwert.\n\n| Seite | Ionen, die beim Entladen reagieren | Ionen, die dabei entstehen | Nutzbare Ladung je Liter der anfangs geladenen Lösung |\n| --- | --- | --- | --- |\n| Chrom | Cr²⁺ | Cr³⁺ | 20 Ah/L |\n| Eisen | Fe³⁺ | Fe²⁺ | 24 Ah/L |\n\n1. Wie kann die Zelle abends eine Lampe versorgen und sich über den Stromerzeuger am Wasserrad wieder laden lassen, obwohl sich die Elektroden selbst nicht verändern?\n   - Schreib die Teilgleichungen für das Entladen auf.\n   - Wer gibt an welchem Pol Elektronen ab, wer nimmt sie auf?\n   - Erkläre das für beide Richtungen mit dem äußeren Weg der Elektronen und der Umwandlung der Energie.\n   - Wie lautet die Gesamtgleichung beim Entladen?\n\n2. Im ersten Versuch verteilen sich insgesamt 25 L geladene Lösung auf beide Seiten. Die Zelle gibt bei einer mittleren Spannung von 1,05 V genau 252 Wh ab. Dann ist auf einer Seite der nutzbare Vorrat erschöpft. Auf der Eisenseite sind noch umsetzbare Fe³⁺-Ionen übrig.\n   - Wie viele Liter waren es auf jeder Seite?\n   - Zeige mit einer zweiten möglichen Verteilung, warum du den Befund zu den Eisen-Ionen brauchst.\n   - Wie viel Ladung könnten die übrigen Eisen-Ionen noch aufnehmen?\n\n3. In einem zweiten Versuch fließen beim Laden und Entladen jeweils 150 Ah. Die mittlere Spannung beträgt beim Laden 1,36 V, beim Entladen 1,08 V. Die Pumpen beziehen für den gesamten Durchlauf zusätzlich 9 Wh von außen. Am Ende sind Speicher und Pumpen wieder im Anfangszustand. Außer Strom und Wärme tauscht die Anlage keine Energie mit der Umgebung aus.\n   - Wie viel Energie geht insgesamt als Wärme an die Umgebung?\n   - Erkläre mit den Energieumwandlungen, warum die Zelle trotz gleicher Ladung weniger elektrische Energie abgibt, als sie aufnimmt.\n   - Wie viel Prozent der gesamten Wärmeabgabe entsprechen dem Stromverbrauch der Pumpen? Runde auf ganze Prozent.\n\n**B · Die Meldung.** Für die Mühle stehen zwei große Anlagen zur Wahl. In einer Meldung des Anbieters von R steht: „R liefert bis zu 48 kW, S höchstens 35 kW. R kann also eine stärkere Maschine betreiben und liefert mit einer vollen Ladung auch mehr Energie.\" Beide Höchstleistungen sind bestätigt. Die Maschinen passen elektrisch zu beiden Anlagen. Bei konstanter Höchstleistung liefert S im Test mit einer Ladung 105 kWh. Für R fehlt diese Angabe.\n\n4. Prüfe beide Schlüsse.\n   - Wie lange müsste R seine Höchstleistung konstant halten, um beim Abschalten genauso viel Energie wie S geliefert zu haben?\n   - Gib für R bei konstanter Höchstleistung zwei mögliche Laufzeiten mit den zugehörigen Energien an, die zu entgegengesetzten Rangfolgen führen.\n   - Welche Messung an R würde die Frage entscheiden?\n\n---\n\nSchick mir deine Lösung gern in einer Nachricht. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Zwei Tanks in der alten Mühle**\n\n**Aufgabe 1**\n\nTeilgleichungen beim Entladen:\n- Chrom-Seite (Minuspol): Cr²⁺ → Cr³⁺ + e⁻. Das ist eine Oxidation, Cr²⁺ gibt Elektronen ab.\n- Eisen-Seite (Pluspol): Fe³⁺ + e⁻ → Fe²⁺. Das ist eine Reduktion, Fe³⁺ nimmt Elektronen auf.\n- Gesamt: Cr²⁺ + Fe³⁺ → Cr³⁺ + Fe²⁺\n\nEntladen (galvanische Zelle): Die Elektronen fließen außen vom Chrom-Pol über die Lampe zum Eisen-Pol. Chemische Energie wird in elektrische Energie umgewandelt, die Lampe macht daraus Licht und Wärme. Die Ionen wandern durch die Trennwand und gleichen die Ladung aus.\n\nLaden (Elektrolyse): Der Generator am Wasserrad zwingt die Elektronen in die Gegenrichtung. Dann gilt:\n- Chrom-Seite: Cr³⁺ + e⁻ → Cr²⁺ (Reduktion)\n- Eisen-Seite: Fe²⁺ → Fe³⁺ + e⁻ (Oxidation)\n\nElektrische Energie wird in chemische Energie umgewandelt. Die Pole bleiben Plus und Minus, nur die Zuordnung Anode/Kathode wechselt. Die Elektroden reagieren nicht, es ändern sich nur die Ionen in den Lösungen.\n\n**Aufgabe 2**\n\nRechenweg:\n- Q = E/U = 252 Wh / 1,05 V = 240 Ah\n- Auf der Eisenseite bleibt Fe³⁺ übrig, also ist die Chromseite erschöpft: 20 Ah/L · V_Cr = 240 Ah, also V_Cr = 12 L.\n- V_Fe = 25 L − 12 L = 13 L.\n\nProbe: Die Eisenseite hat 13 · 24 = 312 Ah, das ist mehr als 240 Ah. Das passt.\n\n**Ergebnis: 12 L Chrom-Lösung und 13 L Eisen-Lösung.**\n\nZweite Verteilung: Wäre die Eisenseite erschöpft, gälte 24 · V_Fe = 240 Ah, also V_Fe = 10 L und V_Cr = 15 L. Die Chromseite hätte dann 300 Ah. Auch diese Verteilung liefert 240 Ah und damit 252 Wh. Allein aus der Energie lässt sich die Verteilung also nicht bestimmen. Erst der Befund, dass Fe³⁺ übrig ist, wählt die erste Verteilung aus.\n\nÜbrige Ladung der Eisen-Ionen: 312 Ah − 240 Ah = **72 Ah**.\n\n**Aufgabe 3**\n\nRechenweg:\n- Laden: 150 Ah · 1,36 V = 204 Wh aufgenommen\n- Entladen: 150 Ah · 1,08 V = 162 Wh abgegeben\n- Pumpen: 9 Wh zusätzlich\n\nDie Anlage ist am Ende im Anfangszustand, ihre Energie hat sich also nicht geändert. Zugeführt wurden 204 + 9 = 213 Wh, als Strom abgegeben 162 Wh. Die Differenz geht als Wärme an die Umgebung:\n\n**Q_Wärme = 213 − 162 = 51 Wh**\n\nErklärung: Die gleiche Ladung wird hin- und zurückgeführt, aber die Spannungen sind verschieden. Wegen Innenwiderstand und Hemmungen an den Elektroden muss man beim Laden eine höhere Spannung anlegen (1,36 V). Beim Entladen liefert die Zelle nur eine niedrigere Spannung (1,08 V). Ein Teil der Energie wird dabei jeweils in Wärme umgewandelt. Diese Wärme ist nicht mehr als elektrische Energie nutzbar. Deshalb gibt die Zelle weniger Energie ab, als sie aufnimmt.\n\nAnteil der Pumpen: 9 Wh / 51 Wh = 0,176, also **etwa 18 %**.\n\n**Aufgabe 4**\n\nRechenweg: t = E/P\n- S: 105 kWh / 35 kW = 3 h\n- R: 105 kWh / 48 kW = 2,1875 h, also etwa 2 h 11 min\n\nR müsste seine Höchstleistung also etwa 2 h 11 min halten, um 105 kWh zu liefern.\n\nBeurteilung der beiden Schlüsse:\n- Schluss 1 stimmt. Bei 48 kW gegenüber 35 kW kann R die stärkere Maschine betreiben, denn das ist eine Aussage über die Leistung.\n- Schluss 2 folgt nicht. Energie = Leistung · Zeit, und die Laufzeit von R ist unbekannt.\n\nZwei mögliche Laufzeiten bei 48 kW:\n- 2 h ergibt 96 kWh. Das ist weniger als bei S (105 kWh), S liefert also mehr.\n- 3 h ergibt 144 kWh. Das ist mehr als bei S, R liefert also mehr.\n\nEntscheidende Messung: R müsste mit konstanter Höchstleistung von 48 kW voll entladen werden. Gemessen werden die Laufzeit bis zum Abschalten bzw. die abgegebene Energie in kWh. Liegt die Laufzeit über etwa 2,19 h, liefert R mehr Energie als S.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden: 11,5 von 12 Punkten**. In meiner Bewertung ist das Ziel „Zwei Tanks in der alten Mühle“ damit gemeistert, und das ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 · Elektronenübergänge (3 von 3 Punkten):** Deine Teilgleichungen beim Entladen und die Gesamtgleichung stimmen. Cr²⁺ ist am Minuspol der Donator, Fe³⁺ am Pluspol der Akzeptor. Beim Laden hast du die Umkehr richtig beschrieben. Der Generator erzwingt die Gegenrichtung, elektrische Energie wird in chemische umgewandelt, und die Elektroden reagieren nicht selbst.\n- **A2 · Füllmengen (3 von 3 Punkten):** Du kommst auf 240 Ah, also 12 L Chromseite und 13 L Eisenseite. Die zweite Verteilung (10 L und 15 L) zeigt, warum man den Befund zu den Eisen-Ionen braucht. Der Rest von 72 Ah stimmt.\n- **A3 · Energiebilanz (2,5 von 3 Punkten):** Deine Rechnung stimmt: 204 Wh + 9 Wh − 162 Wh = 51 Wh Wärme, die Pumpen machen etwa 18 % davon aus. Dein Ansatz mit dem unveränderten Anfangszustand und den unterschiedlichen Spannungen ist richtig. Ein halber Punkt fehlt, weil du nicht ausdrücklich gesagt hast, dass auch die Pumpenenergie am Ende als Wärme ankommt. Die Bilanz setzt das voraus, du hast es nur nicht ausgesprochen.\n- **B · Die Meldung (3 von 3 Punkten):** Du trennst Leistung und Energie sauber. Das Ergebnis 2,1875 h ist richtig. Deine Beispiele mit 2 h (96 kWh) und 3 h (144 kWh) führen zu entgegengesetzten Rangfolgen. Als entscheidende Messung nennst du die Laufzeit oder abgegebene Energie bei konstant 48 kW bis zum Abschalten.\n\nZum Vergleich mit der Musterlösung: Dort wird für B der Gleichstand mit 2,1875 h ebenfalls genau so bestimmt. Die Beispiele (2 h und 2,5 h) unterscheiden sich von deinen, sind aber gleichwertig.\n\nWie geht es weiter? Du kannst mit dem nächsten Schritt weitermachen oder zuerst Fragen zur Aufgabe oder zur Lösung stellen. Was möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4a3f31aa-9002-5bac-bcca-054103031201"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+      "expectedStateVersion": 9,
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a3f31aa-9002-5bac-bcca-054103031201",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 20.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch zu A3: Reicht es, wenn ich schreibe, dass die 9 Wh der Pumpen am Ende ebenfalls vollständig als Wärme an die Umgebung abgegeben werden, weil Speicher und Pumpen wieder im Anfangszustand sind und keine andere Energieform übrig bleibt?\n\nDanach würde ich gern heute noch mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Zu A3: **Ja, das reicht.** Genau diesen Satz hätte ich in der Erklärung erwartet. Mit deiner Begründung ist die Aussage vollständig:\n\n- Speicher und Pumpen sind am Ende wieder im Anfangszustand. Ihr Energieinhalt hat sich also nicht geändert.\n- Außer Strom und Wärme tauscht die Anlage nichts mit der Umgebung aus. Die 9 Wh können deshalb nirgends gespeichert werden und enden als Wärme.\n- Die Gesamtwärme ist dann 204 Wh + 9 Wh − 162 Wh = 51 Wh. Davon sind 9 Wh etwa 18 %.\n\nDazu passt auch die Sicht auf die Zelle selbst. Ihre Verluste betragen 204 Wh − 162 Wh = 42 Wh, weil die Ladespannung höher ist als die Entladespannung. Die Pumpen kommen mit 9 Wh dazu.\n\nDas Lernziel ist gespeichert, an der Wertung ändert sich dadurch nichts.\n\n**Zum Weiterlernen:** Im Moment ist kein nächstes Lernziel automatisch ausgewählt. Das Curriculum bietet mir auch keine direkt startbaren Ziele an. Du kannst aber einen Lernbereich als Schwerpunkt wählen. Zur Auswahl stehen:\n\n1. **Halbjahr Q3**\n2. **Sekundarstufe II**\n3. **Chemie** (die Wurzel für Chemie am Gymnasium)\n\nWelchen davon möchtest du als Schwerpunkt, oder soll ich zum Einstieg „Halbjahr Q3“ nehmen? Danach schlage ich dir passende nächste Lernziele vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Antwort und die Klärung zu A3. Dann nehme ich gern das, was du als Einstieg vorschlägst: **Halbjahr Q3**. Ich möchte heute noch weiterlernen und bin gespannt auf die passenden nächsten Lernziele.",
+   "coach": [
+    "Zuerst die Visualisierung rendern.",
+    "Dein aktives Lernziel: Autoprotolyse und Ionenprodukt des Wassers erklären\n\nDer Schwerpunkt „Halbjahr Q3“ ist gesetzt. Los geht es mit einer Frage, die zu diesem Ziel führt.\n\nZitronensaft hat bei 25 °C etwa pH 2. Dort geben Säuremoleküle Protonen an Wasser ab, und so entstehen Oxonium-Ionen. **Reines Wasser** hat pH 7. Es enthält aber keine gelöste Säure, und trotzdem sind darin 10⁻⁷ mol/L Oxonium-Ionen.\n\n**Woher kommen diese Ionen, und warum sind es gerade so viele?**\n\nSag mir gern, was du dazu schon weißt oder vermutest. Auch eine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-q3"
+      ],
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f81fdd93-360c-5863-8a5a-ac3bf86abc85"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.4
+   }
+  }
+ ]
+}

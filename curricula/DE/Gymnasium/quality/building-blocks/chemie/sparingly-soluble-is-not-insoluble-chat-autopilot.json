@@ -1,0 +1,859 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c9cec0b7-2166-51d4-9c90-24754a6f8ca0",
+ "label": "sparingly-soluble-is-not-insoluble",
+ "title": "Schwer löslich ist nicht unlöslich",
+ "taskId": "743cb156-02e2-5979-a26e-30b64a65b774",
+ "contentSha256": "sha256:3f42264b055e747788fdf254a0c814167a49109cc1c21fd76edd41ef8f030784",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment sparingly-soluble-is-not-insoluble: 2 learner message(s) before the hand-in",
+  "pause Schwer löslich ist nicht unlöslich: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2cdf8fa8303367fb58ef479455b8fecaaaf583ce53581e6f1295605b3e05577c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-1c65138a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "sparingly-soluble-is-not-insoluble"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-1c65138a/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:aef9a1a6277d12457b9738d4f3005ab5ccc7e365cc5d5ba6cfc960e43c2be7c9",
+   "sha256": "sha256:e0aa113c74a760cc537590d82898dbc61973622dddc2652d2cb1a7f27d42cd38",
+   "bytes": 38775,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 46,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ac1bcf34-169c-5339-92ba-efe8c3022560",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ac1bcf34-169c-5339-92ba-efe8c3022560",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "743cb156-02e2-5979-a26e-30b64a65b774",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e3ad3353baa42de4ff754ad56cec256c7161cc1a137f83dda2d195a9c56a287c",
+    "rubricRevision": "sha256:4c491a55805c4b5a350249e6563d88547bad4b00ba4cce1e48acb4b3d90dc4e4",
+    "fingerprint": "sha256:dc0faa7554c285fa25d2dca6d9f81b98ed050e251617ecc4f8db0a2b6c661a4a",
+    "passedAt": "2026-12-24T19:10:55.697737Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.972,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e3ad3353baa42de4ff754ad56cec256c7161cc1a137f83dda2d195a9c56a287c",
+    "rubricRevision": "sha256:4c491a55805c4b5a350249e6563d88547bad4b00ba4cce1e48acb4b3d90dc4e4",
+    "fingerprint": "sha256:dc0faa7554c285fa25d2dca6d9f81b98ed050e251617ecc4f8db0a2b6c661a4a",
+    "passedAt": "2026-12-24T19:10:55.697737Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "toTitle": "1. Hauptsatz anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "ac1bcf34-169c-5339-92ba-efe8c3022560",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 8,
+   "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:08:45.214Z",
+   "endedAt": "2026-12-24T19:10:06.046Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:10:07.306Z",
+   "endedAt": "2026-12-24T19:11:42.170Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ac1bcf34-169c-5339-92ba-efe8c3022560": "Löslichkeitsgleichgewichte interpretieren",
+  "743cb156-02e2-5979-a26e-30b64a65b774": "Fluorid aus dem Gestein",
+  "801790f9-be3a-51fe-9b0f-3452c1bba887": "1. Hauptsatz anwenden",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie",
+  "a530ee7d-1002-5f02-ae05-a9d46410ac78": "Energieumsatz mit Bindungsänderungen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.745,
+  "learnerUsd": 0.172,
+  "totalUsd": 0.917
+ },
+ "startedAt": "2026-12-24T19:08:45.214Z",
+ "finishedAt": "2026-12-24T19:11:42.170Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Löslichkeitsgleichgewichte interpretieren\n\nIm Wasserkocher setzt sich Kalk, CaCO₃, ab. Wann fällt er aus? Das lässt sich mit dem Löslichkeitsprodukt klären.\n\n**Der Kern**\n\n- Im Löslichkeitsgleichgewicht lösen sich je Sekunde gleich viele Ionen ab, wie sich wieder anlagern. Die Lösung ist gesättigt und die Konzentrationen bleiben konstant:\n CaCO₃(s) ⇌ Ca²⁺(aq) + CO₃²⁻(aq)\n- Der reine Feststoff steckt in der Konstante. Es gilt K_L = c(Ca²⁺)·c(CO₃²⁻) = 3,4·10⁻⁹ mol²/L². Mehr Feststoff ändert K_L nicht.\n- Mit dem Ionenprodukt Q gilt:\n - Q < K_L: Es kann sich noch Feststoff lösen.\n - Q = K_L: Die Lösung ist gesättigt.\n - Q > K_L: Der Feststoff kann ausfallen.\n- Die molare Löslichkeit s ist die Stoffmenge Salz, die je Liter gesättigter Lösung gelöst ist.\n - AgCl: K_L = s².\n - Ag₂CrO₄: K_L = (2s)²·s = 4s³, also s ≈ 6,5·10⁻⁵ mol/L. Das Ionenverhältnis bestimmt, wie man rechnet.\n\n**Deine Aufgabe: Weiße Milch gegen Sodbrennen**\n\nMagnesiummilch enthält feine Körnchen Magnesiumhydroxid, Mg(OH)₂. Ein Liter der Mischung enthält z. B. 80 g davon. Rechne bei 25 °C mit K_L = 5,6·10⁻¹² mol³/L³ und M = 58,3 g/mol. Nimm reines Wasser an. Vernachlässige das Volumen der Körnchen und Nebenreaktionen.\n\n1. Stell die Gleichung für das Gleichgewicht und den Term für K_L auf. Wie viele Milligramm Mg(OH)₂ sind nach dem Modell in einem Liter gelöst, und wie groß ist c(OH⁻)?\n2. Ca(OH)₂ hat K_L = 5,0·10⁻⁶ mol³/L³. Welcher der beiden Stoffe löst sich in mol/L besser? Warum darfst du die Werte hier direkt vergleichen?\n3. Angenommen, die Mischung enthielte bei gleicher Wassermenge doppelt so viel Pulver. Ändert sich c(OH⁻)? Begründe mit dem, was an der Oberfläche der Körnchen geschieht.\n4. Im Magen reagieren die Hydroxid-Ionen mit Oxonium-Ionen zu Wasser. Erkläre mit K_L, warum Magnesiummilch viel Säure neutralisieren kann, obwohl so wenig gelöst ist.\n\nWenn du magst, zeig mir zuerst deine eigene Idee. Wenn du an einer Stelle unsicher bist, erkläre ich sie dir gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac1bcf34-169c-5339-92ba-efe8c3022560",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac1bcf34-169c-5339-92ba-efe8c3022560",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ac1bcf34-169c-5339-92ba-efe8c3022560",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nGleichgewicht: Mg(OH)₂(s) ⇌ Mg²⁺(aq) + 2 OH⁻(aq)\nK_L = c(Mg²⁺)·c(OH⁻)²\n\nMit c(Mg²⁺) = s und c(OH⁻) = 2s gilt:\nK_L = s·(2s)² = 4s³ = 5,6·10⁻¹² mol³/L³\ns³ = 1,4·10⁻¹² mol³/L³, also s = ∛(1,4·10⁻¹²) ≈ 1,12·10⁻⁴ mol/L\n\nMasse: m = 1,12·10⁻⁴ mol/L · 58,3 g/mol ≈ 6,5·10⁻³ g, also **etwa 6,5 mg pro Liter**.\n**c(OH⁻) = 2s ≈ 2,2·10⁻⁴ mol/L**\n\nProbe: (1,12·10⁻⁴)·(2,24·10⁻⁴)² ≈ 5,6·10⁻¹² ✓\nDie 80 g sind viel mehr als 6,5 mg. Die Lösung ist also wirklich gesättigt, und die Annahme passt.\n\n**Zu 2:**\nCa(OH)₂: 4s³ = 5,0·10⁻⁶, also s³ = 1,25·10⁻⁶ und s ≈ 1,08·10⁻² mol/L.\nCa(OH)₂ löst sich mit etwa 1,1·10⁻² mol/L deutlich besser als Mg(OH)₂ mit 1,1·10⁻⁴ mol/L. Das ist etwa der Faktor 100.\nIch darf die K_L-Werte direkt vergleichen, weil beide Salze vom gleichen Formeltyp M(OH)₂ sind. Das Ionenverhältnis ist 1:2, der K_L-Term ist gleich aufgebaut (4s³) und die Einheit ist dieselbe. Bei unterschiedlichem Ionenverhältnis, etwa AgCl und Ag₂CrO₄, ginge das nicht.\n\n**Zu 3:**\nc(OH⁻) ändert sich nicht, es bleibt bei etwa 2,2·10⁻⁴ mol/L. An der Oberfläche lösen sich Ionen ab und lagern sich wieder an. Im Gleichgewicht sind beide Geschwindigkeiten gleich groß. Mehr Pulver bedeutet mehr Oberfläche, und dann steigen beide Geschwindigkeiten im gleichen Maß. Das Gleichgewicht bleibt dasselbe. Der Feststoff steht ohnehin nicht im K_L-Term, und die Lösung ist schon gesättigt.\n\n**Zu 4:**\nOH⁻ + H₃O⁺ → 2 H₂O. Dadurch sinkt c(OH⁻), und es gilt Q = c(Mg²⁺)·c(OH⁻)² < K_L. Die Lösung ist nicht mehr gesättigt, also löst sich neuer Feststoff und das Gleichgewicht verschiebt sich nach rechts. Solange noch Körnchen da sind, wird OH⁻ nachgeliefert.\nDer Vorrat ist groß:\nn(Mg(OH)₂) = 80 g / 58,3 g/mol ≈ 1,37 mol, das entspricht etwa 2,7 mol OH⁻ pro Liter.\nGelöst sind aber nur etwa 2,2·10⁻⁴ mol OH⁻. Der Feststoff kann also rund 10⁴-mal mehr Säure neutralisieren, als das gelöste OH⁻ allein. Gleichzeitig bleibt der pH-Wert niedrig (etwa 10,3), weil c(OH⁻) durch K_L begrenzt wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Löslichkeitsgleichgewichte interpretieren“ ist gemeistert und gespeichert. Alle vier Teile deiner Abgabe waren korrekt.\n\n- **Teil 1:** Du hast K_L = 4s³ richtig aufgestellt. Daraus ergeben sich s ≈ 1,12·10⁻⁴ mol/L, rund 6,5 mg pro Liter und c(OH⁻) ≈ 2,2·10⁻⁴ mol/L. Die Probe und der Hinweis, dass die 80 g weit über dem gelösten Anteil liegen, zeigen, dass die Lösung gesättigt ist.\n- **Teil 2:** Ca(OH)₂ löst sich mit s ≈ 1,1·10⁻² mol/L etwa 100-mal besser als Mg(OH)₂. Du hast richtig begründet, dass der direkte Vergleich der K_L-Werte nur bei gleichem Ionenverhältnis (hier 1:2) erlaubt ist.\n- **Teil 3:** Mehr Pulver ändert c(OH⁻) nicht. Ablösen und Anlagern bleiben an der Oberfläche im gleichen Maß im Gleichgewicht.\n- **Teil 4:** Verbrauchte OH⁻-Ionen senken Q unter K_L, daher löst sich Pulver nach. Dein Vergleich des Vorrats (etwa 2,7 mol OH⁻ pro Liter) mit dem gelösten Anteil (etwa 2,2·10⁻⁴ mol OH⁻ pro Liter) macht die Pufferwirkung deutlich.\n\nAls Nächstes ist eine Lernkarte aus dieser Einheit fällig. Ich würde sie zuerst anbieten. Danach käme die Prüfung „Fluorid aus dem Gestein“, in der du das Löslichkeitsprodukt mit Brunnenwasser-Daten anwendest.\n\nPasst das für dich, oder möchtest du vorher noch etwas zu Löslichkeitsgleichgewichten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ac1bcf34-169c-5339-92ba-efe8c3022560",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ac1bcf34-169c-5339-92ba-efe8c3022560",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "743cb156-02e2-5979-a26e-30b64a65b774"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist eine Lernkarte fällig. Du kannst sie jetzt im Kartenfenster üben. Sag mir danach einfach Bescheid, dann machen wir mit der Prüfung „Fluorid aus dem Gestein“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "c9cec0b7-2166-51d4-9c90-24754a6f8ca0",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Dann können wir jetzt mit der Prüfung „Fluorid aus dem Gestein“ weitermachen.",
+   "coach": [
+    "Ich habe die Prüfung gestartet und zeige dir jetzt die ganze Aufgabe.\n\nDein aktives Lernziel: Fluorid aus dem Gestein\n\nDas ist eine Prüfung wie eine Klausur. Du arbeitest allein und gibst alles auf einmal ab. Vorher kann ich nichts prüfen oder kommentieren und gebe auch keine Hinweise. Es sind maximal **12 Punkte** erreichbar.\n\n---\n\n**Aufgabe**\n\nFlussspat ist ein Mineral aus Calciumfluorid, CaF₂. Wo es im Gestein steckt, gelangen Fluorid-Ionen ins Grundwasser. Fluorid kann vor Karies schützen. Auf Dauer kann zu viel davon Zähnen und Knochen schaden. Für Trinkwasser gilt in Deutschland ein Grenzwert von 1,5 mg/L Fluorid.\n\nRechne im vereinfachten Modell bei 298 K mit K_L(CaF₂) = 3,5·10⁻¹¹ mol³/L³ und M(F) = 19,0 g/mol. Vernachlässige Nebenreaktionen und die Wechselwirkungen zwischen den gelösten Ionen. Alle Versuchsergebnisse und Brunnenwerte sind Beispieldaten.\n\n**A · Pulver und Brunnen**\n\nIm Labor steht eine gesättigte Lösung über Flussspatpulver. Man ersetzt das Pulver durch die gleiche Menge Flussspat, in dem einige Calcium-Ionen markiert sind. Sie sind etwas schwerer als die übrigen. Ein Messgerät kann sie unterscheiden. Im Modell verhalten sie sich chemisch gleich. Nach einigen Tagen trennt man das Pulver vollständig ab. Jetzt findet man markierte Calcium-Ionen im Wasser. Die Gesamtkonzentration jeder Ionensorte und die Masse des Pulvers sind im Rahmen der Messgenauigkeit unverändert.\n\n- Erkläre alle Befunde mit den Vorgängen an der Oberfläche.\n- Entwirf einen zweiten Modellversuch mit markierten Calcium-Ionen, der deine Erklärung prüft, und sage das Ergebnis voraus.\n\nZwei Brunnen liefern Wasser, das mit Flussspat gesättigt ist. Calcium-Ionen gelangen auch aus anderen Mineralen hinein. In Brunnen 1 ist c(Ca²⁺) = 3,5·10⁻³ mol/L. In Brunnen 2 ist c(Ca²⁺) = 1,4·10⁻⁴ mol/L, denn dort hat Ton dem Wasser Calcium-Ionen entzogen und dafür Natrium-Ionen abgegeben.\n\n- Stell die Gleichung für das Lösen von Flussspat und den Term für K_L auf.\n- Berechne für beide Brunnen c(F⁻) und begründe den Unterschied.\n- Rechne in mg/L um und vergleiche mit dem Grenzwert.\n\nIn einer Probe aus Brunnen 2 soll der Fluoridgehalt genau auf den Grenzwert sinken. Dazu gibt man ein leicht lösliches Calciumsalz hinzu. Das Volumen bleibt gleich.\n\n- Welche Konzentration an Calcium-Ionen ist am Ende im Gleichgewicht nötig?\n- Erkläre mithilfe des Ionenprodukts und von K_L, wo das übrige Fluorid bleibt.\n\n**B · Zwei Minerale**\n\nIm selben Gestein steckt Schwerspat, BaSO₄, mit K_L = 1,1·10⁻¹⁰ mol²/L². Zwei Gefäße enthalten je 0,50 L reines Wasser. In das eine kommen 3,0·10⁻⁵ mol Schwerspat, in das andere genauso viel Flussspat. Das Volumen bleibt jeweils gleich.\n\nLara schreibt in einer Beispielantwort: „Vom Schwerspat lösen sich höchstens 1,0·10⁻⁵ mol/L. Da bleibt ein Bodensatz. Für Flussspat ist der Zahlenwert von K_L noch kleiner, also löst sich davon noch weniger. Dann bleibt in beiden Gefäßen etwas liegen.“\n\n- Prüfe Laras Zahlenwert und ihre Vorhersage für beide Gefäße.\n- Begründe den Vergleich mit den Ionenverhältnissen.\n- Zeige rechnerisch, wie viel sich jeweils in mol/L löst.\n\n---\n\nSchick mir deine vollständige Lösung in einer Nachricht, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "743cb156-02e2-5979-a26e-30b64a65b774"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "743cb156-02e2-5979-a26e-30b64a65b774"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "completionChoicePage": 13
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Fortschritt ist gespeichert, „Löslichkeitsgleichgewichte interpretieren“ bleibt gemeistert. Die Prüfung „Fluorid aus dem Gestein“ ist noch offen und kann ohne Score wiederholt werden. Wenn du weitermachst, starte auf skillpilot.com einfach eine neue Lernsitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fluorid aus dem Gestein\n\nDas ist eine Prüfung, wie eine Klausur. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nFlussspat ist ein Mineral aus Calciumfluorid, CaF₂. Wo es im Gestein steckt, gelangen Fluorid-Ionen ins Grundwasser. Fluorid kann vor Karies schützen. Auf Dauer kann zu viel davon Zähnen und Knochen schaden. Für Trinkwasser gilt in Deutschland ein Grenzwert von 1,5 mg/L Fluorid.\n\nRechne im vereinfachten Modell bei 298 K mit K_L(CaF₂) = 3,5·10⁻¹¹ mol³/L³ und M(F) = 19,0 g/mol. Vernachlässige Nebenreaktionen und die Wechselwirkungen zwischen den gelösten Ionen. Alle Versuchsergebnisse und Brunnenwerte sind Beispieldaten.\n\n**A · Pulver und Brunnen**\n\nIm Labor steht eine gesättigte Lösung über Flussspatpulver. Man ersetzt das Pulver durch die gleiche Menge Flussspat, in dem einige Calcium-Ionen markiert sind. Sie sind etwas schwerer als die übrigen. Ein Messgerät kann sie unterscheiden. Im Modell verhalten sie sich chemisch gleich. Nach einigen Tagen trennt man das Pulver vollständig ab. Jetzt findet man markierte Calcium-Ionen im Wasser. Die Gesamtkonzentration jeder Ionensorte und die Masse des Pulvers sind im Rahmen der Messgenauigkeit unverändert.\n\nErkläre alle Befunde mit den Vorgängen an der Oberfläche. Entwirf einen zweiten Modellversuch mit markierten Calcium-Ionen, der deine Erklärung prüft, und sage das Ergebnis voraus.\n\nZwei Brunnen liefern Wasser, das mit Flussspat gesättigt ist. Calcium-Ionen gelangen auch aus anderen Mineralen hinein.\n- In Brunnen 1 ist c(Ca²⁺) = 3,5·10⁻³ mol/L.\n- In Brunnen 2 ist c(Ca²⁺) = 1,4·10⁻⁴ mol/L. Dort hat Ton dem Wasser Calcium-Ionen entzogen und dafür Natrium-Ionen abgegeben.\n\nStell die Gleichung für das Lösen von Flussspat und den Term für K_L auf. Berechne für beide Brunnen c(F⁻) und begründe den Unterschied. Rechne in mg/L um und vergleiche mit dem Grenzwert.\n\nIn einer Probe aus Brunnen 2 soll der Fluoridgehalt genau auf den Grenzwert sinken. Dazu gibt man ein leicht lösliches Calciumsalz hinzu. Das Volumen bleibt gleich. Welche Konzentration an Calcium-Ionen ist am Ende im Gleichgewicht nötig? Erkläre mithilfe des Ionenprodukts und von K_L, wo das übrige Fluorid bleibt.\n\n**B · Zwei Minerale**\n\nIm selben Gestein steckt Schwerspat, BaSO₄, mit K_L = 1,1·10⁻¹⁰ mol²/L². Zwei Gefäße enthalten je 0,50 L reines Wasser. In das eine kommen 3,0·10⁻⁵ mol Schwerspat, in das andere genauso viel Flussspat. Das Volumen bleibt jeweils gleich.\n\nLara schreibt in einer Beispielantwort: „Vom Schwerspat lösen sich höchstens 1,0·10⁻⁵ mol/L. Da bleibt ein Bodensatz. Für Flussspat ist der Zahlenwert von K_L noch kleiner, also löst sich davon noch weniger. Dann bleibt in beiden Gefäßen etwas liegen.\"\n\nPrüfe Laras Zahlenwert und ihre Vorhersage für beide Gefäße. Begründe den Vergleich mit den Ionenverhältnissen und zeige rechnerisch, wie viel sich jeweils in Mol je Liter löst.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nur Teile schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe A**\n\n*Erklärung der Befunde:* An der Oberfläche herrscht ein dynamisches Gleichgewicht. Ca²⁺- und F⁻-Ionen gehen ständig aus dem Kristall in Lösung, und gleich viele lagern sich wieder an den Kristall an. Die Geschwindigkeiten von Lösen und Abscheiden sind gleich groß. Beim Austausch gehen auch markierte Ca²⁺-Ionen in Lösung, und unmarkierte lagern sich dafür an. Deshalb findet man markierte Ionen im Wasser. Die Konzentrationen und die Pulvermasse bleiben gleich, weil netto nichts gelöst oder gefällt wird. Das Gleichgewicht ruht also nicht, es läuft nur nach außen unsichtbar ab.\n\n*Zweiter Modellversuch:* Ich nehme eine gesättigte Lösung über unmarkiertem Flussspatpulver. Dazu gebe ich eine winzige Menge Lösung mit markierten Ca²⁺-Ionen, sodass sich c(Ca²⁺) praktisch nicht ändert. Nach einigen Tagen trenne ich das Pulver ab und messe es.\n*Vorhersage:* Im Pulver finden sich jetzt markierte Ca²⁺-Ionen, und die Markierung in der Lösung ist weniger geworden. Die Gesamtkonzentrationen und die Pulvermasse bleiben unverändert. Das stützt die Erklärung mit dem ständigen Austausch an der Oberfläche.\n\n*Gleichung und K_L:*\nCaF₂(s) ⇌ Ca²⁺(aq) + 2 F⁻(aq)\nK_L = c(Ca²⁺)·c²(F⁻)\n\n*Brunnen 1:*\nc²(F⁻) = 3,5·10⁻¹¹ / 3,5·10⁻³ = 1,0·10⁻⁸ mol²/L²\nc(F⁻) = 1,0·10⁻⁴ mol/L\nβ = 1,0·10⁻⁴ mol/L · 19,0 g/mol = 1,9·10⁻³ g/L = 1,9 mg/L\nDas liegt über dem Grenzwert von 1,5 mg/L, etwa beim 1,3-Fachen.\n\n*Brunnen 2:*\nc²(F⁻) = 3,5·10⁻¹¹ / 1,4·10⁻⁴ = 2,5·10⁻⁷ mol²/L²\nc(F⁻) = 5,0·10⁻⁴ mol/L\nβ = 5,0·10⁻⁴ · 19,0 = 9,5·10⁻³ g/L = 9,5 mg/L\nDas liegt deutlich über dem Grenzwert, etwa beim 6-Fachen.\n\n*Begründung des Unterschieds:* K_L ist konstant, also gilt c(F⁻) ∝ 1/√c(Ca²⁺). In Brunnen 2 ist c(Ca²⁺) 25-mal kleiner, daher muss c(F⁻) 5-mal größer sein, damit das Ionenprodukt wieder K_L erreicht. Der Ton entzieht Calcium, und so kann mehr Flussspat in Lösung gehen.\n\n*Probe aus Brunnen 2 auf den Grenzwert bringen:*\nc(F⁻) = 1,5·10⁻³ g/L / 19,0 g/mol = 7,89·10⁻⁵ mol/L\nc²(F⁻) = 6,23·10⁻⁹ mol²/L²\nc(Ca²⁺) = 3,5·10⁻¹¹ / 6,23·10⁻⁹ ≈ 5,6·10⁻³ mol/L\nIm Gleichgewicht sind also etwa 5,6·10⁻³ mol/L Ca²⁺ nötig.\n\n*Wo das übrige Fluorid bleibt:* Beim Zugeben des Calciumsalzes steigt c(Ca²⁺). Das Ionenprodukt Q = c(Ca²⁺)·c²(F⁻) wird dadurch größer als K_L, die Lösung ist übersättigt. Deshalb fällt CaF₂ als Feststoff aus, bis Q wieder gleich K_L ist. Das fehlende Fluorid steckt im ausgefallenen CaF₂-Bodensatz.\n*Kontrolle:* Ausgefallen sind 5,0·10⁻⁴ − 7,89·10⁻⁵ = 4,2·10⁻⁴ mol/L F⁻, also 2,1·10⁻⁴ mol/L CaF₂. Zugegeben werden müssen dafür etwa 5,6·10⁻³ + 2,1·10⁻⁴ − 1,4·10⁻⁴ ≈ 5,7·10⁻³ mol/L Ca²⁺.\n\n**Teilaufgabe B**\n\n*Schwerspat:* BaSO₄ ⇌ Ba²⁺ + SO₄²⁻, das Verhältnis ist 1:1.\nK_L = s², also s = √(1,1·10⁻¹⁰) = 1,05·10⁻⁵ mol/L.\nLaras Zahlenwert 1,0·10⁻⁵ mol/L stimmt also ungefähr, ist aber leicht abgerundet. Besser sind 1,05·10⁻⁵ mol/L, und „höchstens\" gilt dann für diesen Wert.\nEingesetzt sind 3,0·10⁻⁵ mol in 0,50 L, das entspricht 6,0·10⁻⁵ mol/L. Das ist mehr als 1,05·10⁻⁵ mol/L. Es lösen sich nur 5,3·10⁻⁶ mol, und es bleiben etwa 2,5·10⁻⁵ mol als Bodensatz. Für das BaSO₄-Gefäß stimmt Laras Vorhersage.\n\n*Flussspat:* CaF₂ ⇌ Ca²⁺ + 2 F⁻, das Verhältnis ist 1:2.\nMit c(Ca²⁺) = s und c(F⁻) = 2s gilt K_L = s·(2s)² = 4s³.\ns = ∛(3,5·10⁻¹¹ / 4) = ∛(8,75·10⁻¹²) ≈ 2,1·10⁻⁴ mol/L\nEingesetzt sind ebenfalls 6,0·10⁻⁵ mol/L. Das ist weniger als 2,1·10⁻⁴ mol/L, also löst sich der Flussspat vollständig, und es bleibt kein Bodensatz.\n*Kontrolle:* Q = 6,0·10⁻⁵ · (1,2·10⁻⁴)² ≈ 8,6·10⁻¹³, und das ist kleiner als K_L = 3,5·10⁻¹¹. Die Lösung ist also ungesättigt.\n\n*Fehler in Laras Schluss:* Man darf die Zahlenwerte von K_L nicht direkt vergleichen, weil die Einheiten verschieden sind (mol²/L² gegen mol³/L³) und die Ionenverhältnisse verschieden sind (1:1 gegen 1:2). Bei CaF₂ geht c(F⁻) = 2s quadratisch ein und es gilt 4s³, bei BaSO₄ gilt s². Die Löslichkeit in mol/L ist darum bei CaF₂ trotz des kleineren K_L mit 2,1·10⁻⁴ mol/L größer als bei BaSO₄ mit 1,05·10⁻⁵ mol/L. Laras Vorhersage für das Flussspat-Gefäß ist falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Aus meiner Sicht ist „Fluorid aus dem Gestein“ damit gemeistert, und der Fortschritt ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Austausch an der Oberfläche (3/3):** Du erklärst die markierten Ionen im Wasser mit einem dynamischen Gleichgewicht. Gelöst und abgeschieden wird gleich schnell, deshalb bleiben Konzentrationen und Pulvermasse konstant. Dein zweiter Versuch mit markierten Ionen in der Lösung und unmarkiertem Pulver passt dazu. Die Vorhersage stimmt: Die Markierung wandert ins Pulver, und die Gesamtwerte bleiben gleich.\n- **A2, Brunnen (3/3):** Gleichung und K_L-Term sind richtig. Du kommst auf 1,0·10⁻⁴ mol/L (1,9 mg/L) und 5,0·10⁻⁴ mol/L (9,5 mg/L). Beide Werte liegen über dem Grenzwert. Den Unterschied begründest du richtig: 25-mal weniger Ca²⁺ ergibt 5-mal mehr F⁻.\n- **A3, Rückwärtsfrage (3/3):** Du bekommst c(Ca²⁺) ≈ 5,6·10⁻³ mol/L. Das Ausfallen von CaF₂ erklärst du mit Q > K_L. Deine Kontrollrechnung ist ein schöner Zusatz.\n- **B, Laras Ansatz (3/3):** Du bestimmst s(BaSO₄) = 1,05·10⁻⁵ mol/L und s(CaF₂) = 2,1·10⁻⁴ mol/L mit K_L = 4s³. Daraus folgt, dass sich Flussspat vollständig löst und nur beim Schwerspat ein Bodensatz bleibt. Den Denkfehler benennst du richtig: Die K_L-Zahlenwerte lassen sich bei verschiedenen Ionenverhältnissen und Einheiten nicht direkt vergleichen. Die Kontrolle mit Q ist ebenfalls korrekt.\n\n**Zur Musterlösung:** Dein Ergebnis stimmt in allen Punkten mit ihr überein. Bei Laras Wert 1,0·10⁻⁵ mol/L hast du „leicht abgerundet\" angemerkt. Das ist berechtigt, denn der genauere Wert ist 1,05·10⁻⁵ mol/L. Er ändert nichts an der Aussage.\n\nMöchtest du direkt weitermachen, oder hast du noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "743cb156-02e2-5979-a26e-30b64a65b774",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 26.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Eine Frage hätte ich noch: Bei der Kontrolle in A3 habe ich 5,7·10⁻³ mol/L als zuzugebende Menge Ca²⁺ gerechnet, in der Antwort aber 5,6·10⁻³ mol/L als Gleichgewichtswert genannt. War es richtig, diese beiden Werte so zu trennen, also Gleichgewichtskonzentration und zugegebene Gesamtmenge?\n\nDanach möchte ich heute gern noch mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Ja, die Trennung war richtig, und deine Rechnung stimmt.\n\n- **5,6·10⁻³ mol/L** ist die Gleichgewichtskonzentration von Ca²⁺ am Ende. Danach fragt die Aufgabe (\"am Ende im Gleichgewicht nötig\").\n- **5,7·10⁻³ mol/L** ist die Menge, die du zugeben musst. Ein Teil der Ca²⁺-Ionen fällt beim Ausfallen von CaF₂ wieder aus der Lösung, und diesen Teil musst du zusätzlich zugeben.\n\nDie Bilanz dazu lautet:\nc(Ca²⁺)_zugegeben = c(Ca²⁺)_Ende − c(Ca²⁺)_Anfang + c(Ca²⁺)_ausgefallen\n= 5,6·10⁻³ − 1,4·10⁻⁴ + 2,1·10⁻⁴ ≈ 5,7·10⁻³ mol/L\n\nDer Unterschied ist klein, weil nur wenig CaF₂ ausfällt. Er ist aber nicht null. Ohne den Ausfall-Term würdest du die nötige Zugabe leicht unterschätzen. Die Aufgabe verlangt den Gleichgewichtswert, und den hast du richtig als Antwort genannt.\n\nIch schaue jetzt nach, wie es weitergeht.",
+    "Deine Frage ist damit geklärt. Zum Weiterlernen bin ich noch nicht ganz so weit: In deinem Lernkontext ist gerade kein nächstes Lernziel aktiv, und es gibt auch keinen Lernplan, der es automatisch auswählen würde. Ich wähle deshalb nichts für dich aus. Du kannst einen Bereich als Schwerpunkt festlegen, und von dort aus geht es weiter:\n\n1. **Halbjahr Q2**: der Bereich, in dem „Fluorid aus dem Gestein“ liegt. Als Nächstes kämen zum Beispiel Themen wie „Ammoniaksynthese im Containerlabor“ oder „Blei in altem Eis“.\n2. **Sekundarstufe II**: der gesamte Oberstufenbereich.\n3. **Chemie**: das ganze Fach. Es gibt zwei Einträge mit diesem Namen.\n\nWelchen Bereich möchtest du nehmen? Ich würde mit Halbjahr Q2 weitermachen, weil es thematisch direkt an das Löslichkeitsprodukt und das Gleichgewicht anschließt. Sag mir einfach die Nummer oder den Namen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme Halbjahr Q2, so wie du es empfiehlst. Das passt gut, weil es direkt an das Löslichkeitsprodukt und das Gleichgewicht anschließt. Danke dir für die Erklärung zu den beiden Werten.",
+   "coach": [
+    "In diesem Bereich ist 1 Lernkarte fällig. Du kannst sie jetzt in der Karten-Ansicht üben. Sag mir danach einfach Bescheid, dann geht es mit dem neuen Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-q2"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a530ee7d-1002-5f02-ae05-a9d46410ac78"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "chemistry-q2",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 2.3
+   }
+  }
+ ]
+}

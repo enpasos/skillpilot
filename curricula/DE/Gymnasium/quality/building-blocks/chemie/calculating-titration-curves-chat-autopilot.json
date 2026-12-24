@@ -1,0 +1,683 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "eab505a9-7766-51fd-8fff-e5b5a39b0597",
+ "label": "calculating-titration-curves",
+ "title": "Titrationskurven berechnen",
+ "taskId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+ "contentSha256": "sha256:a6cc53183e214199ab17f858ede921282a28b64bb213ae30a527fe159b3c30ba",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Titrationskurven berechnen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 5: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e6d8e219dd559d278f2b22841f472d4f497346df1911f9787849d0c9ee02b4d3"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8202abf2",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "calculating-titration-curves"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-8202abf2/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:d9d99216e0d5d5209b64308e3aadd4f5292937c5b9a73b501ac41367e46d5971",
+   "sha256": "sha256:db246f11d648eea4e2e4e31c167df911b7e71bb1d6e2727a1c4e49dd5514afca",
+   "bytes": 31635,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "29742d91-732f-5da5-bc46-e963885f9a4a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "29742d91-732f-5da5-bc46-e963885f9a4a",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4bc42883f259a1bbc6a5684bf29ae0001067d2e191cbbd70c0ac38521b8baaf4",
+    "rubricRevision": "sha256:4faf43a32ec1cd613d362543b4691cdf100ac7c441b40ffa263260fd70b9125f",
+    "fingerprint": "sha256:236816275fdf7c6d445c2e0697b2150509f8d20164892cb3ef690e06a3ec150b",
+    "passedAt": "2026-12-24T19:24:00.343230Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4bc42883f259a1bbc6a5684bf29ae0001067d2e191cbbd70c0ac38521b8baaf4",
+    "rubricRevision": "sha256:4faf43a32ec1cd613d362543b4691cdf100ac7c441b40ffa263260fd70b9125f",
+    "fingerprint": "sha256:236816275fdf7c6d445c2e0697b2150509f8d20164892cb3ef690e06a3ec150b",
+    "passedAt": "2026-12-24T19:24:00.343230Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+   "toTitle": "Nachts in der Molkerei",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "29742d91-732f-5da5-bc46-e963885f9a4a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:22:19.827Z",
+   "endedAt": "2026-12-24T19:23:07.356Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:23:08.599Z",
+   "endedAt": "2026-12-24T19:24:46.053Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "29742d91-732f-5da5-bc46-e963885f9a4a": "Charakteristische pH-Werte von Titrationskurven berechnen",
+  "c148b311-e044-5f5b-a151-450e36e1ceb2": "Ein Wasserfleck im Protokoll",
+  "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53": "Nachts in der Molkerei",
+  "059acb11-29b3-5645-ac4c-b4214dc41a2d": "Halbtitration zur pK-Bestimmung nutzen"
+ },
+ "cost": {
+  "coachUsd": 0.5593,
+  "learnerUsd": 0.1456,
+  "totalUsd": 0.7049
+ },
+ "startedAt": "2026-12-24T19:22:19.827Z",
+ "finishedAt": "2026-12-24T19:24:46.053Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Charakteristische pH-Werte von Titrationskurven berechnen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDas Ziel passt zu dem, was du schon kannst. Du hast pH-Werte schwacher Säuren und Basen berechnet und Titrationskurven gedeutet. Jetzt rechnest du gezielt an den charakteristischen Stellen einer Kurve.\n\n**Ausgangsfrage:** Beim Titrieren von Essigsäure mit Natronlauge liegt der Äquivalenzpunkt im Basischen. Warum, und wie berechnest du den pH-Wert dort und an den anderen Stellen der Kurve?\n\n**Beispiel zum Einstieg:** 20,0 mL Essigsäure (0,100 mol/L, pKS = 4,75) werden mit Natronlauge (0,100 mol/L) titriert. Das sind 2,00 mmol Säure.\n- **Anfang:** Hier gilt die Näherung c(H₃O⁺) ≈ √(KS·c₀). Das ergibt pH 2,88. Nur etwa 1,3 % der Säure reagieren, die Näherung passt also.\n- **Nach 10,0 mL Lauge:** Du hast je 1,00 mmol Säure und Acetat. Das Volumen kürzt sich im Verhältnis heraus. Es gilt c(H₃O⁺) = KS·c(HAc)/c(Ac⁻), also pH ≈ pKS = 4,75.\n- **Äquivalenzpunkt bei 20,0 mL:** Es liegen 2,00 mmol Acetat in 40,0 mL vor, also c₀ = 0,0500 mol/L. Acetat wirkt als schwache Base mit pKB = 9,25. Daraus folgt c(OH⁻) ≈ 5,3·10⁻⁶ mol/L und pH 8,72. Der pH-Wert liegt über 7, weil Acetat Protonen vom Wasser aufnimmt.\n- **Nach 30,0 mL:** 1,00 mmol überschüssiges OH⁻ liegt in 50,0 mL vor. Das sind 0,0200 mol/L, also pH 12,30.\n\n**Deine Aufgabe („Wenn die Kurve fällt“):** Im Kolben sind 36,0 mL Ammoniaklösung (0,0850 mol/L). Als Maßlösung dient Salzsäure (0,170 mol/L). Für das Ammonium-Ion gilt bei 25 °C pKS = 9,25.\n\n1. Berechne den Anfangs-pH und den pH-Wert nach 6,00 mL Salzsäure.\n2. Wie viel Salzsäure brauchst du bis zum Halbäquivalenzpunkt, und welchen pH-Wert erwartest du dort?\n3. Wo liegt der Äquivalenzpunkt? Berechne auch dort den pH-Wert.\n4. Prüfe deine Näherungen für alle bisherigen Punkte mit Zahlen:\n   - Bestimme am Anfang und am Äquivalenzpunkt jeweils den Anteil, der mit Wasser reagiert.\n   - Schätze für die beiden Punkte dazwischen ab, wie viel Ammoniak mit Wasser reagiert. Vergleiche diese Menge jeweils mit beiden Stoffmengen aus der Neutralisation.\n5. Nach insgesamt 27,0 mL Salzsäure endet die Titration. Berechne den letzten pH-Wert. Schätze mit dem Massenwirkungsgesetz ab, wie viel die Ammonium-Ionen jetzt noch zur Oxonium-Ionenkonzentration beitragen.\n\nRechne gern Schritt für Schritt und schick mir deinen Lösungsweg. Wenn du bei einem Punkt unsicher bist, sag mir, wo es hakt, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "29742d91-732f-5da5-bc46-e963885f9a4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "29742d91-732f-5da5-bc46-e963885f9a4a",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "29742d91-732f-5da5-bc46-e963885f9a4a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "29742d91-732f-5da5-bc46-e963885f9a4a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorbemerkung:** pKB(NH₃) = 14 − 9,25 = 4,75, also KB = 1,78·10⁻⁵ und KS(NH₄⁺) = 5,62·10⁻¹⁰.\nn(NH₃) = 0,0360 L · 0,0850 mol/L = 3,06 mmol\n\n**1. Anfang und 6,00 mL HCl**\n- Anfang: c(OH⁻) ≈ √(KB·c₀) = √(1,78·10⁻⁵ · 0,0850) = 1,23·10⁻³ mol/L. Daraus folgt pOH = 2,91 und **pH = 11,09**.\n- Nach 6,00 mL: n(HCl) = 6,00 mL · 0,170 mol/L = 1,02 mmol. Es bleiben n(NH₃) = 3,06 − 1,02 = 2,04 mmol und n(NH₄⁺) = 1,02 mmol (Pufferbereich).\n pH = pKS + lg(n(NH₃)/n(NH₄⁺)) = 9,25 + lg 2 = 9,25 + 0,30 = **9,55**\n\n**2. Halbäquivalenzpunkt**\nDort ist die Hälfte des NH₃ neutralisiert, also 1,53 mmol HCl. V = 1,53 mmol / 0,170 mol/L = **9,00 mL**. Es gilt n(NH₃) = n(NH₄⁺), also **pH = pKS = 9,25**.\n\n**3. Äquivalenzpunkt**\nV(HCl) = 3,06 mmol / 0,170 mol/L = **18,0 mL**.\nDort liegen 3,06 mmol NH₄⁺ in 36,0 + 18,0 = 54,0 mL vor, also c₀ = 0,0567 mol/L. NH₄⁺ ist eine schwache Säure:\nc(H₃O⁺) ≈ √(KS·c₀) = √(5,62·10⁻¹⁰ · 0,0567) = 5,64·10⁻⁶ mol/L\n**pH = 5,25**. Der Wert liegt unter 7, weil NH₄⁺ Protonen an Wasser abgibt.\n\n**4. Prüfung der Näherungen**\n- Anfang: 1,23·10⁻³ / 0,0850 = 1,4 % reagieren. Das ist unter 5 %, die Näherung passt.\n- Äquivalenzpunkt: 5,64·10⁻⁶ / 0,0567 ≈ 1,0·10⁻⁴, also 0,01 %. Die Näherung passt.\n- Nach 6,00 mL (V = 42,0 mL): c(OH⁻) = KB · c(NH₃)/c(NH₄⁺) = 1,78·10⁻⁵ · 2 = 3,6·10⁻⁵ mol/L. Das ergibt n = 3,6·10⁻⁵ mol/L · 0,0420 L ≈ 1,5·10⁻⁶ mol = 0,0015 mmol. Verglichen mit 2,04 mmol NH₃ sind das etwa 0,07 %, verglichen mit 1,02 mmol NH₄⁺ etwa 0,15 %. Das ist vernachlässigbar.\n- Halbäquivalenzpunkt (V = 45,0 mL): c(OH⁻) = 1,78·10⁻⁵ mol/L, also n ≈ 8·10⁻⁷ mol = 0,0008 mmol. Verglichen mit je 1,53 mmol sind das etwa 0,05 %. Das ist ebenfalls vernachlässigbar.\n\nDie Henderson-Hasselbalch-Gleichung ist an beiden Punkten also gerechtfertigt.\n\n**5. Nach 27,0 mL HCl**\nn(HCl) = 27,0 mL · 0,170 mol/L = 4,59 mmol. Überschuss: 4,59 − 3,06 = 1,53 mmol H₃O⁺.\nV = 36,0 + 27,0 = 63,0 mL, also c(H₃O⁺) = 1,53 mmol / 63,0 mL = 0,0243 mol/L.\n**pH = 1,61**\n\nBeitrag von NH₄⁺: c(NH₄⁺) = 3,06 mmol / 63,0 mL = 0,0486 mol/L.\nAus dem MWG folgt c(H₃O⁺)_zusätzlich ≈ KS · c(NH₄⁺) / c(H₃O⁺) = 5,62·10⁻¹⁰ · 0,0486 / 0,0243 ≈ 1,1·10⁻⁹ mol/L.\nDas sind etwa 5·10⁻⁸ der vorhandenen 0,0243 mol/L, also völlig vernachlässigbar. Der pH-Wert wird allein durch die überschüssige Salzsäure bestimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Super Arbeit, [name]! Ich habe das Lernziel „Charakteristische pH-Werte von Titrationskurven berechnen“ als gemeistert gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Anfangs-pH:** Du hast den Anfangs-pH der schwachen Base richtig berechnet (11,09). Die Näherung hast du am reagierenden Anteil geprüft (rund 1,4 %).\n- **Pufferbereich:** Die Stoffmengen nach 6,00 mL (9,55) und am Halbäquivalenzpunkt (9,00 mL, pH = pKS = 9,25) waren richtig. Die Rechnung mit Henderson-Hasselbalch hast du sauber begründet. Dazu hast du gezeigt, dass nur etwa 0,05 bis 0,15 % der Stoffmengen zusätzlich reagieren.\n- **Äquivalenzpunkt:** Das Volumen (18,0 mL), die Konzentration im Gesamtvolumen (54,0 mL) und der saure pH von 5,25 stimmen. Dass NH₄⁺ als schwache Säure wirkt, hast du richtig erklärt.\n- **Ende der Titration:** Den pH-Wert (1,61) hast du aus dem Überschuss im Gesamtvolumen von 63,0 mL berechnet. Mit dem MWG hast du gezeigt, dass NH₄⁺ praktisch nichts beiträgt.\n\nDein Lösungsweg war durchgehend nachvollziehbar und mit Zahlen belegt.\n\n**Wie geht es weiter?** Als Nächstes steht eine Prüfung an: „Ein Wasserfleck im Protokoll“. Sie funktioniert wie eine Klausur. Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst einmal ab. Davor gibt es keine Hinweise. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Titrationskurve?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "29742d91-732f-5da5-bc46-e963885f9a4a",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "29742d91-732f-5da5-bc46-e963885f9a4a",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 18
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, [name]. Dein Fortschritt ist gespeichert. Bis zum nächsten Mal, und schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein Wasserfleck im Protokoll\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst am Ende alles auf einmal ab. Vorher kann ich keine Teile prüfen oder kommentieren und gebe auch keine Hinweise. Die maximale Punktzahl ist 12.\n\n---\n\nIn einem erfundenen Laborprotokoll hat ein Wasserfleck eine Zahl unleserlich gemacht. Im Kolben waren 24,0 mL einer Lösung der schwachen einprotonigen Säure HA mit 0,0800 mol/L. Vor der Titration kam destilliertes Wasser dazu. Es waren entweder 4,0 mL oder 22,0 mL. Für die Säure gilt pK_S = 4,40. Rechne mit Konzentrationen bei 25 °C und addiere die Volumina. Runde erst am Schluss und gib die pH-Werte mit zwei Nachkommastellen an.\n\n**A · Die fehlende Zahl.**\nTitriert wurde mit Kalilauge, einer starken Base mit c(KOH) = 0,0600 mol/L. Nach 44,0 mL Lauge steht im Protokoll der Modellwert pH 11,90.\n\n1. Wie viel Wasser kam in den Kolben? Belege deine Wahl rechnerisch. Schätze mit dem Massenwirkungsgesetz ab, wie viel HA am Schluss noch pro Liter vorliegt.\n2. Geh auf der Kurve zurück zur Zugabe von 14,0 mL Lauge. Welche Stoffmengen an HA und ihrer korrespondierenden Base A⁻ erhältst du aus der Neutralisation? Leite aus dem Massenwirkungsgesetz einen Näherungswert für den pH-Wert her. Hätte die andere Wasserzugabe diesen Näherungswert verändert? Begründe.\n3. Wie gut eignen sich die Stoffmengen aus der Neutralisation für diese Rechnung? Prüfe das für 14,0 mL und für 0,320 mL Lauge. Vergleiche dazu jeweils die geschätzte Stoffmenge an Oxonium-Ionen mit der kleineren der beiden Stoffmengen. Erkläre, warum gerade die kleinere zählt. Wo die Näherung versagt, brauchst du den genauen pH-Wert nicht zu berechnen.\n\n**B · Eine andere Maßlösung.**\nEine zweite Probe wird genauso vorbereitet. Diesmal hat die Kalilauge 0,120 mol/L. Jona hat dazu eine Vermutung:\n\n„Bis zum Äquivalenzpunkt brauche ich nur das halbe Volumen an Lauge. Dann ist weder Säure noch Lauge im Überschuss. Also ist die Lösung bei beiden Titrationen am Äquivalenzpunkt neutral.\"\n\nPrüfe Jonas Überlegung. Berechne und vergleiche die Laugenvolumina bis zum Äquivalenzpunkt. Wie wirkt sich die doppelte Konzentration der Lauge auf den pH-Wert an diesem Punkt aus? Berechne beide pH-Werte und erkläre dein Ergebnis auf Teilchenebene.\n\n---\n\nSchick mir deine vollständige Lösung, schriftlich oder gesprochen, wenn du fertig bist. Wenn du nur einen Teil hast, gib ihn trotzdem ab, dann bewerte ich ihn so, wie er ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe**\n\nGrunddaten: n(HA) = 0,0240 L · 0,0800 mol/L = 1,92 mmol. Bei c(KOH) = 0,0600 mol/L liegt der Äquivalenzpunkt bei V = 1,92 mmol / 0,0600 mol/L = 32,0 mL.\n\n**A1 · Wasser**\n\nNach 44,0 mL Lauge ist n(OH⁻) = 44,0 mL · 0,0600 mol/L = 2,64 mmol. Überschuss: 2,64 − 1,92 = 0,72 mmol OH⁻.\n\n- Mit 4,0 mL Wasser ist V = 24 + 4 + 44 = 72 mL. Dann c(OH⁻) = 0,72/72 = 0,0100 mol/L, pOH = 2,00 und pH = 12,00.\n- Mit 22,0 mL Wasser ist V = 90 mL. Dann c(OH⁻) = 0,72/90 = 0,00800 mol/L, pOH = 2,10 und pH = 11,90. Das passt.\n\nEs waren also **22,0 mL Wasser**.\n\nRest-HA: c(A⁻) ≈ 1,92 mmol/90 mL = 0,0213 mol/L. Aus pH 11,90 folgt c(H₃O⁺) = 10⁻¹¹·⁹⁰ = 1,26·10⁻¹² mol/L. Ks = 10⁻⁴·⁴⁰ = 3,98·10⁻⁵ mol/L.\n\nAus Ks = c(H₃O⁺)·c(A⁻)/c(HA) folgt c(HA) = c(H₃O⁺)·c(A⁻)/Ks = 1,26·10⁻¹² · 0,0213 / 3,98·10⁻⁵ ≈ **7·10⁻¹⁰ mol/L**. Das ist praktisch nichts.\n\n**A2 · 14,0 mL Lauge**\n\n- n(OH⁻) = 14,0 mL · 0,0600 mol/L = 0,84 mmol. Es entstehen 0,84 mmol A⁻.\n- n(HA) = 1,92 − 0,84 = 1,08 mmol.\n\nAus dem MWG gilt c(H₃O⁺) = Ks · c(HA)/c(A⁻). Beide Konzentrationen haben dasselbe Volumen, das sich kürzt. Also gilt c(H₃O⁺) = Ks · n(HA)/n(A⁻).\n\npH ≈ pKs + lg(n(A⁻)/n(HA)) = 4,40 + lg(0,84/1,08) = 4,40 − 0,11 = **4,29**.\n\nDie andere Wasserzugabe hätte nichts verändert. Das Volumen kürzt sich im Quotienten heraus, nur das Stoffmengenverhältnis zählt.\n\n**A3 · Güte der Näherung**\n\n*14,0 mL:* V = 24 + 22 + 14 = 60 mL. Aus c(H₃O⁺) = 10⁻⁴·²⁹ = 5,1·10⁻⁵ mol/L folgt n(H₃O⁺) = 5,1·10⁻⁵ · 0,060 L = 3,1·10⁻⁶ mol = 0,0031 mmol. Die kleinere Stoffmenge ist n(A⁻) = 0,84 mmol. Der Anteil beträgt 0,0031/0,84 ≈ 0,4 %. Die Näherung ist sehr gut.\n\n*0,320 mL:* n(OH⁻) = 0,320 · 0,0600 = 0,0192 mmol. Das ergibt n(A⁻) = 0,0192 mmol und n(HA) = 1,901 mmol.\n\nNäherungs-pH = 4,40 + lg(0,0192/1,901) = 4,40 − 2,00 = 2,40. Mit V = 24 + 22 + 0,32 = 46,32 mL folgt n(H₃O⁺) = 10⁻²·⁴⁰ · 0,04632 L = 1,8·10⁻⁴ mol = 0,18 mmol. Das ist etwa das Neunfache der kleineren Stoffmenge (0,0192 mmol). Die Näherung versagt, der genaue pH wird nicht berechnet.\n\n*Warum die kleinere Stoffmenge zählt:* Bei der Dissoziation von HA entstehen gleich viele H₃O⁺ und A⁻. Dadurch sinkt n(HA) um x und n(A⁻) steigt um x. Bei der großen Stoffmenge ist die relative Änderung unbedeutend. Bei der kleinen Stoffmenge kann x sie stark verändern oder sogar übertreffen. Dann ist das Verhältnis aus der Neutralisation nicht mehr das tatsächliche.\n\n**B · Andere Maßlösung (0,120 mol/L)**\n\nDer Äquivalenzpunkt liegt bei V = 1,92 mmol/0,120 mol/L = **16,0 mL**. Das ist bei doppelter Konzentration tatsächlich die Hälfte von 32,0 mL.\n\nJonas zweite Aussage ist falsch. Am Äquivalenzpunkt ist zwar nichts im Überschuss, aber es liegt nur A⁻ vor, die korrespondierende Base einer schwachen Säure. Sie reagiert mit Wasser: A⁻ + H₂O ⇌ HA + OH⁻. Die Lösung ist also basisch. Es gilt pKb = 14 − 4,40 = 9,60 und c(OH⁻) = √(Kb · c(A⁻)), also pOH = ½(pKb − lg c(A⁻)).\n\n- *Lauge 0,0600 mol/L:* V = 24 + 22 + 32 = 78 mL, c(A⁻) = 1,92/78 = 0,0246 mol/L. pOH = ½(9,60 + 1,61) = 5,60, also **pH = 8,40**.\n- *Lauge 0,120 mol/L:* V = 24 + 22 + 16 = 62 mL, c(A⁻) = 1,92/62 = 0,0310 mol/L. pOH = ½(9,60 + 1,51) = 5,55, also **pH = 8,45**.\n\nPrüfung: c(OH⁻) ≈ 2,5·10⁻⁶ mol/L ist viel kleiner als c(A⁻), die Näherung passt.\n\n*Teilchenebene:* In beiden Fällen entstehen 1,92 mmol A⁻, denn die Stoffmenge hängt nur von der Säure ab. Bei der konzentrierteren Lauge wird weniger verdünnt, das Endvolumen ist kleiner. Daher ist c(A⁻) höher, es entstehen etwas mehr OH⁻-Ionen und der pH ist um etwa 0,05 höher. Der Unterschied ist klein, weil c(OH⁻) nur mit der Wurzel von c(A⁻) wächst. Neutral ist keine der beiden Lösungen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast 12 von 12 Punkten erreicht und die Prüfung bestanden. Nach meiner Bewertung beherrschst du das Lernziel „Ein Wasserfleck im Protokoll“. Es ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3/3):** Du hast den Hydroxid-Überschuss von 0,72 mmol im Gesamtvolumen gerechnet und beide Wassermengen geprüft (pH 12,00 bzw. 11,90). Das ergibt 22,0 mL Wasser. Mit dem Massenwirkungsgesetz kommst du auf c(HA) ≈ 7·10⁻¹⁰ mol/L. Die Musterlösung nennt 6,7·10⁻¹⁰ mol/L, der Unterschied ist nur Rundung.\n- **A2 (3/3):** Du hast 1,08 mmol HA und 0,84 mmol A⁻ bestimmt und daraus pH 4,29 hergeleitet. Du hast auch erklärt, dass sich das Volumen im Verhältnis herauskürzt und die andere Wasserzugabe deshalb nichts ändert.\n- **A3 (3/3):** Bei 14,0 mL liegt n(H₃O⁺) bei etwa 0,4 % von n(A⁻), die Näherung passt. Bei 0,320 mL ist n(H₃O⁺) etwa neunmal so groß wie n(A⁻), die Näherung versagt. Du hast außerdem erklärt, warum die kleinere Stoffmenge prozentual stärker zählt.\n- **B (3/3):** Du hast die Äquivalenzvolumina 32,0 mL und 16,0 mL berechnet. Jonas Schluss auf „neutral\" hast du über die Reaktion A⁻ + H₂O ⇌ HA + OH⁻ widerlegt. Im jeweiligen Gesamtvolumen ergeben sich pH 8,40 und 8,45. Dass die Lösung bei doppelt konzentrierter Lauge weniger verdünnt wird und c(A⁻) deshalb höher ist, hast du richtig begründet. Dass c(OH⁻) nur mit der Wurzel wächst, erklärt den kleinen Unterschied.\n\nZu den Hauptpunkten stimmt deine Lösung mit der Musterlösung überein. Die Musterlösung schätzt den Rest-HA-Anteil über Kb und c(OH⁻), du hast dafür Ks und c(H₃O⁺) genommen. Das ist gleichwertig und ergibt denselben Wert.\n\nMöchtest du direkt zum nächsten Thema weitergehen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c148b311-e044-5f5b-a151-450e36e1ceb2",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 31.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das war eine hilfreiche Prüfung. Eine offene Frage habe ich noch: Du schreibst, die Musterlösung nennt 6,7·10⁻¹⁰ mol/L und mein Wert von 7·10⁻¹⁰ mol/L sei nur eine Rundungsabweichung. Hätte ich bei der Aufgabe lieber mit mehr Stellen rechnen sollen, bevor ich runde, oder ist das bei einer solchen Abschätzung egal?\n\nDanach würde ich heute gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "**Zur Rundungsfrage:** Bei einer solchen Abschätzung ist das weitgehend egal. Rechne aber im Rechenweg mit mehr Stellen und runde erst am Ende, so wie die Aufgabe es verlangt.\n\n- **Dein Ergebnis:** Mit deinen Zwischenwerten (1,26·10⁻¹², 0,0213, 3,98·10⁻⁵) komme ich auf etwa 6,7·10⁻¹⁰ mol/L. Das ist der Wert der Musterlösung. Dass du „≈ 7·10⁻¹⁰\" geschrieben hast, ist nur die Schlussrundung auf eine Stelle. Die ist hier völlig in Ordnung.\n- **Warum es hier egal ist:** Du schätzt nur die Größenordnung ab. Die Aussage lautet „praktisch nichts, verschwindend neben dem Überschuss\". Ob 6,7 oder 7, ändert daran nichts.\n- **Wo es nicht egal ist:** Das gilt bei den pH-Werten mit zwei Nachkommastellen. Bei pH 8,40 und 8,45 liegen die Werte nur 0,05 auseinander, und diese Differenz ist die Kernaussage. Runde dort Zwischenergebnisse nicht zu früh. Sonst kannst du den Unterschied verschlucken oder künstlich vergrößern.\n\n**Zum Weiterlernen:** Der Plan schlägt gerade kein nächstes Ziel vor. Deshalb kannst du den Lernbereich selbst wählen:\n\n- pH-Werte berechnen und halten (der Bereich, in dem du eben die Prüfung bestanden hast)\n- Halbjahr Q3\n- Sekundarstufe II\n- Chemie\n\nIch würde „pH-Werte berechnen und halten\" empfehlen, weil es direkt an die Prüfung anschließt. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar: im Rechenweg mit mehr Stellen rechnen und erst am Ende runden, vor allem bei den pH-Werten mit kleinem Unterschied.\n\nIch nehme deine Empfehlung: **pH-Werte berechnen und halten**. Damit möchte ich heute gern weiterlernen.",
+   "coach": [
+    "Dein aktives Lernziel: Nachts in der Molkerei\n\nAuch das ist eine Prüfung. Du bearbeitest sie allein und gibst am Ende alles auf einmal ab. Vorher kann ich keine Teile prüfen oder kommentieren und gebe auch keine Hinweise. Die maximale Punktzahl ist 12.\n\n---\n\nNachts spült eine erfundene Molkerei ihre Rohre mit Säure. Zwei Reiniger stehen bereit, beide sind Lösungen in reinem Wasser. Beide Säuren sind hier einprotonig. Pro Molekül kann ein Proton auf Wasser übergehen. Alle pH-Angaben sind Beispielwerte für die Rechnung mit Konzentrationen.\n\n| | Reiniger 1 | Reiniger 2 |\n| --- | --- | --- |\n| Säure | Salpetersäure, HNO₃ | Milchsäure, CH₃–CH(OH)–COOH |\n| Stärke bei 25 °C | stark | pK_S = 3,86 |\n| Masse in einem Liter | 0,63 g | 65 g |\n| molare Masse | 63 g/mol | 90 g/mol |\n\nFür die schwache Base Ammoniak, NH₃, gilt bei 5 °C der Wert pK_B = 4,83, für Wasser pK_W = 14,73.\n\nRechne mit ungerundeten Zwischenwerten. Leite für Milchsäure und Ammoniak die Wurzelnäherung aus K_S bzw. K_B her. Prüfe bei beiden Stoffen vor und nach dem Verdünnen, ob sie zulässig ist.\n\n**A · Zwei Reiniger und ein Leck.**\n\n1. Berechne die Oxonium-Ionenkonzentration und den pH-Wert beider Reiniger bei 25 °C. In Reiniger 2 steckt viel mehr Säure als in Reiniger 1. Wie passt das zu deinen pH-Werten?\n2. Betrachte jeden Reiniger in einem eigenen Spülgang. In den Rohren bleibt jeweils ein Rest. Reines Wasser von 25 °C spült ihn heraus und verdünnt ihn dabei immer weiter. Sobald der pH-Wert auf 4,1 gestiegen ist, leitet ein Ventil das Spülwasser in einen Tank, aus dem es wiederverwendet wird. Auf das Wievielfache ist der Rest von Reiniger 1 dann verdünnt, auf das Wievielfache der Rest von Reiniger 2?\n3. Zum Kühlen der Milch laufen 20 000 L reines Kühlwasser von 5 °C im Kreis. In dieser Nacht dringt Ammoniak aus der Kälteanlage hinein. Das gesamte Ammoniak bleibt gelöst und verteilt sich gleichmäßig. Das Volumen bleibt gleich. Die Sonde im Kühlwasser zeigt pH 11,3. Wie viel Ammoniak ist insgesamt eingedrungen? Gib seine Konzentration c₀ und seine Masse an (M = 17 g/mol).\n\n**B · Frisches Wasser.**\nNach der Reparatur lässt die Nachtschicht sieben Achtel des Kühlwassers ab und füllt mit reinem Wasser von 5 °C auf. Unter pH 10,9 verstummt der Alarm. Tarek sagt:\n\n„Nur ein Achtel des Ammoniaks bleibt im Kreislauf. Also sinkt auch die Konzentration der Hydroxid-Ionen auf ein Achtel und der Alarm verstummt.\"\n\nPrüfe Tareks Schluss. Vergleiche dazu die pH-Werte nach dem Auffüllen für Ammoniak und für eine Lösung der starken Base Lithiumhydroxid, LiOH, mit demselben Ausgangs-pH. Erkläre den Unterschied auf Teilchenebene und entscheide für beide Fälle, ob der Alarm verstummt.\n\n---\n\nSchick mir deine vollständige Lösung, schriftlich oder gesprochen, wenn du fertig bist. Wenn du nur einen Teil hast, gib ihn trotzdem ab, dann bewerte ich ihn so, wie er ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:09c8c4d6-9ac4-5f1c-be18-543885c1b42c"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "059acb11-29b3-5645-ac4c-b4214dc41a2d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6fc9a54e-9b1d-5959-9c84-987ddb9c5c53",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2.4
+   }
+  }
+ ]
+}

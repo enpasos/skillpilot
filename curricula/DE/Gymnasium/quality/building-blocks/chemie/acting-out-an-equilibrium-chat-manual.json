@@ -1,0 +1,828 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "59e4ec19-c9c6-5450-b378-b191efb5d7b2",
+ "label": "acting-out-an-equilibrium",
+ "title": "Ein Gleichgewicht nachstellen",
+ "taskId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+ "contentSha256": "sha256:6e8c2476db648c332754e85ee3d0dae515f90ee06777a1344a93a4e0aff3947a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment acting-out-an-equilibrium: 2 learner message(s) before the hand-in",
+  "feedback acting-out-an-equilibrium: passed after 2 evaluation reads",
+  "feedback acting-out-an-equilibrium: 19.5 of 20 points",
+  "pause Ein Gleichgewicht nachstellen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:14fba63151d5ab502c666bc70375600200f96a745df515c468d8d17085218426"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-013eb86c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "acting-out-an-equilibrium"
+  ],
+  "leftOpen": [
+   "Reversiblen Austausch praktisch durchführen und auswerten"
+  ],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-013eb86c/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:f2289917f93467a360f3a65783fad3191ae8f6d9bd42df8ed1776b2aea958219",
+   "sha256": "sha256:1f9f060234f6adb217d0dbbe75ee7d617cdeef914d2cd77258a944e466eeef9a",
+   "bytes": 58315,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:a8ff9118038defc71c9db5f48cc434f63dbd9b3f57898da1a8c7e309ad0bf703",
+    "rubricRevision": "sha256:e0c25c653333587419b85f269d7e36d0f161a4eee6311ab9d43df2006bf7321f",
+    "fingerprint": "sha256:9bf7f96efff6786177402ad5babfa4b7f06a36ef84eec6437d89692603f342be",
+    "passedAt": "2026-12-24T20:32:11.184688Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.975,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 9,
+   "evaluationReads": 2,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:a8ff9118038defc71c9db5f48cc434f63dbd9b3f57898da1a8c7e309ad0bf703",
+    "rubricRevision": "sha256:e0c25c653333587419b85f269d7e36d0f161a4eee6311ab9d43df2006bf7321f",
+    "fingerprint": "sha256:9bf7f96efff6786177402ad5babfa4b7f06a36ef84eec6437d89692603f342be",
+    "passedAt": "2026-12-24T20:32:11.184688Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e6196381-eab5-5a3e-bb6e-56c6e6e3617f",
+   "toTitle": "Reversiblen Austausch praktisch durchführen und auswerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 10,
+   "goalId": "e6196381-eab5-5a3e-bb6e-56c6e6e3617f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:27:08.261Z",
+   "endedAt": "2026-12-24T20:28:33.658Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:29:35.050Z",
+   "endedAt": "2026-12-24T20:32:46.451Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a0f6ba09-f072-5887-a797-fa369453c62a": "Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen",
+  "ffae9bf0-d756-5737-84da-4be15c9cb9ca": "Die Lücke im Protokoll",
+  "e6196381-eab5-5a3e-bb6e-56c6e6e3617f": "Reversiblen Austausch praktisch durchführen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.8135,
+  "learnerUsd": 0.3515,
+  "totalUsd": 1.165
+ },
+ "startedAt": "2026-12-24T20:27:08.261Z",
+ "finishedAt": "2026-12-24T20:32:46.451Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein aktives Lernziel geladen und zeige dir jetzt das Bild dazu. Danach starten wir.",
+    "Dein aktives Lernziel: Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen\n\nStell dir zwei Gläser auf dem Küchentisch vor. Du schöpfst Wasser von links nach rechts und von rechts nach links. Nach einer Weile ändern sich die Wasserstände kaum noch, obwohl du ständig Wasser hin und her trägst. Genau das ist unser Modell für ein chemisches Gleichgewicht.\n\n**Deine Aufgabe (mit Papier, praktisch):**\n\n1. Schneide aus Altpapier 92 kleine Plättchen aus. Lege sie alle auf Teller B. Teller A ist anfangs leer.\n2. In jeder Runde gibt A fünf Achtel seiner Plättchen ab und B ein Drittel. Runde auf ganze Plättchen, halbe aufwärts.\n3. Führe fünf Runden durch. Lege beide Portionen erst neben ihre Teller und tausche sie dann. Wenn du den Anteil von B erst nach dem Eingießen abmisst, kommt schon zu früh etwas zurück.\n4. Notiere den Start. Halte für jede Runde fest:\n   - wie viele Plättchen von A nach B wandern,\n   - wie viele von B nach A wandern,\n   - wie viele danach auf jedem Teller liegen,\n   - wie viele es zusammen sind.\n5. Markiere vor der letzten Runde ein Plättchen auf A mit einem Kreuz. Lege es in die Portion, die A abgibt. Wo ist es danach?\n6. Erkläre an den letzten drei Runden, woran du den stationären Zustand erkennst. Erkläre auch, was du aus dem Weg des markierten Plättchens über eine chemische Reaktion **nicht** schließen darfst.\n7. Jemand kennt nur noch die beiden Endmengen. Könnte man auch mit kleineren Portionen dieselben Mengen halten? Gib ein Beispiel mit beiden Bruchteilen.\n\nFalls dir Plättchen fehlen, kannst du stattdessen diese Beispieldaten auswerten. Nach zwei Runden liegen 32 auf A und 60 auf B, und in jeder weiteren Runde wechseln 20 in jede Richtung. Dein eigenes Protokoll bleibt dann offen.\n\nDu kannst auch zuerst deine eigene Idee schildern oder eine Erklärung anfordern. Schreib mir dein Protokoll und deine Überlegungen, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0f6ba09-f072-5887-a797-fa369453c62a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Protokoll (92 Plättchen, Start: A = 0, B = 92)**\n\nRechenweg: A gibt 5/8 von A ab, B gibt 1/3 von B ab. Beide Portionen werden erst abgemessen und dann getauscht. Gerundet wird ab 0,5 aufwärts.\n\n| Runde | A → B | B → A | A danach | B danach | Summe |\n|---|---|---|---|---|---|\n| Start | – | – | 0 | 92 | 92 |\n| 1 | 0 | 31 (92/3 = 30,67) | 31 | 61 | 92 |\n| 2 | 19 (5/8·31 = 19,4) | 20 (61/3 = 20,3) | 32 | 60 | 92 |\n| 3 | 20 | 20 | 32 | 60 | 92 |\n| 4 | 20 | 20 | 32 | 60 | 92 |\n| 5 | 20 | 20 | 32 | 60 | 92 |\n\nKontrolle: Nach Runde 2 stimmen meine Werte mit den Beispieldaten überein (32 und 60). In jeder Runde ergibt die Summe 92.\n\n**Markiertes Plättchen (Runde 5):** Ich lege das Kreuz-Plättchen in die 20er-Portion von A. Danach liegt es auf B, denn alle 20 abgegebenen Plättchen landen dort.\n\n**Woran erkenne ich den stationären Zustand (Runden 3 bis 5)?**\n- Die Mengen auf A (32) und B (60) ändern sich nicht mehr.\n- Die Portionen sind gleich groß: 20 gehen von A nach B und 20 von B nach A. Die Hin- und Rückrate sind also gleich, die Nettoänderung ist null.\n- Es ist trotzdem kein Stillstand, weil ständig Plättchen wechseln. Das ist ein dynamisches Gleichgewicht.\n\n**Was darf ich aus dem Weg des markierten Plättchens nicht schließen?**\n- Dass es jetzt dauerhaft auf B bleibt, darf ich nicht schließen. Bei der nächsten Runde kann es zurückwandern.\n- Dass die Reaktion nur in eine Richtung läuft oder zu Ende ist, darf ich ebenfalls nicht schließen.\n- Aus dem Weg eines einzelnen Teilchens lässt sich nichts über die Gesamtmengen ablesen. Die Mengen bleiben konstant, obwohl die einzelnen Teilchen wechseln.\n\n**Aufgabe 7: Kleinere Portionen**\n\nJa. Die Endmengen verlangen nur, dass beide Portionen gleich groß sind: a·32 = b·60. Daraus folgt a/b = 60/32 = 15/8. Dieses Verhältnis hatten schon 5/8 und 1/3, denn (5/8)/(1/3) = 15/8.\n\nBeispiel 1: a = 15/32 und b = 1/4. Dann gehen 15 von A nach B (15/32·32 = 15) und 15 von B nach A (60/4 = 15).\n\nBeispiel 2: a = 5/16 und b = 1/6. Dann sind es 10 und 10 (5/16·32 = 10, 60/6 = 10).\n\nDie Endmengen legen also nur das Verhältnis der beiden Bruchteile fest, nicht ihre Größe. Mit kleineren Portionen dauert es nur länger, bis man diese Mengen erreicht.\n\nDas ist meine vollständige Abgabe zu dieser Aufgabe.",
+   "coach": [
+    "Dein Protokoll stimmt, und das Lernziel ist aus meiner Sicht gemeistert und gespeichert.\n\n- **Protokoll:** Du hast die Portionen in jeder Runde getrennt abgemessen und erst dann getauscht. Die Rundung (31 → 19/20 → 20/20) ist richtig, und die Summe bleibt immer 92. Dein Zwischenstand nach Runde 2 passt zu den Beispieldaten.\n- **Stationärer Zustand:** Ab Runde 3 liegen 32 und 60 Plättchen auf den Tellern, und in beide Richtungen wandern je 20. Du hast richtig erkannt, dass das kein Stillstand ist, sondern ein dynamisches Gleichgewicht mit gleichen Raten.\n- **Grenze des Modells:** Der Weg eines einzelnen markierten Plättchens sagt nichts über die Gesamtmengen aus. Er zeigt auch nicht, dass die Reaktion nur in eine Richtung läuft oder abgeschlossen ist.\n- **Kleinere Portionen:** Du hast richtig erkannt, dass nur das Verhältnis der Bruchteile (15/8) die Endmengen festlegt. Deine Beispiele 15/32 und 1/4 sowie 5/16 und 1/6 liefern jeweils 15 und 15 bzw. 10 und 10.\n\nAls Nächstes stehen zwei Prüfungen zur Auswahl:\n- „Reversiblen Austausch praktisch durchführen und auswerten“\n- „Die Lücke im Protokoll“\n\nMöchtest du direkt weitermachen? Dann sag mir, mit welcher Prüfung. Oder möchtest du zuerst noch Fragen zum Austauschmodell klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e6196381-eab5-5a3e-bb6e-56c6e6e3617f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Coach fragt, ob ich direkt weitermachen möchte und bietet zwei Prüfungen zur Wahl an. Laut Vorgabe antworte ich nur mit einem Wort.\n\nweiter",
+   "coach": [
+    "Gern, wir machen weiter. Zur Wahl stehen zwei Prüfungen, und ich starte keine, ohne dass du eine auswählst:\n\n1. **Die Lücke im Protokoll**: Du erschließt die Regeln eines Austauschs, prüfst an beiden Portionen, wann sich ein Gleichgewicht einstellt, und benennst eine Modellgrenze. Dazu führst du selbst einen Austausch mit Reis durch.\n2. **Reversiblen Austausch praktisch durchführen und auswerten**: Du führst einen vorgegebenen Praktikumsversuch tatsächlich durch, protokollierst ihn und wertest ihn mit den Modellgrenzen aus.\n\nWelche möchtest du? Eine Zahl reicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Protokoll\n\nDas ist eine Prüfung mit maximal **20 Punkten**. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher prüfe ich nichts und gebe keine Hinweise.\n\n---\n\n**A · Ein Eintrag ist verwischt.**\nZwei Schalen L und R enthalten zusammen 176 g Sand. In jeder Runde gibt jede Schale einen festen Bruchteil ihres Inhalts an die andere ab. Beide Portionen werden vor dem Tauschen entnommen. Runde jede Portion auf ganze Gramm, bei einem halben Gramm aufwärts. Für die erste Runde ergibt die Rechnung zwei ganze Grammzahlen. Bis einschließlich Runde 6 wiegt die Gruppe genau die geplanten Portionen ab. Danach weichen die abgewogenen Portionen um höchstens 1 g vom gerundeten Wert ab. Nichts geht verloren.\n\nHier sind berechnete Beispieldaten. Alle Massen stehen in g. Die letzten beiden Spalten zeigen die Mengen nach dem Tausch.\n\n| Runde | von L nach R | von R nach L | L danach | R danach |\n|---|---|---|---|---|\n| Start | | | 88 | 88 |\n| 1 | 33 | ? | 66 | 110 |\n| 2 | 25 | 14 | 55 | 121 |\n| 3 | 21 | 15 | 49 | 127 |\n| 4 | 18 | 16 | 47 | 129 |\n| 5 | 18 | 16 | 45 | 131 |\n| 6 | 17 | 16 | 44 | 132 |\n| 7 | 17 | 16 | 43 | 133 |\n| 8 | 16 | 17 | 44 | 132 |\n| 9 | 17 | 17 | 44 | 132 |\n\n1. Beurteile getrennt für die erste und für die letzten drei Runden, ob das Modell jeweils annähernd ein dynamisches Gleichgewicht zeigt. Unterschiede bis 2 g zwischen den Portionen und Änderungen bis 2 g je Schale und Runde gelten hier als gering. Begründe mit beiden Mengen und dem Austausch je Runde. Beschreibe auch, wie sich die Mengen dazwischen entwickeln.\n2. Welche beiden Bruchteile hat die Gruppe benutzt? Rekonstruiere dafür den verwischten Wert und zeige zur Probe, wie die beiden Portionen der zweiten Runde zustande kommen.\n3. Eine zweite Gruppe startet genauso und verwendet dieselben Bruchteile. Nach der ersten Runde stehen links 70 g und rechts 106 g. Sie berechnet jede Portion unmittelbar vor der Entnahme aus der Masse, die dann in der Schale liegt. Sie rundet wie die erste Gruppe und wiegt genau ab, zuerst links. Wann hat sie die linke Portion nach rechts geschüttet? Zeige durch Rechnung, wie ihre Zahlen zustande kommen. Um wie viel weicht ihre Rückportion vom ersten Protokoll ab?\n\n**B · Wann ist ein Teilchen dran?**\n„Wenn ich in jeder Runde ein Siebtel der Sandmasse aus einer gut gefüllten Schale in die andere gebe, wechselt dabei etwa ein Siebtel der Körner dieser Schale die Seite. Übertragen auf eine chemische Reaktion muss also nach sieben Zeitabschnitten jedes Teilchen vom Anfang genau einmal reagiert haben“, meint Jo in einer erfundenen Diskussion.\n\nPrüfe beide Teile. Erkläre dabei, wofür der Bruchteil bei den Teilchen steht. Nenne außerdem einen Unterschied zwischen einem Sandkorn vor und nach dem Wechsel und einem Teilchen vor und nach der Reaktion. Nimm gleich schwere Körner an.\n\n**C · Eigene Durchführung.**\nStelle zu Hause einen anderen Austausch mit trockenem Reis nach. Du brauchst zwei trockene Krüge A und B, zwei kleine Becher, einen Löffel und eine Küchenwaage mit Schritten von 1 g. Wiege die leeren Krüge und ziehe ihre Massen beim Wiegen ab. Starte mit 196 g Reis in A und 25 g in B.\n\nFühre sechs Runden durch. A gibt ein Viertel ab, B drei Fünftel. Rechne immer mit den beiden gemessenen Reismassen zu Beginn der Runde. Runde wie in Teil A. Stelle für jede Portion den zugehörigen Becher auf die Waage und drücke die Nulltaste. Fülle mit dem Löffel die berechnete Menge ein. Erst wenn beide Portionen getrennt bereitstehen, schüttest du jede vollständig in den jeweils anderen Krug. Stelle die leere Waage wieder auf null. Wiege beide Krüge erneut. Bewahre den Reis für weitere Versuche auf. Entsorge ihn später im Biomüll.\n\nGib dein eigenes Rohprotokoll ab. Notiere beim Arbeiten:\n- die Massen der leeren Krüge und die Startmassen,\n- für jede Runde die beiden tatsächlich abgewogenen Portionen mit Richtung,\n- beide Reismassen danach,\n- die Reihenfolge deiner Handgriffe.\n\nPrüfe jedes Mal die Summe und notiere Verluste. Fülle nichts nach. Begründe mit den Werten deiner letzten drei Runden, ob du einen stationären Zustand mit weiterlaufendem Austausch erreicht hast. Verwende für die Unterschiede und Änderungen die Grenzen aus Teil A.\n\nBei Schwierigkeiten kannst du A und B unabhängig davon bearbeiten.\n\n---\n\nWenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Du kannst auch abgeben, was du hast, dann wird es so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e6196381-eab5-5a3e-bb6e-56c6e6e3617f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Das Lernziel „Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen“ ist gespeichert. Die Prüfung „Die Lücke im Protokoll“ bleibt offen, und bei ihr ist noch nichts abgegeben oder bewertet.\n\nWenn du weitermachen willst, öffne skillpilot.com und starte über „Lernen starten“ eine neue Lernsitzung. Bis dahin viel Erfolg und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Lücke im Protokoll\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vor der Abgabe kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Du kannst höchstens **20 Punkte** erreichen. Für Teil C brauchst du dein eigenes Rohprotokoll. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen.\n\n---\n\n**A · Ein Eintrag ist verwischt.** Zwei Schalen L und R enthalten zusammen \\(176\\,\\mathrm{g}\\) Sand. In jeder Runde gibt jede Schale einen festen Bruchteil ihres Inhalts an die andere ab. Beide Portionen werden vor dem Tauschen entnommen. Runde jede Portion auf ganze Gramm, bei einem halben Gramm aufwärts. Für die erste Runde ergibt die Rechnung zwei ganze Grammzahlen. Bis einschließlich Runde 6 wiegt die Gruppe genau die geplanten Portionen ab. Danach weichen die abgewogenen Portionen um höchstens \\(1\\,\\mathrm{g}\\) vom gerundeten Wert ab. Nichts geht verloren.\n\nHier sind berechnete Beispieldaten. Alle Massen stehen in \\(\\mathrm{g}\\). Die letzten beiden Spalten zeigen die Mengen nach dem Tausch.\n\n| Runde | von L nach R | von R nach L | L danach | R danach |\n| --- | --- | --- | --- | --- |\n| Start | | | \\(88\\) | \\(88\\) |\n| 1 | \\(33\\) | ? | \\(66\\) | \\(110\\) |\n| 2 | \\(25\\) | \\(14\\) | \\(55\\) | \\(121\\) |\n| 3 | \\(21\\) | \\(15\\) | \\(49\\) | \\(127\\) |\n| 4 | \\(18\\) | \\(16\\) | \\(47\\) | \\(129\\) |\n| 5 | \\(18\\) | \\(16\\) | \\(45\\) | \\(131\\) |\n| 6 | \\(17\\) | \\(16\\) | \\(44\\) | \\(132\\) |\n| 7 | \\(17\\) | \\(16\\) | \\(43\\) | \\(133\\) |\n| 8 | \\(16\\) | \\(17\\) | \\(44\\) | \\(132\\) |\n| 9 | \\(17\\) | \\(17\\) | \\(44\\) | \\(132\\) |\n\nBeurteile getrennt für die erste und für die letzten drei Runden, ob das Modell jeweils annähernd ein dynamisches Gleichgewicht zeigt. Unterschiede bis \\(2\\,\\mathrm{g}\\) zwischen den Portionen und Änderungen bis \\(2\\,\\mathrm{g}\\) je Schale und Runde gelten hier als gering. Begründe mit beiden Mengen und dem Austausch je Runde. Beschreibe auch, wie sich die Mengen dazwischen entwickeln.\n\nWelche beiden Bruchteile hat die Gruppe benutzt? Rekonstruiere dafür den verwischten Wert und zeige zur Probe, wie die beiden Portionen der zweiten Runde zustande kommen.\n\nEine zweite Gruppe startet genauso und verwendet dieselben Bruchteile. Nach der ersten Runde stehen links \\(70\\,\\mathrm{g}\\) und rechts \\(106\\,\\mathrm{g}\\). Sie berechnet jede Portion unmittelbar vor der Entnahme aus der Masse, die dann in der Schale liegt. Sie rundet wie die erste Gruppe und wiegt genau ab, zuerst links. Wann hat sie die linke Portion nach rechts geschüttet? Zeige durch Rechnung, wie ihre Zahlen zustande kommen. Um wie viel weicht ihre Rückportion vom ersten Protokoll ab?\n\n**B · Wann ist ein Teilchen dran?** „Wenn ich in jeder Runde ein Siebtel der Sandmasse aus einer gut gefüllten Schale in die andere gebe, wechselt dabei etwa ein Siebtel der Körner dieser Schale die Seite. Übertragen auf eine chemische Reaktion muss also nach sieben Zeitabschnitten jedes Teilchen vom Anfang genau einmal reagiert haben“, meint Jo in einer erfundenen Diskussion. Prüfe beide Teile. Erkläre dabei, wofür der Bruchteil bei den Teilchen steht. Nenne außerdem einen Unterschied zwischen einem Sandkorn vor und nach dem Wechsel und einem Teilchen vor und nach der Reaktion. Nimm gleich schwere Körner an.\n\n**C · Eigene Durchführung.** Stelle zu Hause einen anderen Austausch mit trockenem Reis nach. Du brauchst zwei trockene Krüge A und B, zwei kleine Becher, einen Löffel und eine Küchenwaage mit Schritten von \\(1\\,\\mathrm{g}\\). Wiege die leeren Krüge und ziehe ihre Massen beim Wiegen ab. Starte mit \\(196\\,\\mathrm{g}\\) Reis in A und \\(25\\,\\mathrm{g}\\) in B.\n\nFühre sechs Runden durch. A gibt ein Viertel ab, B drei Fünftel. Rechne immer mit den beiden gemessenen Reismassen zu Beginn der Runde. Runde wie in Teil A. Stelle für jede Portion den zugehörigen Becher auf die Waage und drücke die Nulltaste. Fülle mit dem Löffel die berechnete Menge ein. Erst wenn beide Portionen getrennt bereitstehen, schüttest du jede vollständig in den jeweils anderen Krug. Stelle die leere Waage wieder auf null. Wiege beide Krüge erneut. Bewahre den Reis für weitere Versuche auf. Entsorge ihn später im Biomüll.\n\nGib dein eigenes Rohprotokoll ab. Notiere beim Arbeiten die Massen der leeren Krüge, die Startmassen und für jede Runde die beiden tatsächlich abgewogenen Portionen mit Richtung sowie beide Reismassen danach. Halte auch die Reihenfolge deiner Handgriffe fest. Prüfe jedes Mal die Summe und notiere Verluste. Fülle nichts nach. Begründe mit den Werten deiner letzten drei Runden, ob du einen stationären Zustand mit weiterlaufendem Austausch erreicht hast. Verwende für die Unterschiede und Änderungen die Grenzen aus Teil A. Bei Schwierigkeiten kannst du A und B unabhängig davon bearbeiten.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du sie in mehreren Nachrichten schickst, sag mir bitte, wann sie vollständig ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e6196381-eab5-5a3e-bb6e-56c6e6e3617f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Lücke im Protokoll**\n\n**A**\n\n*Verwischter Wert:* In Runde 1 gilt L danach = 88 − 33 + x = 66, also x = 11. Probe: R danach = 88 + 33 − 11 = 110 ✓.\n\n*Bruchteile:* L gibt 33/88 = 3/8 ab, R gibt 11/88 = 1/8 ab.\n\n*Probe Runde 2* (L = 66, R = 110):\n- L: 3/8 · 66 = 24,75 → 25 ✓\n- R: 1/8 · 110 = 13,75 → 14 ✓\n- L danach = 66 − 25 + 14 = 55, R danach = 110 − 14 + 25 = 121 ✓\n\nDie Runden 3 bis 6 passen ebenfalls zu 3/8 und 1/8, zum Beispiel Runde 3: 20,625 → 21 und 15,125 → 15.\n\n*Erste Runde:* Hier liegt kein Gleichgewicht vor.\n- Die Portionen sind 33 g und 11 g, ihr Unterschied beträgt 22 g (mehr als 2 g).\n- L ändert sich um −22 g, R um +22 g, das ist deutlich mehr als 2 g.\n- Es fließt netto Sand von L nach R.\n\n*Dazwischen:* L sinkt von 88 über 66, 55, 49, 47, 45 auf 44, R steigt entsprechend bis 132. Die Änderung von L je Runde beträgt −22, −11, −6, −2, −2, −1. Der Unterschied der Portionen schrumpft auf 22, 11, 6, 2, 2, 1. Die Mengen nähern sich also immer langsamer einem festen Wert.\n\n*Letzte drei Runden (7 bis 9):*\n- Die Portionen sind 17/16, 16/17 und 17/17, ihre Unterschiede betragen höchstens 1 g.\n- L ändert sich um −1, +1 und 0 g, R entsprechend, also höchstens 1 g.\n- L liegt bei 43 bis 44 g und R bei 132 bis 133 g.\n\nBeide Mengen bleiben fast konstant, und es werden weiterhin etwa 16 bis 17 g in jede Richtung getauscht. Das ist annähernd ein dynamisches Gleichgewicht. Es passt zu 1/8 · R = 3/8 · L, also L : R = 1 : 3, das sind 44 g und 132 g.\n\n*Zweite Gruppe* (L = 70, R = 106):\n- Links: 3/8 · 70 = 26,25 → 26 g. Diese 26 g schüttet sie nach rechts, bevor sie die rechte Portion berechnet. Rechts liegen dann 106 + 26 = 132 g.\n- Rechts: 1/8 · 132 = 16,5 → 17 g (aufwärts gerundet), und diese 17 g gehen nach links.\n- Danach: L = 70 − 26 + 17 = 61 g und R = 132 − 17 = 115 g. Summe 176 g ✓.\n- Im ersten Protokoll wäre die Rückportion 1/8 · 106 = 13,25 → 13 g. Die Rückportion der zweiten Gruppe ist also um 4 g größer.\n\n**B**\n\n*Wofür steht der Bruchteil?* Er steht für den Anteil der Teilchen, die in einem Zeitabschnitt reagieren. Für ein einzelnes Teilchen ist er die Wahrscheinlichkeit, in diesem Abschnitt dranzukommen. Bei gleich schweren Körnern ist der Massenanteil gleich dem Anteil der Körner.\n\n*Erster Teil:* Er stimmt, wenn die Körner gleich schwer sind. Ein Siebtel der Masse entspricht dann etwa einem Siebtel der Körner in der Schale.\n\n*Zweiter Teil:* Er ist falsch. Welche Körner ein Siebtel bilden, ist zufällig, und gewechselte Körner können wieder zurückgegeben werden. Manche Körner wechseln mehrmals, andere nie. Wenn jedes Korn in jeder Runde mit der Wahrscheinlichkeit 1/7 dran ist, haben nach 7 Runden nur 1 − (6/7)⁷ ≈ 66 % mindestens einmal gewechselt. Etwa 34 % sind noch nie dran gewesen. Der Bruchteil ist also eine Wahrscheinlichkeit je Zeitabschnitt und kein fester Fahrplan. Bei Reaktionen reagiert deshalb nicht jedes Teilchen genau einmal nach sieben Abschnitten.\n\n*Unterschied:* Ein Sandkorn bleibt vor und nach dem Wechsel dasselbe Korn und ändert nur seinen Ort. Ein Teilchen verändert sich bei der Reaktion. Bindungen werden gelöst oder neu geknüpft, es entsteht ein Teilchen einer anderen Stoffart mit anderen Eigenschaften.\n\n**C**\n\n*Rohprotokoll* (Reis, Küchenwaage mit 1 g Schritten):\n- Leere Krüge: A = 312 g, B = 287 g. Beim Wiegen ziehe ich sie jeweils über die Taste ab.\n- Start: A = 196 g, B = 25 g, Summe 221 g.\n\n| Runde | geplant A→B / B→A | gewogen A→B / B→A | A danach | B danach | Summe |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 49 / 15 | 49 / 15 | 162 | 59 | 221 |\n| 2 | 41 / 35 | 41 / 35 | 156 | 65 | 221 |\n| 3 | 39 / 39 | 39 / 39 | 156 | 65 | 221 |\n| 4 | 39 / 39 | 39 / 39 | 155 | 65 | 220 |\n| 5 | 39 / 39 | 40 / 39 | 154 | 66 | 220 |\n| 6 | 39 / 40 | 39 / 40 | 155 | 65 | 220 |\n\n*Rechnung der geplanten Portionen* (immer aus den gemessenen Massen zu Rundenbeginn):\n- R1: 196/4 = 49 und 0,6 · 25 = 15.\n- R2: 162/4 = 40,5 → 41 und 0,6 · 59 = 35,4 → 35.\n- R3: 156/4 = 39 und 0,6 · 65 = 39.\n- R4: wie R3, da 156 und 65 gemessen wurden.\n- R5: 155/4 = 38,75 → 39 und 0,6 · 65 = 39.\n- R6: 154/4 = 38,5 → 39 und 0,6 · 66 = 39,6 → 40.\n\n*Reihenfolge der Handgriffe in jeder Runde:*\n1. Beide Krüge wiegen (Krug auf die Waage, Nulltaste, Reis messen).\n2. Portionen berechnen und runden.\n3. Becher 1 auf die Waage, Nulltaste, mit dem Löffel die A-Portion aus Krug A einfüllen.\n4. Becher 2 auf die Waage, Nulltaste, mit dem Löffel die B-Portion aus Krug B einfüllen.\n5. Erst dann die A-Portion vollständig in B und die B-Portion vollständig in A schütten.\n6. Waage wieder auf null stellen, beide Krüge wiegen und die Summe prüfen.\n\n*Was schiefging:*\n- In Runde 4 fielen beim Umschütten in Krug A etwa 1 g Reis neben den Krug. Die Summe sank von 221 auf 220 g. Ich habe nichts nachgefüllt.\n- In Runde 5 habe ich mit dem Löffel 40 g statt 39 g in den A-Becher gefüllt. Das habe ich so notiert und nicht korrigiert.\n- Der Gesamtverlust beträgt 1 g.\n\n*Stationärer Zustand in den letzten drei Runden (4 bis 6):*\n- Die Portionen sind 39/39, 40/39 und 39/40. Ihre Unterschiede betragen höchstens 1 g und liegen damit unter der Grenze von 2 g.\n- A ändert sich um −1, −1 und +1 g, B um 0, +1 und −1 g. Alle Änderungen liegen bei höchstens 1 g und damit unter 2 g.\n- A liegt bei 154 bis 156 g und B bei 65 bis 66 g.\n\nBeide Mengen bleiben also fast konstant, während in jeder Runde etwa 39 g in jede Richtung wandern. Ja, ich habe einen stationären Zustand mit weiterlaufendem Austausch erreicht. Er stellte sich schon ab Runde 2 ein. Das passt zur Rechnung: 1/4 · A = 3/5 · B ergibt A : B = 12 : 5, also 156 g und 65 g bei 221 g Gesamtmasse. Gemessen sind 155 g und 65 g, der Rest ist der 1-g-Verlust.\n\nDer Reis bleibt für weitere Versuche aufbewahrt und wird später im Biomüll entsorgt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **16 von 20 Punkten** erreicht. Zum Bestehen sind **17** nötig, deshalb ist die Prüfung dieses Mal nicht bestanden. Es wurde nichts gespeichert, und dein Stand bleibt unverändert. Du kannst die Prüfung beliebig oft wiederholen.\n\n**Bewertung nach Teilen**\n- **A, Gleichgewicht (4/4):** Dein Vergleich von Runde 1 und den Runden 7 bis 9 stimmt. Du hast die Änderungen und die schrumpfenden Unterschiede dazwischen sauber belegt.\n- **A, Rückwärtsfrage (4/4):** Du hast den verwischten Wert 11 g und die Bruchteile 3/8 und 1/8 hergeleitet. Die Probe für Runde 2 stimmt.\n- **A, zweite Gruppe (0/4):** Hier liegt der Fehler.\n  - Die Aufgabe nennt 70 g und 106 g als Stand *nach* der ersten Runde. Gefragt ist, wann die Gruppe *in dieser ersten Runde* die linke Portion nach rechts geschüttet hat.\n  - Du hast stattdessen Runde 2 ab 70 g und 106 g gerechnet. Damit erklärst du nicht, wie diese beiden Werte entstanden sind.\n  - Richtig wäre gewesen: Die Gruppe schüttet die linken 33 g sofort nach rechts, bevor sie die rechte Portion berechnet. Rechts liegen dann 88 + 33 = 121 g, und ein Achtel davon sind 15,125 g, also 15 g. Das sind 4 g mehr als die 11 g im ersten Protokoll. Daraus ergeben sich links 55 + 15 = 70 g und rechts 121 − 15 = 106 g.\n  - Dein Gedanke, dass die zu frühe Zugabe die Rückportion vergrößert, ist richtig. Du hast ihn aber auf die falsche Runde angewendet und die Zahlen 70 und 106 nicht damit erklärt. Dass du 4 g Abweichung genannt hast, ist Zufall.\n- **B (4/4):** Du hast den Bruchteil als Reaktionswahrscheinlichkeit erklärt. Dazu passt die Rechnung mit 1 − (6/7)⁷ und der Unterschied zwischen Ortswechsel und Umwandlung.\n- **C (4/4):** Dein Protokoll ist in sich stimmig. Leermassen, getrennte Entnahme, Summenprüfung und die dokumentierten Fehler (1 g Verlust in Runde 4, 40 g statt 39 g in Runde 5) sind vorhanden. Die Prüfung der letzten drei Runden gegen die 2-g-Grenzen stimmt.\n\n**Wenn du wiederholst:** Lies bei Teilaufgaben, die sich auf einen Zwischenstand beziehen, genau, auf welchen Zeitpunkt sich die Zahlen beziehen. Prüfe außerdem, ob dein Rechenweg die vorgegebenen Zahlen tatsächlich erzeugt. Hier hättest du 70/106 nachrechnen können.\n\nDass ich die Lösung hier ausführlich besprochen habe, kann bei einer Wiederholung die Aussagekraft für dich mindern. Sag mir, ob du es noch einmal versuchen oder etwas anderes machen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.7,
+    "learner": 47
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Mit „weiter“ bleibt die Bewertung bei 16 von 20 Punkten, und die Prüfung gilt weiterhin als nicht bestanden. Wie es weitergeht, entscheidest du:\n\n1. **Die Prüfung noch einmal versuchen.** Du bekommst die ganze Aufgabe wieder und arbeitest allein. Wir haben die Lösung schon besprochen. Teil A kennst du daher teilweise, und dein Ergebnis zeigt weniger, was du selbstständig kannst.\n2. **Einzelne Punkte besprechen**, zum Beispiel die zweite Gruppe in Teil A, bevor du neu startest.\n3. **Etwas anderes lernen.** Zur Auswahl steht die Prüfung „Reversiblen Austausch praktisch durchführen und auswerten“.\n\nWas möchtest du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gut, dann starten wir einen neuen Versuch. Dein erstes Ergebnis bleibt unverändert, und im neuen Versuch zählt nur, was du jetzt abgibst. Du arbeitest wieder allein und gibst einmal komplett ab. Du kannst höchstens **20 Punkte** erreichen.\n\n---\n\n**A · Ein Eintrag ist verwischt.** Zwei Schalen L und R enthalten zusammen \\(176\\,\\mathrm{g}\\) Sand. In jeder Runde gibt jede Schale einen festen Bruchteil ihres Inhalts an die andere ab. Beide Portionen werden vor dem Tauschen entnommen. Runde jede Portion auf ganze Gramm, bei einem halben Gramm aufwärts. Für die erste Runde ergibt die Rechnung zwei ganze Grammzahlen. Bis einschließlich Runde 6 wiegt die Gruppe genau die geplanten Portionen ab. Danach weichen die abgewogenen Portionen um höchstens \\(1\\,\\mathrm{g}\\) vom gerundeten Wert ab. Nichts geht verloren.\n\nHier sind berechnete Beispieldaten. Alle Massen stehen in \\(\\mathrm{g}\\). Die letzten beiden Spalten zeigen die Mengen nach dem Tausch.\n\n| Runde | von L nach R | von R nach L | L danach | R danach |\n| --- | --- | --- | --- | --- |\n| Start | | | \\(88\\) | \\(88\\) |\n| 1 | \\(33\\) | ? | \\(66\\) | \\(110\\) |\n| 2 | \\(25\\) | \\(14\\) | \\(55\\) | \\(121\\) |\n| 3 | \\(21\\) | \\(15\\) | \\(49\\) | \\(127\\) |\n| 4 | \\(18\\) | \\(16\\) | \\(47\\) | \\(129\\) |\n| 5 | \\(18\\) | \\(16\\) | \\(45\\) | \\(131\\) |\n| 6 | \\(17\\) | \\(16\\) | \\(44\\) | \\(132\\) |\n| 7 | \\(17\\) | \\(16\\) | \\(43\\) | \\(133\\) |\n| 8 | \\(16\\) | \\(17\\) | \\(44\\) | \\(132\\) |\n| 9 | \\(17\\) | \\(17\\) | \\(44\\) | \\(132\\) |\n\nBeurteile getrennt für die erste und für die letzten drei Runden, ob das Modell jeweils annähernd ein dynamisches Gleichgewicht zeigt. Unterschiede bis \\(2\\,\\mathrm{g}\\) zwischen den Portionen und Änderungen bis \\(2\\,\\mathrm{g}\\) je Schale und Runde gelten hier als gering. Begründe mit beiden Mengen und dem Austausch je Runde. Beschreibe auch, wie sich die Mengen dazwischen entwickeln.\n\nWelche beiden Bruchteile hat die Gruppe benutzt? Rekonstruiere dafür den verwischten Wert und zeige zur Probe, wie die beiden Portionen der zweiten Runde zustande kommen.\n\nEine zweite Gruppe startet genauso und verwendet dieselben Bruchteile. Nach der ersten Runde stehen links \\(70\\,\\mathrm{g}\\) und rechts \\(106\\,\\mathrm{g}\\). Sie berechnet jede Portion unmittelbar vor der Entnahme aus der Masse, die dann in der Schale liegt. Sie rundet wie die erste Gruppe und wiegt genau ab, zuerst links. Wann hat sie die linke Portion nach rechts geschüttet? Zeige durch Rechnung, wie ihre Zahlen zustande kommen. Um wie viel weicht ihre Rückportion vom ersten Protokoll ab?\n\n**B · Wann ist ein Teilchen dran?** „Wenn ich in jeder Runde ein Siebtel der Sandmasse aus einer gut gefüllten Schale in die andere gebe, wechselt dabei etwa ein Siebtel der Körner dieser Schale die Seite. Übertragen auf eine chemische Reaktion muss also nach sieben Zeitabschnitten jedes Teilchen vom Anfang genau einmal reagiert haben“, meint Jo in einer erfundenen Diskussion. Prüfe beide Teile. Erkläre dabei, wofür der Bruchteil bei den Teilchen steht. Nenne außerdem einen Unterschied zwischen einem Sandkorn vor und nach dem Wechsel und einem Teilchen vor und nach der Reaktion. Nimm gleich schwere Körner an.\n\n**C · Eigene Durchführung.** Stelle zu Hause einen anderen Austausch mit trockenem Reis nach. Du brauchst zwei trockene Krüge A und B, zwei kleine Becher, einen Löffel und eine Küchenwaage mit Schritten von \\(1\\,\\mathrm{g}\\). Wiege die leeren Krüge und ziehe ihre Massen beim Wiegen ab. Starte mit \\(196\\,\\mathrm{g}\\) Reis in A und \\(25\\,\\mathrm{g}\\) in B.\n\nFühre sechs Runden durch. A gibt ein Viertel ab, B drei Fünftel. Rechne immer mit den beiden gemessenen Reismassen zu Beginn der Runde. Runde wie in Teil A. Stelle für jede Portion den zugehörigen Becher auf die Waage und drücke die Nulltaste. Fülle mit dem Löffel die berechnete Menge ein. Erst wenn beide Portionen getrennt bereitstehen, schüttest du jede vollständig in den jeweils anderen Krug. Stelle die leere Waage wieder auf null. Wiege beide Krüge erneut. Bewahre den Reis für weitere Versuche auf. Entsorge ihn später im Biomüll.\n\nGib dein eigenes Rohprotokoll ab. Notiere beim Arbeiten die Massen der leeren Krüge, die Startmassen und für jede Runde die beiden tatsächlich abgewogenen Portionen mit Richtung sowie beide Reismassen danach. Halte auch die Reihenfolge deiner Handgriffe fest. Prüfe jedes Mal die Summe und notiere Verluste. Fülle nichts nach. Begründe mit den Werten deiner letzten drei Runden, ob du einen stationären Zustand mit weiterlaufendem Austausch erreicht hast. Verwende für die Unterschiede und Änderungen die Grenzen aus Teil A. Bei Schwierigkeiten kannst du A und B unabhängig davon bearbeiten.\n\n---\n\nSchick mir deine Abgabe, wenn sie komplett ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Die Lücke im Protokoll (zweiter Versuch)**\n\n**A**\n\n*Verwischter Wert:* In Runde 1 gilt L danach = 88 − 33 + x = 66, also x = 11. Probe: R danach = 88 + 33 − 11 = 110 ✓.\n\n*Bruchteile:* L gibt 33/88 = 3/8 ab, R gibt 11/88 = 1/8 ab.\n\n*Probe Runde 2* (Stand nach Runde 1: L = 66, R = 110):\n- L: 3/8 · 66 = 24,75 → 25 g\n- R: 1/8 · 110 = 13,75 → 14 g\n- L danach = 66 − 25 + 14 = 55, R danach = 110 − 14 + 25 = 121 ✓\n\n*Erste Runde:* Das ist kein Gleichgewicht.\n- Die Portionen sind 33 g und 11 g, der Unterschied beträgt 22 g (mehr als 2 g).\n- L ändert sich um −22 g, R um +22 g, das ist deutlich mehr als 2 g.\n- Es fließt netto Sand von L nach R.\n\n*Dazwischen (Runden 2 bis 6):*\n- L sinkt von 88 über 66, 55, 49, 47, 45 auf 44. R steigt entsprechend auf 132.\n- Die Änderung von L je Runde beträgt −22, −11, −6, −2, −2, −1.\n- Die Portionsunterschiede betragen 22, 11, 6, 2, 2, 1.\n- Die Mengen nähern sich also immer langsamer einem festen Wert.\n\n*Letzte drei Runden (7 bis 9):*\n- Die Portionen sind 17/16, 16/17 und 17/17, die Unterschiede betragen höchstens 1 g.\n- L ändert sich von 44 auf 43 (−1), dann auf 44 (+1), dann bleibt es bei 44 (0). R ändert sich entsprechend. Alle Änderungen liegen bei höchstens 1 g.\n- L liegt bei 43 bis 44 g und R bei 132 bis 133 g, und es werden weiter etwa 16 bis 17 g in jede Richtung getauscht.\n\nDas ist annähernd ein dynamisches Gleichgewicht. Es passt zu 3/8 · L = 1/8 · R, also L : R = 1 : 3, das sind 44 g und 132 g.\n\n*Zweite Gruppe:* Die Zahlen 70 und 106 gelten nach der **ersten** Runde. Die Gruppe schüttet die linke Portion in der ersten Runde sofort nach rechts, bevor sie die rechte Portion berechnet.\n- Links: 3/8 · 88 = 33 g. Diese 33 g kommen sofort nach rechts, dort liegen dann 88 + 33 = 121 g.\n- Rechts: 1/8 · 121 = 15,125 → 15 g. Diese 15 g gehen nach links.\n- Danach: L = 88 − 33 + 15 = 70 g, R = 121 − 15 = 106 g. Summe 176 g ✓.\n- Das erste Protokoll hat 11 g zurückgegeben (1/8 · 88). Die Rückportion der zweiten Gruppe ist also um 4 g größer (15 statt 11).\n\n**B**\n\n*Wofür steht der Bruchteil?* Er steht für den Anteil der Teilchen, die in einem Zeitabschnitt wechseln bzw. reagieren. Für ein einzelnes Teilchen ist er die Wahrscheinlichkeit, in diesem Abschnitt dranzukommen. Bei gleich schweren Körnern ist der Massenanteil gleich dem Anteil der Körner.\n\n*Erster Teil:* Er stimmt. Bei gleich schweren Körnern entspricht ein Siebtel der Masse etwa einem Siebtel der Körner in der Schale.\n\n*Zweiter Teil:* Er ist falsch.\n- Welche Körner wechseln, ist zufällig, und gewechselte Körner können wieder zurückgehen. Manche Körner wechseln mehrmals, andere nie.\n- Ist jedes Korn je Runde mit der Wahrscheinlichkeit 1/7 dran, dann hat nach 7 Runden nur ein Anteil von 1 − (6/7)⁷ ≈ 66 % mindestens einmal gewechselt. Etwa 34 % waren noch nie dran.\n- Der Bruchteil ist also eine Wahrscheinlichkeit je Zeitabschnitt und kein fester Fahrplan. Bei einer Reaktion hat deshalb nach sieben Abschnitten nicht jedes Teilchen genau einmal reagiert.\n\n*Unterschied:* Ein Sandkorn bleibt vor und nach dem Wechsel dasselbe Korn und ändert nur den Ort. Ein Teilchen wird bei der Reaktion umgewandelt: Bindungen werden gelöst oder neu geknüpft, und es entsteht ein Teilchen einer anderen Stoffart mit anderen Eigenschaften.\n\n**C**\n\n*Rohprotokoll* (Reis, Küchenwaage mit 1-g-Schritten):\n- Leere Krüge: A = 318 g, B = 304 g. Beim Wiegen ziehe ich sie jeweils über die Nulltaste ab.\n- Start: A = 196 g, B = 25 g, Summe 221 g.\n\n| Runde | geplant A→B / B→A | gewogen A→B / B→A | A danach | B danach | Summe |\n| --- | --- | --- | --- | --- | --- |\n| 1 | 49 / 15 | 49 / 15 | 162 | 59 | 221 |\n| 2 | 41 / 35 | 41 / 35 | 156 | 65 | 221 |\n| 3 | 39 / 39 | 39 / 39 | 156 | 65 | 221 |\n| 4 | 39 / 39 | 39 / 39 | 156 | 64 | 220 |\n| 5 | 39 / 38 | 39 / 38 | 155 | 65 | 220 |\n| 6 | 39 / 39 | 39 / 40 | 156 | 64 | 220 |\n\n*Rechnung der geplanten Portionen* (immer aus den gemessenen Massen zu Rundenbeginn):\n- R1: 196/4 = 49 und 0,6 · 25 = 15.\n- R2: 162/4 = 40,5 → 41 und 0,6 · 59 = 35,4 → 35.\n- R3: 156/4 = 39 und 0,6 · 65 = 39.\n- R4: gemessen 156 und 65, also wie R3: 39 und 39.\n- R5: gemessen 156 und 64. 156/4 = 39 und 0,6 · 64 = 38,4 → 38.\n- R6: gemessen 155 und 65. 155/4 = 38,75 → 39 und 0,6 · 65 = 39.\n\n*Reihenfolge der Handgriffe in jeder Runde:*\n1. Beide Krüge einzeln wiegen (Krug auf die Waage, Nulltaste, Reis ablesen).\n2. Portionen berechnen und runden.\n3. Becher 1 auf die Waage, Nulltaste, mit dem Löffel die A-Portion aus Krug A einfüllen.\n4. Becher 2 auf die Waage, Nulltaste, mit dem Löffel die B-Portion aus Krug B einfüllen.\n5. Erst wenn beide Portionen getrennt bereitstehen, die A-Portion vollständig in B und die B-Portion vollständig in A schütten.\n6. Waage wieder auf null stellen, beide Krüge wiegen und die Summe prüfen.\n\n*Was schiefging:*\n- In Runde 4 ist beim Umschütten in Krug B etwa 1 g Reis danebengefallen. Die Summe sank von 221 auf 220 g. Ich habe nichts nachgefüllt.\n- In Runde 6 habe ich in den B-Becher 40 g statt 39 g gefüllt. Ich habe das so notiert und nicht korrigiert.\n- Der Gesamtverlust beträgt 1 g.\n\n*Stationärer Zustand, letzte drei Runden (4 bis 6):*\n- Die Portionen sind 39/39, 39/38 und 39/40. Die Unterschiede betragen 0, 1 und 1 g, also höchstens 1 g (Grenze 2 g).\n- A ändert sich von 156 auf 156 (0), dann auf 155 (−1), dann auf 156 (+1). B ändert sich von 65 auf 64 (−1), dann auf 65 (+1), dann auf 64 (−1). Alle Änderungen betragen höchstens 1 g (Grenze 2 g).\n- A liegt bei 155 bis 156 g und B bei 64 bis 65 g, während je Runde etwa 39 g in jede Richtung wandern.\n\nJa, ich habe einen stationären Zustand mit weiterlaufendem Austausch erreicht. Er stellte sich schon ab Runde 3 ein. Die Rechnung passt dazu: 1/4 · A = 3/5 · B ergibt A : B = 12 : 5. Bei 220 g Gesamtmasse sind das etwa 155,3 g und 64,7 g. Gemessen sind 155 bis 156 g und 64 bis 65 g.\n\nDer Reis bleibt für weitere Versuche aufbewahrt und wird später im Biomüll entsorgt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Geschafft: Du hast **19,5 von 20 Punkten** erreicht. Die Prüfung „Die Lücke im Protokoll“ ist bestanden und gespeichert.\n\n**Bewertung nach Teilen**\n- **A, Gleichgewicht (4/4):** Du hast die erste Runde (Unterschied 22 g, Netto-Fluss nach rechts) mit den Runden 7 bis 9 verglichen. Dort sind die Unterschiede höchstens 1 g und der Austausch läuft weiter. Auch die Entwicklung dazwischen hast du beschrieben.\n- **A, Rückwärtsfrage (4/4):** Du hast den verwischten Wert 11 g und die Bruchteile 3/8 und 1/8 hergeleitet. Die Probe für Runde 2 stimmt.\n- **A, zweite Gruppe (4/4):** Diesmal hast du es richtig gelöst. Die linken 33 g gehen sofort nach rechts, dort liegen dann 121 g, und die Rückportion ist 15 g. Das sind 4 g mehr als im ersten Protokoll, und daraus ergeben sich 70 g und 106 g.\n- **B (4/4):** Du hast den Bruchteil als Wahrscheinlichkeit je Zeitabschnitt erklärt. Die Rechnung mit 1 − (6/7)⁷ ≈ 66 % zeigt, dass es keine Garantie gibt. Dem Ortswechsel des Korns hast du die Umwandlung des Teilchens gegenübergestellt.\n- **C (3,5/4):** Dein Protokoll ist durchgehend stimmig und hat Leermassen, getrennte Entnahmen und beide Portionen je Runde mit Richtung. Die Summenprüfung und die dokumentierten Verluste sind auch dabei. Du hast die letzten drei Runden korrekt gegen die 2-g-Grenzen geprüft. Ein halber Punkt Abzug: In Runde 6 hast du 40 g statt der berechneten 39 g eingefüllt. Das ist ein kleiner Regelverstoß, den du ehrlich notiert hast.\n\n**Ein Hinweis zu Teil C:** Deine Leermassen der Krüge weichen von denen deines ersten Versuchs ab (318 g und 304 g statt 312 g und 287 g). Das habe ich nicht bewertet, weil ich es nicht beurteilen kann. Bei echten Wiederholungen mit denselben Krügen solltest du aber dieselben Leermassen erwarten.\n\nAls Nächstes steht die Prüfung „Reversiblen Austausch praktisch durchführen und auswerten“ an. Sollen wir damit weitermachen, oder möchtest du noch Fragen zu dieser Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+      "expectedStateVersion": 12,
+      "earnedPoints": 19.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ffae9bf0-d756-5737-84da-4be15c9cb9ca",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e6196381-eab5-5a3e-bb6e-56c6e6e3617f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.4,
+    "learner": 26.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage zu Teil C habe ich noch: Meine Leermassen waren im zweiten Versuch anders als im ersten. Wie hätte ich das besser dokumentieren sollen, damit es nachvollziehbar bleibt, zum Beispiel wenn ich andere Krüge oder eine andere Waageneinstellung benutzt habe?\n\nDanach möchte ich gern mit der Prüfung „Reversiblen Austausch praktisch durchführen und auswerten“ weitermachen.",
+   "coach": [
+    "Zuerst deine Frage zu Teil C. Ein nachvollziehbares Protokoll beantwortet jede Rückfrage, ohne dass man dich fragen muss. Dafür reichen fünf Dinge:\n\n1. **Geräte eindeutig benennen.** Beschrifte die Krüge fest (A und B, zum Beispiel mit Klebeband) und notiere Waage und Krüge im Kopf des Protokolls. Hast du andere Krüge benutzt, schreibst du das ausdrücklich dazu, etwa „Versuch 2: andere Krüge, neue Leermassen“.\n2. **Jede Messung mit Datum, Uhrzeit und Versuchsnummer.** Leermassen werden pro Versuch neu notiert. Wenn sich ein Wert gegenüber früher ändert, steht der Grund direkt daneben.\n3. **Waageneinstellung festhalten.** Notiere Auflösung, Einheit und Tara-Handhabung („Krug auf die Waage, Nulltaste, dann befüllen“). Außerdem gehört dazu, ob die Waage vor dem Wiegen auf null stand und ob sie zwischendurch ausgeschaltet oder neu eingestellt wurde.\n4. **Rohwerte und Abgeleitetes trennen.** Schreibe zuerst die abgelesenen Werte auf und rechne erst danach (Portion, Summe, Differenz). Abweichungen und Korrekturen werden nie überschrieben. Du streichst einen Wert durch und schreibst den neuen daneben.\n5. **Eine kurze Plausibilitätsprüfung.** Prüfe, ob das Gesamtgewicht zum Start passt und ob Leermassen und Tara zusammenpassen. Notiere auch die Waagengenauigkeit, zum Beispiel ±1 g. Dann sieht jeder, dass 1 g Unterschied noch im Messrahmen liegt.\n\n---\n\nJetzt zur nächsten Prüfung.\n\nDein aktives Lernziel: Reversiblen Austausch praktisch durchführen und auswerten\n\nAuch das ist eine Prüfung. Du arbeitest allein und gibst einmal komplett ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Du kannst höchstens **10 Punkte** erreichen.\n\n---\n\n**Praktikumsaufgabe – vollständige Durchführung und Auswertung**\n\nFühre den angegebenen Versuch ausschließlich im betreuten Schulversuch nach dem geltenden Sicherheitsplan durch. Lege ein eigenes vollständiges Durchführungs- und Beobachtungsprotokoll vor. Die bereitgestellte synthetische Reihe dient als Auswertungsbeispiel; sie ersetzt keine tatsächlich beobachtbare praktische Durchführung. Ist diese nicht überprüfbar, bleibt der praktische Teil offen.\n\n**Material und festgelegte Bedingungen:**\nZwei beschriftete Messzylinder A und B, zwei passende getrennte Spritzen/Messpipetten, Auffangwanne, Wasser; Gesamtvolumen 90,0 mL. Mengenauflösung im Beispiel ±0,2 mL, Transferauflösung ±0,1 mL. Pro Runde werden beide Teilvolumina anhand der Mengen am Rundenanfang bestimmt, getrennt entnommen und erst danach kreuzweise zugegeben. Kein Wasser geht verloren. Die idealen Zahlen unten sind synthetische Modellwerte und keine reale Wasser-Messreihe. Im Unterricht müssen Durchführung und tatsächlich notierte Mengen beobachtet werden. Wasser wird nicht chemisch in einen anderen Stoff umgewandelt; Volumenbereiche symbolisieren nur Zustände. Start A = 90 mL, B = 0 mL; Hinanteil = 0,333333, Rückanteil = 0,166667.\n\n**Vorgegebener Ablauf:**\n1. Messmittel und Beschriftung prüfen; vorgegebene Startmengen herstellen und beide Mengen notieren.\n2. Beide Transfermengen aus den unveränderten Anfangswerten der Runde bestimmen. Beide getrennt entnehmen, protokollieren und erst dann gleichzeitig bzw. ohne Neuberechnung kreuzweise zurückgeben.\n3. A, B, Hin- und Rücktransfer jeder Runde getrennt mit Auflösung notieren; Gesamt 90,0 mL prüfen und Leck-/Ablesefehler kennzeichnen.\n4. Bis Änderungen und Differenz der beiden Transfers innerhalb der vorgegebenen Auflösung bleiben fortsetzen. Weiterhin Transfers durchführen, statt beim Plateau aufzuhören. Verlauf/Plateau und Grenzen der Analogie auswerten.\n\n**Synthetische Vergleichsreihe (keine Lernendenmessung), alle Werte in mL:**\n\n| Runde | Hin | Rück | A | B |\n| --- | --- | --- | --- | --- |\n| 0 | | | 90,0 | 0,0 |\n| 1 | 30,0 | 0,0 | 60,0 | 30,0 |\n| 2 | 20,0 | 5,0 | 45,0 | 45,0 |\n| 3 | 15,0 | 7,5 | 37,5 | 52,5 |\n| 4 | 12,5 | 8,75 | 33,75 | 56,25 |\n| 5 | 11,25 | 9,375 | 31,875 | 58,125 |\n| 6 | 10,625 | 9,6875 | 30,9375 | 59,0625 |\n| 7 | 10,3125 | 9,84375 | 30,46875 | 59,53125 |\n| 8 | 10,15625 | 9,921875 | 30,234375 | 59,765625 |\n| 9 | 10,078125 | 9,960938 | 30,117188 | 59,882812 |\n| 10 | 10,039062 | 9,980469 | 30,058594 | 59,941406 |\n| 11 | 10,019531 | 9,990234 | 30,029297 | 59,970703 |\n| 12 | 10,009766 | 9,995117 | 30,014648 | 59,985352 |\n\n**Aufgaben:**\n1. Führe den vollständigen vorgegebenen Ablauf sicher und regelgetreu durch. Dokumentiere unmittelbar deine eigenen Mengen/Messwerte, Bedingungen und Beobachtungen sowie die tatsächlich überprüfbaren Handlungen. (4 BE)\n2. Arbeite Durchführung und Protokoll des ganzen Austauschmodells aus, berechne die ersten drei Runden, beschreibe den Endzustand innerhalb der Auflösung und belege die zwei fortbestehenden Transferrichtungen. Vergleiche Mengen- und Ratenaussage und nenne eine Grenze zur realen Reaktion. (4 BE)\n3. Eine frische Gruppe berechnet den Rücktransfer erst nach Zugabe des Hintransfers. Ist das dasselbe Modellexperiment? (2 BE)\n\n---\n\nSchick mir deine Abgabe, wenn sie komplett ist. Wenn du sie in mehreren Nachrichten schickst, sag mir, wann sie vollständig ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e6196381-eab5-5a3e-bb6e-56c6e6e3617f",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6196381-eab5-5a3e-bb6e-56c6e6e3617f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e6196381-eab5-5a3e-bb6e-56c6e6e3617f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.4,
+    "learner": 2.9
+   }
+  }
+ ]
+}

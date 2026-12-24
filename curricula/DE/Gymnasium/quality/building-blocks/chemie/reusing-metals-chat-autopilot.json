@@ -1,0 +1,758 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f806f78d-0d41-5fa1-bc24-56177eee42d9",
+ "label": "reusing-metals",
+ "title": "Metalle wiederverwerten",
+ "taskId": "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e",
+ "contentSha256": "sha256:c9841075175d00013477855895fbe73ceb3e2ca690c3f21d17fd545483116f6b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2d65b9f2f75520615a81290af8afa74665ff31c7810df89af4a80f4c69af298e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8439db8c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "reusing-metals"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-8439db8c/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:0455075d9e9433e8b14e944edddd7f9914d44598d1b0a6ab8d0098907c0fa9d4",
+   "sha256": "sha256:efd5b19d4a66d3b4baec5bf1cb3e132716cab29fcefb4c8aaeb1865986054716",
+   "bytes": 35128,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:69cbe7377f93d8ac001abdb6bdd1eeb7ce4ae2c1b843aa3caa9893a3162b3543",
+    "rubricRevision": "sha256:131dd68f0e5e54d73599f3226ca56412d15554aae91fa510c4fd10018c39af84",
+    "fingerprint": "sha256:5185cc87a59cbf1a156bd154d7ecc0b4a22ec3264e1f966781f5cff38d76cfaa",
+    "passedAt": "2026-12-24T19:50:33.902715Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:69cbe7377f93d8ac001abdb6bdd1eeb7ce4ae2c1b843aa3caa9893a3162b3543",
+    "rubricRevision": "sha256:131dd68f0e5e54d73599f3226ca56412d15554aae91fa510c4fd10018c39af84",
+    "fingerprint": "sha256:5185cc87a59cbf1a156bd154d7ecc0b4a22ec3264e1f966781f5cff38d76cfaa",
+    "passedAt": "2026-12-24T19:50:33.902715Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+   "toTitle": "Der dünne Draht in der Glühlampe",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:48:36.660Z",
+   "endedAt": "2026-12-24T19:49:11.842Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:49:12.544Z",
+   "endedAt": "2026-12-24T19:51:08.378Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b7ae47da-6afa-5651-977a-3139af7d6eab": "Metallrecycling für Konsum- und Entsorgungsentscheidungen nutzen",
+  "04ebfc99-dbac-539e-95db-642addcaca8c": "Rohstoffe in konkreten Materialaufträgen sparsam einsetzen",
+  "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e": "Am Tisch für alte Handys",
+  "6a2a6fff-5588-508c-ad0a-2cae558fc02d": "Der dünne Draht in der Glühlampe"
+ },
+ "cost": {
+  "coachUsd": 0.5882,
+  "learnerUsd": 0.1821,
+  "totalUsd": 0.7703
+ },
+ "startedAt": "2026-12-24T19:48:36.660Z",
+ "finishedAt": "2026-12-24T19:51:08.378Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Metallrecycling für Konsum- und Entsorgungsentscheidungen nutzen\n\nDeine Getränkedose aus Aluminium ist leer. Lohnt sich der Weg zum Pfandautomaten auch ohne das Pfand?\n\n**Kurz erklärt:**\n- Für neues Aluminium baut man Bauxit ab. Das ist ein Erz, aus dem man Metall gewinnen kann. Aus Bauxit gewinnt man zuerst Aluminiumoxid. Darin hält das Aluminium den Sauerstoff sehr fest. Um ihn zu entfernen, braucht man elektrischen Strom (Elektrolyse).\n- Allein dafür braucht man rund 14 kWh pro kg Aluminium. Für eine Halbliterdose mit etwa 16 g ergibt der Überschlag 14 kWh · 16 : 1000 = 0,224 kWh.\n- Recycling heißt, aus altem Metall wieder nutzbares Metall zu gewinnen. Die Dose wird sortiert, vom Lack befreit und eingeschmolzen. Das braucht nur rund 5 % der Energie, die der Weg aus Erz braucht. Das spart rund 95 %, und es muss weniger Bauxit abgebaut werden.\n- Aber: „Dann ist jede weitere Dose egal“ ist falsch. Transport und Schmelzen kosten Energie. Beim Schmelzen geht außerdem etwas Aluminium durch Oxidation verloren. Am besten ist es, wenn gar keine neue Dose nötig wird, zum Beispiel mit einer Trinkflasche, die du auffüllst.\n\n**Deine Aufgabe: Medaillen für den Sporttag**\n\nDu bestellst für den Sporttag Medaillen aus Stahl. Ihr braucht genau 24 Stück. Du kannst sie einzeln bestellen. Ein Paket mit 30 Stück ist etwas billiger als 24 einzelne Medaillen. Die Jahreszahl ist eingeprägt. Übrige Medaillen könnt ihr deshalb im nächsten Jahr nicht mehr verleihen.\n\nHier sind Beispieldaten. Die Energie ist in Wattstunden angegeben.\n- Gewinnt das Werk den Stahl für eine Medaille aus Erz, braucht es 40 Wh.\n- Für die gleiche Menge aus Stahlschrott sind es mit Abholung und Transport 10 Wh.\n- Ausrangierte Medaillen kann der Betrieb abholen. Er gewinnt im Beispiel 90 % ihres Stahls zurück.\n\n1. Wie viel Energie spart der Betrieb für den Stahl einer Medaille, wenn er Schrott statt Erz nutzt? Wie viel Prozent sind das im Vergleich zum Weg aus Erz?\n2. Der Betrieb fertigt beide Angebote aus Schrott. Was bestellst du, und was machst du mit Medaillen, die niemand mehr verwenden kann? Rechne den Energieunterschied der beiden Angebote aus und begründe, was für dich am meisten zählt. Denk an den Preis, den Erzbedarf, die Energie und den Stahl, der verloren geht.\n3. Wie kannst du aus dem Energieunterschied wieder die Zahl der zusätzlichen Medaillen im Paket bestimmen?\n\nSchreib mir deine Lösung. Du kannst dabei auch deinen Rechenweg erklären."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "04ebfc99-dbac-539e-95db-642addcaca8c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nErsparnis pro Medaille: 40 Wh − 10 Wh = 30 Wh.\nAnteil: 30 : 40 = 0,75, also 75 % weniger Energie als aus Erz.\nProbe: 25 % von 40 Wh sind 10 Wh. Das passt zum Schrottweg.\n\n**Zu 2:**\n- Einzeln bestellt: 24 · 10 Wh = 240 Wh\n- Paket: 30 · 10 Wh = 300 Wh\n- Unterschied: 300 Wh − 240 Wh = 60 Wh. Das Paket braucht also 60 Wh mehr.\n\nDie 6 übrigen Medaillen sind nicht mehr verwendbar, weil die Jahreszahl eingeprägt ist. Ich gebe sie dem Betrieb zurück, damit sie recycelt werden. Sie kommen also nicht in den Müll. Vom Stahl dieser 6 Medaillen gehen aber 10 % verloren, das sind etwa 0,6 Medaillen. Diesen Stahl müsste man neu aus Erz gewinnen. Das wären grob 0,6 · 40 Wh = 24 Wh zusätzlich.\n\nIch bestelle die 24 Medaillen einzeln. Das Paket ist zwar billiger, aber der Preisunterschied ist nur \"etwas\". Dagegen stehen 60 Wh mehr Energie, ein kleiner Verlust an Stahl und im Zweifel mehr Erzbedarf. Am meisten zählt für mich, dass gar nichts Unnötiges hergestellt wird, denn Recycling spart viel, aber nicht alles. Wenn der Preis für die Schule sehr wichtig wäre, könnte man das Paket nehmen. Dann müssten aber alle Reste sicher zum Recycling gehen.\n\n**Zu 3:**\nMan teilt den Energieunterschied durch die Energie für eine Medaille: 60 Wh : 10 Wh = 6. Das sind genau die 6 zusätzlichen Medaillen im Paket, und 30 − 24 = 6 stimmt damit überein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sauber gelöst, und ich habe das Ziel „Metallrecycling für Konsum- und Entsorgungsentscheidungen nutzen“ als gemeistert gespeichert.\n\n- **Zu 1:** Du hast die Ersparnis von 30 Wh richtig berechnet und die 75 % richtig auf den Weg aus Erz bezogen. Die Probe mit 25 % von 40 Wh war eine gute Kontrolle.\n- **Zu 2:** Du hast beide Angebote verglichen (240 Wh gegen 300 Wh, also 60 Wh Unterschied). Du hast den Stahlverlust bei der Rückgabe mit einbezogen: 10 % von 6 Medaillen sind etwa 0,6 Medaillen, ersetzt aus Erz grob 24 Wh. Deine Entscheidung begründest du mit Preis, Energie, Erzbedarf und Stahlverlust. Dass Recycling viel spart, aber nicht alles, ist der Kern des Ziels.\n- **Zu 3:** 60 Wh : 10 Wh = 6 Medaillen, und das passt zu 30 − 24. Du hast also aus dem Energieunterschied die Stückzahl zurückgerechnet.\n\nAls Nächstes steht das Ziel „Rohstoffe in konkreten Materialaufträgen sparsam einsetzen“ an. Dabei sparst du bei einem echten Auftrag Material, zum Beispiel Alufolie, und begründest das mit dem Weg vom Erz zum Metall.\n\nWollen wir damit weitermachen, oder hast du erst noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b7ae47da-6afa-5651-977a-3139af7d6eab",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Dein Fortschritt ist gespeichert. Beim nächsten Mal machst du mit „Rohstoffe in konkreten Materialaufträgen sparsam einsetzen“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rohstoffe in konkreten Materialaufträgen sparsam einsetzen\n\nHeute geht es darum, bei einem echten Auftrag Material zu sparen und mit dem Weg vom Erz zum Metall zu begründen, warum sich das lohnt.\n\n**Ein Beispiel:** Für die Schultheater-Kulisse brauchst du einen silbernen Mond, einen Kreis mit 16 cm Durchmesser. Die Alufolie auf der Rolle ist 30 cm breit. Du könntest 30 cm abreißen und den Mond aus der Mitte schneiden. Du brauchst aber auch in der Länge nur 16 cm. So bleiben 30 cm − 16 cm = 14 cm mehr auf der Rolle, und neben dem Mond in der Ecke bleibt ein Streifen für Sterne. Noch besser ist ein Blick in die Kiste mit brauchbaren Resten. Passt dort ein Stück, bleibt die Rolle ganz.\n\n**Warum die Mühe?** Für 1 kg neues Aluminium braucht man etwa 4 bis 5 kg Bauxit. Aus dem Erz gewinnt man Aluminiumoxid, und dem Oxid den Sauerstoff abzunehmen kostet viel elektrische Energie. Wer einen Rest direkt nutzt, spart neue Folie. Einschmelzen und neu auswalzen wäre dagegen wieder ein eigener Aufwand.\n\n**Deine Aufgabe: „Eine Hülle fürs Pausenbrot“**\nVerpacke heute ein Pausenbrot oder Brötchen in einer sauberen Brotdose, die schon da ist, oder in einem wiederverwendbaren Brotbeutel. Als Vergleich dient ein Stück Alufolie, das auf jeder Seite des Brots 8 cm übersteht. Reiß dafür keine Folie ab.\n\n1. Miss Länge und Breite deines Brots und schreib die Maße sofort auf. Notiere, was du benutzt hast und ob sich die Hülle mit dem Brot darin schließen ließ.\n2. Wie lang und breit wäre das Stück Folie, das du dir gespart hast?\n3. Erkläre mit dem Weg vom Erz zum Aluminium, was deine Wahl spart. Wie kannst du die Hülle beim nächsten Mal wieder nutzen?\n\nDu musst nicht alles auf einmal lösen. Schick mir, was du hast, oder frag nach, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe es zu Hause mit einem Brötchen und unserer Brotdose gemacht.\n\n**1. Messung:** Das Brötchen ist 12 cm lang und 8 cm breit. Zuerst hatte ich 13 cm gemessen, weil das Lineal schief lag. Beim zweiten Messen waren es 12 cm. Benutzt habe ich eine saubere Brotdose aus Plastik, innen etwa 18 cm × 12 cm. Das Brötchen passte hinein und der Deckel ließ sich ohne Druck schließen. Den Brotbeutel hatte ich vorher probiert. Er war aber noch feucht vom Waschen, deshalb habe ich die Dose genommen.\n\n**2. Gespartes Folienstück:** Auf jeder Seite stehen 8 cm über, also 2 · 8 cm = 16 cm mehr.\n- Länge: 12 cm + 16 cm = 28 cm\n- Breite: 8 cm + 16 cm = 24 cm\n\nIch habe also ein Stück von 28 cm × 24 cm gespart. Das sind 28 · 24 = 672 cm². Probe: 28 − 16 = 12 und 24 − 16 = 8, das passt zum Brötchen.\n\n**3. Erklärung:** Aluminium wird aus Bauxit gewonnen. Für 1 kg Aluminium braucht man etwa 4 bis 5 kg Bauxit. Aus dem Erz macht man Aluminiumoxid. Dem Oxid den Sauerstoff abzunehmen, kostet sehr viel elektrische Energie. Mein Folienstück ist klein, aber ich habe damit Erz, Abbau und Strom gespart. Bei einem Pausenbrot pro Schultag summiert sich das.\n\nDie Dose wasche ich nach dem Essen mit Wasser und Spülmittel aus und lasse sie trocknen. Dann kann ich sie am nächsten Tag wieder benutzen. Den Beutel wasche ich ebenfalls und hänge ihn zum Trocknen auf, damit er morgens nicht noch feucht ist.",
+   "coach": [
+    "Das ist saubere Arbeit. In meiner Einschätzung hast du das Ziel „Rohstoffe in konkreten Materialaufträgen sparsam einsetzen\" gemeistert, und es ist gespeichert.\n\n- **Messen und Dokumentieren:** Du hast dein Brötchen gemessen (12 cm × 8 cm) und deinen Messfehler bemerkt und korrigiert. Außerdem hast du notiert, was du benutzt hast und dass der Deckel ohne Druck zuging. Dass der Beutel noch feucht war und du deshalb die Dose genommen hast, ist eine sinnvolle Entscheidung bei einem echten Auftrag.\n- **Rechnen:** 12 cm + 2 · 8 cm = 28 cm und 8 cm + 2 · 8 cm = 24 cm. Dein Folienstück von 28 cm × 24 cm stimmt, und die Probe hast du gleich mitgeliefert.\n- **Begründen:** Du hast die Kette Bauxit → Aluminiumoxid → Aluminium mit dem hohen Strombedarf bei der Sauerstoffentfernung genutzt. Du hast auch gesagt, wie du die Hülle weiter nutzt.\n\nDas Ziel ist damit abgeschlossen. Als Nächstes steht „Am Tisch für alte Handys\" an. Das ist eine Prüfung mit mehreren Teilen: Du rechnest mit Kupferwegen, vergleichst Halter und baust selbst ein Tischschild. Sie läuft wie eine schriftliche Arbeit: Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "04ebfc99-dbac-539e-95db-642addcaca8c",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 12
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Am Tisch für alte Handys\n\nDas ist eine Prüfung wie eine schriftliche Arbeit. Du arbeitest allein und gibst alles einmal ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Du kannst in Teil C auch etwas mit der Hand bauen und messen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Maximal sind **20 Punkte** möglich.\n\n---\n\n**A · Die Handysammlung.** Eine Sammelstelle nimmt Handys an, die sich nicht mehr reparieren lassen. Du brauchst kein echtes Handy. Die beiden Wege zum Kupfer sind vereinfacht. Alle Zahlen sind erfundene Beispieldaten.\n\nIm Handy leiten dünne Bahnen aus Kupfer den Strom. Jedes Gerät enthält insgesamt \\(12\\,\\mathrm{g}\\) Kupfer. Auf beiden Wegen in der Tabelle erhält man Kupfer gleicher Qualität. Die Energie ist in Wattstunden angegeben. Alle Transporte zählen mit. Rechne auch bei den Haltern in Teil B auf jedem Weg mit demselben Energiebedarf pro Gramm wie in der Tabelle.\n\n| Weg | Was geschieht? | Energie für \\(9\\,\\mathrm{g}\\) Kupfer |\n| --- | --- | --- |\n| Aus Erz | Das Werk baut Erz ab und gewinnt daraus Kupferoxid. Daraus entfernt es den Sauerstoff. | \\(72\\,\\mathrm{Wh}\\) |\n| Aus einem alten Handy | Ein Betrieb sammelt die Geräte, zerlegt sie und gewinnt durch Einschmelzen und Reinigen je \\(9\\,\\mathrm{g}\\) Kupfer zurück. | \\(27\\,\\mathrm{Wh}\\) |\n\n1. In deiner Schublade liegt ein Handy, das sich nicht mehr reparieren lässt. Würdest du es dort lassen oder zur Sammlung bringen? Begründe deine Entscheidung am Weg des Kupfers vom Erz über das Handy bis zum nächsten Produkt. Vergleiche den Erz- und Energiebedarf und berücksichtige den Kupferverlust. Benenne den chemischen Schritt, der beim Einschmelzen des Kupfers entfällt.\n2. Die Sammlung hat gegenüber dem Weg aus Erz genau \\(315\\,\\mathrm{Wh}\\) gespart. Wie viele Handys wurden dafür verwertet? Wie viel Kupfer aus Erz hat das ersetzt? Zeige deinen Rechenweg.\n3. Stell dir vor, du brauchst ein Ladekabel. Zwei gleich gute Kabel enthalten gleich viel Kupfer. Das mit Kupfer aus Erz ist sofort da, das mit Kupfer aus Altgeräten erst nächste Woche. Welches Kabel kaufst du? Wäge die Wartezeit gegen den Erz- und Energiebedarf aus der Tabelle ab. Was wiegt für dich am schwersten?\n\n**B · Zwei Halter für das Tischschild.** Beide Halter sind gleich standfest. Der kleine besteht aus \\(18\\,\\mathrm{g}\\) Kupfer, davon \\(50\\,\\%\\) aus Altgeräten. Der große besteht aus \\(45\\,\\mathrm{g}\\) Kupfer, davon \\(80\\,\\%\\) aus Altgeräten. Der Rest stammt jeweils aus Erz.\n\nAuf einem erfundenen Werbezettel steht: „Der große Halter hat den höheren Anteil an altem Kupfer. Deshalb braucht er weniger Kupfer aus Erz.\" Prüfe beide Sätze. Berechne dazu für jeden Halter die Masse an Kupfer aus Erz. Erkläre mit deinem Ergebnis und den Energiewerten aus der Tabelle, warum es sich lohnt, Kupfer sparsam einzusetzen.\n\n**C · Dein Schild.** Baue jetzt selbst ein lesbares Tischschild für die Handysammlung. Nimm einen bereits benutzten Bogen Papier mit freier Rückseite und einen Stift. Das Schild soll ohne Metallhalter von allein stehen. Falls es kippt, ändere die Form und prüfe es noch einmal. Du brauchst auch ein Lineal. Notiere beim Bauen, welches Papier du nimmst, wie du es formst und ob das Schild steht und gut zu lesen ist. Miss, wie breit die beschriftete Seite ist. Wie viel Kupfer sparst du insgesamt gegenüber dem kleinen Halter? Gib dein eigenes Protokoll ab.\n\n---\n\nSchick mir deine Lösung zu allen Teilen in einer Abgabe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Am Tisch für alte Handys**\n\n**A1 Entscheidung:**\nIch bringe das Handy zur Sammlung.\n\nEnergie pro Gramm Kupfer:\n- Aus Erz: 72 Wh : 9 g = 8 Wh/g\n- Aus Altgerät: 27 Wh : 9 g = 3 Wh/g\n\nPro Handy bekomme ich nur 9 g von 12 g Kupfer zurück. Der Verlust beträgt 3 g, also 25 %. Diese 3 g müsste ich neu aus Erz holen: 3 g · 8 Wh/g = 24 Wh.\n- Nur aus Erz, 12 g: 12 · 8 = 96 Wh\n- Recycling von 9 g (27 Wh) plus 3 g aus Erz (24 Wh): 51 Wh\n- Ersparnis: 96 − 51 = 45 Wh pro Handy. Das entspricht auch 72 − 27 = 45 Wh für die 9 g.\n\nDer Weg des Kupfers: Erz → Kupferoxid → Kupfer → Handy → Sammlung → neues Produkt. Beim Einschmelzen entfallen der Erzabbau und die Reduktion des Kupferoxids, also die Entfernung des Sauerstoffs. Das Kupfer im Handy ist schon Metall. Liegt das Handy in der Schublade, ist das Kupfer aus dem Kreislauf, und für neue Produkte muss wieder Erz abgebaut werden.\n\n**A2 Anzahl der Handys:**\n- 315 Wh : 45 Wh pro Handy = 7 Handys\n- Ersetztes Kupfer aus Erz: 7 · 9 g = 63 g\n- Probe: 63 g · 8 = 504 Wh (Erz), 63 g · 3 = 189 Wh (Recycling), 504 − 189 = 315 Wh ✓\n\n**A3 Kabel:**\nIch kaufe das Kabel mit Altkupfer und warte eine Woche, wenn ich das Kabel nicht dringend brauche. Pro Gramm Kupfer spart es 8 − 3 = 5 Wh, das sind 62,5 % weniger Energie. Außerdem muss dafür kein neues Erz abgebaut werden. Am schwersten wiegt für mich der Energie- und Erzbedarf, weil die Wartezeit nur lästig ist. Wäre mein Handy-Ladekabel kaputt und ich bräuchte es morgen, würde ich das sofortige Kabel nehmen.\n\n**B Halter:**\n- Kleiner Halter: 18 g, 50 % alt, also 18 · 0,5 = 9 g aus Erz\n- Großer Halter: 45 g, 80 % alt, also 45 · 0,2 = 9 g aus Erz\n\nSatz 1 stimmt, denn 80 % ist mehr als 50 %. Satz 2 ist falsch, weil beide Halter gleich viel Kupfer aus Erz brauchen, nämlich 9 g.\n\nEnergie:\n- Klein: 9 g · 8 = 72 Wh (Erz) plus 9 g · 3 = 27 Wh (alt), zusammen 99 Wh\n- Groß: 9 g · 8 = 72 Wh (Erz) plus 36 g · 3 = 108 Wh (alt), zusammen 180 Wh\n\nDer große Halter braucht 81 Wh mehr. Das sind die 27 g Mehr-Kupfer · 3 Wh/g ✓. Der Anteil an Altkupfer sagt also nicht, wie viel Kupfer insgesamt gebraucht wird. Sparsam einsetzen lohnt sich, weil auch Altkupfer Energie kostet (3 Wh/g) und beim Recycling Kupfer verloren geht. Das Kupfer, das ich gar nicht brauche, spart am meisten.\n\n**C Protokoll:**\n- Material: Rückseite eines schon bedruckten A4-Blatts (Schmierpapier), Filzstift, Lineal\n- Versuch 1: Ich habe das Blatt einfach in der Mitte zum Zelt gefaltet. Es kippte nach hinten um, weil das Papier dünn ist und der Knick aufgeht.\n- Versuch 2: Ich habe das Blatt quer gehalten und in drei gleiche Streifen gefaltet. Den letzten Streifen habe ich in den ersten gesteckt, sodass ein Dreieck-Prisma entsteht. Ich habe keinen Kleber benutzt.\n- Ergebnis: Das Schild steht von allein, auch nach leichtem Antippen am Tisch.\n- Beschriftung: „Alte Handys hier abgeben – das Kupfer wird wiederverwendet!\" mit etwa 2 cm hohen Buchstaben. Auf der Vorderseite war es aus etwa 1,5 m gut lesbar. Zuerst habe ich zu klein geschrieben, deshalb habe ich die Schrift größer wiederholt.\n- Messung: Die beschriftete Seite ist 21,0 cm breit und etwa 9,9 cm hoch. Ich hatte zuerst 20,5 cm abgelesen, weil das Lineal nicht an der Kante anlag. Beim zweiten Messen waren es 21,0 cm.\n\nKupferersparnis gegenüber dem kleinen Halter: Mein Schild enthält kein Kupfer. Ich spare also 18 g Kupfer, davon 9 g aus Erz (72 Wh) und 9 g Altkupfer (27 Wh). Das sind zusammen 99 Wh.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Am Tisch für alte Handys\" mit **20 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Entscheidung | 4/4 | Du hast das Handy zur Sammlung gebracht und das mit dem Kupferverlust begründet. Du hast 9 g von 12 g zurückbekommen und mit 8 Wh/g gegen 3 Wh/g gerechnet (45 Wh Ersparnis pro Handy). Die entfallende Reduktion des Oxids hast du richtig benannt. |\n| A2 Rückwärtsfrage | 4/4 | 315 Wh : 45 Wh = 7 Handys, das ersetzt 63 g Kupfer aus Erz. Deine Probe stimmt. |\n| A3 Kabel | 4/4 | Du hast Wartezeit gegen Erz und Energie abgewogen und dein wichtigstes Kriterium genannt. Deine Ausnahme für den Fall, dass du das Kabel dringend brauchst, passt dazu. |\n| B Halter | 4/4 | Du hast Satz 1 bestätigt (80 % > 50 %) und Satz 2 widerlegt, denn beide Halter brauchen 9 g Kupfer aus Erz. Der große Halter braucht 81 Wh mehr für das zusätzliche Altkupfer. |\n| C Schild | 4/4 | Du hast ein eigenes Protokoll mit Papier, Form und Standprüfung abgegeben. Der erste Versuch kippte, der zweite stand. Die Breite hast du mit 21,0 cm gemessen und deinen Ablesefehler korrigiert. Die Ersparnis von 18 g Kupfer stimmt. |\n\nZur Musterlösung: Dein Rechenweg in A1 unterscheidet sich im Detail. Du hast Erz- und Recyclinganteil getrennt gerechnet (96 Wh gegen 51 Wh), und das ist gleichwertig. In A3 gilt dasselbe für deine Begründung mit 5 Wh pro Gramm. Die Musterlösung rechnet dort mit 45 Wh Ersparnis je 9 g.\n\nDamit sind in diesem Kontext alle drei Ziele gemeistert. Im Moment ist kein weiteres Lernziel zur Auswahl veröffentlicht. Neue Ziele oder Pläne richtest du auf skillpilot.com ein.\n\nMöchtest du noch etwas zur Prüfung besprechen oder lieber hier Schluss machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd3931c0-3d4f-51c0-a846-3068f1e0fe0e",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 28.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Eine Frage habe ich noch: In A3 hast du geschrieben, die Musterlösung rechnet mit 45 Wh Ersparnis je 9 g. Meine 5 Wh pro Gramm ergeben für 9 g auch 45 Wh, also dasselbe. Habe ich das richtig verstanden?\n\nDanach möchte ich heute gern noch weiterlernen, auch wenn gerade kein neues Ziel ausgewählt ist. Gibt es ein Thema, mit dem wir weitermachen können?",
+   "coach": [
+    "Ja, das hast du richtig verstanden. Du hast 8 − 3 = 5 Wh pro Gramm gerechnet, und 9 g · 5 Wh/g ergeben 45 Wh. Die Musterlösung rechnet 72 Wh − 27 Wh = 45 Wh für 9 g. Das ist dieselbe Rechnung, nur einmal pro Gramm und einmal für die ganze Portion.\n\n**Zum Weiterlernen:** Im Moment ist kein einzelnes Lernziel zum Start freigegeben. Das System schlägt von sich aus nichts vor, und ohne Lernplan gibt es auch keine automatische Fortsetzung. Ich kann aber den Schwerpunkt auf einen Lernbereich legen. Danach schauen wir, welche Ziele daraus zur Auswahl stehen. Diese Bereiche stehen zur Wahl:\n\n1. **Der Weg eines Metalls**: Das ist der Bereich, in dem du gerade gearbeitet hast. Hier steht zum Beispiel noch „Der dünne Draht in der Glühlampe\".\n2. **Klasse 8**\n3. **Sekundarstufe I**\n4. **Chemie** (das ganze Fach)\n\nWelchen Bereich möchtest du nehmen? Ich würde mit „Der Weg eines Metalls\" anfangen, weil das thematisch direkt an Kupfer und Aluminium anschließt. Es ist aber ganz deine Wahl."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, dass du das bestätigt hast, jetzt ist mir der Unterschied klar. Ich nehme gern den Bereich „Der Weg eines Metalls\", wie du empfohlen hast. Dort würde ich dann gern mit „Der dünne Draht in der Glühlampe\" weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Der dünne Draht in der Glühlampe\n\nDas ist wieder eine Prüfung mit den gleichen Regeln: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Maximal sind **12 Punkte** möglich.\n\n---\n\n**A · Die Lücke im Werksbericht.** Du sollst für eine Ausstellung erklären, wie der Glühdraht einer alten Lampe entstand. Im erfundenen Werksbericht fehlen zwei Einträge zum elektrisch beheizten Ofen.\n\n| Was kam hinein? | Was entstand? |\n| --- | --- |\n| Ein trockenes Pulver und ein trockenes Gas. | Das Metall Wolfram als Pulver und Wasserdampf. |\n\nAls Pulver kamen Wolfram oder Wolframoxid infrage, als Gas Wasserstoff oder Helium. Wolfram, Wasserstoff und Helium sind Elemente. Helium reagiert hier nicht. Im Wasser sind die Elemente Wasserstoff und Sauerstoff miteinander verbunden. Kein anderer Stoff gelangte in den Ofen.\n\n1. Welche beiden Stoffe kamen hinein? Rekonstruiere die Wortgleichung. Begründe deine Wahl für jeden Stoff mit dem, was aus dem Ofen kam.\n2. Erkläre am Weg des Sauerstoffs, welcher Stoff oxidiert und welcher reduziert wurde. Welche Rolle spielte das Gas trotz der elektrischen Heizung?\n3. Schreibe den Text für die Ausstellung vom Erz bis zum leuchtenden Draht. Verbinde die Notizen in der richtigen Reihenfolge mit dem Ofenbericht. Erkläre auch, warum sich Wolfram für den Draht eignet.\n   - Das Werk walzt den festen Stab dünner und zieht ihn dann zu feinem Draht.\n   - Aus dem Erz gewinnt das Werk in mehreren Schritten das Pulver für den Ofen.\n   - Strom bringt die Drahtspirale in der Lampe zum Glühen. Wolfram schmilzt erst weit über dieser Temperatur.\n   - Eine Presse formt das Metallpulver zu einem Stab. Beim Erhitzen wachsen die Körner fest zusammen.\n\n**B · Tropfen am Rohr.** In einem anderen Teil des Werks trocknet feuchtes Erz. In das Abluftrohr strömt feuchte Luft ohne Tropfen. Erst am kalten Ende bilden sich Wassertropfen. Auf einem erfundenen Schild steht: „Hier ist Wasserdampf flüssig geworden. Die Tropfen beweisen, dass ein Oxid im Erz Sauerstoff abgegeben hat.\"\n\nPrüfe beide Sätze. Erkläre, wie die Tropfen auch ohne chemische Reaktion entstehen könnten. Welcher Befund am festen Stoff würde eine Reduktion belegen?\n\n---\n\nSchick mir deine Lösung zu allen Teilen in einer Abgabe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:c4e0cbf4-8fa2-562c-8d66-fb4ca27efc4c"
+      ],
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6a2a6fff-5588-508c-ad0a-2cae558fc02d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.3
+   }
+  }
+ ]
+}

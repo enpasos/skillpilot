@@ -1,0 +1,1074 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e139d8ec-4c1e-5475-ae30-6feb2f4dcdb0",
+ "label": "acidic-neutral-or-alkaline",
+ "title": "Sauer, neutral oder alkalisch?",
+ "taskId": "3dfcb39e-8ece-56b5-8ba0-082c56e94f29",
+ "contentSha256": "sha256:2a9b001f3dc6ba9050d35730d6d64f78ca931581e1789387d596658165ce5071",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 12 the learner asked for 7ec2a627-5e56-5801-9ad4-1cb3b195daac itself; the backend started it with AutoPilot off",
+  "turn 6: working note in English before render_skillpilot_goal_visualization: \"Teaching is allowed, so I render the goal image now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:87d4512aeec773c72afe6d13ed28ddb4ebe575506f31642610be3b84ef2ce6ef"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  },
+  {
+   "fromConversation": 3,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-fa6a9bf4",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "acidic-neutral-or-alkaline"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-fa6a9bf4/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:dba4fae1d6e99a7dfd283c64f947e54f4e6944e5fd486a0facf8044e284b0ad6",
+   "sha256": "sha256:7b92856ff7cbc9ba816e36a6bf269874f34652b2c6531833d5fd9ff8cfb52a48",
+   "bytes": 44685,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 3,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d2ccd1d5-56f7-583f-9724-e97441367f91",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 2
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d2ccd1d5-56f7-583f-9724-e97441367f91",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3dfcb39e-8ece-56b5-8ba0-082c56e94f29",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:7b02679f116487a9d15983159b52d560ddc652614408ad8a56b19e82aeca145b",
+    "rubricRevision": "sha256:d8850735a3e7a6a4ed13d0b4837b56f6f15a645584a0c9ef055fc99c064854fb",
+    "fingerprint": "sha256:cd5b403451ce0d21021101b2efe27af8f11af42a54a1dfa8ff0e3528abfb242a",
+    "passedAt": "2026-12-24T19:37:39.590022Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 0.992,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:7b02679f116487a9d15983159b52d560ddc652614408ad8a56b19e82aeca145b",
+    "rubricRevision": "sha256:d8850735a3e7a6a4ed13d0b4837b56f6f15a645584a0c9ef055fc99c064854fb",
+    "fingerprint": "sha256:cd5b403451ce0d21021101b2efe27af8f11af42a54a1dfa8ff0e3528abfb242a",
+    "passedAt": "2026-12-24T19:37:39.590022Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+   "toTitle": "Alarm an der Vitrine",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "backend",
+   "chosenBy": "learner in chat, who asked for this goal",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 2,
+   "goalId": "d2ccd1d5-56f7-583f-9724-e97441367f91",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 4,
+   "goalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 10,
+   "goalId": "3dfcb39e-8ece-56b5-8ba0-082c56e94f29",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+   "preparedStart": false,
+   "by": "backend",
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 6,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Teaching is allowed, so I render the goal image now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:34:39.201Z",
+   "endedAt": "2026-12-24T19:35:56.403Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:35:57.054Z",
+   "endedAt": "2026-12-24T19:37:59.844Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd": "Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen",
+  "d2ccd1d5-56f7-583f-9724-e97441367f91": "Saure, alkalische und neutrale Lösungen unterscheiden",
+  "3dfcb39e-8ece-56b5-8ba0-082c56e94f29": "Ein Tag in der Molkerei",
+  "7ec2a627-5e56-5801-9ad4-1cb3b195daac": "Alarm an der Vitrine",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.8796,
+  "learnerUsd": 0.1761,
+  "totalUsd": 1.0557
+ },
+ "startedAt": "2026-12-24T19:34:39.201Z",
+ "finishedAt": "2026-12-24T19:37:59.844Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! In Chemie (Sekundarstufe I) kannst du jetzt mit einem dieser beiden Lernziele weitermachen:\n\n1. **Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen**: Du beschreibst anhand von Beispielen, wofür Säuren und saure Lösungen im Alltag wichtig sind. Außerdem ordnest du passende Umgangsregeln zu Stoff- und Gefahrenangaben zu.\n2. **Saure, alkalische und neutrale Lösungen unterscheiden**: Du erkennst anhand der Farbskala eines Indikators, ob eine Lösung sauer, neutral oder alkalisch ist. Die Ergebnisse ordnest du groben pH-Bereichen zu.\n\nWelches möchtest du angehen? Wenn du schon Vorwissen hast, kannst du stattdessen auch eine Prüfung direkt versuchen, zum Beispiel „Ein Tag in der Molkerei“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "2",
+   "coach": [
+    "Dein aktives Lernziel: Saure, alkalische und neutrale Lösungen unterscheiden\n\n**Worum es geht:** Stell dir zwei Gläser vor. In einem ist reines Wasser, im anderen eine klare Seifenlösung. Ohne hineinzufassen unterscheidest du sie mit einem **Indikator**. Das ist ein Farbstoff, der dir durch seine Farbe anzeigt, wie sauer oder alkalisch eine Lösung ist.\n\nZu jeder Farbe gehört ein **pH-Wert**. Für verdünnte Lösungen in Wasser bei etwa 25 °C gilt:\n- **pH = 7:** neutral, zum Beispiel reines Wasser.\n- **pH < 7:** sauer. Je kleiner der Wert, desto saurer die Lösung.\n- **pH > 7:** alkalisch. Je höher der Wert, desto stärker alkalisch die Lösung.\n\nBeim Universalindikator steht Rot bis Gelb für sauer, Grün für etwa neutral und Blau bis Violett für alkalisch. Wichtig ist, dass du jede Farbe auf der Skala **ihres eigenen** Indikators abliest. Rotkohlsaft ist zum Beispiel schon bei etwa pH 7 violett. Und die Farbe sagt dir nichts darüber, wie gefährlich eine Lösung ist. Dafür brauchst du die Warnhinweise.\n\n**Deine Aufgabe: „Drei Gläser mit Rotkohlsaft“.** Mach dafür bitte nur mit einem Erwachsenen und mit Schutzbrille mit. Koste nichts.\n\n1. Zerreiße zwei frische Rotkohlblätter. Lass sie mit einem Erwachsenen zehn Minuten in 200 mL heißem Wasser ziehen. Der Erwachsene gießt den Saft durch ein Sieb. Lass ihn dann ganz abkühlen.\n2. Gib je zwei Esslöffel Saft in drei offene, durchsichtige Gläser. Gib ins erste einen Teelöffel hellen Speiseessig, ins zweite einen Teelöffel Wasser und ins dritte eine Messerspitze Natron. Rühre mit getrennten Löffeln um.\n3. Notiere für jedes Glas sofort Menge, Zugabe und Farbe vor weißem Papier. Das ist dein Rohprotokoll. Gieße danach alles einzeln mit viel Wasser in den Ausguss. Die Blätter kommen in den Biomüll.\n4. Ordne jede Mischung mit dieser Skala ein:\n\n| Farbe mit diesem Rotkohlsaft | ungefährer pH-Bereich |\n| --- | --- |\n| rot bis rosa | deutlich unter 7 |\n| violett | um 7 |\n| blau bis blaugrün | über 7 |\n\nWelche Mischung ist sauer, welche etwa neutral und welche alkalisch? Gib jeweils den Bereich im Vergleich zu 7 an. Schreib auch dazu, wenn eine Farbe nicht eindeutig passt.\n\n5. Eine zweite Gruppe prüft Speiseessig, Wasser und in Wasser gelöstes Natron mit einem anderen Indikator. Bei einer Probe wird er grün. Laut seiner Packung bedeutet das „etwa neutral“. Welches deiner Gläser liegt laut Rotkohlskala im selben Bereich? Und lässt sich der pH-Wert dabei auf eine Nachkommastelle ablesen? Begründe deine Antwort.\n\nWenn du den Versuch nicht durchführen kannst oder die Farben unklar bleiben, sag Bescheid. Dann gebe ich dir Beispieldaten zum Auswerten. Schick mir dein Protokoll und deine Zuordnung, sobald du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d2ccd1d5-56f7-583f-9724-e97441367f91",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2ccd1d5-56f7-583f-9724-e97441367f91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2ccd1d5-56f7-583f-9724-e97441367f91",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2ccd1d5-56f7-583f-9724-e97441367f91",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe den Versuch zu Hause mit meiner Mutter und mit Schutzbrille gemacht.\n\n**Rohprotokoll** (jeweils 2 Esslöffel Rotkohlsaft, Betrachtung vor weißem Papier):\n\n| Glas | Zugabe | Farbe |\n| --- | --- | --- |\n| 1 | 1 TL heller Speiseessig | rosa-rot |\n| 2 | 1 TL Wasser | blauviolett, fast violett |\n| 3 | 1 Messerspitze Natron | blaugrün |\n\nWas nicht ganz glatt lief:\n- Der Saft war am Anfang schon eher blauviolett, nicht rein violett.\n- Das Natron klumpte erst und lag zum Teil am Boden. Erst nach längerem Rühren färbte sich das ganze Glas blaugrün.\n- Glas 2 war deshalb nicht eindeutig. Es sah etwas bläulicher aus als „violett“. Vermutlich war das Leitungswasser leicht alkalisch, oder ich habe den Farbton einfach nicht genau getroffen.\n\n**Zuordnung:**\n- Glas 1 (Essig): rot bis rosa, also **sauer**, pH deutlich unter 7.\n- Glas 2 (Wasser): violett bis blauviolett, also **etwa neutral**, pH um 7 (vielleicht knapp darüber).\n- Glas 3 (Natron): blaugrün, also **alkalisch**, pH über 7.\n\n**Aufgabe 5:**\nGrün bei dem anderen Indikator heißt laut Packung „etwa neutral“. Auf der Rotkohlskala entspricht das **Glas 2 (Wasser)**, denn Violett steht dort für pH um 7.\n\nDen pH-Wert kann ich dabei **nicht auf eine Nachkommastelle** ablesen. Ich lese nur eine Farbe ab, die ich mit bloßem Auge einem groben Bereich zuordne (deutlich unter 7, um 7, über 7). Die Farben gehen ineinander über, und mein Glas 2 war schon nicht eindeutig violett. Ich kann deshalb nur sagen „etwa neutral, um 7“, aber nicht zum Beispiel „7,0“ oder „7,3“.",
+   "coach": [
+    "Das war ein sehr sauberer Versuch. Nach meiner Einschätzung hast du **dieses Lernziel gemeistert, und es ist gespeichert.**\n\n**Was du gezeigt hast:**\n- **Durchführung:** Du hast den Versuch selbst mit Schutzbrille gemacht. Dein Rohprotokoll mit Zugabe und Farbe pro Glas hast du sofort geführt.\n- **Zuordnung:** Essig ist rosa-rot, also sauer, mit pH deutlich unter 7. Natron ist blaugrün, also alkalisch, mit pH über 7. Das Wasser ist blauviolett, also etwa neutral, mit pH um 7.\n- **Ehrlicher Umgang mit Unklarem:** Du hast gemerkt, dass der Saft schon vorher bläulich war und das Natron erst klumpte. Deshalb hast du Glas 2 vorsichtig als „um 7, vielleicht knapp darüber“ eingeordnet.\n- **Zweiter Indikator:** Das Grün mit „etwa neutral“ passt zu Glas 2, weil Violett auf der Rotkohlskala für pH um 7 steht. Du hast außerdem erklärt, dass man den pH-Wert so nicht auf eine Nachkommastelle ablesen kann. Dazu hast du die Farbe nur grob einem Bereich zugeordnet.\n\nAls Nächstes steht ein Lernziel bereit: **Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen**. Außerdem ist **1 Lernkarte** fällig. Sie würde ich dir als Erstes anbieten.\n\nMöchtest du weitermachen, oder bleibst du lieber noch für Fragen beim Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d2ccd1d5-56f7-583f-9724-e97441367f91",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d2ccd1d5-56f7-583f-9724-e97441367f91",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen\n\n(Übrigens ist 1 Lernkarte aus dieser Einheit fällig. Sag Bescheid, wenn du sie zwischendurch üben möchtest.)\n\n**Worum es geht:** Speiseessig im Salat, Zitronensaft im Tee und „mit Citronensäure“ auf dem Kalkreiniger haben etwas gemeinsam. Alle drei sind **saure Lösungen**. Eine in Wasser gelöste Säure macht die Flüssigkeit sauer.\n\n- **Essigsäure** im Speiseessig würzt und hilft beim Einlegen. In saurer Umgebung vermehren sich viele Keime schlechter, deshalb halten Gurken länger.\n- **Citronensäure** löst Kalk. Deshalb steckt sie in Duschreinigern. Das kann aber auch schiefgehen: Marmor enthält selbst Kalk, und ein Mittel für Glas kann ihn beschädigen.\n- **„Aus der Küche, also harmlos“ stimmt so nicht.** Es kommt darauf an, wie viel Säure in der Lösung steckt. Auf Speiseessig steht zum Beispiel „5 % Säure“. Das sind 5 g Säure je 100 mL. Fast reine Essigsäure mit einem Massenanteil von 99 % trägt das Zeichen „Ätzwirkung“ und kann Haut und Augen schwer verletzen.\n- **Umgang:** Prüfe Zweck, Material und Warnhinweise auf dem Etikett. Warnt es vor Spritzern in die Augen, gehört eine Schutzbrille dazu. Reiniger werden nie gemischt, und Lebensmittelproben kostest du im Versuch nicht.\n\n**Deine Aufgabe: „Helle Apfelspalten“** (nur auf dem Papier)\n\nApfelstücke werden an der Luft braun. Ascorbinsäure, auch Vitamin C genannt, kann das verlangsamen. Für einen Pausenverkauf liegen zwei erfundene Produktkarten vor. Die Prozentangaben zeigen, wie viel Gramm Säure in 100 g Lösung stecken.\n\n| Flasche | Angaben |\n| --- | --- |\n| Apfelbad | Wasser mit 1 % Ascorbinsäure, für geschnittenes Obst zugelassen, kein Gefahrensymbol |\n| Laborprobe | Wasser mit 1 % Ascorbinsäure, nur für Untersuchungen, möglicherweise verunreinigt, kein Gefahrensymbol |\n\n1. Welche Lösung kommt für das Obst infrage? Erkläre, wozu sie dient und was man davon beim Verkauf sieht.\n2. Darf die Laborprobe als Ersatz auf den Küchentisch? Begründe mit den Angaben, warum der Säuregehalt und die Zeichen allein für die Entscheidung nicht reichen.\n\nSchreib mir deine Antworten, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "completionChoicePage": 3
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute ein Lernziel geschafft und gespeichert. Das Ziel „Saure Alltagslösungen“ ist noch offen und wartet auf dich. Schönen Tag und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Teaching is allowed, so I render the goal image now.",
+    "Dein aktives Lernziel: Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen\n\nBevor wir einsteigen: In dieser Einheit sind 1 Lernkarte fällig. Möchtest du zuerst die Karten üben, oder starten wir direkt mit dem Lernziel?\n\nZum Einstieg: Speiseessig kommt in den Salat, Zitronensaft in den Tee, und auf dem Kalkreiniger im Bad steht „mit Citronensäure“. Was haben diese drei deiner Meinung nach gemeinsam? Und warum steckt in einem Duschreiniger eine Säure, die du auch aus der Küche kennst?\n\nSchreib einfach deine erste Idee auf. Wenn du dir unsicher bist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, alle drei enthalten eine Säure, und die schmeckt sauer. Im Duschreiniger löst die Zitronensäure wahrscheinlich Kalk, deshalb ist sie auch dort drin. Wir können direkt mit dem Lernziel starten.",
+   "coach": [
+    "Das passt. Alle drei sind saure Lösungen: Eine in Wasser gelöste Säure macht die Flüssigkeit sauer. Dass die Citronensäure im Reiniger Kalk löst, stimmt auch. Daraus folgt eine Vorsicht: Ein Kalkreiniger kann Marmor beschädigen, weil Marmor selbst Kalk enthält. Dass etwas sauer schmeckt, ist übrigens nie ein Grund, es im Versuch zu probieren. Lebensmittelproben kostest du im Versuch nicht, und Reiniger mischst du nicht.\n\nJetzt wendest du das an einem neuen Beispiel an:\n\n**Helle Apfelspalten**\n\nApfelstücke werden an der Luft braun. Ascorbinsäure, auch Vitamin C genannt, kann das verlangsamen. Für einen Pausenverkauf liegen zwei erfundene Produktkarten vor. Die Prozentangaben zeigen hier, wie viel Gramm Säure in 100 g Lösung stecken.\n\n| Flasche | Angaben |\n| --- | --- |\n| Apfelbad | Wasser mit 1 % Ascorbinsäure, für geschnittenes Obst zugelassen, kein Gefahrensymbol |\n| Laborprobe | Wasser mit 1 % Ascorbinsäure, nur für Untersuchungen, möglicherweise verunreinigt, kein Gefahrensymbol |\n\n1. Welche Lösung kommt für das Obst infrage? Erkläre, wozu sie dient und was man davon beim Verkauf sieht.\n2. Darf die Laborprobe als Ersatz auf den Küchentisch? Begründe mit den Angaben, warum der Säuregehalt und die Zeichen allein für die Entscheidung nicht reichen.\n\nDie Aufgabe bleibt auf dem Papier."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welche Lösung kommt infrage?**\nDas Apfelbad. Es ist für geschnittenes Obst zugelassen. Die Ascorbinsäure (Vitamin C) verlangsamt, dass die Apfelstücke an der Luft braun werden. Beim Verkauf sieht man also, dass die Spalten länger hell und frisch aussehen. Das Bad macht das Obst nicht sauer genug, um es zu beschädigen, weil nur 1 g Säure in 100 g Lösung steckt. Mit der Lösung selbst sieht man nichts Besonderes.\n\n**2. Darf die Laborprobe auf den Küchentisch?**\nNein. Beide Flaschen haben 1 % Ascorbinsäure und kein Gefahrensymbol, aber das reicht nicht. Bei der Laborprobe steht „nur für Untersuchungen“, also ist sie nicht für Lebensmittel zugelassen. Außerdem steht dort „möglicherweise verunreinigt“, also kann etwas Unbekanntes drin sein, das man nicht sieht. Gleicher Säuregehalt heißt nicht gleich sicher, und dass kein Gefahrensymbol drauf ist, sagt nichts über Verunreinigungen oder die Zulassung für Essen aus. Entscheidend sind also Zulassung und Reinheit, nicht nur die Prozentzahl und die Zeichen.",
+   "coach": [
+    "Das ist richtig, und ich habe das Lernziel „Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen“ als gemeistert gespeichert.\n\n- **Auswahl und Wirkung:** Du hast das Apfelbad gewählt, weil es für geschnittenes Obst zugelassen ist. Die Ascorbinsäure verlangsamt das Braunwerden, deshalb sehen die Apfelspalten beim Verkauf länger hell und frisch aus.\n- **Laborprobe:** Du hast sie ausgeschlossen, obwohl sie gleich viel Säure enthält und kein Gefahrensymbol trägt. Als Gründe nanntest du „nur für Untersuchungen“ und „möglicherweise verunreinigt“. Zulassung und Reinheit zählen also mehr als Prozentzahl und Zeichen.\n\nAls Nächstes ist 1 Lernkarte dieser Einheit fällig. Danach käme die Prüfung „Ein Tag in der Molkerei“. Möchtest du so weitermachen, oder bleibst du noch bei Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5d6de7e-28c5-5dd8-a700-ecc1a3a7b8cd",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3dfcb39e-8ece-56b5-8ba0-082c56e94f29"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Du kannst sie jetzt in der Kartenansicht durchgehen und bewerten.\n\nSag mir danach einfach Bescheid, dann geht es weiter mit der Prüfung „Ein Tag in der Molkerei“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "e139d8ec-4c1e-5475-ae30-6feb2f4dcdb0",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Karten haben den Zustand geändert, also erst neu laden.",
+    "Dein aktives Lernziel: Ein Tag in der Molkerei\n\nDas ist eine Prüfung, die wie eine Klassenarbeit abläuft. Du bearbeitest alles allein und gibst am Ende einmal alles zusammen ab. Vorher prüfe oder bespreche ich keine Teile und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen.\n\n---\n\n**Ein Tag in der Molkerei**\n\nFür einen Besuch in einer Molkerei gibt es erfundene Infokarten und Beispieldaten. In A und B führst du keine Versuche durch.\n\n**A · Vom Milchtank zum Joghurt**\n\nBestimmte Bakterien bilden aus Milchzucker Milchsäure. Dadurch wird die Flüssigkeit in der Milch saurer. In saurer Umgebung können sich kleine Eiweißteilchen der Milch zu einem Netz verbinden. Das Netz hält Flüssigkeit fest.\n\n1. Wie nutzt die Molkerei diese Wirkung, damit der Joghurt auf dem Löffel fest bleibt? Erkläre auch, warum der Joghurt flüssig bleiben kann, wenn zu wenig Milchsäure entsteht.\n2. Im Lager steht ein Kanister mit 80 % Milchsäure. Das Etikett trägt das Zeichen „Ätzwirkung“ und warnt vor schweren Hautverätzungen und Augenschäden. Die Klasse bleibt draußen. Auf der Karte für das Fachpersonal steht bisher nur „Schutzschürze tragen“. Welcher Schutz fehlt für Hände und Augen? Begründe die Ergänzungen mit dem Etikett. Nenne auch einen Körperbereich, den die Schürze schützt.\n3. Zurück in der Schule wertet die Klasse ein Laborprotokoll zu farblosen Proben bei Zimmertemperatur aus. Für jeden Indikator wurde eine frische Portion verwendet. Auf einem Zettel stehen die möglichen pH-Werte 4,6, 7,0, 7,9 und 9,4. Ein Wert bleibt übrig. Für die Einordnung gilt hier der Neutralwert 7,0.\n\n| Indikator | Vereinfachte Farbskala für diese Werte |\n| --- | --- |\n| Bromthymolblau | gelb unter 6,0, grün bei 7,0, blau über 7,6 |\n| Phenolphthalein | farblos unter 8,2, darüber rosa |\n\n| Probe | Bromthymolblau | Phenolphthalein |\n| --- | --- | --- |\n| K | gelb | farblos |\n| L | grün | farblos |\n| M | blau | farblos |\n\nWelcher pH-Wert von der Liste passt jeweils? Ordne jede Probe als sauer, neutral oder alkalisch ein. Begründe bei M mit beiden Farben, welcher grobe pH-Bereich bleibt und welcher Wert zu Blau passt, aber durch den zweiten Test ausscheidet.\n\n**B · Eine Notiz aus dem Betrieb**\n\nAuf einem Reinigungsmittel steht „stark alkalisch, verursacht schwere Verätzungen“. In einem Bericht steht: „Der pH-Wert liegt über dem neutralen Wert. Also kann das Mittel die Haut nicht verätzen.“ Prüfe beide Sätze anhand der Angaben. Welche Information ist für die Gefahr entscheidend?\n\n**C · Ein Test für die Getränkekarte**\n\nBleibt Sprudel nach dem Süßen im selben groben pH-Bereich? Prüfe das selbst mit frischem, klarem Mineralwasser mit viel Kohlensäure, Zucker und pH-Papier mit Farbskala aus der Schule.\n\n- Trage eine Schutzbrille.\n- Fülle zwei offene Gläser mit je 50 mL aus derselben Flasche.\n- Gib nur in das zweite Glas einen halben Teelöffel Zucker.\n- Rühre beide gleich lang und gleich kräftig mit getrennten Löffeln.\n- Prüfe sofort jede Probe mit einem frischen Streifen nach Packungsangabe.\n- Nichts kosten.\n- Gieße beides in den Ausguss, spüle nach und wirf die Streifen in den Restmüll.\n\nGib dein eigenes Rohprotokoll ab. Notiere für jedes Glas sofort Menge und Zugabe und lies die Farbe zur angegebenen Zeit ab. Schreib sie gleich auf. Halte auch die passenden Farbfelder deiner Skala fest. Gib für beide Proben den groben pH-Bereich an und beantworte die Frage so genau, wie die Farben es zulassen.\n\nGelöstes Kohlenstoffdioxid macht den Sprudel sauer. Beim Rühren kann es als Gas entweichen. Warum ist es für den Vergleich wichtig, gleich lange zu rühren? Erkläre das mit der Wirkung des Gases.\n\nBeispieldaten für die Auswertung, falls der Test nicht klappt oder Papier fehlt: Beide Streifen waren gelb. Auf dieser Packung bedeutet Gelb einen pH-Wert von etwa 5 bis 6. Ohne eigenes Rohprotokoll bleibt die Durchführung offen.\n\n---\n\nGib alles in einem Zug ab, schriftlich oder gesprochen. Bei Zeichnungen oder Fotos reichen gut lesbare Bilder im Chat. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3dfcb39e-8ece-56b5-8ba0-082c56e94f29"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3dfcb39e-8ece-56b5-8ba0-082c56e94f29",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3dfcb39e-8ece-56b5-8ba0-082c56e94f29",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3dfcb39e-8ece-56b5-8ba0-082c56e94f29",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Ein Tag in der Molkerei**\n\n**A1 Joghurt**\nDie Bakterien bilden aus Milchzucker Milchsäure, und die Milch wird dadurch saurer. In dieser sauren Umgebung verbinden sich die kleinen Eiweißteilchen zu einem Netz. Das Netz hält die Flüssigkeit fest, deshalb bleibt der Joghurt auf dem Löffel fest. Die Molkerei muss also dafür sorgen, dass genug Milchsäure entsteht.\nEntsteht zu wenig Milchsäure, wird die Milch nicht sauer genug. Dann bildet sich kein oder nur ein sehr schwaches Netz, es wird keine Flüssigkeit festgehalten, und der Joghurt bleibt flüssig.\n\n**A2 Schutz bei 80 % Milchsäure**\n- Für die Hände fehlen Schutzhandschuhe, die gegen Chemikalien beständig sind. Das Etikett warnt vor schweren Hautverätzungen.\n- Für die Augen fehlt eine dicht schließende Schutzbrille. Das Etikett warnt vor Augenschäden, und schon Spritzer können die Augen verletzen.\n- Die Schürze schützt den Oberkörper, also Rumpf und Kleidung, vor Spritzern.\n\n**A3 pH-Werte**\n- K: Bromthymolblau gelb heißt pH unter 6,0. Phenolphthalein farblos passt dazu. Das ergibt pH 4,6, also **sauer**.\n- L: Bromthymolblau grün heißt pH 7,0. Phenolphthalein farblos passt dazu. Das ergibt pH 7,0, also **neutral**.\n- M: Bromthymolblau blau heißt pH über 7,6. Phenolphthalein farblos heißt pH unter 8,2. Zusammen bleibt der Bereich von etwa 7,6 bis 8,2. Dazu passt 7,9, also **alkalisch**.\n- Der Wert 9,4 scheidet bei M aus. Er würde zwar zu Blau passen, aber bei 9,4 wäre Phenolphthalein rosa, und M war farblos. 9,4 bleibt übrig.\n\n**B Notiz aus dem Betrieb**\n- Der erste Satz „stark alkalisch, verursacht schwere Verätzungen“ ist eine Warnangabe vom Etikett.\n- Der Satz im Bericht ist nur zur Hälfte richtig. „pH über dem neutralen Wert“ stimmt, denn alkalisch heißt pH über 7. Der Schluss „also kann das Mittel die Haut nicht verätzen“ ist aber falsch. Über neutral heißt nicht harmlos, und stark alkalische Lösungen können sogar sehr gefährlich sein.\n- Entscheidend für die Gefahr ist die Angabe „stark alkalisch, verursacht schwere Verätzungen“ (Warnhinweis und Gefahrenzeichen). Dass der pH-Wert über 7 liegt, reicht dafür nicht.\n\n**C Rohprotokoll Sprudel (zu Hause mit Lebensmitteln gemacht)**\nIch habe die Schutzbrille getragen und nichts gekostet.\n\n| | Glas 1 | Glas 2 |\n| --- | --- | --- |\n| Menge | 50 mL Mineralwasser mit viel Kohlensäure, frisch aus derselben Flasche | 50 mL aus derselben Flasche |\n| Zugabe | keine | ½ Teelöffel Zucker |\n| Rühren | 20 s, eigener Löffel | 20 s, eigener Löffel |\n| Ablesung | sofort mit frischem Streifen, laut Packung nach 15 s | genauso, frischer Streifen |\n| Farbe | gelb | gelb |\n\n- Farbfelder meiner Skala: Orange ≈ pH 4, Gelb ≈ pH 5 bis 6, Grün ≈ pH 7. Beide Streifen passten zum gelben Feld.\n- Was schiefging: Im ersten Versuch habe ich Glas 2 nur etwa 10 s gerührt, weil der Zucker stark schäumte. Das war ungleich. Deshalb habe ich beide Gläser neu aus der Flasche gefüllt und beide 20 s gerührt. Notiert habe ich nur diese zweite Runde. Außerdem klebte der Streifen im Zuckerglas etwas, den habe ich kurz abgetupft und sofort abgelesen.\n- Ergebnis: Beide Proben liegen im groben Bereich pH 5 bis 6. Der Sprudel bleibt nach dem Süßen also im selben groben pH-Bereich. Kleine Unterschiede innerhalb dieses Bereichs kann ich mit den Farbfeldern nicht erkennen.\n- Entsorgung: Beides in den Ausguss, nachgespült, Streifen in den Restmüll.\n\n**Warum gleich lange rühren?**\nGelöstes Kohlenstoffdioxid macht den Sprudel sauer. Beim Rühren entweicht es als Gas. Je länger man rührt, desto weniger CO₂ bleibt gelöst, und desto weniger sauer ist die Probe. Der pH-Wert würde dann höher steigen. Würde ich ein Glas länger rühren, könnte ein Unterschied vom Rühren kommen und nicht vom Zucker. Nur wenn beide gleich lang und gleich kräftig gerührt werden, ist der Zucker der einzige Unterschied.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Ein Tag in der Molkerei“ mit **20 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Bewertung |\n| --- | --- | --- |\n| A1 Joghurt | 4/4 | Du hast das Eiweißnetz in saurer Umgebung richtig erklärt. Außerdem hast du begründet, warum bei zu wenig Milchsäure das Netz fehlt und der Joghurt flüssig bleibt. |\n| A2 Schutz | 4/4 | Du hast chemikalienbeständige Handschuhe und eine dicht schließende Schutzbrille jeweils mit dem Etikett begründet. Für die Schürze hast du den Oberkörper genannt. |\n| A3 pH-Werte | 4/4 | K ist pH 4,6 (sauer), L ist pH 7,0 (neutral) und M ist pH 7,9 (alkalisch). Bei M ergibt sich aus Blau und farblos der Bereich von etwa 7,6 bis 8,2. Den Wert 9,4 hast du richtig ausgeschlossen, weil Phenolphthalein dann rosa wäre. Der Wert 9,4 bleibt übrig. |\n| B Notiz | 4/4 | Du hast bestätigt, dass „über neutral“ stimmt. Den Schluss „also keine Verätzung“ hast du mit der Warnung vor schweren Verätzungen widerlegt. |\n| C Durchführung | 4/4 | Dein eigenes Rohprotokoll enthält Mengen, Zugaben, Farben und Skalenfelder. Gut war, dass du den ungleichen ersten Versuch offen genannt und wiederholt hast. Beide Proben liegen bei pH 5 bis 6. Auch die Begründung zum gleich langen Rühren stimmt: Entweichendes CO₂ würde den pH-Wert verändern. |\n\nAls Nächstes stehen weitere Prüfungen zur Auswahl, zum Beispiel „Alarm an der Vitrine“ oder „Alarm im Lager“. Du kannst auch einen Abschnitt wählen. Möchtest du weitermachen, oder gibt es erst noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3dfcb39e-8ece-56b5-8ba0-082c56e94f29"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3dfcb39e-8ece-56b5-8ba0-082c56e94f29",
+      "expectedStateVersion": 14,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3dfcb39e-8ece-56b5-8ba0-082c56e94f29",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 23.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, ich habe dazu keine offene Frage. Ich habe heute noch Zeit und möchte gern weiterlernen. Ich nehme die Prüfung „Alarm an der Vitrine“, die du als Erstes genannt hast.",
+   "coach": [
+    "Dein aktives Lernziel: Alarm an der Vitrine\n\nDas ist wieder eine Prüfung, die wie eine Klassenarbeit abläuft. Du bearbeitest alles allein und gibst einmal alles zusammen ab. Vorher prüfe oder bespreche ich keine Teile und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Alarm an der Vitrine**\n\nEin dünner Silberstreifen läuft über die Glasscheibe einer Vitrine. Reißt der Streifen, geht der Alarm los. Heute ist die Scheibe heil, doch irgendwo ist der Streifen einmal gerissen.\n\n**A · Brücken und Biegen**\n\nDer Streifen ist von der Alarmanlage getrennt. Seine Enden sind an ein Prüfgerät mit Batterie angeschlossen.\n\n1. Ein Stück trockenes Glas berührt beide Ränder des Risses. Es fließt weiterhin kein Strom von einem Ende des Streifens zum anderen. Mit einem Stück Silber an derselben Stelle fließt er wieder. Was ist bei beiden Brücken an den Rändern des Risses gleich? Beschreibe das mit Daltons Kugeln. Warum erklärt sein Modell den Unterschied beim Stromfluss nicht?\n2. Die silberne Brücke bleibt liegen. Vertauscht man die Pole der Prüfbatterie, kehrt sich der Strom um. Entwickle aus diesem Befund ein Modell für das feste Silber. Was ist schon vor dem Anschließen im Silber? Was bewegt sich beim Umpolen anders, was bleibt am Platz und was hält die Brücke selbst zusammen?\n3. Beim Einbau wurde der noch heile Streifen um eine Kante der Scheibe gebogen. Er leitete danach praktisch genauso gut wie vorher. Jemand schließt: „Also hat sich im Silber kein Teilchen an einen anderen Platz bewegt.“ Prüfe den Schluss mit deinem Modell. Erkläre, warum das Silber dabei zusammenhält und weiter leitet, und worin sich die Biegung von der Rissstelle ohne Brücke unterscheidet.\n\n**B · Die Wahl des Metalls**\n\nBei 20 °C beträgt die elektrische Leitfähigkeit von Silber rund 63 MS/m, die von Eisen rund 10 MS/m. Die Einheit bedeutet Millionen Siemens je Meter. Je größer der Wert, desto besser leitet der Stoff.\n\n„Silber leitet mehr als sechsmal so gut wie Eisen. Also muss ein Stück Silber schon vor dem Anschließen insgesamt negativ geladen sein“, heißt es in einem erfundenen Prüfbericht.\n\n1. Prüfe den Vergleich, indem du den Faktor aus den angegebenen Werten berechnest.\n2. Prüfe den Schluss anhand der Ladungen im Modell.\n3. Lässt sich der genaue Faktor aus diesem Modell allein vorhersagen?\n\n---\n\nGib alles in einem Zug ab, schriftlich oder gesprochen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Prüfung direkt versuchen: Alarm an der Vitrine",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "7ec2a627-5e56-5801-9ad4-1cb3b195daac",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2.4
+   }
+  }
+ ]
+}

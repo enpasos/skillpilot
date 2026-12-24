@@ -1,0 +1,1008 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "525cc9c3-2479-51d2-b62d-9b89eb89c64c",
+ "label": "from-discovery-to-medicine",
+ "title": "Vom Fund zum Medikament",
+ "taskId": "68b25ca3-f8aa-599e-ac25-55b2405c0ef5",
+ "contentSha256": "sha256:eb04b2ae15921a024d847d558bec4d9978c659ec0f78268247799730b0db7027",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order from-discovery-to-medicine: goals outside the block became active before its closing task: 1b1a7493-1708-509b-962a-ff8195e2c3b4, 69928892-ac71-553d-a35c-4f96f16b6d6e"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e352f3e1c0004a64efd9f9437575daa9c7a44a5c77a7fd83b07b5cc18817f371"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-45d0d42a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "from-discovery-to-medicine"
+  ],
+  "leftOpen": [
+   "Wirkstoffentwicklung historisch und aktuell begründet bewerten"
+  ],
+  "status": "complete",
+  "turns": 24,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-45d0d42a/manual/walk-manual-transcript-24.json",
+   "finalSha256": "sha256:240a825adeb6f17f46dc4590fc9765a4b9590b69d395626ec43dd16131987d0d",
+   "sha256": "sha256:1db41916520c838bfcecda3069d261b264587befa9a3f3c92f5b9ede308d5ac1",
+   "bytes": 91263,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3eb2a06c-d283-57aa-9eb4-088940c4801a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 2
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3eb2a06c-d283-57aa-9eb4-088940c4801a",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+    "69928892-ac71-553d-a35c-4f96f16b6d6e"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "68b25ca3-f8aa-599e-ac25-55b2405c0ef5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9b8e832269f7f40cad7305819fb273c0a7f8d8045acb38e077dfe8c408556f00",
+    "rubricRevision": "sha256:a0043acaffb25a139a5709017935171264ff4d28835a0b3fcb01e368e82907b1",
+    "fingerprint": "sha256:eeb9ddc8b7b6132d553e8c910dac11188548130225656e68637775d01ddca31d",
+    "passedAt": "2026-12-24T20:19:06.978765Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 21,
+   "taskCoverage": 1,
+   "handedInTurn": 22,
+   "evaluatedInTurn": 22,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 22,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 22,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9b8e832269f7f40cad7305819fb273c0a7f8d8045acb38e077dfe8c408556f00",
+    "rubricRevision": "sha256:a0043acaffb25a139a5709017935171264ff4d28835a0b3fcb01e368e82907b1",
+    "fingerprint": "sha256:eeb9ddc8b7b6132d553e8c910dac11188548130225656e68637775d01ddca31d",
+    "passedAt": "2026-12-24T20:19:06.978765Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+   "toTitle": "Wirkstoffentwicklung historisch und aktuell begründet bewerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 23,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 2,
+   "goalId": "3eb2a06c-d283-57aa-9eb4-088940c4801a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "68b25ca3-f8aa-599e-ac25-55b2405c0ef5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:12:59.606Z",
+   "endedAt": "2026-12-24T20:14:25.003Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:14:26.247Z",
+   "endedAt": "2026-12-24T20:19:36.368Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3eb2a06c-d283-57aa-9eb4-088940c4801a": "Wirkstoffentwicklung, Produktion und Vermarktung verknüpfen",
+  "4965395d-e0c5-5e23-a408-a11712aab409": "Gesellschaftliche Folgen der Wirkstoffentwicklung historisch und aktuell bewerten",
+  "68b25ca3-f8aa-599e-ac25-55b2405c0ef5": "Lieferpläne für die Küstenkliniken",
+  "1b1a7493-1708-509b-962a-ff8195e2c3b4": "Wirkstoffentwicklung historisch und aktuell begründet bewerten",
+  "69928892-ac71-553d-a35c-4f96f16b6d6e": "Prüfungsaufgabe: ein Salicylatprojekt durchgängig beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.9892,
+  "learnerUsd": 0.4235,
+  "totalUsd": 1.4127
+ },
+ "startedAt": "2026-12-24T20:12:59.606Z",
+ "finishedAt": "2026-12-24T20:19:36.368Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du hast gerade kein aktives Lernziel. Zwei Ziele aus „Vom Fund zum Medikament“ stehen zur Auswahl:\n\n1. **Wirkstoffentwicklung, Produktion und Vermarktung verknüpfen**\n   An einem Beispiel einer Wirkstoffgruppe erschließt du den Weg von Forschung und Entwicklung über die Laborherstellung und die großtechnische Produktion bis zur Vermarktung. Du verknüpfst Forschungsbefunde mit Entwicklungsentscheidungen. Du unterscheidest chemische Umwandlung und Aufarbeitung von maßstabsbedingten Anforderungen. Vermarktungsentscheidungen begründest du mit den Produktdaten und deren Aussagegrenzen.\n\n2. **Gesellschaftliche Folgen der Wirkstoffentwicklung historisch und aktuell bewerten**\n   An historischen und aktuellen Beispielen bewertest du, welche Folgen die Entwicklung von Medikamenten für die Gesellschaft hat. Dabei wägst du Wirksamkeit, Versorgung, Zugang, Kosten, Sicherheit und Resistenzen ab. Du beachtest die Grenzen der Belege und passt dein Urteil an, wenn sich die Annahmen zur Wirksamkeit ändern.\n\nMit welchem Ziel möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3eb2a06c-d283-57aa-9eb4-088940c4801a"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirkstoffentwicklung, Produktion und Vermarktung verknüpfen\n\nAusgangsfrage: In der Zeitung steht, ein neuer Stoff hemme im Reagenzglas das Wachstum von Bakterien. Warum dauert es trotzdem viele Jahre, bis daraus ein Antibiotikum in der Apotheke wird?\n\nEs gibt drei Etappen:\n\n- **Forschung und Studien:** Ein Stoff, der im Glas wirkt, hilft noch nicht unbedingt Erkrankten. Vielleicht baut der Körper ihn zu schnell ab. Darum folgen Zell- und Tierversuche und danach Studien mit Menschen:\n  - Phase I: Verträglichkeit, meist bei 60 bis 80 Gesunden.\n  - Phase II: Wirksamkeit und Dosis, meist bei 100 bis 500 Erkrankten.\n  - Phase III: Vergleich mit der bisherigen Behandlung, oft bei Tausenden.\n- **Herstellung:** Bei der Reaktion entstehen der Wirkstoff und ein Nebenstoff. Bei der Aufarbeitung werden sie getrennt. Bildet der Wirkstoff Kristalle, hält ein Filter sie zurück, und der gelöste Nebenstoff läuft durch. Im großen Kessel wächst das Volumen mit der dritten Potenz der Länge, die Kühlfläche nur mit der zweiten. Verdoppelst du alle Längen, hat der Inhalt das Achtfache, die Wand nur das Vierfache. Deshalb muss jedes Wandstück doppelt so viel Wärme abführen, und das Werk braucht eventuell zusätzliche Kühlrohre. Wird es zu heiß, entsteht mehr Nebenstoff.\n- **Zulassung und Vermarktung:** Die Behörde prüft Qualität sowie Nutzen und Risiko. Danach beobachtet man weiter seltene Nebenwirkungen. Der Hersteller entscheidet, wer welche Packung zu welchem Preis bekommt. Aussagen zur Wirkung brauchen passende Studien. Von der Idee bis zur ersten Zulassung vergehen laut vfa meist mehr als 13 Jahre.\n\n**Aufgabe: Ein Gel gegen Juckreiz**\n\nIn einem erfundenen Projekt vergleicht ein Team in Phase II zwei Gele gegen Juckreiz. Die Gruppen sind gleich groß und vergleichbar. Mit einem Gel ohne Wirkstoff haben am Ende 33 Personen keinen Juckreiz mehr. Mit H und mit J sind es jeweils 54. Bei J treten deutlich häufiger schmerzhafte Hautreizungen auf. Das Team kann nur einen Stoff weiter untersuchen.\n\n1. Welcher Stoff kommt weiter? Begründe und nenne eine Frage für Phase III.\n\n2. Im Labor entsteht der Stoff durch eine Reaktion. Beim Reinigen bleibt ein Teil in der abgetrennten Flüssigkeit. Von höchstens 250 g entstehen 200 g. Davon gewinnt das Labor 168 g rein zurück. Für den Vergleich rechnet das Werk seine Mengen auf denselben Maßstab um. Auch dort entstehen von möglichen 250 g jeweils 200 g. Beim Reinigen bleiben dort aber 50 g in der Flüssigkeit. Weitere Verluste gibt es nicht. Welcher Anteil der entstandenen Masse bleibt jeweils in der Flüssigkeit? Wo lohnt sich die Suche nach der Ursache des Unterschieds?\n\n3. Nach erfolgreicher Phase III und Zulassung für Erwachsene bietet der Hersteller einer Praxis 30 Tuben für 150 Euro an. Einzeln kostet eine Tube 5,50 Euro. Die Praxis braucht 30 Tuben. Welche Ersparnis pro Tube kann der Hersteller angeben? Was kann er aus den Studien mit Erwachsenen über Kinder sagen?\n\nDu kannst gern zuerst eigene Ideen schildern oder nachfragen, wenn dir etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3eb2a06c-d283-57aa-9eb4-088940c4801a",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3eb2a06c-d283-57aa-9eb4-088940c4801a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4965395d-e0c5-5e23-a408-a11712aab409"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3eb2a06c-d283-57aa-9eb4-088940c4801a",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3eb2a06c-d283-57aa-9eb4-088940c4801a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1**\n\nH kommt weiter. Beide Gele helfen gleich vielen Personen (54 gegenüber 33 mit Gel ohne Wirkstoff). Die Gruppen sind gleich groß und vergleichbar, also wirken beide Stoffe besser als das Gel ohne Wirkstoff und gleich gut. J hat aber deutlich mehr schmerzhafte Hautreizungen, also ein schlechteres Nutzen-Risiko-Verhältnis. Die Gruppengröße kenne ich nicht, daher kann ich keine Prozentwerte angeben. Das Ergebnis ist außerdem nur eine Phase-II-Aussage mit wenigen Personen.\n\nFrage für Phase III: Hilft H bei einer großen Zahl Erkrankter besser oder mindestens genauso gut wie die bisherige Standardbehandlung, und wie häufig sind dabei auch seltenere Nebenwirkungen?\n\n**Teilaufgabe 2**\n\nLabor:\n- Entstanden: 200 g, zurückgewonnen: 168 g, also Verlust 200 − 168 = 32 g.\n- Anteil in der Flüssigkeit: 32 g / 200 g = 0,16, also 16 %.\n\nWerk:\n- Verlust 50 g von 200 g, also 50 / 200 = 0,25, also 25 %.\n\nKontrolle: Die Reaktion liefert in beiden Fällen 200 von 250 g, also 80 %. Gesamtausbeute Labor: 168/250 = 67,2 %. Werk: 150/250 = 60 %.\n\nDie Reaktion selbst unterscheidet sich also nicht. Der Unterschied liegt in der Aufarbeitung. Dort lohnt sich die Suche nach der Ursache, im Werk beim Abtrennen und Reinigen, etwa bei Kristallisation, Abkühlen, Löslichkeit oder Filtration. Möglich wäre, dass im großen Kessel die Temperatur anders verläuft und dadurch mehr Stoff gelöst bleibt.\n\n**Teilaufgabe 3**\n\nAngebot: 150 € / 30 Tuben = 5,00 € pro Tube.\nEinzelpreis: 5,50 €.\nErsparnis: 5,50 € − 5,00 € = 0,50 € pro Tube. Das sind 0,50 / 5,50 ≈ 9,1 %, insgesamt 30 · 0,50 € = 15 €.\nKontrolle: 30 · 5,50 € = 165 €, und 165 € − 150 € = 15 €. Das stimmt.\n\nÜber Kinder kann der Hersteller aus den Studien mit Erwachsenen nichts Belastbares sagen, weder zu Wirksamkeit noch zu Dosis oder Sicherheit. Kinderhaut und Stoffwechsel unterscheiden sich von denen Erwachsener. Dafür braucht es eigene Studien mit Kindern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Abgabe ist stark, und nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n- **Teilaufgabe 1:** Du hast H sauber begründet. Beide Gele wirken gleich gut, J hat deutlich mehr Hautreizungen. Du hast auch bemerkt, dass ohne Gruppengröße keine Prozentwerte möglich sind und dass eine Phase-II-Studie nur begrenzt aussagt. Deine Phase-III-Frage verbindet Wirksamkeit im Vergleich zur Standardbehandlung mit seltenen Nebenwirkungen.\n- **Teilaufgabe 2:** 16 % im Labor und 25 % im Werk, jeweils bezogen auf die entstandene Masse, sind richtig. Du hast erkannt, dass die Reaktion in beiden Fällen gleich viel liefert (200 g von 250 g). Die Ursache suchst du darum zu Recht in der Aufarbeitung im Werk. Dass sich die Temperatur im großen Kessel anders verhalten kann, passt zur Maßstabsvergrößerung.\n- **Teilaufgabe 3:** 5,00 € pro Tube und 0,50 € Ersparnis, also 15 € insgesamt, stimmen. Du hast korrekt begrenzt, dass Studien mit Erwachsenen nichts Belastbares über Kinder aussagen.\n\nAls Nächstes stehen zwei Ziele zur Auswahl:\n\n- **Prüfungsaufgabe: ein Salicylatprojekt durchgängig beurteilen**, eine Prüfung, die den ganzen Weg von der Forschung bis zur Vermarktung abdeckt.\n- **Gesellschaftliche Folgen der Wirkstoffentwicklung historisch und aktuell bewerten**, ein Lernziel zum Abwägen von Wirksamkeit, Zugang, Kosten, Sicherheit und Resistenzen.\n\nMöchtest du weitermachen, oder bleibst du noch bei Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3eb2a06c-d283-57aa-9eb4-088940c4801a",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3eb2a06c-d283-57aa-9eb4-088940c4801a",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "69928892-ac71-553d-a35c-4f96f16b6d6e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann geht es weiter. Zuerst musst du noch wählen, welches der beiden Ziele es sein soll:\n\n1. **Gesellschaftliche Folgen der Wirkstoffentwicklung historisch und aktuell bewerten**, ein Lernziel mit Erklärung und Aufgaben. Das würde ich empfehlen.\n2. **Prüfungsaufgabe: ein Salicylatprojekt durchgängig beurteilen**, eine Prüfung wie eine Klausur. Du bearbeitest sie allein und gibst sie einmal ab. Vorher gibt es keine Hinweise.\n\nWelches möchtest du, 1 oder 2?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesellschaftliche Folgen der Wirkstoffentwicklung historisch und aktuell bewerten\n\n„Halb so viele schwere Verläufe!“ Die Schlagzeile klingt nach großem Fortschritt. Wie vielen Menschen hilft das neue Mittel wirklich? Dazu vier Bausteine:\n\n- **Relativ und absolut:** In einer erfundenen Studie mit vergleichbaren Gruppen erkranken mit dem alten Mittel 2 von 100 schwer, mit dem neuen 1 von 100. Der Anteil sinkt von 2 % auf 1 %, also um einen Prozentpunkt. Relativ ist das die Hälfte, die Schlagzeile stimmt also. Es ist aber nur ein schwerer Fall weniger je 100 Menschen. Wer meint, jeder Zweite habe profitiert, verwechselt die beiden Vergleiche.\n- **Sicherheit:** Contergan kam 1957 in der Bundesrepublik auf den Markt. Der Wirkstoff Thalidomid schädigte Tausende ungeborene Kinder. Die Wirkung auf den Schlaf reichte also nicht für ein Urteil. Die 1976 beschlossenen strengeren Regeln traten 1978 in Kraft. Seitdem müssen Hersteller Qualität, Wirksamkeit und Unbedenklichkeit belegen.\n- **Resistenz:** Bakterien sind resistent, wenn sie trotz einer normalerweise wirksamen Menge des Antibiotikums weiterwachsen. Das Mittel kann dann bei immer mehr Erkrankten versagen. Ein Reserveantibiotikum hält man deshalb für besondere Fälle bereit. Das kann wichtig sein, auch wenn der Hersteller damit wenig einnimmt.\n- **Abwägen:** Ein Kliniknetz kann ein Mittel für 300 Erkrankte bereitstellen, und es hilft voraussichtlich bei 80 %. Das sind 300 · 0,80 = 240 Erfolge. Ein anderer Plan brächte für dasselbe Geld 180. Bei vergleichbarer Sicherheit wählt man den ersten. Sinkt die Wirksamkeit durch Resistenz auf 50 %, bleiben 150 Erfolge, und der andere Plan gewinnt. Der Maßstab blieb gleich, nur die Daten haben sich geändert. Zusätzlich fragt man, ob auch Menschen weit weg von der Klinik Zugang haben.\n\n**Aufgabe: Was hat sich im Tal geändert?**\n\n1. Im erfundenen Bericht eines Tals steht, dass früher nur das Krankenhaus ein Mittel gegen eine Pilzkrankheit vorrätig hatte. Von 200 Erkrankten erreichten nur 50 das Krankenhaus und erhielten dort das Mittel. Bei 30 von ihnen klangen die Beschwerden ab. Über die übrigen Menschen im Tal fehlt ein Bericht. Beurteile den damaligen Nutzen. Welcher Anteil hatte Zugang, und bei welchem Anteil davon klangen die Beschwerden ab? Welcher Vergleich fehlt?\n\n2. Heute bieten zwei Dienste die Versorgung zum selben Preis an. Jeder liefert ein anderes Mittel. Beide gelten nach den bisherigen Studien als ähnlich sicher. Zu seltenen Schäden fehlen verlässliche Daten. Der erste Dienst erreicht 300 Erkrankte. Bei 16 % von ihnen bleiben die Beschwerden bestehen. Der zweite erreicht 350, bei 32 % bleiben sie bestehen. Bei gleichem Preis und vergleichbarer Sicherheit entscheidet die Zahl der erwarteten Erfolge. Welchen Dienst wählst du nach dieser Regel? Begründe deine Wahl mit den berechneten Erfolgszahlen, dem Zugang, dem Preis und den Sicherheitsdaten.\n\n3. Neue Daten zeigen, dass der Pilz häufiger gegen das erste Mittel resistent ist. Nun bleiben beim ersten Dienst bei 28 % die Beschwerden bestehen. Alles andere bleibt gleich. Rechne erneut und überprüfe dein Urteil.\n\nWenn du magst, schreibst du zuerst eigene Gedanken auf, oder du fragst nach, wo es hakt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "69928892-ac71-553d-a35c-4f96f16b6d6e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die Mitarbeit heute. Dein Fortschritt zu „Wirkstoffentwicklung, Produktion und Vermarktung verknüpfen“ ist gespeichert. Wenn du wiederkommst, machst du mit dem Ziel „Gesellschaftliche Folgen der Wirkstoffentwicklung“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Der Lernplan ist nicht eingerichtet. Das richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDein aktives Lernziel: Gesellschaftliche Folgen der Wirkstoffentwicklung historisch und aktuell bewerten\n\nKurz zum Kern: Bei so einem Urteil gehören mehrere Dinge zusammen. Du prüfst, wie vielen Menschen ein Mittel tatsächlich hilft, nicht nur, wie groß der relative Rückgang ist. Dann wägst du Zugang, Kosten, Sicherheit und Resistenzen ab. Ändern sich die Annahmen zur Wirksamkeit, passt du dein Urteil an.\n\nFalls du an diesem Ziel schon früher gearbeitet hast, sag mir kurz, was du davon schon gelöst hast. Ich sehe frühere Arbeit nicht. Hier ist die Aufgabe **„Was hat sich im Tal geändert?“**:\n\n1. Im erfundenen Bericht eines Tals steht, dass früher nur das Krankenhaus ein Mittel gegen eine Pilzkrankheit vorrätig hatte. Von 200 Erkrankten erreichten nur 50 das Krankenhaus und erhielten dort das Mittel. Bei 30 von ihnen klangen die Beschwerden ab. Über die übrigen Menschen im Tal fehlt ein Bericht. Beurteile den damaligen Nutzen. Welcher Anteil hatte Zugang und bei welchem Anteil davon klangen die Beschwerden ab? Welcher Vergleich fehlt?\n\n2. Heute bieten zwei Dienste die Versorgung zum selben Preis an. Jeder liefert ein anderes Mittel. Beide Mittel gelten nach den bisherigen Studien als ähnlich sicher. Zu seltenen Schäden fehlen verlässliche Daten. Der erste Dienst erreicht 300 Erkrankte. Bei 16 % von ihnen bleiben die Beschwerden bestehen. Der zweite erreicht 350, bei 32 % bleiben sie bestehen. Bei gleichem Preis und vergleichbarer Sicherheit entscheidet die Zahl der erwarteten Erfolge. Welchen Dienst wählst du nach dieser Regel? Begründe deine Wahl mit den berechneten Erfolgszahlen, dem Zugang, dem Preis und den Sicherheitsdaten.\n\n3. Neue Daten zeigen, dass der Pilz häufiger gegen das erste Mittel resistent ist. Nun bleiben beim ersten Dienst bei 28 % die Beschwerden bestehen. Alles andere bleibt gleich. Rechne erneut und überprüfe dein Urteil.\n\nSchreib mir deine Überlegungen zu allen drei Teilen. Wenn du bei einem Teil nicht weiterkommst, erkläre ich dir gern das Vorgehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "69928892-ac71-553d-a35c-4f96f16b6d6e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Damaliger Nutzen**\n\nZugang hatten 50 von 200, also 50/200 = 25 %. Bei 30 von diesen 50 klangen die Beschwerden ab: 30/50 = 60 %. Bezogen auf alle 200 Erkrankten sind das 30/200 = 15 %.\nEs fehlt der Vergleich: Wie viele Menschen ohne das Mittel wurden von selbst besser? Wir brauchen eine Vergleichsgruppe ohne Mittel (oder die Zahlen der übrigen 150). Ohne sie wissen wir nicht, ob die 60 % am Mittel liegen.\n\n**Teil 2: Heutige Wahl**\n\nDienst 1: 300 Erkrankte, 16 % bleiben krank, also 84 % Erfolg. 0,84 · 300 = 252 Erfolge.\nDienst 2: 350 Erkrankte, 32 % bleiben krank, also 68 % Erfolg. 0,68 · 350 = 238 Erfolge.\nProbe: 300 · 0,16 = 48, 300 − 48 = 252. 350 · 0,32 = 112, 350 − 112 = 238. Passt.\n\nIch wähle Dienst 1: Er hat bei gleichem Preis und ähnlicher Sicherheit 14 Erfolge mehr (252 gegenüber 238), obwohl er weniger Menschen erreicht. Der Zugang ist bei Dienst 2 größer (350 gegenüber 300), aber das gleicht den schlechteren Anteil nicht aus. Einschränkung: Zu seltenen Schäden fehlen Daten, die Sicherheit ist also nur vorläufig als gleich angenommen.\n\n**Teil 3: Resistenz**\n\nDienst 1 neu: 28 % bleiben krank, also 72 % Erfolg. 0,72 · 300 = 216 Erfolge.\nProbe: 300 · 0,28 = 84, 300 − 84 = 216.\nDienst 2 bleibt bei 238 Erfolgen.\nVergleich: 216 < 238, also hat jetzt Dienst 2 mehr Erfolge (22 mehr).\n\nMein Urteil ändert sich: Nach der Regel wähle ich jetzt Dienst 2, weil Preis und Sicherheit gleich geblieben sind und nur die erwarteten Erfolge entscheiden. Das zeigt auch, dass das Urteil von den Annahmen zur Wirksamkeit abhängt und bei neuen Daten (hier Resistenz) angepasst werden muss. Außerdem sollte man beobachten, ob auch gegen das zweite Mittel Resistenzen auftreten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel ist gespeichert. Nach meiner Einschätzung hast du es gemeistert.\n\nDas hast du gezeigt:\n- **Teil 1:** Du hast sauber zwischen den Bezugsgruppen unterschieden. 25 % hatten Zugang, bei 60 % davon klangen die Beschwerden ab, und bezogen auf alle 200 sind es 15 %. Dass die Vergleichsgruppe ohne Mittel fehlt, hast du richtig als Grenze des Belegs benannt.\n- **Teil 2:** Du hast die erwarteten Erfolge aus den Misserfolgen berechnet (252 gegen 238) und mit einer Probe geprüft. Deine Wahl hast du mit Zugang, Preis und Sicherheit abgewogen und dabei vermerkt, dass zu seltenen Schäden Daten fehlen.\n- **Teil 3:** Du hast neu gerechnet (216 gegen 238) und dein Urteil begründet auf Dienst 2 geändert. Dabei hast du den Maßstab gleich gelassen und nur die Annahme zur Wirksamkeit angepasst.\n\nAls Nächstes steht eine Prüfungsaufgabe an, zum Beispiel „Wirkstoffentwicklung historisch und aktuell begründet bewerten“. Ist das für dich in Ordnung, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4965395d-e0c5-5e23-a408-a11712aab409",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "69928892-ac71-553d-a35c-4f96f16b6d6e"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirkstoffentwicklung historisch und aktuell begründet bewerten\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keinen Teil prüfen und keine Hinweise geben. Du kannst höchstens **12 BE** erreichen.\n\n---\n\n## Wirkstoffentwicklung historisch und aktuell begründet bewerten\n\nBearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Insgesamt 12 BE. Bestanden bei 12/12 BE: Alle dargestellten wesentlichen Aspekte müssen gezeigt werden. Für die fachliche Leistung je Aufgabe gibt es 4 BE nur bei vollständiger stimmiger Bearbeitung (0–3 BE bei Lücken), für die begründete Geltungsgrenze 2 BE (0–1 BE bei Lücken). Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n### Vollständige gebundene Materialkarte\n\n**Historische Sachkarte:** Der Nobelpreis für Medizin 1945 würdigte Fleming, Chain und Florey für Penicillin und heilende Wirkung bei verschiedenen Infektionskrankheiten. Antibakterieller Befund, Entwicklung von Wirksamkeits-/Sicherheitsnachweisen, Aufarbeitung und skalierbare Herstellung sind verschiedene Leistungen. Breitere Verfügbarkeit veränderte Behandlungsmöglichkeiten; Resistenz und ungleicher Zugang begrenzen Nutzen. Keine Behandlungsempfehlung.\n\n**Fiktive heutige Förderoptionen** mit ausdrücklich gleicher erwarteter Wirksamkeit im Modell:\n- **A** erweitert Zugang zu geprüftem Wirkstoff, Kostenindex 3, erreicht 80/100 Modellbedürftige, Resistenzüberwachung enthalten.\n- **B** entwickelt einen neuen antimikrobiellen Wirkstoff und plant dessen Vermarktung, Index 5, erreicht 50/100, Überwachung nicht finanziert.\n\nFür beide ist Sicherheit in definierter Zielgruppe angenommen. Umwelt- und Langzeitdaten fehlen. Keine echten klinischen Studien.\n\n### Aufgabe 1 (6 BE)\nBewerte gesellschaftliche Bedeutung historisch UND aktuell anhand Nutzen, Zugang, Kosten, Sicherheit, Resistenz und Evidenzgrenzen. Unterscheide Befund, Entwicklung, großtechnische Verfügbarkeit und Werbeversprechen. Begründe eine bedingte Förderwahl; Zahlen sind keine medizinische Freigabe.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Aufgabe 2 (6 BE)\nNeue Resistenzdaten machen alten Wirkstoff für einen Teil unwirksam; belastbare Vergleichsdaten für B fehlen. Übertrage die Entscheidung.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nGib bitte beide Aufgaben zusammen als eine Abgabe ab, schriftlich oder gesprochen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "69928892-ac71-553d-a35c-4f96f16b6d6e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: Lieferpläne für die Küstenkliniken\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keinen Teil prüfen und keine Hinweise geben. Du kannst höchstens **20 BE** erreichen.\n\n---\n\n## Lieferpläne für die Küstenkliniken\n\nEin Klinikverbund an der Küste braucht Antibiotika gegen eine bakterielle Lungenkrankheit. Ein Hersteller entwickelt dazu die chemisch verwandten Stoffe P und Q. Außer dem historischen Bericht in B sind alle Fälle und Daten erfunden.\n\n### A · Vom Versuch zum Angebot\n\nIm Reagenzglas hemmt Q das Wachstum der Bakterien stärker als P. Später zählt das Team in Phase II, bei wie vielen Erkrankten das Fieber bis zum vereinbarten Tag verschwunden ist. Die drei vergleichbaren Gruppen umfassen je 120 Personen. Mit dem bisherigen Mittel sind es 81, mit P sind es 96. Der Wert für Q fehlt im Bericht.\n\nFür die nächste Studie verlangt das Team mindestens 12 fieberfreie Personen mehr als mit dem bisherigen Mittel. Alle anderen Anforderungen sind bei beiden Stoffen erfüllt. Jeder Stoff, der alle Anforderungen erfüllt, kommt weiter. Das schafft nur P. Welcher Wert wäre für Q höchstens möglich? Erkläre die Entscheidung trotz des Laborbefunds. Nenne eine offene Frage für die nächste Studie.\n\nBei der Reaktion im Labor entstehen P und ein gut löslicher Nebenstoff. Beim Abkühlen bildet P feste Kristalle. Die Flüssigkeit dazwischen enthält den Nebenstoff. Ein Filter hält die Kristalle zurück. Das Labor spült die restliche Flüssigkeit mit dem gelösten Nebenstoff aus den Zwischenräumen. Dabei entsteht kein neuer Stoff.\n\nIm Werk ist das Verhältnis von P zu Nebenstoff unmittelbar nach der Reaktion dasselbe wie im Labor. Auf dem großen Filter liegen die Kristalle viel höher übereinander. Nach dem Waschen enthalten gleich schwere trockene Proben vom Rand 4 mg Nebenstoff, aus der Mitte 19 mg. Erlaubt sind höchstens 8 mg je Probe.\n\nWo würdest du im Werk zuerst nach dem Fehler suchen? Unterscheide dazu chemische Umwandlung und Aufarbeitung. Begründe deinen Verdacht mit dem Vergleich von Labor und Werk und den Werten am Rand und in der Mitte. Schlage eine Prüfung deiner Vermutung vor.\n\nJahre später erfüllt die Produktion alle Vorgaben. P ist nach weiteren Studien für Erwachsene mit dieser Krankheit zugelassen. Der Hersteller möchte einer kleinen Inselklinik eine Packungsgröße anbieten. Die Klinik braucht jede Woche genau neun einzeln versiegelte Einheiten. Nach dem Öffnen des Umkartons darf sie die übrigen Einheiten laut Produktdaten nur bis zum Ende derselben Woche aufbewahren. Sie kann keine Einheiten weitergeben. Ein Karton mit neun Einheiten kostet 63 Euro, einer mit 15 Einheiten 90 Euro. Der Inhalt pro Einheit ist gleich.\n\nWelches Angebot spart der Klinik Geld? Begründe mit beiden Stückpreisen und den Kosten für den tatsächlichen Wochenbedarf. Formuliere eine belegbare Aussage für das Angebot und grenze sie von einer Aussage über die medizinische Wirkung ab.\n\n### B · Ein Blick zurück\n\nIn einer 1948 veröffentlichten britischen Studie erhielten Menschen mit schwerer Lungentuberkulose nach dem Zufallsprinzip Bettruhe allein oder zusätzlich das Antibiotikum Streptomycin. Tuberkulose ist eine bakterielle Krankheit. Innerhalb von sechs Monaten starben in der Gruppe mit dem Antibiotikum rund 7 %, in der Vergleichsgruppe rund 27 %. Der Vorrat war knapp. Bei einem Teil der Behandelten fanden sich im Verlauf resistente Erreger. Quelle ist der Bericht des Medical Research Council zur Lungentuberkulose von 1948.\n\n„Mit Streptomycin überlebte in der Studie ein größerer Anteil der Erkrankten. Damit war die Tuberkulose damals für die Bevölkerung dauerhaft besiegt“, schreibt ein Schüler. Prüfe sein Urteil über den damaligen Fortschritt anhand von Sterblichkeit, Versorgung und Resistenz. Gib den Unterschied zwischen den Anteilen der Verstorbenen in Prozentpunkten an. Erkläre, worauf sich die beiden Anteile beziehen und worauf sich ein relativer Rückgang der Sterblichkeit beziehen würde.\n\n### C · Die nächste Lieferung\n\nHeute kann der Verbund für eine Saison genau einen von zwei Plänen bezahlen. Beide bleiben im verfügbaren Rahmen von 36 000 Euro. Die Festpreise schließen die Lieferung ein. Das Schiff läuft Häfen am Festland und auf kleinen Inseln an. Die Zentren auf dem Festland erreichen nur Menschen, die selbst dorthin kommen. Die Angaben gelten für Erwachsene. Die Erfolgsanteile stammen aus vergleichbaren Studien. Als Erfolg zählt, dass die Beschwerden bis zum vereinbarten Tag abklingen.\n\n| Plan | Erreichte Personen | Anteil mit Erfolg | Gesamtkosten |\n| --- | --- | --- | --- |\n| Schiff mit P, Inseln | 140 | 65 % | zusammen mit dem Festland 35 000 Euro |\n| Schiff mit P, Festland | 64 | 75 % | im Preis enthalten |\n| Zentren mit einem anderen zugelassenen Mittel | 160 | 85 % | 32 000 Euro |\n\nSchwere Nebenwirkungen waren in beiden Studien ähnlich selten. Über Spätfolgen fehlen Daten. Bei vergleichbarer Sicherheit soll die erwartete Zahl der Erfolge unter den erreichten Personen den Ausschlag geben.\n\nBerechne für beide Pläne die erwartete Zahl der Erfolge. Für welchen Plan entscheidest du dich nach der Regel? Wäge dabei Zugang, Kosten und die Grenzen der Sicherheitsdaten ab. Auf den Inseln zeigen neue Untersuchungen dann mehr gegen P resistente Erreger. Dort sinkt der erwartete Erfolgsanteil für P auf 40 %. Alles andere bleibt gleich. Rechne erneut und überprüfe dein Urteil nach derselben Regel. Wäge einen Nachteil des jetzt gewählten Plans gegen seinen Vorsprung bei den erwarteten Erfolgen ab.\n\n---\n\nGib bitte alle Teile (A, B und C) zusammen als eine Abgabe ab, schriftlich oder gesprochen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "68b25ca3-f8aa-599e-ac25-55b2405c0ef5",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68b25ca3-f8aa-599e-ac25-55b2405c0ef5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b1a7493-1708-509b-962a-ff8195e2c3b4"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68b25ca3-f8aa-599e-ac25-55b2405c0ef5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Vom Versuch zum Angebot**\n\n*Phase II und Q*\n- Die Vorgabe lautet mindestens 81 + 12 = 93 fieberfreie Personen. P hat 96 (+15) und erfüllt das. Bisheriges Mittel: 81/120 = 67,5 %. P: 96/120 = 80 %.\n- Nur P kommt weiter, also muss Q unter 93 liegen. Der höchste mögliche Wert für Q ist **92 von 120** (≈ 76,7 %). Das sind 11 mehr als beim bisherigen Mittel, also eins zu wenig.\n- Warum trotz Laborbefund: Dass Q im Reagenzglas stärker hemmt, ist ein Laborbefund. Er zeigt nicht, dass Q beim Menschen mehr Fieberfreie bringt, denn Aufnahme, Verteilung und Verträglichkeit sind im Reagenzglas nicht abgebildet. Die vereinbarte Anforderung der Phase II ist das Kriterium, und es gilt für alle Stoffe gleich. Der Laborbefund kann einen Schritt begründen, ersetzt aber nicht den Vergleich mit Menschen.\n- Offene Frage für die nächste Studie: Wie sicher ist P auf längere Sicht, also bei Spätfolgen und seltenen Schäden? Dazu kommen Dosis und Wirkung in größeren Gruppen. Auch ein Fehler bei P zur Prüfung, ob der Vorsprung von 15 sich in einer größeren Studie wiederholt, wäre offen.\n\n*Aufarbeitung im Werk*\n- Das Verhältnis von P zu Nebenstoff nach der Reaktion ist im Werk wie im Labor. Die chemische Umwandlung ist daher nicht der erste Verdacht. Ich suche zuerst bei der **Aufarbeitung**, genauer beim Waschen auf dem Filter.\n- Am Rand sind es 4 mg (erlaubt bis 8 mg), in der Mitte 19 mg (mehr als das 2-Fache des Grenzwerts, ≈ 4,75-mal so viel wie am Rand). Verdacht: Die Kristallschicht liegt viel höher, und die Waschflüssigkeit durchströmt sie nicht gleichmäßig. In der Mitte bleibt Flüssigkeit mit gelöstem Nebenstoff in den Zwischenräumen.\n- Bei der Aufarbeitung wird nichts Neues erzeugt, es wird nur getrennt. Der Fehler ist deshalb ein Trennproblem und kein Reaktionsproblem.\n- Prüfung: Proben in mehreren Höhen und an mehreren Stellen des Filterkuchens nehmen und den Nebenstoff messen. Außerdem einen Lauf mit mehr oder gleichmäßiger verteilter Waschflüssigkeit oder dünnerer Schicht machen und prüfen, ob die Mitte unter 8 mg fällt.\n\n*Angebot für die Inselklinik*\n- Stückpreis: 9er-Karton 63/9 = 7 € je Einheit. 15er-Karton 90/15 = 6 € je Einheit. Der 15er ist pro Einheit billiger.\n- Tatsächlicher Wochenbedarf: 9 Einheiten. Der Rest eines geöffneten Kartons verfällt am Wochenende, und die Klinik kann nichts weitergeben. Der 15er-Karton kostet also 90 € pro Woche für 9 genutzte Einheiten (10 € je genutzter Einheit). Der 9er-Karton kostet 63 €.\n- Das **9er-Angebot spart 27 € pro Woche** (30 %). Probe: 90 − 63 = 27, 27/90 = 0,3.\n- Belegbare Aussage: „Für einen Bedarf von genau 9 Einheiten pro Woche ist der 9er-Karton um 27 € pro Woche günstiger.“ Das ist eine Aussage über Preis und Menge. Über die medizinische Wirkung sagt sie nichts. Diese stützt sich auf Studien und Zulassung (für Erwachsene mit dieser Krankheit), nicht auf die Packungsgröße.\n\n**Teil B: Ein Blick zurück**\n\n- Unterschied: 27 % − 7 % = **20 Prozentpunkte**.\n- Bezug der Anteile: 7 % bezieht sich auf alle Personen der Streptomycin-Gruppe, 27 % auf alle Personen der Vergleichsgruppe mit Bettruhe allein. Es sind zwei Anteile an verschiedenen Gruppen.\n- Der relative Rückgang bezieht sich auf die Sterblichkeit der Vergleichsgruppe: 20/27 ≈ 74 %. Er ist größer als der absolute Unterschied von 20 Punkten. Man sollte beide nennen.\n- Urteil über den Schüler: Der erste Teil stimmt. In der Studie überlebte ein größerer Anteil (etwa 93 % gegen 73 %). Das Zufallsprinzip macht den Vergleich belastbar.\n- „Dauerhaft besiegt“ ist aber nicht gedeckt. Die Studie betrachtet sechs Monate und nur Menschen mit schwerer Lungentuberkulose. Der Vorrat war knapp, also hatten nicht alle Zugang. Bei einem Teil traten resistente Erreger auf, was den Nutzen begrenzt. Es war ein großer Fortschritt, aber nicht „die Bevölkerung dauerhaft“ geschützt.\n\n**Teil C: Die nächste Lieferung**\n\n*Erwartete Erfolge*\n- Schiff mit P: Inseln 140 · 0,65 = 91, Festland 64 · 0,75 = 48, zusammen **139**. Kosten 35 000 €. Erreicht werden 204 Personen.\n- Zentren: 160 · 0,85 = **136**. Kosten 32 000 €. Erreicht werden 160 Personen.\n- Probe: 140 · 0,65 = 84 + 7 = 91. 160 · 0,85 = 136.\n- Nach der Regel wähle ich das **Schiff** (139 > 136). Der Vorsprung ist nur 3 Erfolge. Das Schiff erreicht 44 Personen mehr, die Inselbewohner eingeschlossen. Es kostet 3 000 € mehr (≈ 252 € gegen ≈ 235 € je erwartetem Erfolg), bleibt aber unter 36 000 €. Zu Spätfolgen fehlen bei beiden Daten, und alles gilt nur für Erwachsene. Die Sicherheit wird daher nur vorläufig als gleich angenommen.\n\n*Neue Resistenzdaten (Inseln 40 %)*\n- Schiff: 140 · 0,40 = 56, dazu 48 Festland, zusammen **104**. Zentren bleiben bei 136.\n- Probe: 104 < 136, Differenz 32.\n- Nach derselben Regel wähle ich jetzt die **Zentren**. Das Urteil ändert sich, weil sich die Annahme zur Wirksamkeit geändert hat. Der Maßstab bleibt gleich.\n- Abwägung: Der Vorsprung der Zentren sind 32 erwartete Erfolge und 3 000 € weniger Kosten. Der Nachteil ist der Zugang. Die Zentren erreichen nur Menschen, die selbst kommen, also 160 statt 204. Die Inselbewohner, die den Weg nicht schaffen, bekommen nichts. Ich bleibe nach der Regel bei den Zentren, würde aber den fehlenden Zugang der Inseln offen benennen. Zudem würde ich prüfen, ob der Restbetrag von 4 000 € für Anreise oder Hilfe für die Inseln genutzt werden kann.\n- Grenzen: Die 40 % sind eine Schätzung aus neuen Untersuchungen. Erfolgsanteile aus Studien gelten nicht automatisch für diese Orte. Spätfolgen fehlen, und es gibt keine Daten für Kinder. Resistenz kann auch beim anderen Mittel auftreten, deshalb sollte man sie überwachen und neu rechnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das hast du sehr gut gemacht: **20 von 20 BE**. Zum Bestehen reichten 17 BE. Nach meiner Einschätzung ist das Lernziel „Lieferpläne für die Küstenkliniken“ gemeistert und gespeichert.\n\n**A1, Rückwärtsfrage (4/4):** Die Grenze von 93 fieberfreien Personen und der Höchstwert von 92 für Q stimmen. Du hast den Laborbefund richtig als Hinweis und nicht als Beweis für die Wirkung beim Menschen eingeordnet. Die offene Frage zu Spätfolgen und zur Wiederholbarkeit ist passend. Der Satz „Fehler bei P zur Prüfung“ war nur etwas unklar formuliert.\n\n**A2, Aufarbeitung im Werk (4/4):** Du hast die Umwandlung zu Recht nicht als ersten Verdacht genommen, weil das Verhältnis von P zu Nebenstoff gleich ist. Stattdessen hast du das Waschen der hohen Kristallschicht verdächtigt und das mit 4 mg gegen 19 mg begründet. Deine Prüfung mit Proben aus mehreren Höhen und einer dünneren Schicht entspricht der Musterlösung.\n\n**A3, Angebot (4/4):** Beide Stückpreise (7 € und 6 €) stimmen. Du hast mit dem tatsächlichen Wochenbedarf gerechnet und kommst auf 27 € Ersparnis pro Woche mit dem 9er-Karton. Deine Aussage ist klar auf Kosten begrenzt und sagt nichts über die Wirkung.\n\n**B, Rückblick (4/4):** Die 20 Prozentpunkte stimmen. Du hast die Bezugsgrößen sauber getrennt: Die Anteile beziehen sich auf die jeweilige Gruppe, der relative Rückgang auf die Vergleichsgruppe (etwa 74 %). Das Urteil „dauerhaft besiegt“ hast du mit dem kurzen Zeitraum, dem knappen Vorrat und der Resistenz begründet widerlegt.\n\n**C, Lieferung (4/4):** Du hast 139 gegen 136 und danach 104 gegen 136 berechnet, mit Probe. Nach derselben Regel hast du das Urteil von Schiff auf Zentren gewechselt. Den fehlenden Zugang auf den Inseln hast du gegen den Vorsprung bei den Erfolgen abgewogen und die Grenzen der Sicherheitsdaten genannt.\n\nAls Nächstes steht die Prüfung „Wirkstoffentwicklung historisch und aktuell begründet bewerten“ an. Dort hast du im ersten Versuch 11 von 12 BE erreicht. Möchtest du jetzt dort einen neuen Versuch machen, oder reicht es für heute?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "68b25ca3-f8aa-599e-ac25-55b2405c0ef5"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "68b25ca3-f8aa-599e-ac25-55b2405c0ef5",
+      "expectedStateVersion": 17,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "68b25ca3-f8aa-599e-ac25-55b2405c0ef5",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1b1a7493-1708-509b-962a-ff8195e2c3b4"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 36.9
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung. Eine Frage habe ich noch: Beim Teil A1 war mein Satz „Fehler bei P zur Prüfung“ unklar. Gemeint war, dass offen ist, ob der Vorsprung von 15 Personen in einer größeren Studie zufällig sein könnte. Ist das so verständlich formuliert, oder würdest du es anders ausdrücken?\n\nDanach möchte ich gern weiterlernen und gleich den neuen Versuch der Prüfung „Wirkstoffentwicklung historisch und aktuell begründet bewerten“ machen.",
+   "coach": [
+    "Zuerst zu deiner Frage: Deine gemeinte Aussage ist fachlich richtig und gut. „Offen ist, ob der Vorsprung von 15 Personen in einer größeren Studie zufällig sein könnte“ trifft genau das, was die Musterlösung verlangt. Sie fragt, ob der Vorteil von P zuverlässig auftritt. Dein ursprünglicher Satz „Fehler bei P zur Prüfung“ war dafür zu knapp. Ich würde es so formulieren:\n\n„Offen ist, ob der Vorsprung von P (96 gegen 81 Fieberfreie, also 15 mehr) in einer größeren Studie mit mehr Personen wieder auftritt oder durch Zufall entstanden sein kann.“\n\nMit „Zufall“ und „größere Studie“ ist das verständlich. Dein Satz hat außerdem die Bezugsgröße (15 von je 120 Personen) schon mitgeliefert. Das ist ein gutes Merkmal einer präzisen Aussage.\n\nJetzt geht es mit dem neuen Versuch weiter. Dein aktives Lernziel: Wirkstoffentwicklung historisch und aktuell begründet bewerten\n\nDas ist wieder eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keinen Teil prüfen und keine Hinweise geben. Du kannst höchstens **12 BE** erreichen.\n\n---\n\n## Wirkstoffentwicklung historisch und aktuell begründet bewerten\n\nBearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Insgesamt 12 BE. Bestanden bei 12/12 BE: Alle dargestellten wesentlichen Aspekte müssen gezeigt werden. Für die fachliche Leistung je Aufgabe gibt es 4 BE nur bei vollständiger stimmiger Bearbeitung (0–3 BE bei Lücken), für die begründete Geltungsgrenze 2 BE (0–1 BE bei Lücken). Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n### Vollständige gebundene Materialkarte\n\n**Historische Sachkarte:** Der Nobelpreis für Medizin 1945 würdigte Fleming, Chain und Florey für Penicillin und heilende Wirkung bei verschiedenen Infektionskrankheiten. Antibakterieller Befund, Entwicklung von Wirksamkeits-/Sicherheitsnachweisen, Aufarbeitung und skalierbare Herstellung sind verschiedene Leistungen. Breitere Verfügbarkeit veränderte Behandlungsmöglichkeiten; Resistenz und ungleicher Zugang begrenzen Nutzen. Keine Behandlungsempfehlung.\n\n**Fiktive heutige Förderoptionen** mit ausdrücklich gleicher erwarteter Wirksamkeit im Modell:\n- **A** erweitert Zugang zu geprüftem Wirkstoff, Kostenindex 3, erreicht 80/100 Modellbedürftige, Resistenzüberwachung enthalten.\n- **B** entwickelt einen neuen antimikrobiellen Wirkstoff und plant dessen Vermarktung, Index 5, erreicht 50/100, Überwachung nicht finanziert.\n\nFür beide ist Sicherheit in definierter Zielgruppe angenommen. Umwelt- und Langzeitdaten fehlen. Keine echten klinischen Studien.\n\n### Aufgabe 1 (6 BE)\nBewerte gesellschaftliche Bedeutung historisch UND aktuell anhand Nutzen, Zugang, Kosten, Sicherheit, Resistenz und Evidenzgrenzen. Unterscheide Befund, Entwicklung, großtechnische Verfügbarkeit und Werbeversprechen. Begründe eine bedingte Förderwahl; Zahlen sind keine medizinische Freigabe.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Aufgabe 2 (6 BE)\nNeue Resistenzdaten machen alten Wirkstoff für einen Teil unwirksam; belastbare Vergleichsdaten für B fehlen. Übertrage die Entscheidung.\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nGib bitte beide Aufgaben zusammen als eine Abgabe ab, schriftlich oder gesprochen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "1b1a7493-1708-509b-962a-ff8195e2c3b4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 3.2
+   }
+  }
+ ]
+}

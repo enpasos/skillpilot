@@ -1,0 +1,917 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e77bbc14-9744-54a9-ab39-d88e7a5b4efa",
+ "label": "electricity-splits-salts",
+ "title": "Strom zerlegt Salze",
+ "taskId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+ "contentSha256": "sha256:cb5f6516f51a60ac7b367e0d9ef37f97b486267041f91ebcc2f3eb79d07ef3f2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment electricity-splits-salts: 2 learner message(s) before the hand-in",
+  "pause Strom zerlegt Salze: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d32c0a5653a8d819087f9f89a64ad40ab461eaa646db50f2b6721340b0959d64"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-477b505c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "electricity-splits-salts"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-477b505c/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:f1d9d46547a3e60d7df20e6f81c7f007ab8052b7c22cca43782b317eda6dfa42",
+   "sha256": "sha256:aa3124c183ac59af37d3a586121f610a09cb5a331c0094dcedd888e45ced6682",
+   "bytes": 35803,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 16,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ea47cd9ff3b781513406618fefd6699001e65678a07dc87f5889295081f150bd",
+    "rubricRevision": "sha256:b974345a84f6c49e7cbf7a8d3f6a50ad834c9a4023aaabc81d8dbcba4770b599",
+    "fingerprint": "sha256:00c9d52de8293ebc9b51e025292c120f428f11be829ec7eec78bcdb552b510a7",
+    "passedAt": "2026-12-24T19:39:13.446096Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 1,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ea47cd9ff3b781513406618fefd6699001e65678a07dc87f5889295081f150bd",
+    "rubricRevision": "sha256:b974345a84f6c49e7cbf7a8d3f6a50ad834c9a4023aaabc81d8dbcba4770b599",
+    "fingerprint": "sha256:00c9d52de8293ebc9b51e025292c120f428f11be829ec7eec78bcdb552b510a7",
+    "passedAt": "2026-12-24T19:39:13.446096Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+   "toTitle": "Ionenbildung mit der Edelgasregel deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:37:46.966Z",
+   "endedAt": "2026-12-24T19:38:35.594Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:38:36.249Z",
+   "endedAt": "2026-12-24T19:40:13.811Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "70b12d1c-abaf-45c6-ae9e-b571e9cbc126": "Elektrolyse einfacher Salze deuten",
+  "035c08e3-ac4f-5de5-b4e4-728cf46c8cee": "Wohin gehört das Pluszeichen?",
+  "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca": "Ionenbildung mit der Edelgasregel deuten",
+  "3cde74ac-54ee-59cb-b314-b5b8ceecbd77": "Alarm im Lager",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 0.6983,
+  "learnerUsd": 0.1524,
+  "totalUsd": 0.8507
+ },
+ "startedAt": "2026-12-24T19:37:46.966Z",
+ "finishedAt": "2026-12-24T19:40:13.811Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrolyse einfacher Salze deuten\n\nAm Kupferdraht erkennst du das rötliche Metall sofort. Wie gewinnt man es aus einer Salzlösung, in der kein Metall zu sehen ist?\n\n**Das Beispiel:** Zwei Stäbe tauchen in eine Lösung von Kupfer(II)-bromid. Die Stäbe sind Elektroden und reagieren selbst nicht mit. Eine Stromquelle liefert die Energie, um das Salz zu zerlegen. Die Ionen sind schon vor dem Einschalten in der Lösung.\n\n- **Kathode (Minuspol):** Die positiven Cu²⁺-Ionen wandern zu ihr. Jedes Ion nimmt zwei Elektronen auf, und es entsteht ein neutrales Kupferatom. Der Stab überzieht sich mit Kupfer.\n Cu²⁺ + 2 e⁻ → Cu\n- **Anode (Pluspol):** Die negativen Br⁻-Ionen wandern zu ihr. Jeweils zwei Ionen geben je ein Elektron ab, und es entsteht ein Br₂-Molekül.\n 2 Br⁻ → Br₂ + 2 e⁻\n- **Ladungstransport:** Im Draht fließen Elektronen. In der Lösung oder Schmelze tragen die wandernden Ionen die Ladung. Die Anode gibt so viele Elektronen ab, wie die Kathode aufnimmt.\n- **Lösung oder Schmelze:** Bei einer Salzschmelze (flüssiges Salz ohne Wasser) ist es genauso. In einer Lösung kann an einer Elektrode auch das Wasser reagieren.\n\nElektrolysen gehören in den Fachraum oder in den Film. Versuche sie nie zu Hause, denn es können giftige Stoffe entstehen.\n\n**Deine Aufgabe: „Die vertauschten Kabel“**\n\nIn einem Film aus dem Fachraum siehst du die Elektrolyse einer Zinkiodid-Lösung. Sie enthält Zn²⁺ und I⁻. Links bildet sich ein grauer Belag aus Zink. Rechts färbt Iod (I₂) die Lösung braun.\n\n1. Welcher Stab ist die Kathode und welcher die Anode? Erkläre das mit der Wanderung der Ionen.\n2. Schreibe für jeden Stab die Gleichung mit Elektronen auf. Wie viele Iodmoleküle entstehen, wenn sich im Modell sieben Zinkatome bilden und nur diese beiden Vorgänge ablaufen? Begründe mit der Zahl der Elektronen.\n3. In einer zweiten Szene sind beide Stäbe frisch und die Kabel vertauscht. Auf welcher Seite erscheint jetzt der graue Belag? In welche Richtung fließen die Elektronen dort im Draht? Begründe.\n\nSchreib mir gern deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Schritt noch genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "70b12d1c-abaf-45c6-ae9e-b571e9cbc126"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kathode und Anode**\nLinks bildet sich Zink, also werden dort Zn²⁺-Ionen zu Zn reduziert. Positive Ionen wandern zum Minuspol, also ist der linke Stab die Kathode. Rechts entsteht Iod aus I⁻-Ionen. Negative Ionen wandern zum Pluspol, also ist der rechte Stab die Anode.\n\n**2. Gleichungen und Rechnung**\nKathode: Zn²⁺ + 2 e⁻ → Zn\nAnode: 2 I⁻ → I₂ + 2 e⁻\n\nFür 7 Zinkatome brauche ich 7 · 2 = 14 Elektronen. Die Anode muss genauso viele Elektronen abgeben, also 14. Pro I₂-Molekül werden 2 Elektronen frei, also 14 : 2 = 7 Iodmoleküle.\nProbe: 7 · 2 e⁻ = 14 e⁻ auf beiden Seiten, das passt.\n\n**3. Vertauschte Kabel**\nJetzt ist der rechte Stab der Minuspol, also die Kathode. Die Zn²⁺-Ionen wandern dorthin und nehmen Elektronen auf. Der graue Zinkbelag erscheint also rechts. Links ist jetzt die Anode, dort entsteht Iod.\nIm Draht fließen die Elektronen vom Minuspol der Stromquelle zur Kathode. Auf der rechten Seite fließen sie also zum Stab hin, von der Stromquelle in den Stab hinein. Dort werden sie von den Zn²⁺-Ionen aufgenommen.",
+   "coach": [
+    "Sehr gut, das war sauber gelöst. Aus meiner Sicht beherrschst du das Lernziel „Elektrolyse einfacher Salze deuten“, und ich habe es als gemeistert gespeichert.\n\n- **Zuordnung:** Du hast beide Elektroden über die Produkte und die Ionenwanderung bestimmt. Zn²⁺ wandert zum Minuspol und damit zur Kathode, I⁻ wandert zum Pluspol und damit zur Anode.\n- **Gleichungen und Zählen:** Beide Teilgleichungen sind richtig und ausgeglichen. Du hast die Elektronen korrekt gezählt: 7 · 2 = 14 e⁻ ergeben 14 : 2 = 7 I₂-Moleküle. Die Probe war ein schöner Abschluss.\n- **Vertauschte Kabel:** Der Zinkbelag erscheint jetzt am rechten Stab, weil dieser zur Kathode geworden ist. Die Elektronen fließen vom Minuspol der Stromquelle in diesen Stab hinein.\n\nAls Nächstes steht eine Prüfung an: „Wohin gehört das Pluszeichen?“. Darin geht es um die Bildung von Kochsalz und darum, aus dem Elektronenfluss im Draht zu erschließen, wo bei der Elektrolyse der Schmelze die Elemente zurückgewonnen werden.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Elektrolyse fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "70b12d1c-abaf-45c6-ae9e-b571e9cbc126",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "035c08e3-ac4f-5de5-b4e4-728cf46c8cee"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wohin gehört das Pluszeichen?\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal ab. Bis dahin kann ich zu keinem Teil etwas prüfen, bestätigen oder hinweisen. Du kannst höchstens **12 Punkte** erreichen. Schreib deine Antworten gern in einer Nachricht. Wenn du nur einen Teil schickst, frage ich nach, ob noch etwas folgt.\n\n**Aufgabe**\n\nFür eine Ausstellung sollst du zwei erfundene Filme erklären. Es geht um reaktionsfreudiges Natrium und giftiges Chlor. Das sind keine Versuche für zu Hause.\n\n**A · Hin und zurück**\n\nIm ersten Film entsteht aus Natrium (Na) und Chlor (Cl₂) festes Kochsalz (NaCl). Im Kristall sitzen Na⁺ und Cl⁻ auf festen Plätzen. Beim Aufbau dieses regelmäßigen Gitters wird mehr Energie frei, als die Bildung der getrennten Ionen kostet. Im letzten Bild zählt man insgesamt 40 Ionen und vier übrige Chlormoleküle. Alle Natriumatome haben reagiert.\n\n- Wie viele Natriumatome und Chlormoleküle waren am Anfang da?\n- Begründe mit dem Elektronenübergang, wann und wie die Ionen entstehen.\n- Stelle die Gesamtgleichung für die Salzbildung auf.\n\nIm zweiten Film ist reines Kochsalz geschmolzen. Bei der Elektrolyse werden die beiden Elemente getrennt aufgefangen. Die Zeichen für die Pole fehlen. Nur ein Pfeil ist geblieben. Im linken Draht fließen Elektronen von der Elektrode zur Stromquelle.\n\n- Welche Teilchen tragen die Ladung durch die Schmelze, und in welche Richtung bewegen sie sich? Nutze den Pfeil als Beleg.\n- Begründe, wo Plus und Minus sind, und benenne beide Elektroden.\n- Woher kommt die Energie für den Rückweg?\n- Wie entstehen die beiden Stoffe? Schreibe für jede Seite eine Gleichung mit Elektronen.\n- Natrium ist hier flüssig und schwimmt auf der Schmelze. Auf welcher Seite bilden sich die Tropfen?\n- Wie viele Natriumatome entstehen im Modell gleichzeitig mit neun Chlormolekülen? Begründe mit der Zahl der Elektronen.\n\n**B · Geht es auch kalt?**\n\nEin Vorschlag für die Ausstellung lautet: „Auch in Wasser gelöstes Kochsalz leitet Strom. Also können wir uns das Schmelzen sparen und bekommen dasselbe Metall.“\n\nEine Zusatzszene zeigt die Elektrolyse der Lösung bei Zimmertemperatur. An der Kathode steigen Gasblasen auf. Im Modell entsteht das Gas direkt bei der Elektronenaufnahme. Nur eine Teilchensorte nimmt Elektronen auf. Dafür kommen Natrium-Ionen und Wassermoleküle infrage. Natrium wäre bei dieser Temperatur fest. Nimmt Wasser Elektronen auf, entsteht Wasserstoffgas.\n\n- Warum leitet die Lösung?\n- Prüfe den Vorschlag anhand der Beobachtung.\n- Reicht die Wanderungsrichtung eines Ions aus, um das Produkt vorherzusagen? Begründe.\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Die Prüfung „Wohin gehört das Pluszeichen?“ bleibt dein aktives Lernziel, und die Elektrolyse hast du bereits gespeichert. Wenn du wiederkommst, kannst du direkt weitermachen. Starte dafür über skillpilot.com einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wohin gehört das Pluszeichen?\n\nDas ist eine Prüfungsaufgabe, also wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher kann ich nichts bestätigen, korrigieren oder dir Hinweise geben. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nFür eine Ausstellung sollst du zwei erfundene Filme erklären. Es geht um reaktionsfreudiges Natrium und giftiges Chlor. Das sind keine Versuche für zu Hause.\n\n**A · Hin und zurück.**\nIm ersten Film entsteht aus Natrium \\(\\mathrm{Na}\\) und Chlor \\(\\mathrm{Cl_2}\\) festes Kochsalz \\(\\mathrm{NaCl}\\). Im Kristall sitzen \\(\\mathrm{Na^+}\\) und \\(\\mathrm{Cl^-}\\) auf festen Plätzen. Beim Aufbau dieses regelmäßigen Gitters wird mehr Energie frei, als die Bildung der getrennten Ionen kostet. Im letzten Bild zählt man insgesamt 40 Ionen und vier übrige Chlormoleküle. Alle Natriumatome haben reagiert.\n\n- Wie viele Natriumatome und Chlormoleküle waren am Anfang da?\n- Begründe mit dem Elektronenübergang, wann und wie die Ionen entstehen.\n- Stelle die Gesamtgleichung für die Salzbildung auf.\n\nIm zweiten Film ist reines Kochsalz geschmolzen. Bei der Elektrolyse werden die beiden Elemente getrennt aufgefangen. Die Zeichen für die Pole fehlen. Nur ein Pfeil ist geblieben. Im linken Draht fließen Elektronen von der Elektrode zur Stromquelle.\n\n- Welche Teilchen tragen die Ladung durch die Schmelze und in welche Richtung bewegen sie sich? Nutze den Pfeil als Beleg.\n- Begründe, wo Plus und Minus sind, und benenne beide Elektroden.\n- Woher kommt die Energie für den Rückweg?\n\nWie entstehen die beiden Stoffe?\n\n- Schreibe für jede Seite eine Gleichung mit Elektronen.\n- Natrium ist hier flüssig und schwimmt auf der Schmelze. Auf welcher Seite bilden sich die Tropfen?\n- Wie viele Natriumatome entstehen im Modell gleichzeitig mit neun Chlormolekülen? Begründe mit der Zahl der Elektronen.\n\n**B · Geht es auch kalt?**\nEin Vorschlag für die Ausstellung lautet: „Auch in Wasser gelöstes Kochsalz leitet Strom. Also können wir uns das Schmelzen sparen und bekommen dasselbe Metall.“\n\nEine Zusatzszene zeigt die Elektrolyse der Lösung bei Zimmertemperatur. An der Kathode steigen Gasblasen auf. Im Modell entsteht das Gas direkt bei der Elektronenaufnahme. Nur eine Teilchensorte nimmt Elektronen auf. Dafür kommen Natrium-Ionen und Wassermoleküle infrage. Natrium wäre bei dieser Temperatur fest. Nimmt Wasser Elektronen auf, entsteht Wasserstoffgas.\n\n- Warum leitet die Lösung?\n- Prüfe den Vorschlag anhand der Beobachtung.\n- Reicht die Wanderungsrichtung eines Ions aus, um das Produkt vorherzusagen? Begründe.\n\n---\n\nSchick mir deine Lösung gern in einer vollständigen Abgabe, schriftlich oder gesprochen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A · Hin und zurück**\n\n**Film 1**\n\n*Anzahl am Anfang:*\n- Jede Formeleinheit NaCl besteht aus 2 Ionen (ein Na⁺ und ein Cl⁻). 40 Ionen sind also 20 Na⁺ und 20 Cl⁻.\n- Alle Natriumatome haben reagiert, also waren es 20 Na-Atome.\n- 20 Cl⁻ stammen aus 10 Cl₂-Molekülen (20 : 2 = 10). Dazu kommen 4 übrige Moleküle, also 14 Cl₂-Moleküle am Anfang.\n- Probe: 20 Na + 14 Cl₂ ergibt 20 NaCl und 4 Cl₂ bleiben übrig. Das passt.\n\n*Elektronenübergang:*\n- Die Ionen entstehen erst, wenn ein Na-Atom auf ein Chlormolekül trifft. Dann gibt das Na-Atom ein Elektron ab (Oxidation): Na → Na⁺ + e⁻.\n- Das Chlormolekül nimmt Elektronen auf (Reduktion): Cl₂ + 2 e⁻ → 2 Cl⁻.\n- Die entgegengesetzt geladenen Ionen ziehen sich an und ordnen sich zum Gitter. Dabei wird mehr Energie frei, als die Bildung der Ionen kostet. Deshalb läuft die Reaktion von selbst ab.\n\n*Gesamtgleichung:* 2 Na + Cl₂ → 2 NaCl\n\n**Film 2**\n\n*Ladungsträger und Pfeil:*\n- In der Schmelze tragen die frei beweglichen Ionen die Ladung, nicht Elektronen.\n- Im linken Draht fließen Elektronen von der Elektrode zur Stromquelle. Die linke Elektrode gibt also Elektronen ab. Dort werden Cl⁻-Ionen oxidiert.\n- Die Stromquelle zieht die Elektronen weg, also ist die linke Elektrode mit dem Pluspol verbunden.\n- Die Cl⁻-Ionen wandern deshalb nach links zum Pluspol, die Na⁺-Ionen nach rechts zum Minuspol.\n\n*Pole und Elektroden:*\n- Links ist Plus und die Elektrode heißt **Anode** (Oxidation).\n- Rechts ist Minus und die Elektrode heißt **Kathode** (Reduktion).\n\n*Energie für den Rückweg:*\n- Die Energie kommt aus der Stromquelle, also als elektrische Energie.\n- Die Zerlegung von NaCl ist die Umkehrung der Salzbildung und braucht deshalb Energiezufuhr.\n\n*Gleichungen:*\n- Anode (links): 2 Cl⁻ → Cl₂ + 2 e⁻\n- Kathode (rechts): Na⁺ + e⁻ → Na\n\n*Natriumtropfen:* Sie bilden sich an der Kathode, also auf der rechten Seite (Minuspol). Dort werden die Na⁺-Ionen reduziert. Das flüssige Na schwimmt oben auf der Schmelze.\n\n*Neun Chlormoleküle:*\n- 9 Cl₂ setzen 9 · 2 = 18 Elektronen frei.\n- Diese 18 Elektronen werden an der Kathode aufgenommen. Pro Na-Atom wird ein Elektron gebraucht.\n- Es entstehen also 18 Na-Atome.\n\n**B · Geht es auch kalt?**\n\n*Warum leitet die Lösung?*\n- Beim Lösen trennt Wasser die Ionen aus dem Gitter. Na⁺ und Cl⁻ sind dann von Wassermolekülen umgeben und frei beweglich.\n- Diese beweglichen Ionen transportieren die Ladung.\n\n*Vorschlag prüfen:*\n- An der Kathode steigen Gasblasen auf. Natrium wäre bei Zimmertemperatur fest, es ist also kein Gas.\n- Nur eine Teilchensorte nimmt Elektronen auf, und das ist hier das Wasser: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻. Es entsteht Wasserstoff, kein Natrium.\n- Der Vorschlag stimmt also nicht. Die Lösung leitet zwar, aber man bekommt nicht dasselbe Metall.\n\n*Reicht die Wanderungsrichtung?*\n- Nein. Na⁺ wandert in beiden Fällen zur Kathode, aber das Produkt ist verschieden: in der Schmelze Natrium, in der Lösung Wasserstoff.\n- Welches Produkt entsteht, hängt davon ab, welche Teilchen vorhanden sind und welche an der Elektrode die Elektronen aufnehmen. Die Wanderungsrichtung allein sagt das nicht voraus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden. Das Lernziel „Wohin gehört das Pluszeichen?“ ist gemeistert und gespeichert.**\n\n**Bewertung nach Kriterien**\n\n- **A1, Rückwärtsfrage (3/3):** Du hast die 40 Ionen sauber in 20 Na⁺ und 20 Cl⁻ aufgeteilt. Daraus folgen 20 Natriumatome und 10 + 4 = 14 Chlormoleküle am Anfang. Der Elektronenübergang entsteht bei dir schon bei der Salzbildung und nicht erst durch den Strom. Das ist der entscheidende Punkt. Deine Gesamtgleichung 2 Na + Cl₂ → 2 NaCl stimmt.\n- **A2, Elektronenfluss und Wanderung (3/3):** Du hast aus dem Elektronenfluss zur Stromquelle geschlossen, dass links Cl⁻ Elektronen abgibt. Links ist also der Pluspol (Anode), rechts der Minuspol (Kathode). Die Ladung tragen die Ionen und nicht freie Elektronen. Die Stromquelle nennst du als Energiequelle.\n- **A3, Elektrodenvorgänge (3/3):** Beide Gleichungen stimmen: 2 Cl⁻ → Cl₂ + 2 e⁻ und Na⁺ + e⁻ → Na. Die Natriumtropfen bilden sich an der Kathode und schwimmen auf der Schmelze. Neun Cl₂ liefern 18 Elektronen, also entstehen 18 Natriumatome.\n- **B, kalte Elektrolyse (3/3):** Du hast aus den Gasblasen geschlossen, dass Wasser die Elektronen aufnimmt und Wasserstoff entsteht, obwohl Na⁺ zur Kathode wandert. Die Leitfähigkeit begründest du mit den frei beweglichen Ionen. Dein Schluss, dass die Wanderungsrichtung allein das Produkt nicht festlegt, passt genau zur Musterlösung.\n\n**Zur Musterlösung:** Dein Weg deckt sich mit ihr. Deine Zusatzgleichung 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻ geht über die Musterlösung hinaus und ist fachlich richtig.\n\nIm Moment ist kein nächstes Lernziel zur Auswahl veröffentlicht. Möchtest du noch Fragen zur Aufgabe oder zur Lösung besprechen, oder machen wir an dieser Stelle Pause?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "035c08e3-ac4f-5de5-b4e4-728cf46c8cee",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 17.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir sehr. Ich habe keine offene Frage zur Aufgabe. Ich habe heute noch Zeit und möchte gern weiterlernen. Gibt es ein nächstes Thema, mit dem wir anfangen können?",
+   "coach": [
+    "Ja, es geht weiter. Im Moment ist allerdings kein einzelnes nächstes Lernziel automatisch festgelegt. Du wählst deshalb zuerst einen Lernbereich aus, auf den wir uns konzentrieren.\n\nZur Auswahl stehen:\n\n1. **Vom Kochsalz und seinen Ionen.** Das ist der Bereich, in dem du gerade gearbeitet hast. Er liegt thematisch am nächsten und baut auf dem Gelernten auf.\n2. **Klasse 9**\n3. **Sekundarstufe I**\n4. **Chemie.** Das ist der gesamte Fachbereich.\n\nIch würde mit **„Vom Kochsalz und seinen Ionen“** weitermachen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme den Bereich, den du empfiehlst: **Vom Kochsalz und seinen Ionen**. Der baut direkt auf dem auf, was ich gerade gemacht habe. Wie fangen wir an?",
+   "coach": [
+    "Dein Fokus liegt jetzt auf **„Vom Kochsalz und seinen Ionen“**. In diesem Bereich sind 4 von 13 Zielen gemeistert.\n\nZuerst: In diesem Bereich ist **1 Lernkarte** fällig. Möchtest du sie zuerst durchgehen?\n\nDanach stehen zwei Ziele zur Auswahl:\n\n1. **Ionenbildung mit der Edelgasregel deuten.** Hier erklärst du, wie Kationen und Anionen entstehen. Das ist ein normales Lernziel. Es knüpft direkt an deine Elektronenübergänge von eben an. Das würde ich dir empfehlen.\n2. **Alarm im Lager.** Das ist eine Prüfungsaufgabe. Du wählst einen Stoff für einen Melder nach seiner Leitfähigkeit aus und erklärst die Bewegung der Ladungsträger in einer Lösung.\n\nSag mir, ob du mit der Karte anfangen willst. Und welches der beiden Ziele soll es danach sein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:94186ec0-d42e-5455-b25f-0ef0085a5984"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, gern, ich fange mit der Lernkarte an. Danach nehme ich das Ziel, das du empfiehlst: **Ionenbildung mit der Edelgasregel deuten**.",
+   "coach": [
+    "Die Lernkarte ist geöffnet. Du kannst sie jetzt in der Kartenansicht bearbeiten und bewerten. Der Inhalt bleibt dort und erscheint nicht im Chat.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann machen wir mit **Ionenbildung mit der Edelgasregel deuten** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "94186ec0-d42e-5455-b25f-0ef0085a5984",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Lernkarte fertig. Jetzt möchte ich mit dem Ziel **Ionenbildung mit der Edelgasregel deuten** weitermachen. Wie fangen wir an?",
+   "coach": [
+    "Zuerst lade ich den aktuellen Stand neu, weil sich durch die Karte etwas geändert haben kann.",
+    "Dein aktives Lernziel: Ionenbildung mit der Edelgasregel deuten\n\nDu kennst schon die Elektronenübergänge bei Natrium und Chlor. Heute geht es um das Warum dahinter. Warum steht auf der Mineralwasserflasche genau **Na⁺** und nicht Na²⁺? Und warum gibt Natrium kein zweites Elektron ab?\n\n**Die Idee in Kürze**\n\nDu vergleichst die Elektronenhülle eines Atoms mit der des nächstliegenden Edelgases. Das nennt man Edelgasregel.\n\n- **Natrium** hat 11 Protonen und die Verteilung 2 | 8 | 1. Gibt es das eine Außenelektron ab, bleibt 2 | 8 wie beim Neon. Die Ladung ist 11 − 10 = **+1**. Ein zweites Elektron müsste aus der vollen Stufe darunter kommen. Das kostet viel mehr Energie.\n- **Chlor** hat 17 Protonen und die Verteilung 2 | 8 | 7. Mit einem aufgenommenen Elektron entsteht 2 | 8 | 8 wie beim Argon. Die Ladung ist 17 − 18 = **−1**.\n- Als Faustregel nehmen Atome der Hauptgruppen V bis VII meist Elektronen auf, die der Gruppen I bis III geben meist welche ab. Bei Eisen funktioniert diese Vorhersage nicht eindeutig.\n- „Natrium will sein Elektron loswerden“ erklärt nichts. Das Abgeben kostet Energie, und es braucht einen Partner, der das Elektron aufnimmt. Die Regel beschreibt das Ergebnis.\n\n**Deine Aufgabe: Reicht ein Lithiumatom?**\n\nStell dir vor, du legst für jedes Elektron ein Plättchen auf die passende Energiestufe.\n\n- Ein **Lithiumatom** hat 3 Protonen und die Verteilung 2 | 1.\n- Ein **Sauerstoffatom** hat 8 Protonen und die Verteilung 2 | 6.\n- Beim **Helium** ist nur die erste Stufe mit zwei Elektronen besetzt.\n- **Neon** hat 2 | 8.\n\n1. Welche Ionen erwartest du nach der Edelgasregel? Begründe die Richtung der Elektronenübertragung und berechne beide Ladungen.\n2. Ein Sauerstoffatom liegt bereit. Wie viele Lithiumatome brauchst du, damit alle beteiligten Atome die passende Edelgasbesetzung erreichen? Beschreibe, wie du die Plättchen verschiebst.\n3. Ein Mitschüler meint, am Ende müsse jedes Ion acht Außenelektronen haben. Prüfe das an deinem Modell.\n\nSchreib gern los, auch wenn du bei einem Teil unsicher bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3cde74ac-54ee-59cb-b314-b5b8ceecbd77"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a1632ea9-ca04-4f6a-bed2-06b3aa8d38ca",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 2.5
+   }
+  }
+ ]
+}

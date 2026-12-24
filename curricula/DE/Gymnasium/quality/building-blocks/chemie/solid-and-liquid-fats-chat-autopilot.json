@@ -1,0 +1,797 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b208c7f8-9da5-5426-ad76-5e0e69180a6d",
+ "label": "solid-and-liquid-fats",
+ "title": "Feste und flüssige Fette",
+ "taskId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+ "contentSha256": "sha256:b6e3bde8cf067919602fb305b0727129f4167671bcbd2a71bb6f5cdbe8ffec29",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cb589c4e543c79b33e250c58eb691cf8614865c3ef5c14b35caa8f9588b8f4f1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-1ee282fe",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "solid-and-liquid-fats"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-1ee282fe/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:468ff712d2d1c8b66ff1f13309c5129af02ee5b0dd39bfd7e8c47be0f449eea8",
+   "sha256": "sha256:8a3aa225621fa4a50f60bc9ea0e46022c6e2e752072dae8c47d449faaf7a396e",
+   "bytes": 42461,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:16298187ae4d16f174e7752b55c410e3405e861fba7ca88b79487186512aebed",
+    "rubricRevision": "sha256:49185add8f516f04dd0ad0bc348e5a7e92753ebd1b370a92f5409d5f8464d0b8",
+    "fingerprint": "sha256:3790320772edb5d647d6d11493edcc76e4a6531a2404dac464d93f8638a9d848",
+    "passedAt": "2026-12-24T19:58:49.964412Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:16298187ae4d16f174e7752b55c410e3405e861fba7ca88b79487186512aebed",
+    "rubricRevision": "sha256:49185add8f516f04dd0ad0bc348e5a7e92753ebd1b370a92f5409d5f8464d0b8",
+    "fingerprint": "sha256:3790320772edb5d647d6d11493edcc76e4a6531a2404dac464d93f8638a9d848",
+    "passedAt": "2026-12-24T19:58:49.964412Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+   "toTitle": "Fettkennzahlen strukturbezogen auswerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:56:40.019Z",
+   "endedAt": "2026-12-24T19:57:17.318Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:57:18.627Z",
+   "endedAt": "2026-12-24T19:59:40.804Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2f3cdec5-f845-5b0f-841e-8b1d47de0281": "Fette über Struktur und Eigenschaften erklären",
+  "7371c82e-6668-5ddc-ba78-347113fcddf8": "Fettverwendung kriteriengeleitet bewerten",
+  "065ba94f-4069-5719-b2ba-a686ab53f88c": "Zwei Proben aus einer Ölmühle",
+  "78621f85-a873-51ba-924a-2c9e077c5acb": "Fettkennzahlen strukturbezogen auswerten",
+  "17772924-46b6-5747-a77b-a8c6944d109d": "Fetthärtung als katalytische Addition erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6886,
+  "learnerUsd": 0.2089,
+  "totalUsd": 0.8975
+ },
+ "startedAt": "2026-12-24T19:56:40.019Z",
+ "finishedAt": "2026-12-24T19:59:40.804Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fette über Struktur und Eigenschaften erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Einstieg:** In der Küche hat es 20 °C. Olivenöl läuft vom Löffel, Kokosfett musst du abstechen. Beides stammt aus Pflanzen. Woran könnte es liegen, dass das eine flüssig und das andere fest ist? Schreib mir gern deine erste Idee. Wenn dir der Einstieg schwerfällt, erkläre ich dir die Grundlagen mit einem Beispiel.\n\nDanach geht es um diese Aufgabe:\n\n**Zweimal dieselbe Summenformel**\n\nZwei reine Fettsäuren haben die Summenformel C₁₈H₃₄O₂. Bei beiden sitzt eine Doppelbindung zwischen dem neunten und zehnten Kohlenstoffatom.\n- Bei Ölsäure liegen die Kettenstücke auf derselben Seite der Doppelbindung.\n- Bei Elaidinsäure liegen sie auf entgegengesetzten Seiten.\n- Eine der beiden Säuren schmilzt bei etwa 14 °C, die andere bei etwa 44 °C.\n\n1. Ordne die Schmelztemperaturen zu. Begründe, warum das Zählen der Doppelbindungen hier nicht reicht.\n2. An einem Glycerinmolekül reagieren zwei Hydroxygruppen mit je einem Molekül Elaidinsäure, die dritte bleibt frei. Ist das Produkt ein Triacylglycerid? Begründe das. Beschreibe außerdem, wie daraus mit Palmitinsäure, einer gesättigten Fettsäure, ein Triacylglycerid werden kann.\n3. Im fertigen Triester ersetzt du in Gedanken die beiden Elaidinsäurereste durch Ölsäurereste. Wie dürfte sich die Schmelztemperatur ändern? Kannst du dafür einen Wert aus der Aufgabe übernehmen? Begründe beides.\n\nWie möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Das Kokosfett hat vermutlich überwiegend gesättigte Fettsäuren mit geraden, gut stapelbaren Ketten, die sich dicht packen und stärker anziehen. Beim Olivenöl gibt es wohl Doppelbindungen mit Knicken, sodass die Moleküle schlechter zusammenpassen und es schon bei 20 °C flüssig ist.",
+   "coach": [
+    "Das stimmt und ist eine gute erste Idee. Gesättigte Ketten sind gerade und packen dicht. Bei Olivenöl knicken die cis-Doppelbindungen die Ketten ab. Dadurch liegen die Ketten schlechter nebeneinander, die Van-der-Waals-Kräfte sind schwächer und das Öl ist schon bei 20 °C flüssig.\n\nZwei Dinge fehlen noch:\n- Du hast nicht gesagt, **was ein Fettmolekül überhaupt ist**. Wie sind Glycerin und die Fettsäuren darin verbunden?\n- Du hast nicht erwähnt, dass auch die **Kettenlänge** eine Rolle spielt. Kokosfett besteht zu fast der Hälfte aus Laurinsäure mit nur 12 C-Atomen. Es schmilzt schon bei etwa 23–26 °C.\n\nJetzt kommt die Aufgabe, bei der du das anwenden kannst. Bitte bearbeite sie selbstständig und schreib mir deine Antworten zu allen drei Teilen:\n\n1. Ordne die Schmelztemperaturen (14 °C und 44 °C) Ölsäure und Elaidinsäure zu. Begründe, warum das Zählen der Doppelbindungen hier nicht reicht.\n2. Zwei Hydroxygruppen des Glycerins sind mit Elaidinsäure verestert, die dritte ist frei. Ist das Produkt ein Triacylglycerid? Begründe das und beschreibe, wie daraus mit Palmitinsäure ein Triacylglycerid werden kann.\n3. Im fertigen Triester ersetzt du in Gedanken die beiden Elaidinsäurereste durch Ölsäurereste. Wie dürfte sich die Schmelztemperatur ändern? Kannst du dafür einen Wert aus der Aufgabe übernehmen? Begründe beides."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zuordnung der Schmelztemperaturen**\nÖlsäure (cis) schmilzt bei etwa 14 °C, Elaidinsäure (trans) bei etwa 44 °C.\nBegründung: Beide haben genau eine Doppelbindung und dieselbe Summenformel, also würde reines Zählen der Doppelbindungen beide gleich einordnen. Entscheidend ist die Geometrie. Bei cis knickt die Kette an der Doppelbindung ab, die Moleküle packen schlecht, die Van-der-Waals-Kräfte zwischen den Ketten sind schwächer, also ist die Schmelztemperatur niedrig. Bei trans bleibt die Kette fast gestreckt, ähnlich wie bei einer gesättigten Fettsäure. Die Moleküle packen dichter, die Van-der-Waals-Kräfte sind stärker, also ist die Schmelztemperatur höher.\n\n**2. Elaidinsäure am Glycerin**\nNein, das Produkt ist noch kein Triacylglycerid. Ein Triacylglycerid ist ein Triester, bei dem alle drei Hydroxygruppen des Glycerins mit Fettsäuren verestert sind. Hier sind nur zwei verestert, die dritte OH-Gruppe ist frei. Das Produkt ist ein Diacylglycerid (Diester).\nMit Palmitinsäure: Die freie OH-Gruppe reagiert in einer Veresterung (Kondensation) mit der Carboxygruppe der Palmitinsäure (C₁₅H₃₁COOH). Dabei wird Wasser abgespalten und es entsteht eine dritte Esterbindung. Das Ergebnis ist ein Triacylglycerid mit zwei Elaidinsäureresten und einem Palmitinsäurerest.\n\n**3. Austausch gegen Ölsäurereste**\nDie Schmelztemperatur dürfte sinken. Die cis-Ölsäurereste knicken die Ketten ab, die Moleküle packen schlechter, die Van-der-Waals-Kräfte zwischen den Molekülen werden schwächer. Man braucht weniger Energie, um das Kristallgitter aufzubrechen.\nEinen Wert aus der Aufgabe kann ich dafür nicht übernehmen. Die 14 °C und 44 °C gelten für die freien Fettsäuren, nicht für den Triester. Im Triglycerid spielen außerdem die Molekülgröße, die dritte Kette (Palmitinsäure) und die Packung der gesamten drei Ketten eine Rolle. Die Schmelztemperatur des Triesters ist daher ein anderer Wert, und ich kann nur die Richtung (niedriger) angeben, nicht die genaue Zahl.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Dein Lernziel „Fette über Struktur und Eigenschaften erklären“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Teil 1:** Du hast Ölsäure (cis) die niedrigere Schmelztemperatur zugeordnet und Elaidinsäure (trans) die höhere. Du hast erklärt, dass die Geometrie entscheidet. Die abgeknickte cis-Kette packt schlechter, also sind die Van-der-Waals-Kräfte schwächer. Die gestreckte trans-Kette packt dichter.\n- **Teil 2:** Du hast das Diacylglycerid an der freien OH-Gruppe vom Triester unterschieden. Außerdem hast du die dritte Veresterung mit Palmitinsäure samt Wasserabspaltung beschrieben.\n- **Teil 3:** Du hast die Richtung richtig vorhergesagt: Die Schmelztemperatur sinkt. Du hast auch erkannt, dass die 14 °C und 44 °C für die freien Säuren gelten und nicht für den Triester.\n\nDer nächste Schritt ist das Ziel „Fettverwendung kriteriengeleitet bewerten“. Dabei bewertest du die Verwendung von Fetten in Ernährung und Technik mit chemischen und Nachhaltigkeitskriterien.\n\nPasst es dir, direkt damit weiterzumachen? Oder möchtest du vorher noch etwas zu Fetten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert. Das Ziel „Fette über Struktur und Eigenschaften erklären“ ist gemeistert. Bis zum nächsten Mal, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fettverwendung kriteriengeleitet bewerten\n\nAus derselben Ernte kann eine Ölmühle Salatöl liefern oder Öl für eine Maschine. Wäre es Verschwendung, mit einem Speiseöl ein Lager zu schmieren?\n\nDafür fragst du zuerst, was das Öl jeweils leisten soll. Danach wägst du Eigenschaften und Nachhaltigkeit gegeneinander ab. Zum Einstieg passt diese Aufgabe:\n\n**Was wird aus dem Frittieröl?**\n\nEine Mensa gibt gebrauchtes Frittieröl ab. Es eignet sich nicht mehr für Lebensmittel. Eine Seifenfabrik kann daraus ebenso gute Seife machen wie aus frischem Speiseöl. Die Daten sind erfunden. Von 800 kg gebrauchtem Frittieröl bleiben nach dem Reinigen 80 % übrig. Jedes Kilogramm davon ersetzt ein Kilogramm frisches Öl. Die Reinigung braucht zusätzlich 150 kWh Strom.\n\n1. Wie viel frisches Öl spart die Fabrik? Wie viel Energie würde diese Menge als Lebensmittel liefern? (Als Lebensmittel liefert Fett rund 37 kJ je Gramm.)\n2. Das frische Öl enthält viele mehrfach ungesättigte Reste. Was spricht bei langer Lagerung an der Luft dagegen, es als Vorrat für die Küche zu kaufen?\n3. Welchen Rohstoff würdest du für die Seife wählen? Wäge bei gleicher Seifenmenge den Strombedarf gegen die Nutzung als Lebensmittel ab. Welche Information über den Strom wäre für dein Urteil wichtig?\n\nProbier es gern selbst. Wenn du bei einem Teil unsicher bist, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nRechenweg: 800 kg · 0,80 = 640 kg gereinigtes Öl. Das ersetzt 640 kg frisches Öl, die Fabrik spart also 640 kg.\nAls Lebensmittel: 640 kg = 640 000 g, und 640 000 g · 37 kJ/g = 23 680 000 kJ ≈ 23,7 GJ.\nZum Vergleich in kWh: 23 680 000 kJ : 3600 kJ/kWh ≈ 6580 kWh.\nKurzer Check: 640 000 · 37 ≈ 640 000 · 40 = 25,6 Mio., etwas weniger passt.\n\n**Zu 2:**\nMehrfach ungesättigte Reste haben mehrere C=C-Doppelbindungen. Besonders die CH₂-Gruppen zwischen den Doppelbindungen reagieren leicht mit Luftsauerstoff (Autoxidation, Radikalkettenreaktion). Dabei entstehen Peroxide und Spaltprodukte wie Aldehyde. Das Öl wird ranzig, schmeckt und riecht schlecht, und Licht und Wärme beschleunigen das. Als Vorrat für die Küche ist es bei langer Lagerung daher ungünstig, ein Öl mit überwiegend einfach ungesättigten oder gesättigten Resten hält länger.\n\n**Zu 3:**\nIch würde das aufbereitete Frittieröl wählen. Es ist für Lebensmittel nicht mehr geeignet, die Seife wird laut Aufgabe gleich gut, und frisches Speiseöl bleibt für die Ernährung (und Anbaufläche wird gespart).\nAbwägung: Für 640 kg Rohstoff brauche ich 800 kg Altöl und 150 kWh Strom. Die Alternative sind 640 kg Frischöl, die als Lebensmittel etwa 6580 kWh liefern würden. Der Strom ist also deutlich weniger als die Nahrungsenergie. Streng genommen sind das aber verschiedene Dinge, denn Nahrungsenergie und Strom lassen sich nicht einfach gegeneinander aufrechnen.\nWichtig wäre zu wissen, woher der Strom kommt (erneuerbar oder fossil) und wie viel CO₂ je kWh dabei entsteht. Dazu bräuchte ich auch die Umweltbilanz des Frischöls (Anbau, Fläche, Transport). Sonst ist mein Urteil nur vorläufig.",
+   "coach": [
+    "Sehr gut gelöst. Nach meiner Einschätzung ist **dieses Lernziel** („Fettverwendung kriteriengeleitet bewerten“) damit gemeistert und gespeichert.\n\nDas hast du gezeigt:\n- **Rechnung:** 800 kg · 0,80 = 640 kg ersetztes Frischöl, und 640 000 g · 37 kJ/g ≈ 23,7 GJ (≈ 6580 kWh). Dein Überschlagscheck dazu war sauber.\n- **Chemie:** Du hast die Autoxidation an den doppelt allylischen CH₂-Gruppen zwischen den Doppelbindungen erklärt. Du hast auch die Folgen genannt, nämlich Peroxide und Aldehyde, also ranziges Öl.\n- **Bewertung:** Du hast Altöl gewählt und das mit der Lebensmittelnutzung und der Anbaufläche begründet. Du hast auch bemerkt, dass sich Nahrungsenergie und Strom nicht einfach gegeneinander aufrechnen lassen. Dazu hast du die entscheidende fehlende Information genannt, nämlich Strommix und CO₂ je kWh sowie die Bilanz des Frischöls.\n\nAls Nächstes steht „Zwei Proben aus einer Ölmühle“ an. Das ist eine Prüfungsaufgabe mit mehreren Teilen, die du allein und in einem Durchgang bearbeitest. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfungsaufgabe „Zwei Proben aus einer Ölmühle“. Du arbeitest allein daran und gibst alles einmal ab. Vorher bespreche oder prüfe ich keinen Teil und gebe keine Hinweise. Maximal sind **12 Punkte** möglich.\n\n---\n\nEine Ölmühle kühlt ein Pflanzenfett ab, bis ein Teil davon fest wird. In einer Presse trennt sie die Flüssigkeit von den festen Kristallen. Beide Anteile sind Gemische. Im Modell ist der Temperaturbereich beim Erstarren derselbe wie beim Schmelzen. Der Betrieb und alle Messwerte sind erfunden.\n\n**A · Die getrennten Anteile**\n\nIm Labor liegen zwei Vorschläge für ein Triacylglycerid aus der Ernte. Beide Moleküle haben in der Mitte die Kette CH₂–CH–CH₂. An deren äußeren Kohlenstoffatomen sitzt jeweils –O–CO–R. Am mittleren sitzt bei M die Gruppe –O–R, bei N die Gruppe –O–CO–R. Jedes R steht für eine lange Kohlenwasserstoffkette. Die Ketten können verschieden sein.\n\nWelcher Vorschlag zeigt ein Triacylglycerid? Begründe am Gerüst und an den Verknüpfungen mit den Ketten. Was genau fehlt beim anderen Vorschlag in der Mitte?\n\nBeim Erwärmen schmilzt Probe P von 32 °C bis 35 °C, Probe Q von 6 °C bis 9 °C. Die Ketten sind in beiden Proben ähnlich lang. In einem Anteil sind die meisten Reste gesättigt, im anderen tragen die meisten mehrere cis-Doppelbindungen.\n\nWelche Probe bleibt bei 27 °C als Kristalle in der Presse, welche fließt ab? Welche Zusammensetzung erwartest du jeweils? Erkläre, wie die Form der Ketten die Kräfte zwischen den Molekülen und damit das Schmelzen beeinflusst. Was ändert sich dabei an den Bindungen im Molekül? Warum gibt es für jede Probe zwei Temperaturangaben?\n\nDie Mühle gewinnt aus einer anderen Saat das Öl S. Dafür hat sie zwei Angebote. Eine Küche will daraus eine kalte Soße machen. S ist als Lebensmittel geeignet und liefert reichlich essenzielle Fettsäuren. Eine Druckerei sucht ein Öl, das die Farbteilchen beim Trocknen auf dem Papier festhält. Im Test bildet S an der Luft einen festen Film. Beide brauchen gleich viel Öl. Die Menge reicht nur für einen Kunden. Bekommt die Küche S, kauft die Druckerei einen gleich geeigneten Stoff aus Erdöl. Bekommt die Druckerei S, braucht die Küche ein gleichwertiges Speiseöl von zusätzlich 8 ha Ackerland.\n\nWem würdest du S liefern? Erkläre, was die Fettsäuren für die Ernährung leisten und wie der Film beim Trocknen entstehen kann. Wäge beides gegen die Folgen für Ackerland und Erdölverbrauch ab. Begründe, was für dich den Ausschlag gibt. Nenne eine fehlende Angabe, die deine Wahl ändern könnte, und sag, wie.\n\n**B · Die nächste Ernte**\n\nFür eine andere Druckfarbe eignen sich nur die flüssigen Anteile zweier weiterer Pflanzenfette. Im Drucktest leisten sie je Kilogramm gleich viel. Die Bäckereien können die festen Anteile gleich gut nutzen und nehmen sie vollständig ab.\n\n| Sorte | Fett je Hektar im Jahr | davon flüssig bei der Trennung |\n| --- | --- | --- |\n| Rot | 1,8 t | 25 % |\n| Blau | 1,5 t | 50 % |\n\n„Rot liefert mehr Fett je Hektar. Mit Rot brauchen wir also weniger Land für die Druckfarbe“, heißt es im erfundenen Einkaufsplan. Prüfe beide Sätze. Berechne dazu für beide Sorten die Fläche für einen Jahresbedarf von 6,75 t flüssigem Anteil. Vergleiche auch, wie viel festes Fett dabei jeweils für Lebensmittel anfällt. Die Bäckereien brauchen in beiden Fällen gleich viel Fett. Was noch fehlt, liefert in beiden Fällen dieselbe dritte Ölpflanze mit gleichbleibendem Ertrag je Hektar. Welche Angabe fehlt dir, um den gesamten Flächenbedarf für Druckfarbe und Backfett zu vergleichen?\n\n---\n\nDu kannst schriftlich oder gesprochen antworten. Schick deine Lösung gern komplett in einer Nachricht. Wenn du nur einzelne Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Abgabe**\n\n**A · Die getrennten Anteile**\n\n**Triacylglycerid:** Vorschlag N ist ein Triacylglycerid.\n- Das Gerüst CH₂–CH–CH₂ ist Glycerin (Propan-1,2,3-triol). Die drei O-Atome sitzen an den drei C-Atomen.\n- Bei N ist jedes O über –O–CO–R mit einer Fettsäure-Kette verknüpft. Das sind drei Esterbindungen, also ein Triester des Glycerins mit drei Fettsäuren.\n- Bei M sitzt in der Mitte nur –O–R. Das ist eine Etherbindung. Es fehlt die Carbonylgruppe C=O am mittleren Kohlenstoff der Acylgruppe, also die Estergruppe. M hat nur zwei Ester- und eine Etherbindung und ist deshalb kein Triacylglycerid.\n\n**Proben P und Q bei 27 °C:**\n- P schmilzt von 32 bis 35 °C und ist bei 27 °C noch fest. P bleibt als Kristalle in der Presse. Ich erwarte überwiegend gesättigte Reste.\n- Q schmilzt von 6 bis 9 °C und ist bei 27 °C flüssig. Q fließt ab. Ich erwarte überwiegend mehrfach ungesättigte Reste mit cis-Doppelbindungen.\n\n**Kräfte zwischen den Molekülen:**\n- Gesättigte Ketten sind gestreckt (Zickzack). Sie liegen dicht nebeneinander und haben viel Kontaktfläche. Daher wirken starke van-der-Waals-Kräfte (Dispersionskräfte). Man braucht mehr Energie bzw. höhere Temperatur, um das Gitter aufzubrechen, und der Schmelzbereich liegt hoch.\n- cis-Doppelbindungen knicken die Kette. Die Moleküle packen schlecht, die Kontaktfläche ist klein und die Dispersionskräfte sind schwächer. Es genügt wenig Energie, daher liegt der Schmelzbereich niedrig. Je mehr cis-Doppelbindungen, desto tiefer liegt er.\n\n**Bindungen im Molekül:** Beim Schmelzen ändert sich nichts an den Bindungen im Molekül. Es ist ein physikalischer Vorgang. Nur die Kräfte zwischen den Molekülen werden überwunden. Die kovalenten Bindungen (Ester, C–C, C=C) bleiben erhalten.\n\n**Zwei Temperaturangaben:** Jede Probe ist ein Gemisch aus vielen verschiedenen Triacylglyceriden mit verschiedenen Ketten. Jedes schmilzt bei einer anderen Temperatur. Es gibt keinen scharfen Schmelzpunkt, sondern einen Bereich. Er beginnt, wenn die ersten Moleküle schmelzen, und endet, wenn alles flüssig ist. Beim Erstarren ist es im Modell derselbe Bereich.\n\n**Öl S:**\n- **Ernährung:** S liefert reichlich essenzielle Fettsäuren, vor allem Linolsäure und α-Linolensäure. Der Körper kann sie nicht selbst herstellen, weil er an diesen Stellen keine Doppelbindungen einbauen kann. Sie sind Bausteine der Zellmembranen und Ausgangsstoffe für Gewebshormone. Man muss sie mit der Nahrung aufnehmen.\n- **Film:** Der feste Film entsteht durch Autoxidation. Luftsauerstoff reagiert an den doppelt allylischen CH₂-Gruppen zwischen den Doppelbindungen. Es bilden sich Radikale und Peroxide. Diese Radikale verknüpfen die Ketten verschiedener Moleküle über C–C- oder C–O-Brücken. So entsteht ein vernetztes, festes Netz, das die Farbteilchen einschließt.\n- **Abwägung:** Bekommt die Küche S, nutzt die Druckerei einen gleich geeigneten Stoff aus Erdöl. Das ist ein fossiler, nicht erneuerbarer Rohstoff mit CO₂-Folgen. Bekommt die Druckerei S, braucht die Küche zusätzlich 8 ha Ackerland.\n- **Entscheidung:** Ich würde S an die Küche liefern. Für die Ernährung ist S wegen der essenziellen Fettsäuren wertvoll, und die Druckerei hat eine gleich gute Alternative. Den Ausschlag gibt für mich, dass Nahrung Vorrang hat und die Druckerei den Ersatz ohne Funktionsverlust bekommt. Die Nachteile sind der Erdölverbrauch und die Emissionen.\n- **Fehlende Angabe:** Mir fehlt die Treibhausgasbilanz (CO₂-Äquivalente) des Erdölstoffs im Vergleich zu den zusätzlichen 8 ha Anbau mit Dünger, Maschinen und möglicher Landnutzungsänderung. Wäre der Erdölstoff deutlich klimaschädlicher als die 8 ha, oder müsste für die 8 ha Wald oder Naturfläche weichen, dann würde ich die Wahl neu prüfen und eventuell die Druckerei wählen.\n\n**B · Die nächste Ernte**\n\n**Flüssiger Anteil je Hektar:**\n- Rot: 1,8 t · 0,25 = 0,45 t/ha\n- Blau: 1,5 t · 0,50 = 0,75 t/ha\n\n**Fläche für 6,75 t flüssigen Anteil:**\n- Rot: 6,75 t : 0,45 t/ha = 15 ha\n- Blau: 6,75 t : 0,75 t/ha = 9 ha\n\n**Festes Fett für Lebensmittel:**\n- Rot: 15 ha · (1,8 − 0,45) t/ha = 15 · 1,35 = 20,25 t\n- Blau: 9 ha · (1,5 − 0,75) t/ha = 9 · 0,75 = 6,75 t\n\nKontrolle über das Gesamtfett: Rot 15 · 1,8 = 27 t, 27 − 6,75 = 20,25 t. Blau 9 · 1,5 = 13,5 t, 13,5 − 6,75 = 6,75 t. Beides stimmt.\n\n**Prüfung der beiden Sätze:**\n- „Rot liefert mehr Fett je Hektar“ stimmt (1,8 t gegenüber 1,5 t).\n- „Mit Rot brauchen wir weniger Land für die Druckfarbe“ stimmt nicht. Für die Druckfarbe zählt nur der flüssige Anteil, und der ist bei Rot mit 25 % so klein, dass Rot 15 ha braucht, Blau nur 9 ha. Rot braucht also 6 ha mehr. Der Fehler ist, vom Gesamtfett auf den nutzbaren Anteil zu schließen.\n\n**Vergleich beim Backfett:** Rot liefert 20,25 t festes Fett, Blau nur 6,75 t, also 13,5 t weniger. Bei gleichem Bedarf der Bäckereien muss bei Blau die dritte Ölpflanze diese 13,5 t ausgleichen.\n\n**Fehlende Angabe:** Ich brauche den Ertrag y der dritten Ölpflanze in t je Hektar. Außerdem brauche ich den Jahresbedarf der Bäckereien, damit ich weiß, wie viel Fett insgesamt noch fehlt. Dieser Bedarf muss mindestens 20,25 t betragen, sonst bliebe bei Rot Fett übrig.\n- Rot braucht insgesamt 15 ha.\n- Blau braucht 9 ha + 13,5 t : y.\n- Beide Wege sind gleich, wenn 13,5 : y = 6 ist, also bei y = 2,25 t/ha.\n- Liegt y über 2,25 t/ha, braucht Blau insgesamt weniger Land. Liegt y darunter, ist es umgekehrt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: **12 von 12 Punkten**. Die Prüfung „Zwei Proben aus einer Ölmühle“ ist damit bestanden und gespeichert.\n\n**A1 – Triacylglycerid (3/3):** N ist ein Glycerintriester mit drei Esterbindungen. Bei M hast du richtig benannt, dass die mittlere C=O-Gruppe fehlt. M hat nur zwei Ester- und eine Etherbindung.\n\n**A2 – Proben P und Q (3/3):**\n- P bleibt bei 27 °C als Kristalle in der Presse, weil die Reste überwiegend gesättigt sind. Sie liegen gestreckt und dicht nebeneinander, daher wirken viele Van-der-Waals-Kräfte.\n- Q fließt ab, weil die cis-Knicke die Packung stören.\n- Beim Schmelzen bleiben alle Bindungen im Molekül erhalten. Die zwei Temperaturangaben hast du damit erklärt, dass jede Probe ein Gemisch verschiedener Triacylglyceride ist.\n\n**A3 – Öl S (3/3):**\n- Du hast die essenziellen Fettsäuren und die Filmbildung durch Autoxidation und Vernetzung erklärt.\n- Dagegen hast du Erdölverbrauch und die 8 ha Ackerland abgewogen.\n- Die Wahl der Küche hast du begründet. Als fehlende Angabe hast du die Treibhausgasbilanz und die Landnutzung genannt und gesagt, wie sie deine Wahl ändern könnte.\n\n**B – Die nächste Ernte (3/3):**\n- Rot liefert 0,45 t flüssigen Anteil je Hektar und braucht 15 ha. Blau liefert 0,75 t je Hektar und braucht 9 ha. Der Satz „Rot braucht weniger Land“ ist also falsch.\n- Beim festen Fett fallen bei Rot 20,25 t an, bei Blau 6,75 t. Die Differenz beträgt 13,5 t.\n- Dein Kontrollrechnen über das Gesamtfett war sauber.\n- Mit dem Ertrag y der dritten Pflanze hast du die Gleichheitsschwelle bei y = 2,25 t/ha gefunden. Das passt zur Musterlösung: 13,5 t entsprechen bei dieser Schwelle genau 6 ha.\n\nZur Musterlösung gibt es nur kleine Unterschiede. Dort wird bei S die Druckerei erwogen, wenn die Küchenpflanzen auf Brachflächen ohne Lebensraumverlust wachsen könnten. Bei dir war es die Klimabilanz der 8 ha. Beide Begründungen sind fachlich gleichwertig.\n\nIn meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert. Aktuell ist kein weiteres Lernziel offen. Wenn du weitermachen möchtest, sag Bescheid. Sonst ist das ein guter Punkt für eine Pause. Frohe Weihnachten!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.4,
+    "learner": 33.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und das Feedback! Eine Frage habe ich noch: Bei Teil A1 hast du geschrieben, dass bei M die mittlere C=O-Gruppe fehlt. Heißt das, dass M deshalb auch kein Ester mehr an dieser Stelle ist, sondern ein Ether, und dass das für die Verseifung eine Rolle spielt, weil sich die Etherbindung nicht spalten lässt wie eine Esterbindung?\n\nDanach würde ich gern weiterlernen, ich habe heute noch Zeit und möchte mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Ja, deine Überlegung stimmt.\n\n**Ester oder Ether:** Ohne die C=O-Gruppe sitzt an der mittleren Position nur C–O–C. Das ist ein Ether, kein Ester mehr. Bei N sitzt dort –O–CO–R. Das ist eine Estergruppe.\n\n**Verseifung:**\n- Beim Ester ist das Carbonyl-C durch die C=O-Gruppe positiv polarisiert. Ein OH⁻-Ion kann dort angreifen. Es entsteht ein tetraedrisches Zwischenprodukt, und die C–O-Bindung zum Glycerin wird gespalten. Am Ende stehen das Carboxylat (die Seife) und der Alkohol.\n- Beim Ether fehlt dieser elektrophile Angriffspunkt. Ein C–O–C-Ether ist gegen Laugen stabil. Unter den üblichen Verseifungsbedingungen bleibt er unverändert. Spalten lässt er sich nur unter drastischen Bedingungen, zum Beispiel mit konzentrierter HI oder HBr.\n- Bei M würden also nur die zwei äußeren Estergruppen verseift. Du bekämest zwei Fettsäure-Anionen. Die mittlere Kette bliebe als Ether am Glycerin hängen. Vollständig würde M nicht in Glycerin und drei Fettsäuren zerfallen.\n\nDaran erkennt man auch, warum die Estergruppe für Fette so wichtig ist. Sie macht Fette hydrolysierbar und damit zu Seifen und Biodiesel verarbeitbar. Außerdem können Lipasen sie im Körper spalten.\n\n---\n\n**Zum Weiterlernen:** Im Moment ist kein Lernziel aktiv und kein Lernplan eingerichtet. Deshalb wähle ich nichts automatisch aus. Du kannst einen Bereich als Schwerpunkt wählen:\n\n1. **Fette und Kraftstoffe**. Dort bist du gerade, und die Themen schließen direkt an dein Wissen an.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II** (der breite Gesamtbereich)\n4. **Chemie** (das ganze Fach)\n\nIch würde dir **Fette und Kraftstoffe** empfehlen. Sag mir einfach, welchen Bereich du möchtest. Dann lege ich ihn fest und wir starten mit dem nächsten Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, jetzt ist mir klar, warum die Estergruppe für die Verseifung entscheidend ist. Ich nehme deine Empfehlung: **Fette und Kraftstoffe**. Damit möchte ich gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Dein aktives Lernziel: Fettkennzahlen strukturbezogen auswerten\n\nEin Speiseöl riecht nach einiger Zeit ranzig, ein anderes noch frisch. Im Labor stehen zu jedem Öl zwei Zahlen: die **Verseifungszahl** und die **Iodzahl**. Was verraten sie über die Moleküle und über die Haltbarkeit?\n\n**Die Idee an einem Beispiel: Trilinolein**\n\nTrilinolein hat die Formel C₅₇H₉₈O₆, trägt drei Linolsäurereste mit je zwei C=C-Doppelbindungen und wiegt 879,4 g/mol.\n\n- **Verseifungszahl:** Sie gibt an, wie viele **mg KOH** man je **g Fett** zum Verseifen braucht. Pro Estergruppe wird ein OH⁻ verbraucht. Ein Mol Fett braucht also 3 mol KOH, das sind 3 · 56,1 g = 168 300 mg. Geteilt durch 879,4 g ergibt das etwa **191 mg/g**. Je leichter die Triester, desto mehr Estergruppen stecken in einem Gramm, und desto höher liegt die Zahl.\n- **Iodzahl:** Sie gibt an, wie viel **g Iod (I₂)** rechnerisch an **100 g Fett** addiert werden. Jede C=C-Doppelbindung zählt für ein I₂, die C=O-Bindungen der Ester zählen nicht. Bei Trilinolein sind das 6 mol I₂ à 253,8 g je 879,4 g Fett, umgerechnet auf 100 g etwa **173 g**.\n- **Grenzen:** Ein Wechsel von cis zu trans ändert weder Masse noch Zahl der Doppelbindungen. Bei Gemischen erfährst du nur die Summe der Gruppen je Fettmasse. Eine hohe Iodzahl deutet auf viele mehrfach ungesättigte Reste hin, und die reagieren leichter mit Luftsauerstoff. Wie lange ein Öl frisch bleibt, hängt aber auch von Licht, Wärme und Luftzutritt ab.\n\n**Deine Aufgabe: Stimmt der Eintrag im Laborbuch?**\n\nIn einem erfundenen Laborbuch stehen zwei Messungen am selben Fett. Es enthält nur Triacylglyceride. Rechne mit 56,1 g/mol für KOH und 253,8 g/mol für I₂.\n\n- Für **17,228 g** Fett braucht man bei der Verseifung **3,366 g** KOH.\n- Bei der Iodbestimmung entspricht das Ergebnis für dieselbe Fettmasse **5,076 g** Iod.\n\n1. Wie groß sind Verseifungszahl und Iodzahl? Berechne aus den ursprünglichen Messwerten, wie viel Mol Fettmoleküle und wie viel Mol Doppelbindungen in den Ketten auf diese Portion kommen.\n2. Ein Eintrag nennt je Molekül einen Palmitinsäurerest, einen Ölsäurerest und einen Stearinsäurerest. Nur der Ölsäurerest trägt eine Doppelbindung in der Kette. Die molare Masse beträgt 861,4 g/mol. Passt der Eintrag zu beiden Messungen? Muss er stimmen? Prüfe, ob auch ein anders gebautes Molekül passen würde.\n3. Eine zweite Probe besteht aus Tripalmitin mit drei gesättigten Resten und 807,3 g/mol. Welche Probe hat die höhere Verseifungszahl? Welche dürfte unter sonst gleichen Bedingungen leichter durch Luftsauerstoff verändert werden? Begründe beides und nenne eine Grenze deiner Vorhersage.\n\nLeg gern los. Wenn du bei einem Schritt unsicher bist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:42e4456a-65c9-50c8-8dea-9730227f169b"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "17772924-46b6-5747-a77b-a8c6944d109d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 2.3
+   }
+  }
+ ]
+}

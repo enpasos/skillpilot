@@ -1,0 +1,1016 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b208c7f8-9da5-5426-ad76-5e0e69180a6d",
+ "label": "solid-and-liquid-fats",
+ "title": "Feste und flüssige Fette",
+ "taskId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+ "contentSha256": "sha256:b6e3bde8cf067919602fb305b0727129f4167671bcbd2a71bb6f5cdbe8ffec29",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cb589c4e543c79b33e250c58eb691cf8614865c3ef5c14b35caa8f9588b8f4f1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-1ee282fe",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "solid-and-liquid-fats"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-1ee282fe/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:b144fdf685bafdbcdb80b285a5a14e01fc74d0d14d40bd3734a891ea030771bb",
+   "sha256": "sha256:1747b5dc74256a7336fc344d4598a4f27ab5f9384370fc455cfe1618c0cab56b",
+   "bytes": 49851,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:16298187ae4d16f174e7752b55c410e3405e861fba7ca88b79487186512aebed",
+    "rubricRevision": "sha256:49185add8f516f04dd0ad0bc348e5a7e92753ebd1b370a92f5409d5f8464d0b8",
+    "fingerprint": "sha256:3790320772edb5d647d6d11493edcc76e4a6531a2404dac464d93f8638a9d848",
+    "passedAt": "2026-12-24T19:58:30.286955Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:16298187ae4d16f174e7752b55c410e3405e861fba7ca88b79487186512aebed",
+    "rubricRevision": "sha256:49185add8f516f04dd0ad0bc348e5a7e92753ebd1b370a92f5409d5f8464d0b8",
+    "fingerprint": "sha256:3790320772edb5d647d6d11493edcc76e4a6531a2404dac464d93f8638a9d848",
+    "passedAt": "2026-12-24T19:58:30.286955Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "toTitle": "Seifen herstellen",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:55:47.189Z",
+   "endedAt": "2026-12-24T19:56:50.900Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:56:52.331Z",
+   "endedAt": "2026-12-24T19:59:33.278Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2f3cdec5-f845-5b0f-841e-8b1d47de0281": "Fette über Struktur und Eigenschaften erklären",
+  "7371c82e-6668-5ddc-ba78-347113fcddf8": "Fettverwendung kriteriengeleitet bewerten",
+  "065ba94f-4069-5719-b2ba-a686ab53f88c": "Zwei Proben aus einer Ölmühle",
+  "6765f741-42a6-55c5-a218-81b883b1f5ae": "Seifen herstellen",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen"
+ },
+ "cost": {
+  "coachUsd": 0.9131,
+  "learnerUsd": 0.262,
+  "totalUsd": 1.1751
+ },
+ "startedAt": "2026-12-24T19:55:47.189Z",
+ "finishedAt": "2026-12-24T19:59:33.278Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein aktives Lernziel geladen und starte jetzt damit.\n\n**Dein aktives Lernziel: Fette über Struktur und Eigenschaften erklären**\n\nIn der Küche sind es 20 °C. Das Olivenöl läuft vom Löffel, das Kokosfett musst du abstechen. Beides kommt aus Pflanzen. Warum ist das eine flüssig und das andere fest?\n\nZum Einstieg zwei Fragen. Antworte so, wie du es gerade erklären könntest, es muss nicht perfekt sein:\n\n1. Ein Fett ist ein Triacylglycerid. Was heißt das für den Bau des Moleküls? Woraus besteht es, und was verbindet die Teile?\n2. Was vermutest du: Warum ist Olivenöl bei 20 °C flüssig und Kokosfett fest? Denk dabei an die Ketten der Fettsäuren.\n\nWenn dir das Thema neu ist oder du unsicher bist, sag einfach Bescheid. Dann erkläre ich es dir Schritt für Schritt mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2f3cdec5-f845-5b0f-841e-8b1d47de0281"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Triacylglycerid besteht aus einem Glycerin-Molekül (drei OH-Gruppen), an das drei Fettsäuren über Esterbindungen gebunden sind. Olivenöl hat vermutlich viele ungesättigte Fettsäuren mit C=C-Doppelbindungen, die Knicke in die Ketten bringen, sodass sich die Moleküle schlecht packen und die van-der-Waals-Kräfte schwächer sind, während Kokosfett gesättigte, gerade Ketten hat, die sich dicht anlagern und daher erst bei höherer Temperatur schmelzen.",
+   "coach": [
+    "Das ist ein guter Start. Der Bau des Triacylglycerids stimmt: Glycerin mit drei OH-Gruppen, drei Fettsäurereste und Esterbindungen. Auch deine Erklärung für Olivenöl und Kokosfett passt. Knicke durch Doppelbindungen führen zu schlechterer Packung und schwächeren Van-der-Waals-Kräften. Gerade, gesättigte Ketten lagern sich dichter an.\n\nJetzt kommt eine Aufgabe, die du allein löst. Sie prüft, ob du das auch auf neue Fälle anwenden kannst.\n\n**Zweimal dieselbe Summenformel**\n\nZwei reine Fettsäuren haben die Summenformel C₁₈H₃₄O₂. Bei beiden sitzt eine Doppelbindung zwischen dem neunten und zehnten Kohlenstoffatom. Bei Ölsäure liegen die Kettenstücke auf derselben Seite der Doppelbindung, bei Elaidinsäure auf entgegengesetzten Seiten. Eine der Säuren schmilzt bei etwa 14 °C, die andere bei etwa 44 °C.\n\n**a)** Ordne die Schmelztemperaturen zu. Begründe, warum das Zählen der Doppelbindungen hier nicht reicht.\n\n**b)** An einem Glycerinmolekül reagieren zwei Hydroxygruppen mit je einem Molekül Elaidinsäure. Die dritte bleibt frei. Ist das Produkt ein Triacylglycerid? Begründe das. Beschreibe außerdem, wie daraus mit Palmitinsäure, einer gesättigten Fettsäure, ein Triacylglycerid werden kann.\n\n**c)** Im fertigen Triester ersetzt du in Gedanken die beiden Elaidinsäurereste durch Ölsäurereste. Wie dürfte sich die Schmelztemperatur ändern? Kannst du dafür einen Wert aus der Aufgabe übernehmen? Begründe beides."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ölsäure (cis, Kettenstücke auf derselben Seite) schmilzt bei etwa 14 °C, Elaidinsäure (trans) bei etwa 44 °C.\nBegründung: Beide haben genau eine C=C-Doppelbindung, also hilft Zählen nicht. Entscheidend ist die Geometrie. Die cis-Doppelbindung knickt die Kette ab, die Moleküle packen schlecht, die van-der-Waals-Kräfte wirken an weniger Kontaktstellen, und es braucht weniger Energie zum Schmelzen. Die trans-Säure ist fast gestreckt, ähnlich wie eine gesättigte Kette. Sie packt dichter, die Kräfte sind stärker, und der Schmelzpunkt liegt höher.\n\n**b)** Nein, das Produkt ist kein Triacylglycerid, sondern ein Diacylglycerid. Es sind nur zwei der drei OH-Gruppen verestert, die dritte bleibt frei. Ein Triacylglycerid braucht drei Esterbindungen.\nMit Palmitinsäure: Die freie OH-Gruppe reagiert mit der Carboxygruppe der Palmitinsäure in einer Veresterung (Kondensation, Wasser wird abgespalten, meist mit Säurekatalyse). Dann sind alle drei OH-Gruppen verestert, und es entsteht ein gemischtes Triacylglycerid mit zwei Elaidinsäureresten und einem Palmitinsäurerest.\n\n**c)** Die Schmelztemperatur dürfte sinken. Die cis-Reste bringen Knicke in die Ketten, das Molekül packt schlechter, und die Wechselwirkungen sind schwächer.\nEinen Wert aus der Aufgabe kann ich nicht direkt übernehmen. Die 14 °C und 44 °C gelten für die freien, reinen Fettsäuren. Der Triester ist ein anderer Stoff: Er hat eine andere Molekülgröße und andere Zwischenmolekularkräfte, weil keine Carboxygruppen mit Wasserstoffbrücken mehr vorliegen. Außerdem hängt der Schmelzpunkt auch vom Palmitinsäurerest ab. Ich kann also nur die Richtung (niedriger als beim Elaidinsäure-Triester) sagen, aber keine genaue Zahl.",
+   "coach": [
+    "Das war eine saubere Lösung. Nach meiner Einschätzung ist dieses Lernziel („Fette über Struktur und Eigenschaften erklären“) damit gemeistert und gespeichert.\n\n- **a)** Du hast die Schmelztemperaturen richtig zugeordnet: Ölsäure (cis) schmilzt bei etwa 14 °C, Elaidinsäure (trans) bei etwa 44 °C. Du hast außerdem richtig begründet, dass die Geometrie entscheidet und nicht die Zahl der Doppelbindungen. Dabei hast du Knick, Packung und Van-der-Waals-Kräfte genutzt.\n- **b)** Du hast das Produkt als Diacylglycerid erkannt, weil eine OH-Gruppe frei bleibt. Du hast auch die dritte Veresterung mit Palmitinsäure richtig beschrieben.\n- **c)** Du hast die Richtung richtig vorhergesagt: Mit Ölsäureresten sinkt die Schmelztemperatur. Besonders gut hast du erkannt, dass die Werte der freien Säuren nicht auf den Triester übertragbar sind.\n\nAls Nächstes schlägt SkillPilot das Ziel **„Fettverwendung kriteriengeleitet bewerten“** vor. Dabei bewertest du die Verwendung von Fetten in Ernährung und Technik und als nachwachsende Rohstoffe. Du nutzt dafür chemische Eigenschaften und Nachhaltigkeitskriterien.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7371c82e-6668-5ddc-ba78-347113fcddf8"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fettverwendung kriteriengeleitet bewerten\n\nAus derselben Ernte kann eine Ölmühle Salatöl liefern oder Öl für eine Maschine. Wäre es Verschwendung, mit einem Speiseöl ein Lager zu schmieren, in dem sich eine Welle dreht?\n\nFrag dich dazu zuerst, was das Öl jeweils leisten soll. Als Lebensmittel liefert Fett rund 37 kJ Energie je Gramm. Dazu kommen essenzielle Fettsäuren wie die Linolsäure. Im Lager soll ein flüssiger Film die Metallflächen trennen, damit sie weniger reiben. Dafür kann ein Pflanzenöl ein Erdöl-Schmiermittel ersetzen, wenn der Film im Betrieb hält. Ob das Öl dort verschwendet ist, hängt auch davon ab, was es ersetzt und was sein Anbau verdrängt.\n\nDas probierst du jetzt an einem neuen Fall selbst aus.\n\n**Was wird aus dem Frittieröl?**\n\nEine Mensa gibt gebrauchtes Frittieröl ab. Es eignet sich nicht mehr für Lebensmittel. Eine Seifenfabrik kann daraus ebenso gute Seife machen wie aus frischem Speiseöl. Die Daten sind erfunden. Von 800 kg gebrauchtem Frittieröl bleiben nach dem Reinigen 80 % übrig. Jedes Kilogramm davon ersetzt ein Kilogramm frisches Öl. Die Reinigung braucht zusätzlich 150 kWh Strom. Eine Kilowattstunde ist eine Einheit für Energie.\n\n**a)** Wie viel frisches Öl spart die Fabrik? Wie viel Energie würde diese Menge als Lebensmittel liefern? Rechne mit 37 kJ je Gramm.\n\n**b)** Das frische Öl enthält viele mehrfach ungesättigte Reste. Was spricht bei langer Lagerung an der Luft dagegen, es als Vorrat für die Küche zu kaufen?\n\n**c)** Welchen Rohstoff würdest du für die Seife wählen? Wäge bei gleicher Seifenmenge den Strombedarf gegen die Nutzung als Lebensmittel ab. Welche Information über den Strom wäre für dein Urteil wichtig?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Das Lernziel „Fette über Struktur und Eigenschaften erklären“ hast du heute geschafft. Die Aufgabe zum Frittieröl wartet dann auf dich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fettverwendung kriteriengeleitet bewerten\n\nAus derselben Ernte kann eine Ölmühle Salatöl liefern oder Öl für eine Maschine. Wäre es Verschwendung, mit einem Speiseöl ein Lager zu schmieren? Das hängt davon ab, was das Öl jeweils leisten soll und was sein Anbau verdrängt.\n\n**Kurz erklärt**\n- **Als Lebensmittel** liefert Fett etwa 37 kJ je Gramm. Linolsäure ist essenziell: Der Körper braucht sie und kann sie nicht selbst herstellen.\n- **Im Lager** soll ein flüssiger Film die Metallflächen trennen. Ein Pflanzenöl kann dort Erdöl-Schmierstoff ersetzen, wenn der Film im Betrieb hält.\n- **Mehrfach ungesättigte Reste**, zum Beispiel Linolsäure mit zwei C=C-Doppelbindungen, reagieren leicht mit Luftsauerstoff. Speiseöl wird dadurch ranzig, und ein Schmieröl kann unbrauchbar werden. In Ölfarbe ist dieselbe Reaktion nützlich, weil die Moleküle sich zu einem Netz verbinden und einen festen Film bilden.\n- **Flächenbedarf:** Für 2,8 t Öl im Jahr brauchst du bei Raps (0,7 t/ha) 4 ha und bei Soja (0,4 t/ha) 7 ha. Bei knappem Acker wäre Raps die bessere Wahl. „Beides wächst nach, also ist es egal“ übersieht, was auf dem Land sonst wachsen könnte.\n\n**Deine Aufgabe: Was wird aus dem Frittieröl?**\nEine Mensa gibt gebrauchtes Frittieröl ab. Es eignet sich nicht mehr für Lebensmittel. Eine Seifenfabrik kann daraus ebenso gute Seife machen wie aus frischem Speiseöl. Die Daten sind erfunden. Von 800 kg gebrauchtem Frittieröl bleiben nach dem Reinigen 80 % übrig. Jedes Kilogramm davon ersetzt ein Kilogramm frisches Öl. Die Reinigung braucht zusätzlich 150 kWh Strom.\n\n1. Wie viel frisches Öl spart die Fabrik? Wie viel Energie würde diese Menge als Lebensmittel liefern?\n2. Das frische Öl enthält viele mehrfach ungesättigte Reste. Was spricht bei langer Lagerung an der Luft dagegen, es als Vorrat für die Küche zu kaufen?\n3. Welchen Rohstoff würdest du für die Seife wählen? Wäge bei gleicher Seifenmenge den Strombedarf gegen die Nutzung als Lebensmittel ab. Welche Information über den Strom wäre für dein Urteil wichtig?\n\nVielleicht hast du dieses Ziel schon früher bearbeitet. Ich sehe diese Arbeit nicht. Was hast du schon gelöst? Dann kann ich die Aufgabe darauf abstimmen. Du kannst auch direkt loslegen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe das Ziel noch nicht bearbeitet und lege direkt los.\n\n**1. Gespartes Öl und Energie**\nRechnung: 800 kg · 0,80 = 640 kg frisches Öl gespart.\nEnergie als Lebensmittel: 640 000 g · 37 kJ/g = 23 680 000 kJ ≈ 23,7 GJ.\nUmrechnung: 23 680 000 kJ : 3600 kJ/kWh ≈ 6580 kWh.\nProbe: 640 kg · 37 MJ/kg = 23 680 MJ, das passt.\n\n**2. Frisches Öl als Küchenvorrat**\nMehrfach ungesättigte Reste wie Linolsäure haben C=C-Doppelbindungen, die leicht mit Luftsauerstoff reagieren. Bei langer Lagerung wird das Öl dadurch ranzig. Es schmeckt und riecht schlecht und enthält unerwünschte Reaktionsprodukte. Als Vorrat ist es deshalb schlecht geeignet, besonders wenn es offen steht oder warm und hell gelagert wird.\n\n**3. Rohstoff für die Seife**\nIch würde das gereinigte Frittieröl nehmen.\n- Es liefert gleich gute Seife und ist kein Lebensmittel mehr, es konkurriert also nicht mit der Ernährung.\n- Das frische Öl müsste für 640 kg bei Raps (0,7 t/ha) auf 0,64 : 0,7 ≈ 0,9 ha angebaut werden. Diese Fläche bleibt frei, wenn man das Altöl nimmt.\n- Der Preis dafür sind 150 kWh Strom. Das ist wenig im Vergleich zu den etwa 6580 kWh, die das frische Öl als Lebensmittel liefern könnte. Beide Größen sind aber nicht direkt gleichwertig, weil es einmal Strom und einmal Nahrungsenergie ist.\n\nWichtig für mein Urteil wäre, wie der Strom erzeugt wird: Ökostrom oder Kohlestrom, also wie viel CO₂ je kWh entsteht. Bei sehr CO₂-intensivem Strom müsste ich die Bilanz genauer prüfen. Außerdem wäre interessant, ob das frische Öl sowieso als Abfall oder Nebenprodukt anfiele.",
+   "coach": [
+    "Das Ziel „Fettverwendung kriteriengeleitet bewerten“ ist nach meiner Einschätzung erreicht und gespeichert.\n\n- **Teil 1:** 800 kg · 0,80 = 640 kg gespartes Frischöl. Mit 37 kJ/g ergibt das etwa 23,7 GJ, also rund 6580 kWh. Die Probe über MJ/kg war eine saubere Kontrolle.\n- **Teil 2:** Du hast richtig erklärt, dass die C=C-Doppelbindungen der mehrfach ungesättigten Reste mit Luftsauerstoff reagieren. Das Öl wird dadurch ranzig, und das spricht gegen eine lange Lagerung als Küchenvorrat.\n- **Teil 3:** Dein Urteil für das Altöl ist gut begründet. Du hast Flächen- und Nahrungskonkurrenz mit etwa 0,9 ha Raps und dem Strombedarf von 150 kWh abgewogen. Du hast außerdem angemerkt, dass Strom und Nahrungsenergie nicht direkt vergleichbar sind. Die wichtige Zusatzinformation hast du genannt: die CO₂-Intensität des Stroms.\n\nAls Nächstes wäre die Prüfungsaufgabe „Zwei Proben aus einer Ölmühle“ dran. Sie behandelt Glycerintriester, Schmelzverhalten und die Nutzung der Ernte. Passt das für dich, oder möchtest du vorher noch etwas zu diesem Ziel fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "065ba94f-4069-5719-b2ba-a686ab53f88c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Proben aus einer Ölmühle\n\nDas ist eine Prüfungsaufgabe, wie eine Klausur. Du bearbeitest alles allein und gibst einmal ab. Bis dahin kann ich nichts prüfen, bestätigen oder Hinweise geben. Du kannst in Teilen schicken, dann bestätige ich nur den Empfang und frage, ob noch etwas folgt. Maximal sind **12 Punkte** möglich.\n\n---\n\nEine Ölmühle kühlt ein Pflanzenfett ab, bis ein Teil davon fest wird. In einer Presse trennt sie die Flüssigkeit von den festen Kristallen. Beide Anteile sind Gemische. Im Modell ist der Temperaturbereich beim Erstarren derselbe wie beim Schmelzen. Der Betrieb und alle Messwerte sind erfunden.\n\n**A · Die getrennten Anteile**\n\nIm Labor liegen zwei Vorschläge für ein Triacylglycerid aus der Ernte. Beide Moleküle haben in der Mitte die Kette CH₂–CH–CH₂. An deren äußeren Kohlenstoffatomen sitzt jeweils –O–CO–R. Am mittleren sitzt bei M die Gruppe –O–R, bei N die Gruppe –O–CO–R. Jedes R steht für eine lange Kohlenwasserstoffkette. Die Ketten können verschieden sein.\n\nWelcher Vorschlag zeigt ein Triacylglycerid? Begründe am Gerüst und an den Verknüpfungen mit den Ketten. Was genau fehlt beim anderen Vorschlag in der Mitte?\n\nBeim Erwärmen schmilzt Probe P von 32 °C bis 35 °C, Probe Q von 6 °C bis 9 °C. Die Ketten sind in beiden Proben ähnlich lang. In einem Anteil sind die meisten Reste gesättigt, im anderen tragen die meisten mehrere cis-Doppelbindungen.\n\nWelche Probe bleibt bei 27 °C als Kristalle in der Presse, welche fließt ab? Welche Zusammensetzung erwartest du jeweils? Erkläre, wie die Form der Ketten die Kräfte zwischen den Molekülen und damit das Schmelzen beeinflusst. Was ändert sich dabei an den Bindungen im Molekül? Warum gibt es für jede Probe zwei Temperaturangaben?\n\nDie Mühle gewinnt aus einer anderen Saat das Öl S. Dafür hat sie zwei Angebote. Eine Küche will daraus eine kalte Soße machen. S ist als Lebensmittel geeignet und liefert reichlich essenzielle Fettsäuren. Eine Druckerei sucht ein Öl, das die Farbteilchen beim Trocknen auf dem Papier festhält. Im Test bildet S an der Luft einen festen Film. Beide brauchen gleich viel Öl. Die Menge reicht nur für einen Kunden. Bekommt die Küche S, kauft die Druckerei einen gleich geeigneten Stoff aus Erdöl. Bekommt die Druckerei S, braucht die Küche ein gleichwertiges Speiseöl von zusätzlich 8 ha Ackerland.\n\nWem würdest du S liefern? Erkläre, was die Fettsäuren für die Ernährung leisten und wie der Film beim Trocknen entstehen kann. Wäge beides gegen die Folgen für Ackerland und Erdölverbrauch ab. Begründe, was für dich den Ausschlag gibt. Nenne eine fehlende Angabe, die deine Wahl ändern könnte, und sag, wie.\n\n**B · Die nächste Ernte**\n\nFür eine andere Druckfarbe eignen sich nur die flüssigen Anteile zweier weiterer Pflanzenfette. Im Drucktest leisten sie je Kilogramm gleich viel. Die Bäckereien können die festen Anteile gleich gut nutzen und nehmen sie vollständig ab.\n\n| Sorte | Fett je Hektar im Jahr | davon flüssig bei der Trennung |\n| --- | --- | --- |\n| Rot | 1,8 t | 25 % |\n| Blau | 1,5 t | 50 % |\n\n„Rot liefert mehr Fett je Hektar. Mit Rot brauchen wir also weniger Land für die Druckfarbe“, heißt es im erfundenen Einkaufsplan. Prüfe beide Sätze. Berechne dazu für beide Sorten die Fläche für einen Jahresbedarf von 6,75 t flüssigem Anteil. Vergleiche auch, wie viel festes Fett dabei jeweils für Lebensmittel anfällt. Die Bäckereien brauchen in beiden Fällen gleich viel Fett. Was noch fehlt, liefert in beiden Fällen dieselbe dritte Ölpflanze mit gleichbleibendem Ertrag je Hektar. Welche Angabe fehlt dir, um den gesamten Flächenbedarf für Druckfarbe und Backfett zu vergleichen?\n\n---\n\nSchick mir deine vollständige Bearbeitung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 Welcher Vorschlag ist ein Triacylglycerid?**\nN ist das Triacylglycerid. Das Gerüst CH₂–CH–CH₂ ist Glycerin (Propan-1,2,3-triol). An allen drei Kohlenstoffatomen muss je eine Fettsäure über eine Esterbindung –O–CO–R hängen. Das ist bei N der Fall: drei Esterbindungen und drei Ketten R.\nBei M sitzt am mittleren C nur –O–R. Das ist eine Etherbindung. Es fehlt die Carbonylgruppe C=O am mittleren Kohlenstoff, also der Säureanteil der Fettsäure. M ist deshalb nur an den äußeren Positionen ein Ester und kein Triacylglycerid.\n\n**A2 Proben P und Q**\n- Bei 27 °C liegt P (Schmelzbereich 32–35 °C) noch unterhalb des Schmelzbereichs und bleibt als Kristalle in der Presse.\n- Q (6–9 °C) ist bei 27 °C schon lange flüssig und fließt ab.\n- P besteht überwiegend aus Triacylglyceriden mit gesättigten Resten. Q besteht überwiegend aus Triacylglyceriden mit mehrfach ungesättigten Resten mit mehreren cis-Doppelbindungen.\n- Gesättigte Ketten sind gestreckt und lagern sich dicht und parallel aneinander. Das ergibt große Kontaktflächen und starke van-der-Waals-Kräfte zwischen den Molekülen. Man braucht mehr Energie zum Schmelzen, also eine höhere Temperatur.\n- Cis-Doppelbindungen knicken die Kette. Die Moleküle packen schlecht, die Kontaktfläche ist klein, die van-der-Waals-Kräfte sind schwächer, und der Schmelzbereich liegt tiefer.\n- An den Bindungen im Molekül ändert sich beim Schmelzen nichts. Es werden keine kovalenten Bindungen gespalten, nur die zwischenmolekularen Kräfte überwunden.\n- Es gibt zwei Temperaturangaben, weil jede Probe ein Gemisch verschiedener Triacylglyceride mit verschiedenen Ketten ist. Sie hat keinen scharfen Schmelzpunkt, sondern einen Bereich. Er beginnt, wenn die ersten Moleküle schmelzen, und endet, wenn die letzten flüssig sind. Beim Erstarren gilt im Modell derselbe Bereich.\n\n**A3 Öl S**\nIch würde S an die Druckerei liefern.\n- **Ernährung:** Die essenziellen Fettsäuren (Linolsäure, Linolensäure) kann der Körper nicht selbst bilden. Fett liefert außerdem etwa 37 kJ/g und hilft bei der Aufnahme fettlöslicher Vitamine. Das gilt aber für jedes Speiseöl mit diesen Fettsäuren. Die Küche kann also auf ein anderes Speiseöl ausweichen.\n- **Filmbildung:** Die mehrfach ungesättigten Reste haben C=C-Doppelbindungen. Diese reagieren an der Luft mit Sauerstoff. Dabei verbinden sich die Ketten verschiedener Moleküle miteinander, es entsteht ein Netz, und der Film wird fest und hält die Farbteilchen.\n- **Abwägung:** Liefere ich an die Druckerei, brauche ich 8 ha zusätzliches Ackerland für Speiseöl. Liefere ich an die Küche, wird in der Druckerei Erdöl verbraucht. Das ist ein fossiler, nicht nachwachsender Rohstoff.\n- **Ausschlag:** Für mich entscheidet, dass S in der Druckerei einen Stoff ersetzt, der sich nicht erneuert. Die Küche hat dagegen eine nachwachsende Alternative.\n- **Fehlende Angabe:** Ich weiß nicht, wie knapp das Land ist und was auf den 8 ha sonst wachsen würde. Wäre das Land knapp oder würde dort sonst Nahrung für Menschen wachsen, würde ich S an die Küche geben. Wäre es dagegen ungenutzte Fläche, bliebe die Entscheidung für die Druckerei. Auch die Menge des ersetzten Erdöls (CO₂) wäre wichtig.\n\n**Teil B**\n\n**Flüssiger Anteil je Hektar**\n- Rot: 1,8 t · 0,25 = 0,45 t/ha\n- Blau: 1,5 t · 0,50 = 0,75 t/ha\n\n**Fläche für 6,75 t flüssigen Anteil**\n- Rot: 6,75 : 0,45 = 15 ha\n- Blau: 6,75 : 0,75 = 9 ha\n\n**Festes Fett für Lebensmittel**\n- Rot: 15 ha · 1,8 t/ha = 27 t Fett insgesamt, davon 27 − 6,75 = 20,25 t fest.\n- Blau: 9 ha · 1,5 t/ha = 13,5 t Fett insgesamt, davon 13,5 − 6,75 = 6,75 t fest.\n\n**Prüfung der beiden Sätze**\n- Der erste Satz stimmt: Rot liefert mit 1,8 t/ha mehr Fett je Hektar als Blau mit 1,5 t/ha.\n- Der Schluss „also weniger Land für die Druckfarbe\" ist falsch. Für die Druckfarbe zählt nur der flüssige Anteil. Rot braucht dafür 15 ha, Blau nur 9 ha.\n- Dafür fällt bei Rot mehr festes Fett an (20,25 t gegenüber 6,75 t). Das ist ein Unterschied von 13,5 t.\n\n**Fehlende Angabe für den Gesamtvergleich**\nMir fehlt der Ertrag der dritten Ölpflanze je Hektar (y in t/ha). Ich nehme an, dass der Backfettbedarf mindestens 20,25 t beträgt. Dann muss die dritte Pflanze bei Blau 13,5 t mehr liefern als bei Rot. Das sind 13,5 : y Hektar zusätzlich.\n- Gesamtfläche Blau: 9 ha + 13,5/y\n- Gesamtfläche Rot: 15 ha\n- Blau braucht insgesamt weniger Land, wenn 13,5/y < 6 ha gilt, also bei y > 2,25 t/ha.\n\nZusätzlich fehlt mir der genaue Backfettbedarf. Wäre er kleiner als 20,25 t, würde bei Rot ein Teil des festen Fetts übrig bleiben und der Vergleich verschöbe sich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Zwei Proben aus einer Ölmühle“ bestanden. Das Ergebnis ist gespeichert, das Ziel gilt als gemeistert. Zum Bestehen waren 10 Punkte nötig.\n\n**A1 (3/3):** Du hast N als Triacylglycerid erkannt, weil das Glyceringerüst drei Estergruppen mit je einer Kette trägt. Bei M hast du genau benannt, dass in der Mitte die C=O-Gruppe fehlt. Dort sitzt eine Etherbindung statt eines Esters.\n\n**A2 (3/3):** Du hast P (gesättigte Reste, dichte Packung, starke van-der-Waals-Kräfte) den Kristallen zugeordnet und Q (geknickte cis-Reste) der Flüssigkeit. Du hast betont, dass beim Schmelzen keine kovalenten Bindungen brechen. Die zwei Temperaturangaben hast du richtig mit dem Gemisch aus verschiedenen Triacylglyceriden erklärt.\n\n**A3 (3/3):** Du hast essenzielle Fettsäuren und Filmbildung durch Vernetzung mit Sauerstoff erklärt und gegen Ackerland und Erdöl abgewogen. Du hast S an die Druckerei geliefert, die Musterlösung an die Küche. Beides zählt voll, weil deine Begründung schlüssig ist. Auch die fehlende Angabe hast du benannt: was auf den 8 ha sonst wachsen würde. Ein sehr knappes Ackerland würde dein Urteil kippen.\n\n**B (3/3):** Du hast gerechnet, dass Rot 15 ha braucht und Blau 9 ha. Damit hast du den zweiten Satz widerlegt. Bei den festen Anteilen kommst du auf 20,25 t gegenüber 6,75 t, also 13,5 t Unterschied. Die fehlende Angabe ist der Ertrag der dritten Ölpflanze. Dein Grenzwert von 2,25 t/ha passt zur Musterlösung: Kostet der Ersatz mehr als 6 ha zusätzlich, kehrt sich der Vorteil von Blau um.\n\nDamit sind alle drei Ziele in diesem Abschnitt gemeistert. Im Moment gibt es kein weiteres Ziel, das direkt anschließt. Wenn du weiterlernen möchtest, wähle auf skillpilot.com den nächsten Schwerpunkt. Oder soll ich noch etwas zu dieser Prüfung mit dir besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "065ba94f-4069-5719-b2ba-a686ab53f88c",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.5,
+    "learner": 32.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die hat mir viel gebracht. Eine Frage habe ich noch: Bei A3 hast du geschrieben, die Musterlösung hätte S an die Küche geliefert. Heißt das, dass beide Entscheidungen voll zählen, solange ich die fehlende Angabe richtig benenne, oder hätte ich bei der Druckerei noch etwas Bestimmtes ergänzen müssen?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen. Ich habe noch Zeit und würde gern direkt weitermachen.",
+   "coach": [
+    "Zu deiner Frage: Beide Entscheidungen können voll zählen. Die Bewertung hängt nicht von der Wahl ab, sondern davon, was du daraus zeigst. Der Kern von A3 verlangt, dass du vier Dinge gegeneinander abwägst:\n\n- die Bedeutung der essenziellen Fettsäuren,\n- die Filmbildung durch die Reaktion mit Sauerstoff,\n- den Flächenbedarf,\n- den Erdölverbrauch.\n\nZusätzlich musst du eine fehlende Angabe mit ihrer möglichen Wirkung auf die Wahl nennen. Das hast du bei der Druckerei alles erfüllt. Nicht ausreichend wäre nur gewesen, allein mit „nachwächst, also nachhaltig“ zu argumentieren. Ergänzen musstest du nichts Bestimmtes. Deine Angabe zur Fläche entspricht sogar der Musterlösung, nur mit umgekehrtem Vorzeichen. Wäre die Fläche brach, bliebe es bei der Druckerei.\n\nIch schaue jetzt nach, was als Nächstes verfügbar ist.",
+    "Der aktuelle Abschnitt „Fette und Kraftstoffe“ hat keine weiteren Ziele, die direkt anschließen. Der Server bietet dir diese Lernbereiche als Schwerpunkt an:\n\n1. **Erweiterungen ohne festes Halbjahr**: der Bereich mit den meisten offenen Zielen, zum Beispiel „Campingseife in hartem Wasser“ und „Das Fett in der Waffelfüllung“. Er liegt thematisch am nächsten bei Fetten und Seifen.\n2. **Sekundarstufe II**: das gesamte Oberstufen-Curriculum im Leistungskurs.\n3. **Chemie**: die gemeinsame Wurzel. Dafür gibt es zwei gleich benannte Einträge. Sie sind gleichwertig und breit.\n4. **Fette und Kraftstoffe**: der Bereich, den du gerade bearbeitet hast. Er wäre nur zur Wiederholung sinnvoll.\n\nIch empfehle Nummer 1, weil du im Thema Fette gerade im Fluss bist. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das hat meine Frage geklärt. Ich nehme Nummer 1, „Erweiterungen ohne festes Halbjahr“, wie du es empfiehlst. Dort würde ich gern mit „Campingseife in hartem Wasser“ anfangen, das passt gut zu Fetten und Seifen.",
+   "coach": [
+    "Der Schwerpunkt „Erweiterungen ohne festes Halbjahr“ ist gesetzt.\n\n„Campingseife in hartem Wasser“ ist eine Prüfungsaufgabe, die der Server derzeit nicht zum Start freigibt. Sie steht noch nicht in der Liste der Ziele, die du direkt beginnen kannst. Dafür gibt es zwei passende Lernziele, die darauf vorbereiten:\n\n1. **Seifen herstellen:** alkalische Hydrolyse eines Fetts, Aussalzen und die Erklärung an den Estergruppen. Dabei entstehen Glycerin und die Salze der Fettsäuren. Das passt direkt an dein Fettwissen und ist der natürliche Einstieg.\n2. **Micellenbildung deuten:** die amphiphile Struktur der Seife, ihre Anordnung an Grenzflächen und in Micellen und die Wirkung als Emulgator.\n\nIch empfehle, mit Nummer 1 zu beginnen. Daran schließt Nummer 2 an. Mit beiden hast du später eine gute Grundlage für die Seifenaufgabe.\n\nZur Auswahl stehen außerdem weitere Ziele aus der Fettchemie, zum Beispiel „Fettkennzahlen strukturbezogen auswerten“, „Fetthärtung als katalytische Addition erklären“ und „Pflanzenölkraftstoffe strukturbezogen einordnen“. Mit welchem Ziel möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung an und beginne mit Nummer 1, „Seifen herstellen“. Das passt gut zu dem, was wir bei den Estergruppen der Triacylglyceride gemacht haben, und danach kann ich mit „Micellenbildung deuten“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Seifen herstellen\n\nAuf der Banderole eines Seifenstücks steht „aus Sonnenblumenöl“. Wie wird aus flüssigem Öl feste Seife? Kaltstellen allein genügt nicht. Es braucht eine chemische Reaktion.\n\n**Kurz erklärt**\n- **Fettmolekül:** Drei Fettsäurereste hängen über drei Estergruppen an einem Glycerinrest (C₃H₅). Das kennst du schon aus der Prüfung.\n- **Verseifung:** Natronlauge liefert OH⁻-Ionen. In jeder Estergruppe bricht die Einfachbindung zwischen dem O-Atom und dem C-Atom der C=O-Gruppe:\n\n  C₃H₅(O–CO–R)₃ + 3 OH⁻ → C₃H₅(OH)₃ + 3 R–COO⁻\n\n  Am Glycerinrest entsteht wieder eine OH-Gruppe. Die Fettsäure bleibt als Ion in der Lauge, nicht als freie Säure. Jede Spaltung verbraucht ein OH⁻-Ion.\n- **Seife:** Die drei Fettsäure-Ionen bilden mit Na⁺ ein Salz. Das ist die Seife, ein neuer Stoff. Bloßes Mischen von Öl und Lauge erklärt sie nicht. Mit Kalilauge entsteht meist weiche Schmierseife.\n- **Aussalzen:** In konzentriertem Salzwasser löst sich Seife schlecht. Mit viel Kochsalz scheidet sie sich beim Abkühlen ab, oft als schwimmende Flocken. Glycerin, Kochsalz und übrige Lauge bleiben im Wasser. Dann wird filtriert, mit konzentriertem Salzwasser gespült und getrocknet.\n- **Sicherheit:** Das gibt es nur unter Aufsicht mit Schutzbrille und Handschuhen. Heiße Lauge kann schwere Verätzungen verursachen. Laborseife kommt nicht auf die Haut.\n\n**Aufgabe: Zwei Proben aus dem Kessel**\nEine Seifensiederei verarbeitet Rapsöl mit Kalilauge. Sie enthält K⁺- und OH⁻-Ionen. Im Modell verfolgst du 8 Fettmoleküle. Alle Fettsäurereste sind hier C₁₇H₃₃–COO–. Die Lauge liefert 28 OH⁻-Ionen. Nur die Verseifung verbraucht sie.\n\n1. **Erste Probe:** Die Hälfte der Fettmoleküle hat genau einen Rest verloren, die andere Hälfte genau zwei. Wie viele OH⁻-Ionen bleiben übrig? Wie viele freie Glycerinmoleküle gibt es jetzt? Begründe am Bau der Moleküle.\n2. **Zweite Probe:** Alle Estergruppen sind gespalten. Welche Teilchen sind aus den Fettmolekülen entstanden, und wie viele jeweils? Welches Salz ist die Seife? Wie viele OH⁻-Ionen bleiben jetzt?\n3. **Zweiter Kessel:** Er lief bei niedrigerer Temperatur, sonst unter gleichen Bedingungen. Am Ende sind auch dort alle Estergruppen gespalten. Reichen die beiden Endproben, um zu entscheiden, ob Wärme die Reaktion beschleunigt hat? Wie könntest du das prüfen?\n\nFalls du dieses Ziel früher schon bearbeitet hast: Ich sehe diese Arbeit nicht. Sag mir kurz, was du schon gelöst hast. Sonst leg einfach los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6765f741-42a6-55c5-a218-81b883b1f5ae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.7,
+    "learner": 2.7
+   }
+  }
+ ]
+}

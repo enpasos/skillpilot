@@ -1,0 +1,976 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "a6a88dc2-2604-5d7c-b315-deed68273a55",
+ "label": "looking-inside-the-atom",
+ "title": "Ein Blick ins Atom",
+ "taskId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+ "contentSha256": "sha256:dd017dcaebfafbe5f6e9b889786e1226a53a354326ed0167ffb86579ad3d1739",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 7: working note in English before set_skillpilot_active_goal: \"Cards are done. Next up is the exam goal, which I activate now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e309f710d2d5ed9bcba2cca4615f117720dccb34723fef7765238b3d6a9b70a6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-a4c09463",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "looking-inside-the-atom"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w2-looking-inside-the-atom/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:b18ad8d46a280c031637c516e744936c6be0da22ab551c98a5f02ba8268983cf",
+   "sha256": "sha256:f4096cbf18eea6b2f4afabafa08523b1fc801ba2528cba4f551c3fea1d56bffb",
+   "bytes": 37295,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5f4adee30bc64713bd3b2663756c1f1f919027062f8ee7f5f6bfee55cce4fed1",
+    "rubricRevision": "sha256:ee10f0c665cf0a95909f05a1b10b600ea436b64e40c117e2d247bec294572018",
+    "fingerprint": "sha256:b1d1a5da36c454b87cd6d68a3de55c56c243085cf759175a90beedcfecae0e62",
+    "passedAt": "2026-12-24T19:40:48.385873Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.986,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5f4adee30bc64713bd3b2663756c1f1f919027062f8ee7f5f6bfee55cce4fed1",
+    "rubricRevision": "sha256:ee10f0c665cf0a95909f05a1b10b600ea436b64e40c117e2d247bec294572018",
+    "fingerprint": "sha256:b1d1a5da36c454b87cd6d68a3de55c56c243085cf759175a90beedcfecae0e62",
+    "passedAt": "2026-12-24T19:40:48.385873Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+   "toTitle": "Energiestufenmodell und Elektronenverteilung anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 7,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_active_goal",
+   "text": "Cards are done. Next up is the exam goal, which I activate now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:38:56.242Z",
+   "endedAt": "2026-12-24T19:39:19.629Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:39:20.290Z",
+   "endedAt": "2026-12-24T19:41:37.585Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "72236f2c-771e-4ab6-933a-e549ee49d15b": "Kern-Hülle-Modell und Atombausteine beschreiben",
+  "f661bdda-aa26-56a5-91e6-ae62b45538ee": "Lichtblitze am Eingang",
+  "f5efab9d-2c61-44ea-b36a-87f873b51fd8": "Energiestufenmodell und Elektronenverteilung anwenden",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "e7c363d4-e02d-4895-8750-ba62c2eb63fe": "Chemische Symbole und Formeln sicher nutzen"
+ },
+ "cost": {
+  "coachUsd": 0.7277,
+  "learnerUsd": 0.1948,
+  "totalUsd": 0.9225
+ },
+ "startedAt": "2026-12-24T19:38:56.242Z",
+ "finishedAt": "2026-12-24T19:41:37.585Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kern-Hülle-Modell und Atombausteine beschreiben\n\nWeiter geht's mit Chemie, und zwar mit dem Atom. Ich habe das Ziel für dich aktiviert.\n\n**Einstieg:** Wirfst du eine Murmel gegen Alufolie, kann sie ein Loch hineinreißen. Rutherford beschoss hauchdünnes Gold mit Alphateilchen. Das sind winzige, schnelle, positiv geladene Teilchen. Fast alle flogen praktisch geradeaus hindurch, wenige wurden abgelenkt, und eines von vielen Tausend flog sogar zurück.\n\n**Deine erste Frage:** Was könnte das über den Aufbau eines Atoms verraten? Schreib einfach deine Idee auf. Sie muss nicht perfekt sein. Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72236f2c-771e-4ab6-933a-e549ee49d15b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, dass ein Atom fast nur aus leerem Raum besteht, weil die meisten Teilchen einfach durchfliegen. In der Mitte muss es etwas sehr Kleines, Schweres und Positives geben, denn davon werden die positiven Alphateilchen abgestoßen oder sogar zurückgeworfen.",
+   "coach": [
+    "Genau, das ist der Kern von Rutherfords Schluss.\n\n- **Fast leerer Raum:** Die meisten Alphateilchen fliegen geradeaus durch. Dann kann der Großteil des Atoms kein dichtes Material sein.\n- **Kleiner, schwerer, positiver Kern:** Positiv stößt positiv ab. Dass einzelne Teilchen umkehren, zeigt zusätzlich, dass der Kern schwerer ist als ein Alphateilchen. Ein leichter Kern würde einfach weggestoßen.\n\nJetzt wenden wir das an. Die Aufgabe heißt **Ein Boratom für die Turnhalle**.\n\n1. Für ein Modell eines neutralen Boratoms hast du fünf Protonen und fünf Neutronen. Welche Teilchen fehlen noch zum Ladungsausgleich? Gib für jede Teilchensorte (auch für Protonen und Neutronen) Anzahl, Ort und Ladung an.\n2. Das Modell soll 10 m breit werden. Wie breit sollte der Kern etwa sein, wenn du den Größenvergleich vom Fußballfeld verwendest? (Dort ist das Atom 100 m breit und der Kern etwa 1 cm.) Wo müsste fast die ganze Masse des Modells stecken?\n3. Zwei gleich schnelle Alphateilchen fliegen auf das Boratom zu. Eines zielt knapp am Kern vorbei, das andere weit daran vorbei. Erkläre mit den Ladungen, wie sich ihre Wege unterscheiden. Welche der beiden Situationen kam bei Rutherfords Versuch viel häufiger vor?\n\nNimm dir Zeit und rechne und begründe selbst. Ich schaue danach gemeinsam mit dir drauf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die gute Arbeit heute. Deine Idee zu Rutherfords Versuch war schon richtig stark. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kern-Hülle-Modell und Atombausteine beschreiben\n\nWenn du eine Murmel gegen Alufolie wirfst, kann sie ein Loch hineinreißen. Bei Rutherfords Versuch flogen winzige, positiv geladene Alphateilchen trotzdem fast alle ungehindert durch eine hauchdünne Goldfolie. Nur wenige wurden abgelenkt, und eines von vielen Tausend kehrte sogar um. Wie kann das sein?\n\nBevor ich etwas erkläre, interessiert mich deine Idee. Was könnte man aus diesen Beobachtungen über den Aufbau eines Atoms schließen?\n\n- Warum fliegen fast alle Teilchen geradeaus durch?\n- Was sagt die Umkehr einzelner Teilchen über das aus, was sie getroffen haben?\n\nSchreib einfach, was dir einfällt, auch unsicher oder bruchstückhaft. Wenn dir das Thema neu ist, sag es kurz, dann erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die meisten Teilchen fliegen durch, weil das Atom fast leer ist und nur ganz wenig Platz mit Masse gefüllt ist. Dass einzelne umkehren, heißt wohl, dass da irgendwo ein winziger, sehr schwerer und positiv geladener Teil sein muss, der die positiven Alphateilchen abstößt.",
+   "coach": [
+    "Genau so lässt sich der Versuch deuten.\n\n- **Fast leerer Raum:** Fast alle Alphateilchen fliegen geradeaus, also sind sie weit am Kern vorbeigekommen.\n- **Winziger, schwerer, positiver Kern:** Ein Alphateilchen kehrt nur um, wenn es auf etwas Schwereres trifft. Weil Plus und Plus sich abstoßen, muss dieser Teil positiv sein.\n\nIn diesem Kern-Hülle-Modell steckt fast die ganze Masse im Kern. Um ihn liegt die weite Hülle mit den negativen Elektronen. Diese sind viel leichter und haben keine festen Bahnen wie Planeten. Im Kern sitzen die positiven Protonen und meist auch ungeladene Neutronen. Die Protonenzahl legt das Element fest. Bei Kohlenstoff sind es sechs. Das Atom ist neutral, also gibt es genauso viele Elektronen wie Protonen.\n\nJetzt kommt eine Aufgabe, die du allein löst:\n\n**Ein Boratom für die Turnhalle**\n\n1. Für ein Modell eines neutralen Boratoms hast du fünf Protonen und fünf Neutronen. Welche Teilchen fehlen noch zum Ladungsausgleich? Gib für jede Teilchensorte Anzahl, Ort und Ladung an.\n2. Das Modell soll 10 m breit werden. Wie breit sollte der Kern etwa sein, wenn du den Größenvergleich vom Fußballfeld verwendest? Das Feld ist 100 m lang, und der Kern ist etwa 1 cm breit. Wo müsste fast die ganze Masse des Modells stecken?\n3. Zwei gleich schnelle Alphateilchen fliegen auf das Boratom zu. Eines zielt knapp am Kern vorbei, das andere weit daran vorbei. Erkläre mit den Ladungen, wie sich ihre Wege unterscheiden. Welche der beiden Situationen kam bei Rutherfords Versuch viel häufiger vor?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Fehlende Teilchen**\nBor hat 5 Protonen (+5), also brauche ich 5 Elektronen (−5), damit das Atom neutral ist. Die Elektronen sind in der Hülle, also außerhalb des Kerns, und jedes hat die Ladung −1. Die 5 Protonen und 5 Neutronen sitzen im Kern.\nKontrolle: +5 − 5 = 0, passt.\n\n**2. Größe des Modells**\nBeim Fußballfeld gilt: 100 m zu 1 cm. Das Verhältnis ist 100 m : 0,01 m = 10 000 : 1.\nDas Modell ist 10 m breit, also Kern = 10 m : 10 000 = 0,001 m = 1 mm.\nDer Kern sollte etwa 1 mm breit sein. Fast die ganze Masse müsste in diesem winzigen Kern stecken, die Elektronen in der Hülle haben fast keine Masse.\n\n**3. Alphateilchen**\nAlphateilchen sind positiv, der Kern ist auch positiv (+5), also stoßen sie sich ab.\n- Das Teilchen, das knapp am Kern vorbeifliegt, wird stark abgelenkt, weil die Abstoßung dort groß ist. Bei direktem Treffer könnte es sogar umkehren.\n- Das Teilchen, das weit am Kern vorbeifliegt, spürt kaum Abstoßung und fliegt fast geradeaus weiter.\n\nBei Rutherfords Versuch kam die zweite Situation (weit am Kern vorbei) viel häufiger vor, weil der Kern so winzig ist und das Atom fast leer ist.",
+   "coach": [
+    "Das Lernziel „Kern-Hülle-Modell und Atombausteine beschreiben“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du allein gezeigt:\n- **Teilchen zuordnen:** Beim Boratom hast du Anzahl, Ort und Ladung richtig angegeben. 5 Protonen (+) und 5 Neutronen (0) sitzen im Kern, 5 Elektronen (−) in der Hülle. Deine Kontrolle +5 − 5 = 0 war sauber.\n- **Größe und Masse:** Mit dem Verhältnis 10 000 : 1 hast du für das 10 m breite Modell einen Kern von etwa 1 mm berechnet. Fast die ganze Masse steckt im winzigen Kern.\n- **Ablenkung und Häufigkeit:** Du hast die Abstoßung gleicher Ladungen genutzt. Knapp am Kern vorbei wird ein Alphateilchen stark abgelenkt, bei direktem Treffer kehrt es um. Weit entfernt fliegt es fast geradeaus. Dass dieser zweite Fall viel häufiger war, hast du mit dem winzigen Kern und dem fast leeren Atom begründet.\n\nAls Nächstes sind 1 Lernkarte dieser Einheit fällig. Danach käme als Prüfung „Lichtblitze am Eingang“. Dabei leitest du aus den Treffern im Streuversuch Eigenschaften von Kern und Hülle ab und rekonstruierst ein Silberatom.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du vorher noch etwas zum Kern-Hülle-Modell fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72236f2c-771e-4ab6-933a-e549ee49d15b",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f661bdda-aa26-56a5-91e6-ae62b45538ee"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Sie liegt im Kartenfenster, dort kannst du sie durchgehen und bewerten.\n\nSag mir danach einfach Bescheid, dann machen wir mit der Prüfung „Lichtblitze am Eingang“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "a6a88dc2-2604-5d7c-b315-deed68273a55",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Cards are done. Next up is the exam goal, which I activate now.",
+    "Dein aktives Lernziel: Lichtblitze am Eingang\n\nDas ist eine Prüfung, die du wie eine Klassenarbeit allein bearbeitest und einmal abgibst. Vorher bespreche ich keinen Teil mit dir und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n**A · Die Silberfolie.** In einem Lernspiel kannst du Rutherfords Streuversuch mit einer dünnen Silberfolie ansehen. Ein Schirm um die Folie blitzt dort auf, wo ihn ein Alphateilchen trifft. Hinter der Folie blitzt es fast ständig in Strahlrichtung. Auf der Seite, von der die Teilchen kommen, blitzt es ganz selten. Entfernst du nur die Folie, bleiben diese seltenen Blitze aus.\n\n1. Vergleiche das Kern-Hülle-Modell mit einer anderen Idee. Was wäre, wenn sich die positive Ladung gleichmäßig über das Atom verteilen würde? Dann könnte die Abstoßung in der dünnen Folie die Teilchen nur wenig ablenken.\n   - Welches Modell stützen die seltenen Blitze und warum scheidet das andere aus?\n   - Erkläre auch, warum die Blitze so selten sind und wozu der Vergleich ohne Folie dient.\n   - Was verraten die seltenen Blitze über die Masse des Kerns und die vielen Blitze in Strahlrichtung über den Raum um ihn? Begründe beide Schlüsse.\n2. Für ein neutrales Silberatom gibt dir das Spiel insgesamt 154 Bausteine. Davon tragen 47 eine negative Ladung. Wie verteilst du die Bausteine auf Kern und Hülle? Gib für jede Sorte den Namen, die Anzahl und die Ladung an. Zeige deinen Rechenweg.\n3. Nun sollst du mit insgesamt 156 Bausteinen ein anderes neutrales Isotop von Silber bauen. Welche Bausteine kommen wo hinzu? Begründe, warum es nur eine passende Ergänzung gibt. Wo sitzt danach fast die ganze Masse des Atoms?\n\n**B · Am Rand des Atoms.** Im erfundenen Entwurf für das Spiel steht: „Ein Kreis markiert, wie groß das Atom ungefähr ist. Auf dieser festen Außenwand laufen die Elektronen im Kreis. Blende ich die Wand aus, fliegen alle Alphateilchen geradeaus.“\n\n- Was kannst du übernehmen?\n- Erkläre, wie du die Elektronen darstellen würdest.\n- Was muss mit einem direkt auf den Kern zufliegenden Alphateilchen geschehen können, auch wenn der Kreis ausgeblendet ist? Begründe.\n\nSchick mir deine vollständige Lösung in einer Nachricht, schriftlich oder gesprochen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punkte verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f661bdda-aa26-56a5-91e6-ae62b45538ee"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 Modellvergleich**\n\n- **Welches Modell?** Die seltenen Blitze auf der Seite, von der die Teilchen kommen, stützen das Kern-Hülle-Modell. Ein Alphateilchen kehrt nur um, wenn es stark abgestoßen wird. Das geht nur, wenn die positive Ladung (und die Masse) auf einen winzigen Punkt konzentriert ist. Bei gleichmäßig verteilter Ladung wäre die Abstoßung überall schwach. Die Teilchen würden dann nur wenig abgelenkt und keines würde umkehren. Deshalb scheidet dieses Modell aus.\n- **Warum selten?** Der Kern ist winzig im Vergleich zum Atom. Nur sehr wenige Teilchen fliegen nah genug an einem Kern vorbei oder treffen ihn fast direkt.\n- **Wozu ohne Folie?** Das ist die Kontrolle. Bleiben die Blitze ohne Folie aus, kommen sie von den Atomen der Folie und nicht von der Quelle, vom Schirm oder von der Umgebung.\n- **Masse des Kerns:** Ein Alphateilchen wird nur zurückgeworfen, wenn es auf etwas trifft, das schwerer ist als es selbst. Der Kern muss also viel Masse haben. Fast die ganze Masse des Atoms sitzt im Kern.\n- **Raum um den Kern:** Die vielen Blitze in Strahlrichtung zeigen, dass fast alle Teilchen ungehindert durch die Folie kommen. Das Atom besteht also größtenteils aus fast leerem Raum, in dem nur die leichten Elektronen sind.\n\n**A2 Silberatom mit 154 Bausteinen**\n\n- 47 negative Bausteine sind Elektronen (je −1). Sie sitzen in der Hülle.\n- Das Atom ist neutral, also gibt es 47 Protonen (je +1). Sie sitzen im Kern.\n- Neutronen: 154 − 47 − 47 = 60 (Ladung 0). Sie sitzen im Kern.\n- Kontrolle: +47 − 47 + 0 = 0, passt.\n\n| Baustein | Anzahl | Ladung | Ort |\n|---|---|---|---|\n| Protonen | 47 | +1 | Kern |\n| Neutronen | 60 | 0 | Kern |\n| Elektronen | 47 | −1 | Hülle |\n\n**A3 Isotop mit 156 Bausteinen**\n\n- Es kommen 156 − 154 = 2 Bausteine hinzu. Das sind 2 Neutronen, die in den Kern kommen. Danach hat der Kern 47 Protonen und 62 Neutronen. In der Hülle bleiben 47 Elektronen.\n- **Warum nur diese Ergänzung?** Es soll weiter Silber sein, also müssen es 47 Protonen bleiben, denn die Protonenzahl legt das Element fest. Das Atom soll neutral bleiben, also müssen es auch 47 Elektronen bleiben. Zusätzliche Protonen oder Elektronen würden das Element oder die Ladung ändern. Ein Isotop unterscheidet sich nur in der Neutronenzahl, deshalb passen nur Neutronen.\n- Kontrolle: 47 + 62 + 47 = 156.\n- Fast die ganze Masse sitzt im Kern, denn Protonen und Neutronen sind viel schwerer als Elektronen.\n\n**Teil B**\n\n- **Übernehmen:** Ein Kreis, der die ungefähre Größe des Atoms zeigt, ist sinnvoll. Auch dass die Elektronen in der Hülle außen sind, stimmt.\n- **Elektronen darstellen:** Nicht als Kugeln auf einer festen Wand oder auf Planetenbahnen. Ich würde sie als sehr kleine, leichte Punkte oder als verschwommene Wolke im ganzen Hüllenraum um den Kern zeigen. Die Wolke wäre dort dichter, wo sich Elektronen eher aufhalten, und hätte keine scharfe Grenze.\n- **Fehler im Entwurf:** Die Hülle ist keine feste Wand. Die Aussage „alle Alphateilchen fliegen geradeaus“ stimmt nicht, denn der Kern bleibt auch ohne Kreis da.\n- **Alphateilchen direkt auf den Kern:** Es muss stark abgelenkt werden oder sogar umkehren können, auch wenn der Kreis ausgeblendet ist. Der Kern ist positiv und schwer, das Alphateilchen ist positiv, und gleiche Ladungen stoßen sich stark ab, wenn sie sich sehr nah kommen. Das liegt am Kern und nicht an der Hülle. Die leichten Elektronen können ein Alphateilchen kaum ablenken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung „Lichtblitze am Eingang“ bestanden. Das Ergebnis ist gespeichert.\n\n**Bewertung der Teile**\n- **A1, Modellvergleich (3/3):** Du hast die seltenen Umkehr-Blitze mit der starken Abstoßung an einem winzigen, positiven und schweren Kern erklärt. Dass bei gleichmäßig verteilter Ladung nie ein Teilchen umkehren würde, hast du richtig begründet. Die Kontrolle ohne Folie hast du als Beleg gedeutet, dass die Blitze von der Folie kommen. Aus den vielen geraden Bahnen hast du auf einen fast leeren Raum um den Kern geschlossen.\n- **A2, Silberatom (3/3):** Du hast 47 Elektronen in der Hülle sowie 47 Protonen und 60 Neutronen im Kern angegeben. Der Rechenweg 154 − 47 − 47 = 60 und die Ladungskontrolle waren vollständig.\n- **A3, Isotop (3/3):** Du hast zwei Neutronen im Kern ergänzt. Dass die Protonenzahl das Element festlegt und die Elektronenzahl die Neutralität sichert, hast du als Begründung genutzt. Fast die ganze Masse sitzt im Kern.\n- **B, Entwurf prüfen (3/3):** Du hast den Kreis nur als Größenangabe übernommen. Die feste Wand hast du verworfen und die Elektronen als Punkte oder Wolke ohne feste Bahnen dargestellt. Die mögliche Umkehr bei ausgeblendetem Kreis hast du mit der Abstoßung durch den Kern begründet.\n\nDie Musterlösung kommt zu denselben Schlüssen wie du. Ein kleiner Unterschied: Sie wertet die Blitze auf der Eingangsseite zusätzlich als Beleg dafür, dass kleine Ablenkungen im Gegenmodell nicht ausreichen. Das hast du mit deiner Begründung abgedeckt.\n\nBeide Lernziele dieser Einheit sind damit gemeistert. Aktuell ist kein weiteres Ziel zur Auswahl verfügbar. Möchtest du hier abschließen, oder hast du noch Fragen zum Kern-Hülle-Modell?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 17
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die hat mir gut geholfen. Eine Frage habe ich noch: Du schreibst, die Musterlösung wertet die Blitze auf der Eingangsseite zusätzlich als Beleg dafür, dass kleine Ablenkungen im Gegenmodell nicht ausreichen. Heißt das, dass in dem Modell mit gleichmäßig verteilter Ladung gar keine Teilchen umkehren könnten, auch nicht ganz selten? Danach würde ich heute gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "**Zu deiner Frage:** Im Modell mit gleichmäßig verteilter positiver Ladung können Teilchen praktisch nicht umkehren, auch nicht ganz selten.\n\n- **Die Kraft bleibt klein.** Die positive Ladung ist über das ganze Atom verteilt. Deshalb gibt es keine Stelle, an der ein Alphateilchen einer sehr starken, gebündelten Abstoßung begegnet. Es wird beim Durchflug nur ein kleines Stück abgelenkt.\n- **Kleine Ablenkungen reichen nicht für eine Umkehr.** Viele kleine Ablenkungen in verschiedene Richtungen könnten sich im Prinzip addieren. Dass sie sich zu einer vollständigen Umkehr aufsummieren, wäre aber so unwahrscheinlich, dass es nie vorkäme. In Rutherfords Versuch kehrte dagegen ungefähr eines von vielen Tausend Teilchen um. Das ist viel zu oft für dieses Modell.\n- **Der Unterschied liegt in der Konzentration.** Erst ein winziger, schwerer, positiver Kern liefert nahe bei sich eine so starke Abstoßung, dass ein fast direkt anfliegendes Teilchen umdreht. Das passiert selten, weil nur wenige Teilchen so nah an einen Kern kommen.\n\n**Zum nächsten Thema:** Die Einheit „Ein Blick ins Atom“ ist abgeschlossen, und aktuell steht kein einzelnes Lernziel zur direkten Auswahl bereit. Als Lernbereiche kannst du „Klasse 9“, „Sekundarstufe I“ oder „Chemie“ wählen. Ich würde „Klasse 9“ empfehlen, weil du dort schon einen Teil geschafft hast. Soll ich den Fokus darauf setzen und dir dann das nächste passende Ziel zeigen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hat mir die Frage gut geklärt: Weil die Ladung im Gegenmodell nirgends gebündelt ist, bleibt die Kraft überall klein, und eine Umkehr käme praktisch nie vor. Ja, ich möchte gern weiterlernen und nehme deine Empfehlung „Klasse 9“. Bitte setz den Fokus darauf und zeig mir das nächste passende Ziel.",
+   "coach": [
+    "Der Fokus steht jetzt auf „Klasse 9“. Mit deinem Atommodell-Wissen passt dieses Ziel gut als Nächstes:\n\n**Energiestufenmodell und Elektronenverteilung anwenden**\nDu verteilst die Elektronen einfacher Atome im Bohrschen Energiestufenmodell auf Energiestufen. Außerdem deutest du große Sprünge zwischen aufeinanderfolgenden Ionisierungsenergien als experimentellen Hinweis auf diese Stufen. Es baut direkt auf dem Kern-Hülle-Modell auf, das du gerade gemeistert hast.\n\nAlternativ kannst du aus diesen Zielen wählen:\n- Chemische Symbole und Formeln sicher nutzen\n- Chemische Modelle nutzen und kritisch vergleichen\n- Chemische Erkenntniswege und ihre Reichweite erklären\n- Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen\n- Saure, alkalische und neutrale Lösungen unterscheiden\n- Alkalimetalle und ihre Verbindungen charakterisieren\n- Halogene und ihre Verwendung charakterisieren\n- Leitfähigkeit von Stoffen vergleichen\n- Chemische Informationen aus Quellen erschließen\n- Partikelgröße und Oberflächen-Volumen-Verhältnis deuten\n\nSoll ich mit dem Energiestufenmodell starten, oder möchtest du eines der anderen Ziele?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e7c363d4-e02d-4895-8750-ba62c2eb63fe"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich starte gern mit dem Ziel „Energiestufenmodell und Elektronenverteilung anwenden“, weil es direkt auf dem Kern-Hülle-Modell aufbaut.",
+   "coach": [
+    "Dein aktives Lernziel: Energiestufenmodell und Elektronenverteilung anwenden\n\nAn deiner Jacke gehen die Druckknöpfe etwa gleich schwer auf. Bei einem Natriumatom ist das anders. Für das zweite Elektron brauchst du gut neunmal so viel Energie wie für das erste. Was hält das zweite so viel fester?\n\nEin erster Gedanke von dir hilft mir. Im Kern-Hülle-Modell sitzen die Elektronen in der Hülle um den Kern. Das Bohrsche Energiestufenmodell ergänzt eine Idee: Elektronen können nur bestimmte Energiestufen besetzen, ähnlich wie Treppenstufen. Man nennt sie auch Schalen.\n\n- Natrium hat 11 Protonen und damit 11 Elektronen. Wie könntest du dir vorstellen, dass sie sich auf Stufen verteilen?\n- Warum könnte das zweite Elektron so viel schwerer abzulösen sein als das erste?\n\nSchreib einfach, was dir dazu einfällt, auch unsicher. Wenn dir das Modell neu ist, sag es kurz, dann erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e7c363d4-e02d-4895-8750-ba62c2eb63fe"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "f5efab9d-2c61-44ea-b36a-87f873b51fd8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2
+   }
+  }
+ ]
+}

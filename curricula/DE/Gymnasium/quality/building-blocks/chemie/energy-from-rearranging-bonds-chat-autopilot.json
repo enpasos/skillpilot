@@ -1,0 +1,687 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "7fc2f778-7d54-54e1-a6a8-1b209b351788",
+ "label": "energy-from-rearranging-bonds",
+ "title": "Energie steckt im Umbau der Bindungen",
+ "taskId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+ "contentSha256": "sha256:0a2bad6ee4e92ee097ead0011a1fcdf87ae213dbee55bef762574b95acef50ea",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Energie steckt im Umbau der Bindungen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:eda7ec9643021977a4b53dc2b260f25e46dffe60d3aeab30ceeb2b4ff6c16097"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-5afde08d",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "energy-from-rearranging-bonds"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-5afde08d/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:cb88ea2faf67aa703a8625fef04d20769c373cbf3b9eb6fff99f86c19e47517e",
+   "sha256": "sha256:697caf0948999980e4cf7e2afc71beef2afd702c2515a5a97ec364169eccd25c",
+   "bytes": 23966,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2d04f769da05734bb309c9e09e55606be96f8b050ff6f7c9b481748979465b98",
+    "rubricRevision": "sha256:6030a9e276165370a4ff4c213cb638fb9d3ab648834a04a9b51ec91ef658de65",
+    "fingerprint": "sha256:85e0a549c1932e432d1d49650703dcecb578af525661109f0da6963654deb527",
+    "passedAt": "2026-12-24T19:27:36.785319Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2d04f769da05734bb309c9e09e55606be96f8b050ff6f7c9b481748979465b98",
+    "rubricRevision": "sha256:6030a9e276165370a4ff4c213cb638fb9d3ab648834a04a9b51ec91ef658de65",
+    "fingerprint": "sha256:85e0a549c1932e432d1d49650703dcecb578af525661109f0da6963654deb527",
+    "passedAt": "2026-12-24T19:27:36.785319Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "toTitle": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I'm saving mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:26:33.638Z",
+   "endedAt": "2026-12-24T19:27:07.230Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:27:07.921Z",
+   "endedAt": "2026-12-24T19:28:08.720Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a530ee7d-1002-5f02-ae05-a9d46410ac78": "Energieumsatz mit Bindungsänderungen erklären",
+  "6a7d3735-7741-59b5-aa06-46dc408c341e": "Die fehlenden Beschriftungen",
+  "bbe038e9-86ed-5ec6-ab33-316758ddb16d": "Elektronenpaarbindung mit Orbitalüberlappung erklären",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.4771,
+  "learnerUsd": 0.0753,
+  "totalUsd": 0.5524
+ },
+ "startedAt": "2026-12-24T19:26:33.638Z",
+ "finishedAt": "2026-12-24T19:28:08.720Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energieumsatz mit Bindungsänderungen erklären\n\nWillkommen zurück! Heute geht es um eine Frage: Woher kommt bei der Knallgasreaktion so viel Energie, wenn Wasserstoff und Sauerstoff zu Wasserdampf reagieren?\n\n**Die Idee in Kürze**\n- Eine Bindung zu spalten kostet Energie. Die Atome werden gegen ihre Anziehung getrennt.\n- Wenn sich Bindungen bilden, wird Energie frei. Bei derselben Bindung ist es genau so viel, wie das Spalten gekostet hat.\n- Entscheidend ist die Bilanz. Im Beispiel kostet das Spalten rund 1 370 kJ, und beim Bilden werden rund 1 852 kJ frei. Es bleiben 482 kJ für die Umgebung übrig, die Reaktion ist also exotherm. Würde das Spalten mehr kosten, als beim Bilden frei wird, wäre sie endotherm.\n\nDer Funke liefert nur die Energie, um die ersten Bindungen zu spalten. Die frei werdende Energie beim Bilden reicht dann für die nächsten Moleküle.\n\n**Deine Aufgabe: „Neue Partner im Gas“**\n\nBei einem Blitz reagieren Stickstoff und Sauerstoff zu Stickstoffmonooxid. Die Ausgangsmoleküle bestehen jeweils aus zwei gleichen Atomen. Im Produkt ist je ein Stickstoffatom mit einem Sauerstoffatom verbunden.\n\n1. Beschreibe den Umbau für ein Stickstoffmolekül und ein Sauerstoffmolekül. Vergleiche die Zahl der verbundenen Atompaare vorher und nachher. Zähle jedes Paar nur einmal, egal wie fest es zusammenhält.\n2. Für eine ganze Gasprobe zeigt das Modell beim Spalten 1 443 kJ und beim Bilden 1 262 kJ an. Wie viel Energie nimmt das Gas insgesamt auf oder gibt es ab? Erkläre, warum es nicht reicht, die verbundenen Atompaare zu zählen.\n3. Wie ändert sich das Ergebnis, wenn nur die Hälfte der Probe reagiert? Begründe.\n\nSchreib gern zuerst deine eigene Idee dazu. Wenn du unsicher bist, erkläre ich dir einzelne Schritte auch noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein Lösungsansatz:\n\n**1. Umbau**\nN₂ + O₂ → 2 NO\nVorher gibt es 2 verbundene Atompaare: N–N im Stickstoffmolekül und O–O im Sauerstoffmolekül. Beide Bindungen werden gespalten, es entstehen 4 einzelne Atome. Diese verbinden sich neu zu 2 Paaren N–O. Nachher gibt es also auch 2 verbundene Atompaare, die Zahl bleibt gleich.\n\n**2. Energiebilanz**\nRechnung: 1 443 kJ (Spalten, wird aufgenommen) − 1 262 kJ (Bilden, wird frei) = 181 kJ.\nBeim Spalten kommt mehr Energie rein, als beim Bilden frei wird. Das Gas nimmt also insgesamt 181 kJ auf, die Reaktion ist endotherm. Das passt dazu, dass ein Blitz mit seiner Energie nötig ist.\nProbe: 1 262 + 181 = 1 443 ✓\n\nNur Paare zu zählen reicht nicht, weil die Bindungen verschieden fest sind. Die Zahl der Paare ist gleich (2 und 2), trotzdem kommt nicht null heraus. Ich vermute, dass die Bindung im N₂ (wohl eine Dreifachbindung) und die im O₂ (Doppelbindung) fester sind als die beiden N–O-Bindungen zusammen. Entscheidend ist also, wie viel Energie jede Bindung braucht oder freisetzt.\n\n**3. Nur die Hälfte reagiert**\nDann werden Spalten und Bilden jeweils nur halb so oft durchgeführt:\n1 443 kJ : 2 = 721,5 kJ und 1 262 kJ : 2 = 631 kJ\nBilanz: 721,5 − 631 = 90,5 kJ\nDas Gas nimmt nur noch 90,5 kJ auf, also die Hälfte von 181 kJ. Die Reaktion bleibt endotherm, weil weniger Teilchen reagieren und die Energie von der Stoffmenge abhängt.\n\nHabe ich das richtig verstanden, dass die Art der Bindung wichtiger ist als ihre Anzahl?",
+   "coach": [
+    "All three criteria are met, so I'm saving mastery.",
+    "Das passt, und dieses Lernziel ist gespeichert. Aus meiner Einschätzung hast du „Energieumsatz mit Bindungsänderungen erklären“ gemeistert.\n\n**Was du gezeigt hast**\n- **Umbau:** Du hast N₂ + O₂ → 2 NO sauber beschrieben. Zwei Atompaare werden gespalten und zwei neue gebildet.\n- **Energiebilanz:** Du hast 1 443 kJ − 1 262 kJ = 181 kJ gerechnet. Das Gas nimmt also Energie auf, die Reaktion ist endotherm. Deine Probe war ein guter Check.\n- **Anzahl reicht nicht:** Zwei Paare vorher und zwei nachher ergeben nicht null. Entscheidend ist, wie fest die Bindungen sind.\n- **Halbe Probe:** Du hast richtig auf 90,5 kJ halbiert. Die Energie hängt davon ab, wie viele Bindungen sich ändern.\n\n**Zu deiner Frage:** Fast. Anzahl und Festigkeit gehören zusammen. Die Bilanz ergibt sich aus der Summe aller gespaltenen Bindungen minus der Summe aller neu gebildeten, und jede Bindung zählt mit ihrem eigenen Energiebetrag. Zwei gleich große Paarzahlen können deshalb eine ganz unterschiedliche Bilanz haben, wenn die Bindungen verschieden fest sind. Deine Vermutung zu N₂ (Dreifachbindung) und O₂ (Doppelbindung) ist chemisch sinnvoll. Die N≡N-Bindung ist tatsächlich sehr fest, und deshalb braucht es einen Blitz.\n\nAls Nächstes gibt es zu diesem Thema eine Prüfung, „Die fehlenden Beschriftungen“. Sie hat mehrere Teile, und du bearbeitest sie allein und gibst sie am Ende einmal ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen und möchtest noch etwas bei diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a530ee7d-1002-5f02-ae05-a9d46410ac78",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Bis zum nächsten Mal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Beschriftungen\n\nDas ist eine Prüfungsaufgabe, die du wie einen schriftlichen Test bearbeitest. Du kannst höchstens 12 Punkte erreichen. Bearbeite bitte alle Teile selbstständig und gib sie am Ende gemeinsam ab. Bis zur Abgabe kann ich keine Teile prüfen, bestätigen oder mit dir besprechen, und ich gebe auch keine Hinweise.\n\n---\n\n**Aufgabe**\n\nEin Lernspiel zeigt eine erfundene Gasreaktion. Jede Farbe steht für eine Atomsorte. Am Anfang siehst du zwei gleiche Ketten aus je einem roten, einem gelben und einem blauen Atom. Gelb sitzt in der Mitte. Nur direkte Nachbarn sind verbunden. Am Ende bilden gleichfarbige Atome Paare. Das Spiel zeigt nur einen winzigen Ausschnitt aus dem Gas.\n\n**A · Die Anzeige reparieren.**\nBeschreibe für den Ausschnitt, welche Bindungen verschwinden und welche entstehen. Wie viele sind es jeweils?\n\nFür die ganze Gasprobe zeigt das Spiel zwei Beträge an, \\(835\\,\\mathrm{kJ}\\) und \\(760\\,\\mathrm{kJ}\\). Die Beschriftungen fehlen. Insgesamt nimmt das Gas \\(75\\,\\mathrm{kJ}\\) auf. Welcher Betrag gehört zum Spalten, welcher zum Bilden? Erkläre deine Wahl und zeige, wie die Zahlen zusammenpassen.\n\nDas Spiel macht genau denselben Umbau rückgängig. Was geschieht jetzt mit der Energie? Erkläre das an den Beträgen für die Paare und die Ketten. Wie viel Energie haben Gas und Umgebung nach Hinweg und Rückweg jeweils mehr oder weniger als zu Beginn?\n\n**B · Ein Tipp im Spiel.**\nIn zwei weiteren Runden werden gleich viele alte Bindungen gespalten. In der zweiten sind sie fester. Die neuen Bindungen sind in Art und Anzahl gleich. Beide Male gibt das Gas insgesamt Energie ab. Dazu gibt das Spiel den erfundenen Tipp:\n\n„In der zweiten Runde halten die Atome anfangs fester zusammen. Wenn diese Bindungen aufbrechen, geben sie deshalb mehr Energie frei. Die Umgebung bekommt also mehr Energie.\"\n\nWas stimmt am Tipp? Ersetze den falschen Teil durch einen begründeten Vergleich.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A · Die Anzeige reparieren**\n\nBindungen im Ausschnitt:\n- Es verschwinden 4 Bindungen. Jede Kette R–Y–B hat zwei Bindungen (R–Y und Y–B), bei zwei Ketten sind das 2 · 2 = 4.\n- Es entstehen 3 Bindungen: ein R–R-Paar, ein Y–Y-Paar und ein B–B-Paar.\n\nZuordnung der Beträge:\n- Spalten braucht Energie, Bilden gibt Energie ab.\n- Das Gas nimmt insgesamt 75 kJ auf. Also muss die aufgenommene Energie größer sein als die abgegebene.\n- Rechnung: 835 kJ − 760 kJ = 75 kJ. Das passt.\n- Zum Spalten gehören 835 kJ (aufgenommen), zum Bilden 760 kJ (frei).\n- Würde ich es andersherum zuordnen, käme −75 kJ heraus. Das Gas würde dann Energie abgeben, das widerspricht der Angabe.\n\nRückweg:\n- Jetzt werden die Paare gespalten, dafür müssen 760 kJ aufgenommen werden.\n- Die Ketten werden neu gebildet, dabei werden 835 kJ frei.\n- Netto: 760 kJ − 835 kJ = −75 kJ. Das Gas gibt also 75 kJ ab.\n\nEnergiebilanz:\n- Hinweg: Das Gas hat 75 kJ mehr, die Umgebung 75 kJ weniger.\n- Rückweg: Das Gas hat 75 kJ weniger als nach dem Hinweg, die Umgebung 75 kJ mehr.\n- Nach Hin- und Rückweg zusammen hat sich nichts geändert: Gas ±0 kJ, Umgebung ±0 kJ. Die Energie bleibt erhalten.\n\n**B · Ein Tipp im Spiel**\n\nRichtig am Tipp: In Runde 2 halten die Atome am Anfang fester zusammen, die alten Bindungen sind also stärker.\n\nFalsch: Das Aufbrechen gibt keine Energie frei. Es braucht Energie, und zwar umso mehr, je fester die Bindung ist. Deshalb bekommt die Umgebung auch nicht mehr Energie.\n\nErsatz durch einen begründeten Vergleich:\n- Die Anzahl der gespaltenen Bindungen und die neuen Bindungen sind in beiden Runden gleich. Deshalb wird beim Bilden in beiden Runden gleich viel Energie frei (E_bilden).\n- In Runde 2 muss man zum Spalten mehr Energie aufnehmen (E_spalten ist größer).\n- Die abgegebene Energie ist E_bilden − E_spalten. Da E_bilden gleich bleibt und E_spalten größer ist, wird die Differenz kleiner.\n- Also gibt das Gas in Runde 2 weniger Energie an die Umgebung ab, und die Umgebung bekommt weniger Energie.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Damit ist die Prüfung bestanden, und das Lernziel „Die fehlenden Beschriftungen“ ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A, Umbau der Ketten (3/3):** Du hast richtig gezählt, dass 4 Bindungen verschwinden (R–Y und Y–B in zwei Ketten) und 3 entstehen (R–R, Y–Y, B–B).\n- **A, Zuordnung der Beträge (3/3):** Spalten kostet Energie, Bilden gibt sie ab. Weil das Gas 75 kJ aufnimmt, gehören 835 kJ zum Spalten und 760 kJ zum Bilden. Die Differenz 835 − 760 = 75 belegt das. Dass die umgekehrte Zuordnung −75 kJ ergäbe, ist ein sauberes Gegenargument.\n- **A, Rückweg und Bilanz (3/3):** Auf dem Rückweg nehmen die Paare 760 kJ auf und die Ketten geben 835 kJ ab. Netto gibt das Gas 75 kJ ab. Über beide Wege zusammen ist die Bilanz 0 kJ für Gas und Umgebung.\n- **B, Tipp prüfen (3/3):** Du hast bestätigt, dass die alten Bindungen in Runde 2 fester sind. Den falschen Teil hast du korrigiert: Das Spalten kostet Energie und gibt keine frei. Beim Bilden wird in beiden Runden gleich viel frei. Deshalb bleibt in Runde 2 weniger Energie für die Umgebung.\n\nZur Musterlösung: Sie stimmt in allen Punkten mit deinem Lösungsweg überein. Du hast die Zahlen sogar zusätzlich über die umgekehrte Zuordnung abgesichert.\n\nMöchtest du mit dem nächsten Thema weitermachen, oder hast du vorher noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+      "expectedStateVersion": 8,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6a7d3735-7741-59b5-aa06-46dc408c341e",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe keine offene Frage mehr zur Aufgabe. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Ich habe im Moment kein nächstes Thema für dich. Gerade ist kein Lernziel aktiv, und der Server bietet auch kein startbereites Ziel an. Direkt weiterlernen kann ich deshalb nicht. Dein Lernplan ist nicht eingerichtet, daher kann ich auch nichts automatisch fortsetzen.\n\nDu kannst den Lernbereich eingrenzen, in dem es weitergehen soll. Dafür gibt es diese Optionen:\n\n1. **Klasse 10**\n2. **Sekundarstufe I**\n3. **Chemie** (der gesamte Bereich, in zwei Varianten verfügbar)\n\nWelchen Bereich möchtest du nehmen? Danach schaue ich, welche Lernziele daraus startbereit sind, und du wählst eines aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme gern den ersten genannten Bereich: **Klasse 10**. Welche Lernziele sind daraus startbereit?",
+   "coach": [
+    "Mit dem Bereich **Klasse 10** hat der Server direkt ein Lernziel für dich aktiviert.\n\nDein aktives Lernziel: Elektronenpaarbindung mit Orbitalüberlappung erklären\n\nSonst wären diese Ziele startbereit gewesen:\n\n1. Orbitalmodell und Valenzstrichschreibweise anwenden\n2. Chemische Fach- und Symbolsprache ebenengerecht verwenden\n3. Molekulare und ionogene Verbindungen unterscheiden\n4. Säuren und Basen nach Arrhenius erklären\n5. Saure und basische Lösungen auf Teilchenebene deuten\n6. pH-Werte in Alltag, Technik und Biologie erörtern\n7. Einfache Redoxgleichungen aus Teilgleichungen aufstellen\n8. Halogenide, Sulfate, Nitrate und Carbonate einordnen\n9. Kohlenstoffdioxid und Reaktionswärme von Brennstoffen vergleichen\n10. Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren\n11. Chemische Informationen in geeignete Darstellungen überführen\n\nWenn du eines davon lieber zuerst machen willst, sag es mir. Sonst bleiben wir beim aktiven Ziel.\n\n**Los geht's:** Auf einem Wetterballon mit Helium fliegen einzelne Atome umher. Bei Wasserstoff sind es fast nur Zweiergruppen. Warum bilden sich im Wasserstoffgas gerade Paare, und Helium bleibt einzeln?\n\nSag mir gern, was du dazu schon vermutest. Wenn dir das Thema neu ist, erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e74f5301-70d3-5869-bd3d-79a5763a1718"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "bbe038e9-86ed-5ec6-ab33-316758ddb16d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 1.9
+   }
+  }
+ ]
+}

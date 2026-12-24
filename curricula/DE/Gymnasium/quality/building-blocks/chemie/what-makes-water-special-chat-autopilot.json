@@ -1,0 +1,771 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "a52d2cf1-f020-51b5-9905-3d920f3897f0",
+ "label": "what-makes-water-special",
+ "title": "Das besondere Wasser",
+ "taskId": "3c3b87cd-d1e7-575a-ab31-79f18341d5db",
+ "contentSha256": "sha256:d95ba7cd95820d0431e2570e34d60c9fa1d98a8a31b0d8f6c5c68e2809938bf6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bb3e8dc98d6593ec83b868864d17fc9c4e861be2acfb5d3df776d53b017f8735"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-758ae2d4",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-makes-water-special"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-758ae2d4/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:0315c6c48ea7217e3be4f7dc3684f6687638058b753290f53b3b650a28938960",
+   "sha256": "sha256:638d46622270eb9ef9af8a9f4444634ffc5fbad07c5c22347d5ec427366da256",
+   "bytes": 29700,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3c3b87cd-d1e7-575a-ab31-79f18341d5db",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a94cb56b22e99f5e4f10710fbb4b473a7309ccb4433fe7b024ffd92fda516e60",
+    "rubricRevision": "sha256:33fba9f9f3b72432f808f3478144e1f6256e3b86615c0d3e812fa7573cb1d0c4",
+    "fingerprint": "sha256:b92f96bb87895e7b901b3f70a787c474ec466d2b6857fff1e29ff828afd77a07",
+    "passedAt": "2026-12-24T19:28:56.711442Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a94cb56b22e99f5e4f10710fbb4b473a7309ccb4433fe7b024ffd92fda516e60",
+    "rubricRevision": "sha256:33fba9f9f3b72432f808f3478144e1f6256e3b86615c0d3e812fa7573cb1d0c4",
+    "fingerprint": "sha256:b92f96bb87895e7b901b3f70a787c474ec466d2b6857fff1e29ff828afd77a07",
+    "passedAt": "2026-12-24T19:28:56.711442Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "toTitle": "Einfache Bindungswinkel mit dem EPA-Modell erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 4,
+   "goalId": "3c3b87cd-d1e7-575a-ab31-79f18341d5db",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:27:20.519Z",
+   "endedAt": "2026-12-24T19:27:38.834Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:27:39.447Z",
+   "endedAt": "2026-12-24T19:29:29.481Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7a36f2a2-a97e-5a0b-a6e1-a80f72137640": "Eigenschaften von Wasser strukturbezogen erklären",
+  "3c3b87cd-d1e7-575a-ab31-79f18341d5db": "Zwei Teiche im Computerspiel",
+  "9b56d01e-c2d7-51d8-b78e-237592c1ed20": "Einfache Bindungswinkel mit dem EPA-Modell erklären",
+  "c7de7c1b-acd2-5692-8b98-03045e548524": "Wohin gehören die Fluoratome?",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 0.5841,
+  "learnerUsd": 0.1464,
+  "totalUsd": 0.7305
+ },
+ "startedAt": "2026-12-24T19:27:20.519Z",
+ "finishedAt": "2026-12-24T19:29:29.481Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften von Wasser strukturbezogen erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nLos geht's mit einer Frage: Auf einem See schwimmt im Winter eine Eisdecke. Eis ist fest, und trotzdem liegt es oben. Warum?\n\nEin Stück Eis ohne Luftblasen schwimmt auch. Ein Kubikzentimeter Eis wiegt bei 0 °C rund 0,917 g. Das gleiche Volumen flüssiges Wasser wiegt fast 1 g.\n\nWas denkst du, was beim Gefrieren mit den Wassermolekülen passiert? Sag mir gern deine erste Idee, auch wenn du dir unsicher bist. Wenn du magst, erkläre ich dir den Zusammenhang auch zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Wassermoleküle beim Gefrieren mehr Abstand zueinander bekommen, weil sie sich in einer festen Ordnung anordnen. Dadurch würde das Eis mehr Platz brauchen und wäre weniger dicht als flüssiges Wasser. Ganz sicher bin ich mir aber nicht, warum sie das machen.",
+   "coach": [
+    "Deine Idee stimmt. Beim Gefrieren werden die Moleküle nicht größer. Sie ordnen sich neu an, und dabei entsteht mehr Zwischenraum. Das Eis hat dadurch bei gleichem Volumen weniger Masse, also eine kleinere Dichte, und schwimmt.\n\n**Warum ordnen sie sich so an?**\n- Ein Wassermolekül ist gewinkelt. Die beiden Wasserstoffatome sind etwas positiv geladen. Das Sauerstoffatom ist etwas negativ und hat zwei freie Elektronenpaare.\n- Zwischen einem positiven Wasserstoffatom und einem freien Elektronenpaar eines Nachbarn entsteht eine Wasserstoffbrücke.\n- Jedes Molekül kann so vier Nachbarn festhalten: mit seinen zwei Wasserstoffatomen und mit seinen zwei freien Elektronenpaaren. Diese vier Richtungen liegen in verschiedenen Winkeln. Es entsteht ein weites Gitter mit Lücken.\n- Beim Schmelzen lösen sich einige Brücken. Moleküle rücken in die Lücken, und das Wasser wird dichter. Im flüssigen Wasser lösen sich Brücken ständig und bilden sich neu.\n\n**Frage an dich:** Im Herbst kühlt ein tiefer See ab. Oben entsteht Eis, und darunter bleibt flüssiges Wasser. Erkläre mit dem Gitter und den Wasserstoffbrücken, warum Fische dort überwintern können. Überlege auch, welche Rolle die Dichte bei 4 °C spielt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute! Bis zum nächsten Mal. 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften von Wasser strukturbezogen erklären\n\nBei diesem Ziel erklärst du Eigenschaften von Wasser mit dem Bau des Wassermoleküls und mit Wasserstoffbrücken. Beispiele sind die schwimmende Eisdecke, der hohe Siedepunkt und die Oberflächenspannung. Die Bilder zum Ziel hast du oben gesehen: Eis schwimmt auf dem See, der Fisch überwintert unten, und in der Lupe ist eine Wasserstoffbrücke zu sehen.\n\nKurz zur Idee dahinter:\n- Das Wassermolekül ist gewinkelt. Die beiden H-Atome sind leicht positiv, das O-Atom ist leicht negativ und hat zwei freie Elektronenpaare.\n- Dadurch kann jedes Molekül im Eis vier Nachbarn über Wasserstoffbrücken halten. Das ergibt ein weites Gitter mit Lücken, und deshalb hat Eis eine geringere Dichte als flüssiges Wasser.\n- Im flüssigen Wasser lösen sich die Brücken ständig und bilden sich neu.\n\n**Aufgabe: Kleine Dellen am Beckenrand**\n\nIm Sommer liegt eine dünne Büroklammer aus Stahl flach auf dem Wasser in einem Becken. Sie drückt kleine Dellen in die Oberfläche. Ganz unter Wasser sinkt sie. Auf einem wasserabweisenden Blatt am Beckenrand sitzt ein kleiner, fast kugelrunder Wassertropfen.\n\n1. Bei gleichem Volumen hat eine Kugel die kleinste Oberfläche. Erkläre vom Bau der Wassermoleküle aus, warum der Tropfen so rund ist.\n2. Warum trägt das Wasser die Büroklammer nur oben? Auch unter den Beinen eines Wasserläufers siehst du kleine Dellen. Was trägt das Tier?\n3. Im Winter nimmt eine Wasserprobe aus dem Becken direkt vor dem Gefrieren 80 cm³ ein. Als Eis braucht sie etwa 87 cm³. Berechne, um wie viel Prozent ihr Volumen ungefähr zunimmt. Vergleiche, wie die Wasserstoffbrücken die Moleküle im Eis und an der flüssigen Oberfläche im Sommer zusammenhalten.\n\nDu kannst mit deiner eigenen Idee anfangen. Wenn dir etwas unklar ist, erkläre ich es dir gern noch einmal. Schreib mir einfach deine Gedanken."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier meine Bearbeitung aller drei Teile:\n\n**1. Warum ist der Tropfen rund?**\nDas Wassermolekül ist gewinkelt. Die H-Atome sind leicht positiv, das O-Atom ist leicht negativ. Deshalb bilden die Moleküle Wasserstoffbrücken zu ihren Nachbarn. Ein Molekül im Inneren wird von allen Seiten gleich stark gezogen. Ein Molekül an der Oberfläche hat nur Nachbarn neben und unter sich, nach oben ist Luft. Es wird also nach innen gezogen. Der Tropfen zieht sich deshalb so zusammen, dass möglichst wenige Moleküle an der Oberfläche sind. Das ist die Kugel, weil sie bei gleichem Volumen die kleinste Oberfläche hat. Auf dem wasserabweisenden Blatt haften die Moleküle kaum am Blatt, deshalb bleibt die Kugelform fast erhalten.\n\n**2. Was trägt die Büroklammer und den Wasserläufer?**\nAn der Oberfläche halten die Wasserstoffbrücken die Moleküle seitlich und nach unten fest zusammen. Das wirkt wie eine dünne, gespannte Haut (Oberflächenspannung). Die Büroklammer drückt diese Haut ein, daher die Dellen, und die Haut trägt sie. Stahl hat eine größere Dichte als Wasser. Taucht die Klammer ganz ein, gibt es keine Haut mehr, die sie trägt, und sie sinkt. Den Wasserläufer trägt dieselbe Oberflächenhaut. Seine Beine verteilen das Gewicht auf eine größere Fläche, und die Dellen zeigen, dass die Haut nachgibt, aber nicht reißt.\n\n**3. Volumenzunahme**\nRechnung: 87 cm³ − 80 cm³ = 7 cm³\n7 / 80 = 0,0875, also etwa 8,75 %, ungefähr 9 %.\nKontrolle: 80 · 1,0875 = 87. Das passt.\n\nVergleich der Wasserstoffbrücken:\n- Im Eis hält jedes Molekül über Wasserstoffbrücken vier Nachbarn an festen Plätzen. Das ergibt ein weites, geordnetes Gitter mit Lücken. Deshalb braucht Eis mehr Volumen und hat eine geringere Dichte.\n- An der flüssigen Oberfläche im Sommer lösen sich die Brücken ständig und bilden sich neu. Die Moleküle sind beweglich und liegen dichter. Die Brücken wirken vor allem seitlich und nach innen, nach oben fehlen die Nachbarn. Das ergibt die Oberflächenspannung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Abgabe ist stark. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Runder Tropfen:** Du bist vom gewinkelten Molekül mit seinen Teilladungen ausgegangen und von den Wasserstoffbrücken. Ein Molekül an der Oberfläche hat keine Nachbarn nach oben und wird deshalb nach innen gezogen. Daraus hast du die Kugelform abgeleitet, weil sie bei gleichem Volumen die kleinste Oberfläche hat. Dass das Blatt wasserabweisend ist, hast du auch eingebaut.\n- **Büroklammer und Wasserläufer:** Du hast die Oberflächenspannung als gespannte Haut erklärt. Du hast begründet, warum die Klammer nur oben getragen wird und untergetaucht sinkt. Dasselbe Prinzip hast du auf den Wasserläufer übertragen, dessen Beine das Gewicht verteilen.\n- **Volumenzunahme:** 7 cm³ von 80 cm³ sind 8,75 %, also rund 9 %. Die Kontrollrechnung hast du auch gemacht.\n- **Vergleich Eis und Wasser:** Im Eis hält jedes Molekül vier Nachbarn an festen Plätzen, das ergibt ein weites Gitter mit Lücken. Im flüssigen Wasser lösen und bilden sich die Brücken ständig neu. Die Moleküle sind beweglich und liegen dichter.\n\nAls Nächstes steht eine Prüfung an: **„Zwei Teiche im Computerspiel“**. Sie hat mehrere Teile und wird wie eine Klausur einmal komplett abgegeben. Wenn du bereit bist, legen wir los. Passt das für dich, oder möchtest du vorher noch etwas zu Wasser fragen oder vertiefen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c3b87cd-d1e7-575a-ab31-79f18341d5db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c3b87cd-d1e7-575a-ab31-79f18341d5db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Los geht's mit der Prüfung **„Zwei Teiche im Computerspiel“**. Du arbeitest allein und gibst alles einmal komplett ab. Vorher kann ich nichts prüfen oder kommentieren und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**A · Der erste Frost**\n\nIn einem Computerspiel enthält ein Teich reines Wasser, der andere einen erfundenen Stoff X. Auch die Moleküle von X bilden Wasserstoffbrücken. Das Spiel zeigt für jeden Stoff die Masse von jeweils 250 cm³ am Schmelzpunkt. Die Wasserwerte sind mit gerundeten Dichten berechnet. Alle Proben sind frei von Luftblasen.\n\n| Stoff | flüssig | fest |\n| --- | --- | --- |\n| Wasser | 249,95 g | 229,25 g |\n| X (Beispieldaten) | 180 g | 210 g |\n\n1. Was verraten die Werte von X darüber, wie dicht seine Moleküle im Feststoff gepackt sind? Begründe deine Antwort. Um wie viel Gramm unterscheiden sich die beiden Proben?\n2. Bei beiden Stoffen gibt es Wasserstoffbrücken. Welche Besonderheit des Eisgitters erklärt die Werte für Wasser? Begründe vom Bau des Wassermoleküls aus, wie dieses Gitter entsteht. Was ändert sich an dieser Anordnung beim Schmelzen?\n3. Beide Teiche sind bis zum Grund am jeweiligen Schmelzpunkt. Oben bilden sich feste Stücke. Die Stücke bleiben gefroren und können sich frei bewegen. Das Spiel berücksichtigt keine Oberflächenspannung. Am Boden liegen Fischeier, die nur in Flüssigkeit überleben. Vergleiche beide Teiche anhand der Tabelle. Wo könnten schon die ersten Stücke die Eier am Boden unter sich begraben und warum? Welchen weiteren Vorteil bietet eine geschlossene Decke oben bei anhaltendem Frost?\n\n**B · Im Sommer am Ufer**\n\nDurch winzige Öffnungen in ihren Blättern geben Pflanzen Wasserdampf ab. In einer Spielrunde verdunsten an den Blättern 15 g Wasser. In der nächsten verengt die Pflanze die Öffnungen. Nur 6 g verdunsten. Das Spiel gibt die Energie in Kilojoule (kJ) an. Zum Verdunsten brauchen je 5 g Wasser rund 12 kJ. In beiden Runden kommt derselbe Anteil dieser Energie aus den Blättern. Sonst bleibt alles gleich.\n\n4. „Engere Öffnungen sparen Wasser“, heißt es in einem Spieltipp. „Weil dann mehr Wasser im Blatt bleibt, kühlt die Verdunstung das Blatt stärker.“ Prüfe beide Aussagen. Begründe mit den Kräften zwischen den Molekülen und berechne den Unterschied in der aufgenommenen Energie.\n\n---\n\nDu kannst deine Antworten schreiben oder sprechen. Schick sie gesammelt ab, wenn du fertig bist. Wenn du nur einen Teil abgeben willst, sag es mir, dann bewerte ich, was da ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c3b87cd-d1e7-575a-ab31-79f18341d5db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Hier meine Bearbeitung aller Teile:\n\n**A · Der erste Frost**\n\n**1. Stoff X**\nRechnung: 210 g − 180 g = 30 g. Die feste Probe ist also 30 g schwerer.\nBeide Proben haben 250 cm³. Im festen Zustand steckt mehr Masse im gleichen Volumen.\nDichte flüssig: 180 g / 250 cm³ = 0,72 g/cm³. Dichte fest: 210 g / 250 cm³ = 0,84 g/cm³.\nDie Moleküle von X liegen im Feststoff also dichter gepackt als in der Flüssigkeit. Das ist der übliche Fall.\n\n**2. Wasser**\nRechnung: 249,95 g − 229,25 g = 20,7 g. Eis ist leichter als flüssiges Wasser bei gleichem Volumen, es hat also eine geringere Dichte.\nBesonderheit: Im Eisgitter hält jedes Molekül über Wasserstoffbrücken genau vier Nachbarn an festen Plätzen. Das Gitter ist weit und geordnet und hat Lücken.\nEntstehung: Das Wassermolekül ist gewinkelt. Die beiden H-Atome sind leicht positiv, das O-Atom ist leicht negativ und hat zwei freie Elektronenpaare. Mit seinen zwei H-Atomen bildet ein Molekül zwei Brücken zu Sauerstoffatomen von Nachbarn. Mit seinen zwei freien Elektronenpaaren nimmt es zwei Brücken von H-Atomen anderer Moleküle auf. Das sind vier Brücken pro Molekül, in festen Winkeln (etwa tetraedrisch). Deshalb entsteht das weite Gitter.\nBeim Schmelzen: Ein Teil der Wasserstoffbrücken löst sich, und das Gitter bricht zusammen. Die Moleküle sind beweglich, die Brücken lösen sich ständig und bilden sich neu. Die Moleküle rücken dichter zusammen, daher ist flüssiges Wasser dichter als Eis.\n\n**3. Beide Teiche vergleichen**\nWasser: Eis hat eine kleinere Dichte als flüssiges Wasser. Die Stücke schwimmen oben und lassen die Fischeier am Boden in Ruhe.\nTeich X: Der Feststoff ist dichter als die Flüssigkeit (0,84 g/cm³ gegen 0,72 g/cm³). Die festen Stücke sinken und können die Eier am Boden begraben. Das gilt schon für die ersten Stücke. Im Teich mit X sind die Eier also gefährdet.\nWeiterer Vorteil einer geschlossenen Decke: Die Eisdecke trennt das Wasser darunter von der kalten Luft und isoliert es. Das Wasser darunter bleibt flüssig, und der Teich friert nicht von unten her durch. Bei Teich X sinkt dagegen immer neues festes Material nach unten, und der Teich kann bis oben zufrieren.\n\n**B · Im Sommer am Ufer**\n\n**4. Spieltipp**\nRechnung: 12 kJ / 5 g = 2,4 kJ pro g.\nRunde 1: 15 g · 2,4 kJ/g = 36 kJ.\nRunde 2: 6 g · 2,4 kJ/g = 14,4 kJ.\nUnterschied: 36 kJ − 14,4 kJ = 21,6 kJ. Bei engen Öffnungen wird 21,6 kJ weniger Energie aufgenommen.\nKontrolle: 9 g weniger Wasser, 9 g · 2,4 = 21,6 kJ. Das passt.\n\nErste Aussage („Engere Öffnungen sparen Wasser“): Das stimmt. Es verdunsten nur 6 g statt 15 g.\nZweite Aussage („kühlt das Blatt stärker“): Das stimmt nicht. Zum Verdunsten müssen Moleküle die Wasserstoffbrücken und anderen Anziehungskräfte zu ihren Nachbarn überwinden und in den Dampf übergehen. Diese Energie kommt zu einem festen Anteil aus dem Blatt. Je weniger Wasser verdunstet, desto weniger Energie wird dem Blatt entzogen. Bei engen Öffnungen kühlt die Verdunstung das Blatt also schwächer, nicht stärker. Dass mehr Wasser im Blatt bleibt, ändert daran nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3 von 3):** Du hast die 30 g Unterschied richtig berechnet. Aus der größeren Masse bei gleichem Volumen hast du auf die dichtere Packung von festem X geschlossen. Die Dichten 0,72 und 0,84 g/cm³ waren eine gute Zusatzbelegung.\n- **A2 (3 von 3):** Du hast die Dichte von Eis mit dem weiten Gitter mit Lücken erklärt. Die Entstehung hast du sauber vom gewinkelten Molekül hergeleitet: zwei Brücken über die H-Atome, zwei über die freien Elektronenpaare, also vier Brücken in etwa tetraedrischen Winkeln. Beim Schmelzen lösen sich Brücken, und die Moleküle rücken dichter zusammen.\n- **A3 (3 von 3):** Bei X sinkt der dichtere Feststoff schon mit den ersten Stücken und kann die Eier begraben. Beim Wasser schwimmt das Eis oben. Die geschlossene Decke isoliert gegen die kalte Luft, und das Wasser darunter bleibt flüssig.\n- **B (3 von 3):** Du hast beide Aussagen getrennt geprüft. Die erste stimmt: 6 g statt 15 g verdunsten. Die zweite stimmt nicht: Beim Verdunsten müssen Moleküle die Anziehung durch Wasserstoffbrücken überwinden. Das kostet Energie, und die kommt zum Teil aus dem Blatt. Wenn weniger verdunstet, wird dem Blatt weniger Energie entzogen. Die Rechnung 36 kJ − 14,4 kJ = 21,6 kJ stimmt, und deine Kontrollrechnung auch.\n\nDie Musterlösung geht denselben Weg wie du. Es gibt nichts zu korrigieren.\n\nWenn du weitermachen möchtest, schauen wir uns an, wie es im Curriculum weitergeht. Oder möchtest du noch etwas zur Prüfung oder zum Thema besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3c3b87cd-d1e7-575a-ab31-79f18341d5db",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c3b87cd-d1e7-575a-ab31-79f18341d5db",
+      "expectedStateVersion": 8,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c3b87cd-d1e7-575a-ab31-79f18341d5db",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 17.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Wie geht es im Curriculum weiter?",
+   "coach": [
+    "Im Moment ist kein Lernziel aktiv. Du hast in „Das besondere Wasser“ beide Ziele gemeistert. Für das Weiterlernen kannst du einen Lernbereich wählen:\n\n- **Wasser verstehen:** Das ist der Bereich, in dem du gerade warst, und mein Vorschlag. Er hat noch weitere Ziele und Prüfungen, zum Beispiel „Die fehlenden Siedetemperaturen“, „Drei Gläser im Schulfilm“ und „Wohin gehören die Fluoratome?“.\n- **Klasse 10:** der größere Bereich mit allen Themen der Klasse.\n- **Sekundarstufe I** oder **Chemie:** der gesamte Weg.\n\nAlternativ kannst du direkt eine der Prüfungen versuchen, wenn du dein Wissen schon zeigen möchtest.\n\nWelchen Bereich möchtest du? Mein Vorschlag wäre „Wasser verstehen“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte gern mit dem Bereich „Wasser verstehen\" weitermachen, so wie du es vorschlägst.",
+   "coach": [
+    "Der Bereich „Wasser verstehen“ ist jetzt dein Fokus. In diesem Bereich sind 3 Lernkarten fällig. Sie liegen im Kartenbereich bereit.\n\nÜb sie zuerst dort. Sag mir dann Bescheid, wenn du fertig bist, und wir machen mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:dc1bb7df-77b2-57d3-89ea-28fdf909a0de"
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c7de7c1b-acd2-5692-8b98-03045e548524"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "dc1bb7df-77b2-57d3-89ea-28fdf909a0de",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2.1
+   }
+  }
+ ]
+}

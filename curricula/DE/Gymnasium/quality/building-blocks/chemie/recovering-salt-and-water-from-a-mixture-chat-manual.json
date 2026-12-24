@@ -1,0 +1,857 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cec5c66f-2374-5d95-9cc7-075492b2dbe0",
+ "label": "recovering-salt-and-water-from-a-mixture",
+ "title": "Salz und Wasser aus einem Gemisch gewinnen",
+ "taskId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854",
+ "contentSha256": "sha256:5b11ead3db747771372387fba60fdc6eaaa5c1b5c2561c6adbee28ecf4c3227a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 5: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:982a8c5600407a31a8531e120a89080bacd486852b74ae44ec95b87b8214cfa2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-daf80141",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "recovering-salt-and-water-from-a-mixture"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-daf80141/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:779589e520307853de411c31ac6782e8361d262577c793a2fa330062cef62f94",
+   "sha256": "sha256:862f58f443843c09b2908ba3e07dd46a29cf4b97472cc04ffc282ebe6f14cec9",
+   "bytes": 35921,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 6,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:367565b6b988505d08a9e6c14e80491cd62a21f515436675b96769e61b7956ff",
+    "rubricRevision": "sha256:190f9d97715de015085a0d847c9578b8a63712579f079f5ae4fdeda988723cac",
+    "fingerprint": "sha256:a34766b76bdc781c21f1c03e9f03e88d2b4eefa02ce8dfe3ceed70562fc6f8bf",
+    "passedAt": "2026-12-24T19:45:02.317072Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:367565b6b988505d08a9e6c14e80491cd62a21f515436675b96769e61b7956ff",
+    "rubricRevision": "sha256:190f9d97715de015085a0d847c9578b8a63712579f079f5ae4fdeda988723cac",
+    "fingerprint": "sha256:a34766b76bdc781c21f1c03e9f03e88d2b4eefa02ce8dfe3ceed70562fc6f8bf",
+    "passedAt": "2026-12-24T19:45:02.317072Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+   "toTitle": "Löslichkeit und Sättigung aus Daten erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:43:15.280Z",
+   "endedAt": "2026-12-24T19:43:39.362Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:43:40.134Z",
+   "endedAt": "2026-12-24T19:45:52.657Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5a709938-e0f5-42b7-94f0-cfded08963a2": "Stoffgemische mit Trennverfahren trennen",
+  "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854": "Ein Missgeschick in der Perlenwerkstatt",
+  "413040cd-ba74-5227-948c-a778b0bd0f56": "Löslichkeit und Sättigung aus Daten erklären",
+  "1351706f-4ea6-56e9-951b-87b24cbcdee8": "Lösungen nach Arbeitsanweisung herstellen"
+ },
+ "cost": {
+  "coachUsd": 0.6726,
+  "learnerUsd": 0.1919,
+  "totalUsd": 0.8645
+ },
+ "startedAt": "2026-12-24T19:43:15.280Z",
+ "finishedAt": "2026-12-24T19:45:52.657Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffgemische mit Trennverfahren trennen\n\nWir machen mit Chemie weiter. Es geht darum, Gemische zu trennen und zu begründen, warum ein bestimmtes Verfahren passt.\n\nStell dir vor, in deinen Eimer mit Salzwasser ist Sand gerutscht. Du willst das Kochsalz und das Wasser getrennt und ohne Sand zurückbekommen.\n\n**Deine erste Aufgabe:** Wie würdest du vorgehen? Nenne die Schritte der Reihe nach. Gib bei jedem Schritt an, welche Eigenschaft der Stoffe du dafür nutzt.\n\nWenn du unsicher bist, schreib einfach deine erste Idee auf. Ich baue darauf auf und erkläre dir, was noch fehlt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5a709938-e0f5-42b7-94f0-cfded08963a2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n1. Zuerst filtriere ich das Salzwasser mit dem Sand durch ein Filterpapier. Dafür nutze ich, dass Sand nicht in Wasser löslich ist und die Sandkörner zu groß für die Poren des Filters sind. Der Sand bleibt im Filter hängen, das Salzwasser läuft durch.\n\n2. Danach erhitze ich das Salzwasser, bis das Wasser verdampft (Eindampfen). Dafür nutze ich, dass Wasser einen viel niedrigeren Siedepunkt hat als Kochsalz. Das Salz bleibt als Feststoff zurück.\n\n3. Will ich auch das Wasser zurückhaben, fange ich den Wasserdampf auf und kühle ihn ab, sodass er wieder flüssig wird. Das ist dann eine Destillation.\n\nStimmt das so ungefähr?",
+   "coach": [
+    "Ja, das stimmt, und es ist gut begründet.\n\n- **Filtration:** Du nutzt die Korngröße im Verhältnis zu den Poren und die Löslichkeit. Beides passt. Das klare Filtrat ist kein reines Wasser, denn das gelöste Salz geht mit durch den Filter.\n- **Eindampfen:** Du nutzt den unterschiedlichen Siedepunkt. Wasser siedet bei 100 °C. Kochsalz schmilzt erst bei 801 °C. Das ist richtig.\n- **Destillation:** Der Dampf wird abgekühlt und kondensiert. Du kannst das Wasser also wiedergewinnen.\n\nEine Kleinigkeit fehlt noch. Die Reihenfolge der Schritte hast du schon richtig, aber du hast das Absetzen und Abgießen nicht genannt. Das ist ein optionaler Vorschritt, denn Sand hat eine höhere Dichte als Salzwasser. Dein Vorgehen funktioniert auch ohne ihn.\n\n**Nächste Aufgabe, ein anderer Fall:** Diesmal liegt ein **trockenes** Gemisch aus Sand und Kochsalz vor, also kein Salzwasser. Du willst beide Stoffe getrennt zurückbekommen.\n\n1. Wie gehst du vor?\n2. Welche Eigenschaft der beiden Stoffe nutzt du dabei?\n3. Wie heißt dieses Verfahren, wenn du das Salz mit einer Flüssigkeit herauslöst?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Bis zum nächsten Mal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffgemische mit Trennverfahren trennen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nWillkommen zurück! Wir machen mit der Trennung von Stoffgemischen weiter. Ich kann nicht sehen, was du in früheren Gesprächen schon gelöst hast. Deshalb zuerst eine Frage: **Was hast du zu diesem Ziel schon bearbeitet oder gelöst?**\n\nDanach kommt eine neue Aufgabe. Sie ist ein Gedankenexperiment, du musst also nichts ausprobieren:\n\nIn deinen Eimer ist Sand gerutscht. Im Eimer ist **Salzwasser**. Zusätzlich liegt am Boden ein **trockenes Gemisch aus Sand und Kochsalz**, das du auch trennen willst.\n\n1. Wie bekommst du aus dem Salzwasser mit Sand **das Wasser und das Kochsalz getrennt und ohne Sand** zurück? Nenne die Verfahren in der richtigen Reihenfolge.\n2. Wie trennst du das **trockene Sand-Salz-Gemisch**? Welches Verfahren nutzt du, und welcher Zweitschritt gehört dazu?\n3. Begründe jede Wahl damit, **in welcher Eigenschaft sich die Bestandteile unterscheiden**, zum Beispiel Korngröße, Siedetemperatur oder Löslichkeit.\n\nSchreib einfach auf, was du denkst. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu deiner Frage: Filtrieren und Destillieren habe ich schon mal gemacht. Bei Sieben, Eindampfen und Dekantieren bin ich nicht mehr ganz sicher.\n\n**1. Salzwasser mit Sand**\n- Zuerst filtriere ich. Der Sand bleibt im Filterpapier, das Salzwasser läuft durch.\n- Dann destilliere ich das Filtrat. Das Wasser verdampft, wird im Kühler wieder flüssig und ich fange es auf. Das Kochsalz bleibt im Kolben zurück.\n\n**2. Trockenes Sand-Salz-Gemisch**\n- Ich gebe Wasser dazu und rühre. Das Salz löst sich, der Sand nicht. Dann filtriere ich: Der Sand bleibt im Filter, die Salzlösung läuft durch.\n- Zweitschritt: Ich dampfe die Salzlösung ein. Das Wasser verdampft und das Salz bleibt übrig. Will ich das Wasser auch behalten, destilliere ich wie bei 1.\n\n**3. Begründung (Eigenschaften)**\n- Sand und Salzwasser filtriere ich, weil die Sandkörner zu groß für die Poren des Filters sind. Wasser und gelöstes Salz sind viel kleiner und gehen durch. Der Unterschied liegt also in der Teilchen- bzw. Korngröße.\n- Wasser und Salz destilliere ich, weil sie sich in der Siedetemperatur stark unterscheiden. Wasser siedet bei 100 °C, Kochsalz erst bei ca. 1400 °C. Deshalb verdampft nur das Wasser.\n- Beim trockenen Gemisch nutze ich die Löslichkeit: Salz ist in Wasser löslich, Sand nicht. Sieben würde nicht gut klappen, weil die Körner ähnlich groß sind. Das Filtrieren danach nutzt wieder den Größenunterschied.\n\nPrüfung: Am Ende habe ich Sand, Salz und bei 1 auch Wasser getrennt. Beim Eindampfen in 2 geht das Wasser allerdings verloren. Da bin ich mir bei der Formulierung vom Zweitschritt nicht ganz sicher.",
+   "coach": [
+    "Das Ziel „Stoffgemische mit Trennverfahren trennen“ ist aus meiner Sicht gemeistert und gespeichert. Dein Fortschritt ist damit auf 7 von 173 Lernzielen gestiegen.\n\n**Was du gezeigt hast**\n- **Salzwasser mit Sand:** Du hast erst filtriert und dann das Filtrat destilliert. Die Begründung mit Korngröße und Siedetemperatur stimmt. Mit etwa 1400 °C für Kochsalz liegst du richtig.\n- **Trockenes Sand-Salz-Gemisch:** Du hast mit Wasser das Salz herausgelöst und dann filtriert. Das ist die Extraktion, auch wenn du das Wort nicht genannt hast. Dein Argument mit der Löslichkeit passt. Dass Sieben bei ähnlich großen Körnern nicht klappt, ist ebenfalls richtig.\n- **Zweitschritt:** Deine Formulierung war richtig. Eindampfen liefert das Salz, Destillieren liefert das Wasser dazu. Beim Eindampfen geht das Wasser tatsächlich verloren, das hast du selbst bemerkt.\n\n**Zu deinen unsicheren Verfahren**\n- **Dekantieren:** Man gießt die Flüssigkeit vorsichtig von abgesunkenem Feststoff ab. Es nutzt den Dichteunterschied.\n- **Sieben:** Es trennt Feststoffe nach der Korngröße, ähnlich wie der Filter.\n- **Eindampfen:** Das Lösungsmittel verdampft, der gelöste Stoff bleibt zurück.\n\nAls Nächstes steht die Prüfung „Ein Missgeschick in der Perlenwerkstatt“ an. Dabei begründest du die Trennung eines Pulvergemischs, erschließt eine Siebweite und trennst selbst zwei Flüssigkeiten. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu den Trennverfahren fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a709938-e0f5-42b7-94f0-cfded08963a2",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 10
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Missgeschick in der Perlenwerkstatt\n\nDas ist eine Prüfung wie eine schriftliche Arbeit. Du kannst höchstens **20 Punkte** erreichen. Du bearbeitest alles allein und gibst es einmal ab. Vorher prüfe ich keine Teilantworten und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet.\n\n---\n\n**A · Die Glasperlen.** In einer Werkstatt sind kleine Glasperlen, rotes Farbpulver und weißes Klebepulver durcheinandergeraten. Die Werkstatt will den Farbstoff für sich gewinnen. Für dieses erfundene Beispiel gelten folgende Angaben:\n\n| Stoff | In Flüssigkeit P | In Flüssigkeit Q |\n| --- | --- | --- |\n| Glas | unlöslich | unlöslich |\n| Farbstoff | gut löslich | gut löslich |\n| Kleber | unlöslich | gut löslich |\n\n1. Welche Flüssigkeit wählst du zum Herauslösen? Begründe deine Wahl durch einen Vergleich beider Flüssigkeiten. Wie heißt dieser Schritt?\n2. Nach dem Rühren ist der Farbstoff vollständig gelöst. Die großen Glasperlen sind 3 mm dick, die kleineren Perlen nur 0,4 mm. Die Körner des Klebers sind rund und so groß wie die kleinen Perlen. Im Sieb liegen alle großen Perlen. Im Gefäß darunter findest du kleine Perlen. Welches der beiden intakten Siebe mit Öffnungen von 0,2 mm und 1 mm war im Einsatz? Begründe mit den Größen. Wie entfernst du die übrigen festen Körner aus der Flüssigkeit?\n3. Die Werkstatt will auch die eingesetzte Flüssigkeit zurück. Sie siedet weit unter der Temperatur, bei der der Farbstoff verdampfen oder sich verändern würde. Beschreibe für den Fachraum einen Aufbau, der die beiden Stoffe getrennt liefert. Begründe die Wahl und nenne den Fachnamen für die aufgefangene Flüssigkeit.\n\n**B · Die klare Probe.** In eine klare, farblose Flüssigkeit ist Glasstaub geraten. Als einziger weiterer Stoff könnte Zucker darin gelöst sein. Ein erfundener Vorschlag lautet: „Das feine Filterpapier hält den ganzen Glasstaub zurück. Wenn es unten klar und farblos heraustropft, kann auch kein Zucker mehr drin sein.“ Der Staub ist gröber als die Poren. Das Papier ist intakt. Beim Trocknen hinterlässt das klare Filtrat einen festen Rest, die reine Flüssigkeit dagegen nicht.\n- Was stimmt am Vorschlag und warum? Prüfe den Schluss über den Zucker anhand des Trockenversuchs.\n\n**C · Zwei Schichten.** Gib je einen Esslöffel dunklen Speiseessig und helles Speiseöl in ein schmales Glas. Beide Flüssigkeiten mischen sich nicht dauerhaft. Rühre kurz und lass das Glas stehen. Öl hat die geringere Dichte. Bringe möglichst viel von der oberen Schicht in ein zweites Glas, ohne die untere mitzunehmen. Nichts kosten. Nimm das Öl mit Küchenpapier auf und gib es in den Restmüll. Spüle den Essig mit Wasser weg.\n- Schreibe Mengen, Vorgehen und Beobachtungen sofort auf. Gib diese eigenen Notizen als Rohprotokoll ab.\n- Begründe, warum sich die obere Schicht so abnehmen lässt.\n- Betrachte auch diese Beispieldaten: Nach dem Rühren waren helle Tröpfchen zu sehen, später lag eine helle Schicht über einer dunklen. Nach dem Trennen blieb ein schmaler heller Streifen auf der dunklen Flüssigkeit. Was blieb dort zurück?\n\n---\n\nGib deine Antworten gesammelt in einer Nachricht ab, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {
+      "goalId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A · Die Glasperlen**\n\n**A1.** Ich wähle Flüssigkeit P.\nVergleich: Der Farbstoff löst sich in P und in Q gut. Der Kleber löst sich nur in Q. In Q würde der Kleber also mit in Lösung gehen, und mein Farbstoff wäre verunreinigt. In P bleibt der Kleber ungelöst bei den Glasperlen, nur der Farbstoff geht in Lösung. So unterscheide ich die Stoffe über die Löslichkeit.\nDer Schritt heißt **Extraktion**.\n\n**A2.** Im Einsatz war das **Sieb mit 1 mm Öffnungen**.\n- Große Perlen: 3 mm ist größer als 1 mm, sie bleiben im Sieb.\n- Kleine Perlen: 0,4 mm ist kleiner als 1 mm, sie fallen durch und liegen im Gefäß darunter.\n- Gegenprobe mit 0,2 mm: Die kleinen Perlen (0,4 mm) wären größer als die Öffnungen und blieben im Sieb. Im Gefäß lägen dann keine kleinen Perlen. Das passt nicht zur Beobachtung.\n\nDie übrigen festen Körner (kleine Perlen und Kleber, beide in P ungelöst) entferne ich durch **Filtrieren**. Sie bleiben im Filterpapier, die Farbstofflösung läuft durch. Der Kleber ist so groß wie die kleinen Perlen, deshalb hält ihn ein feines Filter zurück. Vorher kann ich grob dekantieren.\n\n**A3.** Ich nutze eine **Destillation** mit der Farbstofflösung (Filtrat).\nAufbau:\n- Die Lösung kommt in einen Destillierkolben, dazu Siedesteine.\n- Der Kolben wird erhitzt, z. B. im Heizpilz oder Wasserbad.\n- Ein Thermometer sitzt am Kolbenhals auf Höhe des Abgangs.\n- Daran schließt ein Liebig-Kühler an. Das Kühlwasser fließt im Gegenstrom, unten hinein und oben hinaus.\n- Eine Vorlage fängt die Flüssigkeit auf.\n\nBegründung: Die Flüssigkeit siedet weit unter der Temperatur, bei der der Farbstoff sich verändert. Sie verdampft, wird im Kühler wieder flüssig und tropft in die Vorlage. Der Farbstoff bleibt im Kolben zurück. Ich erhitze nicht bis zur Trockne. Beim bloßen Eindampfen ginge die Flüssigkeit verloren.\nDie aufgefangene Flüssigkeit heißt **Destillat**.\n\n**Teil B · Die klare Probe**\n\nRichtig ist: Das feine Filterpapier hält den Glasstaub zurück, denn der Staub ist gröber als die Poren und das Papier ist intakt. Die Trennung nutzt den Größenunterschied.\n\nFalsch ist der Schluss auf den Zucker. „Klar und farblos“ sagt nichts über gelösten Zucker. Gelöster Zucker besteht aus winzigen Teilchen, die durch die Poren gehen. Er ist farblos und macht die Flüssigkeit nicht trüb.\nDer Trockenversuch zeigt es: Das Filtrat hinterlässt einen festen Rest, die reine Flüssigkeit nicht. Der Rest kann nur der gelöste Zucker sein, denn das ist der einzige weitere Stoff. Also ist Zucker im Filtrat, und der Vorschlag ist falsch.\n\n**Teil C · Zwei Schichten**\n\n**Rohprotokoll** (ich habe es zu Hause gemacht):\n- Mengen: 1 Esslöffel dunkler Essig (ca. 15 mL) und 1 Esslöffel helles Öl (ca. 15 mL) in einem schmalen Glas.\n- Rühren: ca. 10 s. Es entstanden viele kleine helle Tröpfchen, die Mischung war trüb.\n- Stehen: Nach ca. 2 min begannen sich die Tröpfchen oben zu sammeln. Nach ca. 8 min lag eine helle Schicht (Öl, ca. 1,5 cm hoch) klar über der dunklen Schicht (Essig).\n- Abnehmen: Erster Versuch mit dem Löffel. Dabei wirbelte ich die Grenze auf, und Essig kam mit ins zweite Glas. Das ging schief. Ich kippte alles zurück und wartete nochmal 8 min.\n- Zweiter Versuch: Ich goss das Öl ganz langsam und in einem dünnen Strahl vom schmalen Glas ins zweite Glas. Ich hörte auf, bevor die Grenze zum Rand kam. Im zweiten Glas waren etwa 13 mL Öl, rein hell.\n- Rest: Auf dem Essig blieb ein schmaler heller Streifen von ca. 2 mm.\n- Entsorgung: Öl mit Küchenpapier aufgenommen, in den Restmüll. Essig mit Wasser weggespült. Nichts probiert.\n\n**Begründung:** Öl und Essig mischen sich nicht dauerhaft. Beim Stehen sammelt sich das Öl oben, weil es die geringere Dichte hat. Der Essig bleibt unten. Zwischen beiden ist eine klare Grenze, deshalb kann ich die obere Schicht vorsichtig abgießen. Das Verfahren heißt **Dekantieren**. Es nutzt den Dichteunterschied. Eine Trennung im Scheidetrichter wäre genauer.\n\n**Beispieldaten:** Nach dem Rühren waren helle Tröpfchen zu sehen, später lag eine helle Schicht über einer dunklen. Es blieb ein schmaler heller Streifen auf der dunklen Flüssigkeit zurück. Der Streifen ist **Restöl**. Wer alles Öl abgießen will, nimmt zugleich Essig mit. Deshalb hört man vorher auf, und ein Rest bleibt. Eine Trennung per Dekantieren ist daher nie ganz vollständig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **20 von 20 Punkten** erreicht. Die Prüfung „Ein Missgeschick in der Perlenwerkstatt“ ist bestanden und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A1 | 4/4 | Du hast P gewählt, weil der Kleber nur in Q löslich ist und den Farbstoff verunreinigen würde. Den Schritt hast du richtig „Extraktion“ genannt. |\n| A2 | 4/4 | Du hast das 1-mm-Sieb gewählt und es mit den Größen begründet. Deine Gegenprobe mit dem 0,2-mm-Sieb war stark. Als Verfahren für die restlichen Körner hast du Filtrieren genannt. |\n| A3 | 4/4 | Dein Destillationsaufbau mit Kühler, Vorlage und „nicht bis zur Trockne“ passt. Den Namen „Destillat“ hast du genannt. |\n| B | 4/4 | Du hast den Staubrückhalt mit der Korngröße begründet. Du hast auch erkannt, dass „klar“ nicht „rein“ heißt. Der feste Rest im Trockenversuch muss Zucker sein. |\n| C | 4/4 | Dein Rohprotokoll hat Mengen, Zeiten und Beobachtungen. Dein missglückter erster Versuch war ein ehrlicher und nützlicher Befund. Die Dichte hast du richtig begründet und das Restöl erkannt. |\n\n**Zur Musterlösung:** Sie verlangt nur, dass das 1-mm-Sieb das gröbere ist, und dein Weg dorthin war gleichwertig. Bei den restlichen Körnern nennt sie ein feineres Sieb oder ein Filter. Dein Filtrieren ist damit abgedeckt.\n\nZurzeit ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du für heute Schluss machen, oder hast du noch Fragen zur Prüfung oder zu den Trennverfahren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854",
+      "expectedStateVersion": 11,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9676cd3-fd5d-5434-bdfe-f06ff3dbc854",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 23.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Eine Frage hätte ich noch: Du schreibst, mein Dekantieren sei in Teil C richtig. Wäre bei so einer Trennung von Öl und Essig ein Scheidetrichter wirklich genauer, und warum? \n\nDanach möchte ich gern weiterlernen, ich habe heute noch Zeit und würde mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Scheidetrichter oder Dekantieren?**\n\nJa, ein Scheidetrichter wäre hier genauer. Der Grund liegt im Unterschied der beiden Verfahren.\n\n- **Dekantieren:** Du kippst das ganze Gefäß. Dabei fließt die obere Schicht über den Rand. Die Grenzfläche zwischen Öl und Essig liegt direkt unter dieser Strömung. Sie wird leicht aufgewirbelt, wie in deinem ersten Versuch. Das Gefäß ist außerdem schmal und breit gekippt, und der Strahl hört nie ganz scharf an der Grenze auf. Deshalb hast du auf der sicheren Seite aufgehört, und ein Restöl-Streifen blieb zurück.\n- **Scheidetrichter:** Er hat unten einen Hahn. Die **untere** Schicht (Essig) fließt zuerst ab. Du kannst genau in dem Moment zudrehen, in dem die Grenzfläche den Hahn erreicht. Die Grenze wird nicht aufgewirbelt, weil nichts gekippt wird. Das Öl bleibt ruhig oben im Trichter. Die Trennschärfe ist so deutlich besser.\n\nBeide Verfahren nutzen denselben Unterschied, nämlich die Dichte. Der Scheidetrichter erlaubt nur ein viel genaueres Abtrennen an der Grenzfläche. Ganz verlustfrei ist aber auch er nicht. An der Grenze bleibt immer ein kleiner Rest, und man verwirft oft ein paar Tropfen dazwischen.\n\n---\n\n**Weiterlernen**\n\nGerne! Im Moment gibt es kein einzelnes „nächstes Lernziel“, das der Plan automatisch vorschlägt. Du kannst dir aber einen der folgenden Lernbereiche aussuchen:\n\n- **Salz aus Meerwasser** (dein aktueller Bereich, in dem du gerade gearbeitet hast)\n- **Klasse 8**\n- **Sekundarstufe I**\n- **Chemie**\n\nWelchen Bereich möchtest du als Fokus wählen? Ich würde mit „Salz aus Meerwasser“ weitermachen, weil er direkt an das anschließt, was du gerade gelernt hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, jetzt verstehe ich den Unterschied: Beim Scheidetrichter kippt man nichts, und man kann am Hahn genau bei der Grenzfläche zudrehen. Das hilft mir.\n\nIch möchte gern weiterlernen und wähle den Bereich **Salz aus Meerwasser**, so wie du es empfiehlst.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Salz aus Meerwasser**. In diesem Bereich kannst du mit diesen fünf Lernzielen beginnen:\n\n1. **Löslichkeit und Sättigung aus Daten erklären.** Du erklärst aus Mengen- und Beobachtungsdaten, ob eine Lösung gesättigt ist und wie viel sich noch lösen lässt.\n2. **Lösungen nach Arbeitsanweisung herstellen.** Du stellst eine homogene Lösung her und dokumentierst Schritte und Ergebnis.\n3. **Massenanteile berechnen und deuten.** Du berechnest den Anteil eines Stoffes an der Gesamtmasse und deutest ihn.\n4. **Volumenanteile berechnen und deuten.** Du berechnest Anteile aus den Volumina vor dem Mischen. Du erklärst auch, warum das Volumen des fertigen Gemischs nicht die Bezugsgröße ist.\n5. **Die Aussagekraft chemischer Daten beurteilen.** Du beurteilst Daten, mögliche Messfehler und die Schlüsse, die sich daraus ziehen lassen.\n\nAls Einstieg passt Nr. 1 gut. Es baut direkt auf deinem Wissen über Löslichkeit aus der Prüfung auf. Nr. 3 und 4 kannst du auch ohne Vorbereitung angehen. Nr. 5 ist am anspruchsvollsten und eignet sich eher später.\n\n**Mit welchem Lernziel möchtest du beginnen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:cb4ec5b6-7bda-5ced-b085-06908b158841"
+      ],
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "413040cd-ba74-5227-948c-a778b0bd0f56"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich beginne mit dem Lernziel **Löslichkeit und Sättigung aus Daten erklären**, so wie du es als Einstieg empfiehlst.",
+   "coach": [
+    "Dein aktives Lernziel: Löslichkeit und Sättigung aus Daten erklären\n\nDu gibst nach und nach Kochsalz in ein Glas Wasser und rührst um. Erst verschwinden die Körner, später bleiben welche liegen. Musst du einfach länger rühren?\n\nDie Antwort liegt in der **Löslichkeit**. Das ist die größte Masse eines Stoffes, die sich bei einer bestimmten Temperatur in **100 g Wasser** löst. Bei 20 °C sind das für Kochsalz rund 36 g.\n\n- **Ungesättigt:** Es ist weniger gelöst als die Grenze. Beispiel: 28 g in 100 g Wasser. Es können noch 36 g − 28 g = 8 g dazu.\n- **Gesättigt:** Die Grenze ist erreicht. Beispiel: 42 g in 100 g Wasser. 36 g lösen sich, **6 g bleiben als Bodensatz** liegen. Die Lösung darüber ist gesättigt.\n- **Wassermenge:** Mit der Wassermenge ändert sich die Grenze im gleichen Verhältnis. Bei halb so viel Wasser lösen sich auch nur halb so viele Gramm. Rühren beschleunigt das Lösen, verschiebt die Grenze aber nicht.\n\nJetzt bist du dran. Ich weiß nicht, was du zu diesem Thema schon gemacht hast. **Hast du schon einmal mit Löslichkeit und Sättigung gerechnet?**\n\nHier ist die Aufgabe „Ein kleines Glas Sirup“. Du kannst sie ohne Vorwissen angehen:\n\nIn 25 g Wasser sind 39 g Zucker gelöst. Die Temperatur bleibt bei 20 °C. In 100 g Wasser lösen sich dann höchstens 204 g Zucker.\n\n1. Ist der Sirup gesättigt? Berechne, wie viel Zucker sich noch lösen kann.\n2. Nun kommen 16 g Zucker dazu. Auch nach langem Rühren liegen Körner am Boden. Erkläre, wie viel Zucker dort liegt und was das für die Flüssigkeit darüber bedeutet.\n3. Dann kommen weitere 25 g Wasser dazu. Was geschieht mit den Körnern? Wie viel Zucker könnte sich danach noch zusätzlich lösen?\n\nSchreib deinen Rechenweg mit auf. Wenn du irgendwo unsicher bist, sag es, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1351706f-4ea6-56e9-951b-87b24cbcdee8"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "413040cd-ba74-5227-948c-a778b0bd0f56",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2
+   }
+  }
+ ]
+}

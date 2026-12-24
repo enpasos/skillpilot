@@ -1,0 +1,769 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "282fec14-9b38-5494-bef5-57df18489186",
+ "label": "from-beet-to-sugar",
+ "title": "Von der Rübe zum Zucker",
+ "taskId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+ "contentSha256": "sha256:c19629e98d5cd1b9d33eb9588309e2aa93256143a42716124b390a57efdc86c5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order from-beet-to-sugar: goals outside the block became active before its closing task: 37d2e2a5-736f-541d-a66f-0d467e8e9bc1",
+  "pause Von der Rübe zum Zucker: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All criteria are met with independent work, so I'm saving the mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:bfe9d1b842a699f05bff25c170a470727bf09a53448db3b39d3844fa01b2d34b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8c26954b",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "from-beet-to-sugar"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-8c26954b/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:2bcd70cae0cd2eba81799c2e80bed12a78c0c92c5d6c15788c45dd25c365a3ea",
+   "sha256": "sha256:e54b9f0a7a9824c8607a4297921b258446dabb625cec2e6e52a405ac6ea27b6c",
+   "bytes": 47773,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 10,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d786a03c-2378-5ff8-bac2-0c7b5091e412",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d786a03c-2378-5ff8-bac2-0c7b5091e412",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "37d2e2a5-736f-541d-a66f-0d467e8e9bc1"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d74bae81ee2bc3fe62b48860e714c4bd3eaeaa9f089f88d2417d734bf711a7b5",
+    "rubricRevision": "sha256:ca76e39eca9928b7a7ee8361a0a8bcf9d08d9c2c0939eb20af43e46a9287209e",
+    "fingerprint": "sha256:b19804bedb3e33c9a41b129be9ed4d54b7b7fd19e15096106402e0eb3d1561f3",
+    "passedAt": "2026-12-24T20:04:39.542845Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 1,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d74bae81ee2bc3fe62b48860e714c4bd3eaeaa9f089f88d2417d734bf711a7b5",
+    "rubricRevision": "sha256:ca76e39eca9928b7a7ee8361a0a8bcf9d08d9c2c0939eb20af43e46a9287209e",
+    "fingerprint": "sha256:b19804bedb3e33c9a41b129be9ed4d54b7b7fd19e15096106402e0eb3d1561f3",
+    "passedAt": "2026-12-24T20:04:39.542845Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+   "toTitle": "Gegebene Aldosen im formalen Zuckerstammbaum ordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d786a03c-2378-5ff8-bac2-0c7b5091e412",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "37d2e2a5-736f-541d-a66f-0d467e8e9bc1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria are met with independent work, so I'm saving the mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:01:33.457Z",
+   "endedAt": "2026-12-24T20:03:36.035Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:03:37.302Z",
+   "endedAt": "2026-12-24T20:05:29.295Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d786a03c-2378-5ff8-bac2-0c7b5091e412": "Industrielle Zuckergewinnung prozessbezogen bewerten",
+  "0d62384c-175b-594f-b3d1-cb72f801da83": "Eine Leitung zum Nachbarwerk",
+  "37d2e2a5-736f-541d-a66f-0d467e8e9bc1": "Zuckerproduktion mit Umwelt-, Kosten- und Sozialdaten bewerten",
+  "ad135d28-2682-5b52-a9e2-ddae3e03bb05": "Gegebene Aldosen im formalen Zuckerstammbaum ordnen",
+  "f4d5a02d-711b-5a6b-a41d-971359c1f64d": "Optische Aktivität und Polarimetrie auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.7129,
+  "learnerUsd": 0.2371,
+  "totalUsd": 0.95
+ },
+ "startedAt": "2026-12-24T20:01:33.457Z",
+ "finishedAt": "2026-12-24T20:05:29.295Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Industrielle Zuckergewinnung prozessbezogen bewerten\n\nWillkommen zurück! Ein Stück Zuckerrübe schmeckt süß, aber du siehst keine weißen Zuckerkörner. Wie kommt der Zucker aus der Rübe? Diese Frage steht hinter dem heutigen Ziel. Du erklärst die Prozesskette mit ihren Stoffänderungen und Trennprinzipien. Danach bewertest du sie ökologisch, ökonomisch und sozial.\n\nFalls du dieses Ziel schon einmal bearbeitet hast: Ich sehe frühere Gespräche nicht. Was hast du davon schon gelöst?\n\nWir starten mit einer Aufgabe, **Futter für die Höfe**:\n\nEine Fabrik verkauft die ausgelaugten Rübenschnitzel als Futter. In einem Modell bleiben nach dem Pressen 600 kg feuchte Schnitzel mit 120 kg trockener Pflanzenmasse zurück. Beim Trocknen entweicht nur Wasser. Danach enthalten je 100 kg Futter 90 kg trockene Pflanzenmasse.\n\n**Teil 1:** Warum bleiben die Fasern bei der Extraktion zurück, während der Zucker noch durch den Saftfilter gelangt? Wie viel Wasser entweicht beim Trocknen der gepressten Schnitzel?\n\n**Teil 2:** Die Höfe können beide Futtersorten verwenden. Die erfundenen Daten gelten vom Ausgang der Presse bis zum Hof. Die Werte für Ausstoß und Kosten enthalten jeweils die Lieferung und, falls nötig, die Trocknung.\n\n| Lieferung | trockene Pflanzenmasse | Kohlenstoffdioxid | Kosten |\n| --- | --- | --- | --- |\n| feucht | 300 kg | 11 kg | 23 EUR |\n| getrocknet | 900 kg | 42 bis 60 kg | 48 EUR |\n\nJede Lieferung bedeutet eine Fahrt am Schultor vorbei. Welche Lieferung empfiehlst du für 900 kg trockene Pflanzenmasse? Wäge Ausstoß, Kosten und Verkehr ab. Berücksichtige die Spannweite beim Ausstoß. Welche Information zum Schulweg fehlt?\n\n**Teil 3:** Nun nehmen die Höfe ein Drittel der benötigten Trockenmasse als feuchtes Futter ab. Für den getrockneten Rest teilen sie einen Lastwagen mit anderen Höfen. Vergleiche beide Varianten jeweils unter denselben Trocknungs- und Lieferbedingungen. Kosten und Ausstoß zählen anteilig nach der trockenen Masse. Der geteilte Lastwagen fährt einmal am Tor vorbei. Wie verändert sich der Vergleich mit reinem Trockenfutter? Was empfiehlst du jetzt?\n\nNimm dir Zeit und antworte Teil für Teil oder alles auf einmal. Wenn du bei einem Punkt unsicher bist, sag es, dann erkläre ich es dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d786a03c-2378-5ff8-bac2-0c7b5091e412",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d786a03c-2378-5ff8-bac2-0c7b5091e412",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d786a03c-2378-5ff8-bac2-0c7b5091e412",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nBei der Extraktion löst sich der Zucker (Saccharose) im warmen Wasser, denn die Moleküle sind klein und wasserlöslich. Die Fasern (v. a. Cellulose) lösen sich nicht und bestehen aus großen, festen Teilchen. Der Filter trennt nach Teilchengröße: Der gelöste Zucker geht mit dem Wasser durch, die Fasern bleiben zurück.\n\nRechnung zum Wasser:\n- Vor dem Trocknen: 600 kg − 120 kg = 480 kg Wasser.\n- Nach dem Trocknen: 120 kg sind 90 %, also Gesamtmasse = 120 kg / 0,9 ≈ 133,3 kg. Das Futter enthält dann 13,3 kg Wasser.\n- Entwichen: 480 kg − 13,3 kg ≈ **466,7 kg Wasser**.\n\nKontrolle: 600 kg − 466,7 kg = 133,3 kg, das passt.\n\n**Teil 2**\nFür 900 kg trockene Masse:\n- Feucht: 900/300 = 3 Lieferungen. CO₂ = 3 · 11 = 33 kg, Kosten = 3 · 23 = 69 EUR, 3 Fahrten.\n- Getrocknet: 1 Lieferung. CO₂ = 42 bis 60 kg, Kosten = 48 EUR, 1 Fahrt.\n\nDie Spannweite ändert nichts am Ergebnis, denn feucht liegt mit 33 kg auch gegenüber dem besten Fall beim Trockenfutter (42 kg) noch darunter. Es gibt einen Zielkonflikt: Feucht spart 9 bis 27 kg CO₂, kostet aber 21 EUR mehr und bedeutet 2 Fahrten mehr am Schultor.\n\nMeine Empfehlung ist die getrocknete Lieferung, wegen der Kosten und weil nur eine Fahrt am Schultor vorbeigeht. Das gilt, solange der Schulweg wichtig ist. Das ist ein Werturteil, denn ökologisch ist feucht besser.\n\nWas fehlt: Wann fahren die Lastwagen (zu Schulzeiten oder nicht)? Wie sicher ist der Schulweg an der Stelle, und gibt es eine Ausweichroute? Wie groß, schwer und laut sind die Fahrzeuge? Ohne diese Angaben kann ich die zusätzlichen Fahrten nicht bewerten.\n\n**Teil 3**\nEin Drittel feucht = 300 kg trockene Masse, der Rest = 600 kg trocken über getrocknetes Futter (2/3 der getrockneten Lieferung).\n- Feucht-Anteil: 11 kg CO₂, 23 EUR, 1 Fahrt.\n- Getrockneter Anteil: CO₂ = 42 bis 60 · 2/3 = 28 bis 40 kg, Kosten = 48 · 2/3 = 32 EUR, 1 Fahrt (geteilter Lkw).\n- Mischung gesamt: CO₂ = 39 bis 51 kg, Kosten = 55 EUR, 2 Fahrten.\n\nVergleich mit reinem Trockenfutter (42 bis 60 kg, 48 EUR, 1 Fahrt im geteilten Lkw): Die Mischung spart 3 bis 9 kg CO₂, kostet 7 EUR mehr und bringt eine Fahrt mehr.\n\nMeine Empfehlung: Der Vorteil beim CO₂ ist klein, der Preis ist höher und der Verkehr nimmt zu. Ich bleibe daher beim reinen Trockenfutter im geteilten Lkw. Zeigt die fehlende Schulweg-Information, dass die zweite Fahrt unproblematisch ist (z. B. außerhalb der Schulzeiten), würde ich die Mischung nehmen, weil sie ökologisch etwas besser ist.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "All criteria are met with independent work, so I'm saving the mastery.",
+    "Dieses Lernziel ist gespeichert. Nach meiner Einschätzung hast du es gemeistert: **Industrielle Zuckergewinnung prozessbezogen bewerten**.\n\n**Was du gezeigt hast:**\n- **Trennprinzipien:** Du hast sauber begründet, warum der Zucker durch den Filter geht und die Fasern zurückbleiben. Der Zucker ist als kleines Molekül gelöst, die Fasern bestehen aus großen, festen Teilchen.\n- **Rechnung:** Du hast die Wassermasse über die erhaltene Trockenmasse bestimmt (rund 466,7 kg) und mit der Gegenprobe kontrolliert.\n- **Abwägung mit Spannweite:** Du hast beide Lieferarten bei gleicher Trockenmasse mit CO₂, Kosten und Verkehr verglichen. Dabei hast du erkannt, dass die Spannweite das Ergebnis nicht kippt.\n- **Offene Wertung und Datenlücken:** Du hast offengelegt, dass deine Empfehlung ein Werturteil ist. Außerdem hast du gezielt genannt, welche Informationen zum Schulweg fehlen.\n- **Mischvariante:** Du hast die anteiligen Werte richtig berechnet (39 bis 51 kg CO₂, 55 EUR, 2 Fahrten). Deine Empfehlung hast du an eine Bedingung geknüpft.\n\nAls Nächstes steht eine **Abschlussaufgabe** an: „Zuckerproduktion mit Umwelt-, Kosten- und Sozialdaten bewerten\". Das ist eine Prüfung, die du allein bearbeitest und einmal abgibst. Dabei gibt es keine Hinweise.\n\nPasst es für dich, jetzt damit weiterzumachen? Oder möchtest du noch bei Fragen zum Futter-Beispiel bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d786a03c-2378-5ff8-bac2-0c7b5091e412",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d786a03c-2378-5ff8-bac2-0c7b5091e412",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37d2e2a5-736f-541d-a66f-0d467e8e9bc1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37d2e2a5-736f-541d-a66f-0d467e8e9bc1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Zuckerproduktion mit Umwelt-, Kosten- und Sozialdaten bewerten\n\n## Aufgabe 1\n\n**Prozesskette mit Stoff- und Trennprinzipien**\n1. **Waschen und Schneiden:** Erde und Steine werden mechanisch abgetrennt. Die Schnitzel haben eine große Oberfläche, so kann der Zucker besser herausgelöst werden.\n2. **Extraktion (Diffusion):** Saccharose ist ein kleines, gut wasserlösliches Molekül und geht in heißes Wasser über. Die Fasern (Cellulose) lösen sich nicht und bleiben als Schnitzel zurück. Das ist eine Trennung nach Löslichkeit.\n3. **Kalkzugabe:** Calciumhydroxid bindet Begleitstoffe wie Säuren und Phosphat. Dabei entstehen schwerlösliche Calciumsalze und Flocken.\n4. **CO₂-Zufuhr:** Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Der feste Kalk fällt aus und schließt Verunreinigungen mit ein, der überschüssige Kalk wird so entfernt.\n5. **Filtration:** Sie trennt nach Teilchengröße. Feststoffe (CaCO₃, Flocken) bleiben im Filter. Gelöste Verunreinigungen, z. B. kleine Ionen oder gelöste Farbstoffe, gehen teilweise mit durch. Der Saft ist danach also nicht rein.\n6. **Eindampfen:** Wasser verdampft, die Lösung wird konzentriert. Das ist eine Trennung nach Siedepunkt, denn Saccharose verdampft nicht.\n7. **Kristallisation und Zentrifugieren:** In der übersättigten Lösung kristallisiert Saccharose aus. Die Zentrifuge trennt Kristalle und Mutterlauge durch Fliehkraft. In der Mutterlauge bleiben die Begleitstoffe (Melasse).\n\n**Kriterien und Daten (je 1 t Zucker)**\n\n| Kriterium | A | B |\n| --- | --- | --- |\n| Ökologie 1: Frischwasser | 12 m³ | 20 m³ (+67 %) |\n| Ökologie 2: CO₂e | 240 ± 30 kg, also 210 bis 270 | 180 ± 30 kg, also 150 bis 210 |\n| Ökologie 3: Fläche | 4 ha bereits versiegelt | 4 ha Acker |\n| Ökonomie: Kosten | 430 EUR | 390 EUR (−40 EUR, rund 9 %) |\n| Soziales | 120 ganzjährige Stellen, Schutzschulung und gleiche Entlohnung bestätigt | 75 saisonale Stellen, Nachweise fehlen |\n\n**Beurteilung**\n- **Wasser:** B braucht 8 m³ mehr pro t. Bei hoher lokaler Knappheit ist das der größte ökologische Nachteil von B.\n- **CO₂e:** B liegt im Mittel 60 kg niedriger. Die Intervalle berühren sich aber bei 210 kg. B ist also wahrscheinlich besser, sicher ist es nicht.\n- **Fläche:** A nutzt bereits versiegelten Boden, B nimmt Ackerland weg. Das spricht für A. Zur Biodiversität gibt es keine Daten.\n- **Kosten:** B spart 40 EUR/t, das sind 0,04 EUR/kg. Im Alltag macht das beim Zuckerpreis wenig aus.\n- **Soziales:** A ist belegt gut. Bei B fehlen Nachweise. Das ist kein bewiesener Verstoß, aber auch keine Sicherheit. Saisonale Stellen sind weniger stabil als ganzjährige.\n\n**Gewichtung (offengelegt):** Wasser 35 %, CO₂e 20 %, Soziales 25 %, Kosten 15 %, Fläche 5 %. Ich gewichte Wasser am höchsten, weil die lokale Knappheit hoch ist und das Wasser dann nicht für andere Nutzungen zur Verfügung steht. Die Kosten gewichte ich niedrig, weil der Unterschied pro kg gering ist.\n\n**Entscheidung (bedingt):** Ich wähle **A**. A gewinnt bei Wasser, Sozialem und Fläche. B gewinnt bei Kosten und wahrscheinlich bei CO₂e. Ich wechsle zu B, wenn\n- die Wasserentnahme bei B nachweislich unkritisch ist (z. B. Wasser wird gereinigt zurückgeführt),\n- die Lohn- und Schulungsnachweise für B vorliegen und\n- die CO₂e-Differenz nach genaueren Daten sicher ist.\n\n**Benötigte Informationen:** Herkunft des Wassers (Grundwasser oder Fluss) und ob es zurückgeführt wird. Lohn- und Schulungsnachweise für B. Daten zu Biodiversität und zur Arbeit bei Zulieferern. Eine engere Unsicherheit der CO₂e-Werte.\n\n**Grenze der Schlussfolgerung:** Die CO₂e-Intervalle überlappen, deshalb kann ich nicht belegen, dass B klimafreundlicher ist. Außerdem sind es Modellwerte. Die fehlenden Sozialdaten bei B beweisen keinen Verstoß, daher stützt meine Entscheidung sich nur teilweise auf belegte Daten.\n\n## Aufgabe 2\n\n**Daten für C:** Wasser 7 m³/t, Kosten 430 + 20 = 450 EUR/t, CO₂e wie A (240 ± 30 kg/t), Soziales wie A.\n\n**Vergleich mit meinen Kriterien**\n- **C gegen B:**\n  - Wasser: C braucht 7 statt 20 m³, also 65 % weniger. Der Vorsprung gegenüber B wächst.\n  - Kosten: C ist jetzt 60 EUR/t teurer als B (+15 %), vorher waren es 40 EUR. Das ist bei meinem Gewicht von 15 % für Kosten verkraftbar.\n  - CO₂e: unverändert, die Intervalle überlappen weiter. Soziales: C hat bestätigte Standards, B nicht.\n- **C gegen A:** C spart 5 m³ Wasser (−42 %) und kostet 20 EUR/t mehr (+4,7 %), das sind 0,02 EUR/kg. Bei hoher Wasserknappheit und meiner Wassergewichtung von 35 % lohnt sich das.\n\n**Ergebnis:** Meine Entscheidung gegen B bleibt stabil, sie wird sogar stärker. Innerhalb der Varianten mit hohen Sozialstandards bevorzuge ich jetzt C statt A, weil C den größten ökologischen Nachteil (Wasser) mit geringem Aufpreis deutlich senkt. Das Ergebnis kippt zugunsten von B nur, wenn jemand Kosten oder CO₂e viel höher gewichtet als Wasser und Soziales. Dann würde der Preisvorsprung von 60 EUR/t und die wahrscheinlich niedrigeren Emissionen zählen.\n\n**Fachliche Begründung:** Beim geschlossenen Kreislauf wird Wasser aus der Prozesskette (z. B. Kondensat vom Eindampfen) aufbereitet und wiederverwendet. So sinkt die Frischwasserentnahme. Das Wasser wird dadurch nicht „verbraucht\", es wird mehrfach genutzt.\n\n**Grenze der Schlussfolgerung:** Die Angabe „Emissionen unverändert\" nehme ich als gegeben. Ich weiß aber nicht, ob Aufbereitung und Pumpen zusätzliche Energie brauchen. Bei ±30 kg wäre das in den Daten nicht sichtbar. Außerdem sagen m³ nichts über die tatsächliche Belastung der Wasserquelle aus. Ob die Lebensmitteleignung im Kreislauf gesichert bleibt, ist ebenfalls offen.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: **12 von 12 BE**. Nach meiner Einschätzung ist die Abschlussaufgabe gemeistert und gespeichert.\n\n| Kriterium | BE |\n| --- | --- |\n| Aufgabe 1, fachliche Leistung | 4 von 4 |\n| Aufgabe 1, Geltungsgrenze | 2 von 2 |\n| Aufgabe 2, fachliche Leistung | 4 von 4 |\n| Aufgabe 2, Geltungsgrenze | 2 von 2 |\n\n**Aufgabe 1, fachliche Leistung (4 von 4):**\n- **Prozesskette:** Du hast Extraktion, Kalk- und CO₂-Fällung, Filtration, Eindampfen und Kristallisation funktional richtig verknüpft. Die Trennprinzipien (Löslichkeit, Teilchengröße, Siedepunkt, Fliehkraft) waren jeweils korrekt zugeordnet. Du hast auch angemerkt, dass gelöste Verunreinigungen die Filtration teilweise passieren.\n- **Kriterien:** Wasser, CO₂e und Fläche hast du getrennt betrachtet und mit Zahlen belegt. Die Intervalle der CO₂e-Werte überlappen bei 210 kg, das hast du erkannt und nicht verschwiegen.\n- **Soziales:** Bei B fehlen Nachweise. Du hast das nicht als bewiesenen Verstoß gewertet.\n- **Entscheidung:** Du hast die Gewichtung offengelegt und bedingt für A entschieden. Dazu hast du konkrete Wechselbedingungen und gezielte Informationswünsche genannt.\n\n**Aufgabe 1, Geltungsgrenze (2 von 2):** Du hast die überlappende CO₂e-Unsicherheit, den Modellcharakter der Werte und die fehlenden Sozialdaten genannt. Die Musterlösung nennt zusätzlich Funktionseinheit und Bilanzgrenze. Dein Aufgabenteil verlangt aber nur eine konkrete Grenze, und die hast du begründet.\n\n**Aufgabe 2, fachliche Leistung (4 von 4):**\n- Du hast C mit deinen eigenen Kriterien durchgerechnet: 7 statt 20 m³ gegenüber B (−65 %), 5 m³ weniger als A (−42 %) und 20 EUR/t Aufpreis (+4,7 %).\n- Du hast die Entscheidung gegen B als stabil begründet und gesagt, wann sie kippen würde.\n- Wie in der Musterlösung stärkt C die Variante A beim lokal gewichteten Wasser, kostet aber mehr.\n\n**Aufgabe 2, Geltungsgrenze (2 von 2):** Du hast den möglichen zusätzlichen Energiebedarf für Aufbereitung und Pumpen genannt, der in den ±30 kg nicht sichtbar wäre. Genauso den fehlenden Bezug zur tatsächlichen Belastung der Wasserquelle und die offene Lebensmitteleignung im Kreislauf. Die Grenzen sind konkret und passen zu den Daten.\n\nZur Musterlösung: Dein Vorgehen deckt sich mit ihr. Du hast alle drei Perspektiven mit dem Stoffwissen verbunden, die Unsicherheit offen benannt und keine globale Nachhaltigkeitsgarantie behauptet.\n\nAls Nächstes steht das Ziel **„Eine Leitung zum Nachbarwerk\"** an. Es ist ebenfalls eine Prüfung: Du erklärst die Stofftrennung in der Zuckerfabrik, ermittelst die Herkunft einer Saftprobe und bewertest zwei Wärmequellen. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch Fragen zur Auswertung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "37d2e2a5-736f-541d-a66f-0d467e8e9bc1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37d2e2a5-736f-541d-a66f-0d467e8e9bc1",
+      "expectedStateVersion": 9,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37d2e2a5-736f-541d-a66f-0d467e8e9bc1",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.5,
+    "learner": 35.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Deine zwei Lernziele sind gespeichert. Mach es gut, und bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Leitung zum Nachbarwerk\n\nDas ist eine Prüfungsaufgabe. Sie funktioniert wie eine Klausur. Bearbeite alle Teile allein und gib sie am Ende einmal gesamt ab. Vorher kann ich nichts prüfen, bestätigen oder durch Hinweise unterstützen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen. Insgesamt sind **12 Punkte** erreichbar.\n\n---\n\n**Aufgabe**\n\nEine Zuckerfabrik könnte beim Eindampfen die heiße Abluft eines Nachbarwerks nutzen. Diese Wärme geht bisher verloren. Eine Leitung würde sie zur Zuckerfabrik bringen. Alle Betriebsdaten sind erfundene Modellwerte.\n\n**A · Vom Rohstoff zur Heizkostenrechnung.**\nFür eine Führung liegen die Stationen schon fest. Auf die Rübenwäsche folgen Schneidemaschine und Heißwasserbad, dann ein Behälter für Kalkmilch und Kohlenstoffdioxid, ein Filter, ein Verdampfer, ein Kochkessel mit Unterdruck und eine Schleuder.\n\nVerfolge für die Besucher den Weg des Zuckers durch die Stationen. Woher stammt er, wann ist er gelöst, wann fest und wie kommt die weiße Farbe zustande? Welcher Feststoff entsteht bei der Saftreinigung und woraus? Verfolge auch einen Farbstoff aus der Rübe. Er löst sich in Wasser, haftet nicht am neuen Feststoff und verdampft nicht. Wo landet er größtenteils? Erkläre dabei, wo und warum die Pflanzenfasern, der neu gebildete Feststoff und der braune Sirup jeweils vom Zucker getrennt werden. Nenne eine Verwendung für die Fasern.\n\nZwei Leitungen führen klaren Saft zum Verdampfer. Aus einer hat das Labor 480 g entnommen. In der Nordleitung kommen auf 50 g Saft 7 g Zucker, in der Südleitung bei gleicher Saftmasse mehr. Das Labor dampft die Probe ein, bis auf dieselbe Bezugsmenge Saft 32 g Zucker kommen. Nur Wasser entweicht. Übrig bleiben 105 g Saft. Aus welcher Leitung kam die Probe? Belege den Schluss über die Zuckermasse und gib die Masse des entwichenen Wassers an.\n\nFür den Verdampfer gibt es zwei Pläne. G nutzt Erdgas, W die Wärme aus dem Nachbarwerk. Beide liefern in einem Monat gleich viel weißen Zucker gleicher Qualität. Verglichen wird nur die Versorgung des Verdampfers mit Wärme einschließlich Transport und Pumpen. Der Bau der Anlagen bleibt außen vor. Die Tabelle erfasst den gesamten Ausstoß an Kohlenstoffdioxid und die gesamten Kosten innerhalb dieser Grenze.\n\n| Plan | Bezugsmenge weißer Zucker | Ausstoß | Kosten |\n| --- | --- | --- | --- |\n| G | 4 t | 320 kg | 144 EUR |\n| W | 5 t | 125 bis 175 kg | 205 EUR |\n\nBei W muss das Team für die Leitung im Monat sechs zusätzliche Nachtdienste übernehmen. Bei G entfällt das. Wie viele Personen sich die Dienste teilen würden, ist offen.\n\nUnter welchen Bedingungen empfiehlst du welchen Plan? Vergleiche Ausstoß und Kosten je Tonne Zucker, die Nachtdienste je Monat. Erkläre, wie die Vergleichsgrenze dein Urteil einschränkt. Wäge Klimaschutz, Kosten und Arbeitsbedingungen ab. Begründe, was für dich am meisten zählt. Zeige, was trotz der Spannweite sicher ist. Welche Auskunft würdest du vor der Entscheidung beim Team zur Verteilung der Dienste einholen und warum?\n\n**B · Ein neuer Fahrplan.**\nIn der nächsten Saison liefert das Nachbarwerk nur noch für die Hälfte der Zuckermenge Wärme. Für den Rest springt die Gasheizung ein. Für jede Hälfte gelten die jeweiligen Werte aus der Tabelle. Für die Leitung fallen jetzt noch zwei zusätzliche Nachtdienste im Monat an. Sonst ändert sich nichts.\n\nIn einer erfundenen Besprechung sagt jemand: „Die halbe Zuckermenge schaffen wir weiter ohne unsere Gasheizung. Damit halbieren sich gegenüber reinem Gasbetrieb auch der Ausstoß und die Heizkosten.“\n\nPrüfe die Aussage rechnerisch. Wie entscheidest du jetzt zwischen dem gemischten Betrieb und reinem Gasbetrieb, wenn du deine Kriterien weiter so gewichtest wie zuvor? Begründe und nenne eine Bedingung, unter der du anders entscheiden würdest.\n\n---\n\nSchick deine vollständige Lösung gern in einer Nachricht. Wenn du sie in mehreren Teilen schickst, sag mir bitte, wann alles abgegeben ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Eine Leitung zum Nachbarwerk**\n\n**A · Vom Rohstoff zur Heizkostenrechnung**\n\n*Weg des Zuckers*\n- Herkunft: Die Rübe bildet den Zucker (Saccharose) durch Photosynthese aus Kohlenstoffdioxid und Wasser und speichert ihn im Rübenkörper.\n- Rübenwäsche: Sie entfernt Erde und Steine.\n- Schneidemaschine: Sie erzeugt Schnitzel mit großer Oberfläche, aus denen sich der Zucker besser lösen lässt.\n- Heißwasserbad: Hier ist der Zucker **gelöst**, im Rohsaft. Die **Pflanzenfasern** bleiben fest und werden durch Sieben und Pressen abgetrennt. Zucker und Farbstoff sind im Wasser gelöst, die Fasern nicht. Verwendung der Fasern: Tierfutter (Pressschnitzel).\n- Behälter mit Kalkmilch und Kohlenstoffdioxid: Ca(OH)₂ + CO₂ → CaCO₃ + H₂O. Es entsteht **Calciumcarbonat** als Feststoff. Es bindet einen Teil der Fremdstoffe, der Zucker bleibt gelöst.\n- Filter: Er hält das feste CaCO₃ zurück, weil die Teilchen für die Poren zu groß sind. Der gelöste Zucker und der gelöste Farbstoff laufen mit dem klaren Saft durch.\n- Verdampfer: Wasser verdampft, der Zucker bleibt gelöst im Dicksaft. Der Farbstoff verdampft nicht und bleibt ebenfalls im Dicksaft.\n- Kochkessel mit Unterdruck: Der Siedepunkt sinkt, deshalb karamellisiert der Zucker nicht. Der Saft wird übersättigt, und der Zucker kristallisiert, ist also **fest**.\n- Schleuder: Durch die Fliehkraft wird der **braune Sirup** von den Kristallen getrennt. Der Sirup geht durch das Sieb, die Kristalle bleiben zurück.\n- Der Farbstoff ist gelöst, haftet nicht am CaCO₃ und verdampft nicht. Er landet daher größtenteils im **braunen Sirup**, weil dieser die Restlösung ist.\n- Weiße Farbe: Zucker ist farblos. Die vielen kleinen Kristalle streuen das Licht an ihren Flächen diffus in alle Richtungen, deshalb wirken sie weiß. Das gelingt, weil der Farbstoff abgetrennt ist.\n\n*Probe*\n- Endzustand: 105 g Saft mit 32 g Zucker je 50 g Saft. Zucker: m = 105 g · 32/50 = **67,2 g**.\n- Der Zucker bleibt beim Eindampfen erhalten, denn nur Wasser entweicht. Also waren auch in den 480 g Saft 67,2 g Zucker.\n- Je 50 g Saft: 67,2 g · 50/480 = **7,0 g**. Das entspricht der **Nordleitung**.\n- Entwichenes Wasser: 480 g − 105 g = **375 g**.\n- Kontrolle: 480 · 7/50 = 67,2 g. ✓\n\n*Planvergleich je Tonne Zucker*\n- G: 320 kg / 4 t = 80 kg/t, 144 EUR / 4 t = 36 EUR/t, 0 Nachtdienste.\n- W: 125/5 bis 175/5 = 25 bis 35 kg/t, 205 EUR / 5 t = 41 EUR/t, 6 Nachtdienste je Monat.\n- W spart 45 bis 55 kg/t, also etwa 56 bis 69 %. W kostet 5 EUR/t mehr, also etwa 14 %.\n- Sicher trotz der Spannweite: Selbst im ungünstigsten Fall (35 kg/t) liegt W deutlich unter G (80 kg/t). Die Spannweite ändert die Rangfolge beim Ausstoß nicht.\n\n*Grenze des Vergleichs*\nVerglichen wird nur die Wärmeversorgung des Verdampfers, der Bau bleibt außen vor. Bei W würde der Bau der Leitung zusätzlichen Ausstoß und zusätzliche Kosten bringen. Das Urteil gilt daher nur, solange diese Zusatzlast, auf die Betriebszeit verteilt, kleiner ist als die Ersparnis von mindestens 45 kg/t. Über die gesamte Lebensdauer kann W schlechter oder besser abschneiden.\n\n*Empfehlung*\nIch empfehle **W**, wenn die Nachtdienste auf genug Personen verteilt werden und der Bau der Leitung die Ausstoßersparnis nicht auffrisst. Wären die Dienste nicht tragbar oder der Bau sehr aufwendig, würde ich G wählen oder neu prüfen.\n\nAbwägung: Klimaschutz zählt für mich am meisten. W spart je Tonne mindestens 45 kg CO₂, bei 5 t im Monat also mindestens 225 kg, und das ist sicher. Die Mehrkosten sind mit 5 EUR/t moderat. Die Nachtdienste sind eine echte Belastung für Menschen, aber lösbar, wenn man sie fair verteilt.\n\n*Auskunft vor der Entscheidung*\nIch würde das Team fragen, wie viele Personen sich die 6 Dienste teilen. Bei 6 Personen wäre es ein Dienst pro Person, bei 2 Personen wären es 3 Dienste, und das wäre deutlich belastender. Davon hängt ab, ob der Plan für die Beschäftigten zumutbar ist. Außerdem würde ich fragen, ob es Ausgleich und Ruhezeiten gibt.\n\n**B · Ein neuer Fahrplan**\n\n*Prüfung der Aussage* (je Tonne Zucker, halb W, halb G)\n- Ausstoß gemischt: 0,5 · (25 bis 35) + 0,5 · 80 = 52,5 bis 57,5 kg/t. Reiner Gasbetrieb: 80 kg/t. Die Ersparnis beträgt 22,5 bis 27,5 kg/t, also etwa **28 bis 34 %**, nicht 50 %.\n- Kosten gemischt: 0,5 · 41 + 0,5 · 36 = 38,5 EUR/t. Reiner Gasbetrieb: 36 EUR/t. Es sind also **2,5 EUR/t mehr** (etwa 7 %), keine Halbierung.\n- Die Aussage ist **falsch**. Halbiert wird nur der Gasanteil. Auch die Wärme aus dem Nachbarwerk verursacht Ausstoß und Kosten (Transport, Pumpen). Die Kosten pro Tonne liegen bei W sogar höher als bei G.\n- Eine echte Halbierung hätte 40 kg/t und 18 EUR/t bedeutet.\n- Kontrolle mit 10 t: Gas 800 kg und 360 EUR, gemischt 525 bis 575 kg und 385 EUR. ✓\n\n*Entscheidung*\nMit meiner Gewichtung (Klimaschutz vor Kosten und Arbeitsbedingungen) entscheide ich mich für den **gemischten Betrieb**. Er spart 28 bis 34 % Ausstoß für etwa 7 % Mehrkosten. Mit nur 2 Nachtdiensten im Monat statt 6 ist die Belastung gering.\n\n*Bedingung für eine andere Entscheidung*\nIch würde mich für reinen Gasbetrieb entscheiden, wenn sich die 2 Dienste nur auf sehr wenige, schon stark belastete Personen verteilen würden. Das Gleiche gilt, wenn Bau und Betrieb der Leitung für nur die halbe Menge so viel Ausstoß oder Kosten brächten, dass die Ersparnis von mindestens 22,5 kg/t aufgezehrt wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Das Lernziel „Eine Leitung zum Nachbarwerk“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Weg des Zuckers (3/3):** Du hast den Weg lückenlos erklärt.\n  - Der Zucker ist schon in der Rübe vorhanden und wird aus den Schnitzeln herausgelöst. Die Fasern bleiben fest zurück und dienen als Tierfutter.\n  - Aus Kalkmilch und CO₂ entsteht CaCO₃. Der Filter hält es zurück.\n  - Beim Eindampfen und unter Unterdruck kristallisiert der Zucker. Die Schleuder trennt den farbstoffhaltigen Sirup ab.\n  - Die weiße Farbe kommt von der diffusen Lichtstreuung an den Kristallen. Der Farbstoff bleibt im braunen Sirup.\n- **A2, Probe (3/3):** Du hast 67,2 g Zucker, 7 g je 50 g Saft und damit die Nordleitung richtig hergeleitet. Die Masse des entwichenen Wassers von 375 g stimmt ebenfalls, und deine Kontrollrechnung war sauber.\n- **A3, Planvergleich (3/3):**\n  - Du hast je Tonne verglichen: G mit 80 kg und 36 EUR, W mit 25 bis 35 kg und 41 EUR.\n  - Du hast die Vergleichsgrenze erklärt und gezeigt, was trotz der Spannweite sicher ist, nämlich mindestens 45 kg/t Ersparnis.\n  - Deine Empfehlung ist bedingt und deine Gewichtung begründet.\n  - Die Frage nach der Verteilung der Nachtdienste hast du nachvollziehbar begründet.\n- **B, Fahrplan (3/3):**\n  - Die Aussage aus der Besprechung hast du rechnerisch widerlegt. Der Ausstoß sinkt nur um etwa 28 bis 34 %, und die Kosten steigen auf 38,50 EUR/t statt 18 EUR/t.\n  - Du hast gemischten Betrieb gewählt und dabei mit den zwei Nachtdiensten argumentiert.\n  - Als Bedingung für einen Wechsel hast du genannt, dass die Dienste auf sehr wenige, schon stark belastete Personen fallen.\n\n**Vergleich mit der Musterlösung**\n\nDeine Lösung stimmt mit ihr in den Kernpunkten überein. Dein Hinweis, dass Bau und Betrieb der Leitung die Ersparnis aufzehren könnten, ist ein gleichwertiger zusätzlicher Gedanke. Ein Detail ist anders gewichtet. Die Musterlösung nennt als Grenze höchstens einen zusätzlichen Dienst pro Person und Monat. Du hast keine feste Grenze genannt, sondern nur die Fairness der Verteilung betont. Das hat keine Punkte gekostet.\n\nFür die Prüfung gibt es im Moment keinen nächsten Schritt. Ich biete dir kein Nachfolgeziel an, weil der Kontext derzeit kein Ziel zur Auswahl veröffentlicht. Möchtest du noch etwas zur Aufgabe oder zur Musterlösung besprechen? Oder möchtest du hier aufhören?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d62384c-175b-594f-b3d1-cb72f801da83",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 37.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die ausführliche Rückmeldung! Eine Frage habe ich noch: Du schreibst, die Musterlösung nennt höchstens einen zusätzlichen Dienst pro Person und Monat als Grenze. Wie hätte ich diese Grenze aus den Angaben in der Aufgabe herleiten können, wenn die Personenzahl offen ist? Danach möchte ich heute gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Die Grenze lässt sich aus den Angaben nicht herleiten, und das ist Absicht. Die Aufgabe nennt nur sechs Dienste im Monat und lässt offen, wie viele Personen sie teilen. Ob „höchstens ein Dienst pro Person“ tragbar ist, ist deshalb eine Wertentscheidung. Man kann sie nicht berechnen.\n\nDie Aufgabe prüft etwas anderes. Du solltest die offene Größe erkennen und einen eigenen Maßstab setzen. Dann solltest du sagen, bei welcher Personenzahl dein Urteil kippt. Das hast du getan, denn bei dir kippt es bei 6 Personen mit je einem Dienst gegenüber 2 Personen mit je drei Diensten. Ebenso gut wäre eine Grenze wie „höchstens zwei Dienste pro Person“ gewesen, wenn du sie begründet hättest. Die Musterlösung ist hier nur ein Beispiel.\n\nIch schaue jetzt, wie es weitergeht.",
+    "Ein nächstes Thema kann ich dir gerade nicht automatisch zuweisen. Du hast die drei Ziele dieses Lernbereichs abgeschlossen. Im Moment ist kein weiteres Ziel direkt freigegeben, und es gibt keinen aktiven Lernplan, der eins vorschlägt. Das Weiterlernen ist damit nicht gesperrt. Du musst nur einen Lernbereich als Schwerpunkt wählen, und dann suche ich daraus das nächste Ziel.\n\nZur Auswahl stehen:\n\n1. **Zucker genau untersucht**: der naheliegende Anschluss an das Thema Zucker. Es enthält z. B. „Aldosen im formalen Strukturstammbaum ordnen“, „Die Lücke in der Sammlung“ und „Welches Etikett passt?“.\n2. **Erweiterungen ohne festes Halbjahr**: freie Vertiefungen, z. B. „Campingseife in hartem Wasser“ oder „Das Fett in der Waffelfüllung“.\n3. **Sekundarstufe II**: der gesamte Leistungskurs Chemie.\n4. **Chemie**: das ganze Fach, in zwei Ansichten.\n\nIch empfehle Option 1. Welchen Bereich möchtest du? Dann setze ich den Schwerpunkt und wir starten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Zucker genau untersucht**, so wie du es empfiehlst. Das passt gut zum Thema Zucker, das wir gerade hatten. Lass uns gern damit starten.",
+   "coach": [
+    "Dein aktives Lernziel: Gegebene Aldosen im formalen Zuckerstammbaum ordnen\n\nWir bleiben beim Zucker, jetzt aber auf der Ebene der Moleküle. Stell dir Karteikarten vor. Vorne steht der Name eines Zuckers, hinten seine Summenformel. Erythrose und Threose haben beide die Formel C₄H₈O₄. Die Formel reicht also nicht, damit jeder Zucker seinen eigenen Platz bekommt. Was könntest du stattdessen hinten notieren?\n\nBeide sind Aldosen, also Einfachzucker mit einer Aldehydgruppe. In der Fischer-Projektion steht CHO oben an C1 und CH₂OH unten. Entscheidend ist, auf welcher Seite die OH-Gruppen an den Stereozentren dazwischen stehen. Dafür gibt es eine kurze Schreibweise: r für „OH rechts“ und l für „OH links“, von C2 abwärts.\n\n- D-Threose hat an C2 links und an C3 rechts, also **lr**.\n- D-Erythrose hat an beiden rechts, also **rr**.\n- Für D oder L zählt nur das unterste Stereozentrum. Rechts bedeutet D, links L. Bei Threose und Erythrose ist das C3, bei Glucose C5.\n\nSo wächst der Stammbaum. Aus D-Glycerinaldehyd (r) schiebst du direkt unter der CHO-Gruppe eine neue Zeile ein. Das alte C2 wird zu C3, und seine OH-Gruppe bleibt rechts. Am neuen C2 hast du die Wahl. Rechts ergibt rr (Erythrose), links ergibt lr (Threose). Beide unterscheiden sich an genau einem von mehreren Stereozentren, nämlich an C2. Solche Zucker heißen **C2-Epimere**. Mit jeder neuen Zeile verdoppeln sich die Möglichkeiten: Bei 4, 5 und 6 Kohlenstoffatomen gibt es 2, 4 und 8 D-Aldosen.\n\nDer Stammbaum ordnet die Zucker nur nach ihrem Bau. Er sagt nichts darüber, wie eine Zelle sie bildet. Auch ob ein Zucker das Licht nach rechts oder links dreht, lässt sich am D nicht ablesen. D-Fructose dreht zum Beispiel nach links.\n\n**Aufgabe „Ein Knick im Zweig“:**\n\nAuf einem Plakat steht unter L-Glycerinaldehyd (l) links Erythrose (ll) und rechts Threose (rl). Darunter hängt Arabinose (rll) bei der Threose und Lyxose (rrl) bei der Erythrose. Die Buchstaben geben in der Fischer-Projektion die Seite der Hydroxygruppen von C2 abwärts an. Oben steht CHO, unten CH₂OH.\n\n1. Wie musst du die beiden unteren Karten aufhängen? Verfolge die Nummern der Stereozentren und begründe für alle Karten die Zuordnung zu D oder L.\n2. Sind Arabinose und Lyxose an derselben Stelle Epimere wie Erythrose und Threose? Benenne beide Epimerenpaare nach der Stelle des Unterschieds und zeige, wie sich diese Stelle verschiebt.\n3. Spiegle die drei Karten auf dem Weg vom Glycerinaldehyd zur Lyxose. Gib die Muster an. Jemand vertauscht bei L-Lyxose nur die Gruppen am untersten Stereozentrum. Welches Muster entsteht? Ist der Zucker damit in der D-Reihe? Ist er das Spiegelbild der L-Lyxose? Begründe beides.\n\nNimm dir Zeit und schreib mir deine Überlegungen. Wenn du an einer Stelle unsicher bist, sag es, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:da7a6c3a-2575-5c78-8da4-c652266d8a62"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f4d5a02d-711b-5a6b-a41d-971359c1f64d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "ad135d28-2682-5b52-a9e2-ddae3e03bb05",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,799 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "26a4b6af-3368-5d31-a6cc-dde85e961f20",
+ "label": "forcing-reactions-with-electricity",
+ "title": "Reaktionen mit Strom erzwingen",
+ "taskId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+ "contentSha256": "sha256:eb25dfc5aec3386aeb38ca4c0803f76a6e9270bbedaf04fd487ec702a248f4d4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5ec6709341b3ad5b8baccd9b8ebe6361789387943396a36e0d3ca8f0e0d6b30f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-2bf59347",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "forcing-reactions-with-electricity"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-2bf59347/autopilot/walk-autopilot-transcript-9.json",
+   "finalSha256": "sha256:f677eabe666458f2cc0a8f58c9892fd8bbaefb60f21b6365c0eb63ab5a5502ae",
+   "sha256": "sha256:147f0f35acc5efba6215ccefd6e2c449dfbb9bfd6aecd889e130b1ce99ce32bd",
+   "bytes": 39405,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:3ca16014263ab144c51f74d0c1980f0da598907a761e67413ad30e77b9e36d7e",
+    "rubricRevision": "sha256:9f818c2ebea0c5e3ab4aa622dfddba82c650c951e07ef4aa43388abf0be0a43b",
+    "fingerprint": "sha256:f328471315c0279a8fcf20629be06c003abfd9be123080563eed852774d77a5b",
+    "passedAt": "2026-12-24T19:18:54.652447Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.982,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:3ca16014263ab144c51f74d0c1980f0da598907a761e67413ad30e77b9e36d7e",
+    "rubricRevision": "sha256:9f818c2ebea0c5e3ab4aa622dfddba82c650c951e07ef4aa43388abf0be0a43b",
+    "fingerprint": "sha256:f328471315c0279a8fcf20629be06c003abfd9be123080563eed852774d77a5b",
+    "passedAt": "2026-12-24T19:18:54.652447Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+   "toTitle": "Blei-Akkumulator beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 4,
+   "goalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:17:04.301Z",
+   "endedAt": "2026-12-24T19:17:38.849Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:17:39.720Z",
+   "endedAt": "2026-12-24T19:19:33.713Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef": "Elektrolyse beschreiben",
+  "efa24b77-0f98-5835-9d82-3e539ab20253": "Freiwillige und erzwungene Redoxreaktionen vergleichen",
+  "4445e662-063c-5a77-a66c-58d8cd3e4f74": "Nachtlicht aus Eisen",
+  "27e4fe9b-4796-579b-8f7d-06c65fb600c0": "Blei-Akkumulator beschreiben",
+  "6b82f80e-f493-5e6b-9709-2d4eca98c137": "Lithium-Ionen-Akkumulator einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.665,
+  "learnerUsd": 0.1891,
+  "totalUsd": 0.8541
+ },
+ "startedAt": "2026-12-24T19:17:04.301Z",
+ "finishedAt": "2026-12-24T19:19:33.713Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrolyse beschreiben\n\nKupfer für Ladekabel wird oft mit Strom gereinigt. Dabei entsteht an einer Elektrode aus gelösten Kupfer-Ionen reines Kupfer. Wie bringt Strom die Ionen dazu, Elektronen aufzunehmen?\n\n**Das Prinzip an einem Beispiel:** Im Abzug hängen zwei Grafitstäbe in einer wässrigen Kupfer(II)-chlorid-Lösung. Sie enthält Cu²⁺-Ionen und doppelt so viele Cl⁻-Ionen. Die Stromquelle arbeitet wie eine Elektronenpumpe. Am Pluspol saugt sie Elektronen aus einem Stab, am Minuspol drückt sie Elektronen in den anderen.\n\n- **Minuspol (Kathode):** Cu²⁺ + 2 e⁻ → Cu. Es bildet sich ein rötlicher Kupferbelag.\n- **Pluspol (Anode):** 2 Cl⁻ → Cl₂ + 2 e⁻. Es steigen Gasblasen auf, und feuchtes Indikatorpapier wird gebleicht.\n- Die Ionen wandern, weil in der Lösung nur sie die Ladung tragen. Die Elektronen fließen nur im äußeren Stromkreis und in den Elektroden.\n- **Mengen:** 0,020 mol Elektronen ergeben 0,010 mol Cu und 0,010 mol Cl₂. Das Verhältnis ist 1 : 1. Bei Na⁺ braucht jedes Ion nur ein Elektron, deshalb entstehen Natrium und Chlor im Verhältnis 2 : 1.\n- **Umkehrung:** Schaltest du die Stromquelle ab und bleibt Chlor am Pluspol, liefert die Zelle etwa 1 V. Sie ist dann eine galvanische Zelle.\n- **Merksatz:** An der Anode werden Elektronen abgegeben, an der Kathode aufgenommen. Bei der Elektrolyse ist die Anode der Pluspol, in der galvanischen Zelle der Minuspol.\n\n**Deine Aufgabe: „Funken aus dem Feuerzeug“**\n\nIm Zündstein steckt das Metall Cer (Ce). Man gewinnt es, indem man Strom durch eine heiße Schmelze aus Cer-Ionen und Chlorid-Ionen schickt. Zwei Stäbe tauchen hinein, die selbst nicht reagieren. Im Modell laufen nur zwei Reaktionen ab. An dem einen Stab entstehen 0,040 mol Cer, an dem anderen 0,060 mol Chlor (Cl₂). Das sind Beispieldaten.\n\n1. Welche Ladung hat ein Cer-Ion? Leite sie aus den beiden Stoffmengen her.\n2. Erkläre die Elektrolyse. Welche Ionen wandern wohin? Was geschieht an den beiden Stäben, und welcher ist die Anode? Stell auch die Gesamtgleichung auf.\n3. Nun nimmt jemand die Stromquelle weg und verbindet die Stäbe mit einer Lampe. Die Schmelze bleibt heiß und flüssig. Cer und Chlor bleiben an ihren Stäben voneinander getrennt. Was geschieht? Vergleiche mit der Elektrolyse und sag auch, was aus Anode und Kathode wird.\n\nProbier es gern selbst. Wenn du unsicher bist, sag mir, wo du hängst, dann helfe ich dir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ladung des Cer-Ions**\n\nCer: 0,040 mol, Chlor (Cl₂): 0,060 mol. Pro Cl₂ werden 2 e⁻ abgegeben, also 0,060 mol · 2 = 0,120 mol Elektronen.\nDiese 0,120 mol Elektronen werden von den Cer-Ionen aufgenommen: 0,120 mol / 0,040 mol = 3 Elektronen pro Ion.\nAlso ist das Ion Ce³⁺. Kontrolle: Die Schmelze muss neutral sein, also 1 Ce³⁺ auf 3 Cl⁻ (CeCl₃).\n\n**2. Elektrolyse**\n\n- Die Kationen (Ce³⁺) wandern zum Minuspol (Kathode), die Anionen (Cl⁻) zum Pluspol (Anode).\n- Kathode (Minuspol): Ce³⁺ + 3 e⁻ → Ce (Reduktion, Aufnahme von Elektronen)\n- Anode (Pluspol): 2 Cl⁻ → Cl₂ + 2 e⁻ (Oxidation, Abgabe von Elektronen)\n- Elektronen ausgleichen (kgV 6): 2 Ce³⁺ + 6 e⁻ → 2 Ce und 6 Cl⁻ → 3 Cl₂ + 6 e⁻\n- Gesamtgleichung: 2 Ce³⁺ + 6 Cl⁻ → 2 Ce + 3 Cl₂ (bzw. 2 CeCl₃ → 2 Ce + 3 Cl₂)\n- Kontrolle: 0,040 mol Ce zu 0,060 mol Cl₂ entspricht 2 : 3. Das passt.\n- Die Anode ist der Stab, an dem das Chlor entsteht (Pluspol).\n\n**3. Stromquelle weg, Lampe angeschlossen**\n\nDie Zelle wird zur galvanischen Zelle, weil Cer und Chlor getrennt an den Stäben sitzen und die Reaktion rückwärts ablaufen kann. Die Lampe leuchtet, es fließt Strom.\n- Am Cer-Stab geben Ce-Atome Elektronen ab: Ce → Ce³⁺ + 3 e⁻ (Oxidation). Dieser Stab ist jetzt die Anode, der Minuspol.\n- Am Chlor-Stab nimmt Cl₂ Elektronen auf: Cl₂ + 2 e⁻ → 2 Cl⁻ (Reduktion). Dieser Stab ist jetzt die Kathode, der Pluspol.\n- Die Elektronen fließen im äußeren Stromkreis vom Cer-Stab über die Lampe zum Chlor-Stab.\n- Gesamtreaktion: 2 Ce + 3 Cl₂ → 2 Ce³⁺ + 6 Cl⁻. Das ist die Umkehrung der Elektrolyse.\n\nVergleich: Bei der Elektrolyse wird durch Strom eine Reaktion erzwungen, die von allein nicht abläuft, und elektrische Energie wird verbraucht. In der galvanischen Zelle läuft die Reaktion freiwillig ab und liefert elektrische Energie. Der Chlor-Stab war bei der Elektrolyse Anode (Pluspol) und wird jetzt Kathode (Pluspol bleibt), der Cer-Stab war Kathode (Minuspol) und wird jetzt Anode (Minuspol). Die Polung bleibt, die Namen Anode und Kathode tauschen.",
+   "coach": [
+    "Sehr gut gelöst. In meiner Einschätzung ist das Lernziel „Elektrolyse beschreiben“ damit gemeistert und gespeichert.\n\n**Das hast du selbstständig gezeigt:**\n- **Ladung des Cer-Ions:** Du hast 0,060 mol Cl₂ in 0,120 mol Elektronen umgerechnet. Geteilt durch 0,040 mol Ce ergibt das Ce³⁺, und CeCl₃ passt als Kontrolle.\n- **Elektrolyse:** Du hast die Ionenwanderung richtig zugeordnet und beide Elektrodenreaktionen aufgestellt. Die Elektronen hast du über das kgV 6 ausgeglichen. Die Gesamtgleichung und das Verhältnis 2 : 3 stimmen, ebenso die Zuordnung der Anode.\n- **Galvanische Zelle:** Du hast die freiwillige Rückreaktion erkannt. Dabei tauschen Anode und Kathode ihre Rollen, während die Polung bleibt. Das ist genau der Punkt, an dem der Merksatz „Anode = Minuspol“ in die Irre führt.\n\nAls Nächstes steht „Freiwillige und erzwungene Redoxreaktionen vergleichen“ an. Dabei geht es um Laden und Entladen von Akkus und darum, was „leer“ und „geladen“ wirklich bedeutet.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du zu Elektrolyse noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd7977bf-1d8e-5c5e-9c37-bd76bb2ffeef",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Das Lernziel „Elektrolyse beschreiben“ ist gemeistert. Beim nächsten Mal geht es mit dem Vergleich von freiwilligen und erzwungenen Redoxreaktionen weiter. Schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Freiwillige und erzwungene Redoxreaktionen vergleichen\n\n„Mein Akku ist leer.“ Das klingt, als würde man eine Flasche am Ladegerät wieder mit Strom füllen. Was kommt beim Laden wirklich hinzu? Dazu gibt es ein Beispiel aus dem Fachraum.\n\n**Die Zelle:** Ein U-Rohr enthält eine farblose Zinkiodid-Lösung (Zn²⁺ und I⁻). In jedem Schenkel steckt ein Grafitstab.\n\n- **Laden:** Die Stromquelle drückt Elektronen in den linken Stab. Dort wächst ein Zinkbelag: Zn²⁺ + 2 e⁻ → Zn. Aus dem rechten Stab saugt sie Elektronen ab. Dort färbt Iod die Lösung braun: 2 I⁻ → I₂ + 2 e⁻.\n- **Entladen:** Nach dem Abklemmen der Quelle messen wir etwa 1,3 V. Ein kleiner Motor kann sich drehen. Die Reaktionen laufen von selbst rückwärts. Zink gibt Elektronen ab, und sie fließen durch den Motor zum Iod.\n\n| | Laden | Entladen |\n| --- | --- | --- |\n| Reaktion | erzwungen | freiwillig |\n| elektrische Energie | wird aufgenommen | wird abgegeben |\n| linker Stab | Minuspol, Kathode | Minuspol, Anode |\n| rechter Stab | Pluspol, Anode | Pluspol, Kathode |\n\nDer Minuspol bleibt links. Anode und Kathode tauschen die Seiten, weil links beim Laden Elektronen aufgenommen und beim Entladen abgegeben werden.\n\n**Was ist nach dem Laden mehr da?** Beim Laden fließen 0,0040 mol Elektronen links hinein, und rechts fließen genauso viele heraus. Die Zelle hat also kein Elektron mehr als vorher und bleibt neutral. Neu sind 0,0020 mol Zn und 0,0020 mol I₂. In diesen Stoffen steckt mehr chemische Energie als vorher in den Ionen.\n\n„Leer“ heißt: Unter Last liefert die Reaktion nicht mehr genug Energie pro Zeit. Oft ist ein nötiger Stoff weitgehend aufgebraucht, und beim Laden entsteht er wieder. Das klappt nur, wenn sich die Reaktion umkehren lässt. Eine Einwegbatterie darfst du deshalb nie laden.\n\n---\n\n**Aufgabe: Der heiße Speicher im Keller**\n\nEin geschlossener Stromspeicher ist innen rund 270 °C heiß. Im geladenen Zustand enthält er links flüssiges Natrium und rechts Nickel(II)-chlorid (NiCl₂) in einer Salzschmelze. Dazwischen steht eine Keramikwand, durch die nur Natrium-Ionen passen. Beim Entladen läuft links die erste Reaktion ab, rechts die zweite:\n\nNa → Na⁺ + e⁻  und  NiCl₂ + 2 e⁻ → Ni + 2 Cl⁻\n\n1. Stelle beide Gleichungen für das **Laden** auf. Vergleiche Laden und Entladen: Welcher Vorgang läuft freiwillig ab, welcher ist erzwungen? Wo liegen jeweils Minuspol und Anode? In welche Richtung wandern die Natrium-Ionen beim Laden durch die Wand, und warum?\n2. Beim Laden fließen 0,60 mol Elektronen. Wie viel Mol Natrium und wie viel Mol Nickel(II)-chlorid entstehen? Begründe.\n3. Jemand sagt: „Voll ist der Speicher schwerer als leer, man hat ja Strom hineingesteckt.“ Beurteile den Satz. Was ist nach dem Laden wirklich mehr geworden?\n\nProbiere es zuerst selbst. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Laden: Gleichungen**\n\nBeim Laden laufen die Reaktionen rückwärts:\n- links: Na⁺ + e⁻ → Na\n- rechts: Ni + 2 Cl⁻ → NiCl₂ + 2 e⁻\n\nGesamt: 2 Na⁺ + Ni + 2 Cl⁻ → 2 Na + NiCl₂ (also 2 NaCl + Ni → 2 Na + NiCl₂)\n\nEntladen: freiwillig, die Zelle gibt elektrische Energie ab. Laden: erzwungen, die Stromquelle muss Energie hineingeben.\n\nPole (links wie im Beispiel mit dem Zink, der Minuspol bleibt links):\n- Minuspol ist links, beim Laden und beim Entladen.\n- Beim Laden: links Kathode (Na⁺ nimmt Elektronen auf), rechts Pluspol und Anode (Ni gibt Elektronen ab).\n- Beim Entladen: links Minuspol und Anode (Na gibt Elektronen ab), rechts Pluspol und Kathode (NiCl₂ nimmt Elektronen auf).\n\nWanderung der Na⁺-Ionen: Beim Laden gehen sie von rechts nach links durch die Keramikwand. Links werden Na⁺ zu Na verbraucht, rechts entstehen durch die Oxidation von Ni neue positive Ladungen (Ni²⁺ im NiCl₂), und die Na⁺ werden dort nicht mehr gebraucht. Links wird negative Ladung (Elektronen) zugeführt, deshalb ziehen die Na⁺ dorthin. Die Wand lässt nur Na⁺ durch, so schließt sich der Stromkreis in der Zelle und die Ladung bleibt ausgeglichen.\n\n**2. Stoffmengen bei 0,60 mol Elektronen**\n\nLinks: Na⁺ + e⁻ → Na, also 1 mol e⁻ pro 1 mol Na.\nn(Na) = 0,60 mol\n\nRechts: Ni + 2 Cl⁻ → NiCl₂ + 2 e⁻, also 2 mol e⁻ pro 1 mol NiCl₂.\nn(NiCl₂) = 0,60 mol / 2 = 0,30 mol\n\nProbe: 2 Na pro 1 NiCl₂, also 0,60 : 0,30 passt zur Gesamtgleichung.\n\n**3. Der Satz „Voll ist schwerer als leer\"**\n\nDer Satz stimmt nicht. Es kommen keine Elektronen netto in den Speicher: Links fließen 0,60 mol hinein, rechts genauso viele heraus. Der Speicher bleibt neutral, die Masse ändert sich nicht merklich. Es wird nur Stoff umgewandelt: Aus NaCl und Ni werden Na und NiCl₂. Was mehr geworden ist, ist die chemische Energie, weil Na und NiCl₂ mehr Energie enthalten als NaCl und Ni. (Die Energiezunahme ist nach Einstein theoretisch eine winzige Masse, aber im Alltag nicht messbar.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Freiwillige und erzwungene Redoxreaktionen vergleichen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Warum:**\n- **Gleichungen und Pole:** Du hast das Laden als erzwungene Umkehrung des Entladens aufgestellt. Der Minuspol bleibt links, und die Anode wechselt die Seite. Das stimmt.\n- **Na⁺-Wanderung:** Die Richtung von rechts nach links ist richtig. Deine Begründung war etwas verschlungen. Der Kern ist einfach: Links werden Na⁺ verbraucht, und rechts entsteht beim Laden NiCl₂ mit Ni²⁺. Die Ladung muss dabei durch die Wand ausgeglichen werden.\n- **Stoffmengen:** 0,60 mol Na und 0,30 mol NiCl₂ sind richtig, und die Probe über das Verhältnis 2 : 1 passt.\n- **Der Satz „voll ist schwerer“:** Du hast ihn zu Recht widerlegt. Gleich viele Elektronen fließen hinein und heraus. Mehr geworden sind Stoffe mit mehr chemischer Energie. Dein Hinweis auf die winzige Massenänderung nach Einstein ist ein schöner Zusatz.\n\nAls Nächstes steht ein **Prüfungsziel** an: „Nachtlicht aus Eisen“. Es verbindet Laden und Entladen eines Eisensalz-Speichers mit Ionenwanderung, Stoffbilanz und der Frage, ob sich ein leerer Speicher einfach neu füllen lässt. Es ist wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen zum eben Gelernten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "efa24b77-0f98-5835-9d82-3e539ab20253",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nachtlicht aus Eisen\n\nDas ist eine Prüfung mit maximal 20 Punkten. Bearbeite alle Teile allein und gib sie einmal komplett ab. Bis dahin kann ich nichts prüfen oder besprechen. Zeichnungen sind nicht verlangt, du kannst schriftlich oder gesprochen antworten.\n\n---\n\nEine Firma erprobt einen Stromspeicher für die Lampen eines Parkplatzes. Die Firma und die Messwerte sind erfunden. Wir betrachten ein vereinfachtes Modell. Am Anfang enthalten beide Kammern dieselbe blassgrüne Eisen(II)-sulfat-Lösung mit Eisen(II)-Ionen, Fe²⁺, und Sulfat-Ionen, SO₄²⁻. In jede Kammer taucht eine Elektrode aus Grafit, die selbst nicht reagiert. Zwischen den Kammern liegt eine Membran, eine dünne Wand, durch die im Modell nur Sulfat-Ionen wandern.\n\nTagsüber lädt eine Solaranlage den Speicher. Dabei wächst auf der linken Elektrode ein grauer Belag aus Metall. Die rechte Lösung wird gelbbraun. Diese Farbe haben hier die Eisen(III)-Ionen, Fe³⁺. Betrachte zunächst nur die Reaktionen der Eisenteilchen.\n\n**A · Tag und Nacht**\n\n1. Wie hängen die Reaktionen an den Elektroden und die Ionenwanderung beim Laden zusammen? Stelle für jede Elektrode eine Reaktionsgleichung mit Elektronen auf. Gib auch an, welche Elektrode am Pluspol und welche am Minuspol der Solaranlage hängt und welche Anode und welche Kathode ist. In welche Richtung wandern die Sulfat-Ionen dabei durch die Membran, und wie viele sind es je abgeschiedenem Metallatom? Begründe mit den Ladungen in beiden Lösungen. Erkläre auch, wie sich der Speicher selbst entladen könnte, wenn Eisen(III)-Ionen durch die Membran kämen.\n\n2. Nachts hängen statt der Solaranlage die Lampen an den Elektroden. Erkläre, was jetzt an den Elektroden geschieht, und vergleiche mit dem Laden. Was läuft von selbst, was kehrt sich um, was bleibt gleich? Gehe auf die beiden Reaktionen, auf Pole, Anode und Kathode und auf die Energie ein.\n\n3. Bei einem weiteren Ladevorgang entstehen links 19 mol Metall und rechts 40 mol Eisen(III)-Ionen. Diesmal bildet sich links zusätzlich ein Gas. Weitere Nebenreaktionen gibt es im Modell nicht. Die saure Lösung enthält auch Oxonium-Ionen, H₃O⁺. Sie bestehen aus je einem Wassermolekül mit einem zusätzlichen Proton. Dafür schreiben wir in der Reaktionsgleichung kurz H⁺ und lassen das Wasser weg. Als Gas kommt Wasserstoff, H₂, oder Sauerstoff, O₂, infrage. Sauerstoff könnte nur durch Elektronenabgabe von Wasser entstehen. Welches Gas ist es, und wie viel Mol entstehen? Leite die Menge aus der Elektronenbilanz her und schließe das andere Gas begründet aus.\n\n**B · Frisch gefüllt**\n\nBetrachte wieder einen Tag und eine Nacht ganz ohne Nebenreaktionen. Am Morgen ist der Speicher vollständig entladen. Karim meint: „Die Lampen haben alle Elektronen verbraucht, die wir tagsüber hineingepumpt haben. Wir könnten die Elektroden reinigen und beide Kammern mit frischer Eisen(II)-sulfat-Lösung füllen wie am ersten Tag. Die Lösung leitet doch Strom. Also leuchten die Lampen sofort wieder.“\n\nPrüfe Karims Erklärung und seinen Vorschlag. Wohin flossen die Elektronen beim Laden und Entladen? Begründe mit den Stoffen, die links und rechts für den Betrieb der Lampen nötig sind, ob das Füllen genügt.\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Laden**\n\n- Links (Kathode, Minuspol der Solaranlage): Fe²⁺ + 2 e⁻ → Fe. Das ist eine Reduktion, daher der graue Belag.\n- Rechts (Anode, Pluspol der Solaranlage): Fe²⁺ → Fe³⁺ + e⁻. Das ist eine Oxidation, daher die gelbbraune Farbe.\n- Gesamt: 3 Fe²⁺ → Fe + 2 Fe³⁺. Dafür sind 2 e⁻ nötig (rechts 2 Fe²⁺ → 2 Fe³⁺ + 2 e⁻).\n\nIonenwanderung, Bilanz pro 1 Fe-Atom (2 e⁻):\n- Links verschwindet 1 Fe²⁺, also 2 positive Ladungen. Es bleibt ein Überschuss von 2 negativen Ladungen, das entspricht 1 SO₄²⁻.\n- Rechts entstehen aus 2 Fe²⁺ zwei Fe³⁺. Das sind 2 positive Ladungen mehr als vorher.\n- Der Ausgleich geht nur über die Membran, weil nur SO₄²⁻ hindurchkann. Die Sulfat-Ionen wandern von links nach rechts, und zwar 1 SO₄²⁻ je abgeschiedenem Fe-Atom (2 negative Ladungen gegen 2 positive).\n\nSelbstentladung: Kämen Fe³⁺ durch die Membran nach links, würden sie direkt mit dem Eisenbelag reagieren: 2 Fe³⁺ + Fe → 3 Fe²⁺. Die Elektronen gingen dann direkt vom Metall zu den Ionen und nicht durch den äußeren Stromkreis. Der Speicher entlädt sich so von selbst, ohne dass die Lampen Energie bekommen.\n\n**2. Entladen (nachts)**\n\n- Links (Minuspol, Anode): Fe → Fe²⁺ + 2 e⁻. Das ist eine Oxidation.\n- Rechts (Pluspol, Kathode): Fe³⁺ + e⁻ → Fe²⁺. Das ist eine Reduktion.\n- Die Elektronen fließen von links durch die Lampen nach rechts. Der Belag löst sich auf, und die gelbbraune Farbe verschwindet.\n- Die Sulfat-Ionen wandern jetzt von rechts nach links.\n\nVergleich mit dem Laden:\n- Von selbst läuft das Entladen ab. Es ist freiwillig und gibt elektrische Energie an die Lampen ab. Das Laden ist erzwungen und nimmt Energie von der Solaranlage auf.\n- Es kehren sich um: beide Reaktionen, die Richtung des Elektronenflusses, die Wanderungsrichtung der Sulfat-Ionen sowie die Zuordnung von Anode und Kathode zu den Elektroden. Links war beim Laden die Kathode, jetzt ist sie die Anode. Rechts ist es umgekehrt.\n- Gleich bleiben: Der Minuspol ist links und der Pluspol rechts. Die Zelle bleibt insgesamt neutral. Es gehen keine Elektronen verloren, sie fließen nur im Kreis.\n\n**3. Nebenreaktion beim Laden**\n\n- Links entstehen 19 mol Fe. Das braucht 19 · 2 = 38 mol e⁻.\n- Rechts entstehen 40 mol Fe³⁺. Das setzt 40 mol e⁻ frei, die durch die Stromquelle nach links gepumpt werden.\n- Links kommen also 40 mol e⁻ an, 38 mol e⁻ davon gehen in das Eisen. Für das Gas bleiben 2 mol e⁻.\n- Es ist Wasserstoff: 2 H⁺ + 2 e⁻ → H₂. Aus 2 mol e⁻ entsteht n(H₂) = 1,0 mol.\n- Sauerstoff ist ausgeschlossen. Er würde durch Elektronenabgabe (Oxidation) entstehen. Links werden aber Elektronen aufgenommen (Kathode), die Oxidation findet rechts statt, und dort ist nur Fe²⁺ → Fe³⁺ beschrieben.\n\n**Teil B**\n\nKarims Erklärung stimmt nicht. Elektronen werden nicht verbraucht und auch nicht gespeichert. Beim Laden fließen sie über die Stromquelle von rechts nach links, beim Entladen über die Lampen von links nach rechts. Sie laufen im Kreis und sind am Ende noch da.\n\nGespeichert ist die Energie in den Stoffen. Nach dem Laden sind links Fe (Elektronenabgeber) und rechts Fe³⁺ (Elektronenaufnehmer) vorhanden. Beim Entladen reagieren genau diese Stoffe, und die Lampen leuchten. Am Morgen sind sie aufgebraucht. Beide Kammern enthalten dann wieder Fe²⁺ und SO₄²⁻, also dieselbe Lösung wie am ersten Tag.\n\nFrisch füllen bringt also nichts. Der Zustand wäre derselbe wie jetzt. Es fehlen links das Fe und rechts das Fe³⁺, und ohne sie läuft keine freiwillige Reaktion ab. Dass die Lösung Strom leitet, reicht nicht. Sie transportiert nur Ladung, liefert aber keine Energie. Die Lampen leuchten nicht sofort. Der Speicher muss erst wieder geladen werden, und das geht, weil sich die Reaktionen umkehren lassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Nachtlicht aus Eisen“ mit **20 von 20 Punkten** bestanden. Sie ist als gemeistert gespeichert. Zum Bestehen waren 17 Punkte nötig.\n\n**Bewertung nach Kriterien**\n\n- **A1, Laden (4/4):** Du hast beide Elektrodengleichungen richtig aufgestellt: Fe²⁺ + 2 e⁻ → Fe links und Fe²⁺ → Fe³⁺ + e⁻ rechts. Die Zuordnung links Minuspol/Kathode und rechts Pluspol/Anode stimmt.\n- **A2, Ionenwanderung und Selbstentladung (4/4):** Du hast die Ladungsbilanz richtig hergeleitet. Zwei positive Ladungen gehen links verloren, und rechts kommen zwei dazu. Deshalb wandert ein SO₄²⁻ je Fe-Atom von links nach rechts. Die Selbstentladung (2 Fe³⁺ + Fe → 3 Fe²⁺ durch direkte Elektronenübertragung) hast du richtig erklärt.\n- **A3, Entladen (4/4):** Du hast es als freiwillige Umkehrung des erzwungenen Ladens beschrieben. Der Minuspol bleibt links, er ist jetzt aber die Anode. Rechts bleibt der Pluspol, er ist jetzt die Kathode. Die Energie wird abgegeben statt aufgenommen.\n- **A4, Gas (4/4):** Du hast richtig bilanziert: 40 mol Elektronen kommen links an, 38 mol gehen ins Eisen, 2 mol bleiben übrig. Das gibt 1,0 mol H₂. Sauerstoff hast du richtig ausgeschlossen, weil links Elektronen aufgenommen werden und nicht abgegeben.\n- **B, Karims Vorschlag (4/4):** Du hast den Irrtum klar widerlegt. Die Elektronen laufen im Kreis und werden nicht verbraucht. Frische Lösung stellt nur den Anfangszustand her. Es fehlen Fe links als Elektronenabgeber und Fe³⁺ rechts als Elektronenaufnehmer, und beide entstehen erst beim Laden.\n\nZu deiner Abgabe passt die Musterlösung durchgehend. Besonders gut finde ich deine Probe bei der Elektronenbilanz und die saubere Trennung zwischen dem, was sich beim Umschalten umkehrt, und dem, was gleich bleibt.\n\nIm Moment ist kein weiteres Lernziel zur direkten Auswahl veröffentlicht. Möchtest du für heute Schluss machen, oder soll ich schauen, ob es einen nächsten Schritt gibt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4445e662-063c-5a77-a66c-58d8cd3e4f74",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 22.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte schau, ob es einen nächsten Schritt gibt.",
+   "coach": [
+    "Gerade ist kein Lernziel offen, das ich direkt starten könnte. Dein Lernplan folgt keinem Kalender, und im Moment gibt es kein weiteres Ziel, das auswählbar ist. Das heißt nicht, dass du fertig bist: Im Personal Curriculum sind noch 275 Zielpflichten offen.\n\nDu kannst den Lernbereich eingrenzen, in dem ich als Nächstes ein Ziel für dich suche. Diese Bereiche stehen zur Wahl:\n\n1. **Strom speichern und nutzen**: Hier bist du gerade dran, daran würde ich anknüpfen.\n2. **Halbjahr Q3**\n3. **Sekundarstufe II**\n4. **Chemie**, entweder als gemeinsame Wurzel oder als geplanter Lernbereich\n\nIch empfehle Nummer 1. Dann bleibst du beim Thema Batterien und Akkus. Sag mir einfach, welchen Bereich du möchtest, dann setze ich den Fokus und schaue, welches Ziel dort als Nächstes ansteht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle den Bereich, den du empfiehlst: **Strom speichern und nutzen**. Da bin ich gerade im Thema, und ich möchte bei Batterien und Akkus bleiben. Bitte schau, welches Ziel dort als Nächstes ansteht.",
+   "coach": [
+    "Dein aktives Lernziel: Blei-Akkumulator beschreiben\n\nDu drehst den Zündschlüssel. Für ein paar Sekunden zieht der Anlasser mehrere hundert Ampere aus der Starterbatterie, danach lädt das Auto sie wieder auf. Was ändert sich dabei an den Platten und in der Flüssigkeit dazwischen? Dazu baust du auf dem auf, was du eben über Laden und Entladen gelernt hast.\n\n**Die Zelle:** Meist sind sechs Blei-Zellen in Reihe geschaltet, also 6 · 2,0 V = 12 V. In einer geladenen Zelle sitzt am Minuspol Blei und am Pluspol Bleidioxid. Dazwischen liegt verdünnte Schwefelsäure, die H⁺ und SO₄²⁻ liefert.\n\n**Beim Starten (Entladen):**\n- Minuspol: Pb → Pb²⁺ + 2 e⁻\n- Pluspol: PbO₂ + 4 H⁺ + 2 e⁻ → Pb²⁺ + 2 H₂O\n- Im Modell verbindet sich an beiden Platten jedes Pb²⁺ mit einem SO₄²⁻ zu festem Bleisulfat.\n- Gesamt: Pb + PbO₂ + 2 H₂SO₄ → 2 PbSO₄ + 2 H₂O\n\nFür je zwei übertragene Elektronen entsteht an jeder Platte gleich viel Bleisulfat. Die Säure leitet also nicht bloß den Strom. Sie wird verbraucht, und Wasser entsteht. Deshalb sinkt ihre Dichte von etwa 1,28 g/cm³ auf 1,10 g/cm³, wenn du den Akku ganz entlädst.\n\n„Auf beiden Platten entsteht dasselbe, also läuft zweimal dieselbe Reaktion.“ Das stimmt nicht. Die eine Platte gibt Elektronen ab, die andere nimmt sie auf.\n\n**Beim Laden** erzwingt die Lichtmaschine die Umkehr. Aus Bleisulfat wird am Minuspol wieder Blei und am Pluspol Bleidioxid. Die Säuredichte steigt wieder.\n\n**Chancen und Grenzen:** Blei macht den Akku schwer. Im Auto zählt beim Starten aber der hohe Strom für kurze Zeit mehr. Der Akku ist preiswert, und das Blei lässt sich gut zurückgewinnen. Bleibt er lange entladen, können große Bleisulfatkristalle wachsen. Sie lassen sich beim Laden nur schwer zurückverwandeln, und der Akku hält dann weniger lange durch.\n\n---\n\n**Aufgabe: Licht im Treppenhaus**\n\nBei Stromausfall versorgt ein Blei-Akku die feste Notbeleuchtung. In einer seiner Zellen entstehen dabei laut Modell 10,8 g Wasser. Ein Mol Wasser wiegt 18 g. Nebenreaktionen kannst du vernachlässigen.\n\n1. Was geschieht an jeder Platte, solange das Licht aus dem Akku versorgt wird? Beschreibe, wer Elektronen abgibt und wer sie aufnimmt. Wie ändern die Reaktionen die Säuredichte bei gleicher Temperatur?\n2. Wie viele Mol Wasser sind entstanden? Wie viele Mol Bleisulfat müssen sich dann auf jeder Platte gebildet haben? Erkläre, wohin es beim Wiederaufladen geht.\n3. Der Hausmeister möchte den leeren Akku erst vor dem nächsten angekündigten Stromausfall laden. Beurteile den Vorschlag chemisch. Welche Rolle spielen Preis und Masse bei der Wahl eines Akkus für diesen festen Einbauort?\n\nProbiere es zuerst selbst. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:6802db24-01e4-5d4b-8968-54f6e69e6d2c"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6b82f80e-f493-5e6b-9709-2d4eca98c137"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "27e4fe9b-4796-579b-8f7d-06c65fb600c0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 2.4
+   }
+  }
+ ]
+}

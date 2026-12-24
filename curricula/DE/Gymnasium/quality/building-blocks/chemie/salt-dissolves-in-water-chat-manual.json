@@ -1,0 +1,958 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "0caf9a10-fcf4-5f18-9d54-ee5b35cd0c7b",
+ "label": "salt-dissolves-in-water",
+ "title": "Salz löst sich in Wasser",
+ "taskId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+ "contentSha256": "sha256:8a4b0c112dd16521dc74d3127321b48402b54e995eedcba5d67d63091aa5d176",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment salt-dissolves-in-water: 2 learner message(s) before the hand-in",
+  "pause Salz löst sich in Wasser: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 9: working note before get_skillpilot_coach_context: \"Reload context first, per instructions.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:333f621dfd4c60a3032a29e19472ee15c36f35657a847083963a3cead72740e6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b368d4ef",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "salt-dissolves-in-water"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-b368d4ef/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:d453e66a9774f10684b023f872ff81de152a71986991784a548ec355ebbfc37c",
+   "sha256": "sha256:57c2040a17ae5ae3be26624efa78c6c8883008918167707564a6c66436b2dd05",
+   "bytes": 35833,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ee4a8aab2fd30b0c4a3d727e4b9853071c7c1052a41176427ace944f38ce1061",
+    "rubricRevision": "sha256:083e2eddca4614f1ce2f935605592061a51a5b45796991462e672ccf9fa3ab79",
+    "fingerprint": "sha256:8789b0d8efe032f0bc756d961b06cf3aceadb74ec33209454185e77481988692",
+    "passedAt": "2026-12-24T19:27:45.262989Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 1,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ee4a8aab2fd30b0c4a3d727e4b9853071c7c1052a41176427ace944f38ce1061",
+    "rubricRevision": "sha256:083e2eddca4614f1ce2f935605592061a51a5b45796991462e672ccf9fa3ab79",
+    "fingerprint": "sha256:8789b0d8efe032f0bc756d961b06cf3aceadb74ec33209454185e77481988692",
+    "passedAt": "2026-12-24T19:27:45.262989Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "toTitle": "Einfache Bindungswinkel mit dem EPA-Modell erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 9,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Reload context first, per instructions."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:26:12.834Z",
+   "endedAt": "2026-12-24T19:27:03.996Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:27:04.654Z",
+   "endedAt": "2026-12-24T19:28:42.281Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5abc5961-6368-52bb-88b9-6a846c3c37a8": "Lösen von Salzen energetisch erklären",
+  "6c277416-5bae-5989-bc2c-ac3185886c49": "Drei Gläser im Schulfilm",
+  "9b56d01e-c2d7-51d8-b78e-237592c1ed20": "Einfache Bindungswinkel mit dem EPA-Modell erklären",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "c7de7c1b-acd2-5692-8b98-03045e548524": "Wohin gehören die Fluoratome?"
+ },
+ "cost": {
+  "coachUsd": 0.7568,
+  "learnerUsd": 0.1442,
+  "totalUsd": 0.901
+ },
+ "startedAt": "2026-12-24T19:26:12.834Z",
+ "finishedAt": "2026-12-24T19:28:42.281Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein aktives Lernziel geladen und starte jetzt damit.\n\n**Dein aktives Lernziel: Lösen von Salzen energetisch erklären**\n\nStell dir ein Körnchen Kochsalz im Wasserglas vor. Es spürt sich kaum kühler an. Bei Kaliumnitrat wird das Wasser dagegen deutlich kälter. Der Grund liegt in der Energiebilanz aus zwei Vorgängen:\n\n- **Gitter trennen:** Dafür muss man Gitterenergie aufbringen.\n- **Ionen umhüllen:** Dabei wird Hydratationsenergie frei.\n\nBeispiel Kochsalz mit 58,5 g: Das Trennen kostet rund 786 kJ, das Umhüllen liefert rund 782 kJ. Es fehlen also 4 kJ. Diese Energie kommt aus dem Wasser, das dadurch etwas kälter wird.\n\nJetzt bist du dran. Hier ist eine Aufgabe mit anderen Zahlen:\n\n**Zwei Mengen Kaliumchlorid (KCl)**\nFür 74,6 g KCl in viel Wasser braucht das Trennen des Gitters rund 717 kJ. Beim Bilden der Hydrathüllen werden rund 700 kJ frei.\n\n1. Beschreibe, wie ein K⁺-Ion und ein Cl⁻-Ion aus dem Kristall ins Wasser gelangen. Wie liegen die Wassermoleküle an jedem der beiden Ionen?\n2. Wasser und Salz sind anfangs gleich warm. Den Wärmeaustausch mit Gefäß und Umgebung kannst du vernachlässigen. Wird die Lösung wärmer oder kälter? Begründe mit einer Rechnung.\n3. Die Klasse hat nur 7,46 g Salz, und die Wassermenge ist im gleichen Verhältnis kleiner. Wie viel Energie wird beim Lösen dieser Probe insgesamt aufgenommen oder abgegeben? Ein Schüler erwartet, dass sich die Temperatur dann auch weniger stark ändert. Prüfe das.\n\nWenn du bei einem Teil unsicher bist, schreib mir gern deine erste Idee. Dann erkläre ich dir das Fehlende."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5abc5961-6368-52bb-88b9-6a846c3c37a8"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Rechenweg und Antworten:\n\n**1.** Wassermoleküle sind Dipole: Der Sauerstoff ist leicht negativ (δ−), die Wasserstoffatome sind leicht positiv (δ+). An der Kristalloberfläche ziehen die Wassermoleküle die Ionen an, bis ein Ion aus dem Gitter herausgelöst ist. Dann umgeben sie es als Hydrathülle.\n- Am K⁺-Ion zeigen die Sauerstoffseiten (δ−) zum Ion.\n- Am Cl⁻-Ion zeigen die Wasserstoffseiten (δ+) zum Ion.\n\n**2.** 74,6 g KCl sind 1 mol, denn M(KCl) ≈ 74,6 g/mol.\n- Aufgenommen (Gitter trennen): 717 kJ\n- Abgegeben (Hydratation): 700 kJ\n- Bilanz: 717 kJ − 700 kJ = +17 kJ\n\nEs werden also netto 17 kJ aufgenommen. Diese Energie kommt aus dem Wasser, deshalb wird die Lösung **kälter**. Der Vorgang ist endotherm.\n\n**3.** 7,46 g sind 1/10 der Stoffmenge (0,1 mol). Die Energie ist also auch 1/10:\n17 kJ : 10 = **1,7 kJ**, die aufgenommen werden.\n\nDie Vermutung des Schülers stimmt aber nicht. Es gilt Q = m · c · ΔT, also ΔT = Q / (m · c). Die Wassermenge ist ebenfalls auf 1/10 gesunken, also ist m nur 1/10 so groß. Q und m werden beide durch 10 geteilt, und das hebt sich auf:\nΔT = (Q/10) / ((m/10) · c) = Q / (m · c)\n\nDie **Temperaturänderung bleibt gleich**. Nur die insgesamt aufgenommene Energie ist kleiner, nicht die Abkühlung.\n\nKurze Kontrolle: Die Vorzeichen passen. Es werden mehr kJ aufgenommen als abgegeben, also wird es kälter, und 1/10 der Menge ergibt 1/10 der Energie.",
+   "coach": [
+    "Das war eine sehr saubere Lösung, und dein Rechenweg ist durchgehend richtig.\n\n- **Ionen und Wassermoleküle:** Du hast beschrieben, wie die Wasserdipole die Ionen aus dem Gitter lösen. Am K⁺ zeigt die Sauerstoffseite (δ−) zum Ion, am Cl⁻ zeigt die Wasserstoffseite (δ+) zum Ion. Danach bilden sie die Hydrathülle.\n- **Energiebilanz:** 717 kJ − 700 kJ = +17 kJ. Es wird also netto Energie aufgenommen, und die Lösung wird kälter.\n- **Kleine Probe:** Du hast gezeigt, dass es 1,7 kJ sind. Außerdem hast du erklärt, warum die Temperaturänderung gleich bleibt: Q und m werden beide durch 10 geteilt, deshalb kürzt sich der Faktor in ΔT = Q/(m·c) heraus.\n\nNach meiner Einschätzung hast du **dieses Lernziel** damit gemeistert, und es ist gespeichert.\n\nAls Nächstes steht eine Prüfung an: **„Drei Gläser im Schulfilm“**. Dabei geht es um Energiebilanzen, das Lösen von Calciumchlorid am Teilchenmodell und den Schluss von der Erwärmung auf den größeren Energiebetrag. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5abc5961-6368-52bb-88b9-6a846c3c37a8",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6c277416-5bae-5989-bc2c-ac3185886c49"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Drei Gläser im Schulfilm**\n\nDas ist eine Prüfung. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst sie dann einmal komplett ab. Bis dahin kann ich nichts prüfen, bestätigen oder Hinweise geben. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**A · Der Ton fehlt.**\nEin Schulfilm zeigt drei Gläser mit viel Wasser. In jedem löst sich ein Salz vollständig. Salz und Wasser waren anfangs gleich warm, von außen kommt kaum Wärme dazu. Du schreibst den Kommentar zum Film.\n\nIn die ersten beiden Gläser kommen Kaliumiodid KI und Lithiumchlorid LiCl.\n\n| Salz | Masse | Gitter trennen | Hydrathüllen bilden |\n| --- | --- | --- | --- |\n| KI | 166 g | 649 kJ | 629 kJ |\n| LiCl | 42,4 g | 861 kJ | 898 kJ |\n\nIm Entwurf steht: „Kaliumiodid braucht zum Trennen weniger Energie als Lithiumchlorid. Deshalb wird nur das Glas mit Kaliumiodid wärmer.“\n\n- Berechne für beide Salze die Energiebilanz. Welche Lösung wird wärmer, welche kälter?\n- Erkläre, warum der Vergleich der Gitterenergien allein nicht reicht.\n\nIm dritten Glas löst sich wasserfreies Calciumchlorid CaCl₂. Eine Nahaufnahme zeigt ein Modell des Kristalls aus Ca²⁺ und Cl⁻.\n\n- Beschreibe den Weg beider Ionenarten vom Kristallrand bis in die Lösung.\n- Begründe mit den Ladungen, wie sich die Wassermoleküle dabei ausrichten.\n- Wie viele Chlorid-Ionen kommen auf ein Calcium-Ion?\n\nBeim Lösen von 37 g dieses Salzes steigt die Temperatur.\n\n- Welcher Betrag ist also größer, die Gitterenergie oder die Hydratationsenergie? Begründe mit den Vorgängen im Glas.\n- Der Film gibt für diese Probe einen Unterschied von rund 27 kJ an. Wie groß ist der Unterschied bei 111 g? Das Verhältnis von Wasser zu Salz bleibt gleich.\n\n**B · Ein Schnittfehler?**\nFür ein anderes, erfundenes Salz Z stehen diese Beispieldaten im Film. Das Verhältnis von Wasser zu Salz ist beide Male gleich.\n\n| Vorgang | Salzmasse | Energiebetrag |\n| --- | --- | --- |\n| Gitter trennen | 16 g | 160 kJ |\n| Hydrathüllen bilden | 8 g | 77 kJ |\n\nLaut Film löst sich Z vollständig. „Das Lösen kostet insgesamt Energie“, sagt ein Zuschauer. „Für 16 g fehlen aber noch 83 kJ. Dann kann sich das Salz gar nicht gelöst haben.“\n\n- Prüfe mit einer Rechnung, ob der Energiebedarf und der Schluss des Zuschauers stimmen.\n- Wird die Lösung bei gleicher Anfangstemperatur und kaum Wärmeaustausch mit der Umgebung wärmer oder kälter?\n\n---\n\nSchick mir deine Lösung gesammelt in einer Nachricht. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist kein Problem. Das Lernziel „Lösen von Salzen energetisch erklären“ ist gespeichert. Die Prüfung „Drei Gläser im Schulfilm“ bleibt offen, du kannst sie jederzeit neu angehen.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Drei Gläser im Schulfilm\n\nDas Ziel ist eine Prüfung, die wie eine Klassenarbeit abläuft. Du bearbeitest alle Teile allein und gibst sie einmal gesammelt ab. Vorher gebe ich weder Hinweise noch Rückmeldungen. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A · Der Ton fehlt.** Ein Schulfilm zeigt drei Gläser mit viel Wasser. In jedem löst sich ein Salz vollständig. Salz und Wasser waren anfangs gleich warm, von außen kommt kaum Wärme dazu. Du schreibst den Kommentar zum Film.\n\nIn die ersten beiden Gläser kommen Kaliumiodid KI und Lithiumchlorid LiCl.\n\n| Salz | Masse | Gitter trennen | Hydrathüllen bilden |\n| --- | --- | --- | --- |\n| KI | 166 g | 649 kJ | 629 kJ |\n| LiCl | 42,4 g | 861 kJ | 898 kJ |\n\nIm Entwurf steht: „Kaliumiodid braucht zum Trennen weniger Energie als Lithiumchlorid. Deshalb wird nur das Glas mit Kaliumiodid wärmer.\"\n\n1. Berechne für beide Salze die Energiebilanz. Welche Lösung wird wärmer, welche kälter? Erkläre, warum der Vergleich der Gitterenergien allein nicht reicht.\n2. Im dritten Glas löst sich wasserfreies Calciumchlorid CaCl₂. Eine Nahaufnahme zeigt ein Modell des Kristalls aus Ca²⁺ und Cl⁻. Beschreibe den Weg beider Ionenarten vom Kristallrand bis in die Lösung. Begründe mit den Ladungen, wie sich die Wassermoleküle dabei ausrichten. Wie viele Chlorid-Ionen kommen auf ein Calcium-Ion?\n3. Beim Lösen von 37 g dieses Salzes steigt die Temperatur. Welcher Betrag ist also größer, die Gitterenergie oder die Hydratationsenergie? Begründe mit den Vorgängen im Glas. Der Film gibt für diese Probe einen Unterschied von rund 27 kJ an. Wie groß ist der Unterschied bei 111 g? Das Verhältnis von Wasser zu Salz bleibt gleich.\n\n**B · Ein Schnittfehler?** Für ein anderes, erfundenes Salz Z stehen diese Beispieldaten im Film. Das Verhältnis von Wasser zu Salz ist beide Male gleich.\n\n| Vorgang | Salzmasse | Energiebetrag |\n| --- | --- | --- |\n| Gitter trennen | 16 g | 160 kJ |\n| Hydrathüllen bilden | 8 g | 77 kJ |\n\nLaut Film löst sich Z vollständig. „Das Lösen kostet insgesamt Energie\", sagt ein Zuschauer. „Für 16 g fehlen aber noch 83 kJ. Dann kann sich das Salz gar nicht gelöst haben.\"\n\n4. Prüfe mit einer Rechnung, ob der Energiebedarf und der Schluss des Zuschauers stimmen. Wird die Lösung bei gleicher Anfangstemperatur und kaum Wärmeaustausch mit der Umgebung wärmer oder kälter?\n\n---\n\nSchick mir deine Lösung gern als eine vollständige Abgabe. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Drei Gläser im Schulfilm**\n\n**A1 Energiebilanz**\nDie Massen 166 g (KI) und 42,4 g (LiCl) entsprechen jeweils 1 mol. Die Werte gelten also pro Mol.\n- KI: 649 kJ − 629 kJ = +20 kJ. Es wird mehr Energie zum Trennen gebraucht, als beim Hydratisieren frei wird. Die Energie kommt aus der Lösung, deshalb wird die Lösung **kälter**.\n- LiCl: 861 kJ − 898 kJ = −37 kJ. Es wird mehr Energie frei, als man zum Trennen braucht. Die Lösung wird **wärmer**.\n- Probe: Bei KI ist die Gitterenergie größer als die Hydratationsenergie (649 > 629) und bei LiCl kleiner (861 < 898). Das passt zu den Vorzeichen.\n\nDer Entwurf ist also falsch. Nicht das Glas mit KI wird wärmer, sondern das mit LiCl. Der Vergleich der Gitterenergien allein reicht nicht, weil beim Lösen zwei Vorgänge ablaufen. Das Gitter trennen kostet Energie, und die Hydrathüllen bilden setzt Energie frei. Entscheidend ist die Differenz beider Beträge. Dafür muss man auch die Hydratationsenergie kennen.\n\n**A2 CaCl₂**\nWassermoleküle sind Dipole. Das O-Atom ist leicht negativ (δ−), die H-Atome sind leicht positiv (δ+).\n- Ca²⁺: Die Wassermoleküle lagern sich am Kristallrand an und richten sich mit der negativen O-Seite zum positiven Ion aus. Sie ziehen das Ion aus dem Gitter, umhüllen es als Hydrathülle und tragen es in die Lösung.\n- Cl⁻: Die Wassermoleküle richten sich mit den positiven H-Seiten zum negativen Ion aus. Auch diese Ionen werden aus dem Gitter gelöst, umhüllt und wandern in die Lösung.\n- Verhältnis: Ca²⁺ hat zwei positive Ladungen, Cl⁻ eine negative. Die Formel CaCl₂ zeigt, dass auf ein Ca²⁺ **zwei Cl⁻** kommen (1 : 2).\n\n**A3**\nDie Temperatur steigt, also wird Energie an das Wasser abgegeben. Beim Hydratisieren wird mehr Energie frei, als zum Trennen des Gitters nötig ist. Der Betrag der **Hydratationsenergie ist größer** als der der Gitterenergie.\nDer Unterschied ist proportional zur Salzmasse, weil das Verhältnis von Wasser zu Salz gleich bleibt. 111 g sind 3 · 37 g, also gilt 3 · 27 kJ = **81 kJ**.\n\n**B4**\n- Gitter trennen: 160 kJ : 16 g = 10 kJ pro g.\n- Hydrathüllen bilden: 77 kJ : 8 g ≈ 9,6 kJ pro g. Für 16 g sind das 2 · 77 kJ = 154 kJ.\n- Bilanz für 16 g: 160 kJ − 154 kJ = **6 kJ**. Diese Energie wird gebraucht.\n\nDer Zuschauer hat zwei Werte für verschiedene Massen (16 g und 8 g) voneinander abgezogen. Deshalb kommt er auf 83 kJ. Das ist falsch, der Fehlbetrag beträgt nur 6 kJ. Dass das Lösen insgesamt Energie kostet, stimmt. Daraus folgt aber nicht, dass sich das Salz nicht gelöst hat. Die fehlende Energie wird der Lösung als Wärme entzogen. Die Lösung wird daher **kälter**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch! Du hast **12 von 12 Punkten** erreicht und die Prüfung „Drei Gläser im Schulfilm\" bestanden. Das Lernziel ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3/3):** Du hast beide Energiebilanzen richtig berechnet. KI nimmt +20 kJ auf und wird kälter. LiCl gibt 37 kJ ab und wird wärmer. Damit hast du den Entwurf widerlegt. Du hast auch begründet, warum die Gitterenergien allein nicht genügen. Die Probe über den Vergleich der Beträge war ein guter Zusatz.\n- **A2 (3/3):** Du hast den Weg beider Ionenarten mit den Teilladungen der Wassermoleküle erklärt. Zu Ca²⁺ zeigt die O-Seite, zu Cl⁻ die H-Seite. Das Verhältnis 1 : 2 stimmt.\n- **A3 (3/3):** Die Erwärmung zeigt, dass die Hydratationsenergie größer ist als die Gitterenergie. Der Unterschied bei 111 g beträgt 3 · 27 kJ = 81 kJ.\n- **B (3/3):** Du hast beide Beträge auf 16 g bezogen: 160 kJ − 154 kJ = 6 kJ. Den Denkfehler des Zuschauers hast du richtig benannt. Er hat Werte für 16 g und 8 g voneinander abgezogen. Außerdem hast du richtig geschlossen, dass die Lösung kälter wird und ein Energiebedarf das Lösen nicht ausschließt.\n\nDie Musterlösung deckt sich mit deiner Argumentation. Ein kleiner Hinweis: Die „≈ 9,6 kJ pro g\" für die Hydrathüllen brauchtest du gar nicht. Der direkte Weg über 2 · 77 kJ ist sauberer, und den hast du ja auch genommen.\n\nMöchtest du mit dem nächsten Thema weitermachen, oder hast du noch Fragen zur Aufgabe oder zur Lösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6c277416-5bae-5989-bc2c-ac3185886c49",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und den Hinweis zu den 9,6 kJ pro g, das merke ich mir. Ich habe keine offene Frage dazu und habe heute noch Zeit, deshalb möchte ich gern mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Gern, dann machen wir weiter. Aktuell ist kein Lernziel aktiv, du wählst deshalb einen Bereich als Schwerpunkt. Zur Auswahl stehen:\n\n- **Wasser verstehen**: Das ist der Bereich, in dem du gerade die Prüfung bestanden hast. Er liegt thematisch am nächsten.\n- **Klasse 10**\n- **Sekundarstufe I**\n- **Chemie** (gesamtes Fach)\n\nIch empfehle **Wasser verstehen**, weil du dort direkt anknüpfen kannst. Dort stehen noch vier weitere Prüfungen offen, zum Beispiel „Der fehlende Buchstabe am Modell\" und „Die fehlenden Siedetemperaturen\".\n\nWelchen Bereich möchtest du? Ich lege den Schwerpunkt dann fest und starte mit dem nächsten Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Wasser verstehen**, so wie du es empfohlen hast. Dort kann ich direkt an die Prüfung anknüpfen. Dann starte gern mit dem nächsten Lernziel.",
+   "coach": [
+    "Der Schwerpunkt **Wasser verstehen** ist gesetzt. Zuerst eine Option: In dieser Einheit sind **3 Lernkarten** fällig. Möchtest du die zuerst durchgehen? Sie sind freiwillig.\n\nDanach kannst du eines dieser Lernziele wählen:\n\n1. **Einfache Bindungswinkel mit dem EPA-Modell erklären.** Du ordnest Molekülgestalten ideale Bindungswinkel zu und begründest, wie freie Elektronenpaare die Winkel verändern. Dabei trennst du, was das Modell aussagt und was erst eine Messung zeigt.\n2. **Eigenschaften von Wasser strukturbezogen erklären.** Du erklärst die besonderen Eigenschaften von Wasser mit dem Bau des Moleküls und den Wasserstoffbrücken. Du begründest damit auch, warum Wasser für Lebewesen wichtig ist.\n3. **Prüfung: Wohin gehören die Fluoratome?** Hier deutest du Darstellungen der Elektronenverteilung und schließt aus der Polarität auf die Lage der Atome.\n4. **Prüfung: Die fehlenden Siedetemperaturen.** Hier ordnest du Siedetemperaturen anhand der Kräfte zwischen Molekülen zu.\n\nIch würde mit **1. Bindungswinkel (EPA-Modell)** beginnen. Die Form des Moleküls ist die Grundlage für Polarität und Wasserstoffbrücken, und die brauchst du für die beiden Prüfungen und das Thema Wasser.\n\nWomit möchtest du starten: mit den Lernkarten oder direkt mit einem der Lernziele?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:dc1bb7df-77b2-57d3-89ea-28fdf909a0de"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte zuerst die 3 Lernkarten durchgehen, danach starte ich gern mit dem Lernziel **Einfache Bindungswinkel mit dem EPA-Modell erklären**, so wie du es empfohlen hast.",
+   "coach": [
+    "Die Lernkarten sind bereit. Du bearbeitest sie direkt im Kartenfenster und bewertest dich dort selbst.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann starten wir mit dem Lernziel **Einfache Bindungswinkel mit dem EPA-Modell erklären**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "dc1bb7df-77b2-57d3-89ea-28fdf909a0de",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den 3 Lernkarten fertig. Jetzt möchte ich gern mit dem Lernziel **Einfache Bindungswinkel mit dem EPA-Modell erklären** starten.",
+   "coach": [
+    "Reload context first, per instructions.",
+    "Dein aktives Lernziel: Einfache Bindungswinkel mit dem EPA-Modell erklären\n\nDu kennst das EPA-Modell schon aus dem vorherigen Thema. Jetzt geht es darum, daraus konkrete Winkel abzuleiten.\n\n**Die Grundidee:** Zähle die Elektronengruppen am mittleren Atom. Jede Bindung zählt als eine Gruppe, egal ob Einfach- oder Doppelbindung. Auch jedes freie Elektronenpaar ist eine Gruppe. Die Gruppen gehen sich möglichst weit aus dem Weg.\n- **2 Gruppen** zeigen genau auseinander: 180°.\n- **3 Gruppen** liegen in einer Ebene: 360° : 3 = 120°.\n- **4 Gruppen** bilden einen Tetraeder, zum Beispiel bei CH₄: rund 109,5°. Das flache Kreuz würde nur 90° ergeben. Im Raum haben die Bindungen mehr Abstand.\n\n**Freie Paare:** Ein freies Paar braucht mehr Platz als ein bindendes. Bei NH₃ gibt es vier Gruppen, darunter ein freies Paar. Das Modell sagt deshalb: Der Winkel ist kleiner als 109,5°. Wie viel kleiner, sagt das Modell nicht. Erst die Messung liefert rund 107°.\n\nNun bist du dran:\n\n**a)** Ein Modell zeigt O=C=S, die drei Atome liegen in einer geraden Reihe. Ein zweites Modell zeigt CCl₄, die Chloratome sitzen an den Ecken eines Tetraeders um das Kohlenstoffatom. Welche idealen Bindungswinkel schreibst du auf die Karten dazu? Begründe mit den Elektronengruppen.\n\n**b)** Im Modell von Phosphan, PH₃, hat das Phosphoratom drei Bindungen und ein freies Paar. Erkläre, wie das freie Paar im EPA-Modell den Bindungswinkel gegenüber dem Idealwinkel verändert. Gemessen sind rund 93,5°. Folgt die Angabe „fast ein rechter Winkel\" schon aus dem Modell? Begründe deine Entscheidung.\n\nSchreib gern auf, was du dazu weißt. Wenn etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c7de7c1b-acd2-5692-8b98-03045e548524"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "9b56d01e-c2d7-51d8-b78e-237592c1ed20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 2
+   }
+  }
+ ]
+}

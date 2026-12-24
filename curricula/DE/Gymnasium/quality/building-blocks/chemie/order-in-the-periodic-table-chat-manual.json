@@ -1,0 +1,1007 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "364a1c47-ae61-5753-b210-9fbed971bf18",
+ "label": "order-in-the-periodic-table",
+ "title": "Ordnung im Periodensystem",
+ "taskId": "d790492f-b48a-53a7-b084-088fa31847d7",
+ "contentSha256": "sha256:6f2f5062398029c1be1059b6e44497c34042684d9ffe61d84f16e1bc7c8469d3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment order-in-the-periodic-table: 2 learner message(s) before the hand-in",
+  "pause Ordnung im Periodensystem: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 3: working note before get_skillpilot_coach_context: \"Ratings change state, so reload.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7bfd5772b40beb6e593941611bfafe1e41d882b56d42ef38cfc54172ef2ad653"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-181f0eb0",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "order-in-the-periodic-table"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-181f0eb0/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:a0e21e1bb54d3721950eba543d9da3c05d6b110ba5e057fc48f5fa5eac77bce1",
+   "sha256": "sha256:60b1e80545b7e97bef3de298e247dfb935ac56928fe6307ebd7eee5069760aa2",
+   "bytes": 37823,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e9d74940-1e0e-4511-9718-4851f49ad7a5",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e9d74940-1e0e-4511-9718-4851f49ad7a5",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d790492f-b48a-53a7-b084-088fa31847d7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:46e9f01bc2aeb4523a9643b465ac1210e4c210f61d587b6f72d8a0ad5dedac13",
+    "rubricRevision": "sha256:6fe60893f62a3fe11e2f3caf1deb968b133f776f809e74d9fbc9a2317847e38f",
+    "fingerprint": "sha256:8bc9db914164ed5c91591906d4074af2c6b3e1ae7cd00706d1d2552bd6f95181",
+    "passedAt": "2026-12-24T19:35:53.896109Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.984,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:46e9f01bc2aeb4523a9643b465ac1210e4c210f61d587b6f72d8a0ad5dedac13",
+    "rubricRevision": "sha256:6fe60893f62a3fe11e2f3caf1deb968b133f776f809e74d9fbc9a2317847e38f",
+    "fingerprint": "sha256:8bc9db914164ed5c91591906d4074af2c6b3e1ae7cd00706d1d2552bd6f95181",
+    "passedAt": "2026-12-24T19:35:53.896109Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+   "toTitle": "Lichtblitze am Eingang",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "e9d74940-1e0e-4511-9718-4851f49ad7a5",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 3,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Ratings change state, so reload."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:34:19.578Z",
+   "endedAt": "2026-12-24T19:35:24.936Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:35:25.585Z",
+   "endedAt": "2026-12-24T19:36:53.577Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e9d74940-1e0e-4511-9718-4851f49ad7a5": "Periodensystem zur Strukturdeutung nutzen",
+  "d790492f-b48a-53a7-b084-088fa31847d7": "Perlen für die Atommodelle",
+  "f661bdda-aa26-56a5-91e6-ae62b45538ee": "Lichtblitze am Eingang",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "e46ebb02-7e0c-5390-8371-34ff99d852b0": "Die Duftausstellung"
+ },
+ "cost": {
+  "coachUsd": 0.75,
+  "learnerUsd": 0.1454,
+  "totalUsd": 0.8954
+ },
+ "startedAt": "2026-12-24T19:34:19.578Z",
+ "finishedAt": "2026-12-24T19:36:53.577Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Periodensystem zur Strukturdeutung nutzen\n\nHeute geht es darum, aus dem Periodensystem Atome zu „lesen“. Aus Ordnungszahl, Periode und Hauptgruppe kannst du ableiten, wie viele Protonen, Elektronen, besetzte Energiestufen und Valenzelektronen ein neutrales Atom hat.\n\n**Kurz zur Idee:**\n- Die **Ordnungszahl** ist die Protonenzahl. Im neutralen Atom ist sie auch die Elektronenzahl.\n- Die **Periode** (Zeile) sagt dir, wie viele Energiestufen besetzt sind.\n- Die **Hauptgruppe** (römische Zahl I–VIII) sagt dir, wie viele Außenelektronen (Valenzelektronen) es gibt. Helium ist die Ausnahme.\n- Beispiel Natrium: Ordnungszahl 11, Periode 3, Hauptgruppe I. Das sind 11 Protonen und 11 Elektronen auf 3 Stufen (2 | 8 | 1), davon 1 Valenzelektron.\n\n**Deine Aufgabe: „Zwei Plätze neben Magnesium“**\n\nIn einem Ausschnitt aus dem Periodensystem steht Magnesium mit der Ordnungszahl 12 in Periode 3 und Hauptgruppe II. Direkt darunter steht Calcium mit der Ordnungszahl 20. Gehst du in der Zeile von Magnesium zur nächsten Hauptgruppe nach rechts, findest du Aluminium mit der Ordnungszahl 13.\n\n1. Wie viele Protonen und Elektronen hat das neutrale Magnesiumatom? Wie viele Elektronen sitzen außen und wie viele weiter innen?\n2. Du suchst ein Atom mit genauso vielen inneren Elektronen wie Magnesium. Passt der Nachbar darunter (Calcium) oder der in der nächsten Hauptgruppe (Aluminium)? Bestimme für beide die Hauptgruppe und begründe deine Wahl mit den Elektronenzahlen.\n3. Wie könntest du den Suchauftrag ändern, damit nur der *andere* Nachbar passt? Lass die Elementnamen im neuen Auftrag weg.\n\nSchreib einfach auf, was du dazu denkst. Wenn du unsicher bist, erkläre ich dir gern etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e9d74940-1e0e-4511-9718-4851f49ad7a5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9d74940-1e0e-4511-9718-4851f49ad7a5",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9d74940-1e0e-4511-9718-4851f49ad7a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9d74940-1e0e-4511-9718-4851f49ad7a5",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9d74940-1e0e-4511-9718-4851f49ad7a5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Lösung:\n\n**1. Magnesium (Z = 12)**\n- 12 Protonen und im neutralen Atom 12 Elektronen.\n- Periode 3 bedeutet 3 besetzte Stufen: 2 | 8 | 2.\n- Hauptgruppe II bedeutet 2 Außenelektronen. Innen sitzen 12 − 2 = 10 Elektronen (2 + 8).\n\n**2. Calcium oder Aluminium?**\n- Calcium (Z = 20): Periode 4, Hauptgruppe II. Die Verteilung ist 2 | 8 | 8 | 2. Es hat 2 Außenelektronen und 20 − 2 = 18 innere Elektronen.\n- Aluminium (Z = 13): Periode 3, Hauptgruppe III. Die Verteilung ist 2 | 8 | 3. Es hat 3 Außenelektronen und 13 − 3 = 10 innere Elektronen.\n- Magnesium hat 10 innere Elektronen. Das passt zu Aluminium (10), nicht zu Calcium (18). Gesucht ist also **Aluminium**.\n- Kontrolle: Magnesium und Aluminium stehen in derselben Periode und haben deshalb gleich viele besetzte Stufen mit den gleichen inneren Elektronen.\n\n**3. Neuer Suchauftrag, bei dem nur Calcium passt**\n„Suche ein Atom mit genau 2 Außenelektronen, das mehr als 10 innere Elektronen hat.\" Einfacher: „Suche ein Atom aus derselben Hauptgruppe wie Magnesium, aber aus einer Periode weiter unten.\"\n- Calcium passt: 2 Außenelektronen, 18 innere.\n- Aluminium passt nicht: 3 Außenelektronen.\n\nIst das so richtig? Ich bin mir nicht ganz sicher, ob bei Calcium die Verteilung 2 | 8 | 8 | 2 stimmt.",
+   "coach": [
+    "Ja, deine Lösung stimmt, und dein Zweifel war unnötig. Calcium hat die Verteilung 2 | 8 | 8 | 2. Es hat 20 Elektronen auf 4 Stufen, passend zu Periode 4. Außen sind 2 Elektronen, wie in Hauptgruppe II.\n\n- **Magnesium:** Du hast 12 Protonen und 12 Elektronen genannt, die Verteilung 2 | 8 | 2 und 10 innere Elektronen. Das ist richtig.\n- **Calcium oder Aluminium:** Du hast beide über die inneren Elektronen verglichen (Calcium 18, Aluminium 10). Daraus hast du richtig Aluminium gewählt.\n- **Neuer Suchauftrag:** Du hast einen Auftrag ohne Elementnamen formuliert, auf den nur Calcium passt. Besonders gut finde ich die Version „gleiche Hauptgruppe, aber eine Periode weiter unten“.\n\nDu hast alle Teile selbstständig gezeigt. Das Lernziel „Periodensystem zur Strukturdeutung nutzen“ ist damit gemeistert und gespeichert.\n\nAls Nächstes ist eine Lernkarte aus dieser Einheit fällig. Ich würde sie zuerst anbieten. Danach käme die Prüfung „Perlen für die Atommodelle“.\n\nPasst das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9d74940-1e0e-4511-9718-4851f49ad7a5",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9d74940-1e0e-4511-9718-4851f49ad7a5",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d790492f-b48a-53a7-b084-088fa31847d7"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte aus der Einheit „Ordnung im Periodensystem“ ist bereit. Sie öffnet sich im eigenen Kartenfenster. Die Karte selbst zeige ich hier im Chat nicht.\n\nSag mir einfach Bescheid, wenn du fertig bist. Danach geht es mit der Prüfung „Perlen für die Atommodelle“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "364a1c47-ae61-5753-b210-9fbed971bf18",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ratings change state, so reload.",
+    "Dein aktives Lernziel: Perlen für die Atommodelle\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst alles auf einmal ab. Vorher kommentiere ich keine Teilaufgabe und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n**Aufgabe**\n\nFür eine Ausstellung baut ihr Modelle neutraler Atome im Grundzustand. Jede rote Perle steht für ein Außenelektron, jede blaue für ein Elektron weiter innen. Ihr habt diesen Ausschnitt aus dem Periodensystem. Bei Bismut ist die Ordnungszahl verwischt.\n\n| Periode | Hauptgruppe IV | Hauptgruppe V | Hauptgruppe VI |\n| --- | --- | --- | --- |\n| 5 | Zinn 50 | Antimon 51 | Tellur 52 |\n| 6 | Blei 82 | Bismut ? | Polonium 84 |\n\n**A · Die Modelle**\n\n1. Welche Protonenzahl gehört auf das Schild für den Bismutkern? Erkläre, wie du die Ordnungszahl aus beiden Nachbarfeldern gewinnst und was sie mit dem Kern zu tun hat.\n2. Aus der Hülle des Zinnmodells soll die Hülle des Bleimodells werden. Wie viele Perlen jeder Farbe brauchst du zusätzlich? Zeig deinen Rechenweg für beide Atome. Nenne dabei die Hauptgruppe und die Zahl der besetzten Stufen in beiden Modellen.\n3. Ein Modell aus der Tabelle hat genauso viele rote Perlen wie besetzte Stufen. Darin stecken weniger als 60 Perlen insgesamt. Welches Element stellt es dar? Zeig, welche Modelle nach dem ersten Hinweis noch passen und wie der zweite entscheidet. Wie viele blaue Perlen hat das gesuchte Modell?\n\n**B · Die Reserve**\n\nZwei weitere Elemente stehen in Periode 4. Gallium hat die Ordnungszahl 31 und gehört zur Hauptgruppe III. Arsen hat die Ordnungszahl 33 und gehört zur Hauptgruppe V.\n\nJemand meint: „Für Gallium und Arsen brauchen wir gleich viele Stufen. Deshalb reicht für beide auch derselbe Vorrat an roten Perlen, wenn wir die Modelle nacheinander bauen.“ Der Vorrat reicht genau für Gallium. Prüfe die Begründung mit den Angaben. Was stimmt, und wie viele rote Perlen bleiben beim Wechsel übrig oder fehlen?\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d790492f-b48a-53a7-b084-088fa31847d7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Heute hast du das Lernziel „Periodensystem zur Strukturdeutung nutzen“ gemeistert und gespeichert. Die Prüfung „Perlen für die Atommodelle“ bleibt offen, du kannst sie jederzeit neu angehen.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Perlen für die Atommodelle**. Das ist eine Prüfung. Du bearbeitest sie allein und gibst sie am Ende einmal komplett ab. Vorher kommentiere oder korrigiere ich nichts und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nFür eine Ausstellung baut ihr Modelle neutraler Atome im Grundzustand. Jede rote Perle steht für ein Außenelektron, jede blaue für ein Elektron weiter innen. Ihr habt diesen Ausschnitt aus dem Periodensystem. Bei Bismut ist die Ordnungszahl verwischt.\n\n| Periode | Hauptgruppe IV | Hauptgruppe V | Hauptgruppe VI |\n| --- | --- | --- | --- |\n| 5 | Zinn 50 | Antimon 51 | Tellur 52 |\n| 6 | Blei 82 | Bismut ? | Polonium 84 |\n\n**A · Die Modelle**\n\n1. Welche Protonenzahl gehört auf das Schild für den Bismutkern? Erkläre, wie du die Ordnungszahl aus beiden Nachbarfeldern gewinnst und was sie mit dem Kern zu tun hat.\n2. Aus der Hülle des Zinnmodells soll die Hülle des Bleimodells werden. Wie viele Perlen jeder Farbe brauchst du zusätzlich? Zeig deinen Rechenweg für beide Atome. Nenne dabei die Hauptgruppe und die Zahl der besetzten Stufen in beiden Modellen.\n3. Ein Modell aus der Tabelle hat genauso viele rote Perlen wie besetzte Stufen. Darin stecken weniger als 60 Perlen insgesamt. Welches Element stellt es dar? Zeig, welche Modelle nach dem ersten Hinweis noch passen und wie der zweite entscheidet. Wie viele blaue Perlen hat das gesuchte Modell?\n\n**B · Die Reserve**\n\nZwei weitere Elemente stehen in Periode 4. Gallium hat die Ordnungszahl 31 und gehört zur Hauptgruppe III. Arsen hat die Ordnungszahl 33 und gehört zur Hauptgruppe V.\n\nJemand meint: „Für Gallium und Arsen brauchen wir gleich viele Stufen. Deshalb reicht für beide auch derselbe Vorrat an roten Perlen, wenn wir die Modelle nacheinander bauen.“ Der Vorrat reicht genau für Gallium. Prüfe die Begründung mit den Angaben. Was stimmt, und wie viele rote Perlen bleiben beim Wechsel übrig oder fehlen?\n\n---\n\nSchick mir deine Lösung gern schriftlich oder gesprochen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Modelle**\n\n**1.** Bismut steht in Periode 6 zwischen Blei (82) links und Polonium (84) rechts. Die Ordnungszahl wächst von Feld zu Feld um 1, also Blei 82 + 1 = 83 und Polonium 84 − 1 = 83. Beide Nachbarn ergeben 83. Auf das Schild kommen **83 Protonen**. Die Ordnungszahl ist die Protonenzahl im Kern. Im neutralen Atom gibt sie auch die Zahl der Elektronen an, hier also 83.\n\n**2.**\n- Zinn: Ordnungszahl 50, also 50 Elektronen. Es steht in Hauptgruppe IV, also 4 rote Perlen. Blau sind 50 − 4 = 46. Periode 5 bedeutet 5 besetzte Stufen.\n- Blei: Ordnungszahl 82, also 82 Elektronen. Es steht ebenfalls in Hauptgruppe IV, also 4 rote Perlen. Blau sind 82 − 4 = 78. Periode 6 bedeutet 6 besetzte Stufen.\n- Zusätzlich brauche ich **0 rote Perlen** (4 − 4) und **32 blaue Perlen** (78 − 46).\n- Probe: 32 Protonen mehr bedeuten 32 Elektronen mehr, und 82 − 50 = 32. Das passt.\n\n**3.** Rote Perlen entsprechen der Hauptgruppe, besetzte Stufen der Periode. Ich suche also Elemente, bei denen Hauptgruppe = Periode gilt.\n- Zinn: IV und 5, passt nicht.\n- Antimon: V und 5, passt.\n- Tellur: VI und 5, passt nicht.\n- Blei: IV und 6, passt nicht.\n- Bismut: V und 6, passt nicht.\n- Polonium: VI und 6, passt.\n\nNach dem ersten Hinweis bleiben Antimon (51 Perlen) und Polonium (84 Perlen). Der zweite Hinweis verlangt weniger als 60 Perlen insgesamt. Das erfüllt nur Antimon, denn Polonium hat 84.\n\nGesucht ist **Antimon**. Es hat 5 rote Perlen, also sind 51 − 5 = **46 blaue Perlen**.\n\n**B · Die Reserve**\n\n- Gallium: Periode 4, also 4 Stufen. Hauptgruppe III, also 3 rote Perlen. Blau sind 31 − 3 = 28.\n- Arsen: Periode 4, also 4 Stufen. Hauptgruppe V, also 5 rote Perlen. Blau sind 33 − 5 = 28.\n\nDie erste Aussage stimmt: Beide haben 4 Stufen. Der Schluss daraus stimmt nicht. Die roten Perlen hängen von der Hauptgruppe ab, nicht von der Zahl der Stufen. Gallium braucht 3 rote Perlen und Arsen 5. Der Vorrat reicht genau für Gallium, also fehlen beim Wechsel zu Arsen **2 rote Perlen**. Die blauen Perlen bleiben gleich (je 28).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Volle Punktzahl: 12 von 12. Ich speichere das Ergebnis.",
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Ich habe die Prüfung „Perlen für die Atommodelle“ als gemeistert gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1 (3/3), Bismutkern:** Du hast 82 + 1 = 84 − 1 = 83 von beiden Nachbarn aus bestimmt. Du hast auch gesagt, dass die Ordnungszahl die Protonenzahl im Kern ist und im neutralen Atom der Elektronenzahl entspricht.\n- **A2 (3/3), Zinn zu Blei:** Beide stehen in Hauptgruppe IV und haben deshalb 4 rote Perlen. Du kommst auf 46 blaue Perlen bei Zinn und 78 bei Blei, also 32 blaue zusätzlich und keine rote. Die 5 und 6 besetzten Stufen hast du genannt. Deine Probe mit 82 − 50 = 32 war eine gute Absicherung.\n- **A3 (3/3), Rückwärtsfrage:** Du hast Hauptgruppe = Periode systematisch für alle Elemente geprüft. Es blieben Antimon (51 Perlen) und Polonium (84 Perlen). Die Grenze von weniger als 60 Perlen entscheidet für Antimon, das 46 blaue Perlen hat.\n- **B (3/3), Reserve:** Die gleiche Stufenzahl stimmt, aber die roten Perlen hängen von der Hauptgruppe ab. Gallium braucht 3 und Arsen 5, also fehlen beim Wechsel 2 rote Perlen. Dass die blauen Perlen mit je 28 gleich bleiben, ist ein schöner Zusatz.\n\n**Vergleich mit der Musterlösung:** Sie kommt zu denselben Ergebnissen: 83 Protonen, 32 blaue Perlen zusätzlich und keine rote, Antimon mit 46 blauen Perlen, 2 fehlende rote Perlen. Dein Weg bei Teil 3, alle Elemente der Tabelle systematisch durchzugehen, ist dabei gleichwertig.\n\nIm Personal Curriculum stehen jetzt 16 von 173 eigenen Nachweisen und 1 von 63 bestandenen Pflichtprüfungen.\n\nHast du noch Fragen zur Aufgabe oder zur Musterlösung? Oder sollen wir mit dem nächsten Schritt weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d790492f-b48a-53a7-b084-088fa31847d7",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir. Ich habe keine offene Frage zur Aufgabe und möchte gern weiterlernen. Lass uns mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Das nächste Thema wähle ich nicht für dich aus. Im Moment ist kein Lernziel aktiv, und es ist auch keines als Nachfolger vorgeschlagen. Der Lernplan ist ausgeschaltet. Du kannst deinen Fokus aber auf einen dieser Lernbereiche legen:\n\n1. **Klasse 9**\n2. **Sekundarstufe I**\n3. **Chemie** (Gemeinsame Wurzel für Chemie am Gymnasium)\n4. **Chemie** (Geplanter Lernbereich aus der Curriculum-Ansicht)\n\nWelchen Bereich möchtest du? Danach schaue ich, welche Lernziele sich daraus starten lassen. Ich würde mit **Klasse 9** beginnen, weil das der engste Bereich ist und zu den Atommodellen passt, die du gerade gemeistert hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung an und wähle **Klasse 9**. Die Atommodelle passen dazu, und ich möchte darauf aufbauen.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Klasse 9**. Zuerst gibt es etwas Kleines: **6 Karteikarten** dieses Bereichs sind fällig. Du kannst sie als Erstes durchgehen und danach ein Lernziel wählen. Oder du überspringst die Karten.\n\nDiese Lernziele stehen zur Auswahl:\n\n**Aufbauend auf den Atommodellen**\n- **Lichtblitze am Eingang** (Prüfung): Aus den Treffern im Streuversuch leitest du Eigenschaften von Kern und Hülle ab, rekonstruierst ein Silberatom und prüfst Vorschläge für ein Modell.\n- **Das zerrissene Laborblatt** (Prüfung): Aus einer Messreihe und einem zweiten Hinweis erschließt du den Aufbau eines Atoms und prüfst eine Erklärung für steigende Ionisierungsenergien.\n- **Die Duftausstellung** (Prüfung): Du deutest Symbole auf Modellkarten, erschließt eine Molekülformel und prüfst, welche Schlüsse eine Kugelzählung erlaubt.\n\n**Weitere Lernziele**\n- Einfache Reaktionsgleichungen ableiten\n- Alkalimetalle und ihre Verbindungen charakterisieren\n- Halogene und ihre Verwendung charakterisieren\n- Leitfähigkeit von Stoffen vergleichen\n- Saure, alkalische und neutrale Lösungen unterscheiden\n- Saure Alltagslösungen nach Bedeutung, Verwendung und Umgang einordnen\n- Partikelgröße und Oberflächen-Volumen-Verhältnis deuten\n- Chemische Modelle nutzen und kritisch vergleichen\n- Chemische Erkenntniswege und ihre Reichweite erklären\n- Chemische Informationen aus Quellen erschließen\n\nIch empfehle **Lichtblitze am Eingang**. Dort baust du direkt auf Kern, Hülle und Elektronen auf, die du gerade angewendet hast. Es ist aber eine Prüfung: Du bearbeitest sie allein und gibst sie einmal ab. Wenn du lieber mit einer Erklärung einsteigst, passt **Einfache Reaktionsgleichungen ableiten**.\n\nMöchtest du zuerst die Karteikarten, oder welches Lernziel soll es sein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 6,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte zuerst die Karteikarten durchgehen und danach ein Lernziel wählen. Für das Lernziel nehme ich dann deine Empfehlung **Lichtblitze am Eingang**.",
+   "coach": [
+    "Die Karteikarten sind gestartet. Du findest sie im Kartenfenster. Dort siehst du die Karten und bewertest sie selbst.\n\nSag mir einfach Bescheid, wenn du fertig bist. Dann lade ich den Stand neu, und wir starten **Lichtblitze am Eingang**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j9",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den Karteikarten fertig. Ich habe 4 Karten geübt und bewertet, die anderen beiden habe ich nicht geschafft. Bitte lade den Stand neu, dann starten wir **Lichtblitze am Eingang**.",
+   "coach": [
+    "Jetzt aktiviere ich „Lichtblitze am Eingang“. Du hast es ausdrücklich gewählt.",
+    "Dein aktives Lernziel: **Lichtblitze am Eingang**. Das ist eine Prüfung. Du bearbeitest sie allein und gibst sie am Ende einmal komplett ab. Vorher kommentiere oder korrigiere ich nichts und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n(Zu den Karten: Zwei sind noch offen und bleiben für später stehen.)\n\n---\n\n**Aufgabe**\n\n**A · Die Silberfolie**\n\nIn einem Lernspiel kannst du Rutherfords Streuversuch mit einer dünnen Silberfolie ansehen. Ein Schirm um die Folie blitzt dort auf, wo ihn ein Alphateilchen trifft. Hinter der Folie blitzt es fast ständig in Strahlrichtung. Auf der Seite, von der die Teilchen kommen, blitzt es ganz selten. Entfernst du nur die Folie, bleiben diese seltenen Blitze aus.\n\n1. Vergleiche das Kern-Hülle-Modell mit einer anderen Idee. Was wäre, wenn sich die positive Ladung gleichmäßig über das Atom verteilen würde? Dann könnte die Abstoßung in der dünnen Folie die Teilchen nur wenig ablenken. Welches Modell stützen die seltenen Blitze und warum scheidet das andere aus? Erkläre auch, warum sie so selten sind und wozu der Vergleich ohne Folie dient. Was verraten die seltenen Blitze über die Masse des Kerns und die vielen Blitze in Strahlrichtung über den Raum um ihn? Begründe beide Schlüsse.\n2. Für ein neutrales Silberatom gibt dir das Spiel insgesamt 154 Bausteine. Davon tragen 47 eine negative Ladung. Wie verteilst du die Bausteine auf Kern und Hülle? Gib für jede Sorte den Namen, die Anzahl und die Ladung an. Zeige deinen Rechenweg.\n3. Nun sollst du mit insgesamt 156 Bausteinen ein anderes neutrales Isotop von Silber bauen. Welche Bausteine kommen wo hinzu? Begründe, warum es nur eine passende Ergänzung gibt. Wo sitzt danach fast die ganze Masse des Atoms?\n\n**B · Am Rand des Atoms**\n\nIm erfundenen Entwurf für das Spiel steht: „Ein Kreis markiert, wie groß das Atom ungefähr ist. Auf dieser festen Außenwand laufen die Elektronen im Kreis. Blende ich die Wand aus, fliegen alle Alphateilchen geradeaus.“\n\nWas kannst du übernehmen? Erkläre, wie du die Elektronen darstellen würdest. Was muss mit einem direkt auf den Kern zufliegenden Alphateilchen geschehen können, auch wenn der Kreis ausgeblendet ist? Begründe.\n\n---\n\nSchick mir deine Lösung gern schriftlich oder gesprochen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "f661bdda-aa26-56a5-91e6-ae62b45538ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2.5
+   }
+  }
+ ]
+}

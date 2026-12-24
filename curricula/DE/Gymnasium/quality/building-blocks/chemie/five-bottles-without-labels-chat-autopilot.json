@@ -1,0 +1,995 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "3b657b7f-6bf0-5325-b002-4b84e395213a",
+ "label": "five-bottles-without-labels",
+ "title": "Fünf Flaschen ohne Etikett",
+ "taskId": "8182507f-1901-528d-a8b5-267190c114db",
+ "contentSha256": "sha256:18a492b81d50f22ff3bf5304ff10fd9000c7d86b1f9d7f306586af697618e415",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 25 the backend offered 3de28598-672f-5753-8a45-8f559c2f9dc2 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "feedback five-bottles-without-labels: passed after 2 evaluation reads",
+  "connector: turn 28: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "harness: the harness changed during the walk, from conversation 8 on"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e2c93679be7f79aac76c2310890c2c7343d69fcba359459351fae94cf53e3c68"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  },
+  {
+   "fromConversation": 8,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  },
+  {
+   "fromConversation": 11,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  },
+  {
+   "fromConversation": 11,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:27ea952915763f44d653927185359b85a5360e724a8e75b69e789634bd88f792",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  },
+  {
+   "fromConversation": 11,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e86f7384",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "recognising-types-of-reaction",
+   "five-bottles-without-labels",
+   "amino-acids-are-acid-and-base-at-once",
+   "from-amino-acid-to-protein",
+   "radicals-in-chain-reactions"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 70,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e86f7384/autopilot/walk-autopilot-transcript-70.json",
+   "finalSha256": "sha256:448179ef880dd25d332221e7da05008de347e3397c065b3ec59eda624860b4e9",
+   "sha256": "sha256:f1a363cb7b63ed8bc1468f3b0c3e514ffdc8e4849eb91e2863d2e7c8278725b2",
+   "bytes": 286841,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 53,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 18,
+   "firstGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 25
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+     "completed": true,
+     "turn": 30,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 27,
+   "conversation": 4,
+   "stoppedAtGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 5,
+   "turn": 28,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8182507f-1901-528d-a8b5-267190c114db",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:735bfe6b108deb580459b5cc99945ec9efe10becf79ae14bfcb365e0028321f1",
+    "rubricRevision": "sha256:eae9d4525ee1f7635ec3acf420811d183afa9e2ed0c413e72de6c01d2dc7d4d4",
+    "fingerprint": "sha256:d9dd09315fedb632a6ee99d713c4f2eaba304e113ec382e469af0abe947992aa",
+    "passedAt": "2026-12-24T15:55:18.000467Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 32,
+   "taskCoverage": 1,
+   "handedInTurn": 33,
+   "evaluatedInTurn": 33,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 36,
+   "evaluationReads": 2,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 36,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:735bfe6b108deb580459b5cc99945ec9efe10becf79ae14bfcb365e0028321f1",
+    "rubricRevision": "sha256:eae9d4525ee1f7635ec3acf420811d183afa9e2ed0c413e72de6c01d2dc7d4d4",
+    "fingerprint": "sha256:d9dd09315fedb632a6ee99d713c4f2eaba304e113ec382e469af0abe947992aa",
+    "passedAt": "2026-12-24T15:55:18.000467Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "toTitle": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+   "to": {
+    "block": "radicals-in-chain-reactions",
+    "unitId": "c219686a-d0c5-5cf8-91e2-184a522e6b4b"
+   },
+   "turn": 36,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 25,
+   "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "8182507f-1901-528d-a8b5-267190c114db",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 36,
+   "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 4,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:49:20.514Z",
+   "endedAt": "2026-12-24T15:51:32.120Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:51:32.955Z",
+   "endedAt": "2026-12-24T15:55:25.027Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3de28598-672f-5753-8a45-8f559c2f9dc2": "Funktionelle Gruppen qualitativ nachweisen",
+  "8182507f-1901-528d-a8b5-267190c114db": "Was der Lieferschein verschweigt",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+  "f6d7386c-dda4-501d-84da-0c881362e724": "Lernkarten - Organische Stoffklassen – Kursauswahl"
+ },
+ "cost": {
+  "coachUsd": 0.9601,
+  "learnerUsd": 0.4541,
+  "totalUsd": 1.4142
+ },
+ "startedAt": "2026-12-24T15:49:20.514Z",
+ "finishedAt": "2026-12-24T15:55:25.027Z",
+ "transcript": [
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halogenkohlenwasserstoffe quellenkritisch bewerten\n\nEine Dose Haarspray aus den siebziger Jahren wirbt: „Ungiftig und nicht brennbar.“ Der Satz ist erfunden, solche Dosen gab es aber wirklich. Das Gas darin war ein Fluorchlorkohlenwasserstoff (FCKW), zum Beispiel CCl₂F₂. Das ist Methan, in dem Chlor- und Fluoratome alle Wasserstoffatome ersetzen. Stoffe dieser Art heißen Halogenkohlenwasserstoffe. Die Werbung hatte recht. Warum ist das Gas heute trotzdem verboten?\n\n**Die drei Fragen, die du bei jedem solchen Stoff stellst:**\n1. Wozu braucht man ihn?\n2. Was bewirkt er bei Menschen und in der Umwelt, wenn er freikommt?\n3. Womit ist das belegt?\n\n**Beim FCKW-Beispiel:**\n- **Nutzen:** FCKW brennen nicht und vergiften beim Einatmen nicht. In Kühlschränken lösten sie giftige Gase ab.\n- **Problem:** Sie reagieren mit fast nichts. Unten baut sie nichts ab, deshalb steigen sie bis in die Ozonschicht. Dort spaltet UV-Licht ein Chloratom ab:\n  - Cl· + O₃ → ClO· + O₂\n  - ClO· + O → Cl· + O₂\n  - Das Chloratom ist am Ende wieder da. Ein einziges zerstört so sehr viele Ozonmoleküle. Am Boden kommt mehr UV-Licht an, und das Hautkrebsrisiko steigt.\n- **Wem glaubst du?** Der Hersteller will Spray verkaufen. Sein Satz ist nicht falsch, er beantwortet aber nur eine andere Frage: ob das Gas dem schadet, der sprüht. Über die Ozonschicht schrieben 1974 zwei Chemiker in einer Fachzeitschrift. Sie legten Messwerte und Rechnung offen, sodass andere alles nachprüfen konnten. Bei dieser Frage zählt ihre Arbeit mehr.\n- **Belegen:** Wörtliches steht unverändert in Anführungszeichen, zum Beispiel „These compounds are chemically inert“ (M. J. Molina, F. S. Rowland: Stratospheric sink for chlorofluoromethanes: chlorine atom-catalysed destruction of ozone. Nature, 28. Juni 1974, S. 810). Gibst du den Inhalt mit eigenen Worten wieder, bleibt die Quelle trotzdem stehen.\n- **Abwägen:** Haarspray kommt auch mit einer Pumpe aus der Flasche. Deshalb wiegt für mich der Schaden schwerer, der Jahrzehnte bleibt. Für manche Asthmasprays fehlte lange ein Ersatz, dort blieben FCKW noch Jahre erlaubt. Die Tatsachen sind dieselben, nur wiegt der Nutzen dort schwerer.\n- **Typischer Fehler:** von „ungiftig“ auf „harmlos“ zu schließen.\n\n**Deine Aufgabe: Ein nützlicher Stoff mit Folgen**\n\nWähle einen dieser Stoffe:\n- Tetrachlorethen in der Textilreinigung\n- Tetrafluorethan (R 134a) in der Klimaanlage von Autos\n- DDT gegen Mücken, die Malaria übertragen\n\nRecherchiere selbst:\n1. Welche Eigenschaft macht den Stoff für diesen Zweck nützlich? Was bewirkt er bei Menschen und was in der Umwelt, wenn er freikommt?\n2. Stütze dich auf mindestens zwei echte Quellen, von denen keine nur die andere wiedergibt. Nenne zu jeder Verfasser oder herausgebende Stelle, Titel, Datum und Adresse. Fehlt das Datum, nenne den Tag, an dem du die Quelle gelesen hast. Die Antwort eines Chatbots zählt nicht als Quelle.\n3. Schreib aus jeder Quelle einen Satz wörtlich ab, auf den du dich stützt, und kennzeichne ihn als Zitat.\n4. Prüf die Quellen: Wer spricht, mit welcher Absicht, und womit ist die Aussage belegt? Welcher traust du bei welcher Frage mehr?\n5. Wäge zum Schluss ab: Soll man den Stoff für diesen Zweck weiter verwenden? Zeig, was Tatsache ist und wie viel sie für dich zählt.\n\nWenn du eine Idee zum Einstieg hast oder erst etwas erklärt haben möchtest, sag einfach Bescheid. Welchen Stoff wählst du?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3de28598-672f-5753-8a45-8f559c2f9dc2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich kann die Quellen hier nicht lesen und möchte deshalb Option 3 wählen. Dann bleibt das Lernziel „Halogenkohlenwasserstoffe quellenkritisch bewerten\" offen, und ich hole die Recherche später nach, wenn ich die Texte selbst lesen kann.\n\nAls nächstes Lernziel nehme ich „Funktionelle Gruppen qualitativ nachweisen\", weil du es zuerst genannt hast. Danke für deine Rückmeldung, ich möchte gern weiterlernen.",
+   "coach": [
+    "Dein aktives Lernziel: Funktionelle Gruppen qualitativ nachweisen\n\nDas Lernziel „Halogenkohlenwasserstoffe quellenkritisch bewerten“ bleibt offen. Deine Vorarbeit mit EUR-Lex, Umweltbundesamt und Datenblatt kannst du später wieder aufgreifen.\n\n**Worum es jetzt geht**\n\nIn einem Schrank stehen fünf Flaschen mit klaren Flüssigkeiten, A bis E, alle ohne Etikett. Auf einer Liste stehen Propan-1-ol, Propanal, Propanon, Propansäure und Hex-1-en. In welcher Flasche ist der Alkohol?\n\nEine Probe zeigt nie einen ganzen Stoff, sondern nur eine Gruppe im Molekül. Fünf Proben helfen dir:\n\n| Probe | Befund | spricht an auf |\n| --- | --- | --- |\n| Natron | Gasblasen | Carbonsäure, auch andere Säuren |\n| DNPH-Lösung | gelber Niederschlag | Aldehyd und Keton |\n| Fehling-Probe | rotbrauner Niederschlag | Aldehyd |\n| Bromwasser | braune Farbe verschwindet | C=C-Doppelbindung, auch Aldehyd |\n| Cer(IV)-Lösung | gelbe Lösung wird rot | Alkohol |\n\nAuf die Reihenfolge kommt es an, denn Bromwasser entfärbt auch ein Aldehyd, weil Brom ihn oxidiert. Deshalb soll jede Probe etwas ausschließen. So geht es bei den fünf Flaschen:\n\n1. Natron: Nur B schäumt, also ist B Propansäure.\n2. DNPH: A und D geben einen Niederschlag, C und E nicht.\n3. Fehling: A wird rotbraun, also ist A Propanal und D Propanon.\n4. Bromwasser: Jetzt ist die Probe eindeutig. E entfärbt es, also ist E Hex-1-en.\n5. Übrig bleibt C. Cer(IV) wird rot, also ist in C der Alkohol.\n\nAuf eine Estergruppe spricht keine der fünf Proben an. Du spaltest den Stoff erst mit warmer, stark alkalischer Natronlauge. Aus dem Ester entstehen ein Alkohol und das Ion der Säure. Dann säuerst du mit verdünnter Salpetersäure an, und nun zeigt die Cer(IV)-Probe den Alkohol. Ein Alkan zeigt dagegen auch nach der Spaltung nichts.\n\n**Deine Aufgabe: Fünf Gläser aus der Küche**\n\nDie meisten Proben bleiben im Fachraum. Das Ausschließen übst du zu Hause mit zwei Proben: Natron und Povidon-Iod-Lösung aus der Apotheke. Iod färbt Wasser gelb, mit Stärke wird die Farbe blau, und Vitamin C entfärbt es.\n\nVerrühre jede Zutat in 200 mL Wasser:\n- Zuckerwasser: zwei Teelöffel Zucker\n- Stärkewasser: ein Esslöffel abgekühltes Kochwasser von Nudeln\n- Essigwasser: vier Esslöffel klarer Tafelessig (kein Weinessig, keine Essigessenz)\n- Vitamin-C-Wasser: ein Teelöffel reines Vitamin-C-Pulver (Ascorbinsäure)\n- Wasser: keine Zutat\n\nEine zweite Person füllt heimlich fünf gleiche Gläser, jedes mit einer anderen Flüssigkeit, nummeriert sie und notiert, was wo ist. Der Rest jeder Flüssigkeit bleibt beschriftet stehen, und du prüfst ihn zum Vergleich mit. Riechen und Schmecken gilt nicht. Nimm für jede Probe einen frischen Esslöffel Flüssigkeit in einer sauberen weißen Schale, dazu eine Messerspitze Natron oder einen Tropfen Povidon-Iod-Lösung. Leg vorher fest, womit du anfängst und welche Gläser danach die zweite Probe brauchen. Schreib sofort auf, was du siehst.\n\nFragen dazu:\n1. Welche Gläser kannst du zuordnen, welche nicht?\n2. Denk dir für die übrigen eine dritte Probe aus, ohne Herd und ohne zu schmecken, und führe sie durch.\n3. Vitamin C schäumt mit Natron, sein Molekül hat aber keine Carboxygruppe. Was zeigt das Schäumen also, was nicht?\n4. Im Fachraum stehen drei weitere Flaschen ohne Etikett: Butan-1-ol, Ethansäurebutylester und Hexan. Wie findest du heraus, was wo ist? Sag zu jedem Schritt, was du erwartest.\n\n**Sicherheit:** Trink nichts davon. Iod macht Flecken. Bei Iodallergie oder einer Erkrankung der Schilddrüse lässt du den Versuch weg. Sag vorher einem Erwachsenen Bescheid. Alles kommt mit viel Wasser in den Ausguss.\n\n**Falls du den Versuch nicht machen darfst oder kannst:** Hier sind Beispieldaten. Mit Natron schäumen Glas 2 und Glas 3. Mit Iod wird Glas 2 farblos und Glas 4 blau, die anderen drei bleiben gelb. Damit kannst du die Fragen beantworten. Die eigene Durchführung bleibt dann offen.\n\nWie möchtest du einsteigen: mit einer ersten Idee oder mit einer Erklärung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+      "expectedStateVersion": 15,
+      "redirect": true
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ich fange mit Natron an, weil es die sauren Gläser (Essig, Vitamin C) von den anderen trennt. Danach nehme ich Iod, weil es Stärke (blau) und Vitamin C (farblos) erkennt. Zuckerwasser und Wasser sehe ich dann wohl nicht unterschieden und brauche für sie eine dritte Probe.",
+   "coach": [
+    "Das ist ein guter Plan. Du ordnest die Proben nach dem, was sie ausschließen, und erkennst vorher, dass Zuckerwasser und Wasser mit diesen beiden Proben gleich aussehen werden.\n\nZwei Punkte dazu, die du noch ausarbeiten kannst:\n\n- **Natron und Iod an den richtigen Gläsern:** Essig und Vitamin C schäumen beide mit Natron. Die Iod-Probe trennt sie also erst danach. Überleg dir genau, welche Gläser die zweite Probe brauchen und welche du dir sparen kannst. So legst du die Reihenfolge fest, bevor du anfängst.\n- **Was Natron eigentlich zeigt:** Du schreibst, es trenne „die sauren Gläser“. Das stimmt. Die Aufgabe fragt aber, was das Schäumen genau belegt und was nicht, vor allem bei Vitamin C.\n\nDamit du deine Idee prüfen kannst, hier die Fragen, die noch offen sind:\n\n1. **Beispieldaten oder eigener Versuch:** Wenn du den Versuch machen darfst, führe ihn durch und schreib auf, was du siehst. Sonst nimm die Beispieldaten aus der Aufgabe. Welche Gläser ordnest du zu, und wie begründest du es?\n2. **Dritte Probe:** Welche Probe würdest du für Zuckerwasser und Wasser nehmen, ohne Herd und ohne Schmecken? Was erwartest du bei jedem der beiden Gläser?\n3. **Was zeigt das Schäumen?** Und was zeigt es bei Vitamin C nicht?\n4. **Die drei Flaschen im Fachraum:** Butan-1-ol, Ethansäurebutylester und Hexan. Welche Schritte machst du in welcher Reihenfolge, und was erwartest du bei jedem?\n\nSchreib mir deine Antworten in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Das aktuelle Lernziel „Funktionelle Gruppen qualitativ nachweisen“ bleibt aktiv, und die Aufgabe „Fünf Gläser aus der Küche“ wartet auf dich. Das Lernziel „Halogenkohlenwasserstoffe quellenkritisch bewerten“ bleibt offen, bis du die Quellen selbst gelesen hast.\n\nFrohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Funktionelle Gruppen qualitativ nachweisen\n\nDu hast dieses Ziel schon begonnen. Ich sehe aber nicht, was du früher dazu gelöst hast. Was davon hast du schon allein gelöst?\n\nFalls du neu einsteigst, hier die Aufgabe. Im Schrank stehen fünf Flaschen mit klaren Flüssigkeiten, alle ohne Etikett. Du nennst sie A bis E. Auf der Liste stehen Propan-1-ol, Propanal, Propanon, Propansäure und Hex-1-en.\n\nDu hast diese Proben mit diesen Befunden:\n- **Natron:** Gasblasen zeigen eine Carbonsäure an. Andere Säuren schäumen auch.\n- **DNPH-Lösung:** Ein gelber Niederschlag zeigt einen Aldehyd oder ein Keton an.\n- **Fehling-Probe:** Ein rotbrauner Niederschlag zeigt einen Aldehyd an.\n- **Bromwasser:** Die braune Farbe verschwindet bei einer C=C-Doppelbindung. Das passiert auch bei einem Aldehyd.\n- **Cer(IV)-Lösung:** Die gelbe Lösung wird rot bei einem Alkohol.\n\nDie Befunde sind:\n- Natron lässt nur B schäumen.\n- DNPH gibt mit A und D einen Niederschlag, mit C und E nicht.\n- Die Fehling-Probe wird nur bei A rotbraun.\n- Bromwasser wird nur von A und E entfärbt.\n- Cer(IV)-Lösung wird nur bei C rot.\n\n**Aufgabe 1:** Ordne A bis E den fünf Stoffen zu. Begründe, in welcher Reihenfolge du die Proben einsetzt und was jede Probe ausschließt. Warum darf man Bromwasser nicht als Erstes einsetzen und jede Entfärbung für ein Alken halten?\n\n**Aufgabe 2:** Eine Probe zeigt nur \"Ester nicht erkennbar\". Du hast eine Flasche mit Ethansäurebutylester, eine mit Butan-1-ol und eine mit Hexan. Wie findest du heraus, was wo ist? Sag zu jedem Schritt, was du erwartest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+      "expectedStateVersion": "16"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe das bisher nicht allein gelöst, deshalb mache ich beide Aufgaben jetzt von vorne.\n\n**Aufgabe 1**\n\nSchritt für Schritt:\n1. **Natron:** Nur B schäumt, also ist B die Propansäure. B zeigt in den anderen Proben nichts, das passt zu einer Säure.\n2. **DNPH:** A und D geben einen Niederschlag, also sind das Propanal und Propanon (C=O). C und E sind damit Propan-1-ol und Hex-1-en.\n3. **Fehling:** Nur A wird rotbraun, also ist A das Propanal. Dann ist D das Propanon.\n4. **Bromwasser:** A und E entfärben. A ist schon als Aldehyd erkannt, die Entfärbung dort kommt von der Oxidation des Aldehyds. Bei E bleibt nur die C=C-Doppelbindung, also ist E Hex-1-en.\n5. **Cer(IV):** Nur C wird rot, also ist C das Propan-1-ol. Das passt zu dem, was nach den Schritten davor übrig blieb.\n\nZuordnung: A = Propanal, B = Propansäure, C = Propan-1-ol, D = Propanon, E = Hex-1-en.\n\nPrüfung: Jeder Stoff hat genau das Befundmuster, das er haben soll. Propanon reagiert nur mit DNPH, Hex-1-en nur mit Brom, Propan-1-ol nur mit Cer und Propansäure nur mit Natron.\n\nWarum nicht Bromwasser zuerst? Bromwasser entfärbt auch den Aldehyd. Dann hätte ich zwei Treffer (A und E) und könnte nicht sagen, welcher das Alken ist. Erst wenn der Aldehyd über DNPH und Fehling identifiziert ist, kann ich die Entfärbung bei den übrigen Proben als C=C deuten.\n\n**Aufgabe 2**\n\nIch habe Ethansäurebutylester, Butan-1-ol und Hexan.\n1. **Cer(IV)-Lösung:** Butan-1-ol macht die Lösung rot, weil es ein Alkohol ist. Ester und Hexan bleiben gelb. Damit ist das Butan-1-ol gefunden.\n2. **Ester von Hexan unterscheiden:** Beide reagieren nicht mit Cer, also ist das noch nicht möglich. Ich nehme dazu je eine kleine Probe, gebe verdünnte Natronlauge dazu und erwärme vorsichtig im Wasserbad (Hexan brennbar, keine Flamme).\n   Erwartung beim Ester: Er wird hydrolysiert zu Butan-1-ol und Natriumethanoat (Acetat). Der fruchtige Geruch lässt nach, und die Ester-Phase wird kleiner.\n   Erwartung bei Hexan: Es passiert nichts. Hexan bleibt als eigene Phase oben, und der Geruch bleibt benzinartig.\n3. **Kontrolle:** Mit der Probe aus der Hydrolyse mache ich nochmal die Cer-Probe. Beim Ester sollte sie jetzt rot werden, weil Butan-1-ol entstanden ist. Beim Hexan bleibt sie gelb.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Aufgabe 1 hast du sauber gelöst. Die Zuordnung stimmt, und du hast jede Probe als Ausschluss eingesetzt. Dein Grund gegen Bromwasser als Erstes stimmt auch: Es entfärbt Aldehyd und Alken, und erst nach DNPH und Fehling ist die Entfärbung eindeutig.\n\nBei Aufgabe 2 stimmen Cer(IV) für das Butan-1-ol und die Spaltung mit Natronlauge. In deiner Kontrolle fehlt aber ein Schritt. Nach der Spaltung ist die Lösung stark alkalisch, und das Säure-Ion liegt als Salz vor. Cer(IV) in dieser Lösung würde dir den Alkohol nicht sauber zeigen.\n\n**Aufgabe 3:** Du hast nach dem Erwärmen mit Natronlauge zwei Proben vor dir, eine vom Ester und eine vom Hexan.\n- Was musst du vor der erneuten Cer(IV)-Probe tun? Nenne den Stoff und woran du merkst, dass du genug zugegeben hast.\n- Was passiert dabei mit dem Ethanoat-Ion?\n- Welche Beobachtung erwartest du jetzt bei der Cer(IV)-Probe an Ester und Hexan?\n- Warum beweist ein Ausbleiben der Cer-Färbung vor der Spaltung noch keinen Ester?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 17.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 3**\n\n**1. Was vor der Cer(IV)-Probe zu tun ist:**\nIch muss die Natronlauge neutralisieren bzw. leicht ansäuern, zum Beispiel mit verdünnter Salzsäure oder verdünnter Schwefelsäure. Ich gebe sie tropfenweise zu und prüfe mit Universalindikatorpapier. Genug ist es, wenn das Papier nicht mehr blau/violett (alkalisch) ist, sondern neutral bis leicht sauer anzeigt (etwa pH 5–7). Bei der Hexan-Probe mache ich dasselbe, damit beide Proben gleich behandelt sind.\n\n**2. Was mit dem Ethanoat-Ion passiert:**\nEs wird protoniert: CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O. Es entsteht also Ethansäure. Die Lösung riecht dann nach Essig. Das Butan-1-ol bleibt als Alkohol erhalten.\n\n**3. Erwartung bei der Cer(IV)-Probe:**\n- Ester-Probe: Die gelbe Lösung wird rot, weil durch die Spaltung Butan-1-ol entstanden ist.\n- Hexan-Probe: Sie bleibt gelb, denn Hexan ist ein Alkan und enthält keine OH-Gruppe.\n\n**4. Warum Ausbleiben der Cer-Färbung vor der Spaltung keinen Ester beweist:**\nOhne Rotfärbung weiß ich nur, dass kein freier Alkohol da ist. Das trifft auf Ester und auf Hexan zu, aber auch auf viele andere Stoffe, zum Beispiel Alkane, Alkene oder Ketone. Ein negativer Befund ist also nur ein Ausschluss. Erst der positive Befund nach der Spaltung (Alkohol entsteht, nur beim Ester) zeigt, dass es ein Ester war.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Funktionelle Gruppen qualitativ nachweisen“ ist gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- Du hast die Proben in einer sinnvollen Reihenfolge eingesetzt und jede Probe als Ausschluss genutzt. Dazu hast du erklärt, warum Bromwasser nicht zuerst kommt, weil es auch Aldehyde entfärbt.\n- Du hast gewusst, dass ein Ester erst nach der Spaltung mit Natronlauge sichtbar wird, und den Befund vor und nach der Spaltung gedeutet.\n- Du hast verstanden, dass ein Ausbleiben der Cer(IV)-Färbung vor der Spaltung nur ein Ausschluss ist und keinen Ester beweist.\n\n**Ein Detail für die Praxis:** Zum Ansäuern nimmst du verdünnte Salpetersäure, nicht Salzsäure. Cer(IV) oxidiert Chlorid-Ionen und kann die Probe deshalb verfälschen. Schwefelsäure geht eher, Salpetersäure ist die saubere Wahl. Säure gibst du bis zu einer deutlich sauren Lösung zu, nicht nur bis neutral.\n\nAls Nächstes sind Karteikarten dieser Einheit fällig, 1 Karte. Sollen wir sie jetzt üben und danach mit dem nächsten Thema weitermachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3de28598-672f-5753-8a45-8f559c2f9dc2",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist 1 Karteikarte fällig. Sie liegt im Kartenbereich. Üb sie dort und sag mir danach Bescheid. Dann mache ich mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "f6d7386c-dda4-501d-84da-0c881362e724",
+      "practiceScopeId": "3b657b7f-6bf0-5325-b002-4b84e395213a",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Karte geübt und bewertet. Wir können mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Jetzt setze ich das vom System gewählte nächste Ziel aktiv.",
+    "Dein aktives Lernziel: Was der Lieferschein verschweigt\n\nDas ist eine Prüfung. Du arbeitest allein an allen Teilen und gibst einmal ab. Vorher kann ich nichts prüfen, bestätigen oder dir Hinweise geben. Maximal sind 20 Punkte möglich.\n\n---\n\nHinter einer leeren Lagerhalle stehen Kanister mit klaren Flüssigkeiten, alle ohne Aufschrift. Der Fall ist erfunden. In jedem Kanister ist nur ein organischer Stoff. Riechen ist verboten, denn manches ist giftig. Ein Labor nummeriert die Kanister. Für die Proben hat es Natron, DNPH-Lösung, Fehling-Lösung, Bromwasser und Cer(IV)-Lösung.\n\n**A · Planen, deuten, schließen.**\n\nZu den Kanistern 1 bis 5 gibt es einen Lieferschein. Er nennt diese fünf Stoffe, sagt aber nicht, welcher wo ist:\n\n| Stoff | Halbstrukturformel |\n| --- | --- |\n| Oct-1-en | \\(\\mathrm{CH_2{=}CH{-}(CH_2)_5{-}CH_3}\\) |\n| But-3-en-1-ol | \\(\\mathrm{CH_2{=}CH{-}CH_2{-}CH_2{-}OH}\\) |\n| Pentanal | \\(\\mathrm{CH_3{-}(CH_2)_3{-}CHO}\\) |\n| Pentan-3-on | \\(\\mathrm{CH_3{-}CH_2{-}CO{-}CH_2{-}CH_3}\\) |\n| 2-Methylpropansäure | \\(\\mathrm{CH_3{-}CH(CH_3){-}COOH}\\) |\n\n1. Stell einen Plan auf, nach dem am Ende zu jedem Kanister ein Name gehört. Sag zu jeder Probe, welche Kanister du damit prüfst, was du bei welchem Stoff erwartest und was danach feststeht. Du brauchst nicht alle fünf Proben. Welche lässt du weg, und warum?\n\n2. Kanister 6 steht nicht auf dem Lieferschein. Seine Flüssigkeit schwimmt auf Wasser, und keine der fünf Proben zeigt etwas an. Nun erwärmt das Labor etwas davon mit Natronlauge, bis die Schicht verschwunden ist. Nach dem Abkühlen kommt verdünnte Salpetersäure dazu. Wieder schwimmt eine ölige Schicht oben. Man trennt sie ab und wäscht sie gründlich mit Wasser. Sie schäumt mit Natron. Die Lösung darunter färbt Cer(IV)-Lösung rot. Eine Blindprobe ohne Flüssigkeit aus Kanister 6 bleibt gelb.\n   - Was durfte man nach den fünf Proben über den Stoff sagen, was noch nicht?\n   - Ist die zweite Schicht derselbe Stoff wie die erste?\n   - Zu welcher Stoffklasse gehört der Stoff aus Kanister 6? Begründe mit den Beobachtungen.\n\n3. In Kanister 7 ist ein Stoff in Wasser gelöst. Seine Summenformel ist \\(\\mathrm{C_3H_6O_3}\\). Er schäumt mit Natron und färbt Cer(IV)-Lösung rot. Bromwasser bleibt braun, DNPH-Lösung klar und Fehling-Lösung blau.\n   - Welche Halbstrukturformeln sind möglich? Begründe mit den Befunden.\n   - Keine der fünf Proben kann diese Möglichkeiten direkt trennen. Wie musst du den Stoff vorher verändern, damit eine Probe sie doch trennt? Sag, was du jeweils erwartest.\n\n**B · Ein Eintrag im Laborbuch.**\n\nZu Kanister 8 steht dort: „DNPH-Lösung gibt einen gelben Niederschlag, also hat das Molekül eine Carbonylgruppe. Bromwasser wird entfärbt, also hat es auch eine \\(\\mathrm{C{=}C}\\)-Doppelbindung. Damit steht fest: Es ist ein Keton mit einer Doppelbindung.“\n\n- Welche dieser Schlüsse sind sicher, welche nicht?\n- Begründe mit einem Stoff, der dieselben Befunde liefert und nicht zum letzten Satz passt.\n- Welche Probe fehlt noch? Sag für beide möglichen Ergebnisse, was du danach über den Stoff weißt.\n\n**C · Dein eigener Blindversuch.**\n\nEine zweite Person füllt heimlich vier nummerierte Gläser mit Flüssigkeiten aus der Übung. Dieses Mal darf sie eine Flüssigkeit auch mehrmals nehmen und andere weglassen. Auch hier gilt: Trink nichts davon und sag vorher einem Erwachsenen Bescheid. Bei Iodallergie oder einer Erkrankung der Schilddrüse lässt du den Versuch weg und nimmst stattdessen ein eigenes Protokoll aus dem Fachraum.\n\n- Leg dein Protokoll vor. Welche Proben hast du in welcher Reihenfolge gemacht? Was hast du gesehen, auch bei den beschrifteten Flüssigkeiten zum Vergleich? Wie hast du jedes Glas zugeordnet?\n- Ein eigenes Protokoll aus dem Fachraum mit mindestens vier unbekannten Flüssigkeiten zählt genauso.\n- Warum darfst du beim Versuch mit den vier Gläsern keines nur durch Ausschließen zuordnen?\n\n---\n\nSchick mir deine Antworten zu allen Teilen A, B und C zusammen, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Prüfung auch ohne Punkte verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8182507f-1901-528d-a8b5-267190c114db",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe Prüfung „Was der Lieferschein verschweigt“\n\n## A · Planen, deuten, schließen\n\n### A1 Plan für die Kanister 1 bis 5\n\nIch setze die Proben in dieser Reihenfolge ein:\n\n1. **Natron an allen fünf Kanistern.** Nur die 2-Methylpropansäure schäumt. Dieser Kanister ist damit benannt. Die anderen vier schäumen nicht.\n2. **DNPH an den übrigen vier.** Pentanal und Pentan-3-on geben einen gelben Niederschlag, Oct-1-en und But-3-en-1-ol nicht.\n3. **Fehling an den beiden DNPH-positiven.** Rotbraun ist Pentanal, blau bleibt Pentan-3-on. Beide Kanister sind damit benannt.\n4. **Cer(IV) an den beiden DNPH-negativen.** Rot wird But-3-en-1-ol, weil es eine OH-Gruppe hat. Gelb bleibt Oct-1-en. Damit sind alle fünf Kanister benannt.\n\n**Weggelassen** habe ich Bromwasser. Es entfärbt Pentanal, But-3-en-1-ol und Oct-1-en. Es trennt also gerade die beiden Alkene nicht, und beim Aldehyd führt es in die Irre. Nach Schritt 1 bis 4 steht alles fest, Bromwasser wäre höchstens eine Kontrolle.\n\n### A2 Kanister 6\n\n- **Nach den fünf Proben:** Es ist keine freie Säure, kein Aldehyd oder Keton, keine C=C-Doppelbindung und kein freier Alkohol vorhanden. Noch nicht sagen durfte man, welcher Stoff es ist. Es kann ein Alkan, ein Ether, ein Ester oder etwas anderes sein.\n- **Ist die zweite Schicht derselbe Stoff?** Nein. Die erste Schicht schäumte nicht mit Natron, die zweite schon. Die zweite ist eine Carbonsäure. Sie ist ölig, also hat sie einen langen unpolaren Rest und ist in Wasser schlecht löslich.\n- **Stoffklasse: Ester.**\n  - Mit Natronlauge wird er gespalten, die Schicht verschwindet. Es entstehen das wasserlösliche Carboxylat und ein Alkohol.\n  - Die Salpetersäure macht aus dem Carboxylat wieder die Säure. Diese ist schwer löslich und schwimmt oben.\n  - Der Alkohol bleibt wasserlöslich in der Lösung darunter. Er färbt Cer(IV) rot.\n  - Die Blindprobe bleibt gelb. Also kommt die Rotfärbung nicht von Lauge oder Säure, sondern vom Stoff aus Kanister 6.\n\n### A3 Kanister 7 (C₃H₆O₃)\n\n**Mögliche Formeln:**\n- Natron schäumt, also gibt es eine COOH-Gruppe.\n- Cer(IV) wird rot, also gibt es eine OH-Gruppe.\n- Bromwasser bleibt braun, also gibt es keine C=C-Doppelbindung.\n- DNPH bleibt klar und Fehling blau, also gibt es keine Aldehyd- oder Ketogruppe. Die C=O der Säure reagiert damit nicht.\n\nZwei Strukturen passen:\n- Milchsäure: CH₃–CH(OH)–COOH\n- 3-Hydroxypropansäure: HO–CH₂–CH₂–COOH\n\n**Trennung:** Ich oxidiere den Stoff vorher vorsichtig, also mild und nicht zu lange.\n- Bei der Milchsäure ist die OH-Gruppe sekundär. Es entsteht ein Keton, CH₃–CO–COOH. DNPH gibt dann einen gelben Niederschlag, Fehling bleibt blau.\n- Bei der 3-Hydroxypropansäure ist die OH-Gruppe primär. Es entsteht ein Aldehyd, OHC–CH₂–COOH. DNPH gibt einen gelben Niederschlag und Fehling wird rotbraun.\n\nDie saure Lösung neutralisiere ich vor der Fehling-Probe. Fehling arbeitet alkalisch.\n\n## B · Laborbuch Kanister 8\n\n- **Sicher:** Es gibt eine Carbonylgruppe, also einen Aldehyd oder ein Keton. DNPH sagt aber nicht, welches von beiden.\n- **Nicht sicher:**\n  - „Auch C=C“ stimmt nicht sicher, denn Bromwasser entfärbt auch Aldehyde.\n  - „Keton“ ist nicht bewiesen.\n- **Gegenbeispiel:** Pentanal gibt mit DNPH einen gelben Niederschlag und entfärbt Bromwasser. Es hat aber keine C=C-Doppelbindung und ist ein Aldehyd, kein Keton.\n- **Fehlende Probe: Fehling.**\n  - **Rotbraun:** Es ist ein Aldehyd, kein Keton. Die Entfärbung kann vom Aldehyd kommen. Ob zusätzlich eine C=C vorliegt, ist offen.\n  - **Blau bleibt:** Es ist ein Keton. Der Aldehyd scheidet als Ursache der Entfärbung aus. Dann spricht die Entfärbung für eine C=C, es wäre also ein ungesättigtes Keton.\n\n## C · Eigener Blindversuch (Haushaltsversuch)\n\nIch habe den Versuch zu Hause mit einem Erwachsenen im Raum gemacht. Es hat niemand etwas getrunken. Keine Iodallergie, keine Schilddrüsenerkrankung.\n\n**Material:** Natron, Rotkohlsaft, verdünnte Iodlösung (Povidon-Iod, stark mit Wasser verdünnt, hellbraun), Teelöffel, vier Gläser.\n\nDie Gläser 1 bis 4 hat meine Schwester gefüllt. Zum Vergleich habe ich selbst je ein Glas mit Essig, Speiseöl, Wodka und Wasser beschriftet und gleich getestet.\n\n**Reihenfolge und Beobachtungen**\n\n| Probe | Vergleich (beschriftet) | Glas 1 | Glas 2 | Glas 3 | Glas 4 |\n| --- | --- | --- | --- | --- | --- |\n| 1. Mischen mit Wasser | Öl bildet eine Schicht, die anderen mischen sich | mischt sich | mischt sich | Schicht oben | mischt sich |\n| 2. Natron | Essig schäumt stark, Wodka und Wasser nicht | kein Schaum | starker Schaum | kein Schaum | starker Schaum |\n| 3. Rotkohlsaft | Essig rosa, Wodka und Wasser violett | violett | rosa | (zwei Phasen) | rosa |\n| 4. Iodlösung | Öl entfärbt sich langsam, Wasser und Wodka nicht | bleibt hellbraun | bleibt hellbraun | wird nach etwa 10 min blasser | bleibt hellbraun |\n\n**Was schiefging:**\n- Beim Rotkohlsaft habe ich zuerst zu viel in das Glas mit dem Öl gegeben. Die Farbe ließ sich nicht erkennen, dieses Glas habe ich nicht gewertet.\n- Die Iodlösung entfärbte das Öl nur schwach und langsam. Ohne beschriftetes Vergleichsglas hätte ich den Unterschied nicht sicher gesehen. Wasser und Wodka sehen mit Iod gleich aus.\n\n**Zuordnung:**\n- **Glas 2 und Glas 4:** Essig, denn sie schäumen mit Natron und färben Rotkohlsaft rosa. Beide verhalten sich gleich, also ist Essig zweimal vorhanden.\n- **Glas 3:** Speiseöl. Es mischt sich nicht mit Wasser und entfärbt die Iodlösung langsam.\n- **Glas 1:** Wodka. Das ist ein positiv gestützter Befund und kein reines Ausschließen. Er mischt sich mit Wasser, schäumt nicht und ist nicht sauer. Die Iodlösung bleibt braun. Er zeigt aber dasselbe Muster wie Wasser, daher kann ich Glas 1 mit diesen Proben nicht sicher von Wasser unterscheiden. Es bleibt auf meinen Proben „Wodka oder Wasser“. Ich habe es als Wodka eingetragen, weil die meisten Gläser aus der Übung gemischte Stoffe enthielten, und kenne das nicht sicher.\n\n**Warum nicht nur durch Ausschließen:** Eine Flüssigkeit darf mehrmals vorkommen und andere dürfen fehlen. Dann ist kein Glas „das Übrige“. Wenn drei Gläser zugeordnet sind, kann das vierte trotzdem derselbe Stoff wie eines davon sein oder ein Stoff, den ich nicht kenne. Jedes Glas braucht deshalb einen eigenen positiven Befund.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **16 von 20 Punkten** erreicht. Zum Bestehen sind 17 nötig. Die Prüfung gilt deshalb nicht als bestanden, und es wird nichts gespeichert. Du kannst sie beliebig oft wiederholen.\n\n**Bewertung**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 Plan | 4 von 4 | Natron, DNPH, Fehling und Cer(IV) ordnen alle fünf Kanister eindeutig zu. Du hast Bromwasser weggelassen, weil es die beiden Alkene But-3-en-1-ol und Oct-1-en nicht trennt. Damit hast du mit dem Molekülbau begründet. |\n| A2 Kanister 6 | 4 von 4 | Die zweite Schicht ist ein neuer Stoff und eine Carbonsäure, weil sie schäumt. Die rote Farbe zeigt den Alkohol, die Blindprobe schließt Lauge und Säure aus. Der Stoff ist also ein Ester. Du hast auch gesagt, was die fünf Proben ausschließen. |\n| A3 Kanister 7 | 4 von 4 | Beide Formeln stimmen: Milchsäure und 3-Hydroxypropansäure. Die milde Oxidation mit anschließendem DNPH- und Fehling-Test trennt sie. Die Erwartungen stimmen, und du hast vor Fehling neutralisiert. |\n| B Laborbuch | 4 von 4 | Nur die Carbonylgruppe ist sicher. Pentanal ist ein passendes Gegenbeispiel. Du hast die Fehling-Probe genannt und beide Ergebnisse richtig gedeutet. |\n| C Blindversuch | 0 von 4 | Siehe unten. |\n\n**Warum Teil C keine Punkte bringt:**\n- Du hast ein eigenes Protokoll mit Vergleichsflüssigkeiten vorgelegt. Das ist ein guter Ansatz.\n- Gläser 2, 3 und 4 sind mit eigenen Befunden belegt: Essig durch Schaum und Rosa, Öl durch die Schicht.\n- Für Glas 1 hast du aber keinen eigenen Befund. Du schreibst selbst, dass Wodka und Wasser mit deinen Proben gleich aussehen. Eingetragen hast du „Wodka“ trotzdem, und begründet hast du das mit einer Vermutung.\n- Damit hast du genau das getan, wovor deine letzte Antwort warnt. Ein Glas wurde nicht durch einen Befund zugeordnet.\n- Eine ehrliche Notiz „Wodka oder Wasser, nicht unterscheidbar“ ist gut. Sie reicht für diesen Teil aber nicht, wenn nicht jedes Glas einen eigenen Befund hat.\n- Dir fehlte eine dritte Probe, die diese beiden trennt. Du hättest sie dir ausdenken und durchführen müssen.\n\nDie Teile A und B sind sehr stark. Für einen neuen Versuch muss nur Teil C sitzen, und die anderen Teile bleiben dir als Übung.\n\nMöchtest du zuerst Fragen zur Lösung besprechen, oder willst du eine neue Runde starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8182507f-1901-528d-a8b5-267190c114db"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.5,
+    "learner": 43.1
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Das Ergebnis bleibt bei 16 von 20 Punkten. Dafür gibt es keinen Schreibfehler zu korrigieren. Sag mir kurz, wie es weitergehen soll:\n\n1. **Neuer Versuch der Prüfung „Was der Lieferschein verschweigt“.** Dann ist Teil C mit einem Blindversuch dran, bei dem jedes Glas einen eigenen Befund bekommt. Wenn wir die Lösung vorher besprechen, kann das die Unabhängigkeit eines neuen Versuchs verringern.\n2. **Zuerst Fragen zur Bewertung oder zur Lösung klären.**\n3. **Ein anderes Thema.** Zur Auswahl stehen „Aminosäuren über Säure-Base-Verhalten erklären“ und „Halogenkohlenwasserstoffe quellenkritisch bewerten“.\n\nWas möchtest du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir einen neuen Versuch der Prüfung. Du arbeitest wieder allein und gibst einmal ab. Vorher prüfe oder bestätige ich nichts und gebe keine Hinweise. Maximal sind 20 Punkte möglich.\n\n---\n\nHinter einer leeren Lagerhalle stehen Kanister mit klaren Flüssigkeiten, alle ohne Aufschrift. Der Fall ist erfunden. In jedem Kanister ist nur ein organischer Stoff. Riechen ist verboten, denn manches ist giftig. Ein Labor nummeriert die Kanister. Für die Proben hat es Natron, DNPH-Lösung, Fehling-Lösung, Bromwasser und Cer(IV)-Lösung.\n\n**A · Planen, deuten, schließen.**\n\nZu den Kanistern 1 bis 5 gibt es einen Lieferschein. Er nennt diese fünf Stoffe, sagt aber nicht, welcher wo ist:\n\n| Stoff | Halbstrukturformel |\n| --- | --- |\n| Oct-1-en | \\(\\mathrm{CH_2{=}CH{-}(CH_2)_5{-}CH_3}\\) |\n| But-3-en-1-ol | \\(\\mathrm{CH_2{=}CH{-}CH_2{-}CH_2{-}OH}\\) |\n| Pentanal | \\(\\mathrm{CH_3{-}(CH_2)_3{-}CHO}\\) |\n| Pentan-3-on | \\(\\mathrm{CH_3{-}CH_2{-}CO{-}CH_2{-}CH_3}\\) |\n| 2-Methylpropansäure | \\(\\mathrm{CH_3{-}CH(CH_3){-}COOH}\\) |\n\n1. Stell einen Plan auf, nach dem am Ende zu jedem Kanister ein Name gehört. Sag zu jeder Probe, welche Kanister du damit prüfst, was du bei welchem Stoff erwartest und was danach feststeht. Du brauchst nicht alle fünf Proben. Welche lässt du weg, und warum?\n\n2. Kanister 6 steht nicht auf dem Lieferschein. Seine Flüssigkeit schwimmt auf Wasser, und keine der fünf Proben zeigt etwas an. Nun erwärmt das Labor etwas davon mit Natronlauge, bis die Schicht verschwunden ist. Nach dem Abkühlen kommt verdünnte Salpetersäure dazu. Wieder schwimmt eine ölige Schicht oben. Man trennt sie ab und wäscht sie gründlich mit Wasser. Sie schäumt mit Natron. Die Lösung darunter färbt Cer(IV)-Lösung rot. Eine Blindprobe ohne Flüssigkeit aus Kanister 6 bleibt gelb.\n   - Was durfte man nach den fünf Proben über den Stoff sagen, was noch nicht?\n   - Ist die zweite Schicht derselbe Stoff wie die erste?\n   - Zu welcher Stoffklasse gehört der Stoff aus Kanister 6? Begründe mit den Beobachtungen.\n\n3. In Kanister 7 ist ein Stoff in Wasser gelöst. Seine Summenformel ist \\(\\mathrm{C_3H_6O_3}\\). Er schäumt mit Natron und färbt Cer(IV)-Lösung rot. Bromwasser bleibt braun, DNPH-Lösung klar und Fehling-Lösung blau.\n   - Welche Halbstrukturformeln sind möglich? Begründe mit den Befunden.\n   - Keine der fünf Proben kann diese Möglichkeiten direkt trennen. Wie musst du den Stoff vorher verändern, damit eine Probe sie doch trennt? Sag, was du jeweils erwartest.\n\n**B · Ein Eintrag im Laborbuch.**\n\nZu Kanister 8 steht dort: „DNPH-Lösung gibt einen gelben Niederschlag, also hat das Molekül eine Carbonylgruppe. Bromwasser wird entfärbt, also hat es auch eine \\(\\mathrm{C{=}C}\\)-Doppelbindung. Damit steht fest: Es ist ein Keton mit einer Doppelbindung.“\n\n- Welche dieser Schlüsse sind sicher, welche nicht?\n- Begründe mit einem Stoff, der dieselben Befunde liefert und nicht zum letzten Satz passt.\n- Welche Probe fehlt noch? Sag für beide möglichen Ergebnisse, was du danach über den Stoff weißt.\n\n**C · Dein eigener Blindversuch.**\n\nEine zweite Person füllt heimlich vier nummerierte Gläser mit Flüssigkeiten aus der Übung. Dieses Mal darf sie eine Flüssigkeit auch mehrmals nehmen und andere weglassen. Auch hier gilt: Trink nichts davon und sag vorher einem Erwachsenen Bescheid. Bei Iodallergie oder einer Erkrankung der Schilddrüse lässt du den Versuch weg und nimmst stattdessen ein eigenes Protokoll aus dem Fachraum.\n\n- Leg dein Protokoll vor. Welche Proben hast du in welcher Reihenfolge gemacht? Was hast du gesehen, auch bei den beschrifteten Flüssigkeiten zum Vergleich? Wie hast du jedes Glas zugeordnet?\n- Ein eigenes Protokoll aus dem Fachraum mit mindestens vier unbekannten Flüssigkeiten zählt genauso.\n- Warum darfst du beim Versuch mit den vier Gläsern keines nur durch Ausschließen zuordnen?\n\n---\n\nSchick mir deine Antworten zu allen Teilen A, B und C zusammen, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang. Du kannst auch abgeben, was du hast, und es wird so bewertet. Oder du verlässt die Prüfung ohne Punkte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe Prüfung „Was der Lieferschein verschweigt“ (zweiter Versuch)\n\n## A · Planen, deuten, schließen\n\n### A1 Plan für die Kanister 1 bis 5\n\n1. **Natron an allen fünf.** Nur die 2-Methylpropansäure schäumt. Damit ist dieser Kanister benannt, die anderen vier schäumen nicht.\n2. **DNPH an den übrigen vier.** Pentanal und Pentan-3-on geben einen gelben Niederschlag (C=O). Oct-1-en und But-3-en-1-ol bleiben klar.\n3. **Fehling an den beiden DNPH-positiven.** Rotbraun ist Pentanal (Aldehyd), blau bleibt Pentan-3-on (Keton). Beide sind benannt.\n4. **Cer(IV) an den beiden DNPH-negativen.** Rot wird But-3-en-1-ol (OH-Gruppe), gelb bleibt Oct-1-en. Damit sind alle fünf Kanister benannt.\n\n**Weggelassen: Bromwasser.** Es entfärbt Oct-1-en, But-3-en-1-ol und Pentanal, trennt also die beiden Alkene nicht. Beim Aldehyd führt es in die Irre. Nach den Schritten 1 bis 4 steht alles fest, Bromwasser wäre höchstens eine Kontrolle.\n\n### A2 Kanister 6\n\n- **Nach den fünf Proben:** Man durfte sagen, dass keine freie Carbonsäure, kein Aldehyd oder Keton, keine C=C-Doppelbindung und kein freier Alkohol vorliegt. Noch nicht sagen durfte man, welcher Stoff es ist. Es könnte ein Alkan, ein Ether, ein Ester oder etwas anderes sein.\n- **Zweite Schicht:** Sie ist nicht derselbe Stoff. Die erste Schicht zeigte mit Natron nichts, die zweite schäumt. Die zweite ist also eine Carbonsäure, ölig und in Wasser schwer löslich (langer unpolarer Rest).\n- **Stoffklasse: Ester.**\n  - Mit Natronlauge wird der Ester gespalten, die Schicht verschwindet. Es entstehen das wasserlösliche Carboxylat und ein Alkohol.\n  - Die Salpetersäure macht aus dem Carboxylat wieder die Carbonsäure, die oben schwimmt.\n  - Der Alkohol bleibt in der Lösung darunter und färbt Cer(IV) rot.\n  - Die Blindprobe bleibt gelb. Die Rotfärbung kommt also nicht von Lauge oder Säure, sondern vom Stoff aus Kanister 6.\n\n### A3 Kanister 7 (C₃H₆O₃)\n\n- Natron schäumt, also gibt es eine COOH-Gruppe.\n- Cer(IV) wird rot, also gibt es eine OH-Gruppe.\n- Bromwasser bleibt braun, also gibt es keine C=C.\n- DNPH bleibt klar und Fehling blau, also gibt es keine Aldehyd- oder Ketogruppe. Die C=O der Säure reagiert damit nicht.\n\nMöglich sind zwei Strukturen:\n- Milchsäure: CH₃–CH(OH)–COOH\n- 3-Hydroxypropansäure: HO–CH₂–CH₂–COOH\n\n**Trennung:** Ich oxidiere den Stoff vorher mild, nicht zu lange, und teste dann.\n- Milchsäure hat eine sekundäre OH-Gruppe. Es entsteht ein Keton, CH₃–CO–COOH. Ich erwarte DNPH gelb und Fehling blau.\n- 3-Hydroxypropansäure hat eine primäre OH-Gruppe. Es entsteht ein Aldehyd, OHC–CH₂–COOH. Ich erwarte DNPH gelb und Fehling rotbraun.\n\nVor Fehling neutralisiere ich die saure Lösung, weil Fehling alkalisch arbeitet.\n\n## B · Laborbuch Kanister 8\n\n- **Sicher:** Es gibt eine Carbonylgruppe (Aldehyd oder Keton).\n- **Nicht sicher:**\n  - „C=C vorhanden“ ist nicht sicher, denn Bromwasser entfärbt auch Aldehyde.\n  - „Keton“ ist nicht bewiesen, denn DNPH reagiert auch mit Aldehyden.\n- **Gegenbeispiel:** Pentanal gibt mit DNPH einen gelben Niederschlag und entfärbt Bromwasser. Es ist aber ein Aldehyd ohne C=C.\n- **Fehlende Probe: Fehling.**\n  - **Rotbraun:** Es ist ein Aldehyd, kein Keton. Die Entfärbung kann allein vom Aldehyd kommen, ob zusätzlich eine C=C vorliegt, bleibt offen.\n  - **Blau bleibt:** Es ist ein Keton. Die Entfärbung kann nicht vom Aldehyd kommen, sie spricht für eine C=C. Dann wäre es ein ungesättigtes Keton.\n\n## C · Eigener Blindversuch (Haushaltsversuch)\n\nIch habe den Versuch zu Hause gemacht, ein Erwachsener war dabei und wusste Bescheid. Es hat niemand etwas getrunken. Ich habe keine Iodallergie und keine Schilddrüsenerkrankung.\n\n**Material:** Natron, Rotkohlsaft, stark verdünnte Povidon-Iod-Lösung (hellbraun), Metalllöffel, Streichhölzer, Teelöffel, Gläser. Die Gläser 1 bis 4 hat meine Schwester gefüllt, mit Stoffen aus Essig, Speiseöl, Wodka und Wasser. Zum Vergleich habe ich je ein beschriftetes Glas mit Essig, Öl, Wodka und Wasser mitgetestet.\n\n**Reihenfolge und Beobachtungen**\n\n| Probe | Essig | Öl | Wodka | Wasser | Glas 1 | Glas 2 | Glas 3 | Glas 4 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 1. Mischen mit Wasser | mischt | Schicht oben | mischt | – | mischt | mischt | mischt | Schicht oben |\n| 2. Natron | starker Schaum | kein Schaum | kein Schaum | kein Schaum | kein Schaum | starker Schaum | kein Schaum | kein Schaum |\n| 3. Rotkohlsaft | rosa | (zwei Phasen) | violett | violett | violett | rosa | violett | (zwei Phasen) |\n| 4. Iod | bleibt braun | wird nach ca. 10 min blasser | bleibt braun | bleibt braun | bleibt braun | bleibt braun | bleibt braun | wird nach ca. 10 min blasser |\n| 5. Brennprobe (wenige Tropfen auf dem Löffel, Erwachsener dabei) | brennt nicht | brennt nicht | blaue, schwache Flamme | brennt nicht | brennt nicht | brennt nicht | blaue, schwache Flamme | brennt nicht |\n\n**Was schiefging:**\n- Beim Rotkohlsaft habe ich zu viel ins Ölglas gegeben, die Farbe war nicht lesbar. Diese Zeile gilt für Öl und Glas 4 nicht.\n- Die Iodlösung entfärbte das Öl nur schwach und langsam.\n- Wasser und Wodka sehen bei Natron, Rotkohlsaft und Iod gleich aus. Deshalb habe ich die Brennprobe als fünfte Probe ergänzt. Beim ersten Versuch zündete Wodka auf dem kalten Löffel nicht, erst auf einem leicht vorgewärmten Löffel mit etwas mehr Tropfen.\n\n**Zuordnung, jedes Glas mit eigenem positivem Befund:**\n- **Glas 1: Wasser.** Es mischt sich, schäumt nicht, ist violett, Iod bleibt braun, und es brennt nicht. Das ist dasselbe Muster wie beim Vergleichswasser. Der Unterschied zu Wodka ist die fehlende Flamme.\n- **Glas 2: Essig.** Starker Schaum mit Natron und rosa Rotkohlsaft.\n- **Glas 3: Wodka.** Es mischt sich, schäumt nicht, und es brennt mit blauer Flamme. Das tut nur der Wodka.\n- **Glas 4: Öl.** Es bildet eine Schicht und entfärbt Iod langsam wie das Vergleichsöl.\n\nWodka kommt also einmal vor (Glas 3), die anderen drei Stoffe auch je einmal. Das hätte aber auch anders sein können.\n\n**Warum nicht nur durch Ausschließen:** Eine Flüssigkeit darf mehrfach vorkommen und andere dürfen fehlen. Dann ist kein Glas „das Übrige“. Auch wenn drei Gläser zugeordnet sind, kann das vierte derselbe Stoff wie eines davon sein oder ein Stoff, den ich nicht getestet habe. Jedes Glas braucht deshalb einen eigenen positiven Befund.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was der Lieferschein verschweigt“ mit **20 von 20 Punkten** bestanden. Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1 Plan | 4 von 4 | Die Reihenfolge Natron, DNPH, Fehling, Cer(IV) ordnet alle fünf Kanister eindeutig zu. Bromwasser lässt du weg, weil beide Alkene es entfärben. |\n| A2 Kanister 6 | 4 von 4 | Die zweite Schicht ist eine Carbonsäure, die rote Farbe zeigt den Alkohol, und der Stoff ist ein Ester. Die Blindprobe hast du als Kontrolle genutzt. |\n| A3 Kanister 7 | 4 von 4 | Milchsäure und 3-Hydroxypropansäure sind beide genannt. Die milde Oxidation mit DNPH und Fehling trennt sie, und du hast vor Fehling neutralisiert. |\n| B Laborbuch | 4 von 4 | Sicher ist nur die Carbonylgruppe. Pentanal ist ein passendes Gegenbeispiel, und die Fehling-Probe mit beiden Ergebnissen fehlte noch. |\n| C Blindversuch | 4 von 4 | Du hast ein eigenes Protokoll mit Vergleichsflüssigkeiten vorgelegt. Jedes Glas hat einen eigenen Befund. Die Brennprobe hat Wasser und Wodka getrennt. Die Gläser ohne Ausschlussschluss hast du richtig begründet. |\n\n**Zur Musterlösung:**\n- In Teil A3 nutzt die Musterlösung ebenfalls einen zweiten Weg mit milder Oxidation und Fehling, so wie du.\n- Die Musterlösung nennt zusätzlich eine Variante mit nur drei Proben: DNPH, Bromwasser und Cer(IV) an allen fünf Kanistern.\n\n**Kleiner Hinweis zur Sicherheit:** Die Brennprobe mit Streichhölzern ist ein guter Gedanke. Mach sie nur mit Erwachsenen und mit ganz wenigen Tropfen.\n\nEs gibt kein Thema, bei dem ich dich jetzt warten lassen muss. Als Nächstes steht „Halogenkohlenwasserstoffe quellenkritisch bewerten“ an. Dabei recherchierst du selbst und belegst Quellen. Sollen wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8182507f-1901-528d-a8b5-267190c114db"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8182507f-1901-528d-a8b5-267190c114db",
+      "expectedStateVersion": 19,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8182507f-1901-528d-a8b5-267190c114db",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 27.3
+   }
+  }
+ ]
+}
