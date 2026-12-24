@@ -6957,6 +6957,17 @@ const movedToAdvancedBlocks = ['158e1c19-7ccb-4c8c-931c-b685951ab161']
 for (const goalId of movedToAdvancedBlocks) {
   assert.equal(physicsCourse.blocks.find(({ goalIds }) => goalIds.includes(goalId))?.level, 'L', goalId)
 }
+// "Erklären, warum Verschränkung allein keine Nachricht überträgt" is an LK goal of one Land.
+// Its block is now an extension, which the national GK does not show, so the stage
+// authority of that Land no longer has to exclude it there.
+const movedToExtensions = [MV_ENTANGLEMENT_ATLAS_GOAL_ID]
+const extensionExclusions = movedToExtensions.reduce((count, goalId) => {
+  assert.equal(physicsCourse.blocks.find(({ goalIds }) => goalIds.includes(goalId))?.level, 'X', goalId)
+  const lands = physicsApplicabilityReport.goals.find(row => row.goalId === goalId)!.compiledApplicability.jurisdiction
+  assert(lands?.length, goalId)
+  return count + activeDurationPolicy.decisions.filter(row => row.jurisdiction && lands.includes(row.jurisdiction)).length
+}, 0)
+assert.equal(extensionExclusions, 1)
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
@@ -6966,13 +6977,14 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interferen
   const selected = 'nationalSelectedGoalOccurrencesExcludedByJurisdictionStageAuthority'
   const imported = 'nationalStageTargetGoalOccurrencesMaterializedFromFullExposure'
   const preparations = 'nationalPrerequisiteOnlyGoalOccurrencesImportedByJurisdictionStageAuthority'
-  // The MV control loses three exposures. The former quantum tag cannot
+  // The MV control loses three exposures, among them the one its extension takes from the GK.
+  // The former quantum tag cannot
   // add 16 GK exposures back to the explicit, independently authored schedule.
   const tagControl = control === 'interference' || control === 'both'
   const extraExclusions = control === 'noMv' ? 3 : control === 'both' ? 16 : 0
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
     [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions
-      - lowerAuthorities.length * movedToAdvancedBlocks.length,
+      - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions),
     [selected]: metrics[selected] + 945,
     [imported]: metrics[imported] + 53,
     [preparations]: metrics[preparations] + 26,
