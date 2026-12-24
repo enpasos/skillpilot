@@ -2050,7 +2050,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 self.assertTrue(view_sections(published)[identifier]["label"].endswith(": " + former))
                 self.assertEqual(CIRCUITS.author(published), live)
                 other = copy.deepcopy(live)
-                next(row for key, row in view_sections(other).items() if key[-36:] not in CIRCUITS.titles)["label"] += " (neu)"
+                view_sections(other)["physics-root"]["label"] += " (neu)"
                 with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + live["viewId"]):
                     CIRCUITS.source(other)
 
