@@ -2414,10 +2414,8 @@ public class LearnerControllerIntegrationTest {
     private static final Map<String, Set<String>> CHEMISTRY_SEK_I_PREPARATIONS = Map.of(
             "DE-BB", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "79db6d68-b402-5563-a348-f2784fed8867"),
             "DE-BE", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "79db6d68-b402-5563-a348-f2784fed8867"),
-            "DE-HB", Set.of("17fe22c4-1248-5f37-9d0c-52ee4571d09f", "7964cb36-e9b1-5176-9426-a82041a5b72f",
-                    "965ca297-5dbf-5e58-b5f0-6559a4433646"),
-            "DE-NI", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "8576b82b-811a-5e13-b5dc-ec5d42030565",
-                    "965ca297-5dbf-5e58-b5f0-6559a4433646"),
+            "DE-HB", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "965ca297-5dbf-5e58-b5f0-6559a4433646"),
+            "DE-NI", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "965ca297-5dbf-5e58-b5f0-6559a4433646"),
             "DE-SL", Set.of("79db6d68-b402-5563-a348-f2784fed8867"),
             "DE-SN", Set.of("79db6d68-b402-5563-a348-f2784fed8867"),
             "DE-ST", Set.of("5a709938-e0f5-42b7-94f0-cfded08963a2"),
@@ -2448,12 +2446,15 @@ public class LearnerControllerIntegrationTest {
             additions.add(CourseTaskScopeTestData.DATA_TASK);
         }
         // The curricula name neither lattice energy (BW, HB) nor a metal model (NI) in the lower stage; a wrong
-        // prerequisite of the salt classes brought them in. No target needs the other two (23 December 2026).
+        // prerequisite of the salt classes brought them in. No target needs the others (23 December 2026).
         if (CANONICAL_CHEMISTRY_ID.equals(landscapeId) && "SekI".equals(stage)) {
             switch (jurisdiction) {
-                case "DE-BW", "DE-HB" -> removals.add("c441d9e8-d9d9-5e55-a189-a37345541321");
+                case "DE-BW" -> removals.add("c441d9e8-d9d9-5e55-a189-a37345541321");
+                case "DE-HB" -> removals.addAll(Set.of("c441d9e8-d9d9-5e55-a189-a37345541321",
+                        "17fe22c4-1248-5f37-9d0c-52ee4571d09f")); // Discuss the significance of redox reactions
                 case "DE-NI" -> removals.addAll(Set.of("fcaf8c9b-bd81-552e-9d91-43649895471e",
-                        "e313c1ee-a617-54ed-adea-c183da1e03d8")); // purity of a substance
+                        "e313c1ee-a617-54ed-adea-c183da1e03d8", // purity of a substance
+                        "8576b82b-811a-5e13-b5dc-ec5d42030565")); // Chemically justify fire conditions and fire protection
                 case "DE-NW" -> removals.add("5e2eb826-6e60-5273-91d6-c23f6dfa33b1"); // particle size and surface
                 default -> { }
             }
