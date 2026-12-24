@@ -147,8 +147,7 @@ class CourseTaskScopeIntegrationTest {
     @ParameterizedTest
     @CsvSource({
         PHYSICS + ",GK,2",
-        PHYSICS + ",LK,9",
-        CHEMISTRY + ",LK,1"
+        PHYSICS + ",LK,9"
     })
     void nationalBlocksAdmitOnlyTheirReviewedTeachingTargets(String subject, String course, int count) throws Exception {
         var review = NationalCourseTargets.forCourse(subject, course);
@@ -183,13 +182,20 @@ class CourseTaskScopeIntegrationTest {
                         .doesNotContain("dfeda6e5-3256-557c-a706-bec0d0c89ff4", "092017a7-1ce1-54b7-a14c-1658b72d70a7");
                 assertThat(learnerService.resolveLearningPlanGoalIds(id, subject, List.of(block)))
                         .contains(closingExam, "6a73cacc-e86d-5248-a180-fd3da8454b0f", "3a4b2f86-5c59-5429-8fb4-75d9b2589cb5");
-            } else if (CHEMISTRY.equals(subject)) {
-                // Fixing a film belongs to the basic course in Saxony and to the national advanced course.
-                assertThat(targets(id)).contains("61c1d898-07b3-53a0-b8a0-a7c49006eff9");
             }
         }
         String land = learner(subject, "DE-HE", "SekII", null, course);
         assertThat(learningScope(land).seedAtomicGoalIds()).doesNotContainAnyElementsOf(ids);
+    }
+
+    @Test
+    void theNationalAdvancedChemistryCourseOffersTheClosingTaskOfTheFilmBlock() throws Exception {
+        // Fixing a film belongs to the basic course in Saxony and to the national advanced course.
+        for (String stage : List.of("SekII", "CrossStage")) {
+            assertThat(targets(learner(CHEMISTRY, null, stage, null, "LK"))).as(stage).contains(
+                    "f4f7f028-10db-53f9-bdae-456e0c6d0896", "7a1c71f2-a0a1-5a45-a8b5-89573e2e403b",
+                    "61c1d898-07b3-53a0-b8a0-a7c49006eff9");
+        }
     }
 
     @ParameterizedTest

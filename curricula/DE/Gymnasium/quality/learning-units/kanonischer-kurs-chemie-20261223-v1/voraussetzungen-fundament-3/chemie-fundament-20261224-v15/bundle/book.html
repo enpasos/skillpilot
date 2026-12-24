@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Chemie · Lernvoraussetzungen des Kurses, zweite Lesung, Teil 1</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Chemie · Lernvoraussetzungen des Kurses, zweite Lesung, Teil 1</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>20 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Chemie · Lernvoraussetzungen des Kurses, zweite Lesung, Teil 1, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:chemie-fundament-20261224-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-09d01a86b387c7a947b57953" aria-label="Chemie"><a href="#goal-13d4f336-ab16-54a7-9479-c920b458f385"><span class="toc-entry-label">Chemie</span></a></h2>
+          <span class="toc-entry-meta"><span>20 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-13d4f336-ab16-54a7-9479-c920b458f385" data-goal-id="13d4f336-ab16-54a7-9479-c920b458f385" data-page-number="1" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-13d4f336-ab16-54a7-9479-c920b458f385-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-13d4f336-ab16-54a7-9479-c920b458f385-title"><a class="goal-self-link" href="#goal-13d4f336-ab16-54a7-9479-c920b458f385">Allgemeine Sicherheitsregeln im Chemielabor anwenden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>13d4f336-ab16-54a7-9479-c920b458f385</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:f8dba4be52feceafcd6c283ed8481c7bde5a69b96b2b2c97393a16564a746f55" data-rendered-digest="sha256:cc361f6657b3b8984f59b9e1eb743af790b052be3c6a51959ca2e879043ce29e" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/13d4f336-ab16-54a7-9479-c920b458f385/13d4f336-ab16-54a7-9479-c920b458f385.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Allgemeine Sicherheitsregeln im Chemielabor anwenden&quot;. Die lernende Person kann grundlegende Sicherheitsregeln im Chemielabor situationsbezogen anwenden.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-13d4f336-ab16-54a7-9479-c920b458f385-description-heading">
+        <p class="section-heading" id="goal-13d4f336-ab16-54a7-9479-c920b458f385-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann grundlegende Sicherheitsregeln im Chemielabor situationsbezogen anwenden.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-13d4f336-ab16-54a7-9479-c920b458f385-requires-heading">
+          <p class="section-heading" id="goal-13d4f336-ab16-54a7-9479-c920b458f385-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-13d4f336-ab16-54a7-9479-c920b458f385-reverse-heading">
+          <p class="section-heading" id="goal-13d4f336-ab16-54a7-9479-c920b458f385-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-13d4f336-ab16-54a7-9479-c920b458f385-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-13d4f336-ab16-54a7-9479-c920b458f385-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-a9c22adc-b543-5b0c-a2d8-3189facdff08" rel="noreferrer noopener"><span>Warum Chemie? - Relevanz und Orientierung</span> <code>a9c22adc-b543-5b0c-a2d8-3189facdff08</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-13d4f336-ab16-54a7-9479-c920b458f385-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-13d4f336-ab16-54a7-9479-c920b458f385-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-e81a4aed-9695-533e-8eb7-7a0c714346ea" rel="noreferrer noopener"><span>Angeleitete chemische Untersuchungen sicher durchführen</span> <code>e81a4aed-9695-533e-8eb7-7a0c714346ea</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-9e656697-fc05-5aa9-9aca-871af2e89eb7" rel="noreferrer noopener"><span>Gefahrstoffkennzeichnungen deuten</span> <code>9e656697-fc05-5aa9-9aca-871af2e89eb7</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-fcc73fb5-7413-557f-aea3-b9692a66ee75" rel="noreferrer noopener"><span>Stoffe und Eigenschaften beschreiben</span> <code>fcc73fb5-7413-557f-aea3-b9692a66ee75</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-1351706f-4ea6-56e9-951b-87b24cbcdee8" rel="noreferrer noopener"><span>Lösungen nach Arbeitsanweisung herstellen</span> <code>1351706f-4ea6-56e9-951b-87b24cbcdee8</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-d2ccd1d5-56f7-583f-9724-e97441367f91" rel="noreferrer noopener"><span>Saure, alkalische und neutrale Lösungen unterscheiden</span> <code>d2ccd1d5-56f7-583f-9724-e97441367f91</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:9216feff81724402c3c0d53f5d31a75c9c36a13467a05ac8b0d2e58cef9f813f</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=13d4f336-ab16-54a7-9479-c920b458f385&amp;goalFingerprint=sha256%3A9216feff81724402c3c0d53f5d31a75c9c36a13467a05ac8b0d2e58cef9f813f&amp;pageFingerprint=sha256%3Af1187e640a1a4dce52ebd890f136f849657ebe288171a4897e17da3c5613e5fa&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-805a2f58-29ce-55d0-8a85-42ee486239b3" data-goal-id="805a2f58-29ce-55d0-8a85-42ee486239b3" data-page-number="2" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-title"><a class="goal-self-link" href="#goal-805a2f58-29ce-55d0-8a85-42ee486239b3">Vorgegebene Entsorgungswege begründet auswählen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>805a2f58-29ce-55d0-8a85-42ee486239b3</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:78c563219719ea16b98bf175963f8109705c9f57d15682b1036515bdb80d0626" data-rendered-digest="sha256:6f8b672e97e9b0b02c0bb71b2ea958f306e4962d79b7817489482bfdd2430861" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/805a2f58-29ce-55d0-8a85-42ee486239b3/805a2f58-29ce-55d0-8a85-42ee486239b3.png" alt="Eine örtliche Anweisung ordnet Rest A dem Behälter A zu. Lernende und Lehrkraft prüfen die bekannte Restbezeichnung und die Anweisung. Ein getrenntes unbekanntes Gefäß mit Fragezeichen bleibt ungeklärt und wird keinem Sammelweg zugeordnet.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-description-heading">
+        <p class="section-heading" id="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann für einen bekannten Chemikalienrest den vorgesehenen Sammelweg auswählen und die Wahl mit den Eigenschaften des Restes und der örtlichen Entsorgungsanweisung begründen. Lässt sich der Weg noch nicht festlegen, benennt sie die fehlende Angabe.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-requires-heading">
+          <p class="section-heading" id="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-reverse-heading">
+          <p class="section-heading" id="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-9e656697-fc05-5aa9-9aca-871af2e89eb7" rel="noreferrer noopener"><span>Gefahrstoffkennzeichnungen deuten</span> <code>9e656697-fc05-5aa9-9aca-871af2e89eb7</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-805a2f58-29ce-55d0-8a85-42ee486239b3-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-14577339-9e0c-5b44-8e47-91e1a4947367" rel="noreferrer noopener"><span>HE-GK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>14577339-9e0c-5b44-8e47-91e1a4947367</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-32705a3a-9b7f-5cc0-ba41-881d13d0c45b" rel="noreferrer noopener"><span>HE-LK: Materialgestützte Chemie-Abschlussaufgabe bearbeiten</span> <code>32705a3a-9b7f-5cc0-ba41-881d13d0c45b</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-e195b2b3-339c-563c-8b01-ce6d313c41af" rel="noreferrer noopener"><span>Ascorbinsäure in zwei kontrollierten Nachweisen praktisch untersuchen</span> <code>e195b2b3-339c-563c-8b01-ce6d313c41af</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-e7c3d20e-4b13-560b-b8ee-c5abca8cc624" rel="noreferrer noopener"><span>Stoffe isolieren, reinigen und Ausbeute beurteilen</span> <code>e7c3d20e-4b13-560b-b8ee-c5abca8cc624</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-7b443158-8ca9-5b8e-8328-a8fa56f6e26f" rel="noreferrer noopener"><span>Arznei- und Körperpflegemittel herstellen und chemisch erklären</span> <code>7b443158-8ca9-5b8e-8328-a8fa56f6e26f</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-dc4a26c7-8304-529d-8705-7333b2f038fc" rel="noreferrer noopener"><span>Werk- und Baustoffe herstellen und Eigenschaften prüfen</span> <code>dc4a26c7-8304-529d-8705-7333b2f038fc</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-7b80efe6-b77d-5ace-8886-973ba38e6f9e" rel="noreferrer noopener"><span>Unbekannte Reinstoffproben analytisch identifizieren</span> <code>7b80efe6-b77d-5ace-8886-973ba38e6f9e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-cb7125b7-8734-51c6-8306-9163114dc0cc" rel="noreferrer noopener"><span>Stoffe mit biotechnologischen Verfahren herstellen</span> <code>cb7125b7-8734-51c6-8306-9163114dc0cc</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-dd59351e-3b16-5104-b7c6-ff9e402e4de7" rel="noreferrer noopener"><span>Einflüsse auf Enzymreaktionen experimentell untersuchen</span> <code>dd59351e-3b16-5104-b7c6-ff9e402e4de7</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-fec1563e-a34a-5fc1-93bb-03981f35ab13" rel="noreferrer noopener"><span>Mikroskopische Präparate herstellen und auswerten</span> <code>fec1563e-a34a-5fc1-93bb-03981f35ab13</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:33de0c5d447659d417a4af1cab8cbe71d4c44c23d90c67758904c5975e2f5f5b</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=805a2f58-29ce-55d0-8a85-42ee486239b3&amp;goalFingerprint=sha256%3A33de0c5d447659d417a4af1cab8cbe71d4c44c23d90c67758904c5975e2f5f5b&amp;pageFingerprint=sha256%3Ad38635c01438700b17e11ba3734c3bb494f698da158421d7a9df19063fcfc79c&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-326d45bf-9f77-57d5-a054-93e76b034dd5" data-goal-id="326d45bf-9f77-57d5-a054-93e76b034dd5" data-page-number="3" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-title"><a class="goal-self-link" href="#goal-326d45bf-9f77-57d5-a054-93e76b034dd5">Aggregatzustände und Übergänge deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>326d45bf-9f77-57d5-a054-93e76b034dd5</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:28c7efb897e8baeffa23afb3807341180e70409dba2afa473d1566f1379f2190" data-rendered-digest="sha256:a0c67dbf4a921b51cda734aff11c72671ed83a834fcbadda29ad7020ea2ebab4" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/326d45bf-9f77-57d5-a054-93e76b034dd5/326d45bf-9f77-57d5-a054-93e76b034dd5.png" alt="Drei Kästen zeigen denselben Stoff als dicht geordnete Teilchen im festen Zustand, dicht ungeordnete Teilchen im flüssigen Zustand und weit verteilte Teilchen im Gaszustand. Große Pfeile zeigen Schmelzen und Verdampfen bei Wärme nach rechts sowie Erstarren und Kondensieren bei Kühlung nach links.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-description-heading">
+        <p class="section-heading" id="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann feste, flüssige und gasförmige Zustände anhand beobachtbarer Eigenschaften unterscheiden und Übergänge zwischen ihnen als Zustandsänderungen desselben Stoffes erklären.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-requires-heading">
+          <p class="section-heading" id="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-reverse-heading">
+          <p class="section-heading" id="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-988888bb-1f88-55f9-9a44-f3f60469a297"><span>Aggregatzustände mit dem Teilchenmodell beschreiben</span><code>988888bb-1f88-55f9-9a44-f3f60469a297</code><span class="reference-page">S. 4</span></a></li><li><a href="#goal-2ab953f1-797d-5565-b3ba-640ea040effd"><span>Reinstoffe und Gemische unterscheiden</span><code>2ab953f1-797d-5565-b3ba-640ea040effd</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-fcc73fb5-7413-557f-aea3-b9692a66ee75" rel="noreferrer noopener"><span>Stoffe und Eigenschaften beschreiben</span> <code>fcc73fb5-7413-557f-aea3-b9692a66ee75</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-326d45bf-9f77-57d5-a054-93e76b034dd5-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566" rel="noreferrer noopener"><span>Chemische Reaktionen von physikalischen Vorgängen unterscheiden</span> <code>8d4ef102-e6a6-4d2e-bb6b-e707d3f2e566</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-018bec90-445f-4a88-b8bc-228f8335dee6" rel="noreferrer noopener"><span>Leitfähigkeit von Stoffen vergleichen</span> <code>018bec90-445f-4a88-b8bc-228f8335dee6</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:4a75a803c32e0f9a037a138d260a91da0eec7233f800c94e7b5e8c81207b3f39</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=326d45bf-9f77-57d5-a054-93e76b034dd5&amp;goalFingerprint=sha256%3A4a75a803c32e0f9a037a138d260a91da0eec7233f800c94e7b5e8c81207b3f39&amp;pageFingerprint=sha256%3A2ed39c89ba123f14b9ef857246ca42e07e64f38e290be28bb5856a4386cea0d0&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-988888bb-1f88-55f9-9a44-f3f60469a297" data-goal-id="988888bb-1f88-55f9-9a44-f3f60469a297" data-page-number="4" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-988888bb-1f88-55f9-9a44-f3f60469a297-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-988888bb-1f88-55f9-9a44-f3f60469a297-title"><a class="goal-self-link" href="#goal-988888bb-1f88-55f9-9a44-f3f60469a297">Aggregatzustände mit dem Teilchenmodell beschreiben</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>988888bb-1f88-55f9-9a44-f3f60469a297</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:23f86170d90cdbd36e558c13b780c2492bf55cbb08e68f3344c4d56a02f14ca3" data-rendered-digest="sha256:d796c212a1a8281548f8ccf64220bea37fdab17339e28f581417f31cedf0134a" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/988888bb-1f88-55f9-9a44-f3f60469a297/988888bb-1f88-55f9-9a44-f3f60469a297.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Aggregatzustände mit dem Teilchenmodell beschreiben&quot;. Die lernende Person kann Aggregatzustände und Zustandsänderungen im Teilchenmodell mit Abstand, Ordnung und Bewegung der Teilchen beschreiben und erklären, dass die Teilchen selbst dabei dieselben bleiben.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-988888bb-1f88-55f9-9a44-f3f60469a297-description-heading">
+        <p class="section-heading" id="goal-988888bb-1f88-55f9-9a44-f3f60469a297-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Aggregatzustände und Zustandsänderungen im Teilchenmodell mit Abstand, Ordnung und Bewegung der Teilchen beschreiben und erklären, dass die Teilchen selbst dabei dieselben bleiben.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-988888bb-1f88-55f9-9a44-f3f60469a297-requires-heading">
+          <p class="section-heading" id="goal-988888bb-1f88-55f9-9a44-f3f60469a297-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-326d45bf-9f77-57d5-a054-93e76b034dd5"><span>Aggregatzustände und Übergänge deuten</span><code>326d45bf-9f77-57d5-a054-93e76b034dd5</code><span class="reference-page">S. 3</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-988888bb-1f88-55f9-9a44-f3f60469a297-reverse-heading">
+          <p class="section-heading" id="goal-988888bb-1f88-55f9-9a44-f3f60469a297-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf"><span>Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten</span><code>5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf</code><span class="reference-page">S. 6</span></a></li><li><a href="#goal-78109f6d-c415-52c4-8314-07c0dd888a80"><span>Zwischen Stoffebene und Teilchenebene wechseln</span><code>78109f6d-c415-52c4-8314-07c0dd888a80</code><span class="reference-page">S. 8</span></a></li><li><a href="#goal-9b5d6326-d27c-4ece-8c72-debda705464a"><span>Dalton-Modell und Modellcharakter erläutern</span><code>9b5d6326-d27c-4ece-8c72-debda705464a</code><span class="reference-page">S. 13</span></a></li><li><a href="#goal-5338b54c-68bc-5892-907c-e025351ffde6"><span>Lösungsvorgänge mit dem Teilchenmodell beschreiben</span><code>5338b54c-68bc-5892-907c-e025351ffde6</code><span class="reference-page">S. 7</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-988888bb-1f88-55f9-9a44-f3f60469a297-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-988888bb-1f88-55f9-9a44-f3f60469a297-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-5e2eb826-6e60-5273-91d6-c23f6dfa33b1" rel="noreferrer noopener"><span>Partikelgröße und Oberflächen-Volumen-Verhältnis deuten</span> <code>5e2eb826-6e60-5273-91d6-c23f6dfa33b1</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:5415c1e430d782a17ed4763b6a79f309f7926f263c0113225c503df5cff1fe6b</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=988888bb-1f88-55f9-9a44-f3f60469a297&amp;goalFingerprint=sha256%3A5415c1e430d782a17ed4763b6a79f309f7926f263c0113225c503df5cff1fe6b&amp;pageFingerprint=sha256%3A302c90cf7a97470d232698c4b27d9afa8ee43dd54ad67a843e02c75f490ef267&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-2ab953f1-797d-5565-b3ba-640ea040effd" data-goal-id="2ab953f1-797d-5565-b3ba-640ea040effd" data-page-number="5" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-2ab953f1-797d-5565-b3ba-640ea040effd-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-2ab953f1-797d-5565-b3ba-640ea040effd-title"><a class="goal-self-link" href="#goal-2ab953f1-797d-5565-b3ba-640ea040effd">Reinstoffe und Gemische unterscheiden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>2ab953f1-797d-5565-b3ba-640ea040effd</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-2ab953f1-797d-5565-b3ba-640ea040effd-description-heading">
+        <p class="section-heading" id="goal-2ab953f1-797d-5565-b3ba-640ea040effd-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Stoffproben anhand beobachtbarer Eigenschaften wie Aussehen, Schmelz- und Siedeverhalten als Reinstoff, homogenes Gemisch oder heterogenes Gemisch einordnen, die Einordnung begründen und erklären, warum das Aussehen allein dafür nicht genügt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-2ab953f1-797d-5565-b3ba-640ea040effd-requires-heading">
+          <p class="section-heading" id="goal-2ab953f1-797d-5565-b3ba-640ea040effd-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-326d45bf-9f77-57d5-a054-93e76b034dd5"><span>Aggregatzustände und Übergänge deuten</span><code>326d45bf-9f77-57d5-a054-93e76b034dd5</code><span class="reference-page">S. 3</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-2ab953f1-797d-5565-b3ba-640ea040effd-reverse-heading">
+          <p class="section-heading" id="goal-2ab953f1-797d-5565-b3ba-640ea040effd-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-49d42c38-419c-5048-b7e9-860645dd122d"><span>Volumenanteile berechnen und deuten</span><code>49d42c38-419c-5048-b7e9-860645dd122d</code><span class="reference-page">S. 10</span></a></li><li><a href="#goal-5a709938-e0f5-42b7-94f0-cfded08963a2"><span>Stoffgemische mit Trennverfahren trennen</span><code>5a709938-e0f5-42b7-94f0-cfded08963a2</code><span class="reference-page">S. 11</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-2ab953f1-797d-5565-b3ba-640ea040effd-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-2ab953f1-797d-5565-b3ba-640ea040effd-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4aeced1e-15cd-58df-83f7-68e2531c2d32" rel="noreferrer noopener"><span>Massenanteile berechnen und deuten</span> <code>4aeced1e-15cd-58df-83f7-68e2531c2d32</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-42a84bca-d27e-581f-a43a-eee424f0504d" rel="noreferrer noopener"><span>Elemente und Verbindungen unterscheiden</span> <code>42a84bca-d27e-581f-a43a-eee424f0504d</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-978a6f25-0601-5457-9211-aab206c95603" rel="noreferrer noopener"><span>Planare chromatografische Trennungen durchführen und auswerten</span> <code>978a6f25-0601-5457-9211-aab206c95603</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-3eb2a06c-d283-57aa-9eb4-088940c4801a" rel="noreferrer noopener"><span>Wirkstoffentwicklung, Produktion und Vermarktung verknüpfen</span> <code>3eb2a06c-d283-57aa-9eb4-088940c4801a</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:61f945061ffdf5efa91c5fd4f1ca48d5a1c90e1b6615c41b011be447d24c36f2</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=2ab953f1-797d-5565-b3ba-640ea040effd&amp;goalFingerprint=sha256%3A61f945061ffdf5efa91c5fd4f1ca48d5a1c90e1b6615c41b011be447d24c36f2&amp;pageFingerprint=sha256%3Af4bda8a2f73c82e6b8667f3fa734f0f4ce4e54da495220dc7cb440fc387af714&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf" data-goal-id="5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf" data-page-number="6" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-title"><a class="goal-self-link" href="#goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf">Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:b5122aa90115e0bae0422cba2c6f3e79e5cda86978d8b5e604ccb03219bcda55" data-rendered-digest="sha256:61c69f2d7613326a36a8f45c3618574540579b03453ae786dce1175a6d790b45" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf/5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten&quot;. Die lernende Person kann Diffusion und Brownsche Bewegung im Teilchenmodell auf dieselbe Ursache zurückführen, die ständige ungeordnete Bewegung der Teilchen. Sie erklärt damit, warum sich Stoffe von selbst vermischen und warum winzige sichtbare Körnchen unregelmäßig zittern.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-description-heading">
+        <p class="section-heading" id="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Diffusion und Brownsche Bewegung im Teilchenmodell auf dieselbe Ursache zurückführen, die ständige ungeordnete Bewegung der Teilchen. Sie erklärt damit, warum sich Stoffe von selbst vermischen und warum winzige sichtbare Körnchen unregelmäßig zittern.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-requires-heading">
+          <p class="section-heading" id="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-988888bb-1f88-55f9-9a44-f3f60469a297"><span>Aggregatzustände mit dem Teilchenmodell beschreiben</span><code>988888bb-1f88-55f9-9a44-f3f60469a297</code><span class="reference-page">S. 4</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-reverse-heading">
+          <p class="section-heading" id="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-5c4788a7-6760-53dc-894e-e04bca6f8cd9" rel="noreferrer noopener"><span>Gasverhalten mit dem kinetischen Teilchenmodell deuten</span> <code>5c4788a7-6760-53dc-894e-e04bca6f8cd9</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 6 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:ebf54d619e525fb0caae86788960d3ffb0363fe62b8a42a3cf6549484abba088</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf&amp;goalFingerprint=sha256%3Aebf54d619e525fb0caae86788960d3ffb0363fe62b8a42a3cf6549484abba088&amp;pageFingerprint=sha256%3A1f9e10a0ea729ce2b90c187685948cea4b81eda8531239378642a4633f97a292&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=6" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-5338b54c-68bc-5892-907c-e025351ffde6" data-goal-id="5338b54c-68bc-5892-907c-e025351ffde6" data-page-number="7" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-5338b54c-68bc-5892-907c-e025351ffde6-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-5338b54c-68bc-5892-907c-e025351ffde6-title"><a class="goal-self-link" href="#goal-5338b54c-68bc-5892-907c-e025351ffde6">Lösungsvorgänge mit dem Teilchenmodell beschreiben</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>5338b54c-68bc-5892-907c-e025351ffde6</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:4958160414480714f31937dc52a046b4fd5fb880c84293bfb46f0f02de63ed0f" data-rendered-digest="sha256:491d2024ac39e0c46d6d6621471e6d3ac7f6912c359919ab05e416292426fa83" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/5338b54c-68bc-5892-907c-e025351ffde6/5338b54c-68bc-5892-907c-e025351ffde6.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Lösungsvorgänge mit dem Teilchenmodell beschreiben&quot;. Die lernende Person kann Lösungsvorgänge mit dem Teilchenmodell beschreiben.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-5338b54c-68bc-5892-907c-e025351ffde6-description-heading">
+        <p class="section-heading" id="goal-5338b54c-68bc-5892-907c-e025351ffde6-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann im Teilchenmodell beschreiben, wie sich beim Lösen eines Feststoffs, etwa von Zucker oder Salz in Wasser, Teilchen ablösen und zwischen den Teilchen der Flüssigkeit verteilen, und erklären, warum der Stoff dabei weder verschwindet noch schmilzt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-5338b54c-68bc-5892-907c-e025351ffde6-requires-heading">
+          <p class="section-heading" id="goal-5338b54c-68bc-5892-907c-e025351ffde6-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-988888bb-1f88-55f9-9a44-f3f60469a297"><span>Aggregatzustände mit dem Teilchenmodell beschreiben</span><code>988888bb-1f88-55f9-9a44-f3f60469a297</code><span class="reference-page">S. 4</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-5338b54c-68bc-5892-907c-e025351ffde6-reverse-heading">
+          <p class="section-heading" id="goal-5338b54c-68bc-5892-907c-e025351ffde6-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-5338b54c-68bc-5892-907c-e025351ffde6-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-5338b54c-68bc-5892-907c-e025351ffde6-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-5abc5961-6368-52bb-88b9-6a846c3c37a8" rel="noreferrer noopener"><span>Lösen von Salzen energetisch erklären</span> <code>5abc5961-6368-52bb-88b9-6a846c3c37a8</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 7 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:1fa120ebe10653cf54218f48cdb9ff27805856fe72171c223d00c2824985d234</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=5338b54c-68bc-5892-907c-e025351ffde6&amp;goalFingerprint=sha256%3A1fa120ebe10653cf54218f48cdb9ff27805856fe72171c223d00c2824985d234&amp;pageFingerprint=sha256%3A9e301ae4db26a1e7375e93eb4986d6579a61ed0ad8116b58b24b63c3bd22a192&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=7" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-78109f6d-c415-52c4-8314-07c0dd888a80" data-goal-id="78109f6d-c415-52c4-8314-07c0dd888a80" data-page-number="8" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-78109f6d-c415-52c4-8314-07c0dd888a80-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-78109f6d-c415-52c4-8314-07c0dd888a80-title"><a class="goal-self-link" href="#goal-78109f6d-c415-52c4-8314-07c0dd888a80">Zwischen Stoffebene und Teilchenebene wechseln</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>78109f6d-c415-52c4-8314-07c0dd888a80</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:8e0234a33e49af64a52ff586ff3073735d6e08862ca7c4d03568b3328de1e1a3" data-rendered-digest="sha256:fbea1437a71774dedb63ba11f3f2f8734724eb0752baca64ae56fc4a2b0500c8" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/78109f6d-c415-52c4-8314-07c0dd888a80/78109f6d-c415-52c4-8314-07c0dd888a80.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Zwischen Stoffebene und Teilchenebene wechseln&quot;. Die lernende Person kann Beobachtungen an Stoffen auf der Teilchenebene mit dem Verhalten vieler Teilchen erklären und umgekehrt aus einer Teilchendarstellung ableiten, was man auf der Stoffebene beobachten würde. Eigenschaften wie „flüssig“ ordnet sie dabei dem Stoff und nicht dem einzelnen Teilchen zu.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-78109f6d-c415-52c4-8314-07c0dd888a80-description-heading">
+        <p class="section-heading" id="goal-78109f6d-c415-52c4-8314-07c0dd888a80-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Beobachtungen an Stoffen auf der Teilchenebene mit dem Verhalten vieler Teilchen erklären und umgekehrt aus einer Teilchendarstellung ableiten, was man auf der Stoffebene beobachten würde. Eigenschaften wie „flüssig“ ordnet sie dabei dem Stoff und nicht dem einzelnen Teilchen zu.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-78109f6d-c415-52c4-8314-07c0dd888a80-requires-heading">
+          <p class="section-heading" id="goal-78109f6d-c415-52c4-8314-07c0dd888a80-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-988888bb-1f88-55f9-9a44-f3f60469a297"><span>Aggregatzustände mit dem Teilchenmodell beschreiben</span><code>988888bb-1f88-55f9-9a44-f3f60469a297</code><span class="reference-page">S. 4</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-78109f6d-c415-52c4-8314-07c0dd888a80-reverse-heading">
+          <p class="section-heading" id="goal-78109f6d-c415-52c4-8314-07c0dd888a80-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-78109f6d-c415-52c4-8314-07c0dd888a80-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-78109f6d-c415-52c4-8314-07c0dd888a80-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-95dc0ee5-a0af-5682-af32-d66e36fbeb50" rel="noreferrer noopener"><span>Chemische Fach- und Symbolsprache ebenengerecht verwenden</span> <code>95dc0ee5-a0af-5682-af32-d66e36fbeb50</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 8 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:4d539de8da83860437444635025a8f5b7bc53246931b01ee30ebc2467c21f2f9</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=78109f6d-c415-52c4-8314-07c0dd888a80&amp;goalFingerprint=sha256%3A4d539de8da83860437444635025a8f5b7bc53246931b01ee30ebc2467c21f2f9&amp;pageFingerprint=sha256%3Af31297c6069ae4f24e5804802406ba113b3d0340ce72da52410b1b3e87dca763&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=8" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f" data-goal-id="8b2d351e-e44f-5385-9b89-13ef54b5918f" data-page-number="9" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-title"><a class="goal-self-link" href="#goal-8b2d351e-e44f-5385-9b89-13ef54b5918f">Temperaturabhängige Löslichkeit und Kristallbildung untersuchen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>8b2d351e-e44f-5385-9b89-13ef54b5918f</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:5ab0d74e268f86c8adffe1385fbf20e62f84099bab9877a501f66e29e502adeb" data-rendered-digest="sha256:695a549d2566861016e59aa397faaa9a297a7f2898c242057080de951a1864fe" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/8b2d351e-e44f-5385-9b89-13ef54b5918f/8b2d351e-e44f-5385-9b89-13ef54b5918f.png" alt="Comicartige Gegenüberstellung derselben abgedeckten Lösung: warm klar, nach Abkühlen mit Kristallen am Boden und weiterhin klarer Lösung darüber. Es geht kein Wasser verloren. Ein schematisches Löslichkeitsdiagramm zeigt für diesen Beispielstoff eine mit der Temperatur steigende Löslichkeit und den Abkühlungsweg von rechts oben nach links unten. Keine allgemeine Regel für alle Feststoffe und keine tatsächlichen Messdaten.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-description-heading">
+        <p class="section-heading" id="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in einer freigegebenen, betreuten Untersuchung die Löslichkeit eines Feststoffs bei verschiedenen Temperaturen näherungsweise messen und im Löslichkeitsdiagramm darstellen. Sie kann damit Kristallbildung beim Abkühlen oder bei Lösungsmittelverlust erklären, Sättigung von Konzentration unterscheiden und Grenzen der Messung nennen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-requires-heading">
+          <p class="section-heading" id="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-reverse-heading">
+          <p class="section-heading" id="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-8b2d351e-e44f-5385-9b89-13ef54b5918f-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-e81a4aed-9695-533e-8eb7-7a0c714346ea" rel="noreferrer noopener"><span>Angeleitete chemische Untersuchungen sicher durchführen</span> <code>e81a4aed-9695-533e-8eb7-7a0c714346ea</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-413040cd-ba74-5227-948c-a778b0bd0f56" rel="noreferrer noopener"><span>Löslichkeit und Sättigung aus Daten erklären</span> <code>413040cd-ba74-5227-948c-a778b0bd0f56</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 9 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:3900fb39b69c5ae992f1dc80c713979a80b0b14980fabbf956bc0fbdde206b80</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=8b2d351e-e44f-5385-9b89-13ef54b5918f&amp;goalFingerprint=sha256%3A3900fb39b69c5ae992f1dc80c713979a80b0b14980fabbf956bc0fbdde206b80&amp;pageFingerprint=sha256%3A5feb6cf28e9bee3d29952d4ca0cd0d01c7c42d29695575bdad12352be73542c7&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=9" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-49d42c38-419c-5048-b7e9-860645dd122d" data-goal-id="49d42c38-419c-5048-b7e9-860645dd122d" data-page-number="10" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-49d42c38-419c-5048-b7e9-860645dd122d-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-49d42c38-419c-5048-b7e9-860645dd122d-title"><a class="goal-self-link" href="#goal-49d42c38-419c-5048-b7e9-860645dd122d">Volumenanteile berechnen und deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>49d42c38-419c-5048-b7e9-860645dd122d</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:ecee323b7d7fba52c5045f6bdee7d2146bf1be3ea2ec21dc37d6e8a1582bdf47" data-rendered-digest="sha256:b59ad0eec6525fe1602d36ef357f6936d18eef633d73049f9b0ba784421d1e7d" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/49d42c38-419c-5048-b7e9-860645dd122d/49d42c38-419c-5048-b7e9-860645dd122d.png" alt="Vor dem Mischen enthalten fünf gleiche getrennte Gefäße jeweils 20 Milliliter. Ein violettes Gefäß bildet 20 Milliliter A; vier blaue Gefäße bilden zusammen 80 Milliliter B. Alle fünf Ausgangsvolumina ergeben 100 Milliliter als Bezugsgröße. Der Ausgangsvolumenanteil von A beträgt 20 Prozent; ein Endvolumen der Mischung wird nicht behauptet.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-49d42c38-419c-5048-b7e9-860645dd122d-description-heading">
+        <p class="section-heading" id="goal-49d42c38-419c-5048-b7e9-860645dd122d-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann aus den Volumina der Bestandteile vor dem Mischen deren Volumenanteile berechnen, sie als Anteile an der Summe dieser Volumina deuten und erklären, warum das Volumen des fertigen Gemischs nicht die Bezugsgröße ist.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-49d42c38-419c-5048-b7e9-860645dd122d-requires-heading">
+          <p class="section-heading" id="goal-49d42c38-419c-5048-b7e9-860645dd122d-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-2ab953f1-797d-5565-b3ba-640ea040effd"><span>Reinstoffe und Gemische unterscheiden</span><code>2ab953f1-797d-5565-b3ba-640ea040effd</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-49d42c38-419c-5048-b7e9-860645dd122d-reverse-heading">
+          <p class="section-heading" id="goal-49d42c38-419c-5048-b7e9-860645dd122d-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 10 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:c7344df0a2bea3e0de0566d1a26ef89a89333fecd306c8eb2ca29cb4d569444d</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=49d42c38-419c-5048-b7e9-860645dd122d&amp;goalFingerprint=sha256%3Ac7344df0a2bea3e0de0566d1a26ef89a89333fecd306c8eb2ca29cb4d569444d&amp;pageFingerprint=sha256%3Ad1bd3b7892e6b02c1f3753b14aeb86d187f9b7f34014a3f925217dfd81e657ca&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=10" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-5a709938-e0f5-42b7-94f0-cfded08963a2" data-goal-id="5a709938-e0f5-42b7-94f0-cfded08963a2" data-page-number="11" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-title"><a class="goal-self-link" href="#goal-5a709938-e0f5-42b7-94f0-cfded08963a2">Stoffgemische mit Trennverfahren trennen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>5a709938-e0f5-42b7-94f0-cfded08963a2</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:bd0c0ee87fa3929a90a9768d59e085536f594792bb2d19cfbd3467a4df0540d1" data-rendered-digest="sha256:8d26a9ffc310cea904436d9dc510a1b6ddce863bcb96adc490e8f3e57ba5877c" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/5a709938-e0f5-42b7-94f0-cfded08963a2/5a709938-e0f5-42b7-94f0-cfded08963a2.png" alt="Drei Comicbilder: Sand bleibt im Papierfilter, Wasser läuft durch. Aus erhitzter Salzlösung kondensiert Wasser im Kühler und sammelt sich, Salz bleibt im Kolben. Beim Teebeutel färben gelöste Stoffe das Wasser, Blätter bleiben zurück.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-description-heading">
+        <p class="section-heading" id="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Stoffgemische mit Verfahren wie Filtration, Destillation und Extraktion trennen und die Wahl des Verfahrens mit der Eigenschaft begründen, in der sich die Bestandteile unterscheiden, etwa Korngröße, Siedetemperatur oder Löslichkeit.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-requires-heading">
+          <p class="section-heading" id="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-2ab953f1-797d-5565-b3ba-640ea040effd"><span>Reinstoffe und Gemische unterscheiden</span><code>2ab953f1-797d-5565-b3ba-640ea040effd</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-reverse-heading">
+          <p class="section-heading" id="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-5a709938-e0f5-42b7-94f0-cfded08963a2-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-e313c1ee-a617-54ed-adea-c183da1e03d8" rel="noreferrer noopener"><span>Reinstoffgehalt in Stoffgemischen bestimmen</span> <code>e313c1ee-a617-54ed-adea-c183da1e03d8</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-b732c780-beb8-55f3-8503-edd6b8677a3a" rel="noreferrer noopener"><span>Massenbilanzen physikalischer Trennungen prüfen</span> <code>b732c780-beb8-55f3-8503-edd6b8677a3a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-8ceb1749-fce0-584f-a2b8-0a309282329a" rel="noreferrer noopener"><span>Fraktionierung und Cracken erklären</span> <code>8ceb1749-fce0-584f-a2b8-0a309282329a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-223e33a4-5545-5332-ac4e-7d7a6cbc587c" rel="noreferrer noopener"><span>Biotreibstoffe nach Rohstoff und Herstellungsweg unterscheiden</span> <code>223e33a4-5545-5332-ac4e-7d7a6cbc587c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-d786a03c-2378-5ff8-bac2-0c7b5091e412" rel="noreferrer noopener"><span>Industrielle Zuckergewinnung prozessbezogen bewerten</span> <code>d786a03c-2378-5ff8-bac2-0c7b5091e412</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-96d3f50b-62f7-5db4-8426-43b4a0c26543" rel="noreferrer noopener"><span>Acetylsalicylsäure aus Schmerztabletten extrahieren und vergleichen</span> <code>96d3f50b-62f7-5db4-8426-43b4a0c26543</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-40f2db27-0ebe-5f03-941d-708aebcc64b7" rel="noreferrer noopener"><span>Wirkstoff-Isolierung als Stofftrennung erklären</span> <code>40f2db27-0ebe-5f03-941d-708aebcc64b7</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 11 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:50a79818cc61e1c13c490e95a9fd166ad2e625c5e9cee2c2cfd7ae272cf86e8b</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=5a709938-e0f5-42b7-94f0-cfded08963a2&amp;goalFingerprint=sha256%3A50a79818cc61e1c13c490e95a9fd166ad2e625c5e9cee2c2cfd7ae272cf86e8b&amp;pageFingerprint=sha256%3A65d7c5efb5c1598e7225c0dacd7def74e410c0d954413080df5a55092b80f8fd&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=11" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3" data-goal-id="fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3" data-page-number="12" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-title"><a class="goal-self-link" href="#goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3">Einfache Verbrennungsvorgänge chemisch deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:16f714dbceb5a0d822517aa0b8196e93c0d3db11c5425f62fca0e97c29187813" data-rendered-digest="sha256:e4cbc8e70a32d2837211bc063aa51e9708fa4783cb114357fa7cd164e7aa018b" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3/fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Einfache Verbrennungsvorgänge chemisch deuten&quot;. Die lernende Person kann einfache Verbrennungsvorgänge als chemische Reaktionen deuten und beteiligte Stoffe sowie beobachtbare Reaktionsmerkmale fachlich verknüpfen.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-description-heading">
+        <p class="section-heading" id="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann einfache Verbrennungsvorgänge als chemische Reaktionen deuten und beteiligte Stoffe sowie beobachtbare Reaktionsmerkmale fachlich verknüpfen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-requires-heading">
+          <p class="section-heading" id="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-reverse-heading">
+          <p class="section-heading" id="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-2dae4132-40a9-5ee3-ac0c-11c5d1302f36" rel="noreferrer noopener"><span>Luftzusammensetzung für Verbrennungen beschreiben</span> <code>2dae4132-40a9-5ee3-ac0c-11c5d1302f36</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-350a394f-e0d4-5e42-8e9a-39da9df33518" rel="noreferrer noopener"><span>Wirkung geeigneter Löschmittel erklären</span> <code>350a394f-e0d4-5e42-8e9a-39da9df33518</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-8576b82b-811a-5e13-b5dc-ec5d42030565" rel="noreferrer noopener"><span>Brandbedingungen und Brandschutz chemisch begründen</span> <code>8576b82b-811a-5e13-b5dc-ec5d42030565</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a" rel="noreferrer noopener"><span>Oxidation und Reduktion bei einfachen Reaktionen erkennen</span> <code>bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4dab7d52-5b89-52ab-a425-17a7707f44c8" rel="noreferrer noopener"><span>Kohlenstoffdioxid und Reaktionswärme von Brennstoffen vergleichen</span> <code>4dab7d52-5b89-52ab-a425-17a7707f44c8</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-ddb76915-4d63-5375-901d-4e659f5e9b09" rel="noreferrer noopener"><span>Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten</span> <code>ddb76915-4d63-5375-901d-4e659f5e9b09</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 12 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:3cc3fb78e97af3bc26c479b7096f9304dc20120308059dcea228e2d61bbc5600</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=fa203f3a-0e81-5bcb-a4c8-e4374b7f04a3&amp;goalFingerprint=sha256%3A3cc3fb78e97af3bc26c479b7096f9304dc20120308059dcea228e2d61bbc5600&amp;pageFingerprint=sha256%3A332d5762df2feb9841a1a08f52f2b73258969fe826775a1e90d09ad31637a6c7&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=12" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-9b5d6326-d27c-4ece-8c72-debda705464a" data-goal-id="9b5d6326-d27c-4ece-8c72-debda705464a" data-page-number="13" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-9b5d6326-d27c-4ece-8c72-debda705464a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-9b5d6326-d27c-4ece-8c72-debda705464a-title"><a class="goal-self-link" href="#goal-9b5d6326-d27c-4ece-8c72-debda705464a">Dalton-Modell und Modellcharakter erläutern</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>9b5d6326-d27c-4ece-8c72-debda705464a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:8431cd22270ca4b123157df9abb25e4242131250cea0d364121c2e079913d6bc" data-rendered-digest="sha256:b0e8cdd8154684a1635d0d0cf7020a378bbac0cffc1b0b1168d548c59a2cda96" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/9b5d6326-d27c-4ece-8c72-debda705464a/9b5d6326-d27c-4ece-8c72-debda705464a.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Dalton-Modell und Modellcharakter erläutern&quot;. Die lernende Person kann Daltons Atomhypothese erläutern und an einem Beispiel ein Gesetz als Zusammenfassung vieler Messungen, eine Hypothese als prüfbare Vermutung und ein Modell als vereinfachte Darstellung mit Grenzen unterscheiden.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-9b5d6326-d27c-4ece-8c72-debda705464a-description-heading">
+        <p class="section-heading" id="goal-9b5d6326-d27c-4ece-8c72-debda705464a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Daltons Atomhypothese erläutern und an einem Beispiel ein Gesetz als Zusammenfassung vieler Messungen, eine Hypothese als prüfbare Vermutung und ein Modell als vereinfachte Darstellung mit Grenzen unterscheiden.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-9b5d6326-d27c-4ece-8c72-debda705464a-requires-heading">
+          <p class="section-heading" id="goal-9b5d6326-d27c-4ece-8c72-debda705464a-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-988888bb-1f88-55f9-9a44-f3f60469a297"><span>Aggregatzustände mit dem Teilchenmodell beschreiben</span><code>988888bb-1f88-55f9-9a44-f3f60469a297</code><span class="reference-page">S. 4</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-9b5d6326-d27c-4ece-8c72-debda705464a-reverse-heading">
+          <p class="section-heading" id="goal-9b5d6326-d27c-4ece-8c72-debda705464a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-72236f2c-771e-4ab6-933a-e549ee49d15b"><span>Kern-Hülle-Modell und Atombausteine beschreiben</span><code>72236f2c-771e-4ab6-933a-e549ee49d15b</code><span class="reference-page">S. 17</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-9b5d6326-d27c-4ece-8c72-debda705464a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-9b5d6326-d27c-4ece-8c72-debda705464a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-1bdaf7f2-ff3b-455a-a7fb-95a44642762a" rel="noreferrer noopener"><span>Massenerhaltung bei Reaktionen erklären</span> <code>1bdaf7f2-ff3b-455a-a7fb-95a44642762a</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-9b5d6326-d27c-4ece-8c72-debda705464a-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-9b5d6326-d27c-4ece-8c72-debda705464a-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-42a84bca-d27e-581f-a43a-eee424f0504d" rel="noreferrer noopener"><span>Elemente und Verbindungen unterscheiden</span> <code>42a84bca-d27e-581f-a43a-eee424f0504d</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-a530ee7d-1002-5f02-ae05-a9d46410ac78" rel="noreferrer noopener"><span>Energieumsatz mit Bindungsänderungen erklären</span> <code>a530ee7d-1002-5f02-ae05-a9d46410ac78</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-ddb76915-4d63-5375-901d-4e659f5e9b09" rel="noreferrer noopener"><span>Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten</span> <code>ddb76915-4d63-5375-901d-4e659f5e9b09</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 13 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:d4a5de8982d29bf5388ac25b81d9d3491102180ff92b576a7c290617384080db</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=9b5d6326-d27c-4ece-8c72-debda705464a&amp;goalFingerprint=sha256%3Ad4a5de8982d29bf5388ac25b81d9d3491102180ff92b576a7c290617384080db&amp;pageFingerprint=sha256%3Aff867730ec06466b343e3f0fcd8645a3bd37de1e2f136b7b5808f0d7c4996bd0&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=13" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2" data-goal-id="62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2" data-page-number="14" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-title"><a class="goal-self-link" href="#goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2">Rohstoffgewinnung und Verwendung ausgewählter Stoffe darstellen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:77155fa11d28e1160dae98fc0a0641209224945a8f85720e900886d06f1fdbb0" data-rendered-digest="sha256:a0372fe82fa3b8938f0b4d0fbbf0d90124fc06c82ebbebc978e335ed4b571481" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2/62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Rohstoffgewinnung und Verwendung ausgewählter Stoffe darstellen&quot;. Die lernende Person kann für ausgewählte Stoffe den Weg vom Rohstoff über die industrielle Gewinnung und Verarbeitung bis zur Verwendung darstellen. Sie kann erklären, ob der Stoff dabei nur abgetrennt oder erst durch eine Reaktion gebildet wird und warum er sich für seine Verwendung eignet.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-description-heading">
+        <p class="section-heading" id="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann für ausgewählte Stoffe den Weg vom Rohstoff über die industrielle Gewinnung und Verarbeitung bis zur Verwendung darstellen. Sie kann erklären, ob der Stoff dabei nur abgetrennt oder erst durch eine Reaktion gebildet wird und warum er sich für seine Verwendung eignet.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-requires-heading">
+          <p class="section-heading" id="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-reverse-heading">
+          <p class="section-heading" id="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-04ebfc99-dbac-539e-95db-642addcaca8c"><span>Rohstoffe in konkreten Materialaufträgen sparsam einsetzen</span><code>04ebfc99-dbac-539e-95db-642addcaca8c</code><span class="reference-page">S. 15</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a" rel="noreferrer noopener"><span>Oxidation und Reduktion bei einfachen Reaktionen erkennen</span> <code>bcf8b24b-3eed-4a36-8fb3-d6bffc1e193a</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 14 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:bde59b2774c8ee9068382fab8fa56546f062a8980fe0a626c545702ef1d9de12</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2&amp;goalFingerprint=sha256%3Abde59b2774c8ee9068382fab8fa56546f062a8980fe0a626c545702ef1d9de12&amp;pageFingerprint=sha256%3Af3deefc511ba7dfbe164d3be0c2e18065d03e053078585f09921956cf17fe01e&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=14" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-04ebfc99-dbac-539e-95db-642addcaca8c" data-goal-id="04ebfc99-dbac-539e-95db-642addcaca8c" data-page-number="15" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-04ebfc99-dbac-539e-95db-642addcaca8c-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-04ebfc99-dbac-539e-95db-642addcaca8c-title"><a class="goal-self-link" href="#goal-04ebfc99-dbac-539e-95db-642addcaca8c">Rohstoffe in konkreten Materialaufträgen sparsam einsetzen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>04ebfc99-dbac-539e-95db-642addcaca8c</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:62e4a4470d0b90e506157ba9656ce5b253aea153d4af2ec46db5246502d0c7a1" data-rendered-digest="sha256:c5a61e9a516395a8588f13bf4bce84bb49ca16ffb0a1dc5d8fdf8069ec0de4be" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/04ebfc99-dbac-539e-95db-642addcaca8c/04ebfc99-dbac-539e-95db-642addcaca8c.png" alt="Ein Jugendlicher schneidet geeignete saubere gebrauchte Aluminiumfolie sparsam zu und behält brauchbare Reste. Intakte Kartenhüllen werden weiterverwendet; ein vereinfachtes Herkunftsbild verbindet Rohstoffe mit Material. Die Darstellung ist kein Nachweis tatsächlicher Lernendenleistung.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-04ebfc99-dbac-539e-95db-642addcaca8c-description-heading">
+        <p class="section-heading" id="goal-04ebfc99-dbac-539e-95db-642addcaca8c-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann bei einem konkreten Auftrag selbst Material sparen, etwa durch passenden Zuschnitt oder Wiederverwenden, und mit ihrem Wissen über die Gewinnung der Rohstoffe begründen, warum sich das lohnt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-04ebfc99-dbac-539e-95db-642addcaca8c-requires-heading">
+          <p class="section-heading" id="goal-04ebfc99-dbac-539e-95db-642addcaca8c-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2"><span>Rohstoffgewinnung und Verwendung ausgewählter Stoffe darstellen</span><code>62bdb5b1-4f67-59d4-bf5c-da80ee03eeb2</code><span class="reference-page">S. 14</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-04ebfc99-dbac-539e-95db-642addcaca8c-reverse-heading">
+          <p class="section-heading" id="goal-04ebfc99-dbac-539e-95db-642addcaca8c-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 15 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:094deb5edb547fb82189a42fa3b7a404cfcb7d14ae0663cd65411f1bd32f637f</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=04ebfc99-dbac-539e-95db-642addcaca8c&amp;goalFingerprint=sha256%3A094deb5edb547fb82189a42fa3b7a404cfcb7d14ae0663cd65411f1bd32f637f&amp;pageFingerprint=sha256%3A7b5d4cd0a8518cb94d192825cc424f030fe0cc6f62705e48eb92016aaefd90a7&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=15" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe" data-goal-id="e7c363d4-e02d-4895-8750-ba62c2eb63fe" data-page-number="16" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-title"><a class="goal-self-link" href="#goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe">Chemische Symbole und Formeln sicher nutzen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>e7c363d4-e02d-4895-8750-ba62c2eb63fe</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:249ef9c54f1f62e65e1bab38cef98dc2d6bdef76bd5e294085a833004bc1ab90" data-rendered-digest="sha256:fabcd7dcdbf593fb66f27ad62626f72bb0ea769b38b4b0d813d69cca3d2f9e9d" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/e7c363d4-e02d-4895-8750-ba62c2eb63fe/e7c363d4-e02d-4895-8750-ba62c2eb63fe.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Chemische Symbole und Formeln sicher nutzen&quot;. Die lernende Person kann Elementsymbole und Indizes einer Molekülformel als Art und Anzahl der Atome in einem Molekül deuten und umgekehrt aus Art und Anzahl der Atome die Molekülformel einer einfachen Verbindung bilden.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-description-heading">
+        <p class="section-heading" id="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Elementsymbole und Indizes einer Molekülformel als Art und Anzahl der Atome in einem Molekül deuten und umgekehrt aus Art und Anzahl der Atome die Molekülformel einer einfachen Verbindung bilden.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-requires-heading">
+          <p class="section-heading" id="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-reverse-heading">
+          <p class="section-heading" id="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-42a84bca-d27e-581f-a43a-eee424f0504d" rel="noreferrer noopener"><span>Elemente und Verbindungen unterscheiden</span> <code>42a84bca-d27e-581f-a43a-eee424f0504d</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-e7c363d4-e02d-4895-8750-ba62c2eb63fe-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-9a078cd0-f73b-5176-b9c0-4dfe842739a5" rel="noreferrer noopener"><span>Symbol-, Molekül- und Verhältnisformel unterscheiden: Begriffe abrufen</span> <code>9a078cd0-f73b-5176-b9c0-4dfe842739a5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-11bea4c6-7b8a-47e0-8293-2eb1ce34cf66" rel="noreferrer noopener"><span>Einfache Reaktionsgleichungen ableiten</span> <code>11bea4c6-7b8a-47e0-8293-2eb1ce34cf66</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-e9d74940-1e0e-4511-9718-4851f49ad7a5" rel="noreferrer noopener"><span>Periodensystem zur Strukturdeutung nutzen</span> <code>e9d74940-1e0e-4511-9718-4851f49ad7a5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4285d84a-2c9a-4d51-8250-8bed4daf2d2e" rel="noreferrer noopener"><span>Ionen als Ladungsträger erklären</span> <code>4285d84a-2c9a-4d51-8250-8bed4daf2d2e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4dab7d52-5b89-52ab-a425-17a7707f44c8" rel="noreferrer noopener"><span>Kohlenstoffdioxid und Reaktionswärme von Brennstoffen vergleichen</span> <code>4dab7d52-5b89-52ab-a425-17a7707f44c8</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 16 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:ae26b360240f9a3b54636f5a7e12d232f325bc10e994cf8ffcb83b4b49b7c2dc</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=e7c363d4-e02d-4895-8750-ba62c2eb63fe&amp;goalFingerprint=sha256%3Aae26b360240f9a3b54636f5a7e12d232f325bc10e994cf8ffcb83b4b49b7c2dc&amp;pageFingerprint=sha256%3A5eaabdf20eb9d50635c4ea611f30139e2e07dfdf3e1bd334d93d53be64216e35&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=16" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-72236f2c-771e-4ab6-933a-e549ee49d15b" data-goal-id="72236f2c-771e-4ab6-933a-e549ee49d15b" data-page-number="17" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-title"><a class="goal-self-link" href="#goal-72236f2c-771e-4ab6-933a-e549ee49d15b">Kern-Hülle-Modell und Atombausteine beschreiben</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>72236f2c-771e-4ab6-933a-e549ee49d15b</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:2ffbcc818e716ad67eba62705fd94840dfe931425ceea86ebb969a773b7f6b77" data-rendered-digest="sha256:2ce0e6debb0bb9c345744dbf71ba128fdcf8fe124760908ac62cc7cafd5907d6" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/72236f2c-771e-4ab6-933a-e549ee49d15b/72236f2c-771e-4ab6-933a-e549ee49d15b.png" alt="Didaktische Visualisierung zum Lernziel &quot;Kern-Hülle-Modell und Atombausteine beschreiben&quot;. Die lernende Person kann erklären, wie die Ergebnisse von Rutherfords Streuversuch das Kern-Hülle-Modell stützen, und den Aufbau von Atomen durch Anzahl, Ladung und Ort der Protonen, Neutronen und Elektronen beschreiben.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-description-heading">
+        <p class="section-heading" id="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann erklären, wie die Ergebnisse von Rutherfords Streuversuch das Kern-Hülle-Modell stützen, und den Aufbau von Atomen durch Anzahl, Ladung und Ort der Protonen, Neutronen und Elektronen beschreiben.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-requires-heading">
+          <p class="section-heading" id="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-9b5d6326-d27c-4ece-8c72-debda705464a"><span>Dalton-Modell und Modellcharakter erläutern</span><code>9b5d6326-d27c-4ece-8c72-debda705464a</code><span class="reference-page">S. 13</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-reverse-heading">
+          <p class="section-heading" id="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d"><span>Chemische Modelle nutzen und kritisch vergleichen</span><code>6c7ce93c-7675-51da-bc0c-7d0257f7ff7d</code><span class="reference-page">S. 18</span></a></li><li><a href="#goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8"><span>Energiestufenmodell und Elektronenverteilung anwenden</span><code>f5efab9d-2c61-44ea-b36a-87f873b51fd8</code><span class="reference-page">S. 20</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-72236f2c-771e-4ab6-933a-e549ee49d15b-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-4285d84a-2c9a-4d51-8250-8bed4daf2d2e" rel="noreferrer noopener"><span>Ionen als Ladungsträger erklären</span> <code>4285d84a-2c9a-4d51-8250-8bed4daf2d2e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-fcaf8c9b-bd81-552e-9d91-43649895471e" rel="noreferrer noopener"><span>Metallmodell aus Stoffeigenschaften entwickeln</span> <code>fcaf8c9b-bd81-552e-9d91-43649895471e</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 17 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:b4baaf91968a704ad066029ada45c6d0db4c7f301b50d953e55628058c683502</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=72236f2c-771e-4ab6-933a-e549ee49d15b&amp;goalFingerprint=sha256%3Ab4baaf91968a704ad066029ada45c6d0db4c7f301b50d953e55628058c683502&amp;pageFingerprint=sha256%3A5064a1379416a57ceebb1b15739c0c247035f07de87a76dbd61c4359f14748fd&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=17" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d" data-goal-id="6c7ce93c-7675-51da-bc0c-7d0257f7ff7d" data-page-number="18" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-title"><a class="goal-self-link" href="#goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d">Chemische Modelle nutzen und kritisch vergleichen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>6c7ce93c-7675-51da-bc0c-7d0257f7ff7d</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:add6f10b3fccddca4cce0c1f467e036aa25e7090f0c7717f4a07a94a5467030c" data-rendered-digest="sha256:4241c124b0cb5b5ce183b777eaba6fbc184e423cc13fc9bfe50e6ef36a3918f3" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/6c7ce93c-7675-51da-bc0c-7d0257f7ff7d/6c7ce93c-7675-51da-bc0c-7d0257f7ff7d.jpg" alt="Drei Darstellungen eines Wassermoleküls mit unterschiedlichen Modellstärken und Grenzen.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-description-heading">
+        <p class="section-heading" id="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann beurteilen, wie gut ein Modell für eine Frage über Materie, Reaktionen, Bindungen oder Wechselwirkungen taugt. Dazu wählt sie zu einer Hypothese ein passendes analoges oder digitales Modell, vergleicht seine Vorhersage mit Beobachtungen und mit einem anderen Modell und begründet, wo es weiterentwickelt werden muss.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-requires-heading">
+          <p class="section-heading" id="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-72236f2c-771e-4ab6-933a-e549ee49d15b"><span>Kern-Hülle-Modell und Atombausteine beschreiben</span><code>72236f2c-771e-4ab6-933a-e549ee49d15b</code><span class="reference-page">S. 17</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-reverse-heading">
+          <p class="section-heading" id="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-75e2eff1-f871-5461-9e3f-26d0b333ce2f" rel="noreferrer noopener"><span>Chemische Alltagsfragen und prüfbare Hypothesen formulieren</span> <code>75e2eff1-f871-5461-9e3f-26d0b333ce2f</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6c7ce93c-7675-51da-bc0c-7d0257f7ff7d-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-86d34f1f-692d-5522-a9a4-a71c65b24de7" rel="noreferrer noopener"><span>Chemische Modelle theoriegestützt nutzen und kritisch vergleichen</span> <code>86d34f1f-692d-5522-a9a4-a71c65b24de7</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 18 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:464fa60bc3ed72b39e0a6e6019f5417e4d00e25e5e47582a6f256d5035e3919b</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=6c7ce93c-7675-51da-bc0c-7d0257f7ff7d&amp;goalFingerprint=sha256%3A464fa60bc3ed72b39e0a6e6019f5417e4d00e25e5e47582a6f256d5035e3919b&amp;pageFingerprint=sha256%3A0c7ad671c0762c2c4e7506d869ec40f87cbdee90835b9b3595328499a92444ed&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=18" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-a8800c36-d13c-5f63-962c-cf18c3795c63" data-goal-id="a8800c36-d13c-5f63-962c-cf18c3795c63" data-page-number="19" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-title"><a class="goal-self-link" href="#goal-a8800c36-d13c-5f63-962c-cf18c3795c63">Chemische Erkenntniswege und ihre Reichweite erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>a8800c36-d13c-5f63-962c-cf18c3795c63</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:5d0bd0692667e0dbc912ca19adab557782501feb572936a4e44253e626416b45" data-rendered-digest="sha256:22d24395c0b282a9722c43277cbfc50d2377470d20fbbbdf51e5b955c436346c" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/a8800c36-d13c-5f63-962c-cf18c3795c63/a8800c36-d13c-5f63-962c-cf18c3795c63.jpg" alt="Vier Comicfelder zeigen Frage, Hypothese, Vergleichsversuch mit Schutzbrille und eine Tabelle mit Temperatur und Zeit.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-description-heading">
+        <p class="section-heading" id="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem vorgegebenen chemischen Erkenntnisweg erklären, wie Fragestellung, Methoden, Beobachtungen und Interpretation zusammenwirken, welche Fragen damit chemisch beantwortbar sind und welche Unsicherheiten oder Grenzen bestehen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-requires-heading">
+          <p class="section-heading" id="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-reverse-heading">
+          <p class="section-heading" id="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6" rel="noreferrer noopener"><span>Chemische Daten auswerten und auf Hypothesen beziehen</span> <code>7d9fcc7f-1c20-5d5b-9cf6-05f6b624dab6</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-a8800c36-d13c-5f63-962c-cf18c3795c63-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1" rel="noreferrer noopener"><span>Wissenschaftliche Gültigkeitskriterien anwenden</span> <code>a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-e5a5dcd8-053c-55fd-b5c7-bba93779da53" rel="noreferrer noopener"><span>Einflüsse auf die Entwicklung chemischen Wissens bewerten</span> <code>e5a5dcd8-053c-55fd-b5c7-bba93779da53</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 19 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:b7fcb0bf294ec17da0bdf822629b0499aec3e84e6ad50aa799fbc1dbda843ed7</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=a8800c36-d13c-5f63-962c-cf18c3795c63&amp;goalFingerprint=sha256%3Ab7fcb0bf294ec17da0bdf822629b0499aec3e84e6ad50aa799fbc1dbda843ed7&amp;pageFingerprint=sha256%3A960f6108df3ec1a27a75becd49bb7cc787369900a15b0ecc73ad79ddd3efec6f&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=19" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8" data-goal-id="f5efab9d-2c61-44ea-b36a-87f873b51fd8" data-page-number="20" data-chapter-ids="structure:chemie-fundament-20261224-scope-all" aria-labelledby="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-title"><a class="goal-self-link" href="#goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8">Energiestufenmodell und Elektronenverteilung anwenden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>f5efab9d-2c61-44ea-b36a-87f873b51fd8</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-09d01a86b387c7a947b57953">Chemie</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:c58f56c0969a71353fbfd64136eeaa9d53a326fb54c77519a4a4bc13307becdb" data-rendered-digest="sha256:8cb9e0c6cc97a664eff7bbf9b9270be5551285b88380c5db4b5875874afbbc83" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/chemie/f5efab9d-2c61-44ea-b36a-87f873b51fd8/f5efab9d-2c61-44ea-b36a-87f873b51fd8.jpg" alt="Didaktische Visualisierung zum Lernziel &quot;Energiestufenmodell und Elektronenverteilung anwenden&quot;. Die lernende Person kann das Bohrsche Energiestufenmodell nutzen, Elektronenverteilungen einfacher Atome fachlich korrekt angeben und Ionisierungsenergien als experimentellen Hinweis auf Energiestufen deuten.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-description-heading">
+        <p class="section-heading" id="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann das Bohrsche Energiestufenmodell nutzen, Elektronenverteilungen einfacher Atome fachlich korrekt angeben und Ionisierungsenergien als experimentellen Hinweis auf Energiestufen deuten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-requires-heading">
+          <p class="section-heading" id="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-72236f2c-771e-4ab6-933a-e549ee49d15b"><span>Kern-Hülle-Modell und Atombausteine beschreiben</span><code>72236f2c-771e-4ab6-933a-e549ee49d15b</code><span class="reference-page">S. 17</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-reverse-heading">
+          <p class="section-heading" id="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f5efab9d-2c61-44ea-b36a-87f873b51fd8-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-8afc9ff2-9290-5ff0-96fe-bced78cd7084" rel="noreferrer noopener"><span>Energiestufenmodell: Kernidee abrufen</span> <code>8afc9ff2-9290-5ff0-96fe-bced78cd7084</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=c436b994-8f44-5134-b9f8-0c9f5d6a5ba0&amp;edition=curricular-atomic-v1#goal-e9d74940-1e0e-4511-9718-4851f49ad7a5" rel="noreferrer noopener"><span>Periodensystem zur Strukturdeutung nutzen</span> <code>e9d74940-1e0e-4511-9718-4851f49ad7a5</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 20 von 20</span>
+      <span>Buch-Digest <code>sha256:36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4</code></span>
+      <span>Ziel-Fingerprint <code>sha256:a7523909fddb3718179c6dc6c09c47dde83c6e6a61c789c75cf096af11922775</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=chemie-fundament-20261224-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=f5efab9d-2c61-44ea-b36a-87f873b51fd8&amp;goalFingerprint=sha256%3Aa7523909fddb3718179c6dc6c09c47dde83c6e6a61c789c75cf096af11922775&amp;pageFingerprint=sha256%3A21e9d230d9652845b94ce38cb08a7664c3a5519ea2093012833052179035676d&amp;bookDigest=sha256%3A36673cf3dcc51b66d1032292124f9597fb5d5cb182a238ecac07347b8994faa4&amp;page=20" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

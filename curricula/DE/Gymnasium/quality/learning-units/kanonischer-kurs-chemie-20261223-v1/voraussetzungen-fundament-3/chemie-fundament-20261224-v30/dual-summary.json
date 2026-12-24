@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:da61934c7163bd63de645968bd187796a16e0293d0fd89c801feaf88ed192f85",
+  "reviewInputFingerprint": "sha256:04fbef60bc3423d08563eed8da7f847f7a21426a584ead80f42d0a8e34bf3ed8",
+  "goalCount": 2,
+  "rounds": {
+    "first": {
+      "campaignId": "chemie-fundament-20261224-v30-a",
+      "roundId": "chemie-fundament-20261224-v30-first-pass-a",
+      "independenceGroupId": "chemie-fundament-20261224-v30-independent-a",
+      "runIds": [
+        "chemie-fundament-20261224-v30-first-pass-a.batch-001-claude"
+      ],
+      "providers": [
+        "Anthropic Claude"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude::Claude Sonnet 5.6 (claude-sonnet-5-6)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "chemie-fundament-20261224-v30-b",
+      "roundId": "chemie-fundament-20261224-v30-first-pass-b",
+      "independenceGroupId": "chemie-fundament-20261224-v30-independent-b",
+      "runIds": [
+        "chemie-fundament-20261224-v30-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::GPT-6.3 Astra (gpt-6.3-astra)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 2,
+    "unavailable": 0,
+    "requiresSynthesis": 2
+  },
+  "goals": [
+    {
+      "goalId": "a76ab487-4663-5005-8454-cb3196f3773b",
+      "firstRecordId": "chemie-fundament-20261224-v30-first-pass-a.batch-001-claude-a76ab487-4663-5005-8454-cb3196f3773b",
+      "secondRecordId": "chemie-fundament-20261224-v30-first-pass-b.batch-001-codex-a76ab487-4663-5005-8454-cb3196f3773b",
+      "firstRunId": "chemie-fundament-20261224-v30-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-fundament-20261224-v30-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+      "firstRecordId": "chemie-fundament-20261224-v30-first-pass-a.batch-001-claude-dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+      "secondRecordId": "chemie-fundament-20261224-v30-first-pass-b.batch-001-codex-dfbccd62-1203-5d1b-927d-65a4ca41bbad",
+      "firstRunId": "chemie-fundament-20261224-v30-first-pass-a.batch-001-claude",
+      "secondRunId": "chemie-fundament-20261224-v30-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

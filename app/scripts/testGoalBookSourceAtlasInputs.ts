@@ -408,7 +408,8 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   // the ester property atom and preserves its reviewed source components;
   // 32 goals remain omitted and all504 source-scope HOLDs remain.
   // The resonance goal split from the valence-line formulas adds one published goal (23 December 2026).
-  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 456, publishedCurricularAtomicGoals: 424, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 32 })
+  // So does telling pure substances from mixtures, split from the separation of mixtures (24 December 2026).
+  assert.deepEqual(chemistry.receipt.counts, { canonicalCurricularAtomicGoals: 457, publishedCurricularAtomicGoals: 425, sourceViews: 48, unresolvedSourceScopeDecisions: 504, omittedGoals: 32 })
   const stEnergyGoalId = '87d8cc68-fe82-5273-9e43-c18b566ecb6c'
   const stMathematicalMethodsSourceId = 'st-chemistry-sekii-process-standard-q-e-mathematical-methods'
   assert.deepEqual(chemistry.receipt.scopes.filter(scope => scope.jurisdiction === 'DE-ST')
@@ -619,7 +620,7 @@ export const testGoalBookSourceAtlasInputs = (prerequisiteReductionContext?: Ver
   assert.ok(!chemistry.receipt.scopes.find(s => s.key === 'DE-HE/SekII/GK')!.goalIds.includes(quantitativeGibbsGoalId),
     'The reviewed LK calculation must not widen the HE GK scope')
   assert.deepEqual(chemistry.receipt.scopes.filter(s => s.jurisdiction === 'DE-BY' || (s.jurisdiction === 'DE-HE' && s.stage === 'SekII')).map(s => [s.key, s.goalIds.length]), [
-    ['DE-BY/SekI/', 102], ['DE-BY/SekII/GK', 119], ['DE-BY/SekII/LK', 150], ['DE-HE/SekII/GK', 150], ['DE-HE/SekII/LK', 178],
+    ['DE-BY/SekI/', 103], ['DE-BY/SekII/GK', 119], ['DE-BY/SekII/LK', 150], ['DE-HE/SekII/GK', 150], ['DE-HE/SekII/LK', 178],
   ], 'Reviewed Chemistry routes must retain their exact BY/HE source scopes')
   assert.deepEqual([...new Set(chemistry.receipt.scopes.flatMap(s => s.witnesses.filter(w => w.profileBasis === 'authored-view').map(() => s.jurisdiction)))].sort(), ['DE-BB', 'DE-BE'])
   // Every grouped witness expands back to the exact original provenance record.
