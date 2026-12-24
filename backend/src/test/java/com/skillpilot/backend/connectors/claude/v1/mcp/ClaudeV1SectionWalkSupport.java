@@ -412,13 +412,15 @@ abstract class ClaudeV1SectionWalkSupport {
         boolean national = individualSection != null && "DE".equals(individualSection.jurisdiction());
         if (individualSection != null) {
             var parent = context();
-            // Without AutoPilot the course without a Land offers the closing task of the block before the joint task.
+            // The course without a Land closes the block before the joint task, whoever chooses.
             assertThat(chooseGoal(parent, autoPilot))
-                    .isEqualTo(national && !autoPilot ? NATIONAL_CLOSINGS.get(TANGENT_EXAM) : MOTION_CLOSING);
+                    .isEqualTo(national ? NATIONAL_CLOSINGS.get(TANGENT_EXAM) : MOTION_CLOSING);
             if (!autoPilot) assertThat(frontierIds(parent)).contains(MOTION_CLOSING);
             assertThat(frontierIds(parent)).doesNotContain(TANGENT_EXAM);
             assertThat(descend(chain(individualSection))).isTrue();
         }
+        // AutoPilot closes the block before the older individual check. The list offers the check first.
+        if (national && autoPilot) passNationalClosing(TANGENT_EXAM, true, reviewed, Set.of(TANGENT_CARD));
         JsonNode offer = context();
         String next = chooseGoal(offer, autoPilot);
         assertThat(next).isEqualTo(TANGENT_EXAM);
@@ -427,7 +429,7 @@ abstract class ClaudeV1SectionWalkSupport {
         JsonNode retry = retryMotionAssessment(exam, TANGENT_EXAM);
         passMotionAssessment(retry, TANGENT_EXAM, 6);
         newChat();
-        if (national) passNationalClosing(TANGENT_EXAM, autoPilot, reviewed, Set.of(TANGENT_CARD));
+        if (national && !autoPilot) passNationalClosing(TANGENT_EXAM, false, reviewed, Set.of(TANGENT_CARD));
         var earned = learnerService.getMastery(learnerId);
         assertThat(earned).containsEntry(TANGENT_EXAM, 1.0);
         assertThat(earned.getOrDefault(MOTION_CLOSING, 0.0)).isZero();

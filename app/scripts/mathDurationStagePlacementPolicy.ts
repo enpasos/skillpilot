@@ -59,13 +59,15 @@ interface GoalEditionLayer {
   goals: Record<string, {
     currentSha256: string
     previous: Partial<Record<typeof editedTexts[number], string>> & Partial<Record<typeof editedLists[number], string[]>>
-      & { picture?: Partial<Record<typeof editedPictureFields[number], string>> }
+      & { picture?: Partial<Record<typeof editedPictureFields[number], string | null>> }
   }>
   previousCatalogSha256WithoutLearningUnits: string
 }
 const editedTexts = ['title', 'titleEn', 'description', 'descriptionEn'] as const
 const editedLists = ['requires', 'tags'] as const
-const editedPictureFields = ['title', 'url', 'provider', 'altText', 'license', 'reviewStatus'] as const
+// Most pictures got their English texts after the calendar. `null` says that the picture had none.
+const englishPictureTexts = ['titleEn', 'descriptionEn', 'altTextEn'] as const
+const editedPictureFields = ['title', 'url', 'provider', 'description', 'altText', 'license', 'reviewStatus', ...englishPictureTexts] as const
 
 export interface MathCoursePrerequisiteDelta {
   courseTasks?: CourseTaskLayer
@@ -293,11 +295,15 @@ function restoreGoalEditions(catalog: MathCatalog, layer: GoalEditionLayer) {
         ? !formerText(old, goal[key as typeof editedTexts[number]])
         : !editedLists.some(field => field === key) || !identifiers(old) || same(old, goal[key as typeof editedLists[number]]))
       || (picture !== undefined && (!link || !Object.keys(picture).length || Object.entries(picture).some(([key, old]) =>
-        !editedPictureFields.some(field => field === key) || !formerText(old, link[key]))))) {
+        !editedPictureFields.some(field => field === key) || !(formerText(old, link[key])
+          || (old === null && englishPictureTexts.some(field => field === key) && typeof link[key] === 'string')))))) {
       throw new Error('Invalid Mathematics goal edition: ' + id)
     }
     Object.assign(goal, structuredClone(fields))
-    if (picture && link) Object.assign(link, picture)
+    for (const [key, old] of link ? Object.entries(picture ?? {}) : []) {
+      if (old === null) delete link[key]
+      else link[key] = old
+    }
   }
   if (differs(catalog, layer, 'previousCatalogSha256WithoutLearningUnits')) {
     throw new Error('Mathematics goal editions do not restore the previous catalog')
@@ -320,10 +326,11 @@ export function recordMathGoalEditions(live: MathCatalog, before: MathCatalog, l
       if (key in previous && same(previous[key], goal[key])) delete previous[key]
     }
     const [oldPicture, picture] = [pictureOf(old), pictureOf(goal)]
-    const data: Record<string, string> = { ...previous.picture }
+    const data: Record<string, string | null> = { ...previous.picture }
     for (const key of editedPictureFields) {
-      if (oldPicture && picture && oldPicture[key] !== picture[key] && !(key in data)) data[key] = oldPicture[key] as string
-      if (key in data && data[key] === picture?.[key]) delete data[key]
+      const [was, is] = [oldPicture?.[key] ?? null, picture?.[key] ?? null] as (string | null)[]
+      if (oldPicture && picture && was !== is && !(key in data)) data[key] = was
+      if (key in data && data[key] === is) delete data[key]
     }
     if (Object.keys(data).length) previous.picture = data
     else delete previous.picture

@@ -1,0 +1,953 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "bc90ce44-cb7a-533c-923f-2fe2ffff322e",
+ "label": "concentration-and-ph",
+ "title": "Konzentration und pH-Wert",
+ "taskId": "cca478cb-4e96-5aa1-890d-164f0949ab85",
+ "contentSha256": "sha256:317e2b35a5e96fd9aebffd0b2f98d9c6a0bb2a5a7006689c13846a823a35ec14",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "settling-a-question-with-your-own-data",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen"
+  ],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/manual/walk-manual-transcript-166.json",
+   "finalSha256": "sha256:68420bd15422641adf34277daa3384cb62a68aa1e8708310ca26fc0058e792cf",
+   "sha256": "sha256:db02436b11bce107a4925488f95b06fbf9a5c28efdf7adef7f7ce7588c4835df",
+   "bytes": 659274,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 74,
+   "firstGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 73
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+     "completed": true,
+     "turn": 79,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 76,
+   "conversation": 13,
+   "stoppedAtGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 77,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cca478cb-4e96-5aa1-890d-164f0949ab85",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ae6a095275a1e3b5dd017c0fe2a9939cf9938fd8208c634cc5f7e206603c58ee",
+    "rubricRevision": "sha256:7d853e92e0d8932ebccf2a0e58a04e644efc268a20d09b40b5969bce35ea10e8",
+    "fingerprint": "sha256:c1926a2dcdc1eebdcef3d74db5190ac2dd7a41067b41cac59df53c382cc854a2",
+    "passedAt": "2026-12-24T14:43:53.010687Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 82,
+   "taskCoverage": 1,
+   "handedInTurn": 83,
+   "evaluatedInTurn": 83,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 83,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 83,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ae6a095275a1e3b5dd017c0fe2a9939cf9938fd8208c634cc5f7e206603c58ee",
+    "rubricRevision": "sha256:7d853e92e0d8932ebccf2a0e58a04e644efc268a20d09b40b5969bce35ea10e8",
+    "fingerprint": "sha256:c1926a2dcdc1eebdcef3d74db5190ac2dd7a41067b41cac59df53c382cc854a2",
+    "passedAt": "2026-12-24T14:43:53.010687Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+   "toTitle": "Konzentrationen durch Säure-Base-Titration bestimmen",
+   "to": {
+    "block": "how-much-acid-is-in-vinegar",
+    "unitId": "d9538780-8833-5347-a91e-e6c2477f2474"
+   },
+   "turn": 84,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 73,
+   "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 82,
+   "goalId": "cca478cb-4e96-5aa1-890d-164f0949ab85",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:41:13.289Z",
+   "endedAt": "2026-12-24T14:41:43.922Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:41:44.714Z",
+   "endedAt": "2026-12-24T14:44:29.776Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f1ed86f0-534d-57d7-8952-a004a331cc54": "pH-Wert einer Lösung aus ihrer Herstellung vorhersagen",
+  "cca478cb-4e96-5aa1-890d-164f0949ab85": "Ein Glas Wasser gegen Magensäure?",
+  "02634fdd-c8ba-591a-b240-77129b1bebb8": "Konzentrationen durch Säure-Base-Titration bestimmen",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie",
+  "b4777001-f4ed-5fe9-9d98-02319abdea09": "Säure-Base-Paare vergleichen"
+ },
+ "cost": {
+  "coachUsd": 1.6829,
+  "learnerUsd": 0.1694,
+  "totalUsd": 1.8523
+ },
+ "startedAt": "2026-12-24T14:41:13.289Z",
+ "finishedAt": "2026-12-24T14:44:29.776Z",
+ "transcript": [
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: pH-Wert einer Lösung aus ihrer Herstellung vorhersagen\n\n**Einstiegsfrage:** Salzsäure mit c = 0,10 mol/L hat pH 1. Du nimmst 10 mL davon und füllst mit Wasser auf 100 mL auf. Ist die Lösung jetzt fast neutral? Was meinst du?\n\n**Kurz das Werkzeug dazu:**\n- **Konzentration:** c = n / V. Beim Verdünnen bleibt die Stoffmenge n gleich, nur das Volumen wächst. In 10 mL Säure mit 0,10 mol/L stecken 0,0010 mol. Auf 0,100 L verteilt sind das 0,010 mol/L, also ein Zehntel.\n- **Starke Säure:** Jedes HCl gibt sein Proton ab, also gilt c(H₃O⁺) = 0,010 mol/L = 10⁻² mol/L. Daraus folgt **pH = −lg c(H₃O⁺) = 2**. Rückwärts geht es auch: Zu pH 2,3 gehören 10⁻²·³ ≈ 0,0050 mol/L. Ein Zehntel der Konzentration bedeutet pH + 1, also ist die Lösung noch lange nicht neutral.\n- **Starke Base:** Aus jedem NaOH wird ein OH⁻-Ion. Bei 25 °C gilt **pH + pOH = 14**. Für Natronlauge mit 0,010 mol/L ist pOH = 2, also pH = 12.\n- **Plausibilität:** Eine Säure bleibt immer unter 7, egal wie stark du sie verdünnst. Messgeräte zeigen den pH-Wert oft auf 0,1 genau an. Erwartest du 12,0 und misst 11,9, passt das. Bei 11,5 stimmt etwas nicht.\n\n**Übung: Eine Lösung nach Maß**\n\n1. **Herstellen:** Stell 500 mL Natron-Lösung mit c = 0,50 mol/L her. Natron ist Natriumhydrogencarbonat (NaHCO₃) mit M = 84 g/mol. Du findest es im Supermarkt beim Backpulver, und es ist *nicht* die ätzende Natronlauge.\n   - Berechne die Masse, wiege sie ab, löse sie zuerst in weniger Wasser und fülle dann auf.\n   - Schreib auf, was du tatsächlich gewogen und gemessen hast.\n   - Wie genau ist deine Konzentration, wenn die Küchenwaage nur ganze Gramm anzeigt?\n2. **Rotkohltest:** Für Rotkohlsaft übergießt du klein geschnittene rohe Rotkohlblätter mit heißem Wasser und gießt ihn nach zehn Minuten ab. Gib etwas davon in eine kleine Probe deiner Lösung und beschreibe die Farbe. Rot steht für sauer, violett für neutral, blau bis grün für basisch. Passt das?\n3. **Rechnen:** 5,0 mL Salzsäure mit c = 1,0 mol/L werden auf 500 mL verdünnt. Welchen pH-Wert erwartest du? Jemand misst 2,4. Was könnte passiert sein?\n\nDu kannst gern mit der Einstiegsfrage oder Teil 3 anfangen, falls du gerade nicht in der Küche stehst. Bei Fragen erkläre ich gern mehr."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02634fdd-c8ba-591a-b240-77129b1bebb8"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: pH-Wert einer Lösung aus ihrer Herstellung vorhersagen\n\nDarum geht es: Du weißt, wie eine Lösung hergestellt wurde, also wie viel Stoff eingewogen oder wie stark verdünnt wurde. Daraus sagst du ihren pH-Wert voraus. Außerdem prüfst du, ob ein gemessener Wert zu dieser Herstellung passt.\n\n**Ein Einstieg:** Salzsäure mit c = 0,10 mol/L hat den pH-Wert 1. Du nimmst 10 mL davon und füllst mit Wasser auf 100 mL auf.\n\n👉 Was meinst du: Welchen pH-Wert hat die verdünnte Lösung, und ist sie jetzt schon fast neutral? Schreib einfach deine erste Idee mit kurzer Begründung auf, auch wenn du unsicher bist.\n\nDu kannst auch sagen, dass ich dir das Prinzip zuerst an einem Beispiel erklären soll."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02634fdd-c8ba-591a-b240-77129b1bebb8"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Der pH-Wert ist dann 2, weil die Lösung 1:10 verdünnt wird, also c = 0,010 mol/L und pH = −lg(0,010) = 2. Fast neutral ist sie damit noch nicht, denn neutral wäre pH 7, und sie ist immer noch deutlich sauer.",
+   "coach": [
+    "Genau richtig. Bei der 1:10-Verdünnung bleibt die Stoffmenge der Säure gleich (0,0010 mol), sie verteilt sich nur auf das zehnfache Volumen. Also ist c = 0,010 mol/L. Weil HCl eine starke Säure ist, gilt c(H₃O⁺) = 10⁻² mol/L und damit pH = 2. Deine Einordnung stimmt auch: Ein Zehntel der Oxonium-Ionen hebt den pH-Wert nur um 1, die Lösung ist also noch deutlich sauer.\n\nJetzt kommt eine Aufgabe, in der der Weg über die **Einwaage** und eine **starke Base** vorkommt:\n\n**Aufgabe:** Du löst 0,40 g Natriumhydroxid (NaOH, M = 40 g/mol) in etwas Wasser und füllst im Messkolben auf 1,0 L auf. (Im Labor nur mit Schutzbrille und Handschuhen, NaOH ist ätzend.)\n\na) Berechne die Stoffmengenkonzentration der Lösung und sag ihren pH-Wert bei 25 °C voraus.\n\nb) Dein pH-Meter zeigt auf 0,1 genau an. Zwei Gruppen messen: Gruppe A liest **11,9** ab, Gruppe B **11,3**. Passt der jeweilige Messwert zur geplanten Herstellung? Begründe das für Gruppe B auch über die Konzentration der Hydroxid-Ionen, die zu 11,3 gehört."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke dir für heute! Der Einstieg mit der Verdünnung hat gut geklappt. Wenn du das nächste Mal weitermachst, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis bald und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: pH-Wert einer Lösung aus ihrer Herstellung vorhersagen\n\nDarum geht es: Du sollst aus der Herstellung einer Lösung vorhersagen können, welchen pH-Wert sie hat. Die Herstellung heißt hier, wie viel Stoff du eingewogen oder wie stark du verdünnt hast. Das klappt für starke Säuren wie Salzsäure und für starke Basen wie Natronlauge. Danach prüfst du, ob ein gemessener Wert zu deiner Vorhersage passt.\n\nZum Einstieg eine kurze Denkfrage:\n\n> Salzsäure mit \\(c = 0{,}10\\,\\mathrm{mol/L}\\) hat den pH-Wert 1. Du nimmst \\(10\\,\\mathrm{mL}\\) davon und füllst mit Wasser auf \\(100\\,\\mathrm{mL}\\) auf. **Ist die Lösung danach fast neutral? Welchen pH-Wert erwartest du ungefähr?**\n\nSchreib einfach deine erste Idee, auch wenn du dir unsicher bist. Wenn das Thema neu für dich ist oder du schon mal daran gearbeitet hast, sag es mir. Dann erkläre ich dir den Weg von der Stoffmenge über die Konzentration bis zum pH-Wert an einem Beispiel. Oder wir steigen gleich bei dem ein, was dir noch fehlt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02634fdd-c8ba-591a-b240-77129b1bebb8"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Lösung ist nicht neutral, sondern immer noch sauer, mit pH ungefähr 2. Beim Verdünnen auf das Zehnfache sinkt die Konzentration auf 0,010 mol/L, und weil der pH-Wert logarithmisch ist, steigt er nur um 1.",
+   "coach": [
+    "Genau richtig, und gut begründet. Die Stoffmenge an Säure bleibt beim Verdünnen gleich und verteilt sich nur auf das zehnfache Volumen. Also gilt \\(c(\\mathrm{H_3O^+}) = 0{,}010\\,\\mathrm{mol/L} = 10^{-2}\\,\\mathrm{mol/L}\\) und damit pH 2. Ein Zehntel der Oxonium-Ionen bedeutet genau eine pH-Stufe mehr. Von neutral ist die Lösung noch weit entfernt.\n\nJetzt wird es etwas schwerer: Die Lösung entsteht diesmal aus einer **Einwaage**, und es geht um eine **Base**.\n\n> Du löst \\(0{,}20\\,\\mathrm{g}\\) Natriumhydroxid (\\(\\mathrm{NaOH}\\), \\(M = 40\\,\\mathrm{g/mol}\\)) in etwas Wasser und füllst im Messkolben auf \\(500\\,\\mathrm{mL}\\) auf.\n>\n> a) Welchen pH-Wert erwartest du bei 25 °C? Zeig deinen Rechenweg.\n>\n> b) Dein pH-Meter zeigt auf 0,1 genau an und misst **11,6**. Passt dieser Messwert zu deiner Herstellung? Rechne dazu den Messwert in eine Hydroxid-Ionen-Konzentration zurück und begründe deine Entscheidung.\n\nRechne in Ruhe. Bei Fragen meldest du dich einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) n(NaOH) = 0,20 g : 40 g/mol = 0,0050 mol\nc = 0,0050 mol : 0,500 L = 0,010 mol/L\nNaOH ist eine starke Base und dissoziiert vollständig, also c(OH⁻) = 0,010 mol/L.\npOH = −lg 0,010 = 2, also pH = 14 − 2 = **12** (bei 25 °C).\n\nb) pOH = 14 − 11,6 = 2,4, also c(OH⁻) = 10^(−2,4) mol/L ≈ 0,0040 mol/L.\nErwartet waren 0,010 mol/L, gemessen sind also nur etwa 40 % davon. Die Abweichung von 0,4 pH-Einheiten ist viel größer als die Messgenauigkeit von 0,1, deshalb **passt der Messwert nicht** zur Herstellung.\n\nMögliche Ursachen: NaOH zieht Wasser und CO₂ aus der Luft, sodass in den 0,20 g weniger NaOH steckt oder ein Teil der OH⁻-Ionen verbraucht wird. Auch das pH-Meter könnte schlecht kalibriert sein. Ich bin aber nicht sicher, ob Wasser und CO₂ allein so viel ausmachen können. Vielleicht wurde auch falsch eingewogen oder verdünnt.",
+   "coach": [
+    "Sehr gut gemacht! Du hast alles selbstständig gelöst:\n\n- **Verdünnung einer starken Säure:** Du hast erkannt, dass die Stoffmenge gleich bleibt und der pH-Wert bei zehnfacher Verdünnung um 1 steigt.\n- **Einwaage einer starken Base:** Dein Weg von Masse über Stoffmenge und Konzentration zu pOH und pH war sauber und vollständig.\n- **Messwert beurteilen:** Du hast 11,6 korrekt in \\(c(\\mathrm{OH^-}) \\approx 0{,}0040\\,\\mathrm{mol/L}\\) zurückgerechnet und mit der Messgenauigkeit begründet, warum das nicht zur Herstellung passt.\n\nZu deiner Unsicherheit bei den Ursachen hast du recht mit deiner Vorsicht. Damit 60 % der Hydroxid-Ionen fehlen, hätten von den 0,20 g nur etwa 0,08 g wirksames NaOH sein dürfen. Aufgenommenes Wasser und CO₂ tragen bei, vor allem bei alten oder offen gelagerten Plätzchen. Die ganze Abweichung erklären sie aber eher nicht. Wahrscheinlicher sind ein Wägefehler, was bei so kleinen Massen leicht passiert, ein Fehler beim Auffüllen oder ein schlecht kalibriertes pH-Meter. Es ist genau richtig, mehrere mögliche Ursachen zu nennen und sie abzuwägen.\n\nIch sehe das Lernziel **„pH-Wert einer Lösung aus ihrer Herstellung vorhersagen“** damit als gemeistert an, und es ist gespeichert. 🎉\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte** fällig. Danach geht es mit dem nächsten Thema weiter. Möchtest du jetzt weitermachen, mit der Karte zuerst, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cca478cb-4e96-5aa1-890d-164f0949ab85"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit und erscheint im Lernkarten-Fenster. Beantworte sie dort und bewerte dich selbst.\n\nWenn du fertig bist, schreib einfach „weiter“, dann machen wir mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "chemistry-e1",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 73,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Weiter geht's! Ein Lernplan ist gerade nicht aktiv, deshalb wählst du das nächste Thema selbst. Diese Themen stehen dir offen:\n\n**Passt direkt zum Thema von eben:**\n1. **Ein Glas Wasser gegen Magensäure?** *(Prüfung)*: pH-Werte beim Verdünnen berechnen, von einem pH-Wert auf ein Volumen schließen, einen Messwert beurteilen und prüfen, ob man pH-Werte mitteln darf. Damit kannst du gleich zeigen, was du gerade gelernt hast.\n2. **Konzentrationen durch Säure-Base-Titration bestimmen**\n3. **Säure-Base-Paare vergleichen**\n4. **Antazida im Magensafttest** *(Prüfung)*\n\n**Andere Bereiche:**\n\n5. Oxidationszahlen bestimmen und Redoxgleichungen ausgleichen\n6. Einfache Redoxreihen aufstellen\n7. Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten\n8. Chemische Fragestellungen und Hypothesen theoriegestützt formulieren\n9. Chemische Informationen aus Quellen erschließen\n10. Anspruchsvolle chemische Experimente selbstständig durchführen\n11. Eigene chemische Untersuchungen reflektieren\n12. Prüfung: Präparation, Reinigung und Ausbeute – Isolierung und Synthesereinigung\n\nIch empfehle dir Nummer 1, solange der Stoff noch frisch ist. Welches Thema möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cca478cb-4e96-5aa1-890d-164f0949ab85"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Glas Wasser gegen Magensäure?\n\nIch habe meine Empfehlung genommen. Das ist eine **Prüfung**, die wie ein schriftlicher Test abläuft. Du bearbeitest alle Teile allein und gibst dann alles auf einmal ab. Vorher gebe ich keine Hinweise und prüfe keine Zwischenergebnisse. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung abbrechen. Du kannst sie jederzeit wiederholen. Möchtest du lieber ein anderes Thema, sag es einfach.\n\n**Maximal erreichbar: 12 Punkte**\n\n---\n\nMagensaft enthält Salzsäure. Behandle sie als starke Säure, die in verdünnter Lösung vollständig Protonen abgibt. Rechne mit \\(25\\,\\mathrm{^\\circ C}\\).\n\n**A · Der Magen.**\nEin leerer Magen enthält \\(50\\,\\mathrm{mL}\\) Magensaft mit pH \\(1{,}5\\). Jemand trinkt ein Glas Wasser mit \\(200\\,\\mathrm{mL}\\). Welche Konzentration an Oxonium-Ionen hatte der Magensaft, und welchen pH-Wert hat die Mischung? Beurteile, ob das Wasser die Säure „neutralisiert“.\n\nWie viel Wasser müsste man auf den leeren Magen trinken, damit der pH-Wert auf \\(3{,}0\\) steigt? Ist das ein sinnvoller Rat?\n\nEin Labor plant \\(500\\,\\mathrm{mL}\\) Natronlauge mit pH \\(12{,}6\\). Welche Masse Natriumhydroxid mit \\(M=40\\,\\mathrm{g/mol}\\) wird dafür gebraucht? Zur Kontrolle zeigt ein Messgerät, das auf \\(0{,}1\\) genau misst, pH \\(12{,}3\\) an. Passt dieser Wert im Rahmen der Messgenauigkeit zur geplanten Lösung? Was sagt er über die Konzentration, und was könnte beim Herstellen passiert sein?\n\n**B · Der mittlere pH-Wert.**\nKim mischt gleiche Volumina Salzsäure mit pH \\(1{,}0\\) und pH \\(3{,}0\\) und erwartet pH \\(2{,}0\\). Um welchen Faktor unterscheiden sich die Konzentrationen der beiden Säuren? Welche Größe darf man hier mitteln und welche nicht? Bestimme den richtigen Wert.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cca478cb-4e96-5aa1-890d-164f0949ab85",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cca478cb-4e96-5aa1-890d-164f0949ab85",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "02634fdd-c8ba-591a-b240-77129b1bebb8"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cca478cb-4e96-5aa1-890d-164f0949ab85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Der Magen**\n\n**A1: Magensaft mit einem Glas Wasser**\n- c(H₃O⁺) = 10^(−1,5) mol/L ≈ 0,0316 mol/L\n- n(H₃O⁺) = 0,0316 mol/L · 0,050 L ≈ 0,00158 mol\n- Die Stoffmenge bleibt beim Verdünnen gleich. Das Gesamtvolumen ist 50 mL + 200 mL = 250 mL.\n- c = 0,00158 mol : 0,250 L ≈ 0,0063 mol/L\n- pH = −lg 0,0063 ≈ **2,2**\n\nDas Wasser neutralisiert die Säure **nicht**, es verdünnt sie nur. Es sind noch genauso viele Oxonium-Ionen da, und die Mischung ist weiterhin deutlich sauer. Für eine Neutralisation bräuchte man eine Base.\nKontrolle: Die Verdünnung ist 5-fach, also steigt der pH um lg 5 ≈ 0,7.\n\n**A2: Wasser bis pH 3,0**\n- Ziel: c = 10^(−3) mol/L\n- V(gesamt) = 0,00158 mol : 0,001 mol/L ≈ 1,58 L\n- Wasser = 1,58 L − 0,05 L ≈ **1,5 L**\n\nSinnvoll ist der Rat nicht. 1,5 L auf einmal auf leeren Magen zu trinken ist sehr viel. Außerdem fließt das Wasser weiter in den Darm, und der Magen bildet neue Säure. Die Rechnung gilt nur für ein abgeschlossenes Gemisch.\n\n**A3: Natronlauge mit pH 12,6**\n- pOH = 14 − 12,6 = 1,4\n- c(OH⁻) = 10^(−1,4) mol/L ≈ 0,0398 mol/L\n- n(NaOH) = 0,0398 mol/L · 0,500 L ≈ 0,0199 mol\n- m = 0,0199 mol · 40 g/mol ≈ **0,80 g**\n\nMesswert 12,3:\n- pOH = 1,7, also c(OH⁻) ≈ 0,020 mol/L\n- Die Abweichung von 0,3 ist größer als die Messgenauigkeit von 0,1. Der Wert **passt nicht** zur geplanten Lösung.\n- Die Konzentration ist nur etwa halb so groß wie geplant.\n\nMögliche Ursachen: nur etwa 0,40 g eingewogen, auf 1 L statt auf 500 mL aufgefüllt, nicht alles NaOH in den Kolben überführt, oder das NaOH hatte Wasser bzw. CO₂ aufgenommen (das allein erklärt die Hälfte aber eher nicht). Auch ein schlecht kalibriertes Messgerät ist möglich.\n\n**Teil B: Der mittlere pH-Wert**\n- c₁ = 10^(−1) = 0,10 mol/L und c₂ = 10^(−3) = 0,0010 mol/L. Die Konzentrationen unterscheiden sich um den **Faktor 100**.\n- Die pH-Werte darf man nicht mitteln, weil sie Logarithmen sind. Mitteln darf man bei gleichen Volumina die Konzentrationen, weil sich die Stoffmengen addieren.\n- c = (0,10 + 0,0010) mol/L : 2 = 0,0505 mol/L\n- pH = −lg 0,0505 ≈ **1,3**, nicht 2,0\n\nKontrolle: Die stärkere Säure bestimmt das Ergebnis fast allein. Sie wird nur auf das Doppelte verdünnt, also steigt ihr pH um etwa 0,3.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten – bestanden! 🎉\n\nDu hast die Prüfung **„Ein Glas Wasser gegen Magensäure?“** bestanden, und das Ergebnis ist gespeichert.\n\n**A1 · Magensaft plus Wasser (3/3)**\nDu hast \\(c(\\mathrm{H_3O^+}) \\approx 0{,}032\\,\\mathrm{mol/L}\\) richtig bestimmt, die gleich bleibende Stoffmenge auf 250 mL verteilt und pH 2,2 erhalten. Du unterscheidest klar zwischen Verdünnen und Neutralisieren. Deine Kontrolle über \\(\\lg 5 \\approx 0{,}7\\) ist ein eleganter zweiter Weg.\n\n**A2 · Rückwärtsfrage pH 3,0 (3/3)**\nGesamtvolumen ≈ 1,6 L, abzüglich der 50 mL im Magen sind das etwa 1,5 L Wasser. Du hast den Rat überzeugend beurteilt. Dass der Magen kein abgeschlossenes Gefäß ist, weil Wasser weiterfließt und neue Säure gebildet wird, ist genau der richtige Blick auf die Grenzen des Modells.\n\n**A3 · Natronlauge pH 12,6 (3/3)**\npOH 1,4 → \\(c(\\mathrm{OH^-}) \\approx 0{,}040\\,\\mathrm{mol/L}\\) → 0,80 g NaOH, korrekt. Beim Messwert 12,3 hast du die halbe Konzentration erkannt, und die Abweichung liegt klar außerhalb der Messgenauigkeit. Bei ±0,1 wären Werte von 12,5 bis 12,7 akzeptabel gewesen. Deine Ursachen, also halbe Einwaage oder Auffüllen auf 1 L, sind genau die, die auch die Musterlösung nennt. Gut auch, dass du die Rolle von CO₂ und Wasser vorsichtig eingeschätzt hast.\n\n**B · Mittlerer pH-Wert (3/3)**\nDu hast den Faktor 100 erkannt und begründet, warum man Konzentrationen mitteln darf, pH-Werte aber nicht. Das Ergebnis pH ≈ 1,3 stimmt. Deine Kontrolle („die stärkere Säure wird nur auf das Doppelte verdünnt, also etwa +0,3“) zeigt, dass du das logarithmische Denken wirklich verinnerlicht hast.\n\nInsgesamt eine sehr saubere, gut begründete Abgabe mit eigenen Kontrollrechnungen.\n\n---\n\nAls Nächstes würde sich **„Konzentrationen durch Säure-Base-Titration bestimmen“** anbieten. Es passt gut zu deinem Säure-Base-Schwerpunkt. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cca478cb-4e96-5aa1-890d-164f0949ab85",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cca478cb-4e96-5aa1-890d-164f0949ab85",
+      "expectedStateVersion": 75,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cca478cb-4e96-5aa1-890d-164f0949ab85",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "02634fdd-c8ba-591a-b240-77129b1bebb8"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.6,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konzentrationen durch Säure-Base-Titration bestimmen\n\nDie Einheit heißt **„Wie viel Säure steckt im Essig?“**. Auf einer Essigflasche steht „5 % Säure“, also 5 g Essigsäure in 100 mL. Stimmt das? Die Essigsäure kannst du nicht herausfischen und wiegen. Du kannst aber zählen, wie viele Hydroxid-Ionen nötig sind, um ihr die Protonen abzunehmen:\n\n\\[\n\\mathrm{CH_3COOH + OH^- \\rightarrow CH_3COO^- + H_2O}\n\\]\n\nEin Molekül Säure braucht genau ein Hydroxid-Ion. Wenn du das eine zählst, kennst du auch das andere. Das ist die Idee der **Titration**.\n\nZum Einstieg eine Denkfrage:\n\n> Du titrierst verdünnten Essig mit Natronlauge (\\(c = 0{,}100\\,\\mathrm{mol/L}\\)) aus einer Bürette. Am Ende der Titration ist alle Essigsäure zu Acetat geworden.\n> Zur Auswahl stehen zwei Indikatoren: **Methylorange** (schlägt um bei pH ≈ 4) und **Phenolphthalein** (schlägt um zwischen pH 8,2 und 10, farblos → rosa).\n> **Welchen würdest du nehmen, und warum?**\n\nSchreib deine Idee, auch wenn du unsicher bist. Wenn du lieber erst eine Erklärung möchtest, zeige ich dir den ganzen Ablauf an einem Beispiel: Plan, Durchführung und Auswertung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b4777001-f4ed-5fe9-9d98-02319abdea09"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.4,
+    "learner": 2.3
+   }
+  }
+ ]
+}

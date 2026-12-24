@@ -1,0 +1,642 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "234e913f-3718-5f7e-815f-d4ceafe80dc8",
+ "label": "polyesters-and-polyamides",
+ "title": "Polyester und Polyamide",
+ "taskId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+ "contentSha256": "sha256:6743f7b559ad37ebe8ed70cb67c69e3227fa017d2a35334b6bc7207ba8340e8a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Polyester und Polyamide: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2ae85b00a1d4374424ddf76181fdfefba20c6476d0fb3d16ec7292d41b39f8c8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 15,
+  "sequence": [
+   "when-one-formula-is-not-enough",
+   "bromine-at-the-double-bond",
+   "from-monomer-to-plastic",
+   "polyesters-and-polyamides",
+   "tailor-made-plastics",
+   "judging-plastics",
+   "why-the-carboxy-group-is-acidic",
+   "forming-and-splitting-esters"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 102,
+  "conversations": 19,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q1-gk/autopilot/walk-autopilot-transcript-102.json",
+   "finalSha256": "sha256:d728a5c31de34121e17af98c72c9dd331a21c62323b177f4354fe04685f8bad1",
+   "sha256": "sha256:32c4b0f1d9800984db327099548c1882824507546c6dedfc64353f72e18c346c",
+   "bytes": 405211,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 50,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 45,
+   "firstGoalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+   "chosenBy": "backend",
+   "startedInTurn": 44
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+     "completed": true,
+     "turn": 47,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 48,
+   "conversation": 8,
+   "stoppedAtGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 9,
+   "turn": 49,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:98b752f162bb041727d6205ed6a5fa74f9634efeaf32bba99c6d0da9c75de25e",
+    "rubricRevision": "sha256:948d52f51a9a065b9186adab241ebe989291303d49efce75f17b1fe44907d201",
+    "fingerprint": "sha256:bc3c926736edccc638884f3bda437df232f5f7225a7a6b75f8dbbb2dde31be3a",
+    "passedAt": "2026-12-24T15:22:30.302002Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 49,
+   "taskCoverage": 1,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:98b752f162bb041727d6205ed6a5fa74f9634efeaf32bba99c6d0da9c75de25e",
+    "rubricRevision": "sha256:948d52f51a9a065b9186adab241ebe989291303d49efce75f17b1fe44907d201",
+    "fingerprint": "sha256:bc3c926736edccc638884f3bda437df232f5f7225a7a6b75f8dbbb2dde31be3a",
+    "passedAt": "2026-12-24T15:22:30.302002Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e6cb2efa-0fd5-518d-9df2-c75aa71fa4c6",
+   "toTitle": "Biokunststoff aus Milchsäure",
+   "to": {
+    "outside": true
+   },
+   "turn": 50,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 44,
+   "goalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 47,
+   "goalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "e6cb2efa-0fd5-518d-9df2-c75aa71fa4c6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 8,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:20:39.131Z",
+   "endedAt": "2026-12-24T15:21:36.830Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 9,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:21:37.545Z",
+   "endedAt": "2026-12-24T15:22:41.789Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9b942490-ad8f-52ba-8c5a-f8a9792b7db5": "Polykondensation verstehen",
+  "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c": "Zwei Schläuche, eine Analyse",
+  "e6cb2efa-0fd5-518d-9df2-c75aa71fa4c6": "Biokunststoff aus Milchsäure",
+  "998ced7f-8c83-5fea-8220-52c27c53a771": "Zwei Drucker in der Werkstatt",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten"
+ },
+ "cost": {
+  "coachUsd": 1.1014,
+  "learnerUsd": 0.1325,
+  "totalUsd": 1.2339
+ },
+ "startedAt": "2026-12-24T15:20:39.131Z",
+ "finishedAt": "2026-12-24T15:22:41.789Z",
+ "transcript": [
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Harz zum Werkstück**\n\n**Entstehung des kleinen Moleküls**\n\n1. Start, UV-Licht spaltet den Starter: Z–Z → 2 Z•\n2. Z• bindet an das CH₂-Ende von M: Z• + CH₂=CHX → Z–CH₂–CHX•\n3. Ein Teil dieser Radikale lagert ein weiteres M an: Z–CH₂–CHX• + CH₂=CHX → Z–CH₂–CHX–CH₂–CHX•\n4. Abbruch durch Rekombination, das lange Radikal trifft auf das kurze:\nZ–CH₂–CHX–CH₂–CHX• + •CHX–CH₂–Z → Z–CH₂–CHX–CH₂–CHX–CHX–CH₂–Z\n\nZuletzt wurde die **C–C-Bindung zwischen den beiden benachbarten CHX-Gruppen** geknüpft. Das erkenne ich an zwei Merkmalen:\n- Zwei CHX stehen direkt nebeneinander. Beim Wachstum bindet immer das CH₂-Ende an das Radikal, dabei wechseln sich CH₂ und CHX ab.\n- An beiden Enden sitzt ein Z. Eine Kette bekommt beim Start nur ein Z, also müssen sich zwei gestartete Ketten verbunden haben.\n\nKontrolle: Es sind 3 M und 2 Z, das passt zu den Schritten.\n\n**Wirkung von Q**\n\nQ hat zwei C=C-Doppelbindungen. Jede kann in eine andere wachsende Kette eingebaut werden. Dann verbindet das Stück R die beiden Ketten durch Elektronenpaarbindungen, es entsteht eine Brücke. Je mehr Q, desto engmaschiger ist das Netz.\n\n**Die drei Teile**\n- **Dichtring: Harz 2, Elastomer.** Wenig Q ergibt ein weitmaschiges Netz. Die Kettenstücke lassen sich verschieben und knäueln sich wieder, die Brücken halten die Form.\n- **Halter: Harz 3, Duroplast.** Viel Q ergibt ein engmaschiges Netz. Die Ketten können auch in der Hitze nicht gleiten, das Teil bleibt steif.\n- **Namensschild: Harz 1, Thermoplast.** Ohne Q gibt es keine Brücken, nur zwischenmolekulare Kräfte. Diese werden beim Erwärmen überwunden. Voraussetzung ist, dass der Kunststoff schon unter 100 °C weich wird.\n\n**Folie**\n\nIch zerlege die Hauptkette in Zweierstücke, weil jedes Monomer mit seiner Doppelbindung zwei C-Atome liefert:\n\n–CF₂–CF₂– | –CF₂–CF₂– | –CF₂–CF(CF₃)– | –CF₂–CF₂–\n\nDie Monomere sind also **CF₂=CF₂** (Tetrafluorethen) und **CF₂=CF–CF₃** (Hexafluorpropen).\n\nDie Radikale des Harzes wachsen, indem sie an C=C-Doppelbindungen binden. Die Folienketten haben nur Einfachbindungen. Außerdem sind die C–F-Bindungen sehr fest, sodass ein Radikal auch kein F-Atom herauslösen kann. Deshalb verbindet sich das Harz nicht mit der Folie.\n\n**B · Alles einschmelzen?**\n\nRichtig an Emils Gedanken ist, dass beim Aushärten aus kleinen Molekülen lange Ketten entstehen. Ob diese aber nur verschlungen sind, hängt vom Harz ab.\n\n- **Harz 1:** Die Ketten sind unvernetzt und tatsächlich nur verschlungen. Beim Erhitzen fließt das Teil. Man erhält aber eine zähe Schmelze aus langen Ketten und kein flüssiges Harz. Die Elektronenpaarbindungen in den Ketten bleiben bestehen, M entsteht nicht zurück. Beim Abkühlen wird der Stoff wieder fest, auch ohne UV-Licht.\n- **Harz 2:** Die Ketten sind zusätzlich durch wenige Brücken verbunden. Das Teil fließt nicht. Bei starker Hitze zersetzt es sich, weil Bindungen brechen.\n- **Harz 3:** Das Netz ist engmaschig. Das Teil wird nicht einmal richtig weich und verkohlt bzw. zersetzt sich bei sehr starker Hitze.\n\n**Ergebnis:** Aus keinem der drei Harze bekommt Emil durch Einschmelzen wieder flüssiges Harz für den Tank. Nur Teile aus Harz 1 lassen sich umschmelzen. Daraus könnte man eventuell wie beim Fehldruck aus Drucker 1 einen Faden ziehen, wenn sich der Stoff dafür eignet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 11,5 von 12 BE, bestanden 🎉\n\nNach meiner Einschätzung ist die Prüfung **„Zwei Drucker in der Werkstatt“** bestanden und als gemeistert gespeichert.\n\n**A · Kleines Molekül (2,5/3 BE)**\n- ✔ Kern: Die Schritte Start, Anlagerung an das CH₂-Ende, Wachstum und Rekombination sind vollständig und richtig. Du hast erkannt, dass zuletzt die Bindung zwischen den beiden benachbarten CHX geknüpft wurde. Das erste Merkmal ist sauber begründet: Beim Wachstum wechseln CH₂ und CHX ab.\n- ✘ Detail (−0,5): Beim zweiten Merkmal reicht „an beiden Enden ein Z“ nicht aus. Eine einzelne Kette könnte auch dadurch enden, dass ein zweites Z• an ihr Radikalende bindet. Dann säße dieses Z aber an einem **CHX**. Entscheidend ist also: **Beide Z hängen an einer CH₂-Gruppe**, also hat jedes Z eine eigene Kette *gestartet*. Diesen Schluss hätte deine Begründung ausdrücklich ziehen müssen.\n\n**A · Wirkung von Q und die drei Teile (3/3 BE)**\n✔ Du hast erklärt, dass die zwei Doppelbindungen in zwei verschiedene Ketten eingebaut werden und R eine Brücke bildet. Die Zuordnung stimmt: Harz 2 ist ein Elastomer für den Dichtring, Harz 3 ein Duroplast für den Halter, Harz 1 ein Thermoplast für das Namensschild. Jedes Mal hast du mit dem Bau begründet. Dein Hinweis auf die Temperatur unter 100 °C beim Namensschild ist ein aufmerksamer Zusatz.\n\n**A · Folie (3/3 BE)**\n✔ Du hast den Ausschnitt richtig in C₂-Paare zerlegt, CF₃ als Seitengruppe behandelt und die Monomere CF₂=CF₂ und CF₂=CF–CF₃ gefunden. Auch die Begründung stimmt: Die Kette hat keine Doppelbindung mehr, an die ein Radikal binden könnte.\n\n**B · Alles einschmelzen? (3/3 BE)**\n✔ Für Harz 2 und 3 hast du Emil klar widerlegt: Elektronenpaarbindungen sind etwas anderes als Verschlingung, deshalb zersetzen sich die Teile, statt zu fließen. Bei Harz 1 hast du ihm zugestimmt, dass es sich umschmelzen lässt. Du hast aber erkannt, dass daraus kein druckbares Harz wird, weil die Monomere nicht zurückentstehen. Die Musterlösung sagt es noch direkter: Druckbares Harz braucht kleine Moleküle mit **Doppelbindungen**, und die sind verbraucht. Darum würde die Schmelze unter UV-Licht nicht mehr aushärten. Ein Praxishinweis aus der Musterlösung noch dazu: Beim Erhitzen der vernetzten Teile können giftige Dämpfe entstehen.\n\n---\n\nAls Nächstes käme das Lernziel **„Polykondensation verstehen“**. Dabei geht es darum, wie z. B. Nylon und Polyester entstehen, wenn dabei kleine Moleküle abgespalten werden. Möchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+      "expectedStateVersion": 23,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 32.7,
+    "learner": 17.2
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Polykondensation verstehen\n\nFalls du an diesem Ziel schon gearbeitet hast: Sag kurz, was du schon kannst oder gelöst hast, dann baue ich darauf auf.\n\n**Der Einstieg:** In einem Becherglas liegen zwei klare Flüssigkeiten übereinander.\n- **Unten:** Hexan-1,6-diamin in Wasser, H₂N–(CH₂)₆–NH₂\n- **Oben:** Hexandisäuredichlorid in einem unpolaren Lösemittel, Cl–CO–(CH₂)₄–CO–Cl\n\nAn der Grenzfläche bildet sich eine weiße Haut. Mit einer Pinzette kann man daraus einen meterlangen Nylonfaden ziehen.\n\n**Deine erste Überlegung:**\n1. Welches Atom im Diamin könnte welches Atom im Dichlorid angreifen, und warum? Denk an freie Elektronenpaare und Teilladungen.\n2. Warum entsteht eine lange Kette und nicht nur ein kleines Molekül?\n\nSchreib einfach deine Idee auf, sie muss nicht perfekt sein. Du kannst auch zuerst nach einer Erklärung fragen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Der Stickstoff der Aminogruppe hat ein freies Elektronenpaar und greift das Carbonyl-C im Dichlorid an, das durch O und Cl stark δ+ ist. Dabei wird HCl abgespalten, und es entsteht eine Amidbindung. Eine lange Kette gibt es, weil beide Moleküle an beiden Enden eine reaktive Gruppe haben, sodass das Produkt immer weiter reagieren kann.",
+   "coach": [
+    "Sehr gut, das stimmt im Kern genau:\n\n- Das freie Elektronenpaar am Stickstoff greift das δ⁺-Carbonyl-C an. Damit ist der Stickstoff das **Nukleophil**, das Carbonyl-C das **Elektrophil**.\n- Das Chloratom löst sich mit seinem Bindungselektronenpaar ab, und der Stickstoff gibt ein H⁺ ab. Zusammen ergibt das HCl, und es entsteht die Amidgruppe –CO–NH–.\n- Beide Bausteine sind **bifunktionell**, haben also zwei reaktive Gruppen. Nach jeder Verknüpfung bleibt an beiden Enden eine reaktive Gruppe übrig, und die Kette wächst weiter. So eine Reaktion heißt **Polykondensation**: Bei jeder Verknüpfung wird ein kleines Molekül abgespalten.\n\nNoch ein Hinweis zur Bilanz: Aus je 100 Molekülen beider Sorten, also 200 Molekülen, entsteht nach **199** Verknüpfungen eine einzige Kette. Dabei werden 199 HCl frei.\n\nJetzt übertragen wir das auf einen **Polyester**:\n\n**Eine Jacke aus Polyester**\n\nFleecejacken bestehen meist aus dem Polyester PET. Seine Bausteine sind Ethan-1,2-diol, HO–CH₂–CH₂–OH, und Terephthalsäure, HOOC–C₆H₄–COOH. Das Stück C₆H₄ ist ein Ring aus sechs Kohlenstoffatomen, an dem sich die beiden Carboxygruppen gegenüberliegen. Beim Erhitzen bilden sich Ketten, und Wasser wird abgespalten.\n\n1. Ein Molekül Ethan-1,2-diol verbindet sich mit einem Molekül Terephthalsäure. Erkläre mit den Begriffen Nukleophil und Elektrophil, welches Atom welches angreift und aus welchen Teilen das Wassermolekül entsteht. Stell die Gleichung für diesen ersten Schritt auf.\n\n2. Stell nun die Gleichung für *n* Moleküle jeder Sorte auf. Wie viele Wassermoleküle werden frei, wenn aus je 150 Molekülen eine einzige Kette entsteht?\n\n3. In einem verwandten Polyester steckt statt Ethan-1,2-diol das Propan-1,3-diol, HO–(CH₂)₃–OH. Drei Moleküle davon und zwei Moleküle Terephthalsäure verbinden sich zu einer kurzen Kette. Gib ihre Formel an. Danach ist im Gemisch keine Säure mehr übrig. Nimm an, dass Hydroxygruppen nur mit Carboxygruppen reagieren. Warum wächst die Kette nicht weiter, obwohl jeder Baustein zwei reaktive Gruppen hatte? Was müsste man zugeben?\n\nLass dir Zeit, und schreib deine Lösung hier hinein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erster Schritt**\n\nDas O der OH-Gruppe im Diol hat freie Elektronenpaare und ist das Nukleophil. Es greift das C der Carboxygruppe an, das durch die beiden O-Atome δ+ und damit das Elektrophil ist. Das Wasser entsteht aus der OH-Gruppe der Säure und dem H der OH-Gruppe des Alkohols.\n\nHO–CH₂–CH₂–OH + HOOC–C₆H₄–COOH → HO–CH₂–CH₂–O–CO–C₆H₄–COOH + H₂O\n\n**2. Für n Moleküle**\n\nn HO–CH₂–CH₂–OH + n HOOC–C₆H₄–COOH → H–[O–CH₂–CH₂–O–CO–C₆H₄–CO]ₙ–OH + (2n − 1) H₂O\n\nBei je 150 Molekülen sind es 300 Bausteine in einer Kette, also 299 Verknüpfungen und damit **299 H₂O**.\n\n**3. Kurze Kette aus 3 Diol und 2 Säure**\n\nHO–(CH₂)₃–O–CO–C₆H₄–CO–O–(CH₂)₃–O–CO–C₆H₄–CO–O–(CH₂)₃–OH\n\nEs sind 5 Bausteine, also 4 Verknüpfungen und 4 H₂O.\nKontrolle mit der Summenformel: 3 C₃H₈O₂ + 2 C₈H₆O₄ − 4 H₂O = C₂₅H₂₈O₁₀. In meiner Formel zähle ich auch 25 C.\n\nDie Kette wächst nicht weiter, weil jetzt an beiden Enden eine OH-Gruppe sitzt. OH reagiert nach der Annahme nicht mit OH, und eine freie COOH-Gruppe gibt es nicht mehr. Man müsste also wieder Terephthalsäure (eine Dicarbonsäure) zugeben. Für lange Ketten braucht man demnach ungefähr gleich viele Moleküle von beiden Sorten.",
+   "coach": [
+    "Hervorragend, alles ist richtig und sauber begründet:\n\n- **Mechanismus:** Du hast das Sauerstoffatom des Diols richtig als Nukleophil benannt und das δ⁺-Carboxy-C als Elektrophil. Auch die Herkunft des Wassers stimmt: OH von der Säure, H vom Alkohol.\n- **Erster Schritt und Gleichung für *n* Moleküle:** Die Estergruppe sitzt richtig, die Wiederholungseinheit ist korrekt in der Klammer, und die Endgruppen H– und –OH stimmen. Mit (2n − 1) H₂O kommst du auf **299** Wassermoleküle.\n- **Kurze Kette:** Die Formel ist richtig, und deine Kontrolle über die Summenformel (C₂₅H₂₈O₁₀) ist ein starker Zusatz. Deine Begründung trifft den Kern: An beiden Enden sitzen OH-Gruppen, und es ist keine Säure mehr da. Man müsste also wieder Terephthalsäure zugeben. Für lange Ketten braucht man ungefähr gleich viele Moleküle beider Sorten.\n\nZusammen mit deiner Erklärung zur Nylonbildung zeigt das alles, was dieses Lernziel verlangt. Nach meiner Einschätzung beherrschst du **„Polykondensation verstehen“**, und das Lernziel ist gespeichert.\n\nAls Nächstes steht die Prüfung **„Zwei Schläuche, eine Analyse“** an. Sie baut direkt auf diesem Thema auf, diesmal mit Polyamiden. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Arbeit heute! Wenn du weitermachen möchtest, starte auf skillpilot.com wieder mit „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Schläuche, eine Analyse\n\nDas ist eine Prüfung. Sie läuft wie eine schriftliche Klausur: Du bearbeitest alle Teile allein und gibst am Ende einmal ab. Vorher kann ich keine Teile prüfen, bestätigen oder Tipps geben. Du kannst insgesamt **12 Punkte** erreichen.\n\n---\n\nBiegsame Schläuche für Druckluft bestehen oft aus Polyamiden. So heißen Kunststoffe, deren Bausteine durch Amidgruppen, $\\mathrm{{-}CO{-}NH{-}}$, verbunden sind. Ein Labor soll zwei solche Schläuche unterscheiden.\n\n**A · Zwei Schläuche.** Schlauch 1 entsteht aus einem einzigen Baustein, der 11-Aminoundecansäure, $\\mathrm{H_2N{-}(CH_2)_{10}{-}COOH}$. Man gewinnt sie aus Rizinusöl. In der heißen Masse stoßen die Moleküle ständig zusammen. Treffen zwei Aminogruppen aufeinander, geschieht nichts. Trifft eine Aminogruppe auf eine Carboxygruppe, kann eine Amidgruppe entstehen, und ein Wassermolekül wird frei. Erkläre diesen Unterschied mit den Begriffen Nukleophil und Elektrophil. Beschreib dabei, welches Elektronenpaar wo angreift und warum gerade dort, welche Bindung entsteht, welche sich löst und woher die Teile des Wassermoleküls kommen. Du darfst in Worten und mit Teilgleichungen antworten.\n\nStell die Gleichung auf, nach der $n$ Moleküle 11-Aminoundecansäure eine einzige Kette bilden. Wie viele Wassermoleküle werden frei, wenn es $500$ Moleküle sind? Begründe die Zahl.\n\nAuch Schlauch 2 ist beim Erhitzen unter Abspaltung von Wasser entstanden. Bekannt ist nur ein Ausschnitt seiner Kette. Er beginnt und endet mitten in einem Baustein:\n\n$$\n\\mathrm{\\ldots{-}(CH_2)_7{-}CO{-}NH{-}(CH_2)_{10}{-}NH{-}CO{-}(CH_2)_{10}{-}CO{-}NH{-}(CH_2)_5{-}\\ldots}\n$$\n\nAus welchen Bausteinen ist diese Kette entstanden? Gib ihre Formeln an und begründe. Eine Analyse misst nur, in welchem Verhältnis Kohlenstoff, Wasserstoff, Stickstoff und Sauerstoff vorkommen. Sie liefert für beide Schläuche dasselbe. Zeig das an je zwei Bausteinen, die in der Kette aufeinanderfolgen. Lies dann beide Ketten von links nach rechts: Worin unterscheiden sie sich trotzdem?\n\n**B · Ein wenig Ethansäure.** Ein Betrieb gibt vor dem Erhitzen etwas Ethansäure, $\\mathrm{CH_3{-}COOH}$, zur 11-Aminoundecansäure. Jonas erklärt: „Ethansäure hat auch eine Carboxygruppe. Sie bildet mit einer Aminogruppe eine Amidgruppe und wird so zum Teil der Kette. Mehr Bausteine ergeben längere Ketten.“ Was stimmt daran, was nicht? Begründe mit der Formel des Moleküls, das aus einem Molekül Ethansäure und einem Molekül 11-Aminoundecansäure entsteht.\n\nAuf $1000$ Moleküle 11-Aminoundecansäure kommen $4$ Moleküle Ethansäure. Am Ende haben alle Aminogruppen und alle Moleküle Ethansäure reagiert. Ringe bilden sich nicht. Wie viele Ketten gibt es dann, und wie viele Bausteine 11-Aminoundecansäure enthält eine Kette im Mittel? Begründe.\n\n---\n\nNimm dir die Zeit, die du brauchst. Schick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zwei Schläuche**\n\n**Nukleophil und Elektrophil**\n- Das N der Aminogruppe hat ein freies Elektronenpaar. Damit ist die Aminogruppe ein Nukleophil.\n- Das C der Carboxygruppe ist positiv polarisiert (δ+), weil die beiden O-Atome elektronegativer sind und Elektronen zu sich ziehen. Es ist das Elektrophil.\n- Treffen zwei Aminogruppen aufeinander, sind zwar beide nukleophil, aber keine hat ein passendes elektrophiles Atom. Das N ist selbst δ−, und an ihm gibt es auch keine Doppelbindung, die ausweichen könnte. Deshalb entsteht keine neue Bindung.\n\n**Ablauf**\n1. Das freie Elektronenpaar am N greift das C der C=O-Gruppe an, und es entsteht eine C–N-Bindung. Gleichzeitig klappt ein Elektronenpaar der C=O-Doppelbindung zum O.\n2. Im Zwischenprodukt hängen am C: O⁻, OH und NH₂⁺–R. Ein Proton wandert vom N zum Sauerstoff.\n3. Die C=O-Doppelbindung bildet sich zurück, die C–O-Bindung zur OH-Gruppe löst sich und Wasser geht ab (dafür nimmt die OH-Gruppe das Proton auf und geht als H₂O).\n\nR–NH₂ + HOOC–R' → R–NH–CO–R' + H₂O\n\nVom Wasser stammen das O und ein H aus der OH-Gruppe der Carboxygruppe, das andere H kommt von der Aminogruppe.\n\n**Gleichung**\n\nn H₂N–(CH₂)₁₀–COOH → H–[NH–(CH₂)₁₀–CO]ₙ–OH + (n−1) H₂O\n\nBei 500 Molekülen werden **499 Wassermoleküle** frei. Um 500 Bausteine zu einer Kette zu verbinden, braucht man 499 Amidbindungen, und jede liefert ein H₂O. Die beiden Kettenenden bleiben frei.\n\n**Schlauch 2**\n\nIch trenne an den Amidbindungen und ergänze am CO ein OH und am NH ein H:\n- Decan-1,10-diamin: H₂N–(CH₂)₁₀–NH₂\n- Dodecandisäure: HOOC–(CH₂)₁₀–COOH\n\nDas mittlere Stück zwischen den beiden NH ist vollständig (Diamin), ebenso das Stück zwischen den beiden CO (Disäure). Die angeschnittenen Enden passen dazu: (CH₂)₇–CO gehört zu einer Disäure und NH–(CH₂)₅ zu einem Diamin.\n\n**Gleiche Analyse**\n- Schlauch 1, zwei Bausteine [NH–(CH₂)₁₀–CO]₂: 2 · C₁₁H₂₁NO = **C₂₂H₄₂N₂O₂**\n- Schlauch 2: NH–(CH₂)₁₀–NH ist C₁₀H₂₂N₂, CO–(CH₂)₁₀–CO ist C₁₂H₂₀O₂, zusammen **C₂₂H₄₂N₂O₂**\n\n**Unterschied in der Kette**\n- Schlauch 1: Alle Amidgruppen zeigen in dieselbe Richtung: …CO–NH–(CH₂)₁₀–CO–NH–(CH₂)₁₀…\n- Schlauch 2: Die Richtung wechselt ab: …CO–NH–(CH₂)₁₀–NH–CO–(CH₂)₁₀–CO–NH…\n\n**B · Ein wenig Ethansäure**\n\nCH₃–COOH + H₂N–(CH₂)₁₀–COOH → CH₃–CO–NH–(CH₂)₁₀–COOH + H₂O\n\nRichtig ist, dass Ethansäure eine Amidbindung bildet und Teil der Kette wird. Falsch ist, dass die Ketten dadurch länger werden. Ethansäure hat nur *eine* reaktive Gruppe. An ihrem Ende sitzt CH₃, dort gibt es keine Aminogruppe mehr und es kann nichts mehr anwachsen. Die Kette kann nur noch am COOH-Ende weiterreagieren. Ethansäure ist also ein Kettenabbrecher und macht die Ketten im Mittel kürzer.\n\n**1000 : 4**\n- Alle 1000 Aminogruppen haben reagiert, also hat keine Kette ein freies NH₂-Ende.\n- Ohne Ringe muss dann jede Kette an diesem Ende mit einem CH₃–CO– beginnen.\n- Alle 4 Ethansäuremoleküle sind eingebaut, und jede Kette kann nur eines tragen.\n\nEs gibt also **4 Ketten** mit im Mittel 1000 : 4 = **250 Bausteinen**.\n\nProbe: Es gibt 1004 COOH-Gruppen und 1000 NH₂-Gruppen. Nach 1000 Bindungen bleiben 4 COOH-Enden übrig, eins pro Kette.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Ausgezeichnet: **12 von 12 Punkten, bestanden.** „Zwei Schläuche, eine Analyse“ habe ich als gemeistert gespeichert.\n\n**Bewertung im Einzelnen**\n\n- **A1 · Nukleophil und Elektrophil (3/3):** Du erklärst sauber, dass das freie Elektronenpaar am N das positiv polarisierte C der Carboxygruppe angreift. Du begründest auch, warum zwei Aminogruppen nicht miteinander reagieren: Keine bietet ein elektrophiles Zentrum. Die Herkunft des Wassers stimmt ebenfalls: O und H aus der OH-Gruppe, das zweite H vom N. Deine Darstellung mit Zwischenstufe und Protonenwanderung geht über die Musterlösung hinaus und ist fachlich richtig.\n- **A2 · Gleichung und Wasserzahl (3/3):** H–[NH–(CH₂)₁₀–CO]ₙ–OH + (n−1) H₂O ist korrekt. Die Begründung „499 Amidbindungen, jede liefert ein H₂O, die Enden bleiben frei“ trifft den Kern genau.\n- **A3 · Rückwärtsfrage (3/3):** Die Bausteine Decan-1,10-diamin und Dodecandisäure sind richtig abgeleitet. Besonders gut: Du prüfst auch, ob die angeschnittenen Ränder dazu passen. Deine Atomzählung (C₁₀H₂₂N₂ + C₁₂H₂₀O₂ = C₂₂H₄₂N₂O₂, ebenso 2 · C₁₁H₂₁NO) stimmt. Auch den Unterschied hast du richtig erkannt: Bei Schlauch 1 zeigen alle Amidgruppen in dieselbe Richtung, bei Schlauch 2 wechselt die Richtung ab.\n- **B · Ethansäure (3/3):** Du gibst Jonas zu Recht teilweise recht und erkennst Ethansäure als Kettenabbrecher. Die Formel CH₃–CO–NH–(CH₂)₁₀–COOH stimmt. Für die 4 Ketten mit im Mittel 250 Bausteinen hast du zwei Begründungen. Die Musterlösung zählt Moleküle (1004 − 1000 Verknüpfungen = 4). Deine Bilanz der Endgruppen mit den 4 übrigen COOH-Enden ist genauso schlüssig und eine schöne Gegenprobe.\n\n**Zum Vergleich mit der Musterlösung:** Inhaltlich deckt sich deine Abgabe in allen Punkten mit der Musterlösung. Sie formuliert den Mechanismus nur knapper, ohne Zwischenprodukt.\n\nAls Nächstes wartet die Prüfung **„Biokunststoff aus Milchsäure“**. Sollen wir weitermachen, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e6cb2efa-0fd5-518d-9df2-c75aa71fa4c6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e6cb2efa-0fd5-518d-9df2-c75aa71fa4c6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 18.8
+   }
+  }
+ ]
+}

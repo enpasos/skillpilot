@@ -1,0 +1,821 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "420b2766-7675-5c9c-a1da-066814d2eb4c",
+ "label": "tracking-electrons-with-oxidation-numbers",
+ "title": "Elektronen mit Oxidationszahlen verfolgen",
+ "taskId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+ "contentSha256": "sha256:acc4224ed3f453cedac3fd2375c40426a3b778a4a88cb89c44369085a06f887d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment tracking-electrons-with-oxidation-numbers: 2 learner message(s) before the hand-in",
+  "pause Elektronen mit Oxidationszahlen verfolgen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "settling-a-question-with-your-own-data",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen"
+  ],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/manual/walk-manual-transcript-166.json",
+   "finalSha256": "sha256:68420bd15422641adf34277daa3384cb62a68aa1e8708310ca26fc0058e792cf",
+   "sha256": "sha256:db02436b11bce107a4925488f95b06fbf9a5c28efdf7adef7f7ce7588c4835df",
+   "bytes": 659274,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 103,
+   "firstGoalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 102
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+     "completed": true,
+     "turn": 104,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 106,
+   "conversation": 18,
+   "stoppedAtGoalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 19,
+   "turn": 107,
+   "newLearningSession": true,
+   "resumedAtGoalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5620215ed01e955180718fc8877936be3cb2c67a5347f03c4c9b277060ed91b9",
+    "rubricRevision": "sha256:3865790bdf9a9442f965b2d2661d352491c3a9617e2440deae4a24285e415f09",
+    "fingerprint": "sha256:b7812ba0dbdf9c782679fc7974ae83403ce892d52bc6c2c697c810b573fd0ee0",
+    "passedAt": "2026-12-24T14:53:13.709937Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 105,
+   "taskCoverage": 1,
+   "handedInTurn": 108,
+   "evaluatedInTurn": 108,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 108,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 108,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5620215ed01e955180718fc8877936be3cb2c67a5347f03c4c9b277060ed91b9",
+    "rubricRevision": "sha256:3865790bdf9a9442f965b2d2661d352491c3a9617e2440deae4a24285e415f09",
+    "fingerprint": "sha256:b7812ba0dbdf9c782679fc7974ae83403ce892d52bc6c2c697c810b573fd0ee0",
+    "passedAt": "2026-12-24T14:53:13.709937Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+   "toTitle": "Einfache Redoxreihen aufstellen",
+   "to": {
+    "block": "noble-and-base-metals",
+    "unitId": "cc3002ac-398b-510a-9f18-da0a57ba1096"
+   },
+   "turn": 110,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 102,
+   "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 105,
+   "goalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 110,
+   "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 18,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:51:21.534Z",
+   "endedAt": "2026-12-24T14:52:34.619Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 19,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:52:35.377Z",
+   "endedAt": "2026-12-24T14:53:57.930Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4961130b-1ee8-58f2-a319-dff0a864db6a": "Oxidationszahlen bestimmen und Redoxgleichungen ausgleichen",
+  "57929079-f99a-5d9d-96cf-22b95db17a73": "Die Farbe im Atemtest",
+  "16da6a4d-8e9c-5f5d-b69d-338d67a2d362": "Einfache Redoxreihen aufstellen",
+  "7fece532-d052-5633-b24e-ca5595fd76d0": "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 1.4006,
+  "learnerUsd": 0.1212,
+  "totalUsd": 1.5218
+ },
+ "startedAt": "2026-12-24T14:51:21.534Z",
+ "finishedAt": "2026-12-24T14:53:57.930Z",
+ "transcript": [
+  {
+   "index": 102,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Oxidationszahlen bestimmen und Redoxgleichungen ausgleichen\n\n(Ich habe das erste Thema aus der Liste genommen. Wenn du lieber ein anderes möchtest, sag einfach Bescheid.)\n\n**Der Einstieg:** Im Hochofen wird aus Eisenoxid Eisen:\n\n$$\\mathrm{Fe_2O_3 + 3\\,CO \\rightarrow 2\\,Fe + 3\\,CO_2}$$\n\nWer gibt hier Elektronen ab, und wer nimmt sie auf? Ladungen stehen nirgends. Trotzdem kann man die Elektronen mit einer Art **Buchführung** verfolgen: den **Oxidationszahlen**.\n\n**Die Idee:** Man tut so, als gehörten die Elektronen jeder Bindung ganz dem Atom, das stärker an ihnen zieht. Die Ladung, die ein Atom dann hätte, ist seine Oxidationszahl (römisch geschrieben). Die wichtigsten Regeln:\n\n- Elemente haben **0**, einfache Ionen ihre **Ladung**.\n- Sauerstoff hat fast immer **−II**, Wasserstoff neben Nichtmetallen **+I**.\n- Alle Oxidationszahlen zusammen ergeben die **Ladung des Teilchens**.\n\nSteigt die Oxidationszahl, gibt das Atom Elektronen ab und wird **oxidiert**. Sinkt sie, wird es **reduziert**.\n\n**Deine Einstiegsfrage:** Bestimme mit diesen Regeln die Oxidationszahlen von Eisen und Kohlenstoff vor und nach der Hochofenreaktion. Welches Element wird oxidiert, welches reduziert?\n\nProbier es einfach. Wenn du lieber erst ein ausführliches Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Oxidationszahlen bestimmen und Redoxgleichungen ausgleichen\n\nAn diesem Ziel hast du schon angefangen. Was hast du hier bisher selbst gelöst, zum Beispiel schon eine Gleichung ausgeglichen oder organische Moleküle untersucht? Dann richte ich die nächsten Aufgaben danach aus.\n\nKurz zur Erinnerung: Die Oxidationszahl ist eine gedachte Ladung. Man tut so, als gehörten die Elektronen jeder Bindung ganz dem Atom, das stärker an ihnen zieht. Steigt die Zahl, wird das Atom oxidiert. Sinkt sie, wird es reduziert. Ändert sich keine Zahl, ist es keine Redoxreaktion.\n\nWenn du gleich loslegen willst, ist hier die Übung **„Drei Fälle für die Buchführung“**:\n\n**1. Kupfer in verdünnter Salpetersäure**\nKupfer löst sich in verdünnter Salpetersäure. Aus Kupfer werden Cu²⁺-Ionen, aus den Nitrat-Ionen NO₃⁻ wird das Gas NO. Bestimme die Oxidationszahlen von Kupfer und Stickstoff vorher und nachher. Gleiche dann zuerst die Elektronen aus, danach mit H⁺ die Ladungen und zuletzt mit Wasser die Atome:\n\n$$\\mathrm{\\_\\,Cu+\\_\\,NO_3^-+\\_\\,H^+\\rightarrow\\_\\,Cu^{2+}+\\_\\,NO+\\_\\,H_2O}$$\n\n**2. Propan-2-ol wird zu Propanon**\nPropan-2-ol, CH₃–CH(OH)–CH₃, steckt in Desinfektionsmitteln. Mit Sauerstoff und einem Katalysator wird daraus Propanon, CH₃–CO–CH₃, und Wasser. Welche Oxidationszahl hat das mittlere Kohlenstoffatom vorher und nachher? Wie viele Moleküle Propan-2-ol passen zu einem Molekül O₂?\n\n**3. Gebrannter Kalk**\nGebrannter Kalk reagiert heftig mit Wasser und wird dabei sehr heiß: CaO + H₂O → Ca(OH)₂. Ist das auch eine Redoxreaktion? Falls nicht, was wird hier übertragen?\n\nSchreib deine Lösungswege ruhig Schritt für Schritt auf. Wenn du irgendwo hängst, frag einfach, dann erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.2
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe alle drei Fälle gerechnet:\n\n**1. Kupfer und Salpetersäure**\n- Cu: 0 → +2, gibt 2 e⁻ ab (Oxidation).\n- N: in NO₃⁻ ist es +5 (x + 3·(−2) = −1), in NO ist es +2. Es nimmt 3 e⁻ auf (Reduktion).\n- Elektronen ausgleichen: kgV ist 6, also 3 Cu und 2 NO₃⁻.\n- Ladungen: rechts +6, links −2 aus dem Nitrat, also brauche ich 8 H⁺.\n- Wasser: 8 H ergeben 4 H₂O.\n\n**3 Cu + 2 NO₃⁻ + 8 H⁺ → 3 Cu²⁺ + 2 NO + 4 H₂O**\n\nProbe: O links 6, rechts 2 + 4 = 6. Ladung beidseits +6.\n\n**2. Propan-2-ol**\n- Mittleres C vorher: Die zwei C-C-Bindungen zählen 0, die Bindung zu O +1, die zu H −1. Zusammen **0**.\n- Nachher: Die Doppelbindung zu O zählt +2, die C-C-Bindungen 0. Zusammen **+2**.\n- Jedes Molekül gibt also 2 e⁻ ab. O₂ nimmt 4 e⁻ auf (jedes O von 0 auf −2). Also passen **2 Moleküle Propan-2-ol zu 1 O₂**.\n\n2 C₃H₈O + O₂ → 2 C₃H₆O + 2 H₂O\n\nProbe: links C₆H₁₆O₄, rechts C₆H₁₆O₄.\n\n**3. Gebrannter Kalk**\nCa bleibt +2, O bleibt −2 und H bleibt +1. Es ist also **keine Redoxreaktion**. Übertragen wird ein Proton: Das O²⁻ aus dem CaO nimmt ein H⁺ vom Wasser auf, und es entstehen zwei OH⁻. Das ist eine Säure-Base-Reaktion, Wasser ist hier die Säure.",
+   "coach": [
+    "Alles richtig gelöst. Nach meiner Einschätzung beherrschst du **dieses Lernziel** jetzt. Es ist als gemeistert gespeichert.\n\nWas du gezeigt hast:\n\n- **Kupfer und Salpetersäure:** Die Oxidationszahlen stimmen: Cu von 0 auf +II, N von +V auf +II. Du hast in der richtigen Reihenfolge ausgeglichen: Elektronen über das kgV 6, dann die Ladungen mit 8 H⁺, dann die Atome mit 4 H₂O. Deine Probe mit Sauerstoff und Ladung ist sauber.\n- **Propan-2-ol:** Du hast die Bindungen am mittleren C-Atom richtig gezählt, vorher 0, nachher +II. Daraus hast du das Verhältnis 2 : 1 über die Elektronen sauber begründet: 2 e⁻ pro Molekül, 4 e⁻ pro O₂. Die Summenformel-Probe passt auch.\n- **Gebrannter Kalk:** Keine Oxidationszahl ändert sich, also ist es keine Redoxreaktion. Du hast das übertragene Proton genannt und Wasser richtig als Säure erkannt.\n\nEin kleiner Tipp für die Schreibweise: Oxidationszahlen schreibt man meist römisch, also +V statt +5. Fachlich ändert das nichts.\n\nAls Nächstes ist die Prüfung **„Die Farbe im Atemtest“** frei. Darin geht es genau um das, was du gerade gezeigt hast: Oxidationszahlen bestimmen und eine Redoxgleichung aufstellen. Du kannst auch ein anderes offenes Thema wählen, zum Beispiel **„Einfache Redoxreihen aufstellen“**.\n\nMöchtest du weitermachen, oder hast du erst noch Fragen zu diesen Aufgaben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Farbe im Atemtest\n\nDas ist eine **Prüfung**. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst dann einmal alles zusammen ab. Bis dahin kann ich keine Teile prüfen, bestätigen oder Tipps geben. Danach bewerte ich alles und wir können über die Lösung sprechen. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\nFrüher prüfte die Polizei den Atem mit einem Röhrchen. Alkohol färbte darin orange Dichromat-Ionen Cr₂O₇²⁻ grün, denn es entstanden Cr³⁺-Ionen. Aus Ethanol, CH₃–CH₂–OH, wurde dabei Essigsäure, CH₃–COOH.\n\n**A · Elektronen zählen.**\nBestimme die Oxidationszahlen von Chrom und von dem Kohlenstoffatom, das sich verändert, jeweils vorher und nachher. Welches der beiden Atome wird oxidiert, welches reduziert, und wie viele Elektronen gibt jedes der beiden ab oder nimmt es auf?\n\nStell die vollständige Reaktionsgleichung auf und kontrolliere sie. Im Röhrchen war auch Schwefelsäure, es gibt also genug H⁺-Ionen.\n\nBei einem anderen Versuch gibt jedes Ethanolmolekül nur zwei Elektronen ab. Welche Oxidationszahl hat das Kohlenstoffatom danach? Schreib die Formel eines Stoffes auf, der dazu passt.\n\n**B · Kohlenstoffdioxid heißt Verbrennung?**\nAuf Kalkstein tropft Salzsäure: CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂. Tom sagt: „Es entsteht CO₂ wie beim Verbrennen. Der Kohlenstoff wurde also oxidiert.“ Prüfe das mit Oxidationszahlen. Was für eine Reaktion ist es wirklich? Nenne eine Reaktion, bei der CO₂ tatsächlich durch Oxidation entsteht, und begründe sie genauso.\n\n---\n\nNimm dir Zeit und schick mir deine vollständige Lösung, wenn du fertig bist. Falls du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "In Ordnung, wir hören hier auf. Die Prüfung „Die Farbe im Atemtest“ bleibt dein aktives Lernziel. Bisher hast du nichts abgegeben, also wurde auch nichts bewertet. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 19,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Farbe im Atemtest\n\nDas ist eine Prüfung und läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst sie zusammen ab. Vorher bekommst du von mir keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Insgesamt gibt es **12 Punkte**.\n\n---\n\nFrüher prüfte die Polizei den Atem mit einem Röhrchen. Alkohol färbte darin orange Dichromat-Ionen Cr₂O₇²⁻ grün, denn es entstanden Cr³⁺-Ionen. Aus Ethanol, CH₃–CH₂–OH, wurde dabei Essigsäure, CH₃–COOH.\n\n**A · Elektronen zählen.**\nBestimme die Oxidationszahlen von Chrom und von dem Kohlenstoffatom, das sich verändert, jeweils vorher und nachher. Welches der beiden Atome wird oxidiert, welches reduziert, und wie viele Elektronen gibt jedes der beiden ab oder nimmt es auf?\n\nStell die vollständige Reaktionsgleichung auf und kontrolliere sie. Im Röhrchen war auch Schwefelsäure, es gibt also genug H⁺-Ionen.\n\nBei einem anderen Versuch gibt jedes Ethanolmolekül nur zwei Elektronen ab. Welche Oxidationszahl hat das Kohlenstoffatom danach? Schreib die Formel eines Stoffes auf, der dazu passt.\n\n**B · Kohlenstoffdioxid heißt Verbrennung?**\nAuf Kalkstein tropft Salzsäure: CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂. Tom sagt: „Es entsteht CO₂ wie beim Verbrennen. Der Kohlenstoff wurde also oxidiert.“ Prüfe das mit Oxidationszahlen. Was für eine Reaktion ist es wirklich? Nenne eine Reaktion, bei der CO₂ tatsächlich durch Oxidation entsteht, und begründe sie genauso.\n\n---\n\nLass dir Zeit. Schick mir deine vollständige Lösung zu A und B, wenn du fertig bist. Du kannst sie schreiben oder ein gut lesbares Foto deiner Aufzeichnungen schicken. Falls du hängen bleibst, kannst du auch das abgeben, was du bis dahin hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Elektronen zählen**\n\n**Oxidationszahlen**\n- Chrom in Cr₂O₇²⁻: 2x + 7·(−2) = −2, also x = **+VI**. Nachher in Cr³⁺: **+III**.\n- Kohlenstoff in der CH₂OH-Gruppe: Die zwei H zählen zusammen −2, das O zählt +1, die C–C-Bindung 0. Das ergibt **−I**.\n- Derselbe Kohlenstoff in der COOH-Gruppe: Das doppelt gebundene O zählt +2, die OH-Gruppe +1, also **+III**.\n\nDer Kohlenstoff wird **oxidiert** (−I → +III) und gibt **4 Elektronen** ab. Chrom wird **reduziert** (+VI → +III), jedes Cr-Atom nimmt **3 Elektronen** auf, also 6 pro Dichromat-Ion.\n\n**Reaktionsgleichung**\nDas kleinste gemeinsame Vielfache von 4 und 6 ist 12, also 3 Ethanol und 2 Dichromat.\n\n- Oxidation (×3): C₂H₅OH + H₂O → CH₃COOH + 4 H⁺ + 4 e⁻\n- Reduktion (×2): Cr₂O₇²⁻ + 14 H⁺ + 6 e⁻ → 2 Cr³⁺ + 7 H₂O\n\nAddiert und gekürzt:\n**3 C₂H₅OH + 2 Cr₂O₇²⁻ + 16 H⁺ → 3 CH₃COOH + 4 Cr³⁺ + 11 H₂O**\n\nKontrolle:\n- C: 6 = 6\n- H: 18 + 16 = 34 und 12 + 22 = 34\n- O: 3 + 14 = 17 und 6 + 11 = 17\n- Cr: 4 = 4\n- Ladung: −4 + 16 = +12 und 4·(+3) = +12\n\n**Nur zwei Elektronen**\n−I + 2 = **+I**. Dazu passt Ethanal, **CH₃–CHO** (am C: ein H zählt −1, das doppelt gebundene O +2, zusammen +I).\n\n**B · Kalkstein und Salzsäure**\n\n- In CaCO₃: Ca +II, O −II, C **+IV**\n- In CO₂: C **+IV**, O −II\n- H bleibt +I, Cl bleibt −I, Ca bleibt +II.\n\nKeine Oxidationszahl ändert sich, also hat Tom nicht recht. Der Kohlenstoff wird nicht oxidiert, und es ist keine Redoxreaktion. Es ist eine **Säure-Base-Reaktion**: Das Carbonat-Ion nimmt zwei Protonen auf (CO₃²⁻ + 2 H⁺ → H₂CO₃), und die Kohlensäure zerfällt in H₂O und CO₂. Der Kohlenstoff war also schon vorher so weit oxidiert.\n\n**Echte Oxidation zu CO₂:** die Verbrennung von Kohle, C + O₂ → CO₂. Der Kohlenstoff geht von 0 auf +IV, gibt also 4 Elektronen ab und wird oxidiert. Die zwei O-Atome gehen von 0 auf −II, nehmen zusammen 4 Elektronen auf und werden reduziert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Full 12 points.",
+    "Ausgezeichnet: **12 von 12 Punkten. Prüfung bestanden.** „Die Farbe im Atemtest“ ist damit gemeistert und gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1 · Oxidationszahlen und Elektronen (3/3):** Chrom geht von +VI auf +III. Die Rechnung 2x + 7·(−2) = −2 ist sauber. Den Kohlenstoff hast du über die Bindungspartner richtig bestimmt: −I vorher, +III nachher. Oxidation und Reduktion hast du richtig zugeordnet: 4 Elektronen abgegeben, 3 pro Cr-Atom aufgenommen. Dass das 6 pro Dichromat-Ion sind, hast du ebenfalls gezeigt.\n- **A2 · Reaktionsgleichung (3/3):** Über das kleinste gemeinsame Vielfache 12 kommst du auf das Verhältnis 3 : 2. Die Teilgleichungen stimmen, und die Gesamtgleichung mit 16 H⁺ und 11 H₂O ist korrekt. Du hast sogar alle Atomsorten **und** die Ladung kontrolliert, mehr als verlangt.\n- **A3 · Rückwärtsfrage (3/3):** Von −I und zwei abgegebenen Elektronen schließt du auf +I. Mit Ethanal, CH₃–CHO, hast du eine passende Formel und hast die Oxidationszahl auch noch am Molekül begründet.\n- **B · Tom prüfen (3/3):** Der Kohlenstoff hat vorher und nachher +IV. Alle anderen Oxidationszahlen bleiben ebenfalls gleich, also ist es keine Redoxreaktion. Du erklärst sie als Säure-Base-Reaktion: Das Carbonat nimmt Protonen auf, die Kohlensäure zerfällt. Dein Gegenbeispiel C + O₂ → CO₂ hast du mit 0 → +IV und 0 → −II vollständig begründet.\n\n**Vergleich mit der Musterlösung:** Deine Lösung deckt sich in allen Punkten mit ihr. Besonders stark ist dein Satz „Der Kohlenstoff war also schon vorher so weit oxidiert“. Genau das ist der Kern von Teil B: CO₂ zeigt nur, dass der Kohlenstoff am Ende auf +IV steht. Ob er dabei oxidiert wurde, verrät es nicht.\n\nMöchtest du mit dem nächsten Thema weitermachen, oder hast du noch Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+      "expectedStateVersion": 86,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "57929079-f99a-5d9d-96cf-22b95db17a73",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.9,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern! Als Nächstes stehen diese Themen zur Wahl:\n\n**Lernziele mit Erklärung und Übung**\n1. **Einfache Redoxreihen aufstellen**: schließt direkt an die Redoxchemie aus deiner Prüfung an.\n2. **Chemische Fragestellungen und Hypothesen theoriegestützt formulieren**\n3. **Anspruchsvolle chemische Experimente selbstständig durchführen**\n4. **Eigene chemische Untersuchungen reflektieren**\n5. **Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten**\n6. **Chemische Informationen aus Quellen erschließen**\n\n**Prüfungen**\n7. **Antazida im Magensafttest**\n8. **Wie sauer ist der Saft?**\n9. **Eine Säure-Base-Titration praktisch planen, durchführen und auswerten**\n10. **Prüfung: Präparation, Reinigung und Ausbeute – Isolierung und Synthesereinigung**\n\nFür Nummer 9 und 10 musst du die Versuche wirklich im Labor durchführen. Bei Nummer 8 gehört ebenfalls eine selbst durchgeführte Titration dazu.\n\nGerade passt **Einfache Redoxreihen aufstellen** gut, weil du in der Redoxchemie richtig drin bist. Welches Thema möchtest du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Redoxreihen aufstellen\n\nIch habe das vorgeschlagene Thema genommen. Wenn du lieber ein anderes möchtest, sag einfach Bescheid.\n\n**Worum es geht:** Ein Zinkblech in blauer Kupfersulfatlösung überzieht sich nach wenigen Minuten mit rötlichem Kupfer. Ein Kupferblech in Zinksulfatlösung bleibt dagegen unverändert. Warum läuft das nur in eine Richtung? Daraus lässt sich eine Rangliste der Metalle aufbauen: die Redoxreihe.\n\n**Ein Einstieg zum Nachdenken:** Wie würdest du das mit dem, was du über Elektronenabgabe und -aufnahme weißt, erklären?\n- Wer ist beim Zink in Kupfersulfatlösung Elektronendonator, wer Akzeptor?\n- Was sagt die Beobachtung darüber, welches der beiden Metalle seine Elektronen „lieber“ abgibt?\n\nSchreib mir deine Idee, auch wenn du unsicher bist. Wenn dir eine Erklärung lieber ist, sag einfach „erklär's mir“, dann lege ich los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 88
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 2.3
+   }
+  }
+ ]
+}

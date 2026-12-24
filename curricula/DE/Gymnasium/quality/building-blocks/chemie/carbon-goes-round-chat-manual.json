@@ -1,0 +1,839 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "447ec312-ea33-57de-bc32-6b962285ffe5",
+ "label": "carbon-goes-round",
+ "title": "Der Kohlenstoff im Kreislauf",
+ "taskId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+ "contentSha256": "sha256:0f2359a65f5553e9cb2496ad80a0759b2afe2b63ba7fbed172883af4f9e6c62f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment carbon-goes-round: 2 learner message(s) before the hand-in",
+  "order carbon-goes-round: goals outside the block became active before its closing task: 954e0574-c05b-5029-90e9-25f412c8c79a",
+  "pause Der Kohlenstoff im Kreislauf: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "carbon-goes-round",
+   "the-greenhouse-effect-and-climate-action",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "fuel-from-the-field",
+   "comparing-fuels-fairly"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 277,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/manual/walk-manual-transcript-277.json",
+   "finalSha256": "sha256:84680beb039300a2456ef2f083344f1cf7088ce60a4e1c346cb5f5dcbca3bfe6",
+   "sha256": "sha256:2095fab235a23cca18cec8d8326248794dbf98ed0bf6a23d25d2c92c5d18a82f",
+   "bytes": 1116863,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 51,
+   "firstGoalId": "c0f1bf09-5a70-5006-b1e9-e91f786a63bf",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 57
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c0f1bf09-5a70-5006-b1e9-e91f786a63bf",
+     "completed": true,
+     "turn": 58,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "954e0574-c05b-5029-90e9-25f412c8c79a"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 62,
+   "conversation": 10,
+   "stoppedAtGoalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 11,
+   "turn": 63,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3582371a0f6c65519aa05209bfed1851db14d8b0fa78379ed0fcd1b3c6931ac3",
+    "rubricRevision": "sha256:1a67d01fcd1b7b5dad395f1ed251bee364c3481df3f9fd76f93422e6f7890721",
+    "fingerprint": "sha256:236d63793968ed7c10be6649bb9f936bf4fa569c6393bcacd61cf1079dfb8de6",
+    "passedAt": "2026-12-24T14:41:07.271472Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 61,
+   "taskCoverage": 1,
+   "handedInTurn": 64,
+   "evaluatedInTurn": 64,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 64,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 64,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3582371a0f6c65519aa05209bfed1851db14d8b0fa78379ed0fcd1b3c6931ac3",
+    "rubricRevision": "sha256:1a67d01fcd1b7b5dad395f1ed251bee364c3481df3f9fd76f93422e6f7890721",
+    "fingerprint": "sha256:236d63793968ed7c10be6649bb9f936bf4fa569c6393bcacd61cf1079dfb8de6",
+    "passedAt": "2026-12-24T14:41:07.271472Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa",
+   "toTitle": "Übung: Treibhauseffekt über die Strahlungsbilanz erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 65,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 57,
+   "goalId": "c0f1bf09-5a70-5006-b1e9-e91f786a63bf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "954e0574-c05b-5029-90e9-25f412c8c79a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 61,
+   "goalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:34:50.917Z",
+   "endedAt": "2026-12-24T14:40:18.209Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 11,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:40:19.033Z",
+   "endedAt": "2026-12-24T14:41:50.509Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c0f1bf09-5a70-5006-b1e9-e91f786a63bf": "Stoffkreisläufe mit Reaktionen und physikalischen Vorgängen beschreiben",
+  "fb6c937b-8346-5b32-9629-8584618c85d6": "Zink aus altem Stahl",
+  "954e0574-c05b-5029-90e9-25f412c8c79a": "Kohlenstoff- und Kalkkreislauf mit Systemgrenzen erklären",
+  "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa": "Übung: Treibhauseffekt über die Strahlungsbilanz erklären",
+  "f5fb8304-7a6e-5a43-9420-6f04e7f5ede4": "Streifen am Himmel"
+ },
+ "cost": {
+  "coachUsd": 1.7089,
+  "learnerUsd": 0.3394,
+  "totalUsd": 2.0483
+ },
+ "startedAt": "2026-12-24T14:34:50.917Z",
+ "finishedAt": "2026-12-24T14:41:50.509Z",
+ "transcript": [
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Klimafolgen und Minderungsentscheidungen begründen\n\nDarum geht es: Eine Gemeinde hat Geld für **eine** Klimamaßnahme. Woran erkennst du, welche dem Klima mehr hilft? Und wie begründest du die Wahl so, dass andere sie nachprüfen können?\n\n**Kurz das Werkzeug:**\n\n1. **Die Kette:** Fossiler Brennstoff → beim Verbrennen entsteht CO₂ → mehr CO₂ in der Luft hält mehr Wärmestrahlung zurück → die Erde nimmt mehr Energie auf, als sie abgibt → Erwärmung → Folgen wie häufigere Hitzetage und steigender Meeresspiegel. Jede vermiedene Tonne CO₂ bremst diese Kette.\n2. **Vier Kriterien zum Vergleichen:**\n   - **Wirkung:** Wie viel wird vermieden?\n   - **Beginn:** Ab wann wirkt die Maßnahme?\n   - **Umsetzung:** Lässt sie sich umsetzen?\n   - **Verteilung:** Wer zahlt, und wem nützt sie?\n3. **Gewichten und Grenzen nennen:** Sag, welches Kriterium für dich am meisten zählt und unter welcher Bedingung du anders entscheiden würdest. Sag auch, was die Zahlen nicht verraten. Ein typischer Fehler ist, nur die Tonnen pro Jahr zu vergleichen.\n\n---\n\n**Deine Aufgabe: Bustickets oder Solarmodule?**\n\nDie Schülervertretung einer Modellschule darf 6000 Euro für das Klima ausgeben. Zwei Vorschläge liegen vor. Alle Angaben sind Modellwerte.\n\n| | Bustickets | Solarmodule auf dem Dach |\n| --- | --- | --- |\n| Kohlenstoffdioxid | 12 t weniger im ersten Jahr, dann ist das Geld verbraucht | 1,6 t weniger in jedem Jahr, 20 Jahre lang |\n| Beginn | sofort | nach einem Jahr |\n| Umsetzung | 40 Familien müssen mitmachen | die Stadt muss zustimmen, eine Fachfirma baut |\n| Vorteil haben | 40 Familien, deren Kinder bisher mit dem Auto kommen | die ganze Schule, weil sie weniger Strom kauft |\n\n**a)** Erkläre Schritt für Schritt, wie eine Autofahrt zur Schule mit häufigeren Hitzetagen zusammenhängt.\n\n**b)** Wie viel vermeidet jeder Vorschlag in den ersten fünf Jahren und wie viel insgesamt? Nach wie vielen Jahren haben die Solarmodule die Bustickets eingeholt?\n\n**c)** Schreib eine Empfehlung an die Schulleitung, etwa sechs Sätze. Geh auf Wirkung, Beginn, Umsetzung und darauf ein, wer etwas davon hat. Sag, was für dich am meisten wiegt, unter welcher Bedingung du anders entscheiden würdest und was die Angaben nicht verraten.\n\nDu kannst die Teile einzeln oder zusammen schicken. Wenn du an einer Stelle hängst oder etwas genauer erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e6b5d11-8c1b-5220-af20-549a870dbd8c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c0f1bf09-5a70-5006-b1e9-e91f786a63bf"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e6b5d11-8c1b-5220-af20-549a870dbd8c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich kann hier kein Foto hochladen und deshalb die verlangte Zeichnung nicht abgeben, also lasse ich diese Prüfung offen. Ich möchte mit einem anderen Lernziel weitermachen, und zwar mit **Stoffkreisläufe mit Reaktionen und physikalischen Vorgängen beschreiben**.",
+   "coach": [
+    "Alles klar. Die Prüfung zum Treibhauseffekt bleibt offen, und du kannst sie später mit Foto nachholen.\n\nDein aktives Lernziel: Stoffkreisläufe mit Reaktionen und physikalischen Vorgängen beschreiben\n\n**Die Ausgangsfrage:** Auf einem alten Denkmal aus Kalkstein (CaCO₃) kann man die Schrift kaum noch lesen, weil der Regen Stein weggetragen hat. Im Kalk steckt Kohlenstoff. Wohin ist er gewandert?\n\n**Das Werkzeug:** Du verfolgst ein Atom und fragst bei jedem Schritt:\n- **Physikalisch?** Es entsteht kein neuer Stoff, nur Ort oder Zustand ändern sich: lösen, verdunsten, transportieren. Zum Beispiel löst sich CO₂ im Regen, bleibt dabei aber CO₂.\n- **Protonenübergang (Säure-Base-Reaktion)?** Ein H⁺ wechselt den Partner. Zum Beispiel am Denkmal:\n  CaCO₃ + H₂O + CO₂ → Ca²⁺ + 2 HCO₃⁻\n  Das Carbonat-Ion nimmt ein Proton der Kohlensäure auf. Es entstehen neue Teilchen, deshalb ist das *nicht* einfach „Lösen wie Zucker im Tee“.\n- **Elektronenübergang (Redoxreaktion)?** Elektronen wandern. Zum Beispiel bei der Photosynthese, 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, oder bei der Verbrennung. Ein gutes Indiz ist, wenn O₂ entsteht oder verbraucht wird. Bei Elementen wie S gilt: Ändert sich die Oxidationszahl, ist es Redox.\n\n**Einen Kreis schließen:** Muscheln bauen aus den gelösten Ionen wieder Kalk (die Umkehrung der Denkmal-Gleichung). Addierst du beide Gleichungen, fällt alles weg, und kein Atom geht verloren. Trotzdem bekommt das Denkmal seinen Stein nicht zurück, denn die Ionen sind im ganzen Meer verteilt.\n\n---\n\n**Deine Aufgabe: Vom Schornstein zur Gipsplatte**\n\nIn Kohle steckt etwas Schwefel. Verbrennt die Kohle, macht er eine lange Reise:\n\n1. Im Feuer: S + O₂ → SO₂. Schwefeldioxid SO₂ ist ein Gas.\n2. In den Wolken entsteht Schwefelsäure: 2 SO₂ + O₂ + 2 H₂O → 2 H₂SO₄\n3. Saurer Regen trifft auf Kalkstein: CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂. Calciumsulfat CaSO₄ ist der Hauptbestandteil von Gips.\n4. Gips löst sich ein wenig in Wasser. Ein Fluss nimmt ihn mit ins Meer.\n5. In einer flachen Bucht verdunstet das Meerwasser. Am Boden bleibt eine Gipsschicht zurück.\n\n**a)** Verfolge ein Schwefelatom vom Kohlestück bis in die Gipsschicht. Frag bei jedem der fünf Schritte: Ist er physikalisch, wandern Elektronen oder wandern Protonen? Woran erkennst du es?\n\n**b)** Ein Kreislauf ist das noch nicht. Mancher Meeresboden taucht tief unter einen Kontinent ab, wo Gestein schmilzt. Vulkane stoßen SO₂ aus. Schließ damit den Kreis.\n\n**c)** Kraftwerke kürzen den Weg ab. Sie sprühen gemahlenen Kalkstein mit Wasser in ihr Abgas. Dabei kommt dasselbe heraus wie in den Schritten 2 und 3 zusammen. Addiere die beiden Gleichungen: Nimm Schritt 3 doppelt und streiche, was auf beiden Seiten steht. Aus dem Gips werden Bauplatten. Welche Stationen fallen weg? Warum verändert das Kraftwerk die Luft trotzdem noch?\n\nSchick die Teile einzeln oder zusammen. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c0f1bf09-5a70-5006-b1e9-e91f786a63bf",
+      "expectedStateVersion": 45,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0f1bf09-5a70-5006-b1e9-e91f786a63bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c0f1bf09-5a70-5006-b1e9-e91f786a63bf",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0f1bf09-5a70-5006-b1e9-e91f786a63bf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.8,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Das Schwefelatom von der Kohle bis zur Gipsschicht**\n\n1. **S + O₂ → SO₂: Elektronenübergang.** Die Oxidationszahl von S steigt von 0 auf +IV, und O₂ wird verbraucht. Dass das Gas dann aus dem Schornstein weggetragen wird, ist physikalisch.\n2. **2 SO₂ + O₂ + 2 H₂O → 2 H₂SO₄: Elektronenübergang.** S geht von +IV auf +VI, wieder wird O₂ verbraucht.\n3. **CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂: Protonenübergang.** Die Schwefelsäure gibt zwei H⁺ an das Carbonat ab, daraus werden H₂O und CO₂. S bleibt bei +VI.\n4. **Lösen und Transport: physikalisch.** Ca²⁺ und SO₄²⁻ trennen sich und schwimmen im Wasser mit, es entsteht kein neuer Stoff.\n5. **Verdunsten: physikalisch.** Das Wasser geht weg, und die Ionen setzen sich wieder als fester Gips ab. S ist immer noch +VI.\n\n**b) Den Kreis schließen**\n\nDer Meeresboden mit dem Gips wird nach unten transportiert (physikalisch). In der Hitze muss aus Sulfat wieder SO₂ werden. S geht dabei von +VI auf +IV, also ist das ein Elektronenübergang. Als Gleichung würde ich vermuten:\n\n2 CaSO₄ → 2 CaO + 2 SO₂ + O₂\n\nHier gibt der Sauerstoff die Elektronen ab (von −II auf 0). Ob das im Vulkan wirklich so läuft oder ein anderer Stoff die Elektronen liefert, weiß ich nicht. Der Vulkan stößt das SO₂ aus, und es geht wieder bei Schritt 2 weiter. Zurück in die Kohle führt dieser Weg aber nicht.\n\n**c) Kraftwerk**\n\nSchritt 3 doppelt: 2 CaCO₃ + 2 H₂SO₄ → 2 CaSO₄ + 2 H₂O + 2 CO₂\n\nMit Schritt 2 addiert fallen 2 H₂SO₄ und 2 H₂O auf beiden Seiten weg:\n\n**2 SO₂ + O₂ + 2 CaCO₃ → 2 CaSO₄ + 2 CO₂**\n\nProbe: links und rechts je 2 S, 2 Ca, 2 C und 12 O.\n\nEs fallen die Wolken, der saure Regen auf den Kalkstein, der Fluss, das Meer und die Bucht weg. Der Schwefel landet direkt in der Bauplatte.\n\nDie Luft verändert sich trotzdem, weil pro abgefangenem SO₂ ein CO₂ aus dem Kalkstein frei wird und O₂ verbraucht wird. Dazu kommt das viele CO₂ aus der Kohle selbst, das diese Anlage nicht zurückhält.",
+   "coach": [
+    "Sehr gut gemacht! Deine Abgabe deckt alles ab:\n\n- **a)** Du hast alle fünf Schritte richtig eingeordnet und jeweils sauber begründet: Bei Schritt 1 und 2 zeigen die steigenden Oxidationszahlen (0 → +IV → +VI) und der Verbrauch von O₂ den Elektronenübergang. Bei Schritt 3 gibt die Säure H⁺ ab, und der Schwefel bleibt bei +VI. Lösen und Verdunsten sind physikalisch, weil kein neuer Stoff entsteht. Gut beobachtet ist auch, dass schon im Schritt 1 ein physikalischer Teilvorgang steckt, nämlich der Transport aus dem Schornstein.\n- **b)** Den Kreis hast du richtig geschlossen: Abtauchen des Meeresbodens (physikalisch), dann wird aus Sulfat wieder SO₂ (Redox, S von +VI auf +IV), dann der Vulkanausstoß und weiter bei Schritt 2. Deine Gleichung ist ausgeglichen und chemisch plausibel. Calciumsulfat zerfällt bei sehr hohen Temperaturen tatsächlich so. In der Natur liefern oft auch andere Stoffe im Gestein die Elektronen, zum Beispiel Eisenverbindungen. Dass du diese Unsicherheit selbst offen genannt hast, ist genau richtig. Stark ist auch dein Hinweis, dass der Weg nicht zurück in die Kohle führt.\n- **c)** Die Addition stimmt, und deine Probe mit 12 O auf beiden Seiten macht sie überprüfbar. Die weggefallenen Stationen sind vollständig genannt. Deine Begründung trifft beides: Pro abgefangenem SO₂ wird ein CO₂ aus dem Kalk frei, und das CO₂ aus der Kohle selbst hält die Anlage gar nicht zurück.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel **„Stoffkreisläufe mit Reaktionen und physikalischen Vorgängen beschreiben“**, und es ist gespeichert. 🎉\n\nAls Nächstes stehen dir unter anderem diese Themen offen:\n- **Kohlenstoff- und Kalkkreislauf mit Systemgrenzen erklären**: die Abschlussprüfung zu genau diesem Thema\n- **Zink aus altem Stahl**: eine weitere Prüfung zu Stoffkreisläufen\n- **Sauerstoffhaltige organische Stoffklassen einteilen**\n- **Alkanole benennen**\n- **Übung: Treibhauseffekt über die Strahlungsbilanz erklären**: die offene Prüfung, sobald du ein Foto hochladen kannst\n\nWelches Thema möchtest du als Nächstes angehen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c0f1bf09-5a70-5006-b1e9-e91f786a63bf",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c0f1bf09-5a70-5006-b1e9-e91f786a63bf",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.6,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Weiter geht es mit der Abschlussprüfung zu dem Thema, das du gerade gemeistert hast. Diese Prüfung kommt ohne Zeichnung aus.\n\nDein aktives Lernziel: Kohlenstoff- und Kalkkreislauf mit Systemgrenzen erklären\n\nDie Regeln kennst du schon: Du arbeitest allein und gibst einmal vollständig ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise. Erreichbar sind **maximal 12 BE**.\n\n---\n\n# Kohlenstoff- und Kalkkreislauf mit Systemgrenzen erklären\n\nBearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen.\n\n### Aufgabe 1 (6 BE)\n\nVorgegebenes idealisiertes Kohlenstoffmodell: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ unter Licht; die umgekehrte Summenbilanz gilt für aerobe Zellatmung. Zusätzlich kann CO₂ ohne chemische Reaktion zwischen Luft und gelöster CO₂-Form im Wasser wechseln. Andere biochemische Zwischenprodukte und der Hydrogencarbonatpool sind hier nicht dargestellt.\n\nBeschreibe einen Weg eines Kohlenstoffatoms durch alle dargestellten Stationen, unterscheide chemische von physikalischen Schritten und erkläre, warum dabei Energie nicht im Kreis erhalten als Nutzenergie zurückkommt.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n### Aufgabe 2 (6 BE)\n\nFrischer technischer Modellfall:\n- CaCO₃ → CaO + CO₂ benötigt Wärmezufuhr\n- CaO + H₂O → Ca(OH)₂\n- Ca(OH)₂ + CO₂ → CaCO₃ + H₂O\n\nDazwischen wird Kalkpulver transportiert und mit Wasser verteilt. Für den Energiebedarf liegen keine Zahlen vor.\n\nErkläre den Kalkkreislauf anhand der gegebenen Gleichungen und der physikalischen Zwischenschritte. Prüfe die Behauptung *„Ein geschlossener Kalkkreislauf verursacht weder Energiebedarf noch CO₂-Emissionen“*.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nSchick mir deine vollständige Abgabe, sobald du fertig bist. Wenn du lieber ein anderes Thema angehen möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "954e0574-c05b-5029-90e9-25f412c8c79a",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "954e0574-c05b-5029-90e9-25f412c8c79a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "954e0574-c05b-5029-90e9-25f412c8c79a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Weiter geht es mit der nächsten Prüfung zu Stoffkreisläufen. Auch diese kommt ohne Zeichnung aus, eine Tabelle genügt.\n\nDein aktives Lernziel: Zink aus altem Stahl\n\nEs gelten die bekannten Regeln: Du arbeitest allein und gibst einmal vollständig ab. Vorher prüfe oder bespreche ich nichts. Erreichbar sind **maximal 12 Punkte**.\n\n---\n\nViele Stahlbleche tragen eine dünne Schicht Zink, damit sie nicht rosten. Wird ein Auto verschrottet, kann man das Zink zurückgewinnen. Der Weg ist hier vereinfacht:\n\n1. Ein Ofen schmilzt den Schrott bei 1600 °C. Zink siedet schon bei 907 °C und verlässt das flüssige Eisen als Dampf.\n2. Über der Schmelze trifft der Dampf auf Luft: 2 Zn + O₂ → 2 ZnO. Zinkoxid besteht aus Zn²⁺- und O²⁻-Ionen. Ein Filter fängt es als weißen Staub auf.\n3. Der Staub kommt in verdünnte Schwefelsäure: ZnO + 2 H⁺ → Zn²⁺ + H₂O\n4. Durch diese Flüssigkeit fließt elektrischer Strom: 2 Zn²⁺ + 2 H₂O → 2 Zn + O₂ + 4 H⁺. Das Zink setzt sich fest an einer Platte ab.\n5. Das Zink wird bei 450 °C flüssig gehalten. Ein neues Stahlblech taucht kurz ein, danach kühlt es ab. Eine dünne Mischschicht aus Zink und Eisen lassen wir weg.\n\n### A · Der Weg eines Zinkatoms\n\nVerfolge ein Zinkatom vom alten bis zum neuen Blech. Liegt es nach jedem Schritt als Atom oder als Ion vor? Ordne alle fünf Schritte ein: Ist der Schritt physikalisch, gehen Elektronen über oder gehen Protonen über? Begründe mit den Teilchen. Eine Tabelle genügt.\n\nAddiere die Gleichungen der Schritte 3 und 4. Was wird aus der Säure? Was wird aus dem Sauerstoff, den das Zink in Schritt 2 aufgenommen hat? Was muss das Werk trotzdem ständig von außen zuführen?\n\nIn einem anderen Werk ist der Staub im Filter dunkelgrau statt weiß. Andere Metalle als Zink sind nicht darin. Gibt man den Staub in Säure, steigt Wasserstoff H₂ auf. In welcher Form liegt das Zink hier vor? Begründe mit den Elektronen, warum Zinkoxid keinen Wasserstoff liefern kann. Was ist im Abgas dieses Werks anders gelaufen, und woran kann das liegen?\n\n### B · Reicht das Zink für immer?\n\nEin Dach von 100 m² ist mit Zinkblech gedeckt, das sind rund 500 kg Zink. Regen wäscht davon in einem Jahr ungefähr 0,3 kg als Zn²⁺-Ionen ab.\n\nMia sagt: *„Zink ist ein Element, seine Atome verschwinden nie. Also reicht das Zink, das wir schon haben, für immer. Bergwerke für Zink sind überflüssig.“*\n\nWas stimmt daran? Welcher Anteil des Zinks fehlt nach 50 Jahren? Wo ist dieses Zink dann, und warum holt man es nicht zurück? Beurteile damit Mias Schluss.\n\n---\n\nSchick mir deine vollständige Abgabe, sobald du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 10,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die starke Lerneinheit! Die Prüfung **„Zink aus altem Stahl“** bleibt offen, und du kannst sie beim nächsten Mal ganz in Ruhe bearbeiten. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zink aus altem Stahl\n\nDas ist eine Prüfung. Sie funktioniert wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst einmal ab. Vor der Abgabe prüfe ich nichts und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nViele Stahlbleche tragen eine dünne Schicht Zink, damit sie nicht rosten. Wird ein Auto verschrottet, kann man das Zink zurückgewinnen. Der Weg ist hier vereinfacht:\n\n1. Ein Ofen schmilzt den Schrott bei \\(1600\\,\\mathrm{^\\circ C}\\). Zink siedet schon bei \\(907\\,\\mathrm{^\\circ C}\\) und verlässt das flüssige Eisen als Dampf.\n2. Über der Schmelze trifft der Dampf auf Luft: \\(\\mathrm{2\\,Zn+O_2\\rightarrow2\\,ZnO}\\). Zinkoxid besteht aus \\(\\mathrm{Zn^{2+}}\\)- und \\(\\mathrm{O^{2-}}\\)-Ionen. Ein Filter fängt es als weißen Staub auf.\n3. Der Staub kommt in verdünnte Schwefelsäure: \\(\\mathrm{ZnO+2\\,H^+\\rightarrow Zn^{2+}+H_2O}\\).\n4. Durch diese Flüssigkeit fließt elektrischer Strom: \\(\\mathrm{2\\,Zn^{2+}+2\\,H_2O\\rightarrow2\\,Zn+O_2+4\\,H^+}\\). Das Zink setzt sich fest an einer Platte ab.\n5. Das Zink wird bei \\(450\\,\\mathrm{^\\circ C}\\) flüssig gehalten. Ein neues Stahlblech taucht kurz ein, danach kühlt es ab. Eine dünne Mischschicht aus Zink und Eisen lassen wir weg.\n\n**A · Der Weg eines Zinkatoms**\n\nVerfolge ein Zinkatom vom alten bis zum neuen Blech. Liegt es nach jedem Schritt als Atom oder als Ion vor? Ordne alle fünf Schritte ein: Ist der Schritt physikalisch, gehen Elektronen über oder gehen Protonen über? Begründe mit den Teilchen. Eine Tabelle genügt.\n\nAddiere die Gleichungen der Schritte 3 und 4. Was wird aus der Säure? Was wird aus dem Sauerstoff, den das Zink in Schritt 2 aufgenommen hat? Was muss das Werk trotzdem ständig von außen zuführen?\n\nIn einem anderen Werk ist der Staub im Filter dunkelgrau statt weiß. Andere Metalle als Zink sind nicht darin. Gibt man den Staub in Säure, steigt Wasserstoff \\(\\mathrm{H_2}\\) auf. In welcher Form liegt das Zink hier vor? Begründe mit den Elektronen, warum Zinkoxid keinen Wasserstoff liefern kann. Was ist im Abgas dieses Werks anders gelaufen, und woran kann das liegen?\n\n**B · Reicht das Zink für immer?**\n\nEin Dach von \\(100\\,\\mathrm{m^2}\\) ist mit Zinkblech gedeckt, das sind rund \\(500\\,\\mathrm{kg}\\) Zink. Regen wäscht davon in einem Jahr ungefähr \\(0{,}3\\,\\mathrm{kg}\\) als \\(\\mathrm{Zn^{2+}}\\)-Ionen ab. Mia sagt: „Zink ist ein Element, seine Atome verschwinden nie. Also reicht das Zink, das wir schon haben, für immer. Bergwerke für Zink sind überflüssig.“\n\nWas stimmt daran? Welcher Anteil des Zinks fehlt nach \\(50\\) Jahren? Wo ist dieses Zink dann, und warum holt man es nicht zurück? Beurteile damit Mias Schluss.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Weg eines Zinkatoms**\n\n| Schritt | Zink danach | Art | Begründung mit Teilchen |\n|---|---|---|---|\n| 1 Verdampfen | Atom (Zn-Dampf) | physikalisch | Die Zn-Atome trennen sich nur voneinander und gehen in den Gaszustand. Es entsteht kein neuer Stoff. |\n| 2 Verbrennen | Ion (Zn²⁺) | Elektronenübergang | Zn → Zn²⁺ + 2 e⁻ und O₂ + 4 e⁻ → 2 O²⁻ |\n| 3 Lösen in Säure | Ion (Zn²⁺) | Protonenübergang | O²⁻ + 2 H⁺ → H₂O. Zn²⁺ bleibt unverändert und geht nur in Lösung. |\n| 4 Elektrolyse | Atom (Zn) | Elektronenübergang | Zn²⁺ + 2 e⁻ → Zn und 2 H₂O → O₂ + 4 H⁺ + 4 e⁻ |\n| 5 Tauchen und Abkühlen | Atom (Zn) | physikalisch | Die Zn-Atome sind erst flüssig und werden dann wieder fest. |\n\n**Addition von Schritt 3 und 4** (Schritt 3 mal 2, damit die Zn²⁺ zusammenpassen):\n\n2 ZnO + 4 H⁺ → 2 Zn²⁺ + 2 H₂O\n2 Zn²⁺ + 2 H₂O → 2 Zn + O₂ + 4 H⁺\n\nSumme: **2 ZnO → 2 Zn + O₂**\n\nProbe: Links und rechts stehen je 2 Zn und 2 O, die Ladung ist null.\n\n- Die Säure wird in Schritt 3 verbraucht und in Schritt 4 neu gebildet. Sie läuft also im Kreis.\n- Der Sauerstoff aus Schritt 2 steckt nach Schritt 3 im Wasser. In Schritt 4 wird wieder O₂ frei, als Gas. In der Bilanz kommt so viel heraus, wie das Zink aufgenommen hat.\n- Von außen muss ständig Energie zugeführt werden, vor allem elektrischer Strom für die Elektrolyse, außerdem Wärme für den Ofen und das Zinkbad.\n\n**Grauer Staub:** Hier liegt das Zink als Metall vor, also als Zn-Atome. Es gilt: Zn + 2 H⁺ → Zn²⁺ + H₂. Für ein H₂-Molekül brauchen zwei H⁺ zwei Elektronen, und die gibt das Zinkatom ab. Im Zinkoxid hat das Zink seine zwei Elektronen schon an den Sauerstoff abgegeben. Zn²⁺ kann keine mehr liefern, und die O²⁻-Ionen nehmen in der Säure nur Protonen auf, sodass Wasser entsteht.\n\nIm Abgas ist also Schritt 2 nicht (vollständig) abgelaufen: Der Zinkdampf wurde nicht oxidiert, sondern ist beim Abkühlen zu feinem Metallstaub kondensiert. Das kann daran liegen, dass über der Schmelze zu wenig Luft bzw. Sauerstoff war.\n\n**B · Reicht das Zink für immer?**\n\nRichtig ist, dass Zink ein Element ist und seine Atome bei chemischen Reaktionen nicht verschwinden. Aus Zn²⁺ könnte man wieder Zn machen.\n\nVerlust in 50 Jahren: 50 · 0,3 kg = 15 kg\nAnteil: 15 kg / 500 kg = 0,03 = **3 %** (bei gleichbleibendem Abtrag)\n\nDieses Zink ist als Zn²⁺-Ionen mit dem Regenwasser in den Boden, in die Kanalisation, in Flüsse und bis ins Meer gelangt. Dort ist es sehr stark verdünnt und weit verteilt. Um es zurückzuholen, müsste man riesige Mengen Wasser oder Boden aufarbeiten, das Zink anreichern und wieder reduzieren. Das würde viel mehr Energie und Aufwand kosten, als es sich lohnt.\n\nMias Schluss ist deshalb falsch. Dass die Atome noch da sind, heißt nicht, dass wir sie noch nutzen können. Durch Recycling braucht man zwar weniger neues Zink, aber es gibt immer Verluste. Außerdem steckt das Zink lange in Dächern, Autos usw. fest, und wenn mehr gebraucht wird als früher, reicht der alte Bestand nicht. Bergwerke sind also nicht überflüssig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden!** „Zink aus altem Stahl“ ist damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 · Schritte einordnen (3/3):** Du hast alle fünf Schritte richtig eingeordnet: 1 und 5 physikalisch, 2 und 4 Elektronenübergang, 3 Protonenübergang. Für jeden Schritt sagst du, ob Zink als Atom oder als Ion vorliegt. Die Teilgleichungen sind sauber, zum Beispiel O²⁻ + 2 H⁺ → H₂O, und Zn²⁺ bleibt dabei unverändert.\n- **A2 · Bilanz (3/3):** Du hast Schritt 3 richtig verdoppelt und kommst auf 2 ZnO → 2 Zn + O₂, mit Probe von Atomen und Ladung. Du erkennst, dass die Säure im Kreis läuft und dass so viel O₂ frei wird, wie das Zink aufgenommen hat. Als Zufuhr von außen nennst du die Energie: Strom und Wärme.\n- **A3 · Grauer Staub (3/3):** Du schließt richtig auf metallisches Zink und begründest es mit den Elektronen: Zn²⁺ hat seine Elektronen schon abgegeben. Du erklärst, dass der Dampf nur kondensiert ist, also ein physikalischer Vorgang. Als Ursache nennst du zu wenig Luft bzw. Sauerstoff.\n- **B · Mias Aussage (3/3):** Du bestätigst, dass die Atome erhalten bleiben, und rechnest richtig: 15 kg sind 3 %. Mias Schluss weist du überzeugend zurück: Die Ionen sind weit verteilt und stark verdünnt, deshalb lohnt sich das Zurückholen nicht. Gut ist auch dein zusätzlicher Punkt, dass Zink lange in Dächern und Autos „festliegt“ und der Bedarf wachsen kann.\n\n**Abgleich mit der Musterlösung:** Deine Lösung deckt alle Punkte ab. Die Musterlösung betont noch einen Gedanken: In Schritt 4 stammen die Elektronen für das Zink letztlich vom Sauerstoff des Wassers. Von selbst verbindet sich Zink nur mit Sauerstoff und trennt sich nicht wieder von ihm. Genau dafür braucht es den Strom. Das passt zu deiner Antwort, du hast es nur nicht ausdrücklich gesagt.\n\nAls Nächstes kannst du ein neues Ziel wählen, zum Beispiel:\n- **Prüfung:** „Streifen am Himmel“ oder „Übung: Treibhauseffekt über die Strahlungsbilanz erklären“\n- **Neues Thema:** „Sauerstoffhaltige organische Stoffklassen einteilen“, „Alkanole benennen“, „Polare Eigenschaften erklären“, „Fraktionierung und Cracken erklären“, „Brennstoffe vergleichen“ und weitere\n\nMöchtest du mit einem dieser Ziele weitermachen, oder hast du noch Fragen zur Zink-Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+      "expectedStateVersion": 50,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 19.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Übung: Treibhauseffekt über die Strahlungsbilanz erklären\n\nDas ist wieder eine Prüfung im Stil einer schriftlichen Arbeit: Du bearbeitest alles allein und gibst einmal vollständig ab. Du kannst höchstens **8 Punkte** erreichen. Für den Energiehaushalt wird eine **Zeichnung** verlangt. Du kannst sie zum Beispiel auf Papier anfertigen und ein gut lesbares Foto in den Chat schicken. Eine Beschreibung in Worten ersetzt die Zeichnung nicht.\n\n---\n\nBearbeite die folgenden bereitgestellten Fälle selbstständig. Begründe deine Antworten aus den konkreten Angaben; vorgegebene Modellwerte sind keine eigenen Messungen. Eine reale Herstellung oder Durchführung wird hier nicht verlangt. Lösungen und Bewertung bleiben bis zur vollständigen Abgabe verdeckt.\n\n**Fall 1**\n\nEigene dimensionslose Energieflussmodelle pro gleicher Zeitspanne, keine heutigen Messwerte: Zustand I am Rand des Erdsystems einfallend 100, reflektierte kurzwellige Sonnenstrahlung 30, ausgehende langwellige Wärmestrahlung 70; netto 0. Anfangszustand II mit mehr CO₂, zunächst gleicher Temperatur und gleichen Sonnen-/Reflexionsflüssen: ausgehende Wärmestrahlung 68, netto +2. Oberfläche absorbiert Einstrahlung und emittiert langwellige IR-Strahlung; Treibhausgase absorbieren/emittieren in bestimmten IR-Bereichen, auch Richtung Oberfläche. Keine spiegelnde IR-Reflexion und keine undurchlässige Einwegtür. Der natürliche Treibhauseffekt beruht auf natürlich vorhandenen Gasen, darunter Wasserdampf und CO₂; menschliche Zusätze können Konzentration und Strahlungswirkung erhöhen. Fossile Verbrennung fügt dem schnellen Kreislauf Kohlenstoff hinzu. Bestandsanstieg und Strahlungswirkung sind verschiedene zu verknüpfende Schritte. Bedingungen: andere Flüsse und Albedo gehalten; keine Temperatur aus den Zahlen ableitbar.\n\nZusätzliche eigene Fiktion für das begrenzte Entscheidungsmodell, keine reale Maßnahmenschätzung: Zwei Maßnahmen liefern denselben angegebenen Wärmekomfort bei gleicher Zahl von Haushalten.\n- **A** vermeidet im Modell 60 Emissionseinheiten pro Betriebsjahr, beginnt nach zwei Jahren, verursacht einmalig 30 Einheiten und erfordert eine große Anfangsausgabe; ohne Unterstützung können Haushalte mit geringem Einkommen nicht teilnehmen.\n- **B** vermeidet 35 Einheiten pro Betriebsjahr, beginnt nach einem Jahr, verursacht einmalig 10 Einheiten und ist im Modell auch für Haushalte mit geringem Einkommen zugänglich.\n\nStrombereitstellung, Lebensdauer und Systemgrenzen sind in diesen Modellangaben bereits gleichartig berücksichtigt. Das Modell beschreibt vermiedene zusätzliche Emissionen; weder A noch B entfernt den schon vorhandenen atmosphärischen CO₂-Bestand. Für den Fall wird außerdem vorgegeben: Eine anhaltende Erwärmung kann die Häufigkeit heißer Bedingungen erhöhen und Meerwasser thermisch ausdehnen; genaue örtliche Folgen und ein einzelnes Wetterereignis sind aus dem Energieflussschema nicht ableitbar.\n\nErkläre und zeichne den Energiehaushalt der Erde, natürlichen und anthropogenen Treibhauseffekt mit Absorption/Emission. Bilanziere beide Zustände. Beschreibe Erwärmung als Anpassung an zunächst positive Energiebilanz: ein wärmeres System kann mehr abstrahlen. Kommuniziere die Kette fossile Nutzung → CO₂-Bestand → Strahlungsbilanz → Klimaänderung und mögliche Folgen wie veränderte Hitzehäufigkeit und thermische Ozeanausdehnung. Bewerte Minderung nach Wirksamkeit, Zeit, Umsetzbarkeit und Verteilung; das Schema allein ordnet keinem einzelnen Wetterereignis eine Ursache zu.\n\n**Fall 2**\n\nNeuer Modellfall bei gleicher anfänglicher Temperatur: Reflexion steigt zugleich auf 33, ausgehende Wärme bleibt 68. Bilanziere und prüfe: Jeder CO₂-Anstieg erzeugt unabhängig von allen anderen Einflüssen sofort dieselbe lokale Erwärmung. Präsentiere ein korrigiertes Kausalbild.\n\nGeänderter Entscheidungsfall im selben Modell: Für A entfällt die finanzielle Zugangshürde durch Unterstützung. Seine nun ungünstigere Strombereitstellung senkt die angegebene Vermeidung auf 20 Einheiten pro Betriebsjahr; alle anderen Angaben einschließlich der Anlaufzeiten bleiben gleich. Überarbeite dein früheres begründetes Urteil unter Bezug auf Wirksamkeit, Zeit, Umsetzbarkeit und Verteilung. Erläutere, warum die gleichzeitig geänderte Albedo im physikalischen Fall weder eine exakte lokale Klimaprognose noch eine pauschale Entwarnung erlaubt.\n\n---\n\nSchick mir deine vollständige Abgabe mit Zeichnung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f5fb8304-7a6e-5a43-9420-6f04e7f5ede4"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42a2eaf1-fbb2-5879-b205-7f74dfb1eafa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 29.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}
