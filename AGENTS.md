@@ -48,11 +48,11 @@ for every stage, because a course without a Land never serves a Land (`Compositi
 the Land's curriculum does not name is a preparation there and is learned where the course needs it. A plan that
 already holds such a goal keeps it (`former-preparations-20261217.json`). A cluster with no goal in the learner's learning basis is no target
 (`LearnerService`). After a change of Chemistry goals
-or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. The 29 blocks of the
-introductory phase and the 28 blocks of Q1 are built since 24 December 2026: lessons, exercises, closing tasks and
-the readings of path, level and approval. The walk in chat is open for them. The prerequisites of all remaining goals
-are read and completed since the same day, with new goal images where the old ones were wrong and seven card decks in
-both languages. Next come Q2 and Q3, then grades 8 to 10 and the extensions.
+or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. All 247 blocks
+are built since 24 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with
+the prerequisites of every goal read and completed, new goal images where the old ones were wrong and seven card decks
+in both languages. The walk in chat is open. It goes half-year by half-year, starting with E1, E2 and Q1. The Land
+views and their official rows follow after it.
 
 ## Product decision of 17 December 2026 · M8 for the map, M9 for the learning
 
