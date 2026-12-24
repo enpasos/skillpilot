@@ -9,7 +9,7 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import {
   evaluateBuildingBlocks, evaluateClosingTask, type Deck, type EvidenceRecord, type EvidenceRegister, type IndispensablePerformances,
 } from './lib/buildingBlockQuality'
-import { evidenceRecord, upsertEvidence } from './recordBuildingBlockEvidence'
+import { evidenceRecord, preparedRecords, upsertEvidence } from './recordBuildingBlockEvidence'
 import { buildPackets } from './buildingBlockPacket'
 import { buildingBlockComics, linkText } from './lib/buildingBlockResources'
 import { generateBuildingBlockQualityStatus } from './generateBuildingBlockQualityStatus'
@@ -324,6 +324,24 @@ assert.throws(() => evidenceRecord(current, { ...input, criterion: 'chat' }), /n
 assert.throws(() => evidenceRecord(current, { ...input, criterion: 'walk', autoPilot: false }), /course's own unit/)
 assert.equal(evidenceRecord(current, { ...input, unitId: courseRoot, criterion: 'walk', autoPilot: false }).contentSha256,
   current.courseSha256)
+
+// A chat walk hands over the records of all its confirmed blocks at once: every one holds, or none is entered.
+const ofWalk = current.buildingBlocks.slice(0, 2).flatMap((entry, at) => [false, true].map(autoPilot => ({
+  unitId: entry.unitId, criterion: 'chat', autoPilot, file: `b${at}-chat-${autoPilot ? 'autopilot' : 'manual'}.json`,
+  sha256: sha(Buffer.from(`${at} ${autoPilot}`)), contentSha256: entry.contentSha256, result: 'confirmed', reader: 'a chat walk', date: '2026-12-24' })))
+const ofFile = (file: string) => {
+  const [, at, mode] = /^b(\d)-chat-(\w+)\.json$/.exec(file) ?? []
+  return at ? Buffer.from(`${at} ${mode === 'autopilot'}`) : null
+}
+const entered = preparedRecords(current, ofWalk, ofFile).reduce(upsertEvidence, register)
+assert.equal(entered.records.length, register.records.length + 4)
+assert.deepEqual(evaluate({ register: entered, readEvidence: file => readings(file) ?? ofFile(file) }).buildingBlocks
+  .filter(entry => entry.criteria.chat.met).map(entry => entry.unitId), current.buildingBlocks.slice(0, 2).map(entry => entry.unitId))
+for (const [wrong, reason] of [[{ sha256: sha(reading) }, /another version of the file/], [{ contentSha256: sha(reading) }, /another content/],
+  [{ file: 'absent.json' }, /Missing evidence file/], [{ file: '../b0-chat-manual.json' }, /Invalid evidence file name/]] as const) {
+  assert.throws(() => preparedRecords(current, [ofWalk[0], { ...ofWalk[1], ...wrong }], ofFile), reason)
+}
+assert.throws(() => preparedRecords(current, [], ofFile), /no record/)
 
 // Every building block of the real course has one closing task and its own digest.
 const all = evaluate().buildingBlocks
