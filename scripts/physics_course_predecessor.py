@@ -27,6 +27,8 @@ def former_physics_requires(root):
 
 def _delta(root):
     return json.loads((root / 'app/scripts/config/physics-course-prerequisite-replay-20261217.json').read_text())
+
+
 def _restore_image_texts(goals, previous):
     """Put back the texts a goal image had in the earlier edition. A text it did not have is given as null."""
     for goal_id, fields in previous.items():
