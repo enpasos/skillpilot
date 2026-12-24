@@ -10,7 +10,7 @@ import {
   evidenceFileName, loadAllows, mathSnippets, namedGoalIds, openingGoalIds, planBatch, priorGoalIds, renderLearnerTranscript, scoreStated, seededGoalIds,
   signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence, unicodeMathTurns,
   usageMonitor, validateWalkthroughConfig, waitForLoad, writeBlockEvidence,
-  examSnippets, forCourse, programEnvironment, withForeignGoals, wordGroups, wordShare,
+  examSnippets, forCourse, programEnvironment, researchNote, withForeignGoals, wordGroups, wordShare,
 } from './claude_block_walkthrough.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
@@ -902,6 +902,23 @@ test('a table, a list or a reference to a threshold or a mistake can contain a p
   }
 })
 
+test('a retold calculation, a count of samples, the word "Teile" and the mark of a labelled part are no second score', () => {
+  for (const explanation of [
+    'Du hast den Faktor 6 aus 90 : 15 hergeleitet und mit den Messwerten belegt.',
+    'Du hast den Faktor 6 aus 12 : 2 hergeleitet.',
+    'Du hast 3 von 4 Proben sofort erkannt.',
+    '- **B2: Bewertung (4/4).** Du nennst einen Nutzen und ein Risiko.',
+    '**A · Bau aus den Werten (3/3)** Deine Zuordnung stimmt.',
+  ]) assert.ok(scoreStated(`Ergebnis: 12 von 12 Punkten. Bestanden.\n\n${explanation}`, 12, 12), explanation)
+  const titled = 'Du hast die Prüfung **„Drei Teile einer Drohne“** mit **12 von 12 Punkten** bestanden.'
+  assert.ok(scoreStated(titled, 12, 12) && statesScore(titled, 12))
+  assert.ok(!statesScore('Teil e: 4 von 12 Punkten', 12), 'the mark of one part')
+  // A total on another scale stays a contradiction, with or without the word points.
+  for (const total of ['Du hast 9 von 10.', 'Du hast 9 von 10 Punkten.', 'Du hast 9 von 10 erreicht.', 'Insgesamt 7 von 8, damit bestanden.']) {
+    assert.ok(statesScore(total, 12) && !scoreStated(total, 12, 9), total)
+  }
+})
+
 test('total deductions remain visible to the early check and cannot stand for a score', () => {
   const grade = 'Du hast 19,75 von 20 Punkten erreicht (98,75 %).'
   for (const deduction of ['**Abzug insgesamt 0,25 Punkte.**', 'Punktabzug insgesamt: 0,25 Punkte.', 'Total deduction: 0.25 points.']) {
@@ -1036,7 +1053,7 @@ test('a school course may name its learner model, a rule for its learner and, fo
   const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
   for (const persona of [lower.persona, lower.walk.persona]) assert.ok(persona.includes('Chemie der Klassen 8 bis 10'))
   for (const { course } of [basic, elevated, lower]) assert.ok(learnerProfiles[course.learnerProfile] && !('levels' in course) && !('learnerModel' in course))
-  const { levels, learnerModel, personaAddition, ...plain } = config.schoolCourses.chemie
+  const { levels, learnerModel, personaAddition, researchGoalIds, ...plain } = config.schoolCourses.chemie
   const other = { ...config, schoolCourses: { physik: plain } }
   const physics = forCourse(other, 'physik')
   assert.equal(physics.learnerModel, config.learnerModel)
@@ -1045,6 +1062,41 @@ test('a school course may name its learner model, a rule for its learner and, fo
   assert.throws(() => forCourse(other, 'physik', 'LK'), /The course physik has no view and learner for LK/u)
   assert.throws(() => forCourse(other, 'chemie'), /Unknown course chemie; known: physik/u)
   assert.equal(forCourse(config, null), config)
+})
+
+test('only a goal the course names for research gives its learner the web, and the evidence says so', async () => {
+  const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'))
+  const config = json(WALKTHROUGH_CONFIG)
+  const chemistry = forCourse(config, 'chemie')
+  const catalog = new Set(json(`${chemistry.course.directory}/${chemistry.course.catalog}`).goals.map(goal => goal.id))
+  assert.ok(chemistry.research.goalIds.length && chemistry.research.goalIds.every(goalId => catalog.has(goalId)))
+  assert.deepEqual(forCourse(config, 'mathematik').research.goalIds, [])
+  assert.ok(!('researchGoalIds' in chemistry.course) && !chemistry.persona.includes(config.research.persona))
+  assert.throws(() => validateWalkthroughConfig({ ...config, research: { ...config.research, blockedDomains: [] } }), /blockedDomains/u)
+  assert.throws(() => validateWalkthroughConfig({ ...config, research: { ...config.research, goalIds: ['a0e8f0f2'] } }), /goalIds/u)
+  const workspace = mkdtempSync(join(tmpdir(), 'walk-research-'))
+  try {
+    const path = join(workspace, 'learner')
+    writeFileSync(path, `#!/usr/bin/env node
+const given = name => process.argv[process.argv.indexOf(name) + 1]
+process.stdin.resume()
+process.stdin.on('end', () => {
+  const text = JSON.stringify({ tools: given('--tools'), told: given('--system-prompt').includes('Internet') })
+  for (const raw of [{ type: 'system', subtype: 'init', model: 'any' }, { type: 'assistant', message: { model: 'any', content: [{ type: 'text', text }] } },
+    { type: 'result', subtype: 'success', result: text, stop_reason: 'end_turn', modelUsage: { any: { outputTokens: 2 } } }]) process.stdout.write(JSON.stringify(raw) + '\\n')
+})
+`, { mode: 0o755 })
+    const reply = async activeGoalId => {
+      const driver = new ChatDriver({ cli: { path }, learnerModel: 'any', walkthrough: chemistry, sources: { config: { learnerTimeoutMs: 10_000 } }, secrets: [] })
+      driver.say = async (_, step, message) => ({ step, message, seconds: {} })
+      driver.turns.push({ after: { activeGoalId } })
+      return JSON.parse((await driver.simulated({ workspace, events: [] }, 'walk', { persona: 'Lernende Person' })).message)
+    }
+    assert.deepEqual(await reply(chemistry.research.goalIds[0]), { tools: 'WebSearch,WebFetch', told: true })
+    assert.deepEqual(await reply('another-goal'), { tools: '', told: false })
+  } finally { rmSync(workspace, { recursive: true, force: true }) }
+  assert.match(researchNote([{}, { learnerResearch: [{ tool: 'WebSearch', target: 'Raps', ok: true }] }]), /public web/u)
+  assert.equal(researchNote([{}]), '')
 })
 
 test('prerequisites from another subject come from the catalogs beside the course', () => {

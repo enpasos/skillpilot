@@ -365,6 +365,11 @@ Every evidence file states that layer and
   text, never a tool result, solution, rubric or catalog. In a block it picks
   the option the coach recommends, otherwise the first. In a whole walk it
   replies "weiter" to an offer.
+  Some goals of a school course ask for sources the learner finds. The course
+  names them under `researchGoalIds`, and only while one of them is in progress
+  the learner can search and read the public web. The pages of this project,
+  which carry the solutions, are blocked (`research.blockedDomains`). The
+  evidence lists each look-up of a turn under `learnerResearch`.
   The program rates the cards the coach opens in the same turn, including
   the last turn before a pause or the end of a conversation. A ready batch
   needs one stored rating per card (up to 20). An empty box needs none.

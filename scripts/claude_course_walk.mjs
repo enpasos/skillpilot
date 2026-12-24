@@ -37,7 +37,7 @@ import {
   CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, DEFAULT_USAGE_LIMIT, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
   backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
   evidenceDirectoryOf, evidenceFileName, examPass, examProblems, examReview, examSnippets, forCourse, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation,
-  learnerContinues, mastered, namedGoalIds, programEnvironment, readCourse, readJson, recoveredCall, registeredFiles, root, runBindings, schoolLabel, scoreStated, seededGoalIds,
+  learnerContinues, mastered, namedGoalIds, programEnvironment, readCourse, readJson, recoveredCall, registeredFiles, researchNote, root, runBindings, schoolLabel, scoreStated, seededGoalIds,
   sha, turnContext, unique, usageMonitor, validateWalkthroughConfig, waitForLoad, writeState,
 } from './claude_block_walkthrough.mjs'
 
@@ -826,6 +826,7 @@ export function blockEvidenceDocument({ verdict, mode, course, plan, bindings, h
   const mine = turns.filter(turn => own.turns.has(turn.index)).map(turn => ({
     index: turn.index, conversation: turn.conversation, step: turn.step, preparedStart: turn.preparedStart, learner: turn.learner, coach: turn.coach,
     tools: (turn.tools ?? []).map(briefTool), order: turn.order, ...(turn.cardPractice ? { cardPractice: turn.cardPractice } : {}), ...(turn.escalated ? { escalated: true } : {}),
+    ...(turn.learnerResearch ? { learnerResearch: turn.learnerResearch } : {}),
     state: { activeGoalId: turn.after?.activeGoalId ?? null, masteredBlockGoals: block.goalIds.filter(goalId => mastered(turn.after).has(goalId)).length, closingTaskPassed: mastered(turn.after).has(block.taskId) },
     seconds: turn.seconds,
   }))
@@ -845,7 +846,7 @@ export function blockEvidenceDocument({ verdict, mode, course, plan, bindings, h
       routes: ['PUT /api/ui/learners/{id}/preferences (AutoPilot)', 'PUT /api/ui/learners/{id}/planned (the learning focus)', 'POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)', 'GET /api/ui/learners/{id}/state (the Cockpit before each "Lernen starten")', 'POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)'],
       readsBetweenTurns: 'GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects',
       learnerMessages: 'a plain "weiter" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open',
-      learnerModelSees: 'its persona, its own messages and card practice and the coach\'s visible messages of the current conversation; no tool result, solution, rubric or catalog',
+      learnerModelSees: `its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog${researchNote(mine)}`,
       cardComponent: `the headless host shows no component: the program rated the cards a coach opened as "${CARD_RATING}" in the learner's place`,
       transcriptOrder: 'only the turns of this block, numbered as in the walk; order lists the coach\'s texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length',
     },
@@ -921,7 +922,7 @@ export function walkEvidenceDocument({ mode, course, plan, evaluation, bindings,
       readsBetweenTurns: 'GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects',
       learnerMessages: 'a plain "weiter" wherever the learner continues, chooses or got a grading; its own work for every goal, closing task and part exam; after a stall the persona of the block walkthrough, which names the recommended choice',
       conversations: 'a learner who comes back for each building block: a conversation ends after the turn that moved on from a block whose closing task it passed; in every part one pause in the middle of a block, resumed in a new conversation',
-      learnerModelSees: 'its persona, its own messages and card practice and the coach\'s visible messages of the current conversation; no tool result, solution, rubric or catalog',
+      learnerModelSees: `its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog${researchNote(turns)}`,
       cardComponent: `the headless host shows no component: the program rated the cards a coach opened as "${CARD_RATING}" in the learner's place`,
       decks: 'card decks are no goal of the walk; their cards leave the box only in spaced Verified Recall',
     },

@@ -341,11 +341,20 @@ function learnerStream(output, onRateLimit) {
   return { collector, result }
 }
 
-/** The simulated learner is a separate model call without tools, plugin or connector. */
-export function learnerSay({ cli, model, persona, transcript, workspace, timeoutMs, maxCharacters = 4000, requireComplete = false, onRateLimit }) {
+/** The tools of a learner whose task asks for research of its own: the public web, read-only. */
+export const LEARNER_RESEARCH_TOOLS = ['WebSearch', 'WebFetch']
+
+/**
+ * The simulated learner is a separate model call without plugin or connector. It has no tools either, unless its task asks
+ * for `research`: then it reads the public web except `research.blockedDomains`, and the reply names what it looked up.
+ */
+export function learnerSay({ cli, model, persona, transcript, workspace, timeoutMs, maxCharacters = 4000, requireComplete = false, onRateLimit, research = null }) {
   return new Promise((resolveSay, rejectSay) => {
+    assert.ok(!research || requireComplete, 'Research needs the learner stream')
     const format = requireComplete ? ['--output-format', 'stream-json', '--verbose'] : ['--output-format', 'json']
-    const child = spawn(cli.path, ['-p', '--model', model, '--system-prompt', persona, '--tools', '', '--setting-sources', 'project', '--strict-mcp-config', '--no-session-persistence', ...format, '--max-budget-usd', '1'],
+    const tools = research ? ['--tools', LEARNER_RESEARCH_TOOLS.join(','), '--allowedTools', LEARNER_RESEARCH_TOOLS.join(','),
+      '--disallowedTools', research.blockedDomains.map(domain => `WebFetch(domain:${domain})`).join(',')] : ['--tools', '']
+    const child = spawn(cli.path, ['-p', '--model', model, '--system-prompt', persona, ...tools, '--setting-sources', 'project', '--strict-mcp-config', '--no-session-persistence', ...format, '--max-budget-usd', '1'],
       { cwd: workspace, env: childEnvironment(process.env, { ENABLE_CLAUDEAI_MCP_SERVERS: 'false' }), stdio: ['pipe', 'pipe', 'ignore'] })
     let output = ''
     const timer = setTimeout(() => { child.kill(); rejectSay(new Error('Simulated learner timed out')) }, timeoutMs)
@@ -362,7 +371,7 @@ export function learnerSay({ cli, model, persona, transcript, workspace, timeout
         assert.ok(result.is_error !== true, `Claude Code answered with an error instead of a learner message: ${text.slice(0, 300)}`)
         assert.ok(result.subtype === 'success' && text, 'Simulated learner returned no message')
         // A walkthrough may contain a full exam submission and a private note. Never grade a truncated answer.
-        let author
+        let author, lookups = []
         if (requireComplete) {
           assert.ok(code === 0, `Learner process ended with ${signal ?? `code ${code}`}`)
           assert.ok(!CUT_SHORT.has(result.stop_reason), `Learner reply cut short by ${result.stop_reason}`)
@@ -370,11 +379,16 @@ export function learnerSay({ cli, model, persona, transcript, workspace, timeout
           author = collector.replyModel('reply', model)
           const tokens = result.modelUsage?.[author]?.outputTokens
           assert.ok(Number.isSafeInteger(tokens) && tokens > 0, 'No output recorded for the learner model')
-          assert.ok(collector.events.every(event => event.type === 'assistant'), 'Unexpected learner tool call')
-          const visible = collector.events.map(event => event.text.trim()).join('\n')
+          lookups = collector.events.filter(event => event.type === 'tool')
+          assert.ok(lookups.every(event => research && event.source === 'host' && LEARNER_RESEARCH_TOOLS.includes(event.name)), 'Unexpected learner tool call')
+          // With research, the message is what the learner writes after its last look-up.
+          const visible = collector.events.slice(collector.events.findLastIndex(event => event.type === 'tool') + 1).map(event => event.text.trim()).join('\n')
           assert.ok(visible === text, 'Learner result differs from the assistant message')
         }
-        resolveSay({ text: text.slice(0, maxCharacters), costUsd: Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : 0, ...(author && { model: author }) })
+        resolveSay({
+          text: text.slice(0, maxCharacters), costUsd: Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : 0, ...(author && { model: author }),
+          ...(lookups.length && { research: lookups.map(event => ({ tool: event.name, target: String(event.input.url ?? event.input.query ?? ''), ok: event.completed && !event.isError })) }),
+        })
       } catch (error) { rejectSay(new Error(`Simulated learner failed: ${error.message}`)) }
     })
     child.stdin.end(transcript)
