@@ -347,8 +347,14 @@ Every evidence file states that layer and
   The learner leaves such a task open when it needs a supervised laboratory
   (`personaAddition` of the course) or was in progress for more than
   `stallTurns` turns of the walk (`leaveText`). The evidence names these
-  tasks under `leftOpen`. An experiment with food is done at home and
-  reported with its readings. A walk that stays outside its focus for more
+  tasks under `leftOpen`. A task that says itself that the performance stays
+  open and asks for planning, prediction or evaluation is worked on in full.
+  An experiment with food is done at home and
+  reported with its readings. `--model` and `--learner-model` choose the
+  models of a walk. A host may answer single messages with another model than
+  the one named, as Sonnet 5.6 did for learners in Chemistry. Such a turn is no
+  evidence and ends the walk with an error. Chemistry therefore walks with
+  Sonnet 5.5 for the learner. A walk that stays outside its focus for more
   than `stallTurns` turns ends, and the blocks left over are walked with
   `--blocks`. The learner pauses once in every block, while its
   middle goal is in progress. In a block with one goal the pause follows a real

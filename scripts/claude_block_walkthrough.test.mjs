@@ -1030,7 +1030,8 @@ test('a school course may name its learner model, a rule for its learner and, fo
   const config = json(WALKTHROUGH_CONFIG)
   const [basic, elevated, lower] = [forCourse(config, 'chemie'), forCourse(config, 'chemie', 'LK'), forCourse(config, 'chemie', 'SekI')]
   assert.deepEqual([basic, elevated, lower].map(entry => entry.course.viewId), ['de-de-gym-sekii-chemistry-gk', 'de-de-gym-sekii-chemistry-lk', 'de-de-gym-seki-chemistry'])
-  assert.deepEqual([basic.learnerModel, elevated.learnerModel, config.learnerModel], ['claude-sonnet-5-6', 'claude-sonnet-5-6', 'claude-sonnet-5-5'])
+  const own = { ...config, schoolCourses: { chemie: { ...config.schoolCourses.chemie, learnerModel: 'claude-sonnet-5-6' } } }
+  assert.deepEqual([basic.learnerModel, forCourse(own, 'chemie').learnerModel, forCourse(own, 'chemie', 'LK').learnerModel], [config.learnerModel, 'claude-sonnet-5-6', 'claude-sonnet-5-6'])
   for (const persona of [elevated.persona, elevated.walk.persona]) assert.ok(persona.includes('Chemie im Leistungskurs') && !persona.includes('Lineare Algebra'))
   const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
   for (const persona of [lower.persona, lower.walk.persona]) assert.ok(persona.includes('Chemie der Klassen 8 bis 10'))
