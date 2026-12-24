@@ -94,7 +94,7 @@ digest of its block.
 
 **Chemistry up to M9 (23 December 2026).** Chemistry takes the same way, side by side with
 Mathematics and Physics and led by its own [working plan](docs/dev/m9-chemie.md). The canonical
-course is cut in `scripts/config/canonical-course-chemie.json` (245 blocks, 454 goals). The basic
+course is cut in `scripts/config/canonical-course-chemie.json` (246 blocks, 455 goals). The basic
 level of the KMK standards decides the GK, the elevated level the LK core, everything else is an
 extension: the Land counts for the Chemistry GK are known to be too high. The five views without a Land
 follow this cut since 23 December 2026, and stored plans stay valid. Each Land has its own Chemistry view
@@ -104,9 +104,9 @@ the Land's curriculum does not name is a preparation there and is learned where 
 (`former-preparations-20261217.json`). A cluster with no goal in the learner's learning basis is no target
 (`LearnerService`). After a change of Chemistry goals
 or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. The 29 blocks of the
-introductory phase are built since 23 December 2026: lessons, exercises, closing tasks and the readings of path,
-level and approval. The walk in chat is open for them. Next comes Q1, and with it
-the split of valence-line formulas and resonance (goal `23533087`).
+introductory phase and the 28 blocks of Q1 are built since 24 December 2026: lessons, exercises, closing tasks and
+the readings of path, level and approval. The walk in chat is open for them. Next come the missing prerequisites of
+all remaining goals, then Q2 and Q3.
 
 **M8 for the map, M9 for the learning (Product Owner, 17 December 2026).**
 M0 to M7 check the parts of a subject, M8 and M9 the whole. M8 is awarded to
