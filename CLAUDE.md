@@ -134,7 +134,7 @@ change the M7 and M8 fingerprints), the other criteria are records in
 report current (Linear Algebra has M9 since 22 December 2026: all 38 blocks
 and both walks of the whole path in chat). Linear Algebra
 is the lead course brought to M9 first; the dashboard
-(`?kurs=lineare-algebra`) shows per block what is there and what is missing.
+(`?kurs=lineare-algebra`, for Chemistry `?kurs=chemie`) shows per block what is there and what is missing.
 Earlier decisions that name M8 as the target
 for reviewed units mean M9. Sprint goals and the dashboard keep their measure until the Product Owner
 changes it. See the decision at the top of `AGENTS.md`.
