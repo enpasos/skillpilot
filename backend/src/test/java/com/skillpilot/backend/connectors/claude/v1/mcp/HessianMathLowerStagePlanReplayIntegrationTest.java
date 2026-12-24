@@ -95,7 +95,16 @@ class HessianMathLowerStagePlanReplayIntegrationTest extends HessianPlanReplaySu
             }
             case "j9-g9" -> {
                 // In Sek I alone, year 9 includes b1dcc191 and now its prerequisite, instantaneous rate of change.
-                if (stage.equals("SekI")) in.add("2143e9e8-b176-545b-b2fa-91bbb6c8cf5c");
+                if (stage.equals("SekI")) {
+                    in.add("2143e9e8-b176-545b-b2fa-91bbb6c8cf5c");
+                    // Parallel and perpendicular edges of simple solids need the solids, no spatial vectors and
+                    // no dot product (24 December 2026). A plan that captured these preparations keeps them.
+                    out.addAll(List.of(
+                            "50eb5156-5046-5887-80dc-3128c5f8cbd6", "69eda7f9-1898-5220-932d-e7bec839b7af",
+                            "9460c3ff-e72d-4107-bc73-087d217200aa", "68d4faef-1a56-5898-9c31-80b7d5d2e430",
+                            "be0e8715-3c3a-5ffb-937a-0b6bce4f01d8", "fb7a4fa0-03b5-53b4-bd86-608480b748a1",
+                            "3b6fa042-af1e-5c48-a9d0-798a2ab876d0", "bffb05f4-9887-54d8-99f0-5ec670e8e04c"));
+                }
             }
             case "he-lower-10-g9-10-1" -> { out.addAll(from101); out.addAll(tasksFrom101); }
             case "he-lower-10-g9-10-3" -> { out.addAll(from103); out.addAll(tasksFrom103); }

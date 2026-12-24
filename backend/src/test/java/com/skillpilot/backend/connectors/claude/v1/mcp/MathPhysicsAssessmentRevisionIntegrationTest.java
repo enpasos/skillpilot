@@ -516,7 +516,7 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         assertThat(before).doesNotContainKey(goal);
         var offer = openSession("de");
         assertThat(offer.required("frontier").findValuesAsText("id")).contains(goal);
-        assertThat(offer.toString()).doesNotContain("Ein Zylinder mit demselben Volumen");
+        assertThat(offer.toString()).doesNotContain("Wie viel passt in die Vase?");
         if (course.equals("GK")) {
             assertThat(call(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, Map.of("goalId", MODELLING,
                     "expectedStateVersion", version(), "clientRequestId", UUID.randomUUID().toString())).isError()).isTrue();
@@ -537,13 +537,15 @@ class MathPhysicsAssessmentRevisionIntegrationTest extends ClaudeV1CompletionRou
         JsonNode practice = chat.at("/activeGoalContext/practiceExercise");
         if (MODELLING.equals(goal)) {
             assertThat(practice.path("title").asText())
-                    .isEqualTo(english ? "A cylinder with the same volume" : "Ein Zylinder mit demselben Volumen");
+                    .isEqualTo(english ? "How much does the vase hold?" : "Wie viel passt in die Vase?");
+            // The last question asks for the cylinder of the same height and capacity.
             assertThat(practice.path("prompt").asText())
-                    .contains("2 cm", "4 cm²", english ? "4 cm high" : "4 cm hoch", "10 cm²");
-            assertThat(practice.path("evidenceCriteria").size()).isEqualTo(2);
-            assertThat(practice.toString()).doesNotContain("solution", "hint", "48 cm³", "8 cm²");
+                    .contains("$20\\,\\mathrm{cm}$", "$r(x)=\\sqrt{p+qx}$", english ? "What base area does it need?"
+                            : "Wie groß muss seine Grundfläche sein?");
+            assertThat(practice.path("evidenceCriteria").size()).isEqualTo(4);
+            assertThat(practice.toString()).doesNotContain("solution", "hint", "680", "34\\\\pi");
         } else {
-            assertThat(chat.toString()).doesNotContain("Ein Zylinder mit demselben Volumen", "A cylinder with the same volume");
+            assertThat(chat.toString()).doesNotContain("Wie viel passt in die Vase?", "How much does the vase hold?");
             if (CUP.equals(goal)) {
                 assertThat(chat.at("/activeGoal/examData/task").asText()).isNotBlank();
                 assertThat(chat.toString()).doesNotContain("practiceExercise", "solutionContent", "passingPoints");
