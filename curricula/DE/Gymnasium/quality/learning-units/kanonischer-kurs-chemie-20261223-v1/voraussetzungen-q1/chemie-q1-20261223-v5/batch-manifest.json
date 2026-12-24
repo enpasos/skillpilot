@@ -1,0 +1,54 @@
+{
+  "$schema": "https://skillpilot.com/schemas/goal-description-review/v1/goal-description-rollout-batch-manifest.schema.json",
+  "schemaVersion": 1,
+  "validationContract": "goal-description-rollout-batch-v1",
+  "batchId": "chemie-q1-20261223-v5",
+  "subject": "chemie",
+  "subjectLabel": "Chemie",
+  "configPath": "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen-q1/chemie-q1-20261223-v5.config.json",
+  "configDigest": "sha256:0fde62ceec946a8d96f5ea23b541bd436167350851c9c85194e1335310460c54",
+  "goalIds": [
+    "f4d5a02d-711b-5a6b-a41d-971359c1f64d"
+  ],
+  "curriculumAtomicDenominatorAtPreparation": 456,
+  "source": {
+    "baseGoalBookConfigPath": "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen-q1/description-base/goal-book.config.json",
+    "landscapePath": "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "baseBookDigest": "sha256:330dda7be1823945e14fe18479bc0a92799664b6e247d8c70ba1593febc79fdf"
+  },
+  "artifacts": {
+    "bundleDirectory": "bundle",
+    "bookModelPath": "bundle/book-model.json",
+    "bookModelDigest": "sha256:e8a0e59404479359cf2b72189fd700fec8089477856112f89029dff9a34fc748",
+    "bundleManifestPath": "bundle/manifest.json",
+    "bundleFingerprint": "sha256:307f1a7211868f49cbc59b75e159625619b96169d50458a9e36d3e8aab06594c",
+    "reviewInputFingerprint": "sha256:178c083913925c6a6db618a27389b7f37a2c5201287ae67e96077088508e14c8",
+    "rounds": {
+      "first": {
+        "directory": "round-a",
+        "campaignId": "chemie-q1-20261223-v5-a",
+        "campaignDigest": "sha256:3c8845bc89d351ec9d953eb703f0235b14e1d4e1110eaa533a3487b6e06bae7e",
+        "roundId": "chemie-q1-20261223-v5-first-pass-a",
+        "independenceGroupId": "chemie-q1-20261223-v5-independent-a",
+        "batchId": "chemie-q1-20261223-v5-first-pass-a.batch-001",
+        "batchInputFingerprint": "sha256:3994c02c55eb5d24378ff6ec98ae49a5845782d79782718e819de6e79d6900d1"
+      },
+      "second": {
+        "directory": "round-b",
+        "campaignId": "chemie-q1-20261223-v5-b",
+        "campaignDigest": "sha256:3f7538a2107bf0249c9e770e4a470288fdf261da76de7ee3aa328b334173893d",
+        "roundId": "chemie-q1-20261223-v5-first-pass-b",
+        "independenceGroupId": "chemie-q1-20261223-v5-independent-b",
+        "batchId": "chemie-q1-20261223-v5-first-pass-b.batch-001",
+        "batchInputFingerprint": "sha256:5a66f457d8cc8041084e833da7fc180ffd6473b27af2539b7a1e6332638736b7"
+      }
+    }
+  },
+  "reviewPolicy": {
+    "oneBatchPerRound": true,
+    "blindIndependentFirstPass": true,
+    "aiRecordsAreCandidatesOnly": true,
+    "automaticAcceptance": false
+  }
+}

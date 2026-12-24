@@ -239,6 +239,10 @@ export const buildGoalBookSourceAtlasInputs = (
   const unresolved: Row[] = []
   const mappedAtoms = new Set<string>()
   const unresolvedAtoms = new Set<string>()
+  // A later split of a goal may decide single rows again in a file of its own. The
+  // files listed for one extraction must decide every row together, a supplement
+  // adds only new targets, and the open scope of a row counts once.
+  const decidedSources = new Map<string, { rowCount: number, sourceGoalIds: Set<string>, targets: Set<string> }>()
   for (const mappingPath of [...config.mappingPaths].sort(compare)) {
     const mapping = read(mappingPath)
     assert.equal(mapping.targetLandscapeId, landscapeId, `Wrong target landscape: ${mappingPath}`)
@@ -251,7 +255,10 @@ export const buildGoalBookSourceAtlasInputs = (
     const sourceGoals = new Map(rows(extraction.sourceGoals).map(g => [str(g.id), g]))
     const passages = new Map(rows(extraction.passages).map(p => [str(p.id), p]))
     const reviewed = new Set<string>()
-    for (const decision of rows(mapping.decisions)) {
+    const rowDecisions = rows(mapping.decisions)
+    const isSupplement = rowDecisions.length < sourceGoals.size
+    const fileTargets = new Set<string>()
+    for (const decision of rowDecisions) {
       const sourceGoalId = str(decision.sourceGoalId)
       assert.ok(!reviewed.has(sourceGoalId), `Duplicate mapping decision: ${sourceGoalId}`)
       reviewed.add(sourceGoalId)
@@ -288,11 +295,12 @@ export const buildGoalBookSourceAtlasInputs = (
       const stage = sourceAtlasFacet(levels, 'stage')
       const course = sourceAtlasFacet(levels, 'courseProfile')
       const scoped = course !== null && stage?.length === 1 && (stage[0] === 'SekI' || course.length > 0)
-      if (!scoped) unresolved.push({ mappingPath, sourceGoalId, jurisdiction, stage, courseProfile: course, reason: stage === null || course === null ? 'conflicting-source-scope' : 'unspecified-source-scope' })
+      if (!scoped && !isSupplement) unresolved.push({ mappingPath, sourceGoalId, jurisdiction, stage, courseProfile: course, reason: stage === null || course === null ? 'conflicting-source-scope' : 'unspecified-source-scope' })
       const targets = strings(decision.canonicalGoalIds)
       assert.ok(targets.length, `Mapped decision without targets: ${sourceGoalId}`)
       for (const rawTarget of targets) {
         const mappedTargetGoalId = rawTarget.replace(`${landscapeId}:`, '')
+        fileTargets.add(`${sourceGoalId} -> ${mappedTargetGoalId}`)
         for (const goalId of sourceAtlasDescendants(mappedTargetGoalId, goals, atoms, landscapeId)) {
           mappedAtoms.add(goalId)
           if (!scoped) unresolvedAtoms.add(goalId)
@@ -309,8 +317,13 @@ export const buildGoalBookSourceAtlasInputs = (
         }
       }
     }
-    assert.equal(reviewed.size, sourceGoals.size, `Incomplete source decision coverage: ${mappingPath}`)
+    const decided = decidedSources.get(sourceExtractionPath) ?? { rowCount: sourceGoals.size, sourceGoalIds: new Set<string>(), targets: new Set<string>() }
+    for (const target of fileTargets) assert.ok(!decided.targets.has(target), `Source row mapped to one goal by two files: ${target}`)
+    fileTargets.forEach(target => decided.targets.add(target))
+    reviewed.forEach(id => decided.sourceGoalIds.add(id))
+    decidedSources.set(sourceExtractionPath, decided)
   }
+  for (const [path, decided] of decidedSources) assert.equal(decided.sourceGoalIds.size, decided.rowCount, `Incomplete source decision coverage: ${path}`)
   assert.equal(unresolved.length, config.expectedUnresolvedScopeDecisionCount, 'Source-scope uncertainty changed; inspect rather than guess')
   assert.deepEqual(sorted(usedSnapshots), sorted(snapshots.keys()), 'Unused source document snapshot')
   const outputs: Record<string, string> = {}

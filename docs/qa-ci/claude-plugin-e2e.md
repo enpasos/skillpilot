@@ -336,10 +336,26 @@ Every evidence file states that layer and
   walk resume from the stored learner state. The evidence binds the
   `courseSha256` of the central report and lists per block the goals
   completed, the closing-task result and the transition to the next block.
-- **Learner model** (Claude Sonnet 5.5 by default): it sees its persona, its
-  own messages and the coach's visible text, never a tool result, solution,
-  rubric or catalog. In a block it picks the option the coach recommends,
-  otherwise the first. In a whole walk it replies "weiter" to an offer.
+- **Walk through a half-year of a school course** (the same script with
+  `--course`): one new learner per mode walks the blocks of a half-year or
+  grade (`--term`, from Q1 on with `--level GK` or `LK`), or the blocks named
+  with `--blocks`. The backup import restores the subject opening and the
+  results these blocks need from outside. The learning focus is the section
+  of the learner's view that holds exactly these blocks, otherwise the blocks
+  themselves. The backend decides the order. With AutoPilot it may alternate
+  between blocks, and further tasks of the section can come up on the way.
+  The learner leaves such a task open when it needs a supervised laboratory
+  (`personaAddition` of the course) or was in progress for more than
+  `stallTurns` turns of the walk (`leaveText`). The evidence names these
+  tasks under `leftOpen`. The learner pauses once in every block, while its
+  middle goal is in progress. In a block with one goal the pause follows a real
+  answer. If the coach stored that goal earlier, the pause falls at the closing
+  task and the evidence lists it as a finding.
+- **Learner model** (Claude Sonnet 5.5 by default, a school course can name
+  its own): it sees its persona, its own messages and the coach's visible
+  text, never a tool result, solution, rubric or catalog. In a block it picks
+  the option the coach recommends, otherwise the first. In a whole walk it
+  replies "weiter" to an offer.
   The program rates the cards the coach opens in the same turn, including
   the last turn before a pause or the end of a conversation. A ready batch
   needs one stored rating per card (up to 20). An empty box needs none.
@@ -362,6 +378,16 @@ coach may then start the offered goal at the learner's request, but not on
 its own in the turn that saved the previous goal. The closing task counts as
 shown when the coach writes its formulas in TeX or with the same Unicode
 symbols.
+
+In a school course many closing tasks have no formula, so their words decide:
+the coach must show at least 60 percent of the task's groups of four words and
+leave out no paragraph. A hand-in without calculation needs at least 40 words.
+In a walk through a half-year every block is judged on its own turns. A
+confirmed block gets its own evidence file, also when another block failed or
+the walk stopped. `walk-<mode>.json` beside the state names the reasons for
+the others, which can be walked again with `--blocks`. The script refuses a
+selection with an exam the connector cannot grade, because one of its rubric
+steps has more than 2,000 characters.
 
 A whole walk must start with no results or exam receipts. A learner must
 answer while each instructional goal is active before the coach saves it.
@@ -434,6 +460,15 @@ node scripts/claude_block_walkthrough.mjs batch-status --batch-dir tmp/claude-bl
 # The whole course in both modes; add --resume to continue a stopped walk.
 node scripts/claude_course_walk.mjs run --mode both --detach --manage-backend
 node scripts/claude_course_walk.mjs status
+
+# A half-year of a school course; every command takes the same selection.
+node scripts/claude_course_walk.mjs check --course chemie --term E1
+node scripts/claude_course_walk.mjs run --course chemie --term E1 --mode both --detach --manage-backend
+node scripts/claude_course_walk.mjs status --course chemie --term E1
+node scripts/claude_course_walk.mjs record --course chemie --term E1 --mode both   # while no test backend runs
+
+# Single blocks of it, for example after a change.
+node scripts/claude_course_walk.mjs run --course chemie --blocks <label>,<label> --mode both --detach --manage-backend
 ```
 
 The same `batch` command with the same `--batch-dir` resumes a batch.
@@ -448,6 +483,8 @@ With `--resume`, an incomplete final log line is preserved separately as
 backend checks prevent confirmation. Both learners and their bindings are
 checked before a joint restart. If a stop during the first 15 seconds left
 only one mode with state, resume that mode and start the other separately.
+A walk stays bound to the commit its backend was built from, so commit nothing
+between a stop and `--resume`.
 Use `--no-evidence` on all runs that share a live backend.
 
 The programs log [host usage warnings](https://code.claude.com/docs/en/agent-sdk/typescript#sdkratelimitevent)
@@ -481,10 +518,16 @@ as `<label>-chat-manual.json`, `<label>-chat-autopilot.json`,
 sessions, tokens and IDs replaced. The walk keeps its full transcript beside
 its state below `tmp/`. The last backend observation, including the exam
 receipts, is stored separately there in `final.json`. The evidence binds both
-files by their SHA-256 digests. The programs print the
+files by their SHA-256 digests. These runs print the
 records and never change `review.json`. Record a confirmed run with
 `app/scripts/recordBuildingBlockEvidence.ts` on the course content the run
 used, because the recorder binds the digests it computes when it records.
+
+The evidence of a walk through a school course waits beside its state. The
+command `record` copies the files of all confirmed blocks to
+`curricula/DE/Gymnasium/quality/building-blocks/<subject>/` and enters them
+into the `review.json` there in one step. It names and leaves out a block that
+changed after its walk.
 
 **The backend pins the evidence directory.** The test backend pins every JSON
 file under `curricula/`, `reviews/building-blocks/` included. A file written
