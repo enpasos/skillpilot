@@ -125,6 +125,10 @@ class ClaudeV1AutopilotChoiceIntegrationTest {
         JsonNode withoutAutopilot = context();
         assertThat(marked(withoutAutopilot)).as("AutoPilot off").isEmpty();
         assertThat(guidanceState(withoutAutopilot)).isEqualTo("paused");
+        List<String> suggested = suggested(withoutAutopilot);
+        assertThat(suggested).as("suggestion for the learner of %s", scope).hasSize(1);
+        assertThat(withoutAutopilot.path("learningPlanToday").path("guidance").path("instruction").asText())
+                .contains("The learner chooses the next goal", "suggested=true", "select that one instead");
 
         String coach = createLearner(scope, true);
         newChat(coach);
@@ -135,6 +139,9 @@ class ClaudeV1AutopilotChoiceIntegrationTest {
         assertThat(context.path("activeGoal").isObject()).isFalse();
         assertThat(marked(context)).as("marked entries of %s", scope).hasSize(1);
         String choice = marked(context).getFirst();
+        // Without AutoPilot the learner chooses, and the coach proposes the goal AutoPilot would start.
+        assertThat(suggested).containsExactly(choice);
+        assertThat(suggested(context)).as("nothing is suggested when the backend chooses").isEmpty();
         assertThat(guidanceState(context)).isEqualTo(GUIDANCE);
         assertThat(context.path("learningPlanToday").path("guidance").path("instruction").asText())
                 .contains("autopilotChoice=true", "set_skillpilot_active_goal", "without presenting a list");
@@ -486,6 +493,11 @@ class ClaudeV1AutopilotChoiceIntegrationTest {
                 .filter(entry -> entry.has("autopilotChoice"))
                 .peek(entry -> assertThat(entry.path("autopilotChoice").asBoolean()).isTrue())
                 .map(entry -> entry.path("id").asText()).toList();
+    }
+
+    private static List<String> suggested(JsonNode context) {
+        return StreamSupport.stream(context.path("frontier").spliterator(), false)
+                .filter(entry -> entry.path("suggested").asBoolean()).map(entry -> entry.path("id").asText()).toList();
     }
 
     private static List<String> frontierIds(JsonNode context) {

@@ -496,8 +496,9 @@ node scripts/claude_course_walk.mjs run --course chemie --term E1 --mode both --
 node scripts/claude_course_walk.mjs status --course chemie --term E1
 node scripts/claude_course_walk.mjs record --course chemie --term E1 --mode both   # while no test backend runs
 
-# Single blocks of it, for example after a change.
+# Single blocks of it, for example after a change. `check` lists the labels.
 node scripts/claude_course_walk.mjs run --course chemie --blocks <label>,<label> --mode both --detach --manage-backend
+node scripts/claude_course_walk.mjs check --course physik --term E1   # Physics takes the same commands
 ```
 
 The same `batch` command with the same `--batch-dir` resumes a batch.

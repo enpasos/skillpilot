@@ -13,6 +13,7 @@ import { compareLearnerCompositionScopeMatches, scoreLearnerCompositionScope } f
 import { listRepositorySchoolOfferings } from '../reportMathPhysicsNativeInventory'
 import { acceptedExerciseSha256 } from './correctedExercise'
 import { UnitGraph } from './learningUnitContracts'
+import { withEarlierImageTexts, type ImageTextsByGoalId } from './physicsCoursePredecessor'
 import { evaluateLearningFlowQuality, reviewRevision, type ExpectedUnit, type LearningFlowInput,
   type ProjectionInput, type Review, type TaskRow, type UnitInput } from './learningFlowQuality'
 import { readGoalExercises, readUnitMapMaterials } from './unitLearningMaterialCatalog'
@@ -326,6 +327,10 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   const e1 = JSON.parse(inputs.readText(resolve(root, gym, 'materials/physics/he-e1-motion-practice.json'))).unit
   const contract = e1.assessmentContract as { revision: string; viewIds: string[]; parts: { goalId: string }[] }
   const cartParts = contract.parts.filter(p => p.goalId === cart.id)
+  // Some pictures got their English texts after the review of S1.06, which saw them with the German ones. The
+  // reading of the goal's building block covers the new texts, so the edition of this review is compared here.
+  const { previousImageTextsByGoalId: earlierImageTexts = {} } = JSON.parse(inputs.readText(
+    resolve(root, 'scripts/config/physics-course-assessment-replay-20261217.json'))) as { previousImageTextsByGoalId?: ImageTextsByGoalId }
   if (cartParts.length !== 1) throw new Error('Missing or ambiguous E.1 cart part')
   for (const land of lowerLands) {
     // The Saarland excerpt ends at the experiment. No grade 9 model or tangent exam there.
@@ -427,7 +432,9 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       for (const dependency of graph.reach(goal)) keys.add(dependency)
     }
     const goals = [...keys].sort().map(key => {
-      const row = localGoal(graph.goal(key), jurisdiction)
+      const goal = graph.goal(key)
+      const earlier = earlierImageTexts[goal.id]
+      const row = localGoal(earlier ? withEarlierImageTexts(goal, earlier) : goal, jurisdiction)
       return { ...row, requires: row.requires ?? [], landscapeId: graph.landscapeId(key) }
     })
     // SrsCardScope offers the geometric tangent card only with a regular origin.

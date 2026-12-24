@@ -443,6 +443,12 @@ test('Motion evidence applies only to the independently reviewed learner project
   changed(p => { p.placements.pop() })
   changed(p => { p.demand = 'different course' })
   changed(p => { p.cards.pop() })
+  // English texts that complete a picture after this review leave it valid. Every other text of the picture stays bound.
+  type Picture = { type: string; altText?: string; altTextEn?: string }
+  const picture = (goals: { id: string }[]) => (goals.find(g => g.id.startsWith('ce431132')) as unknown as { resourceLinks: Picture[] })
+    .resourceLinks.find(link => link.type === 'goal-visualization')!
+  assert(picture(physics.goals).altTextEn && !('altTextEn' in picture(he.goals)))
+  changed(p => { picture(p.goals).altText = 'Ein anderes Bild' })
   const translation = he.cards[0].en as { back: string }
   const original = translation.back
   translation.back = 'A changed answer'

@@ -9,6 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.skillpilot.backend.ai.CoachGoalOffer;
@@ -809,6 +811,48 @@ class ClaudeV1CoachContextProjectorTest {
                 + "reporting plan status, output 'text' verbatim. Do not resume a plan.", guidance.get("instruction"));
         assertEquals(false, daily.get("followLearningPlans"));
         assertEquals(false, daily.get("resumeAvailable"));
+    }
+
+    /**
+     * AutoPilot off and no followed plan (24 December 2026): the learner chooses, and the coach proposes the goal the
+     * backend suggests. The frontier keeps its goals and order, and the guidance keeps its state. A goal in progress
+     * leaves nothing to suggest.
+     */
+    @Test
+    @SuppressWarnings("unchecked")
+    void withoutAutopilotTheSuggestedGoalIsMarkedAndTheLearnerChooses() {
+        CoachStateProjection stateProjection = mock(CoachStateProjection.class);
+        CoachToolFacade facade = mock(CoachToolFacade.class);
+        ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(stateProjection, facade);
+        List<FrontierGoal> goals = List.of(goal("candidate-a", List.of()), goal("candidate-b", List.of()));
+        UnifiedLearnerStateResponse state = state(null, goals, "setActiveGoal");
+        when(facade.getLearnerState("learner")).thenReturn(state);
+        when(stateProjection.project(eq(state), any(), eq(INLINE))).thenReturn(state);
+        when(facade.getPersonalizationPlan("learner")).thenReturn(PersonalizationPlan.complete(List.of()));
+        when(facade.getLearningPlanTodayStatus("learner", "de")).thenReturn(dailyStatus(false, false, 2, 0, 0));
+        when(facade.suggestedCoachGoalId("learner", goals)).thenReturn("candidate-b");
+
+        Map<String, Object> context = projector.projectContext("learner", 15, "de");
+
+        List<Map<String, Object>> frontier = (List<Map<String, Object>>) context.get("frontier");
+        assertEquals(List.of("candidate-a", "candidate-b"), frontier.stream().map(entry -> entry.get("id")).toList());
+        assertFalse(frontier.getFirst().containsKey("suggested"));
+        assertEquals(true, frontier.get(1).get("suggested"));
+        assertFalse(frontier.get(1).containsKey("autopilotChoice"));
+        Map<String, Object> guidance = (Map<String, Object>) ((Map<String, Object>) context.get("learningPlanToday")).get("guidance");
+        assertEquals("paused", guidance.get("state"));
+        assertTrue(guidance.get("instruction").toString().endsWith("The learner chooses the next goal. The frontier entry "
+                + "with suggested=true is the backend's proposal: it completes the current unit, its closing task included, "
+                + "before another unit begins. When you name goals to go on with, name this entry first, after a card step "
+                + "that cardStep publishes. A plain request to continue, such as 'weiter', chooses it without a list. If the "
+                + "learner names another goal listed in frontier, select that one instead."));
+
+        UnifiedLearnerStateResponse working = state(goals.getFirst(), goals, "teach");
+        when(facade.getLearnerState("learner")).thenReturn(working);
+        when(stateProjection.project(eq(working), any(), eq(INLINE))).thenReturn(working);
+        assertTrue(((List<Map<String, Object>>) projector.projectContext("learner", 16, "de").get("frontier")).stream()
+                .noneMatch(entry -> entry.containsKey("suggested")));
+        verify(facade, times(1)).suggestedCoachGoalId(any(), any());
     }
 
     /** No mark and no AutoPilot guidance with a followed plan, a goal in progress or a choice the offer does not hold. */

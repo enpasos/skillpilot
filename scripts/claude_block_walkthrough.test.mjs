@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHmac } from 'node:crypto'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -1157,6 +1157,25 @@ test('a school course may name its learner model, a rule for its learner and, fo
   assert.throws(() => forCourse(other, 'physik', 'LK'), /The course physik has no view and learner for LK/u)
   assert.throws(() => forCourse(other, 'chemie'), /Unknown course chemie; known: physik/u)
   assert.equal(forCourse(config, null), config)
+})
+
+test('every school course of the configuration names a view, a catalog and learners that exist', () => {
+  const url = path => new URL(`../${path}`, import.meta.url)
+  const json = path => JSON.parse(readFileSync(url(path), 'utf8'))
+  const config = json(WALKTHROUGH_CONFIG)
+  const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
+  assert.deepEqual(Object.keys(config.schoolCourses).sort(), ['chemie', 'mathematik', 'physik'])
+  for (const [name, { levels = {} }] of Object.entries(config.schoolCourses)) for (const level of [null, ...Object.keys(levels)]) {
+    const { course, persona } = forCourse(config, name, level)
+    const views = `${course.directory}/composition-views/${name}`
+    assert.ok(readdirSync(url(views)).some(file => file.endsWith('.json') && json(`${views}/${file}`).viewId === course.viewId), `${name} ${level}: ${course.viewId}`)
+    assert.ok(readdirSync(url(`${course.directory}/canonical`)).includes(course.catalog.split('/').at(-1)), `${name} ${level}: ${course.catalog}`)
+    const steps = learnerProfiles[course.learnerProfile].personalization
+    // The lower stage has no course to choose, there the stage is the level.
+    const chosen = steps.find(step => step.stageId === 'subjectProfile')?.filterId ?? steps.find(step => step.stageId === 'stage').scopeValue
+    assert.equal(chosen, level ?? 'GK', `${name} ${level}: the learner chose another level`)
+    assert.ok(persona.includes(steps.find(step => step.landscapeLabel).landscapeLabel), `${name} ${level}: the learner speaks of another subject`)
+  }
 })
 
 test('only a goal the course names for research gives its learner the web, and the evidence says so', async () => {

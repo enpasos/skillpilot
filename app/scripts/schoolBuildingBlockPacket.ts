@@ -8,6 +8,7 @@
  * `-a.md` is what the learner has: question, goals with their lessons, comics and exercises, prior knowledge and the
  * closing task. `-b.md` is for the grader: model solution, scoring, indispensable performances and cards. `-prior.md`
  * holds the texts of the prior goals. The digests are those of the report, so a reading binds to exactly what the report evaluates.
+ * Formulas that only one language has are named with the packet: correcting them after the reading would make it void.
  */
 import assert from 'node:assert/strict'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -19,6 +20,7 @@ import { readSchoolCourses } from './generateSchoolBuildingBlockStatus'
 import { comicLines, linkText } from './lib/buildingBlockResources'
 import { blockCards, buildingBlockPriorKnowledge } from './lib/buildingBlockQuality'
 import { evaluateSchoolCourse, withLesson } from './lib/schoolBuildingBlocks'
+import { checkTwoLanguages, compareTexts } from './lib/twoLanguageCheck'
 
 type Language = 'de' | 'en'
 const courseNames: Record<string, string> = { mathematik: 'Mathematics', physik: 'Physics', chemie: 'Chemistry' }
@@ -81,7 +83,17 @@ export function schoolPackets(prefixes: string[], language: Language) {
       b.push('', `## Cards (${cards.length})`, '', ...cards.map((card: Record<string, unknown>) => `- ${String(card.front ?? '').trim()}\n  → ${String(card.back ?? '').trim()}`))
       const prior = ['# Texts of the prior goals', ...[...priorGoalIds, ...assessmentOnlyGoalIds].flatMap(id =>
         ['', `## ${text({ ...known(id) }, 'title')}`, '', text({ ...known(id) }, 'description')])]
-      return { unitId: block.id, title: block.title, contentSha256: result.contentSha256, priorKnowledgeSha256,
+      const uneven = [...block.goalIds, ...(result.taskId ? [result.taskId] : [])].flatMap(id => [
+        ...checkTwoLanguages({ goals: [input.knowledge.graph.goal(input.knowledge.resolveAtomicGoal(id))] }, () => null).findings,
+        ...input.lessons.filter(entry => entry.goalId === id).map(entry =>
+          ({ element: 'lesson', ...compareTexts([entry.de], [entry.en], 'multiset') })),
+        ...input.exercises.filter(entry => entry.goalId === id).map(entry => {
+          const texts = (exercise: unknown) => [(exercise as Exercise).prompt, (exercise as Exercise).hint, (exercise as Exercise).solution]
+          return { element: 'exercise', ...compareTexts(texts(entry.de), texts(entry.en), 'multiset') }
+        }),
+      ].filter(row => row.onlyMain.length || row.onlyEnglish.length)
+        .map(row => `${id.slice(0, 8)} ${row.element}: only German ${JSON.stringify(row.onlyMain)}, only English ${JSON.stringify(row.onlyEnglish)}`))
+      return { unitId: block.id, title: block.title, contentSha256: result.contentSha256, priorKnowledgeSha256, uneven,
         a: a.join('\n') + '\n', b: b.join('\n') + '\n', prior: prior.join('\n') + '\n' }
     })
   })
@@ -101,5 +113,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     writeFileSync(`${stem}-b.md`, packet.b)
     writeFileSync(`${stem}-prior.md`, packet.prior)
     console.log(packet.unitId, packet.title, packet.contentSha256, `${packet.a.length + packet.b.length + packet.prior.length} characters`)
+    for (const line of packet.uneven) console.log('  different formulas ·', line)
   }
 }

@@ -105,7 +105,11 @@ class ClaudeV1MotionClosingIntegrationTest extends ClaudeV1SectionWalkSupport {
                     assertTangentExercise(active);
                 }
             }
-            complete(active);
+            var saved = complete(active).required("context");
+            // The saved result already names the step that a fresh context suggests. With AutoPilot nothing is suggested.
+            assertThat(suggested(saved)).isEqualTo(suggested(context()));
+            if (autoPilot) assertThat(suggested(saved)).isNull();
+            else assertThat(suggested(saved)).isIn(frontierIds(saved));
             motionTrace.add(Map.of("step", id.equals(CART_OPENING) ? "entry" : "learning", "goal", activeId(active)));
         }
         var ready = practiseDueCards(context(), cards, CARDS);

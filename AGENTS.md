@@ -485,6 +485,22 @@ there);
 Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
+**Without AutoPilot the backend names the goal to propose (24 December 2026,
+decided by Claude under the Product Owner's standing approval and reported to
+him).** In the chat walks of five Physics blocks without AutoPilot the coach
+got a bare list of goals and began the next blocks before the closing task of
+the current one. Where the learner chooses and follows no plan, the Claude
+context therefore marks one frontier entry `suggested=true`, and the guidance
+says how to propose it: the coach names it first, a plain "weiter" chooses it,
+and any other offered goal the learner names starts instead. It is the goal
+AutoPilot would start after the learner's latest completion in the current
+focus (`LearnerService.suggestedCoachGoalId`), so a unit ends with its closing
+task before the next one begins. A card deck is proposed only when nothing
+else is offered, because the card step brings the cards. The context a saved
+result returns carries the same mark. The learner still decides. The offer,
+its order and the accepted ids are unchanged, and nothing is stored. ChatGPT
+and Gemini are unchanged.
+
 ## Applying the decision of 12 December 2026 to cards
 
 Check the precise skill the card asks for against both the course topics
