@@ -950,9 +950,9 @@ class CourseTaskScopeIntegrationTest {
         List<SrsCard> cards = deckCards(target, deck);
         SrsCardRelease counting = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", projection, deck, SrsCardRelease.all());
         List<SrsCard> counted = counting.countedCards(cards);
-        // Measured on 5 December 2026: 12 of the deck's 16 cards count for the Grundkurs; the deck stays completable.
-        assertThat(cards).hasSize(16);
-        assertThat(counted).hasSize(12);
+        // Measured on 24 December 2026: 13 of the deck's 18 cards count for the Grundkurs; the deck stays completable.
+        assertThat(cards).hasSize(18);
+        assertThat(counted).hasSize(13);
         Set<String> countedOrigins = ReflectionTestUtils.invokeMethod(target, "countedCardOriginGoals", projection);
         for (SrsCard card : cards) {
             if (counted.contains(card)) continue;
@@ -971,7 +971,7 @@ class CourseTaskScopeIntegrationTest {
         // The Leistungskurs counts every card.
         Object advanced = projection(learner(PHYSICS, "DE-HE", "SekII", null, "LK"));
         SrsCardRelease all = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", advanced, deck, SrsCardRelease.all());
-        assertThat(all.countedCards(cards)).hasSize(16);
+        assertThat(all.countedCards(cards)).hasSize(18);
     }
 
     @Test
