@@ -54,7 +54,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.viewsById()).hasSize(100);
         assertThat(snapshot.offeringsById()).hasSize(140);
         assertThat(snapshot.decksByKey()).hasSize(12);
-        assertThat(snapshot.resourcesById()).hasSize(954);
+        assertThat(snapshot.resourcesById()).hasSize(955);
         assertThat(snapshot.resourcesByPublicUrl()).hasSize(878);
         long cardCount = snapshot.decksByKey().values().stream().mapToLong(deck -> {
             try {
@@ -321,7 +321,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 new CurriculumPackageArtifactReader(reader));
         assertThat(resources.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(resources.deckHrefs()).hasSize(12);
-        assertThat(resources.resourceHrefs()).hasSize(954);
+        assertThat(resources.resourceHrefs()).hasSize(955);
         var germanDeck = resources.resolveDeck(
                         PACKAGE_ID,
                         PACKAGE_VERSION,
