@@ -227,6 +227,7 @@ def physics_view_before_physics_course(view):
 
 class CircuitProjection:
     def __init__(self, goals, role_atoms, basis=None):
+        self.graph = goals
         self.basis = basis if basis is not None else json.loads(BASIS.read_text())
         root = BASIS.parents[2]
         # The published Land courses know the prerequisites before they were corrected.
@@ -317,8 +318,24 @@ class CircuitProjection:
         self._retire(view, self.course_requires, _retired_physics_places)
         return self._named(view)
 
+    @contextmanager
+    def _known_essentials(self):
+        """The signed source placements predate the deck. Its own entry still has to be readable there."""
+        added = ESSENTIALS in self.live and ESSENTIALS not in self.graph
+        if added:
+            self.graph[ESSENTIALS] = self.live[ESSENTIALS]
+        try:
+            yield
+        finally:
+            if added:
+                del self.graph[ESSENTIALS]
+
     def _revise(self, published):
         """Teach a newly required preparation before its first use. Every published section and target stays."""
+        with self._known_essentials():
+            return self._revised(published)
+
+    def _revised(self, published):
         view = deepcopy(published)
         raw = self.roles(view)["target"]
         seeds = course_seeds(raw, self.live, view["scope"])
