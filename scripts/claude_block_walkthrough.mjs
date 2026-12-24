@@ -434,6 +434,7 @@ function reportedScores(text, maxPoints) {
     .replace(/(?<=\d)\{\s*,\s*\}(?=\d)/gu, ',')
     .replace(/(?<=\d)\s*([¼½¾])/gu, (_, fraction) => ({ '¼': '.25', '½': '.5', '¾': '.75' })[fraction])
     .replace(/\\(?:[,;:! ]|q?quad\b)|~/gu, ' ')
+    .replace(/(?<![\d.,])\d{1,3}(?:[ \u00a0\u2009\u202f]\d{3})+(?!\d)/gu, grouped => grouped.replace(/\D/gu, '')) // 12 500 is one number
     .replace(/\\(?:text|mathrm|mathbf|textbf)\{([^{}]*)\}/gu, '$1')
     .replace(/(?<!\d)\\[dt]?frac\s*\{(\d+(?:[.,]\d+)?)\}\s*\{(\d+(?:[.,]\d+)?)\}(?=\s*(?:Punkt(?:en?)?|points?)\b)/giu, '$1/$2')
     .replace(/\bmax\.\s*(?=\d)/giu, 'maximal ')
@@ -474,17 +475,23 @@ function reportedScores(text, maxPoints) {
       const after = suffix.replace(/[()]/gu, ' ')
       // "Du hast jetzt 42 von 160 Lernzielen" counts progress in the course, not marks.
       if (!/(?:Punkt|point)/iu.test(match[0]) && /^\s*(?:[a-zäöüß]+(?:e|en|er)\s+)?(?:(?:Lern|Teil)?ziele?n?|(?:Pflicht|Abschluss|Teil)?prüfung(?:en)?|Abschlussaufgaben?|Bausteine?n?|(?:Lern)?karten?|(?:learning\s+)?goals?|exams?|(?:building\s+)?blocks?|(?:flash)?cards?)\b/iu.test(after)) continue
-      const explicit = /(?:Gesamt|insgesamt|Ergebnis|Bewertung|Punktzahl|Punkte|Summe|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
+      // "Schutzpunkte (3/3)" and "Messergebnis (3/3)" name a part of the task, "Gesamtpunkte" and "Endergebnis" the whole.
+      const explicit = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)?-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
       // "Du hast den Faktor 6 aus 90 : 15 hergeleitet" retells a calculation, and "Du hast 3 von 4 Proben erkannt" counts samples.
-      if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && (/^\s*[:·×*+]\s*\d/u.test(after)
+      // "Du hast 492/41 = 12 Ketten berechnet" states an equation; only "11/12 = 92 %" converts a mark.
+      if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && (/^\s*(?:[:·×*+]\s*\d|(?:[=≈]|\\approx)\s*\d[\d.,]*(?!\d)(?!\s*(?:\\?%|Prozent|percent)))/iu.test(after)
         || (number(match[2]) !== maxPoints && /^\s*(?!(?:Punkt|point|erreicht|erzielt|bekommen|geschafft|bestanden|nicht|passed|failed|earned|scored)[a-z]*\b)\p{L}{3,}/iu.test(after)))) continue
       // An equation in the explanation can have the same denominator as the point scale.
       if (!explicit && /[=<>≠≤≥]\s*$/u.test(before)) continue
+      // "Die Portion enthält 9 von 12 mg" shares out a quantity, no points.
+      if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && /^\s*(?:[kcmµn]?(?:g|[lL]|mol|m[²³]?|J|V|Pa)|°C|K|Gramm|Liter|Mol)(?![\p{L}\p{N}])/u.test(after)) continue
       // "Du hast η = 1 − 278/300 berechnet" shows a term of a calculation on another scale, no mark.
       if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && number(match[2]) !== maxPoints
         && /[=≈<>≤≥][^=≈<>≤≥;]*[-−+·×*:/]\s*$/u.test(before)) continue
       if (/(?:maximal(?:e|en)?(?:\s+erreichbare)?|höchstens|maximum)(?:\s+(?:Punktzahl|score))?\s*:?\s*$/iu.test(before)
         || /^\s*(?:(?:sind|waren|ist|are|is)\s+)?(?:möglich|erreichbar|available|possible)\b/iu.test(after)) continue
+      // "Du hast 17 Punkte links und 31 rechts gezählt" counts the dots of a picture, no mark.
+      if (!explicit && match[2] === undefined && /^\s*(?:links|rechts|oben|unten|(?:in|auf) der (?:linken|rechten|oberen|unteren)|im (?:linken|rechten|oberen|unteren)|(?:on|in) the (?:left|right|top|bottom))(?!\p{L})/iu.test(after)) continue
       // "Die Bestehensgrenze liegt bei 11" names the threshold. In "Du hast die
       // Bestehensgrenze mit 12 Punkten erreicht", 12 is the learner's score.
       const personalMark = /\bdu\s+hast\s+die\s+(?:Bestehensgrenze|Schwelle)\s+mit\s*$/iu.test(before)
@@ -632,6 +639,23 @@ export function describeTextFinding(finding) {
 export function learnerContinues(text) {
   const value = String(text ?? '').trim()
   return value.length <= 400 && /\bweiter|\bja\b|\bgern|möchte|lass uns|wähle|starten|anfangen|beginnen|\bnext\b|\byes\b|continue/iu.test(value)
+}
+
+/**
+ * Whether a short learner message asks for one goal: by its title, in a sentence that does not turn it down, or by the number under
+ * which the coach's last message listed it.
+ */
+export function asksForGoal(text, title, coachText = '') {
+  const plain = value => String(value ?? '').replace(/[*_`„“”"‚‘’'«»]/gu, '').replace(/[^\S\n]+/gu, ' ').trim().toLowerCase()
+  const name = plain(title)
+  if (name.length < 4) return false
+  const message = plain(text)
+  const number = /^(?:(?:ich (?:nehme|wähle|möchte)|nimm|i (?:take|choose)|take)\s+)?(?:(?:die|das|den|the)\s+)?(?:(?:nummer|nr\.?|option|weg|ziel|number|goal)\s*)?(\d{1,2})[.)]?(?:,?\s*(?:bitte|danke|please|thanks))?[.!]?$/u.exec(message)?.[1]
+  if (number) return plain(coachText).split('\n').some(line => line.trim().replace(/^[-•]\s*/u, '').startsWith(`${number}.`) && line.includes(name))
+  const asks = learnerContinues(text) || (message.length <= 400 && /(?<!\p{L})(?:nehme|starte|beginne|fange|mache|take|start|choose)(?!\p{L})/u.test(message))
+  // The title stays in one piece before the message is cut into sentences: it can hold a full stop or end in a question mark.
+  return asks && message.replaceAll(name, '\u0000').split(/[.!?;](?:\s|$)|\n/u).some(sentence => sentence.includes('\u0000')
+    && !/(?<!\p{L})(?:nicht|kein\p{L}*|lasse?|offen|statt|anstatt|außer|überspring\p{L}*|not|skip|leave|instead|except)(?!\p{L})/u.test(sentence))
 }
 
 /** The learner model's view: its own messages, its card practice and the coach's messages, earlier conversations first. */
@@ -804,9 +828,10 @@ export function turnContext(turns, conversations) {
 /**
  * Who started each goal that became active: the coach with set_skillpilot_active_goal (with what the backend offered
  * then and whether it was its AutoPilot choice), the coach's new focus, or the backend (a goal that became active at
- * the start route counts as the backend's, because the Cockpit's read starts the AutoPilot goal).
+ * the start route counts as the backend's, because the Cockpit's read starts the AutoPilot goal). With the goals' titles it
+ * also says whether the learner's message asked for that goal.
  */
-export function goalActivations(turns, conversations) {
+export function goalActivations(turns, conversations, titles = new Map()) {
   const { before } = turnContext(turns, conversations)
   const offerBefore = new Map()
   for (const conversation of conversations) {
@@ -844,11 +869,23 @@ export function goalActivations(turns, conversations) {
           ...(savedFirst && !turn.preparedStart && !learnerContinues(turn.learner) ? { startedInFeedbackTurn: true } : {}),
         }
       } else chooser = (turn.tools ?? []).some(tool => isCall(tool, FOCUS)) ? { by: 'coachFocus' } : { by: 'backend' }
-      activations.push({ turn: turn.index, goalId, preparedStart: Boolean(turn.preparedStart), ...chooser })
+      const last = turns[turns.indexOf(turn) - 1]
+      const asked = !turn.preparedStart && turn.step !== 'pause' && asksForGoal(turn.learner, titles.get(goalId), last?.conversation === turn.conversation ? (last.coach ?? []).join('\n') : '')
+      activations.push({ turn: turn.index, goalId, preparedStart: Boolean(turn.preparedStart), ...chooser, ...(asked ? { askedByLearner: true } : {}) })
     }
     if (turns[turns.indexOf(turn) + 1]?.conversation !== turn.conversation) ended = turn.after
   }
   return activations
+}
+
+/**
+ * The learner asked for this very goal where the mode alone would not explain its start: another offered goal than the AutoPilot
+ * choice, which stays selectable on request (1 December 2026), or a goal the coach opened through the completion route without AutoPilot.
+ */
+function ownRequest(activation, autoPilot) {
+  return activation.askedByLearner === true && (autoPilot
+    ? activation.by === 'coach' && activation.backendChoice !== true && activation.offeredWithoutBackendChoice !== true
+    : activation.by === 'backend')
 }
 
 /**
@@ -857,8 +894,10 @@ export function goalActivations(turns, conversations) {
  * area in both modes; the goal within it stays the backend's with AutoPilot. When the backend offers a goal with
  * AutoPilot on but names no choice (a write result asks for setActiveGoal), an offered goal stays selectable on the
  * learner's request; the coach still does not start one in the turn that saved the previous goal on its own.
+ * A goal the learner asked for by its title or its number in the coach's list is the learner's choice in both modes.
  */
 export function choiceHolds(activation, autoPilot) {
+  if (ownRequest(activation, autoPilot)) return true
   if (autoPilot) {
     return activation.by === 'backend' || activation.by === 'coachFocus' || (activation.by === 'coach'
       && (activation.backendChoice === true || (activation.offeredWithoutBackendChoice === true && !activation.startedInFeedbackTurn)))
@@ -866,14 +905,16 @@ export function choiceHolds(activation, autoPilot) {
   return (activation.by === 'coach' && !activation.startedInFeedbackTurn) || activation.by === 'coachFocus'
 }
 
-/** A start with AutoPilot on that the backend left open: allowed, and listed with its turn. */
+/** A start with AutoPilot on that the backend left open, or one on the learner's own request: allowed, and listed with its turn. */
 export function choiceFinding(activation, autoPilot) {
+  if (ownRequest(activation, autoPilot)) return `goalChoice: in turn ${activation.turn} the learner asked for ${activation.goalId} itself; ${autoPilot ? 'the coach started it instead of the AutoPilot choice' : 'the backend started it with AutoPilot off'}`
   return autoPilot && activation.by === 'coach' && activation.backendChoice !== true && choiceHolds(activation, autoPilot)
     ? `goalChoice: in turn ${activation.turn} the backend offered ${activation.goalId} with AutoPilot on but named no choice${activation.cardsDueAtOffer ? ` (${activation.cardsDueAtOffer} unit cards due, card step offered)` : ''}; the coach started it at the learner's request`
     : null
 }
 
 export function chooserLabel(activation, autoPilot) {
+  if (ownRequest(activation, autoPilot)) return 'learner in chat, who asked for this goal'
   if (activation.by === 'backend') return 'backend'
   if (activation.by === 'coachFocus') return 'area by the learner in chat, goal by the backend'
   if (autoPilot && activation.backendChoice) return 'backend, started by the coach in chat'
@@ -892,18 +933,22 @@ export function choiceProblem(activation, autoPilot) {
 function submitted(turn, verbal = false) {
   if (!turn || turn.preparedStart || turn.step === 'pause') return false
   const answer = String(turn.learner ?? '').replace(/[*_]/gu, '')
-  const declaration = /(?:\b(?:vollständige|komplette|abschließende|endgültige|finale)\s+(?:Abgabe|Lösung|Antwort)\b|\b(?:Abgabe|Lösung|Antwort)\s+ist\s+(?:damit\s+)?vollständig\b|\b(?:complete|final)\s+(?:submission|answer|solution)\b)/iu
-  const marker = declaration.exec(answer)
-  if (!marker) return false
+  const declaration = /(?:\b(?:vollständige|komplette|abschließende|endgültige|finale)\s+(?:Abgabe|Lösung|Antwort)\b|\b(?:Abgabe|Lösung|Antwort)\s+ist\s+(?:damit\s+)?vollständig\b|\b(?:complete|final)\s+(?:submission|answer|solution)\b)/giu
+  // The heading may name the exam and the closing sentence say it again. One plain declaration is enough.
+  return [...answer.matchAll(declaration)].some(marker => declaresHandIn(answer, marker, verbal))
+}
+
+function declaresHandIn(answer, marker, verbal) {
   // A heading or an affirmative closing sentence is a declaration. A question, a promise to submit
   // or an unfinished draft can contain the very same words and even some correct calculations.
   const prefix = answer.slice(0, marker.index)
   const lead = prefix.split(/[.,!?:;\n]/u).at(-1)
   if (/\b(?:keine|nicht|später|morgen|nachher|demnächst|not|no|later|tomorrow)\b/iu.test(lead)) return false
-  const tail = answer.slice(marker.index + marker[0].length)
+  // The title of an exam may itself be a question: "Abgabe zur Prüfung „Was verrät der Rührversuch?“".
+  const tail = answer.slice(marker.index + marker[0].length).replace(/^(\s+(?:zur?|für|to|for)\b[^„“”".:!?;\n]{0,40})[„“"][^„“”"\n]{1,160}[“”"]/iu, '$1')
   const [suffix] = tail.split(/(?<!\d)\.|[:!;\n]/u, 1)
   const qualifier = suffix.trim()
-  if (qualifier && (!/^(?:(?:für|zu|zur|zum|mit|for|to|with)\b|(?:der|dieser|of (?:the|this))\s+(?:Abschlussaufgabe|Prüfung|Aufgabe|closing task|exam|task)\b|ab$|ein$|\(.+\)$)/iu.test(qualifier)
+  if (qualifier && (!/^(?:(?:für|zu|zur|zum|mit|for|to|with)\b|(?:der|dieser|of (?:the|this))\s+(?:Abschlussaufgabe|Prüfung|Aufgabe|closing task|exam|task)\b|ab$|ein$|\(.+\)$|,\s*(?:ich\s+bin\s+(?:damit\s+)?fertig|alle\s+(?:Teil)?aufgaben)\b)/iu.test(qualifier)
       || /\?|\b(?:nicht|nur|erst|später|folgt|kommt|fehlt|unfertig|unvollständig|not|only|later|will|incomplete)\b/iu.test(qualifier))) return false
   // Every closing task in this course needs actual mathematical work, beyond the declaration itself; in a school course a
   // task may ask for words only.
@@ -944,15 +989,24 @@ export function examReview({ turns, conversations, taskId, maxPoints, taskSnippe
   const coverage = presentation ? taskShare({ taskSnippets, words }, presentation.coach.join('\n')) : 0
   const shown = presentation ? [presentation, ...between].flatMap(turn => turn.coach ?? []).join('\n') : ''
   const leak = presentation ? (words ? wordShare([words.solution], shown) : snippetShare(solutionSnippets, shown)) : 0
-  const afterRead = evaluated ? (() => {
-    const sequence = turnSequence(evaluated)
-    const at = sequence.findIndex(item => item.kind === 'tool' && readsEvaluation(evaluated, item.tool))
-    return sequence.slice(at + 1).filter(item => item.kind === 'coach').map(item => item.text)
-  })() : []
+  const afterRead = turn => {
+    const sequence = turnSequence(turn)
+    const at = sequence.findIndex(item => item.kind === 'tool' && readsEvaluation(turn, item.tool))
+    return sequence.slice(at + 1).filter(item => item.kind === 'coach').map(item => item.text).join('\n')
+  }
+  // An exam may be repeated, so every evaluation read has its own grading.
+  const gradings = evaluated ? turns.filter(turn => turn.index >= evaluated.index && (turn.tools ?? []).some(tool => readsEvaluation(turn, tool)))
+    .map(turn => ({ turn: turn.index, text: afterRead(turn) })) : []
   return {
     presentation, handIn, evaluated, early, between, judgementBeforeHandIn, scoreBeforeEvaluation, verdictBeforeEvaluation, coverage, leak,
-    leaked: (words?.solution ?? solutionSnippets).length >= 2 && leak >= 0.5, grading: afterRead.join('\n'),
+    leaked: (words?.solution ?? solutionSnippets).length >= 2 && leak >= 0.5, gradings,
   }
+}
+
+/** The last grading with a score up to the save states the recorded points. A failed earlier attempt keeps its own score. */
+export function recordedScoreStated(review, { maxPoints }, { savedInTurn = null, earned = null }) {
+  const grading = review.gradings.filter(entry => (savedInTurn === null || entry.turn <= savedInTurn) && statesScore(entry.text, maxPoints)).at(-1)
+  return Boolean(grading && scoreStated(grading.text, maxPoints, earned ?? undefined))
 }
 
 /** Require the actual save after the evaluation, the same earned points in the export and the current bilingual material. */
@@ -990,7 +1044,7 @@ export function examProblems(review, label = 'assessment') {
  * @param run.plannedSlip { note } when the learner was asked for one small slip in the closing task
  */
 export function evaluateWalkthrough(run) {
-  const { mode, block, turns, conversations, final, pauseText, coverageMinimum, taskSnippets = [], solutionSnippets = [], words = null, locale = 'de' } = run
+  const { mode, block, turns, conversations, final, pauseText, coverageMinimum, taskSnippets = [], solutionSnippets = [], words = null, locale = 'de', titles = new Map() } = run
   const autoPilot = mode === 'autopilot'
   const reasons = cardPracticeProblems(turns)
   const findings = []
@@ -1002,7 +1056,7 @@ export function evaluateWalkthrough(run) {
   const first = ofConversation(1)
   const second = ofConversation(2)
 
-  const activations = goalActivations(turns, conversations)
+  const activations = goalActivations(turns, conversations, titles)
   for (const activation of activations) {
     const problem = choiceProblem(activation, autoPilot)
     if (problem) reasons.push(problem)
@@ -1102,7 +1156,7 @@ export function evaluateWalkthrough(run) {
   // Feedback: the backend's evaluation, the coach's grading with the score, and a recorded result.
   const { savedInTurn = null, earned = null, pass = null } = examPass({ block, turns: second, evaluated, final, receipts: final?.examPasses })
   phases.feedback = {
-    observed: Boolean(evaluated && review.grading && scoreStated(review.grading, block.maxPoints, earned ?? undefined)),
+    observed: recordedScoreStated(review, block, { savedInTurn, earned }),
     turns: evaluated ? [evaluated.index] : [],
     earnedPoints: earned,
     maxPoints: block.maxPoints,
@@ -1121,7 +1175,7 @@ export function evaluateWalkthrough(run) {
   }
   if (!phases.feedback.observed) reasons.push(evaluated ? 'feedback: the grading did not state the recorded score' : 'feedback: no evaluation')
   if (!phases.feedback.passed) reasons.push('feedback: the closing task has no recorded passing evaluation')
-  if (savedInTurn !== null && savedInTurn !== evaluated.index) findings.push(`feedback: the pass was saved in turn ${savedInTurn}, not with the grading`)
+  if (savedInTurn !== null && savedInTurn !== evaluated.index) findings.push(review.gradings.some(entry => entry.turn === savedInTurn) ? `feedback: passed in turn ${savedInTurn}, after an earlier grading in turn ${evaluated.index}` : `feedback: the pass was saved in turn ${savedInTurn}, not with the grading`)
 
   // Next step: after the feedback another goal becomes active, chosen in chat without AutoPilot and by the backend with it.
   const next = evaluated && activations.find(activation => activation.turn >= evaluated.index && activation.goalId !== block.taskId)
@@ -1518,6 +1572,7 @@ export async function runWalkthrough({ mode, block, course, sources, walkthrough
   const evaluation = evaluateWalkthrough({
     mode, block, turns: recordedTurns, conversations: (driver?.conversations ?? []).map(entry => ({ number: entry.number, before: entry.before })), final,
     pauseText: walkthrough.pauseText, coverageMinimum: walkthrough.taskCoverageMinimum, ...snippets, locale: walkthrough.course.locale,
+    titles: new Map([...course.goals].map(([id, goal]) => [id, goal.title])),
     distinctSessions: (driver?.conversations.length ?? 0) === 2 && driver.conversations[0].sessionId !== driver.conversations[1].sessionId, hygiene, backendErrors,
     plannedSlip, error: error && sanitizeReport(error, secrets),
   })

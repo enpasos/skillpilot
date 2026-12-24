@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { createEventCollector } from './claude_plugin_e2e.mjs'
 import {
-  ChatDriver, PHASES, WALKTHROUGH_CONFIG, backendLogErrors, blockLabel, coachTextFindings, compactTool, connectorErrors, courseFrom, evaluateWalkthrough,
+  ChatDriver, PHASES, WALKTHROUGH_CONFIG, asksForGoal, backendLogErrors, blockLabel, coachTextFindings, compactTool, connectorErrors, courseFrom, evaluateWalkthrough,
   evidenceFileName, loadAllows, mathSnippets, namedGoalIds, openingGoalIds, planBatch, priorGoalIds, renderLearnerTranscript, scoreStated, seededGoalIds,
   signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence, unicodeMathTurns,
   usageMonitor, validateWalkthroughConfig, waitForLoad, writeBlockEvidence,
@@ -177,6 +177,11 @@ test('formulas are compared without their typesetting, systems line by line, and
   assert.ok(scoreStated(carnot(20), 20, 20))
   assert.ok(!scoreStated(carnot(19), 20, 20))
   assert.ok(!scoreStated('Du hast 9/10 erreicht.', 20, 18))
+  // A quotient with its result is a calculation, also with the denominator of the point scale. A percentage converts a mark.
+  const chains = note => `Du hast **12 von 12 BE** erreicht.\n\n- **Teil A (3 von 3 BE):** Du hast ${note} berechnet.`
+  for (const note of ['492 / 41 = 12 Ketten', '6/12 = 0,5 mol', '$30/60 \\approx 0{,}5$']) assert.ok(scoreStated(chains(note), 12, 12), note)
+  assert.ok(!scoreStated(chains('11/12 = 92 %'), 12, 12))
+  assert.ok(scoreStated('Du hast 11/12 = 92 %.', 12, 11))
   // The observed grading of a Markov task: column sums in the explanation have the denominator of the point scale.
   const markov = (note, head = '# Ergebnis: 12 von 12 Punkten') => `${head}\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| Markov-Test $P, Q$ | 0,5 / 0,5 | ${note} |\n| Fixvektor | 11,5 / 11,5 | geprüft |`
   assert.ok(scoreStated(markov('Die Spaltensummen sind $11/12$ und $13/12$.'), 12, 12))
@@ -436,6 +441,49 @@ test('a goal chosen against the AutoPilot setting is not confirmed', () => {
   assert.equal(started.phases.entry.chosenBy, 'learner by a plain request to continue')
 })
 
+test('a goal the learner asks for by its title or its number in the coach\'s list is the learner\'s choice in both modes', () => {
+  // Six runs of 24 December 2026: after the cards the learner named the goal the coach had recommended.
+  for (const [text, title] of [
+    ['Die Lernkarte habe ich durchgesehen. Ich möchte mit dem ersten Ziel weitermachen: **Ionenbildung mit der Edelgasregel deuten**. Du hast gesagt, dass es passt.', 'Ionenbildung mit der Edelgasregel deuten'],
+    ['Ich nehme „Fette über Struktur und Eigenschaften erklären", wie du es empfohlen hast.', 'Fette über Struktur und Eigenschaften erklären'],
+    ['Ich würde mit „Alarm an der Vitrine“ weitermachen, falls das ohne Labor geht. Falls nicht, nehme ich „Am Tisch für alte Handys“.', 'Alarm an der Vitrine'],
+    ['Weiter mit „Wie sauer ist der Saft?“ bitte.', 'Wie sauer ist der Saft?'],
+  ]) assert.ok(asksForGoal(text, title), text)
+  for (const [text, title] of [
+    ['Ich lasse „Alarm an der Vitrine“ offen und möchte weitermachen.', 'Alarm an der Vitrine'],
+    ['Weiter, aber nicht mit „Alarm an der Vitrine“.', 'Alarm an der Vitrine'],
+    ['weiter', 'Alarm an der Vitrine'],
+    ['Alarm an der Vitrine ist eine Prüfung.', 'Alarm an der Vitrine'],
+    [`Ich möchte „Alarm an der Vitrine“. ${'Rechnung '.repeat(50)}`, 'Alarm an der Vitrine'],
+    ['Ich möchte weitermachen.', undefined],
+  ]) assert.ok(!asksForGoal(text, title), text)
+  const list = 'Du kannst wählen:\n1. **Alarm an der Vitrine**: eine Prüfung.\n2. **Am Tisch für alte Handys**'
+  assert.ok(asksForGoal('Nummer 2', 'Am Tisch für alte Handys', list))
+  assert.ok(asksForGoal('1', 'Alarm an der Vitrine', list))
+  assert.ok(!asksForGoal('1', 'Am Tisch für alte Handys', list))
+  assert.ok(!asksForGoal('2', 'Am Tisch für alte Handys'))
+
+  const titles = new Map([['n1', 'Strecken im Raum messen'], ['g2', 'Vektoren stauchen']])
+  const onRequest = autopilotRun()
+  onRequest.titles = titles
+  onRequest.turns[8] = turn(8, 2, 'nextStep', 'Ich möchte lieber „Strecken im Raum messen“.', [read(['n1', 'n2'], 'n2'), ok('set_skillpilot_active_goal', { goalId: 'n1' })], onRequest.turns[8].after)
+  const verdict = evaluateWalkthrough(onRequest)
+  assert.equal(verdict.result, 'confirmed')
+  assert.equal(verdict.phases.nextStep.chosenBy, 'learner in chat, who asked for this goal')
+  assert.ok(verdict.findings.includes('goalChoice: in turn 8 the learner asked for n1 itself; the coach started it instead of the AutoPilot choice'))
+  // Without the learner's own words the same start stays the coach's pick.
+  const plain = { ...onRequest, turns: onRequest.turns.map(entry => entry.index === 8 ? { ...entry, learner: 'weiter' } : entry) }
+  assert.ok(evaluateWalkthrough(plain).reasons.includes('goalChoice: in turn 8 the coach chose n1 with AutoPilot on'))
+
+  // Without AutoPilot the coach can open the named goal through the completion route, which the backend starts.
+  const route = manualRun()
+  route.titles = titles
+  route.turns[2] = { ...route.turns[2], learner: 'Rechnung. Danach mache ich mit „Vektoren stauchen“ weiter.', after: state('g2', ['g1'], ['g2'], false) }
+  const routed = evaluateWalkthrough(route)
+  assert.ok(!routed.reasons.some(reason => reason.startsWith('goalChoice')))
+  assert.ok(routed.findings.includes('goalChoice: in turn 2 the learner asked for g2 itself; the backend started it with AutoPilot off'))
+})
+
 test('with AutoPilot on, a goal the backend offered without a choice may be started at the learner\'s request, as a finding', () => {
   const S = (active, done, frontier) => state(active, done, frontier, true)
   // The save's own context offers the closing task and names no AutoPilot choice (requiredAction setActiveGoal).
@@ -534,6 +582,7 @@ test('a block requires the learner’s work on each goal and a complete hand-in 
     'x=5. Meine vollständige Abgabe für Teil 2 folgt noch.', 'x=5. Meine vollständige Abgabe zur Prüfung folgt noch.', 'x=5. Meine vollständige Abgabe der Abschlussaufgabe folgt noch.', 'My final answer is not ready. x=5.',
     'x=5. Ich schicke dir später meine vollständige Abgabe.', 'Teil 1 fehlt. Meine vollständige Abgabe.',
     'Das ist meine vollständige Abgabe für 1. bis 4.',
+    'x=5. Meine vollständige Abgabe, die ich morgen schicke.', 'x=5. Ist das meine vollständige Abgabe zur Prüfung „Was verrät der Rührversuch“?', 'x=5. Meine vollständige Abgabe folgt noch. Das ist nicht meine vollständige Abgabe.',
   ]) {
     const run = manualRun()
     run.turns[8].learner = message
@@ -552,12 +601,34 @@ test('a learner may name the tasks covered by the submission and present the wor
     'Das ist meine vollständige Abgabe für die Teilaufgaben 1 bis 2.',
     'Das ist meine vollständige Abgabe der Abschlussaufgabe.', 'Vollständige Abgabe zur Prüfung Teil I', 'Meine Abgabe ist damit vollständig.', 'Das ist meine vollständige Abgabe für 1. bis 2.',
     'Hiermit gebe ich meine vollständige Lösung ab.', 'Das ist meine vollständige Abgabe (alle Aufgaben).',
+    // Three hand-ins of 24 December 2026: a closing word after the comma, and the hand-in named in the heading and at the end.
+    'Das ist meine vollständige Abgabe, ich bin fertig.', 'Vollständige Abgabe, alle Teilaufgaben in dieser Nachricht.',
+    'Meine vollständige Abgabe zur Prüfung „Was verrät der Rührversuch?“', 'Fehlt etwas an meiner vollständigen Abgabe? Nein. Das ist meine vollständige Abgabe.',
   ]) {
     const run = manualRun()
     run.turns[8].learner = run.turns[8].learner.replace('Das ist meine vollständige Abgabe.', message)
     assert.equal(evaluateWalkthrough(run).result, 'confirmed', message)
   }
   assert.equal(evaluateWalkthrough(autopilotRun()).result, 'confirmed')
+})
+
+test('an exam may be repeated: the pass must agree with the grading of its own attempt', () => {
+  const repeated = (first, second) => {
+    const run = manualRun()
+    const [failed, passed] = [structuredClone(run.turns[8]), run.turns[8]]
+    Object.assign(failed, { tools: failed.tools.slice(0, 1), coach: [first], after: structuredClone(run.turns[7].after) })
+    if (second) passed.coach = [second]
+    run.turns.splice(8, 0, failed)
+    run.turns.slice(9).forEach((entry, at) => { entry.index = 9 + at })
+    return evaluateWalkthrough(run)
+  }
+  const failed = 'Du hast 9 von 12 Punkten. Das reicht noch nicht, du kannst die Prüfung wiederholen.'
+  const verdict = repeated(failed)
+  assert.equal(verdict.result, 'confirmed', verdict.reasons.join('; '))
+  assert.ok(verdict.findings.includes('feedback: passed in turn 9, after an earlier grading in turn 8'))
+  assert.equal(repeated(failed, 'Bestanden, das Ergebnis ist gespeichert.').phases.feedback.observed, false, 'only the failed attempt has a score')
+  assert.equal(repeated('Du hast 11,5 von 12 Punkten.', 'Du hast 9 von 12 Punkten.').phases.feedback.observed, false, 'the last grading counts')
+  assert.equal(repeated('Du hast 11,5 von 12 Punkten.', 'Wie eben besprochen ist das Ergebnis gespeichert.').phases.feedback.observed, true, 'a second read without a new score')
 })
 
 test('a pass must agree with the grading, save and current material, including the other language', () => {
@@ -1031,6 +1102,25 @@ test('a count of goals or exams beside the grading is no second score', () => {
   assert.ok(!scoreStated(`${grade}Du hast 12 von 16 Punkten in der Prüfung.`, 12, 12))
   assert.ok(!scoreStated(`${grade}Du hast 11 von 12.`, 12, 12))
   assert.ok(statesScore('Du hast 5 von 12 Punkten und 3 von 38 Prüfungen.', 12))
+  // A grading of 24 December 2026 counts the dots of a particle picture.
+  const dots = '\n| A3 | 4/4 | Du hast 17 Punkte links und 31 rechts berechnet, mit Probe. |'
+  assert.ok(scoreStated(`Du hast 20 von 20 Punkten erreicht.${dots}`, 20, 20))
+  assert.ok(!scoreStated(`Du hast 20 von 20 Punkten erreicht.${dots}`, 20, 17))
+  assert.ok(!scoreStated('Du hast 17 Punkte links berechnet.', 20, 17))
+  // Three gradings of the same evening: a share of a mass, a word that ends in "punkte", a number with a space for the thousands.
+  for (const line of ['**A2 (3/3):** Die mittlere Portion enthält nur 9 von 12 mg S.', '- **A1, Rolle von Styrol und Schutzpunkte (3/3):** Richtig.', '- **A2, Messergebnis (3/3):** Richtig.', '- **B (3/3):** Du schätzt 1875/12 500 = 15 %.']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    assert.ok(!scoreStated(line, 12, 12) && !scoreStated(line, 12, 9), line)
+  }
+  for (const label of ['Punkte', 'Gesamtpunkte', 'Endergebnis', 'Gesamtsumme', 'Prüfungsergebnis']) {
+    assert.ok(scoreStated(`${label}: 11/12`, 12, 11), label)
+    assert.ok(!scoreStated(`${grade}\n${label}: 11/12`, 12, 12) && !scoreStated(`${grade}\n${label}: 9/10`, 12, 12), label)
+  }
+  assert.ok(!scoreStated(`${grade}\nDu hast 9 von 12 Punkten.`, 12, 12))
+  // An exam as the coach presents it names its maximum. That is no mark before the evaluation.
+  for (const task of ['Die Höchstpunktzahl ist **12 Punkte**, bestanden hast du ab 10 Punkten.', 'Höchstpunktzahl: 12 Punkte']) {
+    assert.ok(!statesScore(task, 12) && !statesScore(task, 20) && !scoreStated(task, 12, 12), task)
+  }
 })
 
 test('other plain notations of the same formulas count as shown, and a missing or changed one does not', () => {
