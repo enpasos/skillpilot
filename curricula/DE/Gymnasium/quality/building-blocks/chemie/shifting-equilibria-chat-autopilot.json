@@ -1,0 +1,820 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c73008ef-abd7-580c-befb-207eedbcae91",
+ "label": "shifting-equilibria",
+ "title": "Gleichgewichte verschieben",
+ "taskId": "40d06678-65e5-5885-9208-68b916639a1e",
+ "contentSha256": "sha256:aac0aaa65eaa7d9ed9b90baadca2281641331c627423b771e3c48da70ef483aa",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 16: working note in English before render_skillpilot_goal_visualization: \"Render required as next SkillPilot tool.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:791c62e19b6c41b724bf0be2dc7c53ca78675d883d5c8cc45245f1c0a76f6bcc"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4251c061",
+  "focus": "Ammoniak für die Welt",
+  "blocks": 5,
+  "sequence": [
+   "a-standstill-that-goes-both-ways",
+   "one-number-for-the-equilibrium",
+   "shifting-equilibria"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 42,
+  "conversations": 9,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4251c061/autopilot/walk-autopilot-transcript-42.json",
+   "finalSha256": "sha256:6d40a90cf7a80522c2f627279a741cb67b1023ecb0fb24490252772ca3d3abe9",
+   "sha256": "sha256:262acbe6e145ebf1076aaba5329311d198fe93497d1cf2834e31d5659ae8ed4c",
+   "bytes": 190009,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+   "chosenBy": "backend",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+     "completed": true,
+     "turn": 13,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+     "completed": true,
+     "turn": 18,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 5,
+   "stoppedAtGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "40d06678-65e5-5885-9208-68b916639a1e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:df2d3bc880fa7a699ccfbd4f6ce1e40545bb3e7031be2949d3a74faedea59357",
+    "rubricRevision": "sha256:bf768c91e86465a45771bb647b90263873abf9c72891d6dbcc49ee532a2dc464",
+    "fingerprint": "sha256:1c802a7cbba5e83dd76f925339941dbebbbf1f8f7734716da4231cdaee416f3c",
+    "passedAt": "2026-12-24T15:53:11.294651Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 19,
+   "taskCoverage": 0.993,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:df2d3bc880fa7a699ccfbd4f6ce1e40545bb3e7031be2949d3a74faedea59357",
+    "rubricRevision": "sha256:bf768c91e86465a45771bb647b90263873abf9c72891d6dbcc49ee532a2dc464",
+    "fingerprint": "sha256:1c802a7cbba5e83dd76f925339941dbebbbf1f8f7734716da4231cdaee416f3c",
+    "passedAt": "2026-12-24T15:53:11.294651Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3259bf7f-4af4-58ae-8190-9aec07ec476f",
+   "toTitle": "Konzentrationsvariation praktisch durchführen und auswerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 20,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "40d06678-65e5-5885-9208-68b916639a1e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "3259bf7f-4af4-58ae-8190-9aec07ec476f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 16,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Render required as next SkillPilot tool."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:50:14.566Z",
+   "endedAt": "2026-12-24T15:50:43.706Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:50:44.592Z",
+   "endedAt": "2026-12-24T15:53:18.770Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c": "Le-Chatelier-Prinzip nutzen",
+  "d2d735de-bede-5310-8aeb-8bb7562c7b75": "Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen",
+  "40d06678-65e5-5885-9208-68b916639a1e": "Propen für Joghurtbecher",
+  "3259bf7f-4af4-58ae-8190-9aec07ec476f": "Konzentrationsvariation praktisch durchführen und auswerten",
+  "5a405272-2177-567c-be15-6735f8751314": "Luft im Lichtbogen",
+  "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1": "Wissenschaftliche Gültigkeitskriterien anwenden",
+  "d9cce642-4f89-57f8-832a-abeb62586195": "Einfluss von Katalysatoren auf das Gleichgewicht erklären",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie"
+ },
+ "cost": {
+  "coachUsd": 0.7688,
+  "learnerUsd": 0.2517,
+  "totalUsd": 1.0205
+ },
+ "startedAt": "2026-12-24T15:50:14.566Z",
+ "finishedAt": "2026-12-24T15:53:18.770Z",
+ "transcript": [
+  {
+   "index": 11,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung Prüfung „Luft im Lichtbogen\"**\n\n**A · Im heißen Gas**\n\n*Teil 1: Gleichgewicht bei 1730 °C*\n\nMWG: K_c = c²(NO) / (c(N₂) · c(O₂)) = 4,0·10⁻⁴\n\nc²(NO) = K_c · c(N₂) · c(O₂) = 4,0·10⁻⁴ · 4,0·10⁻³ · 1,0·10⁻³ = 1,6·10⁻⁹ mol²/L²\n\nc(NO) = √(1,6·10⁻⁹) = 4,0·10⁻⁵ mol/L\n\nVerhältnis NO : N₂ = 4,0·10⁻⁵ : 4,0·10⁻³ = 1 : 100.\nBei 25 000 N₂-Molekülen sind das 25 000 / 100 = **250 NO-Moleküle**.\n\nProbe: (4,0·10⁻⁵)² / (4,0·10⁻³ · 1,0·10⁻³) = 1,6·10⁻⁹ / 4,0·10⁻⁶ = 4,0·10⁻⁴ ✓\n\n*Teil 2: Reaktor mit reinem NO*\n\nStart: 5,00 mol NO. Im Gleichgewicht sind noch 0,144 mol NO da.\nUmgesetzt: 5,00 − 0,144 = 4,856 mol NO.\nAus 2 NO entsteht je 1 N₂ und 1 O₂, also n(N₂) = n(O₂) = 4,856 / 2 = 2,428 mol.\n\nK_c = (n(NO)/V)² / ((n(N₂)/V) · (n(O₂)/V)) = n²(NO) / (n(N₂) · n(O₂))\n= 0,144² / (2,428 · 2,428) = 0,020736 / 5,895 = 3,5·10⁻³\n\nDas passt zu **2230 °C**.\n\nDas Volumen wird nicht gebraucht, weil auf beiden Seiten der Gleichung gleich viele Gasteilchen stehen (2 → 1 + 1). Im Bruch steht oben V⁻² und unten V⁻² (V⁻¹ · V⁻¹). V kürzt sich also heraus, und man kann direkt mit den Stoffmengen rechnen.\n\n*Teil 3: Buchauszug*\n\nK_c ≈ 9,1·10⁴ passt zur **Rückreaktion** 2 NO ⇌ N₂ + O₂.\nDafür gilt K' = c(N₂) · c(O₂) / c²(NO) = 1/K_c.\n\nPrüfung: 1 / (1,1·10⁻⁵) = 9,09·10⁴ ≈ 9,1·10⁴ ✓\n\nBeide Angaben sind also vereinbar. Es sind dieselbe Gleichgewichtslage und dieselbe Temperatur, nur ist die Gleichung umgekehrt aufgeschrieben. „Das Gleichgewicht liegt rechts\" stimmt für diese umgekehrte Gleichung. Für N₂ + O₂ ⇌ 2 NO liegt es links.\n\nStartet man mit reinem NO, zerfällt es fast vollständig zu **N₂ und O₂**. Beide entstehen in gleicher Menge und überwiegen. NO bleibt nur ein kleiner Rest: n(NO)/n(N₂) = √(1,1·10⁻⁵) ≈ 3,3·10⁻³, also etwa 0,3 % der Teilchen.\n\n**B · Dünger aus Luft?**\n\nQuotient: Q = c²(NO) / (c(N₂) · c(O₂)) = (8,0·10⁻⁴)² / (0,031 · 0,0080) = 6,4·10⁻⁷ / 2,48·10⁻⁴ ≈ 2,6·10⁻³\n\nVergleich: K_c(25 °C) = 5·10⁻³¹. Es gilt Q ≫ K_c, nämlich etwa 10²⁷-mal größer. Das Gas ist **nicht im Gleichgewicht**. Rein rechnerisch wäre viel zu viel NO vorhanden, und das System „möchte\" NO zu N₂ und O₂ zersetzen. (Q liegt übrigens nahe an K_c bei 2230 °C. Das NO-Verhältnis aus der Hitze ist beim Abkühlen quasi eingefroren.)\n\n**Was stimmt an Jonas' Gedanken:** Bei 25 °C liegt die Gleichgewichtslage extrem weit links. Im Gleichgewicht gäbe es praktisch kein NO.\n\n**Wo er falsch schließt:** K_c sagt nur etwas über die Lage des Gleichgewichts, nichts über die Geschwindigkeit. Bei 25 °C verläuft der NO-Zerfall extrem langsam, weil die Aktivierungsenergie hoch ist und kaum Teilchen sie aufbringen. Das NO ist also nicht „sofort\" weg. Durch das schnelle Abkühlen bleibt es lange erhalten und kann weiterverwendet werden, z. B. zu NO₂ und weiter zu Salpetersäure und Dünger. Deshalb kann das Verfahren funktioniert haben. Die Ausbeute ist allerdings gering, weil K_c selbst bei hohen Temperaturen klein bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung „Luft im Lichtbogen\" ist gespeichert.\n\n**A · Im heißen Gas (9 Punkte)**\n- **MWG und c(NO), 3/3:** Du hast \\(c(\\mathrm{NO})\\) richtig ins Quadrat gesetzt und \\(c(\\mathrm{NO}) = 4{,}0\\cdot10^{-5}\\,\\mathrm{mol/L}\\) berechnet. Daraus ergeben sich 250 NO-Moleküle auf 25 000 N₂-Moleküle. Deine Probe war sauber.\n- **Reaktor, 3/3:** Du hast die Gleichgewichtsmengen eingesetzt, also 0,144 mol NO und je 2,428 mol N₂ und O₂. Das ergibt \\(K_c \\approx 3{,}5\\cdot10^{-3}\\), also 2230 °C. Dass sich das Volumen kürzt, weil auf beiden Seiten gleich viele Gasteilchen stehen, hast du richtig begründet.\n- **Buchauszug, 3/3:** Die Angabe passt zur umgekehrten Gleichung 2 NO ⇌ N₂ + O₂. Du hast den Kehrwert \\(1/(1{,}1\\cdot10^{-5}) \\approx 9{,}1\\cdot10^4\\) berechnet. Beim Start mit reinem NO überwiegen N₂ und O₂. Der Rest von etwa 0,3 % NO war ein schöner Zusatz.\n\n**B · Dünger aus Luft? (3/3)**\n- Du hast \\(Q \\approx 2{,}6\\cdot10^{-3}\\) berechnet und mit \\(5\\cdot10^{-31}\\) verglichen. Das Gas ist weit vom Gleichgewicht entfernt.\n- Du hast erkannt, dass Jonas bei der Lage des Gleichgewichts recht hat: Bei 25 °C läge es praktisch ganz links.\n- Sein Fehler ist das „sofort\". \\(K_c\\) sagt etwas über die Lage und nichts über die Geschwindigkeit. Das schnelle Abkühlen friert das NO ein.\n- Den Hinweis auf die weitere Umsetzung zu NO₂ und Salpetersäure und auf die geringe Ausbeute fand ich besonders gelungen.\n\nEin Vergleich mit der Musterlösung zeigt keine Abweichung. Deine Rechenwege und Begründungen stimmen mit ihr überein.\n\nAls Nächstes ist das Lernziel **„Le-Chatelier-Prinzip nutzen\"** dran. Es passt gut zu dem, was du gerade gezeigt hast. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5a405272-2177-567c-be15-6735f8751314",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a405272-2177-567c-be15-6735f8751314",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a405272-2177-567c-be15-6735f8751314",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 18.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Le-Chatelier-Prinzip nutzen\n\nHast du schon einmal eine Mineralwasserflasche geöffnet und gesehen, wie es sprudelt? Das ist das Prinzip von Le Chatelier in Aktion. Im Gleichgewicht CO₂(g) ⇌ CO₂(aq) sinkt beim Öffnen der Druck. Das Gleichgewicht verschiebt sich nach links, und das gelöste CO₂ entweicht als Blasen.\n\nKurz zusammengefasst: Ändert man Konzentration, Druck oder Temperatur, weicht das System der Störung aus.\n- **Temperatur:** Kühlen begünstigt die exotherme Richtung. Bei 2 NO₂ ⇌ N₂O₄ (ΔᵣH = −57 kJ/mol) wird das Gas dadurch heller.\n- **Druck:** Zusammendrücken begünstigt die Seite mit weniger Gasteilchen. Das ist hier N₂O₄.\n- **Konzentration:** Zugegebener Stoff wird teilweise verbraucht.\n- **Konstante K_c:** Sie ändert sich nur mit der Temperatur. Ein Katalysator ändert die Lage nicht.\n\n**Aufgabe: Schwefeltrioxid für die Autobatterie**\n\nFür Schwefelsäure in Bleiakkus lässt man Schwefeldioxid mit Sauerstoff reagieren. Alle Stoffe sind gasförmig:\n\n$$\\mathrm{2\\,SO_2+O_2\\rightleftharpoons2\\,SO_3}$$\n\nDas Ausgangsgemisch enthält nach Volumen 10 % SO₂, 11 % O₂ und 79 % N₂. Der Stickstoff reagiert nicht. Bei 1 bar sind im Gleichgewicht bei 450 °C rund 98 % des SO₂ umgesetzt, bei 550 °C rund 86 % (berechnete Werte).\n\n1. Ist die Bildung von SO₃ exotherm oder endotherm? Schließe es aus den Zahlen.\n2. Wie ändert sich der umgesetzte Anteil des SO₂, wenn du das Gemisch bei gleicher Temperatur zusammendrückst? Und wie, wenn du bei gleicher Temperatur und gleichem Volumen Sauerstoff zugibst? Begründe beides.\n3. Bei welcher Änderung bekommt K_c einen neuen Wert: bei Temperatur, Druck oder Sauerstoffmenge?\n4. Verdichten kostet Energie und erfordert druckfeste Behälter. Viele Fabriken arbeiten bei etwa 450 °C fast ohne Überdruck. Dafür holen sie unterwegs SO₃ aus dem Gas und lassen den Rest noch einmal reagieren. Erkläre, was für beide Entscheidungen spricht.\n\nSchreib deine Antworten einfach hier in den Chat. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir die Idee dahinter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a0080b5f-13ff-56bc-b8ff-2ff6273e2ec1"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Bei höherer Temperatur sinkt der Umsatz (98 % bei 450 °C, 86 % bei 550 °C). Das Gleichgewicht verschiebt sich also bei Erwärmung nach links, zu den Edukten. Erwärmen begünstigt die endotherme Richtung, also muss die Hinreaktion exotherm sein. Die Bildung von SO₃ ist exotherm.\n\n**2.** Zusammendrücken: Links stehen 3 Gasteilchen (2 SO₂ + 1 O₂), rechts 2 (2 SO₃). Höherer Druck begünstigt die Seite mit weniger Gasteilchen, also rechts. Der umgesetzte Anteil des SO₂ steigt.\n\nSauerstoff zugeben: Zugegebener Stoff wird teilweise verbraucht. Das Gleichgewicht verschiebt sich nach rechts, es wird mehr SO₂ zu SO₃ umgesetzt. Der umgesetzte Anteil des SO₂ steigt.\n\n**3.** K_c bekommt nur bei einer Temperaturänderung einen neuen Wert. Druck und Sauerstoffmenge verschieben nur die Lage, K_c bleibt gleich.\n\n**4.** Für wenig Überdruck: Bei 450 °C sind schon etwa 98 % umgesetzt, höherer Druck brächte also nur noch wenig mehr. Verdichten kostet Energie, und druckfeste Behälter sind teuer. Der Aufwand lohnt sich nicht.\n\nFür das Entfernen von SO₃ zwischendurch: Wird SO₃ aus dem Gas geholt, sinkt seine Konzentration. Das Gleichgewicht verschiebt sich nach rechts, und der Rest SO₂ reagiert beim zweiten Durchgang weiter. So kommt man auch ohne hohen Druck auf einen sehr hohen Gesamtumsatz.\n\nEin Wermutstropfen bleibt: Bei niedriger Temperatur liegt das Gleichgewicht günstiger, aber die Reaktion läuft dann langsam. Das erklärt wohl, warum man 450 °C mit Katalysator wählt und nicht noch kälter arbeitet.",
+   "coach": [
+    "Das hast du sauber gelöst. Das Lernziel „Le-Chatelier-Prinzip nutzen“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n- **Temperatur:** Du hast aus dem kleineren Umsatz bei 550 °C richtig geschlossen, dass die SO₃-Bildung exotherm ist.\n- **Druck und Sauerstoff:** Du hast beides richtig begründet. Beim Druck zählst du 3 gegen 2 Gasteilchen, beim Sauerstoff den Verbrauch des Zusatzes. Dass K_c sich nur mit der Temperatur ändert, hast du ebenfalls richtig angegeben.\n- **Technik:** Du hast beide Entscheidungen erklärt. Bei 98 % Umsatz bringt Überdruck kaum noch etwas. Das Entfernen von SO₃ zwischendurch verschiebt das Gleichgewicht nach rechts.\n- **Zusatz:** Dein Hinweis auf Kinetik und Katalysator passt. Das Prinzip sagt nur etwas über die Lage, nicht über das Tempo.\n\nZu deinem Lernstoff gehören außerdem Lernkarten. Eine Karte ist dort gerade fällig.\n\nMöchtest du mit den Lernkarten weitermachen und danach mit dem nächsten Thema, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a24dae0-6d33-5227-8d8b-e8f74c2ccc4c",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach wieder über „Lernen starten“ auf skillpilot.com. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor wir mit dem Lernziel weitermachen: In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Karten-Komponente durchgehen. Sag mir einfach Bescheid, wenn du fertig bist, dann machen wir mit „Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d9cce642-4f89-57f8-832a-abeb62586195"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "4b6f0725-41d7-5b9b-8c34-6a4561f458a3",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Lernkarte fertig. Lass uns mit „Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen“ weitermachen.",
+   "coach": [
+    "Render required as next SkillPilot tool.",
+    "Dein aktives Lernziel: Konzentrationsbedingte Gleichgewichtsverschiebungen experimentell untersuchen\n\n**Worum es geht:** Drückst du Zitrone in schwarzen Tee, wird er heller. Hat der Saft ihn nur verdünnt, oder ist mehr passiert? Ein einzelnes Glas verrät das nicht. Du brauchst eine Referenz, die genauso verdünnt wird. Dann kannst du die Verdünnung als Erklärung ausschließen.\n\nIm einfachen Modell hat der Farbstoff zwei Formen:\n\nHIn + H₂O ⇌ In⁻ + H₃O⁺\n\nDabei ist HIn die Säureform und In⁻ die Form, die ein Proton abgegeben hat.\n\n**Dein Experiment: Rotkohl oder Blaukraut?** Im Modell ist HIn rot und In⁻ blau. Eine Mischung sieht violett aus.\n\n1. Zupfe ein großes rohes Rotkohlblatt klein und übergieß es mit 200 mL heißem Wasser. Verbrüh dich nicht. Lass den Ansatz mindestens 10 Minuten ziehen und abkühlen. Filtere den Saft und verdünne ihn, bis er durchsichtig, aber deutlich gefärbt ist.\n2. Stell drei gleiche, hohe Gläser auf weißes Papier. Gib in jedes 4 Teelöffel Saft, das sind etwa 20 mL.\n3. Löse einen halben gestrichenen Teelöffel Natron in 50 mL Wasser.\n4. Gib in jedes Glas je einen Teelöffel einer anderen Flüssigkeit. Zur Wahl stehen Wasser, klarer Zitronensaft und die Natronlösung. Du planst selbst, was in welches Glas kommt.\n5. Gib dann zur Probe mit Zitrone nach und nach Natronlösung. Gib zur Probe mit Natron tropfenweise Zitronensaft. Rühre jeweils um und lass in den Gläsern Platz für Schaum.\n6. Trink nichts davon. Gib die Flüssigkeiten in den Ausguss und die Blätter in den Biomüll.\n\n**Das hältst du in deinem Protokoll fest:**\n- Welches Glas ist die Referenz, und warum bekommt sie auch eine Zugabe? Schreib vorher deine Vorhersage auf.\n- Mengen, Arbeitsschritte und Farben vor und sofort nach dem getrennten Umrühren. Dazu gehört jede Änderung auf dem Rückweg.\n- Eine Erklärung der Farbwechsel mit dem Prinzip von Le Chatelier. Dazu gehört die Frage, warum auf dem Rückweg mehr Bläschen entstehen können als beim ersten Zusatz der Natronlösung zum schwach sauren Saft.\n- Zwei Fragen zum Farbstoff, die dein Versuch nicht beantwortet.\n\nWenn dir der Versuch nicht gelingt oder du ihn gerade nicht machen kannst, gebe ich dir Beispieldaten zur Auswertung. Sie ersetzen aber kein eigenes Protokoll.\n\nMagst du mit deiner Planung und Vorhersage starten? Sag mir, was du in welches Glas gibst und welche Farben du erwartest. Wenn du magst, kann ich vorher auch etwas genauer erklären, wie sich HIn und In⁻ verhalten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d9cce642-4f89-57f8-832a-abeb62586195"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Planung:\n\n- Glas 1 (Referenz): Saft + 1 TL Wasser. Es bekommt später auch Zugaben, nämlich Wasser in der gleichen Gesamtmenge wie die Flüssigkeiten in den anderen Gläsern. So sehe ich, wie viel der Farbänderung nur von der Verdünnung kommt.\n- Glas 2: Saft + 1 TL Zitronensaft. Danach gebe ich nach und nach Natronlösung dazu.\n- Glas 3: Saft + 1 TL Natronlösung. Danach gebe ich tropfenweise Zitronensaft dazu.\n\nMeine Vorhersage:\n\n- Der Ausgangssaft ist violett, weil er HIn und In⁻ nebeneinander enthält.\n- Glas 1 wird nur etwas heller violett, die Farbe bleibt gleich.\n- Glas 2 wird rot bis rosa. Der Zitronensaft erhöht die H₃O⁺-Konzentration, das Gleichgewicht verschiebt sich nach links, und es entsteht mehr HIn.\n- Glas 3 wird blau, vielleicht mit einem grünlichen Stich. Die Natronlösung verbraucht H₃O⁺, das Gleichgewicht verschiebt sich nach rechts, und es entsteht mehr In⁻.\n- Auf dem Rückweg wird Glas 2 über violett wieder Richtung blau, und Glas 3 wird über violett Richtung rot. Dabei erwarte ich Bläschen, weil Natron mit der Säure CO₂ bildet.\n\nEine Frage habe ich noch: Wie viel Wasser soll ich in der Referenz nachgeben? Reicht die gleiche Gesamtmenge wie bei den anderen, oder muss ich auch die Tropfenzahl genau mitzählen?",
+   "coach": [
+    "Das ist eine gute Planung. Die Referenz ist richtig gewählt, und du begründest sie auch: Sie zeigt, wie viel Farbänderung allein von der Verdünnung kommt. Deine Vorhersagen sind jeweils mit der Verschiebung des Gleichgewichts begründet.\n\nEine Ergänzung zur Vorhersage: Ein grünlicher Stich bei Blau ist plausibel. Im Rotkohlsaft stecken mehrere Farbstoffe, und die Farbe im basischen Bereich kann ins Grünliche gehen. Das passt aber nicht ganz zu deinem einfachen Zwei-Formen-Modell. Schreib es im Protokoll als Beobachtung auf und halte fest, dass das Modell es nicht erklärt.\n\n**Zu deiner Frage:** Die gleiche Gesamtmenge reicht, und du musst keine Tropfen zählen. Wichtig ist, dass die Gläser am Ende vergleichbar verdünnt sind. Das geht so:\n\n- Miss beim Zugeben nach Möglichkeit mit demselben Löffel oder derselben Pipette. Wenn du Tropfen zählst, ist das für die Auswertung hilfreich, aber nicht nötig.\n- Notiere für jedes Glas, wie viel du insgesamt zugegeben hast. Gib in die Referenz dann ungefähr dieselbe Gesamtmenge Wasser. Wenn Glas 2 insgesamt 1 TL Zitronensaft und 3 TL Natronlösung bekommen hat, dann bekommt die Referenz etwa 4 TL Wasser.\n- Die Gläser bekommen nicht alle exakt gleich viel, weil du nach Farbe zugibst und nicht nach Volumen. Schreib deshalb die tatsächlichen Mengen ins Protokoll. Wenn sie sich deutlich unterscheiden, vergleichst du sie entsprechend vorsichtig.\n\nMach jetzt den Versuch und protokolliere dabei. Berichte mir danach:\n\n1. Die Farben jedes Glases vor und sofort nach dem Umrühren und auf dem Rückweg, mit den Mengen.\n2. Deine Erklärung der Farbwechsel mit Le Chatelier. Dazu gehört, warum auf dem Rückweg mehr Bläschen entstehen können als beim ersten Zusatz der Natronlösung.\n3. Zwei Fragen zum Farbstoff, die dein Versuch offenlässt.\n\nWenn du den Versuch nicht machen kannst, sag Bescheid. Dann bekommst du die Beispieldaten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Protokoll Rotkohlsaft (Versuch zu Hause gemacht)**\n\n**Vorbereitung:** Ich habe 200 mL heißen Rotkohlsud filtriert und verdünnt. Der Saft war violett mit leichtem Blaustich, vermutlich wegen des Leitungswassers. In jedes der drei Gläser kamen 4 TL Saft (ca. 20 mL), die Gläser standen auf weißem Papier.\n\n**Glas 1 (Referenz, nur Wasser)**\n- Saft + 1 TL Wasser: nach dem Umrühren violett und etwas heller.\n- Dann gab ich nach und nach weitere 4 TL Wasser dazu, insgesamt also 5 TL. Das Glas wurde immer blasser (hellviolett), der Farbton blieb gleich. Es gab kein Rot und kein Blau.\n\n**Glas 2 (Zitrone, dann Natron)**\n- Saft + 1 TL Zitronensaft: sofort nach dem Umrühren kräftig rosa-rot.\n- Danach Natronlösung:\n  - 1 TL: starkes Schäumen, Farbe hellrosa bis rosaviolett.\n  - 2 TL: violett.\n  - 3 TL: blauviolett.\n  - 4 TL: blau, leicht grünlich.\n- Insgesamt waren es 1 TL Zitrone + 4 TL Natronlösung, also 5 TL.\n- **Was schiefging:** Beim ersten Teelöffel Natronlösung habe ich zu schnell zugegeben. Der Schaum ist fast übergelaufen, und ich habe den Übergang rosa → violett nicht genau gesehen. Ich hätte tropfenweise anfangen sollen.\n\n**Glas 3 (Natron, dann Zitrone)**\n- Saft + 1 TL Natronlösung: nach dem Umrühren blau mit grünlichem Stich. Es gab kaum Bläschen, nur ein paar kleine.\n- Danach tropfenweise Zitronensaft:\n  - Nach ca. 10 Tropfen: viele Bläschen, Farbe blauviolett.\n  - Nach ca. 20 Tropfen: violett.\n  - Nach ca. 35 Tropfen: rosaviolett.\n  - Nach ca. 50 Tropfen (etwa 2,5 mL): rosa-rot.\n- Die Gesamtzugabe war hier mit ca. 3,5 TL kleiner als in Glas 2.\n- **Was schiefging:** Die Gesamtmengen sind nicht gleich. Glas 3 ist weniger verdünnt als Glas 1 und Glas 2. Beim Vergleich der Farbintensität muss ich deshalb vorsichtig sein. Der Farbton ist trotzdem eindeutig.\n\n**Vergleich mit meiner Vorhersage:** Es hat fast alles gepasst. Glas 1 war nur heller, Glas 2 wurde rot und Glas 3 blau. Neu war, dass der Rückweg in Glas 2 bis ins Blaugrünliche ging. Das grünliche Blau erklärt mein Zwei-Formen-Modell nicht.\n\n**Erklärung mit Le Chatelier** (HIn + H₂O ⇌ In⁻ + H₃O⁺, HIn rot, In⁻ blau)\n- **Glas 1:** Wasser verdünnt alle Teilchen. Die Farbe wird nur schwächer, weil weniger Farbstoff pro Volumen vorliegt. Eine Verschiebung des Farbtons sehe ich nicht. Damit ist die Verdünnung als Ursache für die Farbwechsel in Glas 2 und 3 ausgeschlossen.\n- **Glas 2 hin:** Die Zitronensäure erhöht c(H₃O⁺). Das System weicht aus, indem H₃O⁺ verbraucht wird. Das Gleichgewicht verschiebt sich nach links, es entsteht mehr rotes HIn.\n- **Glas 2 zurück:** Die Natronlösung (HCO₃⁻) verbraucht H₃O⁺. Das System gleicht den Mangel aus, indem mehr H₃O⁺ nachgebildet wird. Das Gleichgewicht verschiebt sich nach rechts, es entsteht mehr blaues In⁻.\n- **Glas 3 hin:** Dasselbe wie bei Glas 2 zurück, die Natronlösung senkt c(H₃O⁺), und das Gleichgewicht verschiebt sich nach rechts (blau).\n- **Glas 3 zurück:** Dasselbe wie bei Glas 2 hin, das Gleichgewicht verschiebt sich nach links (rot).\n- Die Farbwechsel sind in beide Richtungen möglich. Das spricht für ein Gleichgewicht.\n\n**Warum auf dem Rückweg mehr Bläschen entstehen:**\n- Die Natronlösung enthält HCO₃⁻. Mit H₃O⁺ läuft HCO₃⁻ + H₃O⁺ ⇌ CO₂ + 2 H₂O ab.\n- Der Saft ist nur schwach sauer, daher ist am Anfang wenig H₃O⁺ da, und beim ersten Zusatz entsteht kaum CO₂.\n- Nach der Zugabe von Zitronensaft ist viel H₃O⁺ vorhanden (Glas 2 vor der Natronzugabe, Glas 3 bei der Zitronensaftzugabe). Das Gleichgewicht verschiebt sich stark in Richtung CO₂.\n- CO₂ entweicht als Gas aus der Lösung, das Gleichgewicht verschiebt sich dadurch immer weiter in diese Richtung.\n\n**Zwei Fragen zum Farbstoff, die mein Versuch nicht beantwortet:**\n1. Woher kommt der grünliche Stich im basischen Bereich? Gibt es neben HIn und In⁻ noch weitere Farbformen, oder sind mehrere Farbstoffe im Saft?\n2. Bei welcher genauen H₃O⁺-Konzentration (welchem pH-Wert) steht das Gleichgewicht in der Mitte, also bei violett? Ich habe nur Farben gesehen und nichts gemessen.\n\nDas ist meine vollständige Abgabe für diesen Versuch.",
+   "coach": [
+    "Das war ein sehr sauberes Protokoll. Nach meiner Einschätzung ist **dieses Lernziel** damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Versuchsplanung:** Du hast die Referenz selbst geplant und begründet. Sie bekam auch Zugaben, damit du die Verdünnung als Ursache ausschließen kannst. Du hast Mengen, Schritte und Farben vor und nach dem Umrühren sowie auf dem Rückweg notiert.\n- **Ehrliche Auswertung:** Du hast selbst bemerkt, dass die Gesamtmengen in Glas 3 kleiner waren. Deshalb hast du den Farbton und nicht die Intensität verglichen.\n- **Erklärung mit Le Chatelier:** Du hast sie für beide Richtungen und beide Gläser richtig angewendet: mehr H₃O⁺ verschiebt das Gleichgewicht nach links (rot), weniger H₃O⁺ nach rechts (blau). Du hast außerdem erkannt, dass die Umkehrbarkeit für ein Gleichgewicht spricht.\n- **Bläschen:** Du hast sie richtig auf die Reaktion von HCO₃⁻ mit zusätzlich vorhandenem H₃O⁺ zurückgeführt.\n- **Grenzen des Modells:** Der grünliche Stich, die fehlende pH-Messung und die Frage nach weiteren Farbstoffen oder Farbformen sind genau die offenen Punkte, die das einfache Zwei-Formen-Modell nicht abdeckt.\n\nDen Versuch zu Hause selbst durchzuführen, ist der Kern dieses Ziels. Das hast du gut gemacht.\n\nAls Nächstes steht eine Prüfung an: „Propen für Joghurtbecher“. Sie behandelt Temperatur, Druck und den Entzug eines Produkts bei einem Gasgleichgewicht, Grenzen des Modells und einen eigenen Versuch. Du bearbeitest sie allein, und sie wird einmal komplett abgegeben.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bleiben und Fragen zum Rotkohlversuch klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d2d735de-bede-5310-8aeb-8bb7562c7b75",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "40d06678-65e5-5885-9208-68b916639a1e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40d06678-65e5-5885-9208-68b916639a1e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 27.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Propen für Joghurtbecher\n\nDas ist eine Prüfung, die du wie eine Klausur allein bearbeitest und einmal komplett abgibst. Vorher bespreche, prüfe oder bestätige ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen. Zeichnungen sind in dieser Prüfung nicht verlangt. Die Teile kannst du schriftlich beantworten. Sprachlich geht das auch.\n\n---\n\n**Aufgabe**\n\nViele Joghurtbecher bestehen aus Polypropylen. Dafür braucht man das Gas Propen, C₃H₆. Propen lässt sich aus Propan herstellen. In dieser Reaktion sind alle Stoffe gasförmig.\n\nC₃H₈ ⇌ C₃H₆ + H₂\n\nBei 25 °C beträgt die Reaktionsenthalpie rund Δ_rH = +124 kJ/mol. Ihr Vorzeichen bleibt bei den folgenden Temperaturen gleich. Rechne mit idealen Gasen und lass Nebenreaktionen außer Acht.\n\n**A · Vom Reaktor zum Becher.**\nVier Versuchsreaktoren werden mit reinem Propan gefüllt. Temperatur und Druck hält man fest, bis das Gleichgewicht erreicht ist.\n\n| Reaktor | Temperatur | Druck |\n| --- | --- | --- |\n| I | 600 °C | 5 bar |\n| II | 500 °C | 0,5 bar |\n| III | 600 °C | 0,5 bar |\n| IV | 500 °C | 5 bar |\n\nIn welchem Reaktor ist am Ende der größte Anteil des Propans umgesetzt? Begründe deine Wahl mit der Temperatur und mit dem Druck. Zwei der Reaktoren kannst du mit dem Prinzip von Le Chatelier allein nicht miteinander vergleichen. Welche sind das, und warum?\n\nIn einem weiteren Reaktor geht man von reinem Propen aus. Im Modell läuft genau eine der folgenden Reaktionen ab. Die möglichen Produkte sind\n\n- nur C₆H₁₂,\n- C₂H₄ und C₄H₈ zu gleichen Stoffmengen,\n- nur C₉H₁₈.\n\nAlle Stoffe bleiben gasförmig. Sobald das Gleichgewicht erreicht ist, verkleinert man bei fester Temperatur das Volumen des geschlossenen Reaktors. Im neuen Gleichgewicht ist genau derselbe Anteil des Propens umgesetzt wie zuvor. Stell für jeden Vorschlag die Reaktionsgleichung auf. Welche Produkte passen zum Befund? Begründe deine Wahl. Wie hat sich dabei die Konzentration des Propens geändert? Erkläre.\n\nIn einem der Becher war Heidelbeerjoghurt. Der blaurote Farbstoff der Beeren hat im einfachen Modell zwei Formen, rotes HIn und blaues In⁻:\n\nHIn + H₂O ⇌ In⁻ + H₃O⁺\n\nBeispieldaten aus einem gedachten Fachraumversuch: Zwei gleiche Gläser enthalten gleich viel desselben klaren Heidelbeersafts. Glas 1 dient als Vergleich. Nur die Probe in Glas 2 steht einen Tag lang in stark alkalischer Lösung. Danach stellt die Lehrkraft mit farblosen Zusätzen in beiden Gläsern dieselbe Konzentration an H₃O⁺ ein. Beide Lösungen sind jetzt sauer. Endvolumen und Temperatur sind gleich. Auch nach längerem Warten bleibt Glas 1 rot und Glas 2 gelbbraun.\n\nWelche Farbe würdest du für Glas 2 nach dem Modell erwarten? Begründe mit dem Massenwirkungsgesetz. Betrachte die Wasserkonzentration in beiden Proben als gleich. Was sagt der Befund über die Grenzen des Modells aus? Nenne eine mögliche Erklärung für die Farbe von Glas 2.\n\n**B · Alles beim Alten?**\nIn einem geschlossenen Reaktor ist das Gleichgewicht zwischen Propan, Propen und Wasserstoff erreicht. Durch eine Trennwand lässt man einmalig einen Teil des Wasserstoffs entweichen. Die anderen Gase bleiben im Reaktor. Dann verschließt man ihn wieder. Temperatur und Volumen bleiben gleich.\n\n„Das Gemisch bildet neuen Wasserstoff“, sagt Emre. „Am Ende ist wieder genauso viel Wasserstoff da wie vorher. Für die Ausbeute an Propen bringt das also nichts.“ Was stimmt daran? Prüfe mit dem Massenwirkungsgesetz, ob die ursprüngliche Wasserstoffkonzentration wieder erreicht wird. Was folgt für die Ausbeute an Propen?\n\n**C · Dein eigener Versuch.**\nUntersuche das Gleichgewicht eines Farbstoffs in klarem rotem Traubensaft. Verwende das Modell aus A mit einer rötlichen und einer bläulichen Form. Untersuche nur den Einfluss einer Abnahme der Konzentration der H₃O⁺-Ionen.\n\nMische zwei Teelöffel Traubensaft mit sechs Teelöffeln stillem Wasser. Verteile die Mischung gleichmäßig auf zwei gleiche hohe Gläser. Löse einen Viertelteelöffel Natron in vier Teelöffeln Wasser. Gib in ein Glas zwei Teelöffel dieser Lösung, in das andere gleich viel Wasser. Lass Platz für Schaum. Rühre getrennt um. Vergleiche bei Raumtemperatur vor weißem Papier. Nichts trinken, Reste in den Ausguss geben.\n\nGib dein eigenes Rohprotokoll mit Mengen, Arbeitsschritten, Referenz, gleichen Bedingungen und einer beachteten Sicherheitsregel ab. Notiere für jedes Glas die Farbe vor der Zugabe und gleich nach dem Umrühren. Erkläre den Vergleich mit dem Prinzip von Le Chatelier und nenne eine Grenze deiner Deutung. Falls der Unterschied ausbleibt, halte das fest. Für die Deutung kannst du dann diese Beispieldaten verwenden: Beide Proben waren zunächst rötlich, die Wasserprobe blieb rötlich, die andere wurde blauviolett. Die Daten ersetzen keine Durchführung.\n\n---\n\nSchick mir deine Bearbeitung, wenn du fertig bist. Wenn du sie in mehreren Nachrichten schickst, frage ich, ob noch etwas folgt. Bewertet wird erst, wenn du sagst, dass alles abgegeben ist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "40d06678-65e5-5885-9208-68b916639a1e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Prüfung „Propen für Joghurtbecher“**\n\n## A\n\n**Reaktoren I–IV**\n\nC₃H₈ ⇌ C₃H₆ + H₂ ist endotherm (Δ_rH > 0). Auf der Produktseite stehen 2 Mol Gas, auf der Eduktseite 1 Mol (Δn = +1).\n- Temperatur: Höhere Temperatur verschiebt das Gleichgewicht in die endotherme Richtung, also zu den Produkten.\n- Druck: Niedrigerer Druck verschiebt das Gleichgewicht zur Seite mit mehr Gasteilchen, also ebenfalls zu den Produkten.\n\nDer größte Umsatz ist in **Reaktor III** (600 °C, 0,5 bar), weil beide Faktoren die Produkte begünstigen. Reaktor IV (500 °C, 5 bar) hat beide Faktoren ungünstig und damit den kleinsten Umsatz.\n\nNicht allein mit Le Chatelier vergleichbar sind **I (600 °C, 5 bar) und II (500 °C, 0,5 bar)**. In I hilft die Temperatur und der Druck schadet. In II ist es umgekehrt. Die Effekte wirken gegeneinander, und ohne Zahlenwerte für K und die Drücke kann man nicht sagen, welcher überwiegt.\n\n**Propen-Reaktionen**\n\n1. 2 C₃H₆ ⇌ C₆H₁₂ (Δn = −1)\n2. 2 C₃H₆ ⇌ C₂H₄ + C₄H₈ (Δn = 0). C: 6 = 2 + 4, H: 12 = 4 + 8.\n3. 3 C₃H₆ ⇌ C₉H₁₈ (Δn = −2)\n\nEine Volumenverkleinerung entspricht einer Druckerhöhung. Bei 1 und 3 würde sich das Gleichgewicht zur Seite mit weniger Teilchen verschieben, der Umsatz würde also steigen. Bei 2 ist die Teilchenzahl gleich, die Lage ändert sich nicht. Der Umsatzanteil blieb gleich, also passt **nur Vorschlag 2**.\n\nBegründung mit dem MWG: K = c(C₂H₄)·c(C₄H₈)/c²(C₃H₆). Bei Kompression steigen alle Konzentrationen um denselben Faktor, im Quotienten kürzt sich das heraus. Q bleibt gleich K.\n\nDie Stoffmenge an Propen ist wie vorher, weil derselbe Anteil umgesetzt ist. Das Volumen ist aber kleiner. Deshalb **steigt c(Propen)** (c = n/V).\n\n**Heidelbeerfarbstoff**\n\nK = c(In⁻)·c(H₃O⁺)/c(HIn), also c(In⁻)/c(HIn) = K/c(H₃O⁺). Bei gleicher Temperatur (gleiches K), gleicher c(H₃O⁺) und gleicher Wasserkonzentration ist das Verhältnis von In⁻ zu HIn in beiden Gläsern gleich. Nach dem Modell müsste Glas 2 deshalb **genauso rot** sein wie Glas 1.\n\nDer Befund (gelbbraun, auch nach langem Warten) zeigt die Grenzen des Modells:\n- Es kennt nur zwei ineinander umwandelbare Formen.\n- Die Veränderung in Alkali ist nicht umkehrbar, sonst würde das Gleichgewicht wieder rot ergeben.\n\nMögliche Erklärung: In stark alkalischer Lösung wird der Farbstoff chemisch irreversibel verändert, etwa durch Ringöffnung oder Abbau zu einer gelblichen Verbindung. Dann ist ein anderer Stoff entstanden, der nicht am Gleichgewicht HIn/In⁻ teilnimmt.\n\n## B\n\nEmre hat teilweise recht. Es **bildet sich** neuer Wasserstoff, denn nach dem Entfernen ist Q = c(C₃H₆)·c(H₂)/c(C₃H₈) < K. Die Hinreaktion läuft, bis Q wieder gleich K ist.\n\nEs wird aber **nicht** wieder die alte Konzentration erreicht. Angenommen, c(H₂) wäre am Ende wieder h₀. Dann müsste genauso viel H₂ entstanden sein wie entfernt wurde (y = d). Dabei entsteht aber ebenso viel Propen zusätzlich, und Propan nimmt ab: c(C₃H₆) = p₀ + d > p₀ und c(C₃H₈) = a₀ − d < a₀. Der Zähler wäre größer und der Nenner kleiner als im alten Gleichgewicht, also Q > K. Das ist ein Widerspruch. Also ist y < d, und c(H₂) bleibt kleiner als h₀.\n\nFolge: c(C₃H₆) ist höher als vorher, c(C₃H₈) niedriger. Die **Ausbeute an Propen steigt**. Emres Schluss „bringt nichts“ stimmt nicht.\n\n## C\n\n**Rohprotokoll (zu Hause gemacht, Lebensmittel)**\n\n*Ansatz:*\n- 2 TL roter Traubensaft und 6 TL stilles Wasser gemischt. Das ergibt 8 TL, je 4 TL in zwei gleiche hohe Gläser.\n- ¼ TL Natron in 4 TL Wasser gelöst.\n- Glas A: +2 TL Natronlösung. Glas B (Referenz): +2 TL Wasser.\n- Gleicher Löffel, gleiche Gläser, Raumtemperatur ca. 21 °C, Tageslicht vor weißem Papier, getrennt umgerührt. Beide Gläser haben am Ende das gleiche Volumen.\n- Sicherheit: nichts getrunken, Reste in den Ausguss, Platz für Schaum gelassen.\n\n*Beobachtungen:*\n\n| Glas | vor Zugabe | gleich nach dem Umrühren |\n| --- | --- | --- |\n| A (Natron) | hell rötlich-rosa | blauviolett, wenige Bläschen |\n| B (Wasser) | hell rötlich-rosa | etwas heller, weiterhin rötlich-rosa |\n\n*Was schiefging:* Das Natron löste sich zuerst nicht vollständig, ich musste länger rühren. Außerdem habe ich die Farben zuerst unter Lampenlicht verglichen, wo alles wärmer aussah. Ich habe deshalb bei Tageslicht noch einmal verglichen und nur diese Beobachtung notiert.\n\n**Deutung mit Le Chatelier:**\nHIn + H₂O ⇌ In⁻ + H₃O⁺ (HIn rötlich, In⁻ bläulich). Das Natron (HCO₃⁻) verbraucht H₃O⁺ und die Säuren des Saftes. c(H₃O⁺) sinkt, und das Gleichgewicht weicht aus, indem es H₃O⁺ nachbildet. Es verschiebt sich nach rechts, es entsteht mehr bläuliches In⁻. Das Wasserglas wird nur verdünnt und bleibt im Farbton gleich. Daher ist der Farbwechsel in A keine Verdünnungswirkung. Das passt auch zu den Beispieldaten (Wasserprobe rötlich, Natronprobe blauviolett).\n\n**Grenze der Deutung:**\n- Ich habe nur nach Augenmaß verglichen und keinen pH-Wert gemessen.\n- Traubensaft enthält mehrere Farbstoffe und Säuren, deshalb ist das Zwei-Formen-Modell stark vereinfacht.\n- Ich habe nur einen Ansatz ohne Wiederholung gemacht.\n- Den Rückweg (Säure zugeben) habe ich nicht untersucht, also ist die Umkehrbarkeit hier nicht gezeigt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Vollständige Abgabe liegt vor. Ich lade jetzt die Bewertungsunterlagen.",
+    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Nach meiner Einschätzung ist „Propen für Joghurtbecher“ damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien:**\n\n- **A1 (4/4):** Reaktor III ist richtig. Du hast hohe Temperatur (endotherm) und niedrigen Druck (Δn = +1) richtig begründet. Außerdem hast du I und II als nicht allein mit Le Chatelier vergleichbar erkannt, weil die Effekte gegeneinander wirken.\n- **A2 (4/4):** Alle drei Gleichungen sind korrekt und ausgeglichen. Du hast richtig auf C₂H₄ und C₄H₈ geschlossen, weil nur dort die Teilchenzahl gleich bleibt. Dein MWG-Argument, dass sich der Faktor im Quotienten kürzt, ist sauber. Die Propenkonzentration steigt, weil dieselbe Stoffmenge in einem kleineren Volumen steckt.\n- **A3 (4/4):** Du hast aus dem MWG korrekt Rot für Glas 2 erwartet. Du hast außerdem begründet, dass Gelbbraun mit einer Verschiebung zwischen den zwei Formen nicht erklärbar ist, und eine plausible Vermutung genannt: irreversibler Abbau durch die Lauge.\n- **B (4/4):** Dein Widerspruchsbeweis mit unverändertem K ist sauber. Daraus folgt, dass weniger Wasserstoff als vorher bleibt, dafür aber mehr Propen. Die Ausbeute steigt, und Emres Schluss stimmt nicht.\n- **C (4/4):** Dein Rohprotokoll ist vollständig: Mengen, Ablauf, Referenz, gleiche Bedingungen, Farben vor und nach der Zugabe und eine Sicherheitsregel. Die Deutung mit Le Chatelier ist richtig. Deine Grenzen sind gut gewählt: kein pH gemessen, mehrere Farbstoffe im Saft, keine Wiederholung und kein Rückweg.\n\nDie Musterlösung deckt sich in allen Kernpunkten mit deiner Bearbeitung. Das gilt auch für die Details wie die Propenkonzentration in Teil A.\n\n**Wie es weitergeht:** Als Nächstes steht die Prüfung „Konzentrationsvariation praktisch durchführen und auswerten“ an. Sie verlangt eine eigene, überprüfbare Durchführung eines Fachraumversuchs nach Sicherheitsplan. Der Versuch läuft mit Fe³⁺ und SCN⁻ und Photometer, und du wertest dazu eine Messreihe aus.\n\nIst das für dich in Ordnung, oder möchtest du vorher noch bleiben und Fragen zur Propen-Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "40d06678-65e5-5885-9208-68b916639a1e"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "40d06678-65e5-5885-9208-68b916639a1e",
+      "expectedStateVersion": 17,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "40d06678-65e5-5885-9208-68b916639a1e",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3259bf7f-4af4-58ae-8190-9aec07ec476f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3259bf7f-4af4-58ae-8190-9aec07ec476f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 35.6
+   }
+  }
+ ]
+}

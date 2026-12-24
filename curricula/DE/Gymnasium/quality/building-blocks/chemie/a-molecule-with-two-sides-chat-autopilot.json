@@ -1,0 +1,765 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ff8bbec9-00f0-561b-b915-5eaa92bf139a",
+ "label": "a-molecule-with-two-sides",
+ "title": "Ein Molekül mit zwei Seiten",
+ "taskId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+ "contentSha256": "sha256:6c295a4fc12c394f22f18a1a1f4503605555c89e7e6c748d5aba03e30e61352b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "the-greenhouse-effect-and-climate-action",
+   "carbon-goes-round",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "comparing-fuels-fairly",
+   "fuel-from-the-field"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 286,
+  "conversations": 33,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/autopilot/walk-autopilot-transcript-286.json",
+   "finalSha256": "sha256:f1a2c14b2e248e160387da1be88b2607f7523b7181c457b794bf701558a8c8da",
+   "sha256": "sha256:8afec654ee5dbca3a1f693972f90c9c8b5554a687b851fdee6bb6cb65f68ee7e",
+   "bytes": 1061853,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 79,
+   "firstGoalId": "e1214210-406e-5075-b83c-086b3972ed66",
+   "chosenBy": "backend",
+   "startedInTurn": 78
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e1214210-406e-5075-b83c-086b3972ed66",
+     "completed": true,
+     "turn": 80,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+     "completed": true,
+     "turn": 84,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 81,
+   "conversation": 17,
+   "stoppedAtGoalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 82,
+   "newLearningSession": true,
+   "resumedAtGoalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5d53e6630b6d52db7fcb792148fa31aa731d904bd1608fd3cfb0d9abd8b9f800",
+    "rubricRevision": "sha256:d5d50b1a3d87655945603848b6fe0de48f79ba367741a44635ed53a683856902",
+    "fingerprint": "sha256:17c478ec915ddde26b4245a4b6a371167e039cd4ba137b7bf5a2f57b939010ad",
+    "passedAt": "2026-12-24T14:46:28.237214Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 85,
+   "taskCoverage": 1,
+   "handedInTurn": 86,
+   "evaluatedInTurn": 86,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 86,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 86,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5d53e6630b6d52db7fcb792148fa31aa731d904bd1608fd3cfb0d9abd8b9f800",
+    "rubricRevision": "sha256:d5d50b1a3d87655945603848b6fe0de48f79ba367741a44635ed53a683856902",
+    "fingerprint": "sha256:17c478ec915ddde26b4245a4b6a371167e039cd4ba137b7bf5a2f57b939010ad",
+    "passedAt": "2026-12-24T14:46:28.237214Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+   "toTitle": "Oxidierbarkeit von Alkanolen vergleichen",
+   "to": {
+    "block": "oxidising-alcohols",
+    "unitId": "5e37f908-5ad3-5e0a-bdf3-fc9ffe9150d9"
+   },
+   "turn": 86,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 78,
+   "goalId": "e1214210-406e-5075-b83c-086b3972ed66",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 80,
+   "goalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 84,
+   "goalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 86,
+   "goalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:43:59.413Z",
+   "endedAt": "2026-12-24T14:44:47.606Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:44:48.403Z",
+   "endedAt": "2026-12-24T14:46:38.682Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e1214210-406e-5075-b83c-086b3972ed66": "Ethanol-Eigenschaften aus der Hydroxygruppe ableiten",
+  "91cd4728-b811-562a-970b-18b81dfb4bdf": "Polare Eigenschaften erklären",
+  "b46ebd4b-8829-504d-b46f-4c8fc091da9e": "Wasser im Tank",
+  "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2": "Oxidierbarkeit von Alkanolen vergleichen",
+  "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede": "Nur ein Name auf der Flasche"
+ },
+ "cost": {
+  "coachUsd": 1.3619,
+  "learnerUsd": 0.162,
+  "totalUsd": 1.5239
+ },
+ "startedAt": "2026-12-24T14:43:59.413Z",
+ "finishedAt": "2026-12-24T14:46:38.682Z",
+ "transcript": [
+  {
+   "index": 78,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was kann drin sein?**\n\n**Vorgehen:** Erst stelle ich alle Gerüste mit 5 C auf, dann an jedem die verschiedenen Plätze für das OH.\n\n**Gerüst 1: gerade Fünferkette.** C1 = C5 und C2 = C4 sind gleichwertig, C3 ist einzeln. Das ergibt 3 Alkanole:\n1. HO–CH₂–CH₂–CH₂–CH₂–CH₃: **Pentan-1-ol**\n2. CH₃–CH(OH)–CH₂–CH₂–CH₃: **Pentan-2-ol**\n3. CH₃–CH₂–CH(OH)–CH₂–CH₃: **Pentan-3-ol**\n\n**Gerüst 2: Viererkette mit einem Methylzweig.** Die beiden CH₃ am verzweigten C sind gleichwertig. Das ergibt 4 Plätze:\n\n4. HO–CH₂–CH(CH₃)–CH₂–CH₃: **2-Methylbutan-1-ol**\n5. CH₃–C(CH₃)(OH)–CH₂–CH₃: **2-Methylbutan-2-ol**\n6. CH₃–CH(CH₃)–CH(OH)–CH₃: **3-Methylbutan-2-ol**\n7. CH₃–CH(CH₃)–CH₂–CH₂–OH: **3-Methylbutan-1-ol**\n\n**Gerüst 3: Dreierkette mit zwei Methylzweigen am mittleren C.** Alle vier CH₃ sind gleichwertig, und das mittlere C hat keinen Platz mehr frei. Das ergibt 1 Alkanol:\n\n8. HO–CH₂–C(CH₃)₂–CH₃: **2,2-Dimethylpropan-1-ol**\n\n**Vollständigkeit:** Die längste Kette kann 5, 4 oder 3 C haben. Bei 4 bleibt ein C als Zweig, das nur an ein inneres C kann. Bei 3 bleiben zwei C, beide als CH₃ am mittleren C (eine Ethylgruppe dort würde wieder eine Viererkette ergeben). Insgesamt sind es 3 + 4 + 1 = **8 Alkanole**. Keines ist doppelt, weil alle acht Namen verschieden sind.\n\n**Skelettformeln**\n- Pentan-1-ol: Zickzacklinie mit 5 Punkten, OH am ersten Punkt.\n- 2-Methylbutan-2-ol: Zickzacklinie mit 4 Punkten, am zweiten Punkt hängen ein OH und ein Strich (CH₃).\n\n**Zählrichtung bei 3-Methylbutan-2-ol:** Die längste Kette hat 4 C. Ich zähle von dem Ende, das näher am OH liegt, damit das OH die kleinste Nummer bekommt. So hat es die 2 (andersherum wäre es die 3), und der Methylzweig hat dann die 3.\n\n**Das seltenere Alkanol**\n- Hinweis 1 (2 H am C mit OH, also CH₂–OH): Es bleiben Pentan-1-ol, 2-Methylbutan-1-ol, 3-Methylbutan-1-ol und 2,2-Dimethylpropan-1-ol.\n- Hinweis 2 (H-Atome am Nachbar-C): Pentan-1-ol hat dort 2, 2-Methylbutan-1-ol hat 1, 3-Methylbutan-1-ol hat 2, 2,2-Dimethylpropan-1-ol hat 0.\n\nEs ist also **2-Methylbutan-1-ol**.\n\n**B · Noch eines gefunden?**\n\n- **Erster Name, „2-Methylbutan-3-ol“:** Die Formel stimmt, der Name ist falsch. Es wurde vom falschen Ende gezählt. Das OH hat Vorrang und muss die kleinste Nummer bekommen, richtig ist **3-Methylbutan-2-ol**.\n- **Zweiter Name, „3-Methylbutan-2-ol“:** Er ist richtig.\n- **Janas Schluss:** Er ist falsch. CH₃–CH(CH₃)–CH(OH)–CH₃ und CH₃–CH(OH)–CH(CH₃)–CH₃ sind dasselbe Molekül, nur von der anderen Seite aufgeschrieben. Es ist kein weiteres Isomer.\n\n**Sicher erkennen:** Ich benenne beide Formeln streng nach den Regeln (längste Kette, OH möglichst kleine Nummer, dann die Zweige). Kommt derselbe Name heraus, ist es dasselbe Molekül. Man kann auch prüfen, ob jedes C mit den gleichen Nachbarn verbunden ist: In beiden Formeln ist die Kette CH₃ – C(OH) – C(CH₃) – CH₃.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nDie Prüfung „Nur ein Name auf der Flasche“ ist bestanden und gespeichert.\n\n**Bewertung im Einzelnen**\n\n**A1 · Alle Alkanole finden (3/3)**\nDu hast alle acht Alkanole über die drei Gerüste gefunden und jede Halbstrukturformel richtig angegeben. Die gleichwertigen Plätze hast du begründet: 1 = 5 und 2 = 4 an der Fünferkette, die beiden CH₃ an der Verzweigung, die vier CH₃ am Neopentyl-Gerüst. Dazu kommt die Begründung, warum es nur drei Gerüste gibt. Eine Ethylgruppe am mittleren C ergäbe wieder eine Viererkette. Das ist sogar etwas gründlicher als die Musterlösung.\n\n**A2 · Benennen, Skelettformeln, Zählrichtung (3/3)**\nAlle acht Namen stimmen. Deine Skelettformeln für Pentan-1-ol (Fünferkette) und 2-Methylbutan-2-ol (Viererkette mit Zweig) zeigen zwei verschiedene Gerüste und sind eindeutig beschrieben. Die Musterlösung nimmt andere Beispiele, nämlich 3-Methylbutan-1-ol und 2,2-Dimethylpropan-1-ol. Deine Wahl ist gleichwertig. Die Zählrichtung hast du an 3-Methylbutan-2-ol mit dem Vorrang der OH-Gruppe richtig erklärt.\n\n**A3 · Das seltenere Alkanol (3/3)**\nNach dem ersten Hinweis hast du alle vier Kandidaten mit CH₂–OH genannt. Für den zweiten Hinweis hast du die H-Atome am Nachbar-C für jeden Kandidaten gezählt: 2, 1, 2 und 0. Damit ist der Schluss auf **2-Methylbutan-1-ol** sauber hergeleitet.\n\n**B · Janas Liste (3/3)**\nDu hast alles richtig beurteilt:\n- Der Listenname ist falsch und muss 3-Methylbutan-2-ol heißen.\n- Der neue Name ist richtig.\n- Beide Formeln zeigen dasselbe Molekül, also hat Jana kein neues Isomer gefunden.\n\nAls sicheres Kriterium hast du zwei Wege genannt: regelgerecht benennen und die Verknüpfung prüfen. Die Musterlösung betont vor allem die Verknüpfung, denn zwei Namen beweisen nur dann zwei Stoffe, wenn beide regelgerecht gebildet sind. Genau das ist Janas Denkfehler, und du hast ihn erkannt.\n\n**Gesamt: 12/12.** Zum Bestehen waren 10 Punkte nötig.\n\n---\n\nAls Nächstes käme das Thema **„Ethanol-Eigenschaften aus der Hydroxygruppe ableiten“**. Wollen wir weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1214210-406e-5075-b83c-086b3972ed66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1214210-406e-5075-b83c-086b3972ed66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.1,
+    "learner": 13
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ethanol-Eigenschaften aus der Hydroxygruppe ableiten\n\nDie Leitfrage dazu: Wasser und Benzin trennen sich immer wieder, Ethanol mischt sich aber mit beiden. Wie passt ein Stoff zu zwei so verschiedenen Flüssigkeiten?\n\n**Kurz das Wichtigste:**\nDas Ethanolmolekül CH₃–CH₂–OH hat **zwei Seiten**:\n- **Kohlenwasserstoffrest (CH₃–CH₂–):** fast unpolar. Zwischen solchen Teilen wirken Van-der-Waals-Kräfte. Deshalb passt dieser Teil zu Benzin.\n- **Hydroxygruppe (–OH):** polar, O ist δ−, H ist δ+. Das H an O kann eine **Wasserstoffbrücke** zum O-Atom eines Nachbarmoleküls bilden. Deshalb passt dieser Teil zu Wasser.\n\nGut sieht man das an der Siedetemperatur: Dimethylether (CH₃–O–CH₃, 46 u) siedet bei −25 °C, Ethanol (46 u) bei 78 °C. Dabei sind es dieselben Atome. Nur bei Ethanol sitzt aber ein H direkt an O, deshalb gibt es Wasserstoffbrücken.\nWichtig: Beim Sieden bricht die O–H-Bindung **nicht**. Es werden nur die Kräfte *zwischen* den Molekülen überwunden.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon gelöst hast. Sonst geht's direkt los:\n\n---\n\n**Übung: Harz an den Fingern**\n\nNach dem Klettern klebt Baumharz an deinen Fingern. Harz besteht aus großen Molekülen, die fast nur Kohlenstoff und Wasserstoff enthalten.\n\n1. Mit Wasser bekommst du es nicht ab. Mit einem Desinfektionsmittel aus Ethanol geht es. Erkläre beides mit den Kräften zwischen den Molekülen.\n2. Den Rest Ethanol spülst du danach leicht mit Wasser ab. Warum geht das so gut?\n3. Ein Wassermolekül hat nur die Masse 18 u, ein Ethanolmolekül 46 u. Trotzdem siedet Wasser erst bei 100 °C und Ethanol schon bei 78 °C. Wie passt das zusammen?\n\nAntworte in deinen eigenen Worten. Bei Fragen helfe ich dir gern weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1214210-406e-5075-b83c-086b3972ed66",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "91cd4728-b811-562a-970b-18b81dfb4bdf"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e1214210-406e-5075-b83c-086b3972ed66",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1214210-406e-5075-b83c-086b3972ed66",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.9
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Harz besteht fast nur aus C und H, ist also unpolar, und zwischen den Harzmolekülen wirken Van-der-Waals-Kräfte. Wasser hält über Wasserstoffbrücken stark zusammen und kann mit dem Harz nur schwache Wechselwirkungen bilden. Deshalb löst sich das Harz darin nicht. Ethanol hat den unpolaren CH₃–CH₂-Rest, der über Van-der-Waals-Kräfte mit dem Harz wechselwirkt, und so kann es sich lösen.\n\n2. Die OH-Gruppe vom Ethanol kann Wasserstoffbrücken zu den Wassermolekülen bilden. Darum mischt sich Ethanol gut mit Wasser und lässt sich abspülen, mitsamt dem gelösten Harz.\n\n3. Die Masse ist hier nicht allein entscheidend. Ein Wassermolekül hat zwei H-Atome an O und zwei freie Elektronenpaare, es kann also im Schnitt bis zu vier Wasserstoffbrücken bilden. Ethanol hat nur ein H an O und bildet im Flüssigen im Schnitt eher zwei. Ethanol hat zwar durch die größere Masse bzw. Oberfläche stärkere Van-der-Waals-Kräfte, aber das gleicht die fehlenden Wasserstoffbrücken nicht aus. Deshalb braucht man bei Wasser mehr Energie, um die Moleküle voneinander zu trennen, und es siedet höher. Die O–H-Bindungen selbst bleiben dabei ganz.",
+   "coach": [
+    "Sehr stark, alle drei Teile sind fachlich sauber begründet:\n\n- **Teil 1:** Du hast Harz richtig als unpolar eingeordnet. Und du hast gut erklärt, warum Wasser es nicht löst: Die Wassermoleküle müssten ihre starken Wasserstoffbrücken aufgeben und bekämen vom Harz nur schwache Wechselwirkungen zurück. Dass Ethanol das Harz über seinen CH₃–CH₂-Rest und Van-der-Waals-Kräfte löst, stimmt genau.\n- **Teil 2:** Richtig: Die OH-Gruppe bildet Wasserstoffbrücken mit Wasser, deshalb spült das Wasser das Ethanol mitsamt dem gelösten Harz weg.\n- **Teil 3:** Hier hast du mehrere Schritte selbst verknüpft. Die Masse allein entscheidet nicht. Wasser hat zwei H an O und zwei freie Elektronenpaare, Ethanol nur ein H an O. Du hast die Van-der-Waals-Kräfte gegen die Wasserstoffbrücken abgewogen und von dir aus ergänzt, dass die O–H-Bindungen beim Sieden ganz bleiben. Das ist genau der typische Fehler, den du damit vermeidest.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** („Ethanol-Eigenschaften aus der Hydroxygruppe ableiten“), und es ist gespeichert. 🎉\n\nAls Nächstes würde das Thema **„Polare Eigenschaften erklären“** folgen. Wollen wir damit weitermachen, oder hast du zuerst noch Fragen zu Ethanol?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e1214210-406e-5075-b83c-086b3972ed66",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e1214210-406e-5075-b83c-086b3972ed66",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Arbeit heute! Dein Lernziel zu Ethanol ist gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder „Lernen starten“. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Polare Eigenschaften erklären\n\nEin kleines Rätsel zum Einstieg: Nagellackentferner enthält oft **Propanon**, CH₃–CO–CH₃. Ein Tropfen davon verdunstet viel schneller als ein Tropfen Wasser. Trotzdem mischt sich Propanon mit Wasser **in jedem Verhältnis**.\n\nSind die Kräfte zwischen Propanonmolekülen also schwach oder stark?\n\nEigentlich stecken darin zwei Fragen:\n- **Verdunsten/Sieden:** Wie stark ziehen sich *gleiche* Moleküle an (Propanon–Propanon)?\n- **Lösen:** Welche Kräfte entstehen zwischen *verschiedenen* Molekülen (Propanon–Wasser)?\n\nHast du schon eine Idee, wie beides zusammenpasst? Du darfst auch einfach raten. Oder soll ich es dir zuerst an einem Beispiel erklären (Propanon im Vergleich mit Butan, beide 58 u)?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde raten: Zwischen Propanonmolekülen sind die Kräfte eher schwach (keine H-Brücken, weil kein H am O hängt), deshalb verdunstet es schnell, aber mit Wasser kann das O der C=O-Gruppe Wasserstoffbrücken bilden, deshalb mischt es sich so gut. Kannst du mir das am Vergleich mit Butan erklären?",
+   "coach": [
+    "Sehr gut geraten, die Grundidee stimmt genau! Ein Baustein fehlt noch, und dafür ist der Vergleich mit Butan ideal.\n\n**Sieden: Propanon gegen Butan**\nBeide Moleküle haben die Masse 58 u, die Van-der-Waals-Kräfte sind also ähnlich groß. Trotzdem:\n- Butan, CH₃–CH₂–CH₂–CH₃: Siedetemperatur **−0,5 °C**\n- Propanon, CH₃–CO–CH₃: Siedetemperatur **56 °C**\n\nWoher kommen die mehr als 50 Grad Unterschied? Im Propanon ist das mittlere C-Atom doppelt an O gebunden. Das O zieht die Elektronen zu sich und wird leicht negativ (δ⁻), das C wird leicht positiv (δ⁺). Das Molekül ist also ein **Dipol**. Die δ⁺-Stelle des einen Moleküls zieht die δ⁻-Stelle des nächsten an. Diese **Dipol-Dipol-Wechselwirkung** kommt zu den Van-der-Waals-Kräften dazu. Butan hat keine solche polare Stelle.\n\nDeine Aussage „eher schwach“ stimmt also im Vergleich mit **Wasser**: Wasserstoffbrücken gibt es zwischen Propanonmolekülen nicht, genau aus deinem Grund (alle H sitzen an C und sind dafür nicht positiv genug). Im Vergleich mit Butan sind die Kräfte aber deutlich **stärker**, wegen des Dipols.\n\n**Lösen: Propanon gegen Butan in Wasser**\n- Propanon: Wasser bringt das H am O mit, Propanon das freie Elektronenpaar am O. So entsteht eine Wasserstoffbrücke *zwischen* den verschiedenen Molekülen, und Propanon findet Platz zwischen den Wassermolekülen. Genau wie du gesagt hast.\n- Butan: keine polare Stelle, keine Wasserstoffbrücke zu Wasser. Davon löst sich fast nichts.\n\n**Merkregel:** Frag zuerst, *zwischen welchen Molekülen* die Kraft wirken soll. Such dann an jedem Molekül drei Dinge:\n1. einen unpolaren Teil,\n2. einen Dipol,\n3. ein H-Atom an O, N oder F.\n\n---\n\n**Jetzt du: „Gleiche Atome, zwei Gerüche“**\n\nZwei Stoffe haben dieselbe Summenformel C₄H₈O₂ und dieselbe Masse, 88 u. Der erste ist ein Ester, der zweite eine Säure. In CO ist das Sauerstoffatom jeweils doppelt an das Kohlenstoffatom gebunden.\n\n| Stoff | Molekül | Siedetemperatur | In 1 L Wasser lösen sich |\n| --- | --- | --- | --- |\n| Essigsäureethylester, riecht nach Klebstoff | CH₃–CO–O–CH₂–CH₃ | 77 °C | rund 85 g |\n| Butansäure, riecht nach ranziger Butter | CH₃–CH₂–CH₂–CO–OH | 164 °C | beliebig viel |\n\n1. Welche Kräfte wirken zwischen den Molekülen des Esters, welche zwischen denen der Säure? Erkläre damit die beiden Siedetemperaturen.\n2. Vom Ester lösen sich immerhin rund 85 g in einem Liter Wasser. Welche Kraft macht das möglich, und warum ist es trotzdem nicht beliebig viel?\n3. Ein dritter Stoff hat fast dieselbe Masse, 86 u. Er siedet bei 69 °C. Schüttelt man 10 mL davon mit 10 mL Wasser und wartet, stehen wieder zwei Schichten zu je 10 mL übereinander. Was kannst du über den Bau seiner Moleküle sagen?\n\nNimm dir Zeit. Wenn du vorher noch etwas fragen willst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kräfte und Siedetemperaturen**\n- **Ester:** Zwischen den Molekülen wirken Van-der-Waals-Kräfte und Dipol-Dipol-Kräfte (durch die C=O-Gruppe und das zweite O). Wasserstoffbrücken gibt es untereinander nicht, weil alle H an C hängen.\n- **Säure:** Auch hier wirken Van-der-Waals- und Dipol-Dipol-Kräfte, dazu kommen **Wasserstoffbrücken**, weil ein H direkt am O sitzt. Es geht an das doppelt gebundene O des Nachbarmoleküls. Ich glaube, zwei Säuremoleküle können sich so sogar doppelt aneinanderhängen.\n- **Folge:** Beide sind 88 u schwer, die Van-der-Waals-Kräfte sind also ungefähr ähnlich. Die Säure braucht wegen der H-Brücken mehr Energie, um die Moleküle zu trennen, deshalb 164 °C statt 77 °C.\n\n**2. Löslichkeit des Esters**\nDie O-Atome im Ester haben freie Elektronenpaare und sind δ⁻. Die H-Atome vom Wasser (δ⁺) können dorthin **Wasserstoffbrücken** bilden. Nicht beliebig viel löst sich, weil CH₃ und CH₂–CH₃ unpolar sind. Sie können keine H-Brücken bilden und stören die H-Brücken der Wassermoleküle untereinander.\n\n**3. Dritter Stoff (86 u, 69 °C)**\nDie Schichten bleiben bei 10 mL und 10 mL, also löst sich praktisch nichts. Er kann deshalb keine polare Gruppe haben, die mit Wasser H-Brücken bildet. Auch die niedrige Siedetemperatur passt: Zwischen seinen Molekülen wirken (fast) nur Van-der-Waals-Kräfte. Ich vermute, er ist ein reiner Kohlenwasserstoff, z. B. Hexan C₆H₁₄ (6 · 12 + 14 · 1 = 86 u ✓).\n\nKurz geprüft: Er siedet sogar etwas niedriger als der Ester (69 °C < 77 °C) bei fast gleicher Masse. Das passt, weil ihm der Dipol fehlt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe, alle drei Teile sind fachlich sauber:\n\n- **Teil 1:** Du hast richtig erkannt, dass nur die Säure Wasserstoffbrücken untereinander bilden kann, weil nur dort ein H direkt an O sitzt. Beide haben Dipole und ähnliche Van-der-Waals-Kräfte, also bleiben die H-Brücken als Unterschied: 164 °C gegen 77 °C. Mit den doppelt verbundenen Säuremolekülen liegst du auch richtig. Carbonsäuren bilden solche **Dimere**, deshalb ist ihre Siedetemperatur besonders hoch.\n- **Teil 2:** Die Wasserstoffbrücken gehen vom H des Wassers zu den O-Atomen des Esters, und die unpolaren Reste begrenzen die Löslichkeit. Genau das ist der Punkt: Der Ester bekommt *zu* Wasser H-Brücken, aber nicht *untereinander*. Diese Unterscheidung ist der Kern des Themas.\n- **Teil 3:** Du hast aus Schüttelprobe und Siedetemperatur auf einen unpolaren Stoff ohne Dipol und ohne OH geschlossen. Mit Hexan hast du sogar ein passendes Beispiel gefunden, samt Massenprobe. Den Vergleich mit dem Ester (69 °C gegen 77 °C, weil der Dipol fehlt) hast du selbst gezogen, das ist echter Transfer.\n\nNach meiner Einschätzung beherrschst du damit **dieses Lernziel „Polare Eigenschaften erklären“**, und es ist gespeichert. 🎉\n\nAls Nächstes steht die Prüfung **„Wasser im Tank“** an (maximal 12 Punkte). Sie funktioniert wie ein schriftlicher Test: Du bekommst alle Aufgaben auf einmal, bearbeitest sie allein und gibst einmal ab.\n\nSollen wir mit der Prüfung weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91cd4728-b811-562a-970b-18b81dfb4bdf",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 8
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wasser im Tank\n\nDas ist eine Prüfung: Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher prüfe oder bespreche ich nichts. Es gibt maximal **12 Punkte**.\n\n---\n\nViele Benzinsorten enthalten Ethanol. Das Gemisch ist klar. Gerät aber zu viel Wasser in den Tank, setzt sich unten eine zweite Schicht ab. Sie besteht aus dem Wasser und dem größten Teil des Ethanols. Das Benzin schwimmt darüber.\n\n**A · Umzug im Tank.** Erkläre mit den Kräften zwischen den Molekülen, warum das Ethanol das Benzin verlässt, obwohl es vorher vollständig darin gelöst war. Geh dabei auf beide Seiten des Moleküls ein.\n\nCyclohexan kommt im Benzin vor, Butanon wird als Kraftstoff erforscht. Beide sieden fast bei derselben Temperatur wie Ethanol:\n\n| Stoff | Molekül | Masse | Siedetemperatur |\n| --- | --- | --- | --- |\n| Cyclohexan | Ring aus sechs CH₂-Gruppen | 84 u | 81 °C |\n| Butanon | CH₃–CH₂–CO–CH₃ | 72 u | 80 °C |\n| Ethanol | CH₃–CH₂–OH | 46 u | 78 °C |\n\nIn CO ist das Sauerstoffatom doppelt an das Kohlenstoffatom gebunden. Welche Kräfte wirken jeweils zwischen gleichen Molekülen, und von welcher Stelle im Molekül gehen sie aus? Erkläre damit, warum die drei Stoffe fast gleich sieden, obwohl ihre Moleküle verschieden schwer sind.\n\nStatt Ethanol mischt man dem Benzin auch ETBE bei, CH₃–CH₂–O–C(CH₃)₃. Am Kohlenstoffatom rechts vom Sauerstoffatom hängen drei CH₃-Gruppen. Für eine Schüttelprobe gibt man in zwei Messzylinder je 100 mL Benzin und 20 mL Wasser, schüttelt und wartet. Jedes der beiden Benzine kann Ethanol, ETBE oder gar keinen Zusatz enthalten. Danach misst die untere Schicht in Zylinder P 28 mL und in Zylinder Q 20 mL (Beispieldaten). Welche der drei Möglichkeiten passen zu P, welche zu Q? Begründe mit dem Bau der Moleküle. Bei einem der beiden Benzine kannst du abschätzen, wie viel Prozent davon Zusatz waren. Rechne es aus und nenne die Annahme, die in deiner Rechnung steckt.\n\n**B · Höher gesiedet, besser gelöst?** Auch Butan-1-ol, CH₃–CH₂–CH₂–CH₂–OH, wird als Zusatz für Benzin erprobt. Es siedet bei 118 °C. Emil überlegt: „Butan-1-ol siedet höher als Ethanol. Seine Wasserstoffbrücken sind also stärker. Dann löst es sich auch besser in Wasser.“ Tatsächlich lösen sich in einem Liter Wasser nur rund 80 g Butan-1-ol. Was stimmt an der Überlegung, und an welchen Stellen geht sie schief? Was erwartest du für die untere Schicht, wenn das Benzin in der Schüttelprobe Butan-1-ol enthält?\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Umzug im Tank**\n\nEthanol hat zwei Seiten: den unpolaren Rest CH₃–CH₂ und die polare OH-Gruppe.\n- **Im Benzin:** Der unpolare Rest passt zu den Kohlenwasserstoffen, zwischen beiden wirken Van-der-Waals-Kräfte. Die OH-Gruppe findet dort keinen Partner für Wasserstoffbrücken.\n- **Mit Wasser:** Die OH-Gruppe kann mit Wasser viele Wasserstoffbrücken bilden (O–H des einen zum freien Elektronenpaar am O des anderen). Der Rest ist so kurz, dass er kaum stört.\n\nKommt genug Wasser dazu, sind die H-Brücken zum Wasser viel stärker als die Van-der-Waals-Kräfte zum Benzin. Deshalb wandert der größte Teil des Ethanols ins Wasser. Das Benzin ist unpolar, mischt sich nicht mit Wasser und schwimmt wegen der geringeren Dichte oben.\n\n**Siedetemperaturen**\n- **Cyclohexan (84 u):** nur Van-der-Waals-Kräfte, sie gehen vom ganzen Molekül (dem CH₂-Ring) aus.\n- **Butanon (72 u):** Van-der-Waals-Kräfte und dazu Dipol-Dipol-Kräfte von der C=O-Gruppe (O δ⁻, C δ⁺). Keine H-Brücken, weil kein H am O sitzt.\n- **Ethanol (46 u):** Van-der-Waals-Kräfte (vor allem am CH₃–CH₂), Dipol und Wasserstoffbrücken von der OH-Gruppe.\n\nJe leichter das Molekül, desto schwächer sind die Van-der-Waals-Kräfte, aber desto stärker ist hier die zusätzliche Kraft (keine, Dipol, H-Brücke). Das gleicht sich ungefähr aus, deshalb braucht man bei allen dreien ähnlich viel Energie zum Verdampfen: 81, 80 und 78 °C.\n\n**Schüttelprobe**\n- **P (28 mL):** Das Benzin enthält **Ethanol**. Die untere Schicht ist um 8 mL gewachsen, weil das Ethanol durch die H-Brücken ins Wasser geht.\n- **Q (20 mL):** **ETBE oder kein Zusatz**, das kann man so nicht unterscheiden. ETBE hat zwar ein O, das H-Brücken von Wasser annehmen kann, aber kein H am O und große unpolare Teile (Ethylgruppe und drei CH₃-Gruppen). Es bleibt deshalb fast ganz im Benzin.\n\nAnteil bei P: 28 mL − 20 mL = 8 mL, und 8 mL / 100 mL = **8 %** (Volumenprozent).\nAnnahme: Das ganze Ethanol geht ins Wasser, sonst geht nichts in die andere Schicht, und die Volumina addieren sich einfach. Da vielleicht etwas Ethanol oben bleibt, könnten es auch etwas mehr als 8 % sein.\n\n**B · Butan-1-ol**\n\n**Richtig:** Butan-1-ol bildet wegen der OH-Gruppe Wasserstoffbrücken, und es siedet höher als Ethanol.\n\n**Erster Fehler:** Aus dem höheren Siedepunkt folgt nicht, dass die H-Brücken stärker sind. Beide haben eine OH-Gruppe. Der Unterschied kommt vor allem von der längeren Kette, also von stärkeren Van-der-Waals-Kräften.\n\n**Zweiter Fehler:** Der Siedepunkt sagt etwas über die Kräfte zwischen gleichen Molekülen. Beim Lösen geht es darum, wie gut die Moleküle mit Wasser wechselwirken. Die lange unpolare Kette kann keine H-Brücken bilden und stört die H-Brücken im Wasser. Deshalb lösen sich nur rund 80 g pro Liter.\n\n**Schüttelprobe:** Die untere Schicht wächst nur wenig. Grob geschätzt: 80 g/L sind in 20 mL Wasser etwa 1,6 g, also rund 2 mL (bei einer angenommenen Dichte von 0,8 g/mL). Weil das Butan-1-ol auch gern im Benzin bleibt, erwarte ich eher weniger, also etwa 20 bis 22 mL.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nDie Prüfung **„Wasser im Tank“** ist damit gemeistert und gespeichert.\n\n**A1 · Umzug im Tank (3/3)**\nDu hast beide Seiten des Moleküls genutzt. Über den kurzen unpolaren Rest erklärst du, warum das Gemisch vorher klar war (Van-der-Waals-Kräfte zum Benzin). Über die OH-Gruppe erklärst du, warum Ethanol ins Wasser wechselt (viele Partner für Wasserstoffbrücken). Ein Gedanke aus der Musterlösung als Ergänzung: Im Benzin findet die OH-Gruppe nur bei den wenigen anderen Ethanolmolekülen einen H-Brücken-Partner. Durch das Wasser kommen plötzlich sehr viele dazu.\n\n**A2 · Siedetemperaturen (3/3)**\nDie Zuordnung ist richtig: Cyclohexan hat nur Van-der-Waals-Kräfte, Butanon zusätzlich Dipol-Dipol-Kräfte von der C=O-Gruppe, Ethanol zusätzlich H-Brücken von der OH-Gruppe. Deinen Ausgleichsgedanken („leichter, dafür stärkere Zusatzkraft“) formuliert die Musterlösung genauso.\n\n**A3 · Schüttelprobe (3/3)**\nP enthält Ethanol. Bei Q lässt du ETBE und „kein Zusatz“ beide offen und begründest das sauber: ETBE hat zwar ein O mit freien Elektronenpaaren, aber kein H am O und einen großen unpolaren Teil. Die 8 % sind richtig gerechnet, und du nennst die Annahmen (Ethanol geht vollständig über, Volumina addieren sich) samt Richtung der Abweichung. Das ist vorbildlich.\n\n**B · Emils Überlegung (3/3)**\nDu benennst, was stimmt (H-Brücken, höhere Siedetemperatur), und zeigst beide Fehler: Die höhere Siedetemperatur kommt von der längeren Kette, nicht von stärkeren H-Brücken. Und beim Lösen zählen die Kräfte zum Wasser, nicht die zwischen gleichen Molekülen. Deine Abschätzung (höchstens 1,6 g, also rund 2 mL) geht sogar über die Musterlösung hinaus, die nur sagt, dass die Schicht „nur wenig“ wächst.\n\n---\n\nAls Nächstes käme das Lernziel **„Oxidierbarkeit von Alkanolen vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.7,
+    "learner": 14.8
+   }
+  }
+ ]
+}

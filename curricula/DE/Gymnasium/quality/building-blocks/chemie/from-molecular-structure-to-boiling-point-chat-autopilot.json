@@ -1,0 +1,743 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f145aa21-4806-5b1d-a018-8fea0060733d",
+ "label": "from-molecular-structure-to-boiling-point",
+ "title": "Vom Molekülbau zur Siedetemperatur",
+ "taskId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+ "contentSha256": "sha256:02d35cbdafeb04c5d29b1f4786a7f6c44fe4dca906691f3a2d8fe912ada3e096",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "the-greenhouse-effect-and-climate-action",
+   "carbon-goes-round",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "comparing-fuels-fairly",
+   "fuel-from-the-field"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 286,
+  "conversations": 33,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/autopilot/walk-autopilot-transcript-286.json",
+   "finalSha256": "sha256:f1a2c14b2e248e160387da1be88b2607f7523b7181c457b794bf701558a8c8da",
+   "sha256": "sha256:8afec654ee5dbca3a1f693972f90c9c8b5554a687b851fdee6bb6cb65f68ee7e",
+   "bytes": 1061853,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 20,
+   "firstGoalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+   "chosenBy": "backend",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+     "completed": true,
+     "turn": 21,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+     "completed": true,
+     "turn": 24,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 22,
+   "conversation": 5,
+   "stoppedAtGoalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 23,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ac6133750d60fd3d17bc06f1fbe570cd279e992c9a126851e1fe01192a1a8678",
+    "rubricRevision": "sha256:8f1f33aaaee99eea5ca5af37367b19a679782460ad94740c5dc1d2abd22801ef",
+    "fingerprint": "sha256:426207db37c0bd26d6d4a5121010248e5806ff2be1e47769c346a201ae5a5788",
+    "passedAt": "2026-12-24T14:20:32.314787Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 25,
+   "taskCoverage": 1,
+   "handedInTurn": 26,
+   "evaluatedInTurn": 26,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 26,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 26,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ac6133750d60fd3d17bc06f1fbe570cd279e992c9a126851e1fe01192a1a8678",
+    "rubricRevision": "sha256:8f1f33aaaee99eea5ca5af37367b19a679782460ad94740c5dc1d2abd22801ef",
+    "fingerprint": "sha256:426207db37c0bd26d6d4a5121010248e5806ff2be1e47769c346a201ae5a5788",
+    "passedAt": "2026-12-24T14:20:32.314787Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+   "toTitle": "Stoffklasseneigenschaften bindungsbezogen vergleichen",
+   "to": {
+    "block": "sorting-substances-by-their-particles",
+    "unitId": "c639c31e-730e-596b-9ce2-818f036a9e02"
+   },
+   "turn": 26,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:18:18.779Z",
+   "endedAt": "2026-12-24T14:19:07.314Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:19:07.995Z",
+   "endedAt": "2026-12-24T14:20:45.017Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3d3231f9-039d-5ce5-9e8e-af219c7fee08": "Eigenschaften über Wechselwirkungen erklären",
+  "5a30273a-98d5-5163-bb16-c250b7ed4e7f": "Struktur-Eigenschafts-Zusammenhänge ableiten",
+  "1fff432d-2f63-539b-888c-8fd682cc51fb": "Zwei klare Flüssigkeiten",
+  "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6": "Stoffklasseneigenschaften bindungsbezogen vergleichen",
+  "062159a5-fba9-5054-a98f-727640d889d9": "Im Kraftstofflabor",
+  "02dc29ae-4046-556a-b048-d64a0feb8f16": "Stoffe nach Struktur und Eigenschaften ordnen"
+ },
+ "cost": {
+  "coachUsd": 1.3534,
+  "learnerUsd": 0.1392,
+  "totalUsd": 1.4926
+ },
+ "startedAt": "2026-12-24T14:18:18.779Z",
+ "finishedAt": "2026-12-24T14:20:45.017Z",
+ "transcript": [
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Drei Proben**\n\n**Probe 1:** Fünf Striche ergeben 6 C-Atome in der Kette, also Hexan, mit zwei Methylgruppen. Sie sitzen am 2. und 4. C von links. (Zählt man als „Ecken“ nur die Knicke ohne die Enden, sind es C3 und C5. Von rechts gezählt ist das wieder 2 und 4.) Von rechts wäre es sonst 3,5, deshalb nehme ich die kleineren Nummern: **2,4-Dimethylhexan**, C₈H₁₈.\n\n**Probe 2:** Zickzacklinie mit 5 Punkten (4 Striche), der erste unten, dann abwechselnd oben und unten. Am 2. Punkt (oben) geht ein Strich nach oben (Methyl). Am 3. Punkt (unten) geht ein Strich nach unten und von dessen Ende noch ein Strich schräg weiter (Ethyl). Das sind 5 + 1 + 2 = 8 C, also C₈H₁₈.\n\n**Probe 3:** Oct-1-en ist ein Alken mit 8 C, also C₈H₁₆.\n\n**Isomere** sind Probe 1 und Probe 2: gleiche Summenformel C₈H₁₈, aber anderer Bau. Probe 3 hat 2 H weniger und ist deshalb zu keiner der beiden isomer.\n\n**Neue Reihe**\n- CH₂=CH–CH=CH–CH₃ (Penta-1,3-dien)\n- CH₂=CH–CH=CH–CH₂–CH₃ (Hexa-1,3-dien)\n\nSummenformel: Das Alkan ist CₙH₂ₙ₊₂. Jede Doppelbindung braucht an zwei C-Atomen je eine Bindung zusätzlich, also 2 H weniger. Bei zwei Doppelbindungen sind es 4 H weniger: **CₙH₂ₙ₋₂**.\nProbe am ersten Glied: n = 4 gibt C₄H₆. Buta-1,3-dien hat 2+1+1+2 = 6 H, passt.\n\n**C₅H₈:** Gegenüber C₅H₁₂ fehlen 4 H. Ohne Ringe heißt das: entweder zwei Doppelbindungen oder eine Dreifachbindung. Offen bleibt, welches von beiden, und auch, wo sie liegen.\n- CH₂=CH–CH=CH–CH₃ (Penta-1,3-dien)\n- CH≡C–CH₂–CH₂–CH₃ (Pent-1-in)\n\n**Alken mit 12 H:** Alkene sind CₙH₂ₙ, also n = 6 und C₆H₁₂.\n**2,3-Dimethylbut-2-en:** (CH₃)₂C=C(CH₃)₂\nNur dieses passt: Die beiden C der Doppelbindung haben kein H, also trägt jedes zwei Gruppen mit C-Atomen. Das sind 4 Gruppen. Für sie bleiben 6 − 2 = 4 C-Atome, also hat jede Gruppe genau 1 C und ist Methyl.\n\n**B · Jonas' Liste**\n\nRichtig ist, dass alle Namen auf C₇H₁₆ führen. Falsch ist der Schluss daraus: Gleiche Summenformel heißt nicht, dass es verschiedene Stoffe sind. Er hat übersehen, dass man von der richtigen Seite nummerieren und die längste Kette suchen muss.\n\n| Name von Jonas | Prüfung | richtiger Name |\n|---|---|---|\n| 2-Methylhexan | passt | 2-Methylhexan |\n| 3-Methylhexan | passt | 3-Methylhexan |\n| 4-Methylhexan | von der anderen Seite gezählt ist es C3 | 3-Methylhexan |\n| 5-Methylhexan | von der anderen Seite gezählt ist es C2 | 2-Methylhexan |\n| 2-Ethylpentan | Die längste Kette läuft durch das Ethyl und hat 6 C, übrig bleibt ein Methyl an C3 | 3-Methylhexan |\n| 3-Ethylpentan | passt, jeder Weg hat höchstens 5 C | 3-Ethylpentan |\n\nEs sind also **drei** verschiedene Stoffe: **2-Methylhexan, 3-Methylhexan und 3-Ethylpentan**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden! 🎉\n\nDie Prüfung „Im Kraftstofflabor“ ist aus meiner Sicht gemeistert und gespeichert.\n\n**A1 · Probe 1, Probe 2, Isomere (3/3)**\n2,4-Dimethylhexan ist richtig. Gut, dass du beide Lesarten von „Ecke“ durchgespielt hast. Die Musterlösung zählt die Enden nicht als Ecken: Die zweite und vierte Ecke sind dann von links C3 und C5, von rechts C4 und C2. Beide Lesarten führen zum selben Namen. Deine Skelettformel von Probe 2 ist eindeutig, und die Isomer-Entscheidung über C₈H₁₈ und C₈H₁₆ stimmt.\n\n**A2 · Dien-Reihe und C₅H₈ (3/3)**\nBeide nächsten Glieder, die Herleitung von CₙH₂ₙ₋₂ über „je Doppelbindung 2 H weniger“ und die Probe an C₄H₆ sind korrekt. Die Doppelbindungen hätten übrigens auch woanders liegen dürfen, z. B. CH₂=CH–CH₂–CH=CH₂. Bei C₅H₈ hast du die beiden Möglichkeiten (zwei Doppelbindungen oder eine Dreifachbindung) mit passenden Formeln belegt und klar gesagt, was offen bleibt.\n\n**A3 · Alken mit 12 H (3/3)**\n2,3-Dimethylbut-2-en, und deine Eindeutigkeitsbegründung ist sauber: Vier freie Bindungen und vier übrige C-Atome lassen nur vier Methylgruppen zu. Die Musterlösung ergänzt noch: Eine Ethylgruppe würde zwei C verbrauchen, dann bliebe eine Bindung leer. Das steckt in deinem Argument schon drin.\n\n**B · Jonas' Liste (3/3)**\nDeine Tabelle ist vollständig richtig. Zweimal hat Jonas vom falschen Ende gezählt, einmal nicht die längste Kette gewählt. Du hast auch erkannt, was an seiner Aussage stimmt, nämlich C₇H₁₆, und warum das als Beleg nicht reicht. Ergebnis: drei Stoffe, 2-Methylhexan, 3-Methylhexan und 3-Ethylpentan.\n\n---\n\nAls nächstes Thema wäre **„Eigenschaften über Wechselwirkungen erklären“** dran. Da geht es darum, warum Butan ein Gas, Benzin flüssig und Wachs fest ist. Das schließt direkt an deine Siedepunkt-Idee vom Anfang an.\n\nSollen wir weitermachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "062159a5-fba9-5054-a98f-727640d889d9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "062159a5-fba9-5054-a98f-727640d889d9",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "062159a5-fba9-5054-a98f-727640d889d9",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.6,
+    "learner": 17.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften über Wechselwirkungen erklären\n\nDieses Ziel war schon aktiv, vielleicht hast du also schon angefangen. Falls du in einer früheren Sitzung schon Aufgaben dazu gelöst hast: Sag mir kurz, welche. Dann baue ich darauf auf.\n\n**Worum es geht:** Butan (Feuerzeuggas), Hexan (Benzin) und Wachs bestehen fast nur aus C und H. Trotzdem ist bei 20 °C eines davon ein Gas, eines flüssig und eines fest. Der Grund sind die Kräfte **zwischen** den Molekülen:\n\n- **Van-der-Waals-Kräfte** wirken zwischen allen Molekülen. Je länger die Kette, desto mehr Elektronen hat sie und desto mehr Kontaktfläche zu den Nachbarn. Dadurch ist die Anziehung stärker und die Siedetemperatur höher (Butan −0,5 °C, Hexan 69 °C, Wachs schmilzt erst bei etwa 50 °C).\n- **Wasserstoffbrücken**: Ein H-Atom, das an O gebunden ist, wird vom freien Elektronenpaar am O-Atom des Nachbarmoleküls angezogen. Deshalb siedet das winzige Wassermolekül erst bei 100 °C.\n- **Löslichkeit**: Stoffe mischen sich gut, wenn ihre Moleküle einander ähnlich stark anziehen wie ihresgleichen. Wachs löst sich deshalb in Benzin, aber nicht in Wasser.\n- Ein häufiger Irrtum: Beim Sieden brechen **keine** Bindungen im Molekül. Die Moleküle entfernen sich nur voneinander.\n\n**Deine Aufgabe: „Vier Halogene und ein fauliger Geruch“**\n\nHalogene bestehen aus Molekülen mit zwei Atomen:\n\n| | Fluor, F₂ | Chlor, Cl₂ | Brom, Br₂ | Iod, I₂ |\n|---|---|---|---|---|\n| schmilzt bei | −220 °C | −101 °C | −7 °C | 114 °C |\n| siedet bei | −188 °C | −34 °C | 59 °C | 184 °C |\n\n1. Begründe, warum die Werte von Fluor zu Iod steigen und warum bei Zimmertemperatur nur Iod fest ist. Was geschieht beim Sieden mit der Bindung zwischen den beiden Atomen eines Moleküls?\n2. Schwefelwasserstoff, H₂S, riecht nach faulen Eiern und siedet bei −60 °C. Ein Wassermolekül ist ähnlich gebaut und hat sogar weniger Elektronen. Trotzdem siedet Wasser viel höher. Woran liegt das?\n3. Ein Körnchen Iod färbt Hexan kräftig violett. Gleich viel Wasser wird davon nur schwach gelblich. Erkläre den Unterschied mit den Kräften zwischen den Molekülen.\n\nSchreib deine Antworten in eigenen Worten. Wenn du bei einem Teil unsicher bist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02dc29ae-4046-556a-b048-d64a0feb8f16"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Schon gelöst habe ich dazu noch nichts, das ich wüsste. Hier meine Antworten:\n\n**1.** Von F₂ zu I₂ haben die Moleküle immer mehr Elektronen (F₂ 18, Cl₂ 34, Br₂ 70, I₂ 106) und werden größer. Dadurch lässt sich die Elektronenhülle leichter verschieben, es entstehen stärkere kurzzeitige Dipole, und die Van-der-Waals-Kräfte zwischen den Molekülen werden stärker. Man braucht also mehr Energie, um die Moleküle zu trennen, und Schmelz- und Siedetemperatur steigen.\nBei 20 °C: F₂ und Cl₂ liegen über ihrer Siedetemperatur und sind gasförmig. Br₂ liegt zwischen −7 °C und 59 °C und ist flüssig. Nur I₂ hat eine Schmelztemperatur (114 °C) über 20 °C und ist deshalb fest.\nBeim Sieden bleibt die Bindung zwischen den beiden Atomen erhalten. Nur die Moleküle entfernen sich voneinander.\n\n**2.** Im Wasser ist H an O gebunden. O ist stark elektronegativ, die O–H-Bindung ist deshalb stark polar. Das H ist positiv teilgeladen und wird vom freien Elektronenpaar am O eines Nachbarmoleküls angezogen, das ist eine Wasserstoffbrücke. S ist viel weniger elektronegativ (etwa 2,6 statt 3,4), deshalb gibt es bei H₂S praktisch keine Wasserstoffbrücken, sondern vor allem Van-der-Waals- und schwache Dipolkräfte. Diese sind leichter zu überwinden, obwohl H₂S mehr Elektronen hat.\n\n**3.** I₂ ist unpolar und hält über Van-der-Waals-Kräfte zusammen. Hexan ist auch unpolar, also ziehen sich Iod- und Hexanmoleküle ähnlich stark an wie ihresgleichen, und Iod löst sich gut. Wassermoleküle halten über Wasserstoffbrücken stark zusammen. Ein I₂-Molekül müsste sich dazwischendrängen und dabei Brücken trennen, bekommt aber nur schwache Anziehungen zurück. Deshalb löst sich nur sehr wenig.\nBei der Farbe bin ich nicht sicher: Warum ist die Lösung in Hexan violett, in Wasser aber gelblich und nicht einfach blassviolett?",
+   "coach": [
+    "Starke Arbeit. Alle drei Teile sind fachlich richtig und gut begründet:\n\n- **Halogene:** Du hast den Anstieg über die Elektronenzahl, die leichter verschiebbare Elektronenhülle und stärkere Van-der-Waals-Kräfte erklärt. Den Aggregatzustand bei 20 °C hast du für alle vier Stoffe aus der Tabelle richtig abgeleitet. Und du hast klar gesagt, dass die Bindung im Molekül beim Sieden erhalten bleibt.\n- **H₂O und H₂S:** Du hast das sauber über die Elektronegativität begründet: Nur die O–H-Bindung ist polar genug für Wasserstoffbrücken. Das wiegt die höhere Elektronenzahl von H₂S mehr als auf.\n- **Iod in Hexan und Wasser:** Du hast den „schlechten Tausch“ gut erklärt. Wasserstoffbrücken gehen verloren, und als Ersatz gibt es nur schwache Anziehungen.\n\nNach meiner Einschätzung beherrschst du damit **dieses Lernziel „Eigenschaften über Wechselwirkungen erklären“**, und es ist jetzt als gemeistert gespeichert. 🎉\n\n**Zu deiner Frage nach der Farbe:** Das geht über das Lernziel hinaus, aber die Frage ist gut beobachtet. In Hexan bleiben die I₂-Moleküle praktisch ungestört, ähnlich wie im Ioddampf. Sie absorbieren gelbgrünes Licht, und durchgelassen wird Violett. Wassermoleküle haben dagegen freie Elektronenpaare am Sauerstoff. Diese treten in eine schwache Wechselwirkung mit dem I₂-Molekül und verändern dabei leicht seine Elektronenverteilung. Dadurch verschiebt sich die Lichtabsorption zu kürzeren Wellenlängen (zum Blauen hin), und die Lösung erscheint gelb bis braun statt violett. Gelblich ist sie hier auch deshalb, weil so wenig Iod gelöst ist. Dasselbe siehst du übrigens in Ethanol: Iodtinktur ist braun.\n\nAls Nächstes käme das Thema **„Struktur-Eigenschafts-Zusammenhänge ableiten“**. Dabei sagst du solche Eigenschaften direkt aus der Molekülstruktur voraus und wählst auch passende Lösemittel aus. Möchtest du weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! Dein Fortschritt bei „Eigenschaften über Wechselwirkungen erklären“ ist gespeichert. Wenn du weitermachen willst, starte einfach auf skillpilot.com wieder mit „Lernen starten“. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Struktur-Eigenschafts-Zusammenhänge ableiten\n\nFalls du an diesem Ziel schon einmal gearbeitet hast: Ich sehe frühere Gespräche nicht. Schreib mir kurz, was du schon gelöst hast, dann baue ich darauf auf. Sonst legen wir direkt los.\n\n**Kurz zur Erinnerung: drei Fragen an jedes Molekül**\n1. **OH- oder NH-Gruppen?** Dann sind Wasserstoffbrücken möglich.\n2. **Andere polare Stellen** (z. B. ein O zwischen zwei C-Atomen)? Dann wirken Dipolkräfte.\n3. **Wie groß und wie geformt ist der reine C/H-Teil?** Davon hängen die Van-der-Waals-Kräfte ab. Gestreckte Moleküle haften stärker aneinander als kugelige.\n\nFür die Löslichkeit gilt: Ähnliche Kräfte lösen sich ineinander. Und schau immer auf das **ganze** Molekül.\n\n---\n\n**Aufgabe: Orangenduft aus der Schale**\n\nDer Duftstoff Limonen, C₁₀H₁₆, steckt in Orangenschalen und siedet bei 176 °C. Ein Labor will ihn aus den Schalen lösen und danach rein gewinnen. Es gibt drei Lösemittel zur Auswahl: Wasser, Pentan (C₅H₁₂, siedet bei 36 °C) und Hexadecan (C₁₆H₃₄, siedet bei 287 °C).\n**a)** Welches Lösemittel empfiehlst du? Wie trennt man es danach vom Limonen?\n\nZwei weitere Flüssigkeiten haben gleich viele Elektronen: Butan-1-ol, CH₃–CH₂–CH₂–CH₂–OH, und Diethylether, CH₃–CH₂–O–CH₂–CH₃. Die eine siedet bei 118 °C, die andere bei 35 °C.\n**b)** Ordne die Werte zu und begründe.\n\n**c)** Das Pentan ist gerade ausgegangen. Welche der beiden Flüssigkeiten kann es besser ersetzen?\n\nAntworte mit eigenen Worten und begründe kurz. Wenn du irgendwo hängst, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02dc29ae-4046-556a-b048-d64a0feb8f16"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich würde **Pentan** nehmen.\n- Limonen (C₁₀H₁₆) ist ein reiner Kohlenwasserstoff, hat also praktisch nur Van-der-Waals-Kräfte. Pentan auch, deshalb lösen sich die beiden gut ineinander.\n- Wasser hält durch Wasserstoffbrücken zusammen. Limonen kann keine bilden, löst sich darin also kaum.\n- Hexadecan würde Limonen auch lösen, ist aber schlechter zum Trennen.\n- Trennen kann man durch **Destillation**: Pentan siedet bei 36 °C und Limonen bei 176 °C (Unterschied 140 K). Das Pentan verdampft zuerst und das Limonen bleibt zurück. Bei Hexadecan (287 °C) müsste man das Limonen selbst abdestillieren und dafür viel stärker erhitzen.\n\n**b)** **Butan-1-ol: 118 °C, Diethylether: 35 °C.**\n- Beide haben die Summenformel C₄H₁₀O und gleich viele Elektronen (4·6 + 10·1 + 8 = 42). Die Van-der-Waals-Kräfte sind also ähnlich groß, auch wenn die Form ein bisschen eine Rolle spielt.\n- Butanol hat eine OH-Gruppe und kann Wasserstoffbrücken zwischen seinen Molekülen bilden. Um die zu trennen, braucht man mehr Energie.\n- Beim Ether sitzt das O zwischen zwei C-Atomen. Es gibt kein H am O, also keine Wasserstoffbrücken untereinander, nur schwache Dipolkräfte und Van-der-Waals-Kräfte.\n\n**c)** **Diethylether** ersetzt Pentan besser. Er ist nur schwach polar und hat einen großen C/H-Anteil, sollte Limonen also gut lösen. Außerdem siedet er mit 35 °C fast wie Pentan und lässt sich genauso leicht abdestillieren. Butanol würde wegen des C/H-Teils vermutlich auch lösen, liegt mit 118 °C aber viel näher an 176 °C und ist schwerer abzutrennen.\n\nAufpassen müsste man, weil Ether sehr leicht entzündlich ist, also keine offene Flamme.",
+   "coach": [
+    "Das war stark, und zwar bei allen drei Teilen:\n\n- **a)** Du hast Pentan doppelt begründet: Es bietet dieselben Kräfte wie Limonen (nur Van-der-Waals) und lässt sich wegen seiner niedrigen Siedetemperatur leicht abdestillieren. Den Nachteil von Hexadecan hast du richtig erkannt. Dann müsste das Limonen selbst verdampfen, und dafür bräuchte man viel mehr Hitze.\n- **b)** Die Zuordnung stimmt (Butan-1-ol 118 °C, Diethylether 35 °C). Du hast sauber argumentiert: Beide haben gleich viele Elektronen, also ähnliche Van-der-Waals-Kräfte. Den Unterschied machen die Wasserstoffbrücken, die nur Butanol bilden kann. Dass der Ether kein H am O hat, hast du genau benannt.\n- **c)** Diethylether ist richtig gewählt. Du hast Löslichkeit (großer C/H-Anteil, kaum polar) und Abtrennung (35 °C statt 118 °C) gemeinsam abgewogen. Der Hinweis auf die Brandgefahr ist ein guter Bonus.\n\nDamit hast du **dieses Lernziel**, „Struktur-Eigenschafts-Zusammenhänge ableiten“, nach meiner Einschätzung gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes kommt die **Prüfung „Zwei klare Flüssigkeiten“**. Das ist ein schriftlicher Test zu genau diesen Themen, den du allein bearbeitest und am Stück abgibst. Möchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5a30273a-98d5-5163-bb16-c250b7ed4e7f",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei klare Flüssigkeiten\n\nDas ist eine Prüfung. Du bearbeitest alle Teile allein und gibst sie am Ende einmal komplett ab. Vorher prüfe ich nichts und gebe keine Hinweise. Du kannst insgesamt **12 Punkte** erreichen.\n\n---\n\nIn einem Labor stehen zwei farblose Flüssigkeiten. Beide brennen leicht und werden nur unter dem Abzug benutzt.\n\n| Stoff | Formel | siedet bei | mit Wasser |\n| --- | --- | --- | --- |\n| Heptan | CH₃–CH₂–CH₂–CH₂–CH₂–CH₂–CH₃ | 98 °C | mischt sich nicht |\n| Propan-1-ol | CH₃–CH₂–CH₂–OH | 97 °C | mischt sich |\n\n**A · Vom Bau zu den Eigenschaften.** Das eine Molekül hat mehr als doppelt so viele Kohlenstoffatome wie das andere. Warum sieden beide Stoffe trotzdem fast bei derselben Temperatur? Warum mischt sich nur einer von ihnen mit Wasser? Sag auch, was beim Sieden überwunden wird und was erhalten bleibt.\n\nZwei weitere Stoffe sind noch nicht untersucht. Eine Klammer nennt, was zusätzlich am Kohlenstoffatom davor hängt.\n- Stoff X: CH₃–C(CH₃)₂–CH(CH₃)–CH₃\n- Stoff Y: CH₃–CH₂–CH₂–CH₂–CH₂–CH₂–CH₂–OH\n\nSag für jeden vorher, ob er bei tieferer oder höherer Temperatur siedet als die beiden Stoffe der Tabelle und ob er sich mit Wasser mischt. Begründe jede Vorhersage.\n\nStoff Z steckt im Kühlwasser von Autos. Er siedet erst bei 197 °C und mischt sich in jedem Verhältnis mit Wasser. Sein Molekül hat nur zwei Kohlenstoffatome, dazu Wasserstoff und Sauerstoff. Es enthält nur Einfachbindungen, und an jedem Kohlenstoffatom sitzt höchstens ein Sauerstoffatom. Welche Formel passt? Begründe mit den Werten der Tabelle. Z schmilzt auch erst bei −13 °C, Propan-1-ol schon bei −126 °C. Wie erklärt deine Formel diesen Unterschied?\n\n**B · Womit geht das Kettenöl ab?** Ein Zahnrad ist mit altem Kettenöl verklebt. Dieses Öl besteht aus großen Molekülen, die fast nur Kohlenstoff und Wasserstoff enthalten. Ben sagt: „Propan-1-ol mischt sich sogar mit Wasser, Heptan schafft nicht einmal das. Also ist Propan-1-ol das stärkere Lösemittel und löst auch das Öl besser.“ Was stimmt daran, was nicht? Welche Flüssigkeit empfiehlst du? Begründe mit den Kräften zwischen den Molekülen. Bei einem der Stoffe X, Y und Z wäre die andere Flüssigkeit eindeutig die bessere Wahl. Bei welchem und warum?\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, sobald du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Bau zu den Eigenschaften**\n\n**Gleiche Siedetemperatur:**\n- Elektronen: Heptan 7·6 + 16 = 58, Propan-1-ol 3·6 + 8 + 8 = 34.\n- Heptan hat nur Van-der-Waals-Kräfte. Die sind aber ziemlich stark, weil das Molekül lang und gestreckt ist und viele Elektronen hat.\n- Propan-1-ol ist kleiner und hat schwächere Van-der-Waals-Kräfte, dafür zusätzlich Wasserstoffbrücken durch die OH-Gruppe.\n- Zusammen sind die Anziehungen bei beiden etwa gleich stark, deshalb 98 °C und 97 °C.\n\n**Beim Sieden** werden nur die Kräfte *zwischen* den Molekülen überwunden. Die Elektronenpaarbindungen *im* Molekül bleiben erhalten, im Dampf sind es also immer noch Heptan- bzw. Propanolmoleküle.\n\n**Wasser:** Propan-1-ol kann mit seiner OH-Gruppe Wasserstoffbrücken zu Wasser bilden, und der C/H-Teil ist kurz. Heptan kann das nicht. Es müsste Wasserstoffbrücken zwischen Wassermolekülen trennen, ohne etwas Gleichwertiges zurückzugeben, deshalb mischt es sich nicht.\n\n**Stoff X** (C₇H₁₆, verzweigt):\n- Er siedet **tiefer** als beide Stoffe der Tabelle. Er hat dieselbe Formel wie Heptan, ist aber fast kugelig. Dadurch ist die Berührfläche kleiner und die Van-der-Waals-Kräfte sind schwächer. Da Heptan und Propanol fast gleich sieden, liegt X auch unter Propanol.\n- Er mischt sich **nicht** mit Wasser, weil er ein reiner Kohlenwasserstoff ist.\n\n**Stoff Y** (Heptan-1-ol):\n- Er siedet **höher** als beide. Er hat einen so langen C/H-Teil wie Heptan und zusätzlich Wasserstoffbrücken. Gegenüber Propanol hat er bei gleicher OH-Gruppe stärkere Van-der-Waals-Kräfte.\n- Er mischt sich **nicht** (höchstens ganz wenig) mit Wasser, weil der lange C/H-Teil gegenüber der einen OH-Gruppe überwiegt.\n\n**Stoff Z:** **HO–CH₂–CH₂–OH** (C₂H₆O₂, Ethan-1,2-diol)\n- Bedingungen: 2 C, nur Einfachbindungen, je C höchstens ein O.\n- Er hat 34 Elektronen, genauso viele wie Propan-1-ol. Die Van-der-Waals-Kräfte sind also ähnlich. Trotzdem siedet er 100 K höher (197 statt 97 °C). Das passt zu **zwei** OH-Gruppen, also mehr Wasserstoffbrücken pro Molekül.\n- Ethanol (nur eine OH-Gruppe) wäre kleiner und müsste tiefer sieden als Propanol, passt also nicht.\n- Er mischt sich mit Wasser: zwei OH-Gruppen bei kurzem C/H-Teil.\n- Schmelzpunkt: Mit zwei OH-Gruppen kann jedes Molekül mit mehreren Nachbarn verbunden sein, sodass ein Netz entsteht. Um das feste Gitter aufzubrechen, braucht man mehr Energie, deshalb −13 °C statt −126 °C.\n\n**B · Kettenöl**\n\n**Bens Aussage:**\n- Richtig ist, dass Propan-1-ol sich mit Wasser mischt und Heptan nicht.\n- Falsch ist der Schluss, dass es deshalb das „stärkere“ Lösemittel ist. Es gibt kein allgemein stärkeres. Es kommt darauf an, ob die Kräfte zum gelösten Stoff passen.\n\n**Empfehlung: Heptan.** Die Ölmoleküle und Heptan halten beide durch Van-der-Waals-Kräfte zusammen. Zwischen Öl und Heptan entstehen also ähnlich starke Anziehungen wie vorher. Propan-1-ol ist untereinander durch Wasserstoffbrücken verbunden, und das unpolare Öl kann dafür keinen Ersatz bieten. Es würde das Öl vermutlich schlechter lösen (wegen seines C/H-Teils aber nicht gar nicht).\n\n**Propan-1-ol ist eindeutig besser bei Stoff Z.** Z hat zwei OH-Gruppen und fast keinen unpolaren Anteil. Propan-1-ol kann mit Z Wasserstoffbrücken bilden, Heptan nur schwache Van-der-Waals-Kräfte, die die Wasserstoffbrücken zwischen den Z-Molekülen nicht ersetzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die **Prüfung „Zwei klare Flüssigkeiten“ mit 12 von 12 Punkten bestanden**. Nach meiner Bewertung ist dieses Lernziel gemeistert und gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n- **A · Gleiche Siedetemperatur, Sieden, Wasser (3/3):** Du hast erklärt, dass die beiden Stoffe auf verschiedenen Wegen gleich stark zusammenhalten: Heptan durch großflächige Van-der-Waals-Kräfte, Propan-1-ol durch schwächere Van-der-Waals-Kräfte plus Wasserstoffbrücken. Du hast klar gesagt, dass beim Sieden nur die Kräfte zwischen den Molekülen überwunden werden und die Bindungen erhalten bleiben. Auch das Detail, warum Heptan sich nicht mit Wasser mischt, war da: Es würde Wasserstoffbrücken trennen, ohne etwas Gleichwertiges zu bieten.\n- **A · Vorhersagen für X und Y (3/3):** X siedet tiefer, weil das Molekül kugelig ist und die Berührfläche kleiner. Y siedet höher, weil es eine lange Kette und Wasserstoffbrücken hat. Beide mischen sich kaum mit Wasser, bei Y trotz OH-Gruppe, weil die lange Kette überwiegt. Den fehlenden Wasserstoffbrücken-Partner bei X hattest du schon beim Heptan begründet, das zählt. Zum Vergleich die Messwerte: X siedet bei 81 °C, Y etwa 80 °C höher als die beiden Tabellenstoffe.\n- **A · Stoff Z (3/3):** Du hast HO–CH₂–CH₂–OH richtig abgeleitet. Besonders gut war der Weg über den Ausschluss: Mit nur einer OH-Gruppe (Ethanol) müsste Z tiefer sieden als Propan-1-ol. Erst die zweite OH-Gruppe erklärt die 100 K Unterschied. Der Elektronenvergleich (34 zu 34) war eine schöne Zusatzbegründung. Den höheren Schmelzpunkt hast du über mehr Wasserstoffbrücken, also ein dichteres Netz im Feststoff, richtig erklärt.\n- **B · Kettenöl (3/3):** Du hast das Richtige an Bens Aussage erkannt und seinen Fehlschluss widerlegt: Es gibt kein „an sich starkes“ Lösemittel, entscheidend ist, ob die Kräfte zusammenpassen. Deine Wahl fiel begründet auf Heptan. Auch Z als Gegenbeispiel, bei dem Propan-1-ol besser passt, war richtig. Die Musterlösung ergänzt nur noch, dass Y mit langer Kette und OH-Gruppe sich in beiden Flüssigkeiten löst.\n\nInsgesamt war das eine sehr saubere, gut begründete Arbeit.\n\nAls nächstes Thema steht **„Stoffklasseneigenschaften bindungsbezogen vergleichen“** an. Möchtest du weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.8,
+    "learner": 14.2
+   }
+  }
+ ]
+}

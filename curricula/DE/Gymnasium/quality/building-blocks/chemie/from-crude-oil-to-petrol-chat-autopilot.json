@@ -1,0 +1,877 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ef8e2cf5-f048-5045-a938-f6fea7194f9a",
+ "label": "from-crude-oil-to-petrol",
+ "title": "Vom Erdöl zum Benzin",
+ "taskId": "67817dca-641b-5b76-b688-579875b0555e",
+ "contentSha256": "sha256:b51097f21c68803b7dbff4fdf61ed1fb11ef58ceed76ed2186d11e1fc46b46fc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 115 the backend offered 8ceb1749-fce0-584f-a2b8-0a309282329a with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "the-greenhouse-effect-and-climate-action",
+   "carbon-goes-round",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "comparing-fuels-fairly",
+   "fuel-from-the-field"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 286,
+  "conversations": 33,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/autopilot/walk-autopilot-transcript-286.json",
+   "finalSha256": "sha256:f1a2c14b2e248e160387da1be88b2607f7523b7181c457b794bf701558a8c8da",
+   "sha256": "sha256:8afec654ee5dbca3a1f693972f90c9c8b5554a687b851fdee6bb6cb65f68ee7e",
+   "bytes": 1061853,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 114,
+   "firstGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 115
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+     "completed": true,
+     "turn": 117,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+     "completed": true,
+     "turn": 120,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef",
+     "completed": true,
+     "turn": 122,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 118,
+   "conversation": 24,
+   "stoppedAtGoalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 25,
+   "turn": 119,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "67817dca-641b-5b76-b688-579875b0555e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:7f8d2e2061c2687654ff1f06d2c59ab937ee542d97a3c290df502c38402533cb",
+    "rubricRevision": "sha256:810b359ac3554a265d1b08cb43c95b8a1bd735b02e2bb7f4549704e6c233ed5b",
+    "fingerprint": "sha256:43aec101251f423a08fdb4495cc4a8e2f1ea633572ccf0b7020ce1ec00ab7803",
+    "passedAt": "2026-12-24T14:59:54.455146Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 123,
+   "taskCoverage": 1,
+   "handedInTurn": 124,
+   "evaluatedInTurn": 124,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 124,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 124,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:7f8d2e2061c2687654ff1f06d2c59ab937ee542d97a3c290df502c38402533cb",
+    "rubricRevision": "sha256:810b359ac3554a265d1b08cb43c95b8a1bd735b02e2bb7f4549704e6c233ed5b",
+    "fingerprint": "sha256:43aec101251f423a08fdb4495cc4a8e2f1ea633572ccf0b7020ce1ec00ab7803",
+    "passedAt": "2026-12-24T14:59:54.455146Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+   "toTitle": "Brennstoffe vergleichen",
+   "to": {
+    "block": "comparing-fuels-fairly",
+    "unitId": "c13164bd-2797-5655-962b-bda6b1529685"
+   },
+   "turn": 124,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 115,
+   "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 117,
+   "goalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 120,
+   "goalId": "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 122,
+   "goalId": "67817dca-641b-5b76-b688-579875b0555e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 124,
+   "goalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 24,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:55:47.817Z",
+   "endedAt": "2026-12-24T14:57:18.858Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 25,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:57:19.592Z",
+   "endedAt": "2026-12-24T15:00:08.890Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8ceb1749-fce0-584f-a2b8-0a309282329a": "Fraktionierung und Cracken erklären",
+  "b95cdf98-fc97-5a94-b133-878922d28156": "Erdölprodukte in Alltag, Technik und Umwelt bewerten",
+  "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef": "Rohstoffvorkommen reflektieren",
+  "67817dca-641b-5b76-b688-579875b0555e": "Öl vor der Insel",
+  "8ece9beb-9458-5ea1-8e45-9be04670f464": "Brennstoffe vergleichen",
+  "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439": "Fehling- und Tollens-Probe: typische Befunde abrufen",
+  "27045f71-10ed-57d3-ac99-cfbe5d6b515a": "Propanal und Propanon praktisch nachweisen und unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 1.6449,
+  "learnerUsd": 0.2412,
+  "totalUsd": 1.8861
+ },
+ "startedAt": "2026-12-24T14:55:47.817Z",
+ "finishedAt": "2026-12-24T15:00:08.890Z",
+ "transcript": [
+  {
+   "index": 114,
+   "conversation": 24,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Propanal und Propanon praktisch nachweisen und unterscheiden\n\nDas ist eine **praktische Prüfung**. Ich zeige dir unten die vollständige Aufgabe. Wichtig vorab: Du kannst sie **nur im betreuten Fachraum** durchführen, nachdem deine Lehrkraft den Aufbau freigegeben hat. Hier im Chat oder zu Hause geht das nicht. Du bearbeitest alles allein und reichst es einmal komplett ein. Vorher kann ich keine Teile prüfen oder dir Tipps geben.\n\n---\n\n**Arbeitskanäle und erforderlicher Nachweis**\nDiese praktische Prüfung findet ausschließlich im betreuten Fachraum statt, nachdem die verantwortliche Lehrkraft den konkreten Aufbau nach der aktuellen schulischen Gefährdungsbeurteilung freigegeben und Schutz, Abbruch und Entsorgung erläutert hat. Die lokale Freigabe ist eine Voraussetzung für die Durchführung; dieses Aufgabenpaket erteilt sie nicht. Keine Durchführung zu Hause.\n\n- **A:** Lege vor Beginn deinen eigenen Plan vor. Die Lehrkraft prüft die sichere Ausführbarkeit; ihre Hinweise ersetzen keine zu bewertende fachliche Planung.\n- **B:** Führe die Handlungen selbst aus und führe unmittelbar ein eigenes Rohdaten-/Beobachtungsprotokoll. Eine beaufsichtigende Fachperson muss die jeweils genannten Kernhandlungen tatsächlich beobachten und deren Durchführung eindeutig dem Versuch zuordnen können.\n- **C:** Reiche Plan, eigenes Protokoll, überprüfbaren Durchführungsnachweis und fachliche Auswertung gemeinsam ein. Keine Namen, Fotos von Personen oder private Kontaktdaten sind nötig.\n\nBloße Beschreibung, Selbstauskunft, simulierte Daten, Videozuschauen und abgeschriebene Musterwerte ersetzen die Durchführung nicht. Ohne überprüfbaren Nachweis der vollständigen Kernhandlungen gibt es für die damit verbundenen Rubrikzeilen keine Durchführungspunkte und die praktische Prüfung ist nicht bestanden; die praktische Kompetenz bleibt offen. Ein Sicherheitsabbruch wird als solcher dokumentiert. Abweichende eigene Daten sind nach fachlicher Plausibilität, Messgrenzen und Umgang mit Fehlern zu bewerten, nicht nach Gleichheit mit Musterzahlen. Für einen erfolgreichen Abschluss müssen alle fünf Rubrikzeilen vollständig erfüllt sein: 10 von 10 BE. Fachlich gleichwertige begründete Darstellungen werden anerkannt.\n\n**Material und festgelegter Vergleich**\nZwei von der Lehrkraft codierte wässrige Proben P/Q enthalten jeweils etwa 0,10 mol/L Propanal beziehungsweise Propanon, genau eine Probe je Stoff. Die Zuordnung bleibt während der Beobachtung verdeckt. Hinzu kommen eine bekannte 0,10-mol/L-Propanal-Positivkontrolle und deionisiertes Wasser als Negativ-/Blindkontrolle. Vorgefertigte Fehling-I-Lösung (c(CuSO₄) ungefähr 0,28 mol/L) und Fehling-II-Lösung (alkalische Tartratlösung, c(NaOH) ungefähr 2,5 mol/L; Tartratüberschuss), beschriftete Reagenzgläser, getrennte dosierende Pipetten, Gestell/Zange, Thermometer, elektrisch beheiztes Wasserbad und gekennzeichneter Kupferabfall stehen bereit. Die Lehrkraft prüft die tatsächlich verwendeten Konzentrationen, Sicherheitsdatenblätter und Durchführbarkeit; sie stellt die Reagenzien bereit. Schutzbrille/Laborkleidung, geeigneter Handschutz nach Plan, Arbeit im Abzug, keine offene Flamme, keine geschlossenen erhitzten Gefäße, kein Riechen oder Probieren. Kupferhaltige Reste vollständig getrennt sammeln.\n\n**Aufgaben und beobachtbare Kernhandlungen**\n\n1. Plane vier gleich behandelte Ansätze P, Q, +, − und begründe Kontrollen und Wahl der Fehling-Probe für dieses konkrete Stoffpaar. Halte Beobachtung und erwartete Deutung vorab auseinander. **(2 BE)**\n2. Gib mit getrennten Pipetten in jedes beschriftete Glas 0,50 mL Fehling I und 0,50 mL Fehling II, mische vorsichtig und setze jeweils 0,50 mL der zugehörigen Probe/Kontrolle zu. Behandle alle vier offenen Gläser für fünf Minuten im Wasserbad bei 75–80 °C unter den freigegebenen Schutzbedingungen. Die Lehrkraft beobachtet Dosieren, Kontaminationsvermeidung, kontrolliertes Erwärmen und Abfallhandhabung unmittelbar. **(2 BE)**\n3. Protokolliere pro Glas tatsächliche Mengen, Temperatur/Zeit, Ausgangsfarbe und Farbe/Niederschlag unmittelbar nach der gleichen Behandlungszeit. Prüfe zuerst die Kontrollfunktion. Ordne erst danach P/Q zu. Bei versagender Positivkontrolle, positiver Blindkontrolle oder unklarem Befund ist keine sichere Stoffzuordnung möglich; dokumentiere die Grenze und wiederhole nach fachlicher Fehlerklärung. **(2 BE)**\n4. Erkläre die positive Reaktion am Propanal mit einer fachlich ausgeglichenen vereinfachten ionischen Redoxgleichung; deute das Verhalten von Propanon unter genau diesen Bedingungen. **(2 BE)**\n5. Neuer Fall: Eine unbekannte Zuckerprobe liefert ebenfalls eine positive Fehling-Probe. Beweist das, dass es Propanal ist oder dass jede ketonhaltige Verbindung grundsätzlich negativ reagieren muss? Begründe. **(2 BE)**\n\n**Leere Beobachtungstabelle:**\n\n| Ansatz | Volumina | Zeit/Temperatur | vorher | nachher | Kontrollprüfung | Zuordnung/Unsicherheit | beobachtete Kernhandlungen |\n|---|---|---|---|---|---|---|---|\n| P | | | | | | | |\n| Q | | | | | | | |\n| + | | | | | | | |\n| − | | | | | | | |\n\nKeine Beobachtungen sind vorausgefüllt.\n\n**Maximal erreichbar: 10 BE.**\n\n---\n\nWenn du den Versuch im Fachraum gemacht hast, reich hier alles zusammen ein: Plan, dein Protokoll (z. B. als lesbares Foto der Tabelle), den Durchführungsnachweis und deine Auswertung zu 1–5. Du kannst die Prüfung auch erst mal ruhen lassen und an einem anderen Thema weiterlernen, zum Beispiel mit der Lernkarte „Fehling- und Tollens-Probe: typische Befunde abrufen“ oder „Fraktionierung und Cracken erklären“. Wie möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27045f71-10ed-57d3-ac99-cfbe5d6b515a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27045f71-10ed-57d3-ac99-cfbe5d6b515a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.6
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das kann ich hier nicht machen, weil der Versuch nur im betreuten Fachraum geht, deshalb lasse ich diese Prüfung offen. Ich möchte mit einem anderen Lernziel weitermachen, zum Beispiel mit „Fraktionierung und Cracken erklären“.",
+   "coach": [
+    "Alles klar, die praktische Prüfung bleibt offen. Du kannst sie später im Fachraum machen.\n\nDein aktives Lernziel: Fraktionierung und Cracken erklären\n\n**Darum geht's:** Rohöl ist schwarz und zäh, Benzin ist klar und dünnflüssig. Ein Teil des Benzins steckt aber schon fertig im Rohöl. Wie bekommt man ihn heraus, und woher kommt der Rest, wenn das nicht reicht?\n\nDafür gibt es zwei Verfahren, die man leicht verwechselt:\n- **Fraktionierte Destillation:** Hier wird *sortiert*.\n- **Cracken:** Hier wird *zerlegt*.\n\nDie Grundlagen kennst du schon: Alkane und Alkene, Van-der-Waals-Kräfte und Trennverfahren.\n\n**Zum Einstieg eine Frage an dich:** Rohöl ist ein Gemisch aus vielen Alkanen mit unterschiedlich langen Ketten. Was meinst du: Warum sieden lange Alkanmoleküle bei höherer Temperatur als kurze? Und wie könnte man das nutzen, um Rohöl in einem Turm in Benzin, Diesel und so weiter aufzuteilen?\n\nSchreib einfach deine Idee, auch wenn du unsicher bist. Wenn du lieber direkt eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+      "expectedStateVersion": 60,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Längere Moleküle haben eine größere Oberfläche, deshalb wirken zwischen ihnen stärkere Van-der-Waals-Kräfte und man braucht mehr Energie, um sie zu trennen. Im Turm, der unten heiß und oben kühler ist, würden dann die langkettigen Stoffe schon weiter unten kondensieren und die kurzkettigen erst weiter oben, sodass man sie auf verschiedenen Höhen abzapfen kann.",
+   "coach": [
+    "Genau richtig, und gut begründet. Längere Ketten haben mehr Kontaktfläche, deshalb wirken stärkere Van-der-Waals-Kräfte und die Siedetemperatur steigt. Im Turm kondensiert jeder Stoff auf der Höhe, wo es kühler ist als seine Siedetemperatur. Das ist die **fraktionierte Destillation**. Was man auf einem Boden gemeinsam auffängt, heißt **Fraktion**. Eine Fraktion ist kein Reinstoff, sondern ein Gemisch mit engerem Siedebereich.\n\n| Fraktion | Siedebereich | C-Atome je Molekül |\n|---|---|---|\n| Gase | unter 30 °C | 1 bis 4 |\n| Benzin | 30 bis 180 °C | 5 bis 10 |\n| Kerosin | 180 bis 250 °C | 11 bis 13 |\n| Diesel, Heizöl | 250 bis 360 °C | 14 bis 21 |\n| Rückstand | darüber | ab 22 |\n\n**Das fehlende Puzzlestück ist das Cracken.** Der Turm liefert viel Rückstand, gefragt ist aber vor allem Benzin. Deshalb erhitzt man lange Moleküle **ohne Luft** auf etwa 450 °C. Dabei reißen C–C-Bindungen *im* Molekül. Ein Beispiel ist Hexadecan:\n\nC₁₆H₃₄ → C₈H₁₈ + C₈H₁₆\n\nZwei Octan-Moleküle bräuchten 36 H-Atome, es sind aber nur 34 da. Deshalb bekommt ein Bruchstück eine Doppelbindung und wird zum **Alken**. Ein häufiger Irrtum ist, dass im Turm Moleküle zerlegt werden. Dort werden sie nur voneinander getrennt. Erst beim Cracken entstehen neue Stoffe.\n\n---\n\n**Jetzt bist du dran: „Zu wenig Benzin, zu viel Rest“**\n\nEine Raffinerie destilliert 1000 t Rohöl. Die Tabelle zeigt in Modellwerten, was der Turm liefert und was bestellt wurde:\n\n| Siedebereich | geliefert | bestellt |\n|---|---|---|\n| unter 30 °C | 30 t | 60 t |\n| 30 bis 180 °C | 210 t | 380 t |\n| 180 bis 250 °C | 100 t | 110 t |\n| 250 bis 360 °C | 260 t | 300 t |\n| darüber | 400 t | 150 t |\n\n1. Benenne die fünf Fraktionen. Wie kommt die Raffinerie an die fehlenden Mengen? Zeig mit einer Rechnung, dass die Bestellung aufgehen kann.\n2. Im Rückstand steckt zum Beispiel Docosan, C₂₂H₄₆. Im Crackofen entstehen aus einem Molekül ein Molekül Decan, C₁₀H₂₂, und zwei gleiche Moleküle eines zweiten Stoffes. Welche Formel hat er, und zu welcher Stoffklasse gehört er? Schreib die Gleichung auf.\n3. Das Gemisch aus dem Crackofen kommt noch einmal in einen Destillationsturm. Wozu? Jemand schlägt vor, gar nicht zu cracken und stattdessen das Rohöl zweimal zu destillieren. Was hältst du davon?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Fraktionen und Mengen**\n\nVon unten nach oben in der Tabelle: Gase, Benzin, Kerosin, Diesel/Heizöl und Rückstand.\n\n| Fraktion | bestellt minus geliefert |\n|---|---|\n| Gase | 60 − 30 = +30 t |\n| Benzin | 380 − 210 = +170 t |\n| Kerosin | 110 − 100 = +10 t |\n| Diesel/Heizöl | 300 − 260 = +40 t |\n| Rückstand | 150 − 400 = −250 t |\n\nEs fehlen 30 + 170 + 10 + 40 = **250 t**, und genau 250 t Rückstand sind zu viel. Die Raffinerie muss diese 250 t cracken, also die langen Moleküle in kürzere zerlegen. Weil dabei keine Masse verloren geht, kann die Bestellung rechnerisch aufgehen.\n\nProbe: Geliefert und bestellt sind jeweils 1000 t.\n\nDas gilt aber nur im Modell. Ich vermute, dass man beim Cracken nicht genau steuern kann, wie viel von jeder Fraktion entsteht.\n\n**2. Docosan**\n\nC₂₂H₄₆ → C₁₀H₂₂ + 2 C₆H₁₂\n\nFür die zwei gleichen Moleküle bleiben 22 − 10 = 12 C und 46 − 22 = 24 H, pro Molekül also C₆H₁₂. Das ist **Hexen**, ein Alken (wenn es kein ringförmiges Molekül ist).\n\nProbe: C: 10 + 2·6 = 22, H: 22 + 2·12 = 46.\n\n**3. Zweiter Turm**\n\nAus dem Crackofen kommt ein Gemisch aus kurzen und längeren Molekülen, vielleicht auch noch ungespaltenen. Der zweite Turm sortiert sie nach ihren Siedebereichen, damit man die einzelnen Fraktionen bekommt.\n\nZweimal destillieren ohne Cracken bringt nichts gegen den Mangel. Beim Destillieren werden nur Moleküle getrennt, die schon da sind, und keine neuen gebildet. Man könnte vielleicht etwas sauberer trennen, aber es blieben ungefähr 400 t Rückstand, und das fehlende Benzin würde nicht entstehen.",
+   "coach": [
+    "Sehr stark gelöst, und zwar komplett selbstständig:\n\n- **Bilanz:** Fehlmengen und Überschuss hast du sauber gegenübergestellt (je 250 t), mit Probe. Kleine Randnotiz: Die Reihenfolge Gase → Rückstand geht in der Tabelle von oben nach unten und im Turm von oben nach unten. Die Zuordnung selbst stimmt. Dein Einwand ist fachlich genau richtig: Das Cracken liefert ein Produktgemisch, man kann es nicht exakt auf die Bestellung einstellen.\n- **Docosan:** Du hast C₆H₁₂ hergeleitet, als Alken erkannt und die Gleichung mit Atombilanz geprüft. Der Hinweis auf mögliche Ringe (Cycloalkane haben dieselbe Summenformel) zeigt, dass du genau hinschaust.\n- **Zweiter Turm:** Du unterscheidest klar: Destillieren trennt nur Moleküle, die schon da sind, Cracken erzeugt neue. Deshalb bringt doppeltes Destillieren kein zusätzliches Benzin.\n\nDamit hast du dieses Lernziel aus meiner Sicht gemeistert. **„Fraktionierung und Cracken erklären“ ist als gemeistert gespeichert.**\n\nAls Nächstes würde das Thema **„Erdölprodukte in Alltag, Technik und Umwelt bewerten“** anstehen. Möchtest du damit weitermachen, oder hast du noch Fragen zu Destillation und Cracken?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 24,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! Dein Fortschritt bei „Fraktionierung und Cracken erklären“ ist gespeichert. Wenn du weitermachen willst, startest du auf skillpilot.com einfach wieder mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 25,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erdölprodukte in Alltag, Technik und Umwelt bewerten\n\nHier geht es um eine Frage, die oft zu pauschal beantwortet wird: Ist Erdöl „gut“ oder „schlecht“? Das lässt sich so nicht sagen. Bewerten kannst du nur einen **konkreten Einsatz**. Dafür hilft ein Dreischritt:\n\n1. **Fakten:** Was passiert bei der Herstellung, beim Gebrauch und danach? (Beispiel: 1 L Diesel ergibt beim Verbrennen rund 2,7 kg CO₂.)\n2. **Kriterien:** Zum Beispiel Nutzen, Schaden und ob es einen Ersatz gibt.\n3. **Gewichtung:** Welches Kriterium zählt für dich am meisten, und warum?\n\nEin kurzes Beispiel: Diesel für das Notstromgerät eines Krankenhauses (500 L/Jahr ≈ 1350 kg CO₂) rettet im Notfall Leben, und es gibt kaum Ersatz. Heizöl für ein Wohnhaus (2000 L/Jahr ≈ 5400 kg CO₂) liefert auch wichtige Wärme. Hier kann aber Dämmung oder eine andere Heizung das Öl ersetzen. Wenn dir fehlender Ersatz am wichtigsten ist, kommst du also zu zwei verschiedenen Urteilen.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon erledigt hast. Ansonsten kommt hier deine Aufgabe:\n\n**Erdöl in deiner Wohnung**\n\nGeh durch deine Wohnung und vor die Haustür. Finde vier Dinge oder Stoffe, die aus Erdöl kommen. Mindestens zwei davon sollen nicht zum Verbrennen da sein. Schreib zu jedem auf, welches Erdölprodukt es ist, wofür man es braucht und bei welchem Schritt in der Raffinerie es entsteht.\n\nSuch dir zwei Einsätze heraus, die du unterschiedlich beurteilst. Nenne für beide Nutzen und Folgen, dein Kriterium und wie stark es für dich wiegt.\n\nUnter welcher Bedingung würdest du eines deiner beiden Urteile ändern?\n\nFalls du Zahlen brauchst: Ein Liter Benzin ergibt beim Verbrennen rund 2,3 kg Kohlenstoffdioxid, 100 g Kerzenwachs aus Paraffin rund 0,3 kg.\n\nDu kannst Teil für Teil antworten. Wenn du Fragen hast, zum Beispiel welche Raffinerieschritte es gibt, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe diese vier Sachen gefunden:\n\n| Ding | Erdölprodukt | Wofür | Raffinerieschritt |\n|---|---|---|---|\n| Benzin im Auto vor der Tür | Benzin | Fahren (Verbrennen) | atmosphärische Destillation, dazu Cracken und Reformieren |\n| Teelichter | Paraffin | Licht, Deko (Verbrennen) | Vakuumdestillation, dann wird das Paraffin aus der Schmierölfraktion abgetrennt |\n| Brotdose | Polypropylen | Essen aufbewahren | Destillation zu Naphtha, Steamcracken zu Propen, danach Polymerisation |\n| Straße vor dem Haus | Bitumen (im Asphalt) | Bindemittel für den Belag | Rückstand der Vakuumdestillation |\n\n**Meine zwei Einsätze**\n\nMein Kriterium ist, ob der Nutzen wirklich nötig ist und lange anhält. Das wiegt für mich am stärksten, der CO₂-Ausstoß kommt an zweiter Stelle.\n\n**1. Brotdose: finde ich vertretbar**\n- Nutzen: hält Essen frisch, ist jahrelang täglich benutzbar und spart Einwegverpackungen.\n- Folgen: Herstellung braucht Erdöl und Energie. Als Müll in der Umwelt baut sie sich kaum ab, beim Verbrennen entsteht CO₂.\n- Urteil: Der lange Nutzen überwiegt.\n\n**2. Teelichter zur Deko: finde ich eher nicht vertretbar**\n- Nutzen: gemütliche Stimmung, aber nicht nötig.\n- Folgen: Ich nehme an, ein Teelicht hat ca. 12 g Wachs und wir verbrennen 3 Stück an 100 Abenden. Das sind 3 · 100 · 12 g = 3600 g Wachs. Mit 0,3 kg CO₂ pro 100 g ergibt das 36 · 0,3 = 10,8 kg CO₂ im Jahr. Dazu kommt der Müll von den Alubechern.\n- Urteil: Die Menge ist klein (entspricht knapp 5 L Benzin, 10,8 : 2,3 ≈ 4,7), aber es wird für wenig Nutzen einfach verbrannt, und es gibt Ersatz wie LED-Kerzen.\n\n**Wann ich ein Urteil ändern würde:** Bei einem Stromausfall wären die Teelichter als Notlicht für mich vertretbar, wenn man keine Taschenlampe hat. Dann ist der Nutzen wirklich nötig.",
+   "coach": [
+    "Sehr stark gemacht, [name]! Ich sehe das Lernziel **„Erdölprodukte in Alltag, Technik und Umwelt bewerten“** als erreicht an, und es ist gespeichert.\n\nDas hat besonders gut geklappt:\n\n- **Zuordnung:** Alle vier Funde sind richtig zugeordnet. Brotdose und Bitumen werden nicht verbrannt. Auch die Raffinerieschritte stimmen genau, besonders bei der Brotdose: Naphtha → Steamcracken → Propen → Polymerisation. Bei Bitumen hast du richtig erkannt, dass es der Rückstand der Vakuumdestillation ist.\n- **Bewertung:** Du nennst ein klares Kriterium: Ist der Nutzen nötig und hält er lange an? Du sagst auch, wie stark es wiegt und dass CO₂ an zweiter Stelle kommt. Damit kommst du zu zwei verschiedenen Urteilen, die man beide nachvollziehen kann. Deine Rechnung stimmt (10,8 kg CO₂, entspricht etwa 4,7 L Benzin). Gut ist auch, dass du ehrlich sagst, die Menge sei klein. Dein Urteil stützt du deshalb auf den Nutzen und den möglichen Ersatz. So eine Bewertung kann man prüfen.\n- **Bedingung:** Das Beispiel mit dem Stromausfall passt sehr gut. Es zeigt: Nicht der Stoff ändert sich, sondern der Einsatz. Deshalb ändert sich auch das Urteil.\n\nAls Nächstes käme das Thema **„Rohstoffvorkommen reflektieren“**. Dabei geht es darum, wo Erdöl und Erdgas im Boden lagern, wie man sie fördert und warum man von Lieferländern abhängig wird. Sollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b95cdf98-fc97-5a94-b133-878922d28156",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rohstoffvorkommen reflektieren\n\nZum Einstieg eine Frage: Viele stellen sich ein Ölfeld wie einen unterirdischen See vor, den man einfach leer pumpt. Warum bleibt dann oft mehr als die Hälfte des Öls im Boden?\n\nDie wichtigsten Grundlagen dazu:\n\n**Wie Lagerstätten entstehen**\n- **Muttergestein:** Vor Millionen von Jahren sanken winzige Algen auf den Meeresgrund und wurden unter Schlamm begraben. Ohne Luft, unter Druck und Wärme wurden daraus Öl und Gas.\n- **Wanderung nach oben:** Öl und Gas sind leichter als Wasser. Deshalb steigen sie durch feine Poren nach oben.\n- **Deckschicht:** Eine dichte Schicht aus Ton oder Salz hält sie auf. Ist sie wie eine Kuppel gewölbt, entsteht eine Falle. Oben sammelt sich Gas, darunter Öl, ganz unten Salzwasser.\n- **Speichergestein:** Das ist zum Beispiel Sandstein. Es ist kein See, sondern eher ein harter Schwamm.\n\n**Wie man fördert**\n1. Zuerst drückt der Druck in der Tiefe das Öl von selbst nach oben.\n2. Lässt der Druck nach, presst man durch eine zweite Bohrung Wasser hinein, das das Öl zur Förderbohrung schiebt.\n3. Trotzdem halten die engen Poren viel Öl fest. Deshalb bleibt oft mehr als die Hälfte im Boden.\n\nGas strömt leichter. Steckt es aber in sehr dichtem Gestein, presst man Wasser und Sand hinein, bis feine Risse entstehen. Das heißt **Fracking** und hat nichts mit Cracken zu tun.\n\n**Reichweite:** Reichweite = förderbare Menge : jährliche Förderung, zum Beispiel 90 Mio. t : 3 Mio. t pro Jahr = 30 Jahre. Das ist eine Momentaufnahme und kein Datum, an dem das Öl zu Ende ist. Sicher ist nur: Öl bildet sich viel zu langsam nach.\n\n**Risiken:**\n- Ölunfälle schaden Wasser und Tieren.\n- Aus undichten Leitungen entweicht Methan, das die Erde stark erwärmt.\n- Die großen Vorkommen liegen in wenigen Ländern. Wer dort kauft, ist abhängig.\n\n---\n\n**Aufgabe: Wenn ein Lieferland ausfällt**\n\nEin Modellland braucht an jedem Wintertag 100 Einheiten Erdgas und fördert selbst keines. Land A liefert davon 54, Land B 30 und Land C 16. In den Speichern liegen 3240 Einheiten.\n\nLand A liefert plötzlich nichts mehr. Wie viele Tage gleicht der Speicher das aus? Welche Annahmen stecken in deiner Rechnung?\n\nZwei Wege stehen zur Wahl: den Speicher verdoppeln, oder die Menge von A gleichmäßig auf A und zwei neue Länder verteilen. Wie viele Tage hält der Speicher jeweils durch, wenn das größte Lieferland ausfällt? Welchen Weg würdest du wählen, und nach welchem Kriterium?\n\nAuch unter dem Land selbst liegt Gas, in sehr dichtem Gestein unter einer Schicht aus Ton. Erkläre, woher es stammt, warum es noch da ist und wie man es fördern könnte. Nenne ein Umweltrisiko und eine Maßnahme dagegen. Warum wäre das Land damit nicht auf Dauer unabhängig?\n\nDu kannst gern mit deiner Idee zur Einstiegsfrage anfangen oder direkt mit der Aufgabe loslegen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Einstiegsfrage:** Das Öl ist kein See, sondern steckt in engen Poren wie in einem harten Schwamm. Auch wenn man Wasser nachpresst, bleibt viel davon hängen.\n\n**1. Speicher, wenn A ausfällt**\nEs fehlen 54 Einheiten pro Tag, also 3240 : 54 = **60 Tage**. Probe: 60 · 54 = 3240.\n\nMeine Annahmen:\n- Der Speicher ist am Anfang mit 3240 voll.\n- Der Verbrauch bleibt bei 100 pro Tag, niemand spart.\n- B und C liefern unverändert weiter, aber auch nicht mehr.\n- Man kann jeden Tag genug aus dem Speicher entnehmen, auch wenn er fast leer ist.\n\n**2. Die zwei Wege**\n- **Speicher verdoppeln:** 6480 : 54 = **120 Tage**\n- **Verteilen:** 54 : 3 = 18. Dann liefern A 18, B 30, C 16 und die zwei neuen je 18 (zusammen 100). Jetzt ist B das größte Lieferland: 3240 : 30 = **108 Tage**\n\nIch würde **verteilen**. Mein Kriterium ist, wie stark ein einzelnes Land das Modellland treffen kann. Der doppelte Speicher hält zwar 12 Tage länger, aber wenn er leer ist, fehlen immer noch 54 %. Beim Verteilen fehlen nur 30 %. Das setzt voraus, dass die neuen Länder nicht gleichzeitig mit A ausfallen. Wenn man sicher wüsste, dass der Ausfall höchstens 120 Tage dauert, wäre der größere Speicher besser.\n\n**3. Gas unter dem eigenen Land**\n- **Herkunft:** Winzige Algen sind auf den Meeresgrund gesunken, wurden unter Schlamm begraben und ohne Luft durch Druck und Wärme zu Gas.\n- **Warum noch da:** Das Gestein ist sehr dicht, deshalb kommt das Gas kaum durch die Poren. Die Tonschicht darüber hält es zusätzlich auf.\n- **Förderung:** Man bohrt in die Schicht und presst Wasser und Sand mit hohem Druck hinein (Fracking). Es entstehen feine Risse, der Sand hält sie offen, und das Gas kann zum Bohrloch strömen.\n- **Risiko:** Durch ein undichtes Bohrloch können Methan oder die eingepresste Flüssigkeit ins Grundwasser gelangen.\n- **Maßnahme:** Das Bohrloch mit Stahlrohren und Zement abdichten und das Grundwasser und Methan in der Umgebung regelmäßig messen.\n- **Nicht auf Dauer unabhängig:** Die Menge ist begrenzt, man bekommt nicht alles heraus, und neues Gas bildet sich viel zu langsam. Irgendwann muss man wieder importieren oder das Gas ersetzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Ausgezeichnete Abgabe, [name]! Ich sehe das Lernziel **„Rohstoffvorkommen reflektieren“** als erreicht an, und es ist gespeichert.\n\nDas hast du gezeigt:\n\n- **Lagerstätte und Förderung:** Du erklärst das Bild vom harten Schwamm richtig: Das Öl bleibt in den Poren hängen, selbst wenn man Wasser nachpresst. Beim Gas aus dem eigenen Land hast du die ganze Kette: Algen → ohne Luft, unter Druck und Wärme → Gas, das im dichten Gestein unter der Tonschicht festsitzt. Fracking erklärst du genau, auch dass der Sand die Risse offen hält.\n- **Rechnen und Annahmen:** 60, 120 und 108 Tage stimmen alle. Deine Annahmen sind vollständig, sogar die zur Entnahmeleistung bei fast leerem Speicher. Besonders gut: Du merkst, dass nach dem Verteilen B das größte Lieferland ist.\n- **Abhängigkeit beurteilen:** Dein Kriterium ist, wie stark ein einzelnes Land das Modellland treffen kann. Mit den 54 % gegenüber 30 % wird es sehr anschaulich. Außerdem nennst du gleich, unter welcher Bedingung der größere Speicher besser wäre. So sieht eine gut begründete Bewertung aus.\n- **Risiko und Endlichkeit:** Mit Grundwasser und Methan nennst du ein passendes Risiko, mit Abdichtung und Messungen eine konkrete Maßnahme dagegen. Auch die Endlichkeit ordnest du richtig ein: begrenzte Menge, nicht alles förderbar, die Neubildung dauert viel zu lange.\n\nAls Nächstes kommt eine **Prüfung: „Öl vor der Insel“**. Sie verbindet Destillation, Cracken, Lagerstätten und die Bewertung von Erdölprodukten, also die letzten Themen. Sie funktioniert wie eine schriftliche Klassenarbeit: Du bekommst alle Teile auf einmal, bearbeitest sie allein und gibst einmal ab.\n\nMöchtest du mit der Prüfung starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2be9e61a-88ea-56fe-8294-ee46e3c9a8ef",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "67817dca-641b-5b76-b688-579875b0555e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "67817dca-641b-5b76-b688-579875b0555e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Prüfung: Öl vor der Insel** (maximal 20 Punkte)\n\nBearbeite alle Teile allein und gib am Ende einmal vollständig ab. Bis dahin prüfe oder kommentiere ich keine Teilantworten.\n\n---\n\nVor einer erfundenen Insel liegt Erdöl im Meeresboden. Eine erfundene Firma will es fördern und auf der Insel verarbeiten. Alle Mengen sind Modellwerte.\n\n**A · Vom Meeresboden in den Turm.** Der Destillationsturm hat drei Böden. Der untere ist 350 °C heiß, der mittlere 215 °C, der obere 125 °C. Von unten strömt Dampf ein. Er enthält vier unverzweigte Alkane. Tu so, als würde jedes für sich allein flüssig.\n\n| Stoff | Formel | Siedetemperatur |\n| --- | --- | --- |\n| Heptan | C₇H₁₆ | 98 °C |\n| Undecan | C₁₁H₂₄ | 196 °C |\n| Tetradecan | C₁₄H₃₀ | 254 °C |\n| Icosan | C₂₀H₄₂ | 343 °C |\n\nWelcher Stoff sammelt sich auf welchem Boden, welcher verlässt den Turm oben als Dampf? Auf einem Boden können sich mehrere Stoffe sammeln oder auch keiner. Erkläre die Reihenfolge mit den Kräften zwischen den Molekülen. Zu welchem Erdölprodukt gehört jeder der vier Stoffe, und wofür braucht man es? Nun kühlt man den mittleren Boden auf 190 °C. Wie ändert sich die Flüssigkeit, die sich dort sammelt?\n\nEin anderes unverzweigtes Alkan kommt vom Turm in den Crackofen. Aus jedem seiner Moleküle entstehen ein Molekül Butan und drei Moleküle Propen. Welche Formel hat das Alkan? Schreib die Gleichung auf. Wie viele Bindungen zwischen Kohlenstoffatomen sind je Molekül gerissen? Schätze mit der Tabelle seine Siedetemperatur und sag, auf welchem Boden es sich vorher gesammelt hatte. Was geschieht im Turm mit seinen Molekülen und was im Crackofen? Erkläre den Unterschied mit den Kräften und Bindungen.\n\nVor dem Bau suchte die Firma die richtige Stelle zum Bohren. Unter dem Meer verläuft eine Schicht aus porösem Sandstein. Vier Probebohrungen zeigen von Norden nach Süden:\n\n| Stelle | Gestein über dem Sandstein | Sandstein beginnt in |\n| --- | --- | --- |\n| 1 | Ton | 2100 m Tiefe |\n| 2 | Ton | 1700 m Tiefe |\n| 3 | Ton | 1950 m Tiefe |\n| 4 | grober Kies | 1600 m Tiefe |\n\nAn welcher Stelle liegt das Öl? Begründe, warum nicht an den drei anderen. Nach einigen Jahren lässt der Druck im Feld nach. Welche der anderen Bohrungen kann die Firma dann nutzen, und wozu?\n\nIm Feld liegen 80 Millionen Tonnen Öl, 35 % davon lassen sich fördern. Geplant sind 2 Millionen Tonnen im Jahr, die Insel verbraucht 5 Millionen. Wird sie durch das Feld unabhängig von anderen Ländern? Begründe mit zwei Rechnungen. Erkläre außerdem mit den Eigenschaften von Öl und Wasser, warum sich ein Ölunfall auf dem Meer schwerer eindämmen lässt als an Land, und nenne eine Folge.\n\n**B · Aus dem Prospekt.** Die Firma wirbt: „Aus unserem Öl machen wir Kunststoff statt Benzin. Dann wird der Kohlenstoff nicht verbrannt, sondern bleibt im Kunststoff. Kunststoff ist also immer besser für das Klima.“ Dazu gehören diese Modellwerte:\n\n| CO₂ je Kilogramm | Benzin | Kunststoff |\n| --- | --- | --- |\n| bei der Herstellung | 0,6 kg | 2,0 kg |\n| beim Verbrennen | 3,2 kg | 3,1 kg |\n\nWas stimmt an der Werbung, was nicht? Rechne für Einwegbecher, die nach einem Fest in die Müllverbrennung kommen. Bewerte dann zwei Einsätze desselben Kunststoffs: den Einwegbecher und ein Wasserrohr, das 50 Jahre im Boden liegt. Nenne dein Kriterium und wie stark es für dich wiegt.\n\n---\n\nViel Erfolg! Sag mir bitte deutlich, wenn deine Abgabe vollständig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "67817dca-641b-5b76-b688-579875b0555e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Meeresboden in den Turm**\n\n**Böden:** Der Dampf steigt auf und kühlt ab. Ein Stoff wird auf dem ersten Boden flüssig, der kälter ist als seine Siedetemperatur.\n\n| Ort | Stoff | Produkt und Verwendung |\n|---|---|---|\n| unten, 350 °C | keiner (auch Icosan siedet schon bei 343 °C) | – |\n| Mitte, 215 °C | Tetradecan und Icosan | Tetradecan: Diesel/Heizöl zum Fahren und Heizen. Icosan: Paraffin- bzw. Schmierölbereich, für Kerzen oder zum Schmieren |\n| oben, 125 °C | Undecan | Kerosin für Flugzeuge |\n| verlässt den Turm als Dampf | Heptan | Benzin für Autos |\n\n**Reihenfolge:** Je länger die Kette, desto größer die Berührungsfläche und desto stärker die Van-der-Waals-Kräfte zwischen den Molekülen. Man braucht mehr Energie, um sie zu trennen, also ist die Siedetemperatur höher. Lange Moleküle werden deshalb schon weiter unten flüssig.\n\n**Mitte auf 190 °C:** Jetzt wird dort auch Undecan flüssig (196 °C > 190 °C). Die Flüssigkeit enthält dann drei Stoffe, siedet im Schnitt niedriger und ist dünnflüssiger.\n\n**Crackofen:** C₄H₁₀ + 3 C₃H₆ ergibt 13 C und 28 H, das Alkan ist also **C₁₃H₂₈**.\n\nC₁₃H₂₈ → C₄H₁₀ + 3 C₃H₆\n\n- **Bindungen:** Aus einer Kette werden vier Stücke, also sind **3 C–C-Bindungen** gerissen. Probe: vorher 12; nachher hat Butan 3 und jedes Propen 2 C–C-Verknüpfungen (die Doppelbindung als eine gezählt), zusammen 9.\n- **Siedetemperatur:** Von C₁₁ (196 °C) bis C₁₄ (254 °C) sind es etwa 19 °C je C-Atom, also rund **235 °C** für C₁₃.\n- **Boden:** der mittlere (215 °C).\n- **Unterschied:** Im Turm verdampfen und kondensieren die Moleküle nur. Dabei werden die schwachen Van-der-Waals-Kräfte zwischen ihnen überwunden bzw. neu gebildet, die Moleküle bleiben gleich. Im Crackofen reißen die viel stärkeren Elektronenpaarbindungen im Molekül, und es entstehen neue Stoffe.\n\n**Bohrstelle:** Das Öl liegt bei **Stelle 2**. Öl ist leichter als Wasser und steigt im Sandstein nach oben, bis eine dichte Schicht es aufhält. Bei 2 liegt der Sandstein höher als bei 1 und 3 und hat Ton darüber, das ist eine Kuppelfalle.\n- 1 und 3: Der Sandstein liegt tiefer, das Öl ist von dort nach oben gewandert.\n- 4: Der Sandstein liegt zwar am höchsten, aber grober Kies ist durchlässig. Dort kann sich kein Öl halten. Von 2 trennt ihn die Senke bei 3.\n\n**Druck lässt nach:** Durch die Bohrungen 1 oder 3 kann man Wasser einpressen, das das Öl zur Stelle 2 schiebt. Ich nehme an, dass sie im wasserführenden Teil derselben Sandsteinschicht liegen.\n\n**Unabhängigkeit:**\n- Förderbar: 80 Mio. t · 0,35 = 28 Mio. t\n- Jährlich: 2 von 5 Mio. t sind nur 40 %, es fehlen 3 Mio. t pro Jahr.\n- Dauer: 28 : 2 = 14 Jahre. Selbst wenn man den ganzen Bedarf fördern könnte, wären es nur 28 : 5 = 5,6 Jahre.\n\nDie Insel wird also **nicht unabhängig**.\n\n**Ölunfall:** Öl ist leichter als Wasser und löst sich nicht darin. Es schwimmt oben, breitet sich als dünner Film weit aus und wird von Wind und Wellen weitergetrieben. An Land versickert es langsamer, bleibt eher an einer Stelle und kann mit dem Boden ausgebaggert werden. Folge: Das Gefieder von Seevögeln verklebt, sie kühlen aus und können sterben.\n\n**B · Aus dem Prospekt**\n\n**Richtig:** Solange der Kunststoff nicht verbrannt wird, bleibt der Kohlenstoff darin. Dann sind es je kg nur 2,0 kg CO₂, bei Benzin 0,6 + 3,2 = 3,8 kg.\n\n**Falsch ist das „immer“:** Ein Einwegbecher, der verbrannt wird, kommt auf 2,0 + 3,1 = **5,1 kg CO₂ je kg**. Das sind 1,3 kg mehr als bei Benzin.\n\n**Mein Kriterium** ist wie vorher der Nutzen: Ist er nötig und hält er lange? Das wiegt für mich am stärksten, das CO₂ kommt an zweiter Stelle.\n\n- **Einwegbecher:** nicht vertretbar. Er wird nur kurz benutzt, verursacht 5,1 kg CO₂ je kg und lässt sich durch Mehrwegbecher ersetzen.\n- **Wasserrohr:** vertretbar. Wasserversorgung ist nötig, und das Rohr hält 50 Jahre. Bleibt es im Boden, sind es 2,0 kg je kg. Selbst wenn es später verbrannt wird, verteilen sich die 5,1 kg auf 50 Jahre (etwa 0,1 kg pro Jahr).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Hervorragend, [name]: **20 von 20 Punkten**, die Prüfung **„Öl vor der Insel“** ist bestanden und als gemeistert gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n**A1 · Destillationsturm: 4/4**\nAlle Stoffe sind den richtigen Böden zugeordnet. Du hast auch erkannt, dass der untere Boden leer bleibt. Kettenlänge, Berührungsfläche und Van-der-Waals-Kräfte begründen die Reihenfolge sauber. Die Folge der Kühlung auf 190 °C stimmt: Undecan kommt dazu, und die Flüssigkeit siedet insgesamt niedriger.\nEin Unterschied zur Musterlösung: Dort wird Icosan wie Tetradecan dem Diesel und Heizöl zugeordnet. Du ordnest es dem Bereich von Paraffin und Schmieröl zu. Das ist fachlich auch vertretbar, denn C₂₀ liegt genau an der Grenze zwischen schwerem Heizöl und Schmierölbereich. Deshalb gibt es keinen Abzug.\n\n**A2 · Crackofen: 4/4**\nC₁₃H₂₈ und die Gleichung stimmen. Drei Bindungen sind gerissen, und deine Gegenprobe mit 12 − 9 Bindungen geht sogar über die Musterlösung hinaus. Deine Schätzung von 235 °C passt zum mittleren Boden. Auch den Unterschied hast du genau getroffen: Im Turm werden nur die zwischenmolekularen Kräfte überwunden, im Crackofen reißen Elektronenpaarbindungen in den Molekülen.\n\n**A3 · Bohrstelle: 4/4**\nStelle 2 ist richtig, weil dort die dichte Tondecke über dem höchsten Punkt des Sandsteins liegt. Alle drei anderen Stellen schließt du korrekt aus, besonders Stelle 4 wegen des durchlässigen Kieses. Zum Wassereinpressen wählst du Stelle 1 oder 3. Die Musterlösung ergänzt noch ausdrücklich, warum Stelle 4 dafür nicht geht: Sie liegt zu hoch, und das Wasser käme von dort nicht unter das Öl.\n\n**A4 · Reichweite und Ölunfall: 4/4**\n28 Mio. t, 14 Jahre und 40 % sind richtig, und das Urteil „nicht unabhängig“ ist klar. Deine zusätzliche Rechnung mit 5,6 Jahren ist ein schöner Zusatz. Den Ölfilm, wie er sich ausbreitet und was er bei Seevögeln anrichtet, beschreibst du gut. Die Musterlösung nennt als Grund noch, dass Öl unpolar ist und sich deshalb nicht mit Wasser mischt. Das wäre eine passende Ergänzung zu deinem Satz „löst sich nicht darin“.\n\n**B · Werbung prüfen: 4/4**\nDu hast den richtigen Kern der Werbung genannt und das falsche „immer“ mit 5,1 kg gegenüber 3,8 kg widerlegt. Becher und Rohr bewertest du mit klarem Kriterium und Gewicht unterschiedlich. Die Umrechnung von 5,1 kg auf 50 Jahre beim Rohr ist ein starkes Argument. Die Musterlösung nennt noch zwei Gedanken:\n- Wird die Wärme aus der Müllverbrennung genutzt, schrumpft der Abstand zum Benzin.\n- Wer Hygiene stärker gewichtet, kann Einwegbecher zum Beispiel im Krankenhaus vertreten.\n\nAls Nächstes käme das Thema **„Brennstoffe vergleichen“**. Dort geht es darum, Brennstoffe wie Erdgas und Benzin fair zu vergleichen, je Kilogramm, je Liter oder je Kilogramm CO₂. Möchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "67817dca-641b-5b76-b688-579875b0555e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "67817dca-641b-5b76-b688-579875b0555e",
+      "expectedStateVersion": 64,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "67817dca-641b-5b76-b688-579875b0555e",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 32.1,
+    "learner": 24.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,851 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "266dd3f5-85eb-5df4-a1fb-9282406dbe9e",
+ "label": "predicting-cell-voltages",
+ "title": "Zellspannungen vorhersagen",
+ "taskId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+ "contentSha256": "sha256:ce053c7fccff4234bc52795e3defc809208dadf157549047a3e2d9cc7019d6a8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 34: working note in English before confirm_skillpilot_completion_contract: \"Guidance: confirm contract, reload, then set active goal.\""
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendBuild": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c76e1bac74cd13706407dcaafb18d5fa9b5245c7642e35e0f42b31dc1e5700be"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:a44ddd14e56c3ee67da588c93913104351a111f9086d7a4652db6deb2003e55e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "even-pure-water-contains-ions",
+   "strong-and-weak-acids",
+   "electricity-from-two-metals",
+   "predicting-cell-voltages",
+   "using-and-disposing-of-batteries"
+  ],
+  "leftOpen": [
+   "Übung: Gewinnung seltener Metalle für Spannungsquellen diskutieren"
+  ],
+  "status": "interrupted",
+  "turns": 53,
+  "conversations": 11,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q3-gk/autopilot/walk-autopilot-transcript-53.json",
+   "finalSha256": "sha256:3dd56da0c63be70d6d91d726ca9956ab7d78c00ebd5d4fbbaea6c07b02a47f9c",
+   "sha256": "sha256:63e797aa5403df4e78f3207c8a64d09638431dd87576acc6978b1447cedb9c16",
+   "bytes": 203723,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 28,
+   "firstGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "chosenBy": "backend",
+   "startedInTurn": 27
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+     "completed": true,
+     "turn": 32,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 30,
+   "conversation": 7,
+   "stoppedAtGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 31,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0f14e80b4031c1858b59308a5c41acefc41913ffcc8ab2344d3874fe0bc95f77",
+    "rubricRevision": "sha256:661e3c56bc0ccff0a4e753f6309d9cfb1f5fe90373c261ef6576e2e9ff39f2dd",
+    "fingerprint": "sha256:dd6750741c50d312782db34577d256fb492d335e21e2e8807ada9449492b501f",
+    "passedAt": "2026-12-24T15:35:15.410961Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 34,
+   "taskCoverage": 1,
+   "handedInTurn": 35,
+   "evaluatedInTurn": 35,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 35,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 35,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0f14e80b4031c1858b59308a5c41acefc41913ffcc8ab2344d3874fe0bc95f77",
+    "rubricRevision": "sha256:661e3c56bc0ccff0a4e753f6309d9cfb1f5fe90373c261ef6576e2e9ff39f2dd",
+    "fingerprint": "sha256:dd6750741c50d312782db34577d256fb492d335e21e2e8807ada9449492b501f",
+    "passedAt": "2026-12-24T15:35:15.410961Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+   "toTitle": "Primärzellen und Batterietypen fachlich beurteilen",
+   "to": {
+    "block": "using-and-disposing-of-batteries",
+    "unitId": "d156b43f-1109-51ef-b3ab-1a51e0aa023b"
+   },
+   "turn": 35,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 27,
+   "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 7
+  },
+  {
+   "turn": 35,
+   "goalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 34,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Guidance: confirm contract, reload, then set active goal."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:32:31.306Z",
+   "endedAt": "2026-12-24T15:33:10.201Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:33:10.963Z",
+   "endedAt": "2026-12-24T15:35:26.633Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8be14f15-2258-58e6-ae4e-38953f5d0570": "Spannungsreihen nutzen",
+  "02a96418-56a6-5fa3-925b-1466c133a9b1": "Im Ätzbad",
+  "c8844ac6-c414-5a0e-9fcd-7d0a82177d09": "Primärzellen und Batterietypen fachlich beurteilen",
+  "f81fdd93-360c-5863-8a5a-ac3bf86abc85": "Strom für ein Herz",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie"
+ },
+ "cost": {
+  "coachUsd": 1.5416,
+  "learnerUsd": 0.1522,
+  "totalUsd": 1.6938
+ },
+ "startedAt": "2026-12-24T15:32:31.306Z",
+ "finishedAt": "2026-12-24T15:35:26.633Z",
+ "transcript": [
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Eine Zelle ohne Flüssigkeit**\n\n**Teilgleichungen**\nDas Lithium wird dünner und Iod verschwindet. Lithium wird also zu Li⁺ oxidiert und Iod zu I⁻ reduziert.\n\n- Lithiumseite (Oxidation): Li → Li⁺ + e⁻ | ·2\n- Iodseite (Reduktion): I₂ + 2 e⁻ → 2 I⁻\n- Summe: **2 Li + I₂ → 2 LiI**\n\nKontrolle: 2 Li und 2 I auf beiden Seiten, die Ladung ist links und rechts 0.\n\nLithium ist **Minuspol** und **Anode**, die Iodseite ist **Pluspol** und **Kathode**.\n\n**Stromkreis**\n- Außen bewegen sich **Elektronen** im Draht vom Lithium durch das Gerät zur Iodseite.\n- Innen wandern **Li⁺-Ionen** durch die LiI-Schicht vom Lithium zur Iodseite.\n- Begründung: Auf der Lithiumseite entstehen positive Ladungen (Li⁺), auf der Iodseite negative (I⁻). Zum Ausgleich müssen die Li⁺-Ionen zu den I⁻-Ionen wandern. Die I⁻-Ionen können nicht in die Gegenrichtung wandern.\n- Die Schicht wächst deshalb **auf der Iodseite** weiter, weil dort die ankommenden Li⁺-Ionen auf die neu gebildeten I⁻-Ionen treffen.\n\n**Die weiteren Zellen**\n- Brom macht aus I⁻ Iod, nimmt dem I⁻ also Elektronen weg. Br₂ ist damit ein stärkerer Akzeptor als I₂.\n- Iod macht aus S²⁻ Schwefel. I₂ ist damit ein stärkerer Akzeptor als Schwefel.\n- Rangfolge der Akzeptoren: Br₂ > I₂ > S.\n- Bei gleichem Donator Lithium gibt der stärkere Akzeptor die höhere Spannung: **Brom 3,5 V, Schwefel 2,2 V** (dazwischen liegt Iod mit 2,8 V).\n\nDas andere Metall in der dritten Rechnung gibt bei gleichem Akzeptor eine kleinere Spannung. Es gibt also **weniger leicht Elektronen ab als Lithium**. Es ist das schwächere Reduktionsmittel, ist edler und steht in der Redoxreihe rechts von Lithium.\n\n**B · Weg mit der Schicht?**\n\n**Was stimmt:** Die Li⁺-Ionen müssen durch die Schicht wandern. Je dicker sie wird, desto länger ist der Weg und desto kleiner der Strom. Eine dünnere Schicht wäre also günstig für den Strom.\n\n**Was nicht stimmt:** Ganz weglassen darf man sie nicht. Die Schicht leitet Li⁺-Ionen, aber keine Elektronen. Deshalb müssen die Elektronen den Umweg über den Draht und das Gerät nehmen. Ohne Schicht berührt das Iod direkt das Lithium, und die Elektronen gehen dort unmittelbar vom Li auf das I₂ über. Das ist wie ein Kurzschluss im Inneren: Das Gerät bekommt nicht mehr Strom, sondern der Umsatz läuft an ihm vorbei, und die Energie wird als Wärme frei.\n\n**Lagerung ohne Gerät**\n- **Mit Schicht:** Die Elektronen können weder durch den offenen Draht noch durch die Schicht. Wandern ein paar Li⁺-Ionen los, ohne dass Elektronen nachkommen, baut sich eine Ladungstrennung auf, die weitere Ionen zurückhält. Lithium und Iod werden daher im Modell praktisch nicht verbraucht.\n- **Ohne Schicht (Produkte ständig entfernt):** Lithium und Iod reagieren laufend direkt miteinander, auch ohne angeschlossenes Gerät. Beide werden verbraucht, bis einer der Stoffe aufgebraucht ist. Die Zelle wäre dann leer, bevor man sie benutzt.\n\nDie Schicht begrenzt also den Strom, sie ist aber auch nötig, weil sie die beiden Stoffe trennt und gleichzeitig die Ionen leitet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Prüfung „Strom für ein Herz“ bestanden!** 🎉 Nach meiner Einschätzung ist dieses Ziel damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 · Teilgleichungen, Summe, Pole (3/3):** Du hast aus den Beobachtungen richtig geschlossen: Lithium wird dünner, also oxidiert, und Iod verschwindet, also wird es reduziert. Beide Teilgleichungen stimmen, der Elektronenausgleich auch, und die Summe 2 Li + I₂ → 2 LiI ist korrekt. Minuspol/Anode und Pluspol/Kathode hast du richtig zugeordnet.\n- **A2 · Stromkreis (3/3):** Du hast genau getrennt, was außen und was innen geschieht: Außen fließen Elektronen vom Lithium zum Iod, innen wandern Li⁺-Ionen zur Iodseite. Die Richtung hast du sauber mit den Ladungen begründet, die auf beiden Seiten der Schicht entstehen. Dass die Schicht auf der Iodseite wächst, hast du richtig erkannt und begründet.\n- **A3 · Rückwärtsfrage (3/3):** Aus beiden Lösungsversuchen hast du die Rangfolge Br₂ > I₂ > S abgeleitet. Daraus folgt bei gleichem Donator die richtige Zuordnung: Brom 3,5 V, Schwefel 2,2 V. Beim dritten Metall hast du korrekt geschlossen, dass es ein schwächerer Donator und damit edler als Lithium ist.\n- **B · Miras Vorschlag (3/3):** Du hast den richtigen Teil bestätigt: Ein längerer Weg durch die Schicht bedeutet weniger Strom. Den Denkfehler hast du am Weg der Elektronen gezeigt: Ohne Schicht gehen sie direkt vom Li auf das I₂ über und umgehen das Gerät. Dein Vergleich mit einem inneren Kurzschluss trifft es genau. Auch den Vergleich der Lagerung hast du richtig gezogen: Mit Schicht wird im Modell praktisch nichts verbraucht, ohne Schicht reagieren beide Stoffe weiter.\n\n**Vergleich mit der Musterlösung**\nDeine Argumentation deckt sich in allen Punkten mit der Musterlösung. Der Kernsatz dort lautet: *„Erst die Schicht zwingt die Elektronen auf den Weg durch das Gerät.“* Genau das hast du mit deinem Schlussgedanken ausgedrückt: Die Schicht trennt die beiden Stoffe und leitet trotzdem die Ionen. Bei der Lagerung bist du sogar etwas weiter gegangen als die Musterlösung. Du hast erklärt, warum ohne äußeren Stromkreis auch kaum Ionen wandern: Es baut sich eine Ladungstrennung auf. Das ist fachlich schlüssig.\n\n---\n\nAls Nächstes käme das Thema **„Spannungsreihen nutzen“**. Dort geht es darum, wie man mit Standardpotenzialen Zellspannungen wie die 1,10 V beim Daniell-Element berechnet und die Richtung von Redoxreaktionen vorhersagt.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Spannungsreihen nutzen\n\nSchön, dass du weitermachst! Du hast dieses Ziel schon begonnen. Kurze Frage vorab: **Was hast du dazu schon geklärt oder gelöst?** Dann mache ich genau dort weiter.\n\nKurz zur Erinnerung, worum es geht:\n\n**Warum zeigt eine Zink-Kupfer-Zelle rund 1,10 V an?**\n- Jede Halbzelle bekommt ein **Standardpotenzial E⁰**, gemessen gegen die **Standard-Wasserstoffelektrode**. Die ist auf 0 V festgelegt, ähnlich wie der Meeresspiegel bei Berghöhen.\n- Sortiert man die Redoxpaare nach E⁰, erhält man die **Spannungsreihe**:\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| Cu/Cu²⁺ | +0,34 V |\n| H₂/2 H⁺ | 0 V |\n| Zn/Zn²⁺ | −0,76 V |\n\n- **Leerlaufspannung:** U = E⁰(Kathode, Akzeptorseite) − E⁰(Anode, Donatorseite) = 0,34 V − (−0,76 V) = **1,10 V**\n- **Redoxrichtung:** Der Donator des Paars mit dem **kleineren** Potenzial gibt Elektronen an den Akzeptor des Paars mit dem **größeren** Potenzial ab. Ein negatives E⁰ heißt also nicht „reagiert nicht“. Es heißt: Dieser Donator gibt leichter Elektronen ab als Wasserstoff.\n- Verdoppelst du eine Teilgleichung, **bleibt E⁰ gleich**. Eine Spannung ist Energie pro Ladung.\n\n**Zum Einstieg eine Frage an dich:**\nMagnesium hat E⁰(Mg/Mg²⁺) = −2,37 V. Was meinst du: Gibt Magnesium in einer Säure Elektronen an H⁺-Ionen ab? Und welche Leerlaufspannung hätte eine Magnesium-Kupfer-Zelle unter Standardbedingungen?\n\nSchreib einfach, was du schon gemacht hast, oder probier die Frage direkt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c8844ac6-c414-5a0e-9fcd-7d0a82177d09"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich hab mir noch nichts richtig notiert, also probiere ich direkt deine Frage.\n\n**Gibt Mg in Säure Elektronen ab?**\nE⁰(Mg/Mg²⁺) = −2,37 V ist kleiner als E⁰(H₂/2 H⁺) = 0 V. Mg ist also der Donator und H⁺ der Akzeptor:\nMg + 2 H⁺ → Mg²⁺ + H₂\nJa, Magnesium löst sich und es entsteht Wasserstoff.\n\n**Leerlaufspannung Mg-Cu-Zelle**\nCu hat das größere Potenzial und ist die Kathode, Mg ist die Anode.\nU = E⁰(Kathode) − E⁰(Anode) = 0,34 V − (−2,37 V) = 2,71 V\n\nKurze Probe: Das ist mehr als bei Zn-Cu (1,10 V). Das passt, weil Mg noch weiter unten in der Reihe liegt.",
+   "coach": [
+    "Sehr gut, beides stimmt:\n- **Richtung:** Du hast richtig begründet, dass Mg mit dem kleineren Potenzial der Donator ist und H⁺ der Akzeptor. Die Gleichung Mg + 2 H⁺ → Mg²⁺ + H₂ ist korrekt.\n- **Spannung:** 0,34 V − (−2,37 V) = **2,71 V** ist richtig. Deine Probe mit Zn-Cu ist ein guter Check.\n\nNoch offen sind zwei Dinge: ein Fall, in dem eine Reaktion **nicht** abläuft, und die Frage, was das **Vorzeichen** eines Potenzials gegenüber einem Bezugspunkt bedeutet. Beides steckt in dieser Aufgabe:\n\n---\n\n**Brom aus Meerwasser**\n\nIm Meerwasser gibt es Bromid-Ionen, Br⁻. Um daraus Brom zu gewinnen, leitet man in geschlossenen Anlagen Chlor hinein. Chlor und Brom sind giftig, zu Hause geht das nicht.\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| 2 Cl⁻/Cl₂ | +1,36 V |\n| 2 Br⁻/Br₂ | +1,07 V |\n| 2 I⁻/I₂ | +0,54 V |\n\n**a)** Vergleiche die Standardpotenziale. Warum kann Chlor Bromid-Ionen zu Brom oxidieren? Warum eignet sich Iod dafür nicht? Schreib die Gleichung für die Reaktion mit Chlor auf.\n\n**b)** Betrachte eine Modellzelle unter Standardbedingungen. Zwei Grafitstäbe leiten den Strom, ohne selbst zu reagieren. Der eine steht in einer Lösung mit I⁻-Ionen in Kontakt mit festem I₂. Der andere steht in einer Lösung mit Br⁻-Ionen in Kontakt mit flüssigem Br₂. Eine Salzbrücke verbindet die Lösungen. Welcher Stab ist der Minuspol? Ist er Anode oder Kathode? Berechne die Leerlaufspannung.\n\n**c)** Ein Spannungsmesser zeigt das Potenzial am roten Anschluss minus das am schwarzen an. Rot bleibt am Stab auf der Iodseite. Schwarz liegt zuerst an der Standard-Wasserstoffelektrode, dann am Stab auf der Bromseite. Welche Werte zeigt das Gerät jeweils an? Ein Mitschüler meint, bei negativer Anzeige könnten Iodid-Ionen keine Elektronen abgeben. Erkläre ihm das Vorzeichen und prüfe seine Aussage.\n\n---\n\nLass dir Zeit. Du kannst auch Teil für Teil schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für heute! Du hast die Redoxrichtung bei Magnesium und die Zellspannung von 2,71 V selbstständig richtig hergeleitet. Wenn du wieder einsteigst, kannst du direkt mit der Aufgabe „Brom aus Meerwasser“ weitermachen. Bis zum nächsten Mal und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Spannungsreihen nutzen\n\nFalls du schon früher an diesem Thema gearbeitet hast: Sag mir kurz, was davon schon sitzt. Sonst fangen wir einfach hier an.\n\n**Worum es geht:** Eine Zink-Kupfer-Zelle zeigt rund 1,10 V an. Du musst aber nicht jede mögliche Zelle einzeln messen. Wie Berghöhen über dem Meeresspiegel bekommt jede Halbzelle einen Wert gegenüber einem festen Nullpunkt. Dieser Nullpunkt ist die **Standard-Wasserstoffelektrode** mit 0 V. So entsteht das **Standardpotenzial E⁰**.\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| Cu/Cu²⁺ | +0,34 V |\n| H₂/2 H⁺ | 0 V |\n| Zn/Zn²⁺ | −0,76 V |\n\nDaraus lassen sich drei Dinge ablesen:\n- **Richtung:** Der Donator des Paars mit dem *kleineren* Potenzial gibt Elektronen an den Akzeptor des Paars mit dem *größeren* Potenzial ab. Zink gibt also Elektronen an Cu²⁺ ab.\n- **Spannung:** U = E⁰(Kathode, Akzeptorseite) − E⁰(Anode, Donatorseite) = 0,34 V − (−0,76 V) = **1,10 V**\n- **Vorzeichen:** Ein Minus heißt *nicht* „reagiert nicht“. Es heißt: Dieser Donator gibt Elektronen leichter ab als Wasserstoff.\n\nWichtig noch: Verdoppelst du eine Teilgleichung, bleibt E⁰ gleich. Spannung ist Energie pro Ladung, und beide verdoppeln sich.\n\n---\n\n**Übung: Brom aus Meerwasser**\n\nIm Meerwasser gibt es Bromid-Ionen (Br⁻). Um daraus Brom zu gewinnen, leitet man in geschlossenen Anlagen Chlor hinein. Chlor und Brom sind giftig, zu Hause geht das nicht.\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| 2 Cl⁻/Cl₂ | +1,36 V |\n| 2 Br⁻/Br₂ | +1,07 V |\n| 2 I⁻/I₂ | +0,54 V |\n\n1. Vergleiche die Standardpotenziale. Warum kann Chlor Bromid-Ionen zu Brom oxidieren? Warum eignet sich Iod dafür nicht? Schreib die Gleichung für die Reaktion mit Chlor auf.\n\n2. Betrachte eine Modellzelle unter Standardbedingungen. Zwei Grafitstäbe leiten den Strom, ohne selbst zu reagieren. Der eine steht in einer Lösung mit I⁻-Ionen in Kontakt mit festem I₂, der andere in einer Lösung mit Br⁻-Ionen in Kontakt mit flüssigem Br₂. Eine Salzbrücke verbindet die Lösungen. Welcher Stab ist der Minuspol? Ist er Anode oder Kathode? Berechne die Leerlaufspannung.\n\n3. Ein Spannungsmesser zeigt das Potenzial am roten Anschluss minus das am schwarzen an. Rot bleibt am Stab auf der Iodseite. Schwarz liegt zuerst an der Standard-Wasserstoffelektrode, dann am Stab auf der Bromseite. Welche Werte zeigt das Gerät jeweils an? Ein Mitschüler meint, bei negativer Anzeige könnten Iodid-Ionen keine Elektronen abgeben. Erkläre ihm das Vorzeichen und prüfe seine Aussage.\n\nLass dir Zeit. Wenn du bei einem Teil hängst, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c8844ac6-c414-5a0e-9fcd-7d0a82177d09"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Chlor und Bromid:** E⁰(Cl₂) = +1,36 V ist größer als E⁰(Br₂) = +1,07 V. Also gibt Br⁻ (das Paar mit dem kleineren Potenzial) Elektronen an Cl₂ ab:\nCl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂ (Ladung links −2, rechts −2, passt).\nIod geht nicht, weil +0,54 V kleiner als +1,07 V ist. I₂ ist ein schwächerer Akzeptor und kann Br⁻ die Elektronen nicht wegnehmen.\n\n2. **Modellzelle:** Iod hat das kleinere Potenzial, also gibt I⁻ die Elektronen ab: 2 I⁻ → I₂ + 2 e⁻. Der Stab auf der Iodseite ist damit die Anode und der Minuspol. Auf der Bromseite läuft Br₂ + 2 e⁻ → 2 Br⁻ (Kathode).\nU = 1,07 V − 0,54 V = **0,53 V**\n\n3. **Anzeigen (rot minus schwarz):**\n- Schwarz an der Wasserstoffelektrode: 0,54 V − 0 V = **+0,54 V**\n- Schwarz an der Bromseite: 0,54 V − 1,07 V = **−0,53 V**\n\nZum Mitschüler: Das Minus sagt nur, dass der rote Anschluss das niedrigere Potenzial hat als der schwarze. Seine Aussage stimmt nicht, denn gerade hier ist die Iodseite der Minuspol, und dort geben die I⁻-Ionen Elektronen ab. Gegenüber Wasserstoff ist die Anzeige dagegen positiv. Da wäre unter Standardbedingungen also H₂ der Donator und I₂ würde Elektronen aufnehmen. Ob I⁻ Elektronen abgibt, hängt also vom Partner ab.",
+   "coach": [
+    "Sehr stark, das war komplett richtig:\n\n- **Teil 1:** Du hast die Richtung sauber aus dem Vergleich der Potenziale begründet: Der Donator des unteren Paars gibt Elektronen an den Akzeptor des oberen Paars ab. Die Gleichung Cl₂ + 2 Br⁻ → 2 Cl⁻ + Br₂ hast du auch auf Ladung geprüft. Auch der Grund, warum Iod nicht funktioniert, stimmt: Es ist der schwächere Akzeptor.\n- **Teil 2:** Du hast die Iodseite richtig als Anode und Minuspol erkannt und die Elektrodenreaktionen stimmen. U = 1,07 V − 0,54 V = 0,53 V ist richtig.\n- **Teil 3:** Beide Anzeigen (+0,54 V und −0,53 V) hast du korrekt aus dem jeweiligen Bezugspunkt hergeleitet. Die Aussage des Mitschülers hast du überzeugend widerlegt. Besonders gut ist dein Schluss, dass es vom Partner abhängt, ob I⁻ Elektronen abgibt. Genau das ist der Kern der Spannungsreihe.\n\nDamit beherrschst du nach meiner Einschätzung das Lernziel **„Spannungsreihen nutzen“**, und es ist gespeichert. 🎉\n\nAls Nächstes ist 1 Lernkarte aus dieser Einheit fällig. Danach käme die Prüfung **„Im Ätzbad“**. Dort sagst du mit Standardpotenzialen voraus, welche Metalle angegriffen werden, und wählst Halbzellen für eine bestimmte Spannung aus.\n\nSollen wir mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "02a96418-56a6-5fa3-925b-1466c133a9b1"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit ist gerade 1 Lernkarte fällig. Du kannst sie jetzt im Lernkarten-Fenster üben und dort auch selbst bewerten.\n\nSag Bescheid, wenn du fertig bist. Dann geht es mit der Prüfung **„Im Ätzbad“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "chemistry-q3",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Guidance: confirm contract, reload, then set active goal.",
+    "Dein aktives Lernziel: Im Ätzbad\n\nDas ist eine **Prüfung**. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst dann alles auf einmal ab. Vorher gebe ich keine Hinweise und prüfe auch keine Zwischenschritte. Es gibt **maximal 12 Punkte**.\n\n---\n\nEine Werkstatt ätzt feine Kontakte aus Nickelblech. Ein Schutzlack bedeckt alles, was stehen bleiben soll. An den blanken Stellen nehmen Fe³⁺-Ionen aus dem Bad Elektronen vom Nickel auf. Sie werden zu Fe²⁺-Ionen, und Nickel geht als Ni²⁺ in Lösung.\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| Au/Au³⁺ | +1,50 V |\n| Fe²⁺/Fe³⁺ | +0,77 V |\n| Sn/Sn²⁺ | −0,14 V |\n| Ni/Ni²⁺ | −0,26 V |\n| Fe/Fe²⁺ | −0,44 V |\n\nIn einer Halbzelle mit dem Paar Fe²⁺/Fe³⁺ steht ein Stab aus Grafit in einer Lösung mit beiden Ionen. Nutze in allen Teilen ein vereinfachtes Modell. Vergleiche nur die angegebenen Redoxpaare anhand ihrer Standardpotenziale. Lass den Einfluss der Konzentrationen und weitere Reaktionen im Bad außer Betracht.\n\n**A · Frisch und verbraucht.**\n\nIm frischen Bad gibt es viele Fe³⁺-Ionen. Im verbrauchten Bad sind keine mehr übrig, dafür viele Fe²⁺- und Ni²⁺-Ionen. Man prüft ein Eisenblech, ein Zinnblech und einen Golddraht jeweils einzeln in getrennten Proben beider Bäder. Welche Metalle werden angegriffen, welche nicht? Entscheide alle sechs Fälle mit der Tabelle und begründe. Schreib für einen Fall, in dem etwas geschieht, die Gleichung auf.\n\nDie Werkstatt will aus zwei Paaren der Tabelle eine Zelle zum Prüfen ihrer Messgeräte bauen. Das teure Gold scheidet für den Bau aus. Die berechnete Leerlaufspannung unter Standardbedingungen soll möglichst nahe bei 1 V liegen. Welche zwei Paare passen am besten? Zeig durch Rechnung und Vergleich, warum deine Wahl dem Ziel am nächsten kommt. Nenne Minuspol, Pluspol, Anode und Kathode.\n\nAm Bad hängt ein Messfühler. Er zeigt das Potenzial der untersuchten Halbzelle abzüglich des Potenzials seiner Bezugselektrode R an. Misst er eine Halbzelle mit dem Paar Sn/Sn²⁺ unter Standardbedingungen, zeigt er im Rechenbeispiel −0,35 V an. Welches Potenzial hätte R in der Tabelle? Was zeigt der Fühler für die Standard-Wasserstoffelektrode an? Erkläre, warum für Zinn zwei verschiedene Werte richtig sein können und wie der Nullpunkt der Tabelle festgelegt ist.\n\n**B · Gold zurückholen.**\n\nIm Modell liegen die Goldteilchen in einer Lösung als Au³⁺-Ionen vor. Um das Gold zurückzuholen, will die Werkstatt eine Lösung mit Fe²⁺-Ionen dazugeben. Jonas rechnet in einem erfundenen Gespräch vor: „Ein Au³⁺-Ion nimmt drei Elektronen auf, ein Fe²⁺-Ion gibt nur eines ab. Man braucht also drei Fe²⁺-Ionen, und darum zählt ihr Potenzial dreifach: 1,50 V − 3 · 0,77 V = −0,81 V. Das ist negativ, also scheidet sich kein Gold ab.“\n\nWas stimmt an seinem Gedankengang, was nicht? Erkläre, welche Rolle die Zahl der übertragenen Elektronen bei der Rechnung spielt. Berechne die Potenzialdifferenz für die vorgeschlagene Reaktion und nenn die Produkte, die du beim Mischen erwartest.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du irgendwo nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02a96418-56a6-5fa3-925b-1466c133a9b1"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02a96418-56a6-5fa3-925b-1466c133a9b1"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c8844ac6-c414-5a0e-9fcd-7d0a82177d09"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 34,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Frisch und verbraucht**\n\nRegel: Ein Metall wird angegriffen, wenn im Bad ein Akzeptor aus einem Paar mit *größerem* E⁰ als dem des Metalls ist.\n\n*Frisches Bad* (Akzeptor Fe³⁺, +0,77 V):\n- **Eisen:** wird angegriffen, da −0,44 V < +0,77 V.\n- **Zinn:** wird angegriffen, da −0,14 V < +0,77 V.\n- **Gold:** wird nicht angegriffen, da +1,50 V > +0,77 V.\n\n*Verbrauchtes Bad* (Akzeptoren Ni²⁺ mit −0,26 V und Fe²⁺ mit −0,44 V; Fe²⁺ nimmt hier Elektronen auf und wird zu Fe):\n- **Eisen:** wird angegriffen, weil Ni²⁺ (−0,26 V) über Fe (−0,44 V) liegt. Mit Fe²⁺ allein passiert nichts, da es dasselbe Paar ist.\n- **Zinn:** wird nicht angegriffen, da −0,14 V größer ist als −0,26 V und −0,44 V.\n- **Gold:** wird nicht angegriffen, da +1,50 V noch viel größer ist.\n\nGleichung (Zinn, frisches Bad): Sn + 2 Fe³⁺ → Sn²⁺ + 2 Fe²⁺ (Ladung links +6, rechts +6)\n\n**Messzelle** (ohne Gold, alle sechs Kombinationen):\n\n| Paare | U | Abstand zu 1 V |\n| --- | --- | --- |\n| Fe³⁺-Paar / Fe | 0,77 − (−0,44) = 1,21 V | 0,21 V |\n| Fe³⁺-Paar / Ni | 0,77 − (−0,26) = 1,03 V | **0,03 V** |\n| Fe³⁺-Paar / Sn | 0,77 − (−0,14) = 0,91 V | 0,09 V |\n| Sn / Ni | 0,12 V | 0,88 V |\n| Sn / Fe | 0,30 V | 0,70 V |\n| Ni / Fe | 0,18 V | 0,82 V |\n\nAm besten passen **Ni/Ni²⁺ und Fe²⁺/Fe³⁺** mit 1,03 V.\n- Der Nickelstab ist der **Minuspol** und die **Anode** (Ni → Ni²⁺ + 2 e⁻).\n- Der Grafitstab ist der **Pluspol** und die **Kathode** (Fe³⁺ + e⁻ → Fe²⁺).\n\n**Messfühler**\n\nAnzeige = E(Halbzelle) − E(R)\n−0,35 V = −0,14 V − E(R), also **E(R) = +0,21 V**\n\nFür die Standard-Wasserstoffelektrode: 0 V − 0,21 V = **−0,21 V**\n\nFür Zinn sind −0,14 V und −0,35 V beide richtig, weil man nur Potenzialunterschiede messen kann. Der Wert hängt davon ab, womit man vergleicht: −0,14 V gilt gegen Wasserstoff, −0,35 V gegen R. Der Nullpunkt der Tabelle ist eine Festlegung: Die Standard-Wasserstoffelektrode (Platin, von H₂ mit Normdruck umspült, H⁺ mit 1 mol/L) bekommt 0 V.\n\n**B · Gold zurückholen**\n\n*Richtig* ist, dass Au³⁺ drei Elektronen aufnimmt, Fe²⁺ eines abgibt und man deshalb drei Fe²⁺ pro Au³⁺ braucht.\n\n*Falsch* ist, das Potenzial mit 3 zu multiplizieren. Die Spannung ist Energie pro Ladung. Bei dreifacher Stoffmenge verdreifachen sich Energie und Ladung, der Quotient bleibt gleich. Die Elektronenzahl bestimmt also nur das Mengenverhältnis in der Gleichung, nicht E⁰.\n\nU = 1,50 V − 0,77 V = **+0,73 V**\n\nDie Differenz ist positiv, also läuft die Reaktion im Modell ab:\nAu³⁺ + 3 Fe²⁺ → Au + 3 Fe³⁺ (Ladung links +9, rechts +9)\n\nBeim Mischen erwarte ich **festes Gold**, das sich abscheidet, und **Fe³⁺-Ionen** in der Lösung. Jonas' Schluss ist damit falsch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** 🎉 Nach meiner Bewertung hast du die Prüfung **„Im Ätzbad“** gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung der einzelnen Teile:**\n\n- **A · Sechs Fälle (3/3):** Alle sechs Entscheidungen stimmen. Im frischen Bad werden Eisen und Zinn angegriffen, im verbrauchten Bad nur Eisen. Besonders gut: Du hast dich nicht vom negativen Vorzeichen täuschen lassen. Entscheidend ist nur, welches Paar tiefer liegt. Auch deine Bemerkung zu Fe²⁺ und Eisen (dasselbe Paar, also keine Reaktion) ist richtig. Die Gleichung Sn + 2 Fe³⁺ → Sn²⁺ + 2 Fe²⁺ geht in Atomen und Ladungen auf. Die Musterlösung nimmt stattdessen Fe + Ni²⁺ → Fe²⁺ + Ni aus dem verbrauchten Bad, beide sind gleichwertig.\n- **A · Messzelle (3/3):** Du hast vollständig verglichen und die Vorzeichen richtig behandelt. Ni mit Fe²⁺/Fe³⁺ kommt mit 1,03 V am nächsten an 1 V heran. Deine Tabelle mit allen sechs Kombinationen ist sogar ausführlicher als die Musterlösung. Die Musterlösung argumentiert kürzer: Unter den drei negativen Paaren beträgt der größte Abstand nur 0,30 V. Auch Pole und Elektroden hast du richtig zugeordnet.\n- **A · Messfühler (3/3):** E(R) = +0,21 V und −0,21 V für die Wasserstoffelektrode sind richtig. Deine Erklärung mit den zwei verschiedenen Nullpunkten trifft den Kern genau: Die Wasserstoffelektrode bekommt per Vereinbarung 0 V.\n- **B · Gold (3/3):** Du hast genau getrennt, was an Jonas' Gedankengang stimmt (Verhältnis 1 : 3) und was falsch ist (das Verdreifachen). Die Begründung mit „Energie pro Ladung“ ist sauber. Die 0,73 V, die Gleichung und die Produkte Gold und Fe³⁺ stimmen.\n\nInsgesamt eine sehr klare und sorgfältige Abgabe.\n\nAls Nächstes käme das Lernziel **„Primärzellen und Batterietypen fachlich beurteilen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "02a96418-56a6-5fa3-925b-1466c133a9b1",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8844ac6-c414-5a0e-9fcd-7d0a82177d09",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.1,
+    "learner": 15.6
+   }
+  }
+ ]
+}

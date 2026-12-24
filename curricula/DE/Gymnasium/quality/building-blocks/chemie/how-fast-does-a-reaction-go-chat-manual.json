@@ -1,0 +1,831 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "087525fb-2698-5df5-9665-764c0fa4926b",
+ "label": "how-fast-does-a-reaction-go",
+ "title": "Wie schnell läuft eine Reaktion?",
+ "taskId": "ff714f2c-f03b-540c-9132-29dc842d6403",
+ "contentSha256": "sha256:d6d800dea43687d37166d8b42d9d2d26d463a30613c208acc561754163af3f6b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendBuild": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36242b58af9267999a0d860c3e4b7d7c7a29894bc8e2169d5b275b12f1616b5e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3459c4dfd52e5732d5382d20725c012d3fa0a69bba60008d5c26ead2de8874a3",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 12,
+  "sequence": [
+   "heat-work-and-internal-energy",
+   "measuring-heat-of-reaction-and-finding-it-by-a-detour",
+   "reaction-enthalpies-from-tables-and-bonds",
+   "how-fast-does-a-reaction-go",
+   "collisions-that-lead-to-a-reaction"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 59,
+  "conversations": 11,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q2-gk/manual/walk-manual-transcript-59.json",
+   "finalSha256": "sha256:f66b34ce502509fae720963f8cb70ee0782528a63488b68e8a1c9d0c94c336df",
+   "sha256": "sha256:9c6630138627cdd17220c522da87e309d5bc55265818a0aad7c2572cfecc0fed",
+   "bytes": 246003,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 31,
+   "firstGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 35
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+     "completed": true,
+     "turn": 39,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 7,
+   "stoppedAtGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ff714f2c-f03b-540c-9132-29dc842d6403",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d55c385404b2e152cdc63595a837a34f756391ce215119f14861ed0d7e44f383",
+    "rubricRevision": "sha256:2d5abde62c05f6e9e9dd6dc4c78c3979b901e81b504cae77efec8f2ba3de14bf",
+    "fingerprint": "sha256:75bd95a08b8c7794274482c4e56e34a67141934dbe165e7ffe753ec4111f260f",
+    "passedAt": "2026-12-24T15:33:32.165611Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d55c385404b2e152cdc63595a837a34f756391ce215119f14861ed0d7e44f383",
+    "rubricRevision": "sha256:2d5abde62c05f6e9e9dd6dc4c78c3979b901e81b504cae77efec8f2ba3de14bf",
+    "fingerprint": "sha256:75bd95a08b8c7794274482c4e56e34a67141934dbe165e7ffe753ec4111f260f",
+    "passedAt": "2026-12-24T15:33:32.165611Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+   "toTitle": "Einflussfaktoren diskutieren",
+   "to": {
+    "block": "collisions-that-lead-to-a-reaction",
+    "unitId": "2a5669fc-8918-5c72-a1e1-2745a365129f"
+   },
+   "turn": 43,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 35,
+   "goalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "ff714f2c-f03b-540c-9132-29dc842d6403",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:30:08.125Z",
+   "endedAt": "2026-12-24T15:31:40.185Z",
+   "checksPassed": false,
+   "failures": [
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:31:40.989Z",
+   "endedAt": "2026-12-24T15:34:13.947Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "56bc6377-1291-58bc-b433-5b9f673888e9": "Geschwindigkeiten bestimmen",
+  "ff714f2c-f03b-540c-9132-29dc842d6403": "Wie lange bleibt es violett?",
+  "3ce81f96-4fbb-5022-88b7-337a000315ed": "Einflussfaktoren diskutieren",
+  "81373fb7-2a4a-5b2c-acd0-b4e775acaa65": "Gleichgewichtsdynamik nachweisen"
+ },
+ "cost": {
+  "coachUsd": 1.4294,
+  "learnerUsd": 0.1648,
+  "totalUsd": 1.5942
+ },
+ "startedAt": "2026-12-24T15:30:08.125Z",
+ "finishedAt": "2026-12-24T15:34:13.947Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energieerhaltung und Hess-Satz abrufen\n\nHier geht es darum, die Lernkarten zu diesem Thema sicher abrufen zu können: Energieerhaltung in offenen, geschlossenen und isolierten Systemen und den Satz von Hess. „Enthalpien berechnen“ hast du schon nachgewiesen, darauf baut dieses Ziel auf.\n\nGerade sind keine Karten zur Wiederholung fällig. Du kannst so weitermachen:\n\n1. **Karteikarten lernen:** Du übst die Karten im Cockpit und wiederholst sie.\n2. **Mit dem Lerncoach prüfen:** Ich frage die Karten hier im Chat ab, ohne Hilfestellung. Damit kannst du das Lernziel abschließen.\n\nWas möchtest du machen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "9ca180a2-07f7-559e-bf3a-d638ebbea75d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "56bc6377-1291-58bc-b433-5b9f673888e9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca180a2-07f7-559e-bf3a-d638ebbea75d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geschwindigkeiten bestimmen\n\nIch habe das erste Thema aus der Liste genommen. Wenn du lieber ein anderes machen möchtest, sag einfach Bescheid.\n\n**Worum es geht:** Kalkstein in Salzsäure schäumt zuerst heftig und perlt dann nur noch. Wann reagiert er am schnellsten, und wie misst man das?\n\n$$\\mathrm{CaCO_3 + 2\\,H_3O^+ \\rightarrow Ca^{2+} + CO_2 + 3\\,H_2O}$$\n\nDas entstehende CO₂ wird in einer Gasspritze aufgefangen (20 °C, Normaldruck):\n\n| Zeit in s | 0 | 30 | 60 | 90 | am Ende |\n|---|---|---|---|---|---|\n| Gas in mL | 0 | 48 | 72 | 84 | 96 |\n\nDie **Reaktionsgeschwindigkeit** gibt an, wie stark sich die Stoffmenge oder die Konzentration eines Stoffes pro Zeit ändert. Hier beobachtest du stattdessen das Gasvolumen.\n\n**Zum Einstieg eine Frage an dich:** Woran erkennst du in der Tabelle, wann die Reaktion am schnellsten läuft? Und wie würdest du eine Geschwindigkeit für die ersten 30 Sekunden ausrechnen?\n\nProbier ruhig eine eigene Idee. Wenn du lieber zuerst eine Erklärung möchtest, zum Beispiel zum Unterschied zwischen mittlerer und momentaner Geschwindigkeit (Sekante oder Tangente), sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81373fb7-2a4a-5b2c-acd0-b4e775acaa65"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Reaktion ist dort am schnellsten, wo in gleicher Zeit am meisten Gas dazukommt, also in den ersten 30 s (48 mL, danach nur noch 24 mL und 12 mL). Für die mittlere Geschwindigkeit rechne ich ΔV/Δt = (48 mL − 0 mL) / (30 s − 0 s) = 1,6 mL/s.",
+   "coach": [
+    "Genau richtig. Am meisten Gas kommt in den ersten 30 s dazu (48 mL, danach 24 mL und 12 mL). Und 1,6 mL/s ist die mittlere Geschwindigkeit in diesem Abschnitt. Geometrisch ist das die Steigung der **Sekante**, also der Geraden durch die Kurvenpunkte bei 0 s und 30 s.\n\nZwei Dinge gehören noch zum Lernziel:\n- **Momentane Geschwindigkeit:** Das ist die Steigung der **Tangente** an genau einem Zeitpunkt. Sie ist nicht dasselbe wie das Mittel seit dem Start.\n- **Konzentration statt Volumen:** Wenn ein Stoff verbraucht wird, nimmt seine Konzentration ab und die Steigung ist negativ. Mit einem Minuszeichen davor wird die Verbrauchsgeschwindigkeit positiv:\n  $\\bar v = -\\dfrac{\\Delta c}{\\Delta t}$\n\nWenn du dazu noch etwas erklärt haben möchtest, frag gern. Sonst kommt hier eine Aufgabe, die alles verbindet.\n\n---\n\n**Magnesium am pH-Messgerät**\n\nIm Fachraum liegt viel Magnesiumband in 50 mL Salzsäure. Ein Rührer mischt, ein Wasserbad hält die Temperatur gleich.\n\n$$\\mathrm{Mg + 2\\,H_3O^+ \\rightarrow Mg^{2+} + H_2 + 2\\,H_2O}$$\n\nDiesmal fängt niemand das Gas auf. Stattdessen zeigt ein Messgerät den pH-Wert. Die Werte sind gerechnet, nicht gemessen:\n\n| Zeit | 0 min | 7 min | 14 min | 21 min |\n|---|---|---|---|---|\n| pH | 1,0 | 1,3 | 1,6 | 1,9 |\n\n1. Rechne jeden pH-Wert in c(H₃O⁺) um. Wie schnell werden die Oxonium-Ionen in jedem Abschnitt im Mittel verbraucht? Nutze dafür die ungerundeten Konzentrationen.\n2. Zeichne oder beschreibe die glatte Kurve von c(H₃O⁺) gegen die Zeit. Schätze die momentane Verbrauchsgeschwindigkeit bei 14 min. Nenne die beiden Punkte für deine Rechnung und vergleiche das Ergebnis mit dem Mittel seit dem Start.\n3. Jemand sagt: „Der pH-Wert steigt in jedem Abschnitt um 0,3. Die Reaktion läuft also die ganze Zeit gleich schnell.“ Stimmt das? Berechne zur Kontrolle, welches Volumen Wasserstoff in den ersten 7 min entsteht und wie viel in den nächsten 7 min. Ein Mol Gas nimmt hier 24 L ein.\n\nLass dir Zeit. Du kannst die Teile auch einzeln schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Heute hast du „Energieerhaltung und Hess-Satz abrufen“ abgeschlossen und gespeichert. „Geschwindigkeiten bestimmen“ ist noch nicht abgeschlossen und bleibt dein aktives Lernziel. Du kannst nächstes Mal dort weitermachen.\n\nSchöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geschwindigkeiten bestimmen\n\n**Worum geht's?** Kalkstein in Salzsäure schäumt erst heftig, dann perlt er nur noch. Wann reagiert er am schnellsten? Dafür brauchst du die **Reaktionsgeschwindigkeit**. Sie gibt an, wie stark sich Stoffmenge oder Konzentration pro Zeit ändert.\n\n**Die Kernideen am Kalkstein-Beispiel** (CO₂ wird in einer Gasspritze aufgefangen):\n\n| Zeit in s | 0 | 30 | 60 | 90 | am Ende |\n|---|---|---|---|---|---|\n| Gas in mL | 0 | 48 | 72 | 84 | 96 |\n\n- **Mittlere Geschwindigkeit** = Steigung der **Sekante** (Zuwachs ÷ Dauer): 0–30 s → 48 mL / 30 s = 1,6 mL/s. Danach sind es 0,80 und dann 0,40 mL/s.\n- **Momentane Geschwindigkeit** = Steigung der **Tangente** an einem Punkt. Bei 60 s etwa (105 − 39) mL / 120 s ≈ 0,55 mL/s. Das ist deutlich weniger als das Mittel seit dem Start (72/60 = 1,2 mL/s). Ohne Zeichnung kannst du die Steigung aus zwei Nachbarpunkten abschätzen, die gleich weit davor und danach liegen.\n- **Bei einem Edukt** sinkt die Konzentration, die Steigung ist also negativ. Mit einem Minuszeichen davor wird die Verbrauchsgeschwindigkeit positiv: v̄ = −Δc/Δt.\n\nAm Anfang ist die Kurve am steilsten, die Reaktion also am schnellsten.\n\n---\n\n**Deine Übung: Magnesium am pH-Messgerät**\n\nIn 50 mL Salzsäure liegt viel Magnesiumband. Ein Rührer mischt, ein Wasserbad hält die Temperatur konstant.\n\nMg + 2 H₃O⁺ → Mg²⁺ + H₂ + 2 H₂O\n\nDas Gas wird diesmal nicht aufgefangen. Stattdessen zeigt ein Messgerät den pH-Wert (die Werte sind berechnet, nicht gemessen):\n\n| Zeit | 0 min | 7 min | 14 min | 21 min |\n|---|---|---|---|---|\n| pH | 1,0 | 1,3 | 1,6 | 1,9 |\n\n1. Rechne jeden pH-Wert in c(H₃O⁺) um. Wie schnell werden die Oxonium-Ionen in jedem Abschnitt im Mittel verbraucht? Rechne mit den ungerundeten Konzentrationen.\n2. Zeichne oder beschreibe die glatte Kurve von c(H₃O⁺) gegen die Zeit. Schätze die momentane Verbrauchsgeschwindigkeit bei 14 min. Nenne die beiden Punkte, mit denen du rechnest, und vergleiche das Ergebnis mit dem Mittel seit dem Start.\n3. Jemand sagt: „Der pH-Wert steigt in jedem Abschnitt um 0,3. Die Reaktion läuft also die ganze Zeit gleich schnell.“ Stimmt das? Berechne zur Kontrolle, wie viel Wasserstoff in den ersten 7 min entsteht und wie viel in den nächsten 7 min. Ein Mol Gas nimmt hier 24 L ein.\n\nDu kannst alles auf einmal lösen oder Teil für Teil vorgehen. Wenn du irgendwo hängst oder eine Frage zur Erklärung hast, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81373fb7-2a4a-5b2c-acd0-b4e775acaa65"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.1
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Umrechnung mit c(H₃O⁺) = 10^(−pH) mol/L**\n\n| t in min | 0 | 7 | 14 | 21 |\n|---|---|---|---|---|\n| c in mol/L | 0,1000 | 0,0501 | 0,0251 | 0,0126 |\n\nMittlere Verbrauchsgeschwindigkeit v̄ = −Δc/Δt:\n- 0–7 min: (0,1000 − 0,0501) / 7 = **0,0071 mol/(L·min)**\n- 7–14 min: (0,0501 − 0,0251) / 7 = **0,0036 mol/(L·min)**\n- 14–21 min: (0,0251 − 0,0126) / 7 = **0,0018 mol/(L·min)**\n\n**2. Kurve und Momentangeschwindigkeit**\n\nDie Kurve startet bei 0,1 mol/L, fällt am Anfang steil und wird dann immer flacher. Sie nähert sich der Null, und c halbiert sich etwa alle 7 min.\n\nFür 14 min nehme ich die Punkte (7 | 0,0501) und (21 | 0,0126):\nv ≈ −(0,0126 − 0,0501) / 14 = **0,0027 mol/(L·min)**\n\nMittel seit dem Start: (0,1000 − 0,0251) / 14 = 0,0054 mol/(L·min). Das ist etwa doppelt so groß wie der Momentanwert, weil am Anfang viel schneller verbraucht wurde.\n\n**3. Die Behauptung stimmt nicht.** Der pH-Wert ist logarithmisch. +0,3 heißt, dass sich c(H₃O⁺) jedes Mal ungefähr halbiert. Die Hälfte von immer weniger ist aber eine immer kleinere Menge.\n\nPro 2 H₃O⁺ entsteht 1 H₂:\n- 0–7 min: n(H₃O⁺) = 0,0499 mol/L · 0,050 L = 0,00249 mol, also n(H₂) = 0,00125 mol und V = 0,00125 · 24 L ≈ **30 mL**\n- 7–14 min: n(H₃O⁺) = 0,0250 mol/L · 0,050 L = 0,00125 mol, also n(H₂) = 0,000625 mol und V ≈ **15 mL**\n\nKontrolle: In der gleichen Zeit entsteht nur halb so viel Gas, die Reaktion wird also langsamer. Das passt zu Aufgabe 1.",
+   "coach": [
+    "Sehr stark, deine Lösung stimmt in allen drei Teilen:\n\n- **Teil 1:** Du hast pH-Werte richtig in Konzentrationen umgerechnet. Die drei mittleren Verbrauchsgeschwindigkeiten (0,0071 / 0,0036 / 0,0018 mol/(L·min)) haben das richtige Vorzeichen und die richtige Einheit.\n- **Teil 2:** Für die Momentangeschwindigkeit bei 14 min hast du sinnvoll zwei Nachbarpunkte gewählt, die gleich weit davor und danach liegen (≈ 0,0027 mol/(L·min)). Außerdem hast du sauber zwischen ihr und dem Mittel seit dem Start (≈ 0,0054 mol/(L·min)) unterschieden.\n- **Teil 3:** Die Behauptung hast du doppelt widerlegt: mit dem logarithmischen pH-Wert und mit den Gasvolumina (≈ 30 mL gegenüber ≈ 15 mL). Dabei hast du auch das Verhältnis 2 : 1 von H₃O⁺ zu H₂ richtig genutzt.\n\nAus meiner Sicht beherrschst du **dieses Lernziel** („Geschwindigkeiten bestimmen“) damit, und es ist jetzt gespeichert. 🎉\n\nAls Nächstes stehen dir unter anderem diese Themen offen:\n- **Wie lange bleibt es violett?** Das ist eine Prüfung zu genau dem, was du gerade geübt hast: mittlere und momentane Geschwindigkeiten, Verbrauch und eine Vorhersage für einen größeren Ansatz.\n- **Einflussfaktoren diskutieren:** Wie Stoffart, Konzentration, Zerteilungsgrad und Temperatur die Reaktionsgeschwindigkeit beeinflussen, erklärt mit der Stoßtheorie.\n- Außerdem: *Gleichgewichtsdynamik nachweisen*, *Wissenschaftliche Gültigkeitskriterien anwenden*, *Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten* und *Chemische Sachverhalte fachlich diskutieren*.\n\nWillst du mit einem dieser Themen weitermachen, und wenn ja, mit welchem? Oder hast du vorher noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "56bc6377-1291-58bc-b433-5b9f673888e9",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ff714f2c-f03b-540c-9132-29dc842d6403"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern! Welches Thema möchtest du als Nächstes angehen?\n\n1. **Wie lange bleibt es violett?**: Prüfung zu Reaktionsgeschwindigkeiten, passt direkt zu dem, was du gerade gemacht hast\n2. **Einflussfaktoren diskutieren**: wie Konzentration, Temperatur, Zerteilungsgrad und Stoffart die Geschwindigkeit beeinflussen, erklärt mit der Stoßtheorie\n3. **Gleichgewichtsdynamik nachweisen**\n4. **Wissenschaftliche Gültigkeitskriterien anwenden**\n5. **Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten**\n6. **Chemische Sachverhalte fachlich diskutieren**\n\nSchreib einfach die Nummer oder den Namen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wie lange bleibt es violett?\n\nDas ist eine **Prüfung** und funktioniert wie eine schriftliche Arbeit. Du bearbeitest alle Teile allein und gibst sie dann gesammelt ab. Bis zur Abgabe kann ich nichts prüfen und keine Tipps geben. Erreichbar sind **maximal 12 Punkte**. Die Kurve kannst du zeichnen (z. B. als Foto) oder beschreiben.\n\n---\n\nRhabarber schmeckt sauer, auch wegen der Oxalsäure H₂C₂O₄ darin. In saurer Lösung reagiert Oxalsäure mit Permanganat-Ionen MnO₄⁻, die Wasser kräftig violett färben:\n\n**2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H₃O⁺ → 2 Mn²⁺ + 10 CO₂ + 14 H₂O**\n\nIm Fachraum misst ein Gerät, wie viel Licht durch eine Probe fällt. Daraus bestimmt es die Permanganatkonzentration. Im Modell trägt nur Permanganat zur Farbe bei. Temperatur und Lösungsvolumen bleiben konstant. Oxalsäure und Oxonium-Ionen sind im Überschuss vorhanden. Zähle für den Verbrauch der Oxalsäure alle ihre Formen zusammen. Alle Daten sind Modellwerte. 1 mmol ist ein Tausendstel Mol.\n\n**A · Dem Violett zusehen.** Ansatz 1 hat ein Volumen von 100 mL.\n\n| Zeit in min | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|---|\n| c(MnO₄⁻) in mmol/L | 2,00 | 1,94 | 1,76 | 1,22 | 0,50 | 0,14 | 0,02 |\n\nIn welcher Minute nimmt die Konzentration der Oxalsäure im Mittel am schnellsten ab und mit welcher Geschwindigkeit? Berechne dazu für jede der sechs Minuten die mittlere Verbrauchsgeschwindigkeit von Permanganat. Erkläre das Minuszeichen in der Formel.\n\nZeichne oder beschreibe eine glatte Kurve der Permanganatkonzentration gegen die Zeit. Schätze daraus die momentane Verbrauchsgeschwindigkeit bei 2 min. Zeige deinen Weg mit den beiden verwendeten Punkten. Vergleiche dein Ergebnis mit dem Mittel der darauffolgenden Minute und erkläre den Unterschied.\n\nAnsatz 2 enthält zusätzlich von Anfang an etwas Mangan(II)-Salz mit Mn²⁺-Ionen. Die Anfangskonzentration von Permanganat ist unbekannt. Alle übrigen Bedingungen sind wie in Ansatz 1. Nach 4 min ist im Modell kein Permanganat mehr übrig. Bekannt sind folgende mittlere Verbrauchsgeschwindigkeiten für Permanganat:\n\n| Abschnitt | 0 bis 0,5 min | 0,5 bis 1 min | 1 bis 2 min | 2 bis 4 min |\n|---|---|---|---|---|\n| v̄ in mmol/(L·min) | 1,7 | 1,3 | 0,44 | 0,03 |\n\nWelche Konzentrationen hatte Permanganat in Ansatz 2 nach 2 min, nach 1 min, nach 0,5 min und ganz am Anfang? Vergleiche die zeitlichen Verläufe der Geschwindigkeiten. Welche Vermutung über die Rolle der Mn²⁺-Ionen passt zum Vergleich und zur Gleichung?\n\n**B · Fünfmal so viel.** Karim wiederholt Ansatz 1 mit 500 mL statt 100 mL. Anfangskonzentrationen und Temperatur bleiben gleich. Beide Lösungen sind gut durchmischt. Im Modell hängt die Verbrauchsgeschwindigkeit pro Liter nur von den jeweiligen Konzentrationen und der Temperatur ab. Das Gerät vergleicht gleich dicke Flüssigkeitsschichten. Bei höchstens 0,02 mmol/L gilt die Probe als fast farblos.\n\nKarim meint: „In jeder Minute reagieren jetzt fünfmal so viele Permanganat-Ionen. Die Reaktion ist also fünfmal so schnell. Schon nach gut einer Minute ist die Lösung fast farblos.“ Prüfe seine Aussagen. Berechne für die kleine und die große Portion die zwischen 4 und 5 min verbrauchte Stoffmenge an Permanganat. Bei welcher vollen Minute ist die große Portion erstmals fast farblos? Begründe.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Viel Erfolg! 💪"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ff714f2c-f03b-540c-9132-29dc842d6403",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff714f2c-f03b-540c-9132-29dc842d6403",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3ce81f96-4fbb-5022-88b7-337a000315ed"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff714f2c-f03b-540c-9132-29dc842d6403",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Wie lange bleibt es violett?**\n\n**A1 · Mittlere Geschwindigkeiten (Ansatz 1)**\n\nv̄ = −Δc/Δt mit Δt = 1 min, in mmol/(L·min):\n\n| Minute | 0–1 | 1–2 | 2–3 | 3–4 | 4–5 | 5–6 |\n|---|---|---|---|---|---|---|\n| v̄(MnO₄⁻) | 0,06 | 0,18 | 0,54 | 0,72 | 0,36 | 0,12 |\n\nProbe: Die Summe ist 1,98 = 2,00 − 0,02.\n\nOxalsäure nimmt **zwischen 3 und 4 min** am schnellsten ab. Laut Gleichung werden pro 2 MnO₄⁻ 5 H₂C₂O₄ verbraucht:\nv̄(Oxalsäure) = 5/2 · 0,72 = **1,80 mmol/(L·min)**\n\nMinuszeichen: Die Konzentration eines Edukts sinkt, also ist Δc negativ. Durch das Minus wird die Verbrauchsgeschwindigkeit positiv.\n\n**A2 · Kurve und Momentangeschwindigkeit bei 2 min**\n\nDie Kurve ist wie ein umgekehrtes S. Sie beginnt bei 2,00 und fällt erst sehr flach, wird dann immer steiler (am steilsten etwa zwischen 3 und 4 min) und läuft danach flach gegen null aus.\n\nDie Tangente bei 2 min schätze ich mit den Punkten (1 | 1,94) und (3 | 1,22):\nv ≈ −(1,22 − 1,94)/(3 − 1) = **0,36 mmol/(L·min)**\n\nDas Mittel von 2 bis 3 min ist 0,54 mmol/(L·min), also größer. Der Grund ist, dass die Reaktion in diesem Bereich noch schneller wird. Die Kurve ist nach 2 min steiler als bei 2 min selbst.\n\n**A3 · Ansatz 2**\n\nIch rechne rückwärts von c(4 min) = 0, mit c(früher) = c(später) + v̄ · Δt:\n- c(2 min) = 0 + 0,03 · 2 = **0,06 mmol/L**\n- c(1 min) = 0,06 + 0,44 · 1 = **0,50 mmol/L**\n- c(0,5 min) = 0,50 + 1,3 · 0,5 = **1,15 mmol/L**\n- c(0) = 1,15 + 1,7 · 0,5 = **2,00 mmol/L**\n\nVergleich: Ansatz 2 startet mit der gleichen Konzentration wie Ansatz 1. Er ist gleich am Anfang am schnellsten und wird dann immer langsamer. Ansatz 1 beginnt langsam, wird bis zur 4. Minute schneller und erst danach langsamer.\n\nVermutung: Mn²⁺ beschleunigt die Reaktion, wirkt also als Katalysator. Laut Gleichung entsteht Mn²⁺ auch als Produkt. In Ansatz 1 ist am Anfang noch keines zugesetzt, erst mit der Zeit sammelt es sich an und die Reaktion beschleunigt sich selbst (Autokatalyse). Später wird sie langsamer, weil das Permanganat ausgeht. Der Vergleich passt zu dieser Vermutung, beweist aber den genauen Mechanismus nicht.\n\n**B · Karims Aussagen**\n\nZwischen 4 und 5 min ist Δc = 0,50 − 0,14 = 0,36 mmol/L. Mit n = Δc · V:\n- 100 mL: 0,36 mmol/L · 0,100 L = **0,036 mmol**\n- 500 mL: 0,36 mmol/L · 0,500 L = **0,18 mmol**\n\n1. „Fünfmal so viele Ionen pro Minute“: Das stimmt, 0,18 ist das Fünffache von 0,036.\n2. „Die Reaktion ist fünfmal so schnell“: Das gilt nur für die umgesetzte Stoffmenge pro Zeit in der ganzen Portion. Die Geschwindigkeit pro Liter (Δc/Δt) bleibt gleich, weil Konzentrationen und Temperatur gleich sind. Es sind fünfmal so viele Ionen, aber auch fünfmal so viele müssen reagieren.\n3. „Nach gut einer Minute fast farblos“: Das ist falsch. Nach 1 min sind es noch 1,94 mmol/L, die Lösung ist also noch kräftig violett.\n\nDie große Portion hat denselben c-t-Verlauf wie die kleine, und das Gerät vergleicht gleich dicke Schichten. Nach 5 min sind es 0,14 mmol/L (noch über 0,02), nach 6 min 0,02 mmol/L. Sie ist also **erstmals bei 6 min** fast farblos.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Wie lange bleibt es violett?“ mit **12 von 12 Punkten** bestanden, und das Ergebnis ist gespeichert. 🎉\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** · Mittlere Geschwindigkeiten | 3/3 | Alle sechs Werte stimmen. Mit dem Verhältnis 5 : 2 kommst du auf die richtige Oxalsäure-Geschwindigkeit von 1,8 mmol/(L·min) zwischen 3 und 4 min. Das Minuszeichen hast du richtig begründet. Die Probe mit der Summe 1,98 war ein schöner Extra-Check. |\n| **A2** · Momentangeschwindigkeit | 3/3 | Die Kurvenform (umgekehrtes S) ist richtig. Für die Schätzung hast du zwei Nachbarpunkte gewählt, die gleich weit vor und nach 2 min liegen (≈ 0,36 mmol/(L·min)). Den Vergleich mit 0,54 hast du über die danach steiler werdende Kurve begründet. |\n| **A3** · Ansatz 2 rückwärts | 3/3 | Du hast richtig Geschwindigkeit × Dauer gerechnet: 0,06 → 0,50 → 1,15 → 2,00 mmol/L. Die Verläufe hast du verglichen und die Rolle von Mn²⁺ als entstehendes Produkt erkannt, das die Reaktion beschleunigt (Autokatalyse). Gut ist auch der Hinweis, dass der Vergleich den Mechanismus nicht beweist. |\n| **B** · Karims Aussagen | 3/3 | Die Stoffmengen 0,036 mmol und 0,18 mmol stimmen. Du hast sauber unterschieden: Die Stoffmenge pro Zeit ist fünffach, die Konzentrationsänderung pro Liter bleibt gleich. Die Lösung ist deshalb erst bei 6 min fast farblos. |\n\n**Vergleich mit der Musterlösung:** Sie geht genauso vor wie du. Bei A2 legt sie zusätzlich eine gezeichnete Tangente an, durch etwa 2,44 mmol/L bei 0 min und 1,08 mmol/L bei 4 min. Das ergibt ≈ 0,34 mmol/(L·min). Deine Schätzung über die Nachbarpunkte (0,36) ist laut Musterlösung genauso gültig. Einen exakten Momentanwert legen die Tabellenpunkte ohnehin nicht fest.\n\nAls Nächstes könntest du mit **Einflussfaktoren diskutieren** weitermachen. Dabei geht es darum, wie Konzentration, Temperatur, Zerteilungsgrad und Stoffart die Geschwindigkeit beeinflussen, erklärt mit der Stoßtheorie. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ff714f2c-f03b-540c-9132-29dc842d6403",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ff714f2c-f03b-540c-9132-29dc842d6403",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ff714f2c-f03b-540c-9132-29dc842d6403",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3ce81f96-4fbb-5022-88b7-337a000315ed"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.3,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einflussfaktoren diskutieren\n\n**Die Frage dahinter:** Eine Geologin tropft kalte, verdünnte Salzsäure auf zwei helle Steine. Auf dem Kalkstein schäumt es sofort, auf dem Dolomit CaMg(CO₃)₂ fast gar nicht. Kratzt sie etwas Dolomit zu Pulver oder nimmt sie warme Säure, schäumt auch er. Was ist dann bei den Teilchen anders?\n\n**Stoßtheorie, kurz und knapp:** Oxonium-Ionen geben Protonen an Carbonat-Ionen ab. Dafür müssen sie zusammenstoßen, doch nicht jeder Stoß führt zur Reaktion. Ein Stoß ist nur **wirksam**, wenn\n1. die Teilchen zusammen mindestens die **Aktivierungsenergie** mitbringen und\n2. sie in **passender Lage** aufeinandertreffen (hier zeigt ein H-Atom des Oxonium-Ions auf ein O-Atom des Carbonats).\n\nJe mehr wirksame Stöße pro Sekunde, desto schneller die Reaktion. Damit lassen sich vier Faktoren erklären:\n\n- **Stoffart:** Im Dolomit sind die Ionen anders angeordnet. Bei gleicher Temperatur und gleicher Oberfläche führen weniger Stöße zur Reaktion, möglicherweise wegen einer höheren Aktivierungsenergie. Am Schäumen allein erkennst du die Höhe dieser Hürde aber nicht.\n- **Zerteilungsgrad:** Ein 1-cm-Würfel hat 6 cm² Oberfläche. Zerlegt in 1000 Würfelchen mit 0,1 cm Kante sind es zusammen 60 cm². Das ist zehnmal so viel Platz für Stöße.\n- **Konzentration:** Mehr Teilchen pro Volumen bedeuten häufigere Stöße. Wird Säure verbraucht, treffen weniger Oxonium-Ionen auf den Stein, und das Schäumen lässt nach.\n- **Temperatur:** Der Satz „Warme Teilchen stoßen öfter“ stimmt, erklärt aber zu wenig. Bei +10 K sind Gasmoleküle im Mittel nur knapp 2 % schneller, viele Reaktionen laufen aber doppelt so schnell. Entscheidend ist, dass ein **viel größerer Anteil der Stöße** genug Energie hat. Die Aktivierungsenergie selbst bleibt dabei für denselben Reaktionsweg im Modell gleich.\n\n---\n\n**Deine Übung: Backpulver mit Bremse**\n\nBackpulver enthält Natriumhydrogencarbonat und ein saures Salz. Im feuchten Teig geben die Ionen des sauren Salzes Protonen an die Hydrogencarbonat-Ionen ab. Dabei entsteht CO₂ und bläht den Teig auf.\n\nZwei Sorten unterscheiden sich nur im sauren Salz. Das Salz muss sich erst lösen, damit seine Ionen auf die Reaktionspartner treffen. Das kann je nach Salz unterschiedlich lange dauern. Beide Teige können gleich viel Gas bilden. Die Modellwerte zeigen die Zeit, bis die Hälfte dieser Menge entstanden ist:\n\n| Saures Salz | Teig bei 20 °C | Teig bei 70 °C |\n|---|---|---|\n| Weinstein | 4 min | 12 s |\n| langsam wirkendes saures Diphosphat | 4 h | 2 min |\n\n1. Wie könnte die Wahl des Salzes den Zeitunterschied bei 20 °C erklären? Warum geht es in der Wärme bei beiden schneller? Begründe mit Stößen.\n2. Eine Bäckerei lässt den Teig vor dem Backen eine Stunde bei 20 °C stehen. Mindestens die Hälfte des Gases soll erst im Ofen entstehen. Welche Sorte passt laut Tabelle? Begründe.\n3. Was könnte die Gasbildung bremsen: gröbere Weinstein-Körner oder doppelt so viel Milch? Nimm für die Milch zunächst an, dass sie nur die schon gelösten Stoffe verdünnt. Erkläre beide Ideen mit Stößen. Was bleibt im echten Teig unsicher?\n\nSchreib mir deine Antworten, und frag gern, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81373fb7-2a4a-5b2c-acd0-b4e775acaa65"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 27.7,
+    "learner": 2.2
+   }
+  }
+ ]
+}

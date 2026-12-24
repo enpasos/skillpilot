@@ -1,0 +1,1288 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e265e02a-fd64-538d-91e1-46c2e3cdffda",
+ "label": "settling-a-question-with-your-own-data",
+ "title": "Eine eigene Untersuchung mit Zahlen entscheiden",
+ "taskId": "26c44e81-5e49-516d-bbb3-4052b335b8fc",
+ "contentSha256": "sha256:ae2755756cbcb8b96480b80103b1281e7974ef238ef58d269ce288f9d66e1fc3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "settling-a-question-with-your-own-data",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen"
+  ],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/manual/walk-manual-transcript-166.json",
+   "finalSha256": "sha256:68420bd15422641adf34277daa3384cb62a68aa1e8708310ca26fc0058e792cf",
+   "sha256": "sha256:db02436b11bce107a4925488f95b06fbf9a5c28efdf7adef7f7ce7588c4835df",
+   "bytes": 659274,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 120,
+   "firstGoalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 119
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+     "completed": true,
+     "turn": 121,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f79f15c0-e848-5e17-9eb5-26753d35c93b",
+     "completed": true,
+     "turn": 130,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9e3fae29-84d5-5600-bfb3-82d49ea3f1b5",
+     "completed": true,
+     "turn": 123,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+     "completed": true,
+     "turn": 127,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 125,
+   "conversation": 22,
+   "stoppedAtGoalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 23,
+   "turn": 126,
+   "newLearningSession": true,
+   "resumedAtGoalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "26c44e81-5e49-516d-bbb3-4052b335b8fc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:6577f08ebc3e1fb49daf42e40e8912c9c27501b1d3b6f278c0f81dec7b3c4bac",
+    "rubricRevision": "sha256:d9f773dbc6a6c4da068d98adece101fd8c78a717433be29c936e24050243b49d",
+    "fingerprint": "sha256:da36ce55723ac98e0a967fb7ec5ad9dd899029fdd617b128fb3496bfa094a9ed",
+    "passedAt": "2026-12-24T15:02:50.251353Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 131,
+   "taskCoverage": 1,
+   "handedInTurn": 132,
+   "evaluatedInTurn": 132,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 132,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 132,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:6577f08ebc3e1fb49daf42e40e8912c9c27501b1d3b6f278c0f81dec7b3c4bac",
+    "rubricRevision": "sha256:d9f773dbc6a6c4da068d98adece101fd8c78a717433be29c936e24050243b49d",
+    "fingerprint": "sha256:da36ce55723ac98e0a967fb7ec5ad9dd899029fdd617b128fb3496bfa094a9ed",
+    "passedAt": "2026-12-24T15:02:50.251353Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ab315f52-a9e3-5c1c-a404-7fb1a96a3eaf",
+   "toTitle": "Eigene saure Proben qualitativ und quantitativ untersuchen",
+   "to": {
+    "outside": true
+   },
+   "turn": 133,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 119,
+   "goalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 122,
+   "goalId": "9e3fae29-84d5-5600-bfb3-82d49ea3f1b5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 124,
+   "goalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 128,
+   "goalId": "f79f15c0-e848-5e17-9eb5-26753d35c93b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 131,
+   "goalId": "26c44e81-5e49-516d-bbb3-4052b335b8fc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 133,
+   "goalId": "ab315f52-a9e3-5c1c-a404-7fb1a96a3eaf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 22,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:57:07.511Z",
+   "endedAt": "2026-12-24T14:59:24.681Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 23,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:59:25.678Z",
+   "endedAt": "2026-12-24T15:03:53.763Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "503dedcb-0efc-5e6b-bbc9-20761a0951f5": "Chemische Fragestellungen und Hypothesen theoriegestützt formulieren",
+  "f79f15c0-e848-5e17-9eb5-26753d35c93b": "Anspruchsvolle chemische Experimente selbstständig durchführen",
+  "9e3fae29-84d5-5600-bfb3-82d49ea3f1b5": "Chemische Daten quantitativ und hypothesenbezogen auswerten",
+  "99d41b0f-e958-54cf-a077-9bed1704a303": "Eigene chemische Untersuchungen reflektieren",
+  "26c44e81-5e49-516d-bbb3-4052b335b8fc": "Deine eigene Untersuchung",
+  "ab315f52-a9e3-5c1c-a404-7fb1a96a3eaf": "Eigene saure Proben qualitativ und quantitativ untersuchen",
+  "7fece532-d052-5633-b24e-ca5595fd76d0": "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 2.6336,
+  "learnerUsd": 0.4014,
+  "totalUsd": 3.035
+ },
+ "startedAt": "2026-12-24T14:57:07.511Z",
+ "finishedAt": "2026-12-24T15:03:53.763Z",
+ "transcript": [
+  {
+   "index": 119,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Fragestellungen und Hypothesen theoriegestützt formulieren\n\nDu hast schon gezeigt, dass du prüfbare Hypothesen zu Alltagsfragen aufstellen kannst. Jetzt geht es darum, das Ganze **sauber theoriegestützt** durchzuziehen, in vier Schritten. Ein kurzes Beispiel:\n\nEine Flasche Sprudel stand über Nacht offen und schmeckt morgens schal.\n\n1. **Untersuchbare Frage:** „Schal“ kann man nicht messen. Besser fragst du nach Stoffen und nach etwas Beobachtbarem: *Verliert offener Sprudel CO₂, und wird er dabei weniger sauer?*\n2. **Hypothese mit chemischem Weil:** In der geschlossenen Flasche steht das Gas unter Druck, deshalb ist viel CO₂ gelöst. Nach dem Öffnen fällt der Druck, und das CO₂ entweicht. Gelöstes CO₂ bildet etwas Kohlensäure, die Protonen abgibt. *Also verliert offener Sprudel CO₂ und wird weniger sauer, weil das Gas ohne den Druck nicht gelöst bleibt.*\n3. **Erwarteter Befund, einmal als Zahl und einmal als Farbe:** In einem Liter kräftigem Sprudel stecken etwa 7 g CO₂. Ein offener Krug Sprudel müsste also in einigen Stunden mehrere Gramm mehr Masse verlieren als ein Krug stilles Wasser. Und Rotkohlsaft müsste im frischen Sprudel etwas rötlicher aussehen als später.\n4. **Gegenbefund, vorher festgelegt:** Verlieren beide Krüge gleich viel Masse, ist nur Wasser verdunstet. Dann stimmt die Hypothese nicht.\n\nEin Satz wie „Sprudel verliert seine Frische“ ist dagegen **nicht prüfbar**. Kein Ergebnis könnte ihm widersprechen.\n\n---\n\n**Aufgabe: Warum Backpulver trocken bleiben soll**\n\nAuf einer Packung Backpulver steht: „Trocken lagern. Angebrochene Packungen bald verbrauchen.“ Backpulver enthält Natriumhydrogencarbonat und ein saures Salz, beide als trockenes Pulver.\n\n1. Formuliere daraus eine Frage, die ein Versuch in der Küche beantworten kann.\n2. Schreib eine Hypothese mit einem chemischen Weil.\n3. Was erwartest du zu beobachten oder zu messen?\n4. Welches Ergebnis würde deiner Hypothese widersprechen?\n5. Prüfe zum Schluss diesen Satz: „Altes Backpulver ist schlechter.“ Warum ist das noch keine prüfbare Hypothese?\n\nProbier es selbst. Ich bin gespannt auf deine Antworten!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 92
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 22,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Fragestellungen und Hypothesen theoriegestützt formulieren\n\nDarum geht's: Aus einer Alltagsbeobachtung machst du in vier Schritten eine echte Untersuchung.\n\n1. **Untersuchbare Frage:** Sie nennt eine Bedingung und etwas, das man beobachten oder messen kann. „Warum schmeckt Sprudel schal?“ reicht dafür noch nicht. Besser: „Verliert offener Sprudel CO₂ und wird dabei weniger sauer?“\n2. **Hypothese mit chemischem Weil:** Unter Druck bleibt viel CO₂ gelöst. Fällt der Druck weg, entweicht das Gas. Gelöstes CO₂ bildet Kohlensäure, und die gibt Protonen ab. Weniger CO₂ heißt also: weniger sauer.\n3. **Erwarteter Befund:** Ein offener Krug Sprudel verliert in einigen Stunden mehrere Gramm mehr an Masse als ein Krug stilles Wasser. Rotkohlsaft ist darin anfangs rötlicher als später.\n4. **Gegenbefund, vorher festgelegt:** Verlieren beide Krüge gleich viel Masse, ist nur Wasser verdunstet. Die Hypothese wäre dann widerlegt.\n\nEin Satz wie „Sprudel verliert seine Frische“ ist nicht prüfbar, weil er nichts Konkretes vorhersagt.\n\nFalls du an diesem Ziel schon gearbeitet hast, schreib kurz, was du bereits geschafft hast. Sonst geht es direkt hiermit los:\n\n**Aufgabe: Warum Backpulver trocken bleiben soll**\n\nAuf einer Packung Backpulver steht: „Trocken lagern. Angebrochene Packungen bald verbrauchen.“ Backpulver enthält Natriumhydrogencarbonat und ein saures Salz, beide als trockenes Pulver.\n\n1. Formuliere daraus eine Frage, die ein Versuch in der Küche beantworten kann.\n2. Schreib eine Hypothese mit einem chemischen Weil.\n3. Was erwartest du zu beobachten oder zu messen?\n4. Welches Ergebnis würde deiner Hypothese widersprechen?\n5. Prüfe zum Schluss diesen Satz: „Altes Backpulver ist schlechter.“ Warum ist das noch keine prüfbare Hypothese?\n\nWenn du zuerst eine Frage hast oder einen Tipp zum Einstieg möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Frage:** Setzt Backpulver, das einige Tage offen an einem feuchten Ort stand, beim Übergießen mit Wasser weniger CO₂ frei als frisches, trocken gelagertes Backpulver?\n\n**2. Hypothese:** Ja. Trocken können Natriumhydrogencarbonat und das saure Salz kaum miteinander reagieren, weil die Ionen im Feststoff festsitzen. Nimmt das Pulver Luftfeuchtigkeit auf, lösen sich kleine Mengen, und die Säure gibt Protonen an das Hydrogencarbonat ab:\nHCO₃⁻ + H⁺ → H₂O + CO₂\nDas CO₂ entweicht schon bei der Lagerung, also bleibt für später weniger übrig.\n\n**3. Erwartung:** Ich nehme zweimal 5 g aus derselben frischen Packung. Eine Probe bleibt verschlossen und trocken, die andere steht 3 Tage offen im Bad. Dann gebe ich jede in ein gleiches Glas mit 50 ml Wasser gleicher Temperatur und wiege vorher und nachher. Die trockene Probe sollte mehr Masse verlieren und höher schäumen als die feucht gelagerte.\n\n**4. Gegenbefund:** Verlieren beide Proben im Rahmen der Messgenauigkeit gleich viel Masse (mehrmals wiederholt), oder verliert die feucht gelagerte sogar mehr CO₂, ist die Hypothese widerlegt.\n\nKurz geprüft: Die feuchte Probe kann beim Lagern Wasser aufnehmen. Deshalb wiege ich die 5 g *vor* der Lagerung ab und gebe jeweils die ganze Probe ins Wasser. Die Küchenwaage müsste aber mindestens 0,1 g anzeigen, weil aus 5 g Backpulver wahrscheinlich nur etwa 1 g CO₂ entsteht.\n\n**5.** „Altes Backpulver ist schlechter“ ist nicht prüfbar, weil nicht gesagt wird, was „alt“ und „schlechter“ heißen. Es fehlen eine Bedingung (wie lange und wie gelagert), eine Messgröße und ein chemisches Weil. Man wüsste also nicht, welches Ergebnis dem Satz widersprechen würde.",
+   "coach": [
+    "Sehr stark, damit hast du **dieses Lernziel** sicher erreicht. Ich habe es als gemeistert gespeichert.\n\nDas hast du gezeigt:\n- **Frage:** Du nennst die Bedingung (3 Tage offen im feuchten Bad gegenüber trocken und verschlossen) und eine Messgröße (CO₂, gemessen als Masseverlust).\n- **Hypothese mit chemischem Weil:** Im trockenen Feststoff sitzen die Ionen fest. Feuchtigkeit löst sie an, dann läuft die Protonenübertragung HCO₃⁻ + H⁺ → H₂O + CO₂ schon beim Lagern ab.\n- **Erwarteter Befund:** Du sagst Masseverlust und Schaumhöhe voraus und hältst dabei Wassermenge, Temperatur und Packung gleich.\n- **Gegenbefund:** Du legst ihn vorher fest, sogar mit Messgenauigkeit und Wiederholungen.\n- **Prüfbarkeit:** Den Satz „Altes Backpulver ist schlechter“ weist du sauber zurück. „Alt“ und „schlechter“ sind nicht festgelegt, und es gibt kein Ergebnis, das ihm widersprechen könnte.\n\nBesonders gut: Du hast selbst bemerkt, dass die feuchte Probe beim Lagern Wasser aufnimmt, deshalb wiegst du vorher ab. Auch die Waagengenauigkeit passt zu deiner Schätzung von etwa 1 g CO₂. Ein kleiner Hinweis noch: Ein Teil des CO₂ bleibt im Wasser gelöst. Das trifft beide Proben gleich, also stört es den Vergleich kaum.\n\nAls Nächstes kannst du eins dieser Themen wählen:\n- **Chemische Daten quantitativ und hypothesenbezogen auswerten.** Das schließt direkt an: Messwerte so auswerten, dass sie eine Hypothese stützen oder widerlegen.\n- **Eigene chemische Untersuchungen reflektieren**\n- **Anspruchsvolle chemische Experimente selbstständig durchführen**\n- **Chemische Informationen aus Quellen erschließen**\n- **Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten**\n- Prüfungen: **Antazida im Magensafttest**, **Wie sauer ist der Saft?**, **Eine Säure-Base-Titration praktisch planen, durchführen und auswerten**, **Prüfung: Präparation, Reinigung und Ausbeute – Isolierung und Synthesereinigung**\n\nMöchtest du mit einem davon weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+      "savedMastery": 1,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Daten quantitativ und hypothesenbezogen auswerten\n\nDarum geht's: Du hast Messwerte. Stützen sie deine Hypothese oder widerlegen sie sie? Dafür brauchst du vier Werkzeuge.\n\n1. **Die passende Rechnung wählen.** Bei einem Vergleich ziehst du die Kontrolle ab. Beispiel: Sprudel verliert 6 g, stilles Wasser 2 g. Nur 6 g − 2 g = 4 g lassen sich durch entweichendes CO₂ erklären. Einen Mittelwert bildest du dagegen, wenn du dasselbe mehrmals gemessen hast.\n2. **Mit der Unsicherheit vergleichen.** Die Waage zeigt nur ganze Gramm. Jede Differenz kann also um etwa 1 g danebenliegen, die Differenz zweier Differenzen um etwa 2 g. 4 g sind deutlich mehr, der Effekt ist also echt. Bei 1 bis 2 g dürftest du nichts behaupten.\n3. **Aus der Masse Chemie machen.** n = 4 g ÷ 44 g/mol ≈ 0,09 mol CO₂. Bei 24 L/mol sind das gut zwei Liter Gas.\n4. **Den Verlauf ansehen.** Trag die Werte in eine Tabellenkalkulation ein und zeichne sie über der Zeit. So siehst du die Form: Die Sprudelkurve fällt erst steil und wird dann flacher. Eine Ausgleichsgerade würde diesen Knick wegbügeln.\n\nZum Schluss das Urteil: Die Hypothese ist **gestützt, nicht bewiesen**, und zwar nur für die untersuchten Bedingungen.\n\n**Aufgabe: Brausetabletten und warmes Wasser**\n\n**Teil A: Krug-Protokoll.** Du hast den Sprudelversuch nicht selbst gemacht, deshalb nimm diese Messwerte. Die Waage zeigt ganze Gramm, angegeben ist der Masseverlust seit dem Start:\n\n| Zeit | 0 h | 1 h | 2 h | 4 h |\n|---|---|---|---|---|\n| Sprudel | 0 g | 3 g | 5 g | 7 g |\n| stilles Wasser | 0 g | 1 g | 1 g | 2 g |\n\nZeichne beide Verläufe über der Zeit und berechne, wie viel CO₂ entwichen ist, in Gramm und in mol. Ist der Unterschied größer als die Unsicherheit der Waage?\n\n**Teil B: Neuer Fall.** Eine Gruppe vermutet: Je wärmer das Wasser, desto schneller löst sich eine Brausetablette, weil die Teilchen sich schneller bewegen und öfter zusammenstoßen. Sie misst jeweils dreimal in 200 mL Wasser:\n\n| Temperatur | Zeiten |\n|---|---|\n| 10 °C | 98 s, 103 s, 99 s |\n| 20 °C | 50 s, 53 s, 50 s |\n| 30 °C | 26 s, 24 s, 25 s |\n| 40 °C | 13 s, 12 s, 14 s |\n\n1. Trag die Werte in eine Tabellenkalkulation ein und zeichne ein Diagramm.\n2. Welche Auswertung passt: gleiche Abnahme je 10 °C oder gleicher Faktor? Begründe mit den Mittelwerten.\n3. Was sagst du für 50 °C voraus, und wie sicher bist du?\n4. Ist die Vermutung gestützt oder widerlegt? Welches Ergebnis hätte sie widerlegt?\n\nDu kannst die Teile auch einzeln schicken. Bei Fragen meld dich einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9e3fae29-84d5-5600-bfb3-82d49ea3f1b5",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 94
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e3fae29-84d5-5600-bfb3-82d49ea3f1b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9e3fae29-84d5-5600-bfb3-82d49ea3f1b5",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e3fae29-84d5-5600-bfb3-82d49ea3f1b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Krug-Protokoll**\n\n**Diagramm:** x-Achse Zeit (0, 1, 2, 4 h, mit richtigen Abständen), y-Achse Masseverlust in g. Die Sprudelkurve geht durch 0, 3, 5, 7: erst steil, dann flacher. Die Wasserkurve geht durch 0, 1, 1, 2 und bleibt flach. Ich verbinde die Punkte und lege keine Gerade durch.\n\n**CO₂ nach 4 h:**\n- m = 7 g − 2 g = 5 g\n- n = 5 g ÷ 44 g/mol ≈ 0,11 mol (bei 24 L/mol etwa 2,7 L)\n\n**Unsicherheit:** Bei der Differenz zweier Differenzen sind es etwa 2 g. 5 g ist deutlich größer, also ist der Effekt echt, aber nur ungefähr (5 ± 2 g). Nach 1 h sind es nur 3 − 1 = 2 g, daraus allein dürfte man noch nichts schließen. Die 5 g sind außerdem nur das, was bis 4 h entwichen ist, nicht unbedingt alles CO₂ im Sprudel.\n\n**Teil B: Brausetablette**\n\n**1. Diagramm:** Mittelwerte über der Temperatur:\n\n| T | 10 °C | 20 °C | 30 °C | 40 °C |\n|---|---|---|---|---|\n| Mittelwert | 100 s | 51 s | 25 s | 13 s |\n\nDie Kurve fällt erst steil und wird dann immer flacher.\n\n**2. Gleicher Faktor passt.**\n- Abnahmen: 49 s, 26 s, 12 s, also nicht gleich\n- Faktoren: 100/51 ≈ 1,96; 51/25 = 2,04; 25/13 ≈ 1,92, also jedes Mal etwa 2\n\nPro 10 °C mehr halbiert sich die Zeit ungefähr.\n\n**3. 50 °C:** 13 s ÷ 2 ≈ 6 bis 7 s. Sicher bin ich nur mäßig, weil 50 °C außerhalb des gemessenen Bereichs liegt. Außerdem macht bei so kurzen Zeiten 1 s Fehler beim Stoppen schon viel aus.\n\n**4. Die Vermutung ist gestützt, aber nicht bewiesen.** Das gilt für 10 bis 40 °C in 200 mL Wasser. Die Unterschiede zwischen den Temperaturen (mindestens 12 s) sind viel größer als die Streuung bei gleicher Temperatur (höchstens 5 s). Widerlegt wäre sie, wenn die Zeiten bei allen Temperaturen innerhalb der Streuung gleich wären oder mit steigender Temperatur länger würden.\n\nDie Begründung mit den Teilchenstößen passt zu den Daten, aber die Zeiten allein zeigen die Stöße nicht. Dafür müssten auch Tablettensorte und Rühren bei allen Messungen gleich gewesen sein.",
+   "coach": [
+    "Hervorragend, damit hast du auch **dieses Lernziel** erreicht. Ich habe es als gemeistert gespeichert.\n\nDas hast du gezeigt:\n- **Krugdaten:** Du hast die Kontrolle richtig abgezogen (7 g − 2 g = 5 g ≈ 0,11 mol ≈ 2,7 L CO₂) und mit der Unsicherheit von etwa 2 g verglichen. Besonders gut: Du hast gemerkt, dass der Unterschied nach 1 h (2 g) allein noch nichts beweist. Außerdem misst du nur das, was bis 4 h entwichen ist, nicht den ganzen CO₂-Gehalt.\n- **Passendes Verfahren:** Du hast Mittelwerte für die Wiederholungsmessungen gebildet und die Punkte verbunden statt eine Gerade durchzulegen. Mit Abnahmen und Faktoren hast du sauber begründet, dass ein gleicher Faktor von etwa 2 pro 10 °C passt.\n- **Vorhersage mit Unsicherheit:** 6 bis 7 s bei 50 °C. Du nennst sowohl, dass das außerhalb des gemessenen Bereichs liegt, als auch die Stoppfehler bei kurzen Zeiten.\n- **Urteil:** Die Vermutung ist gestützt, nicht bewiesen, und zwar nur für 10 bis 40 °C und 200 mL. Du vergleichst die Unterschiede zwischen den Temperaturen mit der Streuung und nennst einen klaren Gegenbefund. Dein letzter Punkt ist besonders stark: Die Daten passen zum Teilchenmodell, zeigen die Stöße aber nicht direkt.\n\nInhaltlich passt als Nächstes **Eigene chemische Untersuchungen reflektieren**: Ergebnisse auf Frage und Hypothese beziehen, Grenzen erkennen und Verbesserungen ableiten. Du kannst aber auch ein anderes Thema oder eine der Prüfungen aus der Liste von vorhin wählen.\n\nSollen wir mit „Eigene chemische Untersuchungen reflektieren“ weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9e3fae29-84d5-5600-bfb3-82d49ea3f1b5",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9e3fae29-84d5-5600-bfb3-82d49ea3f1b5",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigene chemische Untersuchungen reflektieren\n\nDarum geht's: Nach der Auswertung schaust du dir selbst über die Schulter. Dafür gibt es vier Schritte.\n\n1. **Zurück zur Frage:** Welchen Teil kannst du jetzt mit Daten beantworten, und welcher bleibt offen? Beim Sprudel zum Beispiel: Den CO₂-Verlust kennst du als Zahl. Ob er „weniger sauer“ wird, zeigt die Rotkohlfarbe nur als Richtung, nicht als pH-Wert.\n2. **Die Methode begründen:** Warum passte das Verfahren zur Frage? Wiegen passt, weil 4 g bei 1 g Auflösung gut messbar sind. Der zweite Krug ist nötig, weil man sonst die Verdunstung nicht kennt.\n3. **Die schwächste Stelle finden:** Dabei helfen zwei Arten von Fehlern.\n   - **Zufällige Fehler** wie das Runden der Waage streuen in beide Richtungen und werden durch Wiederholen kleiner.\n   - **Systematische Fehler** verschieben alles in eine Richtung. War der Sprudel kälter, verdunstete weniger davon, und der CO₂-Wert ist zu klein. Dagegen hilft Wiederholen nicht, nur ein anderer Aufbau.\n4. **Konkret verbessern:** „Genauer messen“ reicht nicht. Sag, *was* du änderst und *wozu*. Zum Beispiel: „Beide Flaschen stehen vorher eine Nacht im selben Raum, damit gleich viel verdunstet.“\n\nAm Ende steht oft eine bessere neue Frage.\n\n**Aufgabe: Den eigenen Versuch prüfen**\n\nNimm ein Protokoll einer eigenen Untersuchung, falls du eins hast. Sonst übe an diesem:\n\n> Jemand stellt eine offene Flasche Cola auf die Heizung und eine offene Flasche stilles Wasser auf das Fensterbrett. Nach drei Stunden hat die Cola 9 g verloren und das Wasser 1 g. Schluss: „Cola enthält 8 g CO₂.“\n\nBeantworte vier Fragen:\n1. Was war die Frage, und welchen Teil davon kann man jetzt beantworten?\n2. Warum war die Methode dafür geeignet, oder an welcher Stelle nicht?\n3. Welche Unsicherheit wiegt am schwersten, und in welche Richtung verschiebt sie das Ergebnis?\n4. Was änderst du beim nächsten Mal, und was würdest du dadurch besser wissen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 22,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! Heute hast du zwei Lernziele erreicht und gespeichert. Die Aufgabe zur Reflexion kannst du beim nächsten Mal angehen.\n\nFür die nächste Sitzung startest du auf skillpilot.com einfach wieder über „Lernen starten“. Frohe Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 23,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigene chemische Untersuchungen reflektieren\n\nEs geht um den letzten Schritt jeder Untersuchung: Du schaust dir selbst über die Schulter. Was hat dein Ergebnis wirklich beantwortet? Warum passte deine Methode? Wo ist die schwächste Stelle, und was machst du beim nächsten Mal konkret anders?\n\nKurz dazu: Es gibt zwei Arten von Fehlern.\n- **Zufällige Fehler** schwanken mal nach oben, mal nach unten, zum Beispiel beim Runden der Waage. Wenn du öfter wiederholst, fallen sie weniger ins Gewicht.\n- **Systematische Fehler** verschieben das Ergebnis immer in dieselbe Richtung. Da hilft Wiederholen nicht, nur ein anderer Aufbau.\n\n„Genauer messen“ zählt deshalb nicht als Verbesserung. Eine Verbesserung sagt, *was* du änderst und *wozu*.\n\nFalls du an diesem Ziel schon gearbeitet hast: Sag mir kurz, was du schon geschafft hast. Dann machen wir dort weiter.\n\n**Übung: Den Versuch prüfen**\nNimm ein Protokoll von einer eigenen Untersuchung. Oder nimm dieses:\n\n> Jemand stellt eine offene Flasche Cola auf die Heizung und eine offene Flasche stilles Wasser aufs Fensterbrett. Nach drei Stunden hat die Cola 9 g verloren und das Wasser 1 g. Schluss: „Cola enthält 8 g CO₂.“\n\nBeantworte dazu vier Fragen:\n1. Was war die Frage, und welchen Teil davon kann man jetzt beantworten? Was bleibt offen?\n2. Warum passt die Methode dafür, oder wo passt sie nicht?\n3. Welche Unsicherheit wiegt am schwersten, und **in welche Richtung** verschiebt sie das Ergebnis?\n4. Was änderst du beim nächsten Mal, und was weißt du dann genauer?\n\nSchreib einfach in deinen eigenen Worten. Stichpunkte reichen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Frage und Antwort**\n- Die Frage war: Wie viel CO₂ ist in der Cola?\n- Beantworten kann man nur, dass die Cola auf der Heizung in 3 h 9 g verloren hat, also 8 g mehr als das Wasser auf dem Fensterbrett.\n- Offen bleibt, wie viel von den 9 g wirklich CO₂ ist und ob nach 3 h noch CO₂ in der Cola gelöst ist. Außerdem fehlt die Flaschengröße, ohne die man den Gehalt pro Liter nicht angeben kann.\n\n**2. Methode**\n- Die Idee passt grundsätzlich: CO₂ entweicht als Gas, also wird die Flasche leichter. Das Wasser soll zeigen, wie viel durch Verdunsten verloren geht.\n- So wie gemacht passt es aber nicht, weil sich zwei Dinge unterscheiden: die Flüssigkeit und der Standort bzw. die Temperatur. Das Wasser ist deshalb keine richtige Vergleichsprobe.\n\n**3. Größte Unsicherheit**\n- Das ist die unterschiedliche Temperatur. Auf der Heizung verdunstet mehr Wasser als am Fenster, abgezogen wird aber nur 1 g. Die 8 g sind deshalb wahrscheinlich **zu hoch**.\n- Es ist ein systematischer Fehler, Wiederholen hilft also nicht.\n- In die andere Richtung wirkt, dass vielleicht noch CO₂ in der Cola bleibt (dann wäre der Wert zu niedrig). Ich vermute, dass das weniger ausmacht, weil warme Cola das Gas schnell verliert. Sicher weiß ich das aber nicht.\n\n**4. Nächstes Mal**\n- Ich stelle beide Flaschen (gleiche Form, gleiche Öffnung, gleiche Füllmenge) nebeneinander an denselben Platz. Dann ist der abgezogene Verdunstungsverlust passender, und ich weiß genauer, wie viel vom Verlust CO₂ ist.\n- Ich wiege z. B. jede halbe Stunde, bis sich der Unterschied zwischen Cola und Wasser nicht mehr ändert. Dann weiß ich, ob das CO₂ (fast) vollständig raus ist.",
+   "coach": [
+    "Sehr stark! Du hast alle wichtigen Punkte selbst herausgearbeitet:\n\n- **Frage und Antwort getrennt:** Gemessen ist nur der Verlust von 9 g gegenüber 1 g. Offen bleiben der echte CO₂-Anteil, ob noch CO₂ in der Cola ist und der Gehalt pro Liter. Dass ohne Flaschengröße keine Konzentration möglich ist, ist ein sehr guter eigener Gedanke.\n- **Methode geprüft:** Du hast erkannt, dass sich zwei Dinge gleichzeitig unterscheiden. Damit taugt das Wasser nicht als echte Vergleichsprobe.\n- **Unsicherheit mit Richtung:** Auf der Heizung verdunstet mehr. Darum sind die 8 g wahrscheinlich **zu hoch**. Das ist ein systematischer Fehler. Den möglichen Fehler in die Gegenrichtung hast du auch genannt und ehrlich als Vermutung gekennzeichnet.\n- **Passende Verbesserungen:** Gleicher Platz und gleiche Flaschen gehen genau gegen den Temperaturfehler. Das Wiegen in Abständen, bis sich die Differenz nicht mehr ändert, geht gegen die zweite Unsicherheit.\n\nNach meiner Einschätzung beherrschst du damit **dieses Lernziel „Eigene chemische Untersuchungen reflektieren“**. Es ist gespeichert.\n\nAls Nächstes kannst du zum Beispiel mit diesen Themen weitermachen:\n- **Anspruchsvolle chemische Experimente selbstständig durchführen**\n- **Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten**\n- **Chemische Informationen aus Quellen erschließen**\n- oder eine Prüfung, z. B. **Antazida im Magensafttest** oder **Wie sauer ist der Saft?**\n\nMöchtest du mit einem davon weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99d41b0f-e958-54cf-a077-9bed1704a303",
+      "savedMastery": 1,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe das erste Thema aus der Liste genommen. Wenn du lieber ein anderes möchtest, sag einfach Bescheid.\n\nDein aktives Lernziel: Eigene chemische Untersuchungen selbstständig durchführen (Original: „Anspruchsvolle chemische Experimente selbstständig durchführen“)\n\nEben hast du einen fremden Versuch kritisiert. Jetzt planst du selbst einen und führst ihn auch wirklich durch. Die Hypothese:\n\n> **Offener Sprudel verliert CO₂ und wird dabei weniger sauer.**\n\nEin paar Bausteine, auf denen du aufbauen kannst:\n- **Messgröße passend zum Gerät:** Entweichendes Gas nimmt Masse mit. Eine Küchenwaage zeigt auf 1 g genau. Ein Liter Sprudel enthält etwa 7 g CO₂, ein Glas nur gut 1 g. Der Effekt muss also klar größer sein als das, was die Waage noch auflöst.\n- **Zwei Methoden für zwei Teile der Hypothese:** Die Waage sagt nichts über die Säure aus. Dafür brauchst du einen Indikator, zum Beispiel selbst gemachten Rotkohlsaft. Dafür übergießt du rohen Rotkohl mit heißem Wasser. Rotkohl aus dem Glas ist schon sauer und zeigt nichts mehr an.\n- **Protokoll währenddessen, nicht hinterher.** Auch Pannen gehören hinein, und nichts wird gestrichen.\n\n**Übung: Zwei Krüge auf der Küchenwaage, Teil 1: der Plan**\n\nDu brauchst: 1 L Sprudel, 1 L stilles Wasser, zwei gleiche Krüge oder Töpfe, eine Küchenwaage und Rotkohlsaft. Beide Flaschen stehen vorher einige Stunden ungeöffnet im selben Raum.\n\nSchreib zuerst nur deinen **Plan** auf:\n1. Was misst du, wann und wie oft?\n2. Womit vergleichst du, und was hältst du gleich?\n3. Wie prüfst du die Säure, und wann genau nimmst du die Proben? Achte darauf, was das Entnehmen für deine Wägungen bedeutet.\n4. Wie sieht deine Tabelle aus (Spalten)?\n5. Was könnte schiefgehen, und gibt es Sicherheitsaspekte?\n\nDanach führst du den Versuch durch, am besten über mindestens drei Stunden, und schickst mir deine echte Tabelle."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f79f15c0-e848-5e17-9eb5-26753d35c93b",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 98
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f79f15c0-e848-5e17-9eb5-26753d35c93b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f79f15c0-e848-5e17-9eb5-26753d35c93b",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f79f15c0-e848-5e17-9eb5-26753d35c93b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Mein Plan**\n\n**1. Messgröße und Zeiten**\n- Ich messe die Masse beider Töpfe samt Inhalt und die Farbe von Proben mit Rotkohlsaft.\n- Gewogen wird direkt nach dem Eingießen (0 min) und dann alle 30 Minuten bis 180 Minuten, also 7 Zeitpunkte.\n\n**2. Vergleich und Konstanten**\n- Vergleich: stilles Wasser.\n- Gleich sind: Topfform und Öffnung, Füllmenge (je 1 L), Platz (nebeneinander, nicht an Heizung oder Fenster), Waage und Starttemperatur. Ich rühre in keinem Topf.\n- Erwartung: Der Sprudel verliert deutlich mehr als das Wasser. Die Differenz (Sprudelverlust minus Wasserverlust) ist ungefähr das entwichene CO₂, höchstens etwa 7 g.\n\n**3. Säureprüfung**\n- Proben bei 0, 90 und 180 min, aus beiden Töpfen je 2 Esslöffel in ein Glas, dazu immer 1 Esslöffel Rotkohlsaft.\n- Ich fotografiere jede Probe sofort vor weißem Papier bei gleichem Licht, weil ich die alten Proben nicht zuverlässig aufheben kann (sie gasen ja auch aus).\n- Die Entnahme macht den Topf leichter und würde wie CO₂-Verlust aussehen. Deshalb wiege ich bei diesen Zeitpunkten **vor und nach** der Entnahme. Den Verlust berechne ich immer vom Wert „nach der letzten Entnahme“ bis zum nächsten Wert „vor der Entnahme“ und addiere die Abschnitte. Proben kommen nicht zurück in den Topf.\n\n**4. Tabelle**\n\n| Zeit (min) | Sprudel vor / nach Probe (g) | Wasser vor / nach Probe (g) | Verlust Sprudel gesamt (g) | Verlust Wasser gesamt (g) | Differenz (g) | Farbe Sprudel | Farbe Wasser | Bemerkungen |\n\n**5. Was schiefgehen kann**\n- Die Waage zeigt nur ganze Gramm. Eine Differenz von 1–2 g wäre kaum aussagekräftig.\n- Die Waage schaltet sich ab oder wird neu tariert. Deshalb notiere ich immer das Gesamtgewicht mit Topf und prüfe vorher, ob sie Topf plus 1 L tragen kann.\n- Beim Eingießen entweicht schon CO₂, bevor ich das erste Mal wiege. Der gemessene Verlust ist also eher zu klein.\n- Spritzer oder Tropfen beim Umstellen verfälschen die Masse.\n- Der Farbunterschied könnte so klein sein, dass ich ihn kaum sehe.\n- Sicherheit: Vorsicht beim Schneiden des Rotkohls und mit dem heißen Wasser. Die Proben trinke ich nicht, und nasse Stellen wische ich auf.\n\nPasst der Plan so, oder fehlt noch etwas, bevor ich anfange?",
+   "coach": [
+    "Der Plan steht, und zwar sehr gut. Du kannst so anfangen. Besonders stark finde ich:\n\n- **Die Entnahme-Korrektur:** Du wiegst vor und nach jeder Probe und addierst die Abschnitte. Das ist genau die Falle aus Frage 3, und du hast sie sauber gelöst.\n- **Die Fotos als Beleg:** Die Proben gasen weiter aus, deshalb hältst du die Farbe sofort fest. Gut mitgedacht.\n- **Die Fehlerquellen mit Richtung:** Beim Eingießen geht schon CO₂ verloren, also misst du eher zu wenig. Und du prüfst vorher die Auflösung und Tragkraft der Waage.\n\nDrei kleine Ergänzungen, alle freiwillig:\n1. **Raumtemperatur** zu Beginn und am Ende notieren, dazu eine Spalte oder Bemerkung für Bläschen. Dann kannst du später sagen, wann das Ausgasen nachlässt.\n2. **Farbvergleich:** Mach am Anfang zusätzlich eine Probe aus Leitungswasser mit Rotkohlsaft und fotografiere sie mit. Daran siehst du besser, ob sich der Sprudel zum Ende hin der neutralen Farbe nähert.\n3. **Rotkohlsaft vorher abkühlen lassen.** Heißer Saft würde die Probe erwärmen und das Ausgasen beschleunigen.\n\n**Jetzt Teil 2: Durchführung**\n\nFühr den Versuch so durch und schreib **während** des Versuchs mit, nicht hinterher. Schick mir dann:\n- deine **echte Tabelle** mit allen Uhrzeiten, Wägungen (vor/nach Probe) und Farben, so wie du sie notiert hast, auch mit Pannen und Lücken,\n- deine **Bemerkungen** (Temperatur, Besonderheiten),\n- einen kurzen **Vergleich: Plan und tatsächlicher Ablauf.** Was lief anders?\n\nWenn etwas nicht klappt, ist das kein Problem. Trag nichts nach und rechne nichts schön. Ein ehrliches Protokoll mit Lücken ist mehr wert als ein glattes.\n\nViel Erfolg. Ich warte auf deine Messwerte!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f79f15c0-e848-5e17-9eb5-26753d35c93b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe den Versuch durchgeführt. Die Töpfe sind gleich, die Waage trägt 5 kg, und den Rotkohlsaft habe ich vorher abkühlen lassen. Gewogen ist immer mit Topf.\n\n| Zeit (Uhr / min) | Sprudel vor / nach Probe (g) | Wasser vor / nach Probe (g) | Verlust Sprudel (g) | Verlust Wasser (g) | Differenz (g) | Farbe Sprudel | Farbe Wasser | Bemerkungen |\n|---|---|---|---|---|---|---|---|---|\n| 14:05 / 0 | 1846 / 1816 | 1852 / 1821 | 0 | 0 | 0 | rötlich-violett | blauviolett | viele Bläschen |\n| 14:35 / 30 | 1814 | 1821 | 2 | 0 | 2 | – | – | Bläschen an der Wand |\n| 15:05 / 60 | 1813 | 1820 | 3 | 1 | 2 | – | – | weniger Bläschen |\n| 15:35 / 90 | 1812 / 1781 | 1820 / 1789 | 4 | 1 | 3 | violett, noch etwas rötlich | blauviolett | |\n| 16:13 / 128 | 1780 | 1788 | 5 | 2 | 3 | – | – | 120 min verpasst |\n| 16:35 / 150 | 1780 | 1788 | 5 | 2 | 3 | – | – | kaum noch Bläschen |\n| 17:05 / 180 | 1779 / 1749 | 1787 / 1758 | 6 | 3 | 3 | violett, minimal rötlicher als Wasser | blauviolett | Lampe an |\n\n**Rechnung zur Kontrolle** (nur die Abschnitte ohne Probenentnahme):\n- Sprudel: (1816 − 1812) + (1781 − 1779) = 4 + 2 = 6 g\n- Wasser: (1821 − 1820) + (1789 − 1787) = 1 + 2 = 3 g\n- Differenz: 6 − 3 = 3 g\n\n**Bemerkungen**\n- Raumtemperatur: am Anfang 21 °C, am Ende 22 °C.\n- Die Leitungswasserprobe war blauviolett, wie das stille Wasser.\n\n**Plan und Ablauf**\n- Die Wägung bei 120 min habe ich vergessen und erst bei 128 min nachgeholt.\n- Ab 17 Uhr war es dunkel. Das letzte Foto ist unter der Lampe entstanden, deshalb kann ich die Farben nicht gut mit den früheren vergleichen. Mit bloßem Auge habe ich direkt nebeneinander nur einen kleinen Unterschied gesehen.\n\n**Was ich daraus schließe**\n- Der Sprudel hat etwa 3 g mehr verloren als das Wasser. Weil jede Anzeige nur auf 1 g genau ist und sich das über die Abschnitte addiert, kann es auch 1–2 g mehr oder weniger sein.\n- Die Farbe ging von rötlich-violett in Richtung violett, er wurde also weniger sauer. Das passt zur Hypothese.\n- Von den rund 7 g CO₂ ist scheinbar nicht alles raus. Beim Eingießen ist aber schon etwas entwichen, das ich nicht gemessen habe.",
+   "coach": [
+    "Das ist ein richtig gutes Protokoll. Du hast den ganzen Weg selbst gemacht:\n\n- **Durchgeführt und sofort notiert:** echte Uhrzeiten, alle Wägungen vor und nach jeder Probe, Farben, Bläschen und Raumtemperatur. Deine Werte passen zusammen: Die Verluste wachsen gleichmäßig, und deine Kontrollrechnung stimmt (6 g − 3 g = 3 g).\n- **Ehrlich mit Abweichungen:** Die vergessene Messung bei 120 min hast du nicht nachgetragen, sondern bei 128 min notiert. Dass das letzte Foto unter der Lampe nicht vergleichbar ist, hast du offen gesagt. Genau so sieht ein vertrauenswürdiges Protokoll aus.\n- **Vorsichtig geschlossen:** 3 g Differenz bei einer Waage, die auf 1 g genau anzeigt, hast du richtig als unsicher eingeordnet. Die Farbänderung hast du nur als Richtung gedeutet. Und du hast erklärt, warum die 7 g nicht erreicht werden.\n- **Zwei Methoden für zwei Teile der Hypothese:** Die Masse zeigt den CO₂-Verlust, die Rotkohlfarbe die Säure, und das Leitungswasser dient als neutrale Vergleichsfarbe.\n\nNach meiner Einschätzung beherrschst du damit **dieses Lernziel „Anspruchsvolle chemische Experimente selbstständig durchführen“**. Es ist gespeichert.\n\nDamit sind jetzt auch zwei Prüfungen freigeschaltet, die genau zu deiner Arbeit passen: **„Deine eigene Untersuchung“** und **„Eigene saure Proben qualitativ und quantitativ untersuchen“**. Andere Themen wie **„Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten“** stehen auch zur Auswahl.\n\nMöchtest du weitermachen? Wenn ja, womit? Oder hast du noch Fragen zu deinem Versuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f79f15c0-e848-5e17-9eb5-26753d35c93b",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f79f15c0-e848-5e17-9eb5-26753d35c93b",
+      "savedMastery": 1,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die erste Prüfung aus der Liste gestartet. Wenn du lieber etwas anderes machen möchtest, sag es einfach.\n\nDein aktives Lernziel: Deine eigene Untersuchung\n\nDas ist eine **Prüfung**. Sie funktioniert wie ein schriftlicher Test: Du bearbeitest alles allein und gibst einmal komplett ab. Vorher prüfe oder kommentiere ich nichts und gebe keine Hinweise. Danach bewerte ich alles und wir besprechen es. **Maximal 20 Punkte.**\n\nFür Teil A musst du einen neuen Versuch durchführen. Lass dir dafür ruhig Zeit. Du kannst auch zwischendurch aufhören und später wiederkommen.\n\n---\n\nHier legst du eine Untersuchung vor, die du selbst geplant und durchgeführt hast. Nimm eine neue Frage, nicht noch einmal den Sprudel. Du kannst zum Beispiel von einer dieser Beobachtungen ausgehen: Zitronensaft macht Tee heller. Haushaltsessig löst Eierschalen auf. Angeschnittene Äpfel werden braun. Hefe treibt Teig. Arbeite nur mit Lebensmitteln, auch mit gewöhnlichem Speiseessig. Reiniger, Entkalker und Essigessenz gehören nicht dazu. Für alles andere brauchst du eine Fachperson und ein Labor.\n\n**A · Von der Frage bis zum Urteil.** Nenne deine Frage und deine Hypothese mit einem chemischen Weil. Schreib dazu, welchen Befund du erwartet hast und welcher deiner Hypothese widersprochen hätte.\n\nBeschreib deinen Plan: Messgröße, Vergleich, gleich gehaltene Bedingungen, Sicherheit. Leg dein Protokoll mit den eigenen Messwerten und Beobachtungen vor, auch mit dem, was schiefging.\n\nWerte die Messwerte rechnerisch aus. Begründe, warum diese Auswertung zu deiner Frage passt, und nutze ein Diagramm oder eine Tabellenkalkulation. Wie genau ist dein Ergebnis? Stützen oder widerlegen die Daten deine Hypothese?\n\nSchau auf deine Untersuchung zurück. Warum war deine Methode geeignet? Welche Unsicherheit wiegt am schwersten, wohin verschiebt sie das Ergebnis, und welche Änderung hilft genau dagegen?\n\n**B · Ein Protokoll ohne Frage.** Jemand stülpt Gläser über brennende Teelichter und stoppt, wann die Flamme ausgeht.\n\n| Glas | Zeiten |\n| --- | --- |\n| 250 mL | 9 s, 8 s, 10 s |\n| 500 mL | 18 s, 17 s, 19 s |\n| 1000 mL | 36 s, 38 s, 34 s |\n\nWelche Hypothese könnte hier geprüft worden sein? Welche Messwerte hätten ihr widersprochen? Unter der Tabelle steht: „Doppeltes Volumen, doppelte Zeit. Damit ist bewiesen, dass die Kerze den gesamten Sauerstoff verbraucht.“ Was geben die Daten her und was nicht? Darf dort „bewiesen“ stehen? Welche Messung fehlt, um die Behauptung über den Sauerstoff zu prüfen?\n\n---\n\nGib alles ab, sobald du fertig bist. Das Diagramm kannst du als Foto oder Screenshot schicken oder als Tabelle mit deinen Werten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "26c44e81-5e49-516d-bbb3-4052b335b8fc",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 100
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26c44e81-5e49-516d-bbb3-4052b335b8fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26c44e81-5e49-516d-bbb3-4052b335b8fc",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe\n\n## A · Meine Untersuchung: Eierschalen in Essig\n\n**Frage:** Löst doppelt so konzentrierter Essig auch doppelt so viel Eierschale, wenn mehr als genug Schale da ist?\n\n**Hypothese:** Ja, weil nach 2 CH₃COOH + CaCO₃ → Ca(CH₃COO)₂ + H₂O + CO₂ jedes Mol Kalk zwei Mol Essigsäure braucht. Halb so viel Säure kann also nur halb so viel lösen.\n\n- **Erwartet:** Der Massenverlust steht etwa im Verhältnis 2 : 1.\n- **Widerspruch wäre:** In beiden Ansätzen geht etwa gleich viel verloren, oder das Verhältnis liegt weit weg von 2.\n\n**Plan**\n- **Messgröße:** Masse der trockenen Schalen vor und nach 48 h.\n- **Ansätze (je doppelt):** A: 200 mL Speiseessig (5 %). B: 100 mL Essig + 100 mL Wasser. C (nur einmal, Vergleich): 200 mL Wasser.\n- **Gleich gehalten:** je 20 g grob zerdrückte, gemischte Schalen, gleiche Gläser, derselbe Platz (ca. 21 °C), gleiche Zeit, morgens und abends einmal umrühren.\n- **Sicherheit:** Schalen gewaschen und im Ofen erhitzt (Salmonellen), große Gläser wegen Schaum, offen stehen lassen, kein Essig in die Augen, nichts davon essen, Hände waschen.\n\n**Protokoll**\n\n| Glas | Schale vorher (g) | nach 48 h, getrocknet (g) | Verlust (g) |\n|---|---|---|---|\n| A1 | 20 | 13 | 7 |\n| A2 | 20 | 12 | 8 |\n| B1 | 20 | 16 | 4 |\n| B2 | 20 | 17 | 3 |\n| C | 20 | 20 | 0 |\n\n**Beobachtungen und Pannen**\n- A schäumte sofort stark, B schwächer, C gar nicht.\n- Einige Stücke schwammen mit den Bläschen oben, deshalb habe ich sie untergerührt.\n- Nach 48 h waren kaum noch Bläschen zu sehen.\n- Die Eihäute konnte ich nicht vollständig entfernen.\n- Beim Abgießen von B2 sind ein paar Splitter in die Spüle gefallen. Ich habe nicht alle wiedergefunden.\n\n**Auswertung**\n\nDer Massenverlust ist die gelöste Schale, also passt er direkt zur Frage.\n\n- Mittelwert A: (7 + 8) : 2 = 7,5 g\n- Mittelwert B: (4 + 3) : 2 = 3,5 g\n- Verhältnis: 7,5 : 3,5 ≈ 2,1\n\n```\nVerlust (g)   0    2    4    6    8\nA (5 %)       ███████████████████   7,5\nB (2,5 %)     █████████             3,5\nC (Wasser)                          0\n```\n\n**Kontrolle mit der Rechnung** (Annahme: 5 g Essigsäure je 100 mL)\n- A: 10 g : 60 g/mol = 0,167 mol Säure. Das löst 0,083 mol CaCO₃, also 8,3 g.\n- B: die Hälfte, also 4,2 g.\n- Gemessen sind 90 % (A) und 84 % (B) davon. Die Größenordnung passt.\n\n**Genauigkeit:** Die Waage zeigt ganze Gramm. Ich schätze jeden Verlust auf etwa ±1 g. Das Verhältnis liegt dann zwischen 6,5 : 4,5 ≈ 1,4 und 8,5 : 2,5 = 3,4.\n\n**Urteil:** Die Daten stützen die Hypothese, aber nur grob. „Gleich viel“ (Verhältnis 1) ist unwahrscheinlich, genau 2 kann ich damit nicht belegen.\n\n**Rückblick**\n- **Eignung der Methode:** Der Kalk geht in Lösung bzw. als Gas weg, was übrig bleibt, kann man wiegen. Wasser zeigt, dass Einweichen und Abgießen allein keinen messbaren Verlust machen. Die Schale war im Überschuss, also begrenzt die Säure den Umsatz.\n- **Schwerste Unsicherheit:** Die grobe Waage. Bei B sind ±1 g fast 30 %. Sie hat keine feste Richtung.\n- **Unsicherheit mit Richtung:** Verlorene Splitter machen den Verlust **zu groß**. Bei B2 würde der wahre Wert also eher unter 3 g liegen.\n- **Änderung:** Doppelte Ansätze (40 g Schale, 400 mL), damit 1 g weniger ausmacht. Außerdem gieße ich durch ein Sieb mit Kaffeefilter ab, damit keine Splitter verloren gehen.\n\n## B · Teelichter unter Gläsern\n\n**Mögliche Hypothese:** Die Brenndauer ist proportional zum Glasvolumen, weil mehr Luft mehr Sauerstoff enthält.\n\n**Widersprochen hätte:** gleiche Zeiten bei allen Gläsern, oder zum Beispiel nur 22 s statt etwa 36 s beim 1000-mL-Glas.\n\n**Was die Daten hergeben**\n- Mittelwerte: 9 s, 18 s und 36 s.\n- Das sind jeweils 0,036 s pro mL. Die Proportionalität passt also gut, bei Schwankungen von 1 bis 2 s.\n- Das gilt nur für diese Kerze und Gläser zwischen 250 und 1000 mL.\n\n**Was sie nicht hergeben:** dass der *gesamte* Sauerstoff verbraucht wird. Die Zeiten wären auch proportional, wenn die Flamme immer bei demselben Rest-Sauerstoffanteil ausginge.\n\n**„Bewiesen“?** Nein. Drei Volumen können eine Hypothese stützen, aber nicht beweisen. Über den Sauerstoff wurde außerdem gar nichts gemessen.\n\n**Fehlende Messung:** der Sauerstoffgehalt im Glas nach dem Erlöschen, zum Beispiel mit einem Sauerstoffsensor, verglichen mit den etwa 21 % der Raumluft. Bleibt deutlich Sauerstoff übrig, ist die Behauptung widerlegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 20 von 20 Punkten, bestanden 🎉\n\nDie Prüfung **„Deine eigene Untersuchung“** hast du bestanden. Sie ist gespeichert.\n\n**Bewertung im Einzelnen**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Frage und Hypothese | 4/4 | Die Frage lässt sich chemisch klar untersuchen. Deine Hypothese begründest du mit der Reaktionsgleichung: Säure ist der begrenzende Stoff, 2 mol Essigsäure pro mol CaCO₃. Erwartet war ein Verhältnis von 2 : 1, und du nennst einen klaren Gegenbefund („gleich viel“ oder weit weg von 2). |\n| **A2** Eigene Durchführung | 4/4 | Klare Messgröße, Doppelansätze und eine Wasserprobe als Vergleich. Gleiche Bedingungen und Sicherheit sind durchdacht, zum Beispiel das Erhitzen der Schalen gegen Salmonellen. Die Pannen (Splitter bei B2, Eihäute) nennst du offen. |\n| **A3** Auswertung | 4/4 | Mittelwerte, Verhältnis und Diagramm sind da. Besonders stark ist die stöchiometrische Kontrolle: 8,3 g und 4,2 g sind richtig gerechnet. Die Spanne von 1,4 bis 3,4 leitest du sauber aus der Waagenauflösung ab. Dein Urteil „stützt, aber nur grob“ ist genau richtig vorsichtig. |\n| **A4** Rückblick | 4/4 | Du begründest die Methode: Die Schale ist im Überschuss, und das Wasser zeigt, dass kein Verlust durchs Hantieren entsteht. Die Waage ist die größte Unsicherheit ohne feste Richtung. Die Splitter verschieben den Verlust nach oben. Für jede Unsicherheit nennst du eine passende Gegenmaßnahme. |\n| **B** Teelicht-Protokoll | 4/4 | Die Hypothese mit Proportionalität und Begründung passt, ebenso der konkrete Gegenbefund. 0,036 s pro mL ist eine schöne Prüfung. Das Gegenargument mit dem Rest-Sauerstoffanteil sitzt, „bewiesen“ weist du zurück, und die fehlende Sauerstoffmessung benennst du. |\n\n**Vergleich mit der Musterlösung:** Dort geht es um Pulver und grobe Stücke, also um Reaktionsgeschwindigkeit und Oberfläche. Deine Untersuchung ist gleichwertig und quantitativ sogar anspruchsvoller, weil du die Stöchiometrie direkt prüfst. Teil B entspricht inhaltlich genau der Musterlösung. Dort wird als Beispiel genannt, dass die Flamme schon bei etwa 16 % Sauerstoff ausgehen könnte.\n\n**Ein Gedanke für später, ohne Abzug:** Eine weitere Unsicherheit mit fester Richtung wären die Eihäute und eine unvollständige Trocknung. Wenn nach dem Versuch noch Wasser oder Haut an den Schalen hängt, wiegen sie zu viel. Der gemessene Verlust wäre dann zu klein. Das passt auch dazu, dass du nur 84 bis 90 % des berechneten Werts erreicht hast.\n\nAls Nächstes stehen zum Beispiel **„Eigene saure Proben qualitativ und quantitativ untersuchen“** (Prüfung) oder **„Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten“** zur Wahl. Möchtest du weitermachen, und wenn ja, womit? Oder hast du noch Fragen zur Bewertung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "26c44e81-5e49-516d-bbb3-4052b335b8fc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "26c44e81-5e49-516d-bbb3-4052b335b8fc",
+      "expectedStateVersion": 100,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "26c44e81-5e49-516d-bbb3-4052b335b8fc",
+      "savedMastery": 1,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 32.9,
+    "learner": 30
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Prüfung aus der Liste gestartet: **„Eigene saure Proben qualitativ und quantitativ untersuchen“**.\n\nVorweg zwei wichtige Punkte:\n- Diese Prüfung verlangt echte Versuche **im betreuten Schullabor**, mit Bürette, pH-Meter und einer Freigabe durch deine Lehrkraft. Ein Küchenversuch reicht hier nicht, und auch meine Zustimmung im Chat ersetzt keine Laborfreigabe. Wenn du das gerade nicht organisieren kannst, wähle lieber etwas anderes, zum Beispiel **„Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten“**. Sag einfach Bescheid.\n- Es gelten wieder die Regeln einer Prüfung: Du arbeitest allein und gibst einmal komplett ab. Vorher gebe ich keine Hinweise und prüfe nichts. **Maximal 60 BE.**\n\n---\n\n# Eigene qualitative und quantitative Untersuchung saurer Proben\nDiese phasenlokale praktische Prüfung gehört in eine Oberstufen-Unterrichtseinheit zur analytischen Untersuchung von Säuren und Protolysen, im bestehenden Phasenraster Q3. Die Zuordnung ist eine lokale Autorenentscheidung für diese Aufgabe; sie legt keine neue landesweite Kursplatzierung der Prozessziele fest. Bearbeitung: eine Planungsstunde, zwei bis drei betreute Laborstunden und eine Auswertungsstunde.\n\n## Alltagskontext und verfügbares Material\nAuf sauren Lebensmitteln stehen Bezeichnungen wie „mild“ oder Hinweise auf eine Verdünnung. Ein schulisches Laborteam möchte untersuchen, welche chemisch überprüfbaren Aussagen sich daraus ableiten lassen. Identifizieren Sie daraus selbst eine Frage; Fragestellung, Hypothese, Methode und Messplan werden Ihnen nicht vorgegeben.\n\nZur Auswahl stehen von der Lehrkraft als geeignet freigegebene, nicht zu verkostende Proben einer verdünnten einbasigen Säure und gegebenenfalls geeignete Lebensmittelproben, Wasser, Messgefäße, Bürette, Pipetten, ein pH-Messgerät, freigegebene Indikatoren und eine von der Lehrkraft bereitgestellte verdünnte Maßlösung mit dokumentierter Konzentration. Geräteanleitungen und Stoffinformationen werden bereitgestellt. Die Lehrkraft prüft vor Beginn den von Ihnen gewählten Plan, Schutzmaßnahmen, Aufsicht, Stoffmengen und Entsorgung. Ohne diese Prüfung wird kein Versuch durchgeführt; ein Chatangebot ist keine Laborfreigabe.\n\n**Fachliche Orientierung:** Der pH-Wert beschreibt die Aktivität von Oxoniumionen und ist kein allgemeines Maß für die gesamte titrierbare Säuremenge. Für eine geeignete einbasige Säure gilt bei vollständiger Neutralisation näherungsweise `n(Säure) = n(OH⁻)`. Bei Stoffgemischen muss eine Titration entsprechend vorsichtig als erfasste Neutralisationsäquivalente bis zum gewählten Endpunkt interpretiert werden. Verdünnung verändert die Konzentration; sie entfernt nicht die ursprünglich vorhandene Stoffmenge aus dem gesamten Ansatz.\n\n## Eigenständiger Auftrag\n1. Identifizieren und formulieren Sie aus dem Kontext **selbst** eine chemisch untersuchbare Frage. Formulieren und begründen Sie eine prüfbare Hypothese mit einem passenden Konzept oder einer Theorie. Leiten Sie einen erwartbaren qualitativen und einen erwartbaren quantitativen Befund ab und benennen Sie einen unter zuverlässigen Bedingungen erhaltenen Gegenbefund, der Ihrer Hypothese widersprechen würde. (10 BE)\n2. Wählen und begründen Sie selbst geeignete qualitative **und** quantitative Analysenmethoden. Entwerfen Sie den vollständigen Messplan: Proben/Ansätze, veränderte Größe, Messgröße, Kontrollen und konstant gehaltene Bedingungen, geeignete Messbereiche, Wiederholungen, Entscheidung über Endpunkt bzw. Messkriterium und geplante Auswertung. Begründen Sie, welche Methoden Ihre konkrete Frage beantworten und welche nicht. Reichen Sie den eigenen Plan zur Sicherheitsprüfung ein; Änderungen bleiben nachvollziehbar. (12 BE)\n3. Führen Sie nach der Prüfung beide Untersuchungsanteile überwiegend selbstständig **tatsächlich** im betreuten Schullabor durch. Protokollieren Sie eigene qualitative Beobachtungen und quantitative Rohmesswerte während der Arbeit, einschließlich Geräteauflösung, relevanter Bedingungen, Probenvorbereitung und begründeter Abweichungen. Halten Sie auch Fehlschläge und auffällige Werte fest. (12 BE)\n4. Wählen Sie geeignete mathematische Verfahren und digitale Werkzeuge für Ihre tatsächlichen Daten selbst aus und begründen Sie diese Wahl. Geben Sie den Rechenweg, Einheiten, gegebenenfalls Verdünnungsfaktoren, ein zweckmäßiges Diagramm und eine Einschätzung der Streuung/Messunsicherheit an. Erläutern Sie unter Einbezug chemischer Konzepte und mathematischer Auswertung, ob Ihre Daten die Hypothese im geprüften Bereich stützen oder ihr widersprechen. Unterscheiden Sie einen belastbaren Gegenbefund von einer fehlerhaften Durchführung. (16 BE)\n5. Beziehen Sie die Ergebnisse auf Ihre eigene Ausgangsfrage, begründen Sie Ihre Vorgehensweise rückblickend und diskutieren Sie mindestens zwei konkrete Unsicherheiten oder Grenzen. Entwerfen Sie eine verbesserte Folgeuntersuchung und sagen Sie, welche Unsicherheit sie vermindert bzw. welche offene Frage sie untersucht. (10 BE)\n\n## Vollständige Abgabe\nAbzugeben sind der vorab formulierte eigene Plan und die Hypothese, die festgehaltene Sicherheitsprüfung/Planänderung, eigene Rohaufzeichnungen, tatsächliche qualitative Befunde, ein reproduzierbarer digitaler Auswertungsstand mit Formeln sowie der begründete Schluss und die Prozessreflexion. Die Betreuung dokumentiert ohne Personen- oder Klassendaten, welche selbst ausgeführten Arbeiten beobachtet wurden und welche fachlichen Hilfen erforderlich waren. Bei Gruppenarbeit müssen die individuellen Leistungen erkennbar sein.\n\nBeispieldaten, ein nachträglich verfasstes Idealprotokoll und eine schriftliche Versuchsidee ersetzen die tatsächliche selbstständige qualitative und quantitative Durchführung nicht. Ohne eigenen vorab formulierten Plan/Hypothese, beide tatsächlich durchgeführten Untersuchungsanteile oder prüfbare eigene Daten ist die Gesamtprüfung unvollständig und kann nicht positiv abgeschlossen werden. Maximal 60 BE; Bestehensgrenze 51 BE nur bei vollständigem eigenem Leistungsnachweis. Chemisch begründete Hypothesenwiderlegung ist ein zulässiges Ergebnis und kein automatischer Misserfolg.\n\n## Verbindliche Punktbewertung der Pflichtteile\nDie folgenden Nullregeln gelten für den jeweils **ganzen** Bewertungsabschnitt, auch wenn andere Leistungen in diesem Abschnitt vorhanden sind. Vollständig fehlend bedeutet: Zu der bezeichneten Dimension liegt keine substanzielle verlangte Bearbeitung bzw. kein tatsächlicher eigener Leistungsbeleg vor. Eine vorhandene, aber fachlich noch unvollkommene Bearbeitung ist damit nicht gleichgesetzt; dafür gelten weiterhin die Teilpunkte des ursprünglichen fachlichen Erwartungshorizonts. Gleichwertige alternative Methoden und Lösungen erhalten dieselben Punkte. Erfindungen oder fremde Leistungen werden nicht als eigene Arbeit bewertet.\n\n- **s1 (10 BE):** Selbst formulierte theoriegestützte Frage/Hypothese und Gegenbefund. 0 BE für diesen gesamten Schritt, sobald mindestens eine der folgenden Pflichtleistungen oder Pflichtdimensionen vollständig fehlt: „selbst formulierte chemisch untersuchbare Frage“; „selbst formulierte theoriegestützte Hypothese“; „abgeleiteter qualitativer erwartbarer Befund“; „abgeleiteter quantitativer erwartbarer Befund“; „geeigneter möglicher Gegenbefund“.\n- **s2 (12 BE):** Eigene begründete qualitative/quantitative Methodenwahl und Planung. 0 BE für diesen gesamten Schritt, sobald mindestens eine der folgenden Pflichtleistungen oder Pflichtdimensionen vollständig fehlt: „eigene begründete Auswahl einer qualitativen Analysenmethode“; „eigene begründete Auswahl einer quantitativen Analysenmethode“; „eigener Plan mit Vergleichs- und Kontrollbedingungen“.\n- **s3 (12 BE):** Tatsächliche überwiegend selbstständige sichere Durchführung und eigene Rohdaten. 0 BE für diesen gesamten Schritt, sobald mindestens eine der folgenden Pflichtleistungen oder Pflichtdimensionen vollständig fehlt: „tatsächlich überwiegend selbstständig und sicher durchgeführter qualitativer Untersuchungsanteil“; „tatsächlich überwiegend selbstständig und sicher durchgeführter quantitativer Untersuchungsanteil“; „eigene zeitnahe qualitative Rohbeobachtungen“; „eigene zeitnahe quantitative Rohmesswerte“.\n- **s4 (16 BE):** Eigene mathematische/digitale Auswertung und begründetes Hypothesenurteil. 0 BE für diesen gesamten Schritt, sobald mindestens eine der folgenden Pflichtleistungen oder Pflichtdimensionen vollständig fehlt: „eigene begründete Auswahl und Anwendung mathematischer Auswertungsverfahren“; „eigene begründete Auswahl und tatsächliche Nutzung eines digitalen Auswertungswerkzeugs“; „auf eigenen Daten beruhendes Hypothesenurteil unter den Untersuchungsbedingungen“; „chemisch und mathematisch begründeter fachübergreifender Schluss“; „konkrete Einschätzung von Streuung oder Messunsicherheit“; „Unterscheidung eines belastbaren Gegenbefunds von Mess- oder Verfahrensfehlern“.\n- **s5 (10 BE):** Reflexion und konkrete verbesserte Folgeuntersuchung. 0 BE für diesen gesamten Schritt, sobald mindestens eine der folgenden Pflichtleistungen oder Pflichtdimensionen vollständig fehlt: „Reflexion des eigenen Ergebnisses zur eigenen Frage und Hypothese“; „rückblickende Begründung der eigenen Methode“; „konkrete eigene Untersuchungsgrenzen“; „konkrete verbesserte eigene Folgeuntersuchung“.\n\nFür jeden dieser Schritte gilt: Das Fehlen darf nicht durch andere Teilpunkte dieses Schritts ausgeglichen werden. Sind alle Pflichtdimensionen substanziell vorhanden, werden für fachlich unvollkommene Ausführungen weiterhin die ursprünglichen Teilpunkte nach Qualität vergeben; gleichwertige alternative Lösungen sind zulässig. Eine bloße Namensnennung, ein fremdes Produkt oder ein erfundener Leistungsbeleg ersetzt keine eigene verlangte Leistung.\n\nBei einem wegen fehlender Pflichtleistung mit 0 BE bewerteten Abschnitt können selbst bei voller Punktzahl in allen anderen Abschnitten höchstens 50 von 60 BE erreicht werden. Bestehen erfordert 51 BE. Die hohe Grenze hält die Pflichtteile mit den vorhandenen gebündelten Bewertungsschritten unverzichtbar. Die tatsächlich vergebene Gesamtpunktzahl muss aus diesen Regeln und den belegten Leistungen nachvollziehbar berechnet werden; eine Rückmeldung „unvollständig“ allein ersetzt die Punkteberechnung nicht.\n\n---\n\nDiese Prüfung braucht mehrere Tage, wahrscheinlich auch mehrere Sitzungen. Gib alles in einer Abgabe ab, wenn du fertig bist. Oder sag mir, wenn du lieber erst ein anderes Thema machen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ab315f52-a9e3-5c1c-a404-7fb1a96a3eaf",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 102
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ab315f52-a9e3-5c1c-a404-7fb1a96a3eaf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ab315f52-a9e3-5c1c-a404-7fb1a96a3eaf",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 46.7,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,852 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cc3002ac-398b-510a-9f18-da0a57ba1096",
+ "label": "noble-and-base-metals",
+ "title": "Edle und unedle Metalle",
+ "taskId": "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f",
+ "contentSha256": "sha256:0aebd6a1893faf9dbc2bc6ac4e3a7f944825adb3d09505bf4c2852885fd4641f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "settling-a-question-with-your-own-data",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen"
+  ],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/manual/walk-manual-transcript-166.json",
+   "finalSha256": "sha256:68420bd15422641adf34277daa3384cb62a68aa1e8708310ca26fc0058e792cf",
+   "sha256": "sha256:db02436b11bce107a4925488f95b06fbf9a5c28efdf7adef7f7ce7588c4835df",
+   "bytes": 659274,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 111,
+   "firstGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 110
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+     "completed": true,
+     "turn": 116,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 113,
+   "conversation": 20,
+   "stoppedAtGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 21,
+   "turn": 114,
+   "newLearningSession": true,
+   "resumedAtGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9289fc198dccbf05574e4ec5e71931e49ba10809169acb18c6c988344da06839",
+    "rubricRevision": "sha256:170e4fde2f86f83f11af5cbddbf3663e925730a538d25ff5b9d7672521a32f5e",
+    "fingerprint": "sha256:a3737725421d4ba70966c4ab3a6d3ba8c0513173f670b19ba01c50a8c515bc6f",
+    "passedAt": "2026-12-24T14:56:26.084203Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 117,
+   "taskCoverage": 1,
+   "handedInTurn": 118,
+   "evaluatedInTurn": 118,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 118,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 118,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9289fc198dccbf05574e4ec5e71931e49ba10809169acb18c6c988344da06839",
+    "rubricRevision": "sha256:170e4fde2f86f83f11af5cbddbf3663e925730a538d25ff5b9d7672521a32f5e",
+    "fingerprint": "sha256:a3737725421d4ba70966c4ab3a6d3ba8c0513173f670b19ba01c50a8c515bc6f",
+    "passedAt": "2026-12-24T14:56:26.084203Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+   "toTitle": "Chemische Fragestellungen und Hypothesen theoriegestützt formulieren",
+   "to": {
+    "block": "settling-a-question-with-your-own-data",
+    "unitId": "e265e02a-fd64-538d-91e1-46c2e3cdffda"
+   },
+   "turn": 119,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 110,
+   "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 117,
+   "goalId": "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 119,
+   "goalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 20,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:53:58.670Z",
+   "endedAt": "2026-12-24T14:54:34.870Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 21,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:54:35.629Z",
+   "endedAt": "2026-12-24T14:57:06.820Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "16da6a4d-8e9c-5f5d-b69d-338d67a2d362": "Einfache Redoxreihen aufstellen",
+  "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f": "Kupferdach und Zinkrinne",
+  "503dedcb-0efc-5e6b-bbc9-20761a0951f5": "Chemische Fragestellungen und Hypothesen theoriegestützt formulieren",
+  "7fece532-d052-5633-b24e-ca5595fd76d0": "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 1.4901,
+  "learnerUsd": 0.1518,
+  "totalUsd": 1.6419
+ },
+ "startedAt": "2026-12-24T14:53:58.670Z",
+ "finishedAt": "2026-12-24T14:57:06.820Z",
+ "transcript": [
+  {
+   "index": 110,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Redoxreihen aufstellen\n\nIch habe das vorgeschlagene Thema genommen. Wenn du lieber ein anderes möchtest, sag einfach Bescheid.\n\n**Worum es geht:** Ein Zinkblech in blauer Kupfersulfatlösung überzieht sich nach wenigen Minuten mit rötlichem Kupfer. Ein Kupferblech in Zinksulfatlösung bleibt dagegen unverändert. Warum läuft das nur in eine Richtung? Daraus lässt sich eine Rangliste der Metalle aufbauen: die Redoxreihe.\n\n**Ein Einstieg zum Nachdenken:** Wie würdest du das mit dem, was du über Elektronenabgabe und -aufnahme weißt, erklären?\n- Wer ist beim Zink in Kupfersulfatlösung Elektronendonator, wer Akzeptor?\n- Was sagt die Beobachtung darüber, welches der beiden Metalle seine Elektronen „lieber“ abgibt?\n\nSchreib mir deine Idee, auch wenn du unsicher bist. Wenn dir eine Erklärung lieber ist, sag einfach „erklär's mir“, dann lege ich los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 88
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 20,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Redoxreihen aufstellen\n\nFangen wir mit einer Beobachtung an:\n\nEin **Zinkblech** steht in blauer Kupfersulfatlösung. Nach ein paar Minuten ist es mit rötlichem **Kupfer** überzogen. Ein **Kupferblech** in Zinksulfatlösung bleibt dagegen einfach so, wie es ist.\n\n**Deine Einstiegsfrage:** Warum läuft die Reaktion nur in eine Richtung? Formuliere dazu die Reaktionsgleichung für den Fall, in dem etwas passiert, und gib an, wer **Donator** und wer **Akzeptor** ist.\n\nEin Tipp zum Einstieg: Die Begriffe Oxidation, Reduktion, Donator und Akzeptor kennst du schon aus „Redoxbegriffe sicher anwenden“. Darauf bauen wir jetzt auf.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon kannst. Dann steigen wir direkt mit einer passenden Aufgabe ein. Wenn dir eine Erklärung lieber ist, schreib einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Zink gibt seine Elektronen leichter ab als Kupfer, ist also „unedler“. Darum geben die Zinkatome Elektronen an die Cu²⁺-Ionen ab, aber Kupferatome nicht an die Zn²⁺-Ionen.\n\nOxidation: Zn → Zn²⁺ + 2 e⁻\nReduktion: Cu²⁺ + 2 e⁻ → Cu\nGesamt: Zn + Cu²⁺ → Zn²⁺ + Cu\n\nDer Donator ist Zn (gibt 2 e⁻ ab und wird oxidiert), der Akzeptor ist Cu²⁺ (nimmt 2 e⁻ auf und wird reduziert). Kurz geprüft: Die Elektronen heben sich auf und die Ladung ist links und rechts 2+.",
+   "coach": [
+    "Genau richtig! Deine Teilgleichungen stimmen, die Bilanz geht auf, und Donator und Akzeptor hast du korrekt benannt. Der Begriff „unedler“ passt auch: Zink drängt seine Elektronen stärker weg als Kupfer.\n\n**Jetzt wird daraus eine Reihe.** Ein Kupferdraht in Silbernitratlösung bekommt einen Pelz aus Silber. Kupfer ist also unedler als Silber. Damit kannst du drei Paare aus Donator und Akzeptor ordnen:\n\n  Zn/Zn²⁺ Cu/Cu²⁺ Ag/Ag⁺\n\nLinks steht der beste Donator (Zn), rechts der beste Akzeptor (Ag⁺). Ein Metall kann seine Elektronen an die Ionen aller Metalle abgeben, die **weiter rechts** stehen.\n\n**Wie groß ist der Unterschied?** Das zeigt eine galvanische Zelle. Jedes Metall steht in einer Lösung seiner eigenen Ionen, und eine Salzbrücke (ein Papierstreifen, getränkt mit Kaliumnitratlösung) verbindet die beiden Gläser. Bei gleichen Konzentrationen misst man:\n- Zn | Cu: etwa **1,10 V**\n- Cu | Ag: **0,46 V**\n\nDer **Minuspol** ist immer das unedlere Metall, denn von dort drängen die Elektronen in den Draht. Die Spannungen addieren sich wie Stufen einer Treppe: Für Zn | Ag gilt 1,10 V + 0,46 V = 1,56 V, und genau das misst man auch.\n\nWichtig ist noch: Die Reihe sagt, *in welche Richtung* die Elektronen wollen, aber nicht, *wie schnell* das passiert. Aluminium ist zum Beispiel recht unedel, hält sich aber lange, weil eine dünne Oxidschicht es schützt.\n\n---\n\n**Aufgabe: Nickel sucht seinen Platz**\n\nDu kennst schon Zn/Zn²⁺, Cu/Cu²⁺ und Ag/Ag⁺. Zwischen Zink und Kupfer misst man 1,10 V, zwischen Kupfer und Silber 0,46 V. In einer Zelle aus Nickel und Kupfer ist Nickel der Minuspol, und die Spannung beträgt 0,59 V.\n\n1. Wo steht Ni/Ni²⁺ in der Reihe?\n2. Welche Spannungen erwartest du für Zink und Nickel und für Nickel und Silber? Nenne jeweils den Minuspol.\n3. Ein Nickelblech kommt in Zinksulfatlösung, ein zweites in Kupfersulfatlösung. Was beobachtest du? Gib Donator und Akzeptor an.\n\n*Zum Ausprobieren (freiwillig):* Leg einige Kupfermünzen für eine halbe Stunde in Essig mit einem Teelöffel Salz. Nimm die Münzen heraus und leg einen blanken Eisennagel hinein, keinen verzinkten. Schau nach einer Stunde nach und erkläre, was du siehst. Gieß die Flüssigkeit danach mit viel Wasser weg, nimm sie nicht mehr für Essen, und spül Münzen, Nagel und Glas gut ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, schöne Pause! Beim nächsten Mal kannst du direkt mit der Nickel-Aufgabe weitermachen. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 21,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfache Redoxreihen aufstellen\n\nDarum geht es: Ein Zinkblech in blauer Kupfersulfatlösung überzieht sich nach ein paar Minuten mit rötlichem Kupfer. Ein Kupferblech in Zinksulfatlösung bleibt dagegen unverändert. **Warum läuft das nur in eine Richtung?**\n\nAus solchen Beobachtungen und aus Spannungsmessungen in galvanischen Zellen kannst du Metalle in eine Reihe ordnen, von „gibt Elektronen am liebsten ab“ bis „nimmt Elektronen am liebsten auf“. Diese Ordnung heißt Redoxreihe.\n\nBevor ich etwas erkläre, sag mir kurz:\n\n1. Hast du an diesem Thema schon gearbeitet? Wenn ja: Was hast du schon gelöst?\n2. Was ist deine erste Idee: Warum gibt Zink seine Elektronen an die Kupfer-Ionen ab, aber Kupfer seine Elektronen nicht an die Zink-Ionen? Und was wird dabei aus dem Zink, was aus den Cu²⁺-Ionen?\n\nRate ruhig einfach. Wenn du lieber direkt eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe noch nichts dazu gelöst. Meine Vermutung: Zink gibt leichter Elektronen ab als Kupfer (ist „unedler“), deshalb wird Zn zu Zn²⁺ und geht in Lösung, und die Cu²⁺-Ionen nehmen die zwei Elektronen auf und werden zu rotem Kupfer.",
+   "coach": [
+    "Genau richtig! Zink ist unedler und gibt seine Elektronen leichter ab als Kupfer:\n\n**Zn + Cu²⁺ → Zn²⁺ + Cu**\n\n- **Zink ist der Donator:** Es gibt 2 Elektronen ab und wird oxidiert.\n- **Das Cu²⁺-Ion ist der Akzeptor:** Es nimmt die 2 Elektronen auf und wird reduziert.\n\nJetzt bauen wir daraus eine Reihe:\n\n**1. Ordnen mit Paaren.** Kupferdraht in Silbernitratlösung bekommt einen Silberbelag. Also ist Kupfer unedler als Silber. Jedes Metall schreibst du als Donator/Akzeptor-Paar:\n\n  Zn/Zn²⁺ Cu/Cu²⁺ Ag/Ag⁺\n  ← bester Donator … bester Akzeptor →\n\nEin Metall kann seine Elektronen an die Ionen **aller Metalle rechts davon** abgeben, aber nicht an die Ionen links davon.\n\n**2. Messen mit Spannung.** Du stellst jedes Metall in eine Lösung seiner eigenen Ionen. Ein Papierstreifen, getränkt mit Kaliumnitratlösung, verbindet die beiden Gläser (Salzbrücke). Dann misst du die Spannung zwischen den Metallen, bei gleicher Konzentration der Lösungen:\n- Zn | Cu: etwa **1,10 V**\n- Cu | Ag: **0,46 V**\n\nDer **Minuspol ist immer das unedlere Metall**, denn dort drängen die Elektronen in den Draht.\n\n**3. Die Spannungen addieren sich wie Treppenstufen:** Zn | Ag = 1,10 V + 0,46 V = **1,56 V**. Genau das misst man auch. So kannst du ein neues Metall einordnen, ohne alle Kombinationen auszuprobieren.\n\nNoch ein Hinweis: Die Reihe sagt dir nur, *in welche Richtung* die Elektronen wollen. Sie sagt nichts darüber, *wie schnell* es geht. Aluminium zum Beispiel ist recht unedel, hält sich aber lange, weil eine dünne Oxidschicht es schützt.\n\n---\n\n**Aufgabe: Nickel sucht seinen Platz**\n\nDu kennst schon Zn/Zn²⁺, Cu/Cu²⁺ und Ag/Ag⁺. Zwischen Zink und Kupfer misst man 1,10 V, zwischen Kupfer und Silber 0,46 V. In einer Zelle aus Nickel und Kupfer ist Nickel der Minuspol, die Spannung beträgt 0,59 V.\n\n1. Wo steht Ni/Ni²⁺ in der Reihe?\n2. Welche Spannungen erwartest du für Zink und Nickel und für Nickel und Silber? Nenne jeweils den Minuspol.\n3. Ein Nickelblech kommt in Zinksulfatlösung, ein zweites in Kupfersulfatlösung. Was beobachtest du? Gib Donator und Akzeptor an.\n\n*Zum Ausprobieren (freiwillig):* Leg einige Kupfermünzen für eine halbe Stunde in Essig mit einem Teelöffel Salz. Nimm die Münzen heraus und leg einen blanken Eisennagel hinein, keinen verzinkten. Schau nach einer Stunde nach und erkläre, was du siehst. Gieß die Flüssigkeit danach mit viel Wasser weg, nimm sie nicht mehr für Essen, und spül Münzen, Nagel und Glas gut ab.\n\nProbier es selbst. Ich bin gespannt auf deine Lösung!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Platz von Nickel**\nNickel ist in der Ni|Cu-Zelle der Minuspol, also unedler als Kupfer. 0,59 V ist kleiner als 1,10 V, deshalb liegt es zwischen Zink und Kupfer:\n\nZn/Zn²⁺ · Ni/Ni²⁺ · Cu/Cu²⁺ · Ag/Ag⁺\n\n**2. Spannungen**\n- Zn | Ni: 1,10 V − 0,59 V = **0,51 V**, Minuspol ist Zink.\n- Ni | Ag: 0,59 V + 0,46 V = **1,05 V**, Minuspol ist Nickel.\n\nProbe: 0,51 V + 1,05 V = 1,56 V, das passt zu Zn | Ag.\n\n**3. Nickelblech**\n- In Zinksulfatlösung passiert nichts, weil Nickel edler als Zink ist und seine Elektronen nicht an Zn²⁺ abgibt.\n- In Kupfersulfatlösung bekommt das Blech einen rötlichen Kupferbelag. Die blaue Farbe wird mit der Zeit blasser, und ich denke, die Lösung wird durch die Ni²⁺-Ionen grünlich.\n\nNi + Cu²⁺ → Ni²⁺ + Cu\nDonator ist Ni (wird oxidiert), Akzeptor ist Cu²⁺ (wird reduziert).\n\n**Münzversuch**\nIch habe 6 Kupfermünzen für 30 Minuten in etwa 100 mL Essig mit einem Teelöffel Salz gelegt. Sie wurden deutlich blanker. Nach einer Stunde hatte der Eisennagel unten einen leicht rötlichen, fleckigen Belag. Schief ging, dass ich den Nagel vorher nicht richtig entfettet hatte, deshalb war der Belag oben kaum zu sehen.\n\nMeine Erklärung: Der Essig löst die dunkle Oxidschicht von den Münzen, dabei gehen Cu²⁺-Ionen in die Lösung. Eisen ist unedler als Kupfer und gibt Elektronen an sie ab:\nFe + Cu²⁺ → Fe²⁺ + Cu",
+   "coach": [
+    "Sehr stark gelöst! In meiner Einschätzung beherrschst du **dieses Lernziel („Einfache Redoxreihen aufstellen“) jetzt, und es ist gespeichert.**\n\nDas hast du gezeigt:\n\n- **Einordnen:** Du hast aus dem Minuspol geschlossen, dass Nickel unedler ist als Kupfer. Aus 0,59 V < 1,10 V hast du gefolgert, dass Nickel zwischen Zink und Kupfer liegt. Damit stimmt die Reihe Zn/Zn²⁺ · Ni/Ni²⁺ · Cu/Cu²⁺ · Ag/Ag⁺.\n- **Spannungen vorhersagen:** 0,51 V mit Zink als Minuspol und 1,05 V mit Nickel als Minuspol sind beide richtig. Deine Probe über 1,56 V ist genau das „Treppenprinzip“.\n- **Abscheidung:** Du hast Donator (Ni) und Akzeptor (Cu²⁺) richtig benannt und sauber begründet, warum in Zinksulfatlösung nichts passiert. Auch die grünliche Färbung durch Ni²⁺-Ionen stimmt.\n- **Münzversuch:** Du hast Fe + Cu²⁺ → Fe²⁺ + Cu als Übertragung auf ein neues Metall richtig erklärt. Gut beobachtet ist auch, dass der Belag am nicht entfetteten Teil des Nagels fehlte: Fett hält die Lösung vom Eisen fern, und dann können dort keine Elektronen übertragen werden.\n\nAls Nächstes könntest du zum Beispiel die Prüfung **„Kupferdach und Zinkrinne“** machen. Sie passt direkt zu diesem Thema: Du stellst aus Abscheidungen eine Redoxreihe auf, wählst mit vorhergesagten Spannungen passende Zellen aus und grenzt ein unbekanntes Metall ein. Daneben stehen dir auch andere Themen offen, zum Beispiel „Chemische Fragestellungen und Hypothesen theoriegestützt formulieren“ oder „Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten“.\n\nMöchtest du weitermachen, und wenn ja, womit? Oder hast du erst noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16da6a4d-8e9c-5f5d-b69d-338d67a2d362",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kupferdach und Zinkrinne\n\nDas ist eine **Prüfung**. Sie funktioniert wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst dann alles auf einmal ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Zwischenschritte. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung beenden. Erreichbar sind **maximal 12 Punkte**.\n\n---\n\nMetallbleche wurden in Lösungen mit Ionen anderer Metalle gestellt. Die Tabelle zeigt, was nach zehn Minuten zu sehen war.\n\n| Blech | Lösung mit | Beobachtung |\n| --- | --- | --- |\n| Zinn | Cu²⁺ | rötlicher Überzug |\n| Zinn | Zn²⁺ | keine Veränderung |\n| Kupfer | Ag⁺ | graue Nadeln |\n| Zink | Sn²⁺ | grauer Überzug |\n\nIn Zellen mit gleich konzentrierten Lösungen wurden gemessen: Zink und Zinn 0,62 V, Zinn und Kupfer 0,48 V, Kupfer und Silber 0,46 V. Zinn bildet Sn²⁺-Ionen.\n\n**A · Eine Reihe aus Beobachtungen.** Ordne Zink, Zinn, Kupfer und Silber als Paare aus Donator und Akzeptor. Begründe jeden Nachbarschritt mit einer Beobachtung. Schreib für Zinn in der Lösung mit Cu²⁺ die Gleichung auf und nenne Donator und Akzeptor.\n\nEine kleine Anzeige braucht mindestens 0,9 V. Welche Zellen aus zwei dieser vier Metalle reichen dafür? Gib ihre Spannungen an. Begründe für eine davon, welches Metall der Minuspol ist.\n\nEin Blech aus einem unbekannten Metall X überzieht sich in der Lösung mit Sn²⁺-Ionen grau. In der Lösung mit Zn²⁺-Ionen bleibt es blank. Zwischen welchen Werten liegt die Spannung einer Zelle aus X und Kupfer? Begründe beide Grenzen. Nickel und Kupfer ergeben 0,59 V, Eisen und Kupfer 0,78 V. Welches der beiden Metalle kann X sein? Welche Spannung gegen Zink würde auf Nickel hinweisen, welche auf Eisen?\n\n**B · Die Regel der Dachdecker.** Auf Baustellen gilt: In Fließrichtung des Regenwassers darf Kupfer nie oberhalb von Zink liegen. Lea sagt: „Kupfer ist das edlere Metall, dem passiert nichts. Dann ist die Reihenfolge doch egal.“ Vom Kupferdach löst der Regen Spuren von Cu²⁺-Ionen ab. Erkläre, was an einer Zinkrinne darunter geschieht. Warum schadet das ablaufende Wasser bei umgekehrter Reihenfolge nicht? Was hat Lea übersehen? Die Bleche berühren sich nirgends.\n\n---\n\nViel Erfolg! Schick mir deine komplette Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe Prüfung „Kupferdach und Zinkrinne“**\n\n**A · Reihe**\n\nZn/Zn²⁺ · Sn/Sn²⁺ · Cu/Cu²⁺ · Ag/Ag⁺\n(links der beste Donator, rechts der beste Akzeptor)\n\n- **Zn vor Sn:** Zink in Sn²⁺-Lösung bekommt einen grauen Überzug, gibt also Elektronen an Sn²⁺ ab. Dazu passt, dass Zinn in Zn²⁺-Lösung unverändert bleibt.\n- **Sn vor Cu:** Zinn in Cu²⁺-Lösung bekommt einen rötlichen Überzug.\n- **Cu vor Ag:** An Kupfer in Ag⁺-Lösung wachsen graue Nadeln (Silber).\n\nSn + Cu²⁺ → Sn²⁺ + Cu\nDonator ist Sn (gibt 2 e⁻ ab), Akzeptor ist Cu²⁺ (nimmt 2 e⁻ auf).\n\n**Zellen für die Anzeige**\n\n- Zn|Sn = 0,62 V, reicht nicht\n- Sn|Cu = 0,48 V, reicht nicht\n- Cu|Ag = 0,46 V, reicht nicht\n- Zn|Cu = 0,62 + 0,48 = **1,10 V**, reicht\n- Sn|Ag = 0,48 + 0,46 = **0,94 V**, reicht\n- Zn|Ag = 0,62 + 0,48 + 0,46 = **1,56 V**, reicht\n\nBei Zn|Ag ist Zink der Minuspol: Es ist unedler, gibt also leichter Elektronen ab, und diese gehen vom Zink in den Draht.\n\n**Metall X**\n\n- X wird in Sn²⁺-Lösung grau überzogen, also ist X unedler als Sn. Damit muss X|Cu **größer als 0,48 V** sein (Wert von Sn|Cu).\n- X bleibt in Zn²⁺-Lösung blank, also ist X edler als Zn. Damit muss X|Cu **kleiner als 1,10 V** sein (Wert von Zn|Cu).\n\nAlso 0,48 V < U(X|Cu) < 1,10 V.\n\nNickel (0,59 V) und Eisen (0,78 V) liegen beide in diesem Bereich, **beide können X sein**.\n\nGegen Zink (Zink ist jeweils Minuspol):\n- Nickel: 1,10 V − 0,59 V = **0,51 V**\n- Eisen: 1,10 V − 0,78 V = **0,32 V**\n\n**B · Die Regel der Dachdecker**\n\nDer Regen nimmt Cu²⁺-Ionen vom Kupferdach mit in die Zinkrinne. Zink ist unedler als Kupfer und gibt Elektronen an sie ab:\n\nZn + Cu²⁺ → Zn²⁺ + Cu\n\nZink geht in Lösung, und auf der Rinne scheidet sich Kupfer ab. Dieses Kupfer berührt dann direkt das Zink, und mit dem Regenwasser als Elektrolyt entstehen kleine galvanische Zellen (Lokalelemente). Zink ist darin der Minuspol und löst sich weiter auf. Die Elektronen fließen zum Kupfer und werden dort z. B. von Sauerstoff aufgenommen:\n\nO₂ + 2 H₂O + 4 e⁻ → 4 OH⁻\n\nDeshalb reichen schon Spuren von Kupfer, um das Ganze in Gang zu setzen, und die Rinne bekommt mit der Zeit Löcher.\n\n**Umgekehrte Reihenfolge** (Zink oben, Kupfer unten): Das Wasser bringt Zn²⁺-Ionen auf das Kupfer. Kupfer ist edler als Zink und kann keine Elektronen an Zn²⁺ abgeben, also passiert durch diese Ionen nichts.\n\n**Was Lea übersehen hat:** Sie hat recht, dass dem Kupfer wenig passiert, aber der Schaden trifft das Zink. Die Bleche müssen sich dafür nicht berühren, weil das Wasser die Cu²⁺-Ionen zum Zink trägt. Weil es nur nach unten fließt, ist die Reihenfolge entscheidend.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast die Prüfung **„Kupferdach und Zinkrinne“ mit 12 von 12 Punkten bestanden!** In meiner Einschätzung ist dieses Lernziel damit gemeistert und gespeichert.\n\n**Bewertung im Einzelnen**\n\n**A1 · Reihe aus Beobachtungen (3/3)**\nDie Reihe Zn/Zn²⁺ · Sn/Sn²⁺ · Cu/Cu²⁺ · Ag/Ag⁺ hast du als Paare angegeben. Jeden Nachbarschritt hast du mit der passenden Abscheidung begründet. Besonders gut: Du hast beim Schritt Zn/Sn die ausbleibende Reaktion als Gegenprobe genutzt. Die Gleichung Sn + Cu²⁺ → Sn²⁺ + Cu mit Sn als Donator und Cu²⁺ als Akzeptor ist richtig.\n\n**A2 · Zellen für die Anzeige (3/3)**\nDu hast alle drei passenden Zellen gefunden: Zn|Cu mit 1,10 V, Sn|Ag mit 0,94 V und Zn|Ag mit 1,56 V. Keine zu schwache Zelle ist dabei. Die Begründung für den Minuspol bei Zn|Ag ist richtig. Die Musterlösung begründet den Minuspol bei Sn|Ag, aber deine Wahl zählt genauso.\n\n**A3 · Rückwärtsfrage zu X (3/3)**\nBeide Grenzen sind sauber aus den Beobachtungen hergeleitet: 0,48 V < U(X|Cu) < 1,10 V. Richtig ist auch, dass die Beobachtungen allein noch nicht zwischen Nickel und Eisen entscheiden. Mit 0,51 V für Nickel und 0,32 V für Eisen gegen Zink unterscheidest du die beiden genau wie in der Musterlösung.\n\n**B · Regel der Dachdecker (3/3)**\nDen Kern hast du richtig: Cu²⁺ ist der Akzeptor, Zink der Donator, die Rinne löst sich auf. Auch die umgekehrte Reihenfolge ist richtig begründet: Kupfer gibt keine Elektronen an Zn²⁺ ab. Du bist sogar über die Musterlösung hinausgegangen. Sie erklärt nur die direkte Abscheidung. Du hast zusätzlich beschrieben, dass das abgeschiedene Kupfer mit dem Zink **Lokalelemente** bildet und dass deshalb schon Spuren von Cu²⁺ die Korrosion dauerhaft antreiben. Lea hast du treffend geantwortet: Kupfer selbst leidet kaum, aber seine Ionen sind die besseren Akzeptoren. Der Schaden trifft also das unedlere Metall.\n\n---\n\nAls Nächstes stehen dir zum Beispiel diese Themen offen:\n- **„Chemische Fragestellungen und Hypothesen theoriegestützt formulieren“**\n- **„Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten“**\n- die Prüfung **„Antazida im Magensafttest“**\n\nMöchtest du mit einem davon weitermachen? Oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f",
+      "expectedStateVersion": 90,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 27.2,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Fragestellungen und Hypothesen theoriegestützt formulieren\n\nDu hast schon gezeigt, dass du prüfbare Hypothesen zu Alltagsfragen aufstellen kannst. Jetzt geht es darum, das Ganze **sauber theoriegestützt** durchzuziehen, in vier Schritten. Ein kurzes Beispiel:\n\nEine Flasche Sprudel stand über Nacht offen und schmeckt morgens schal.\n\n1. **Untersuchbare Frage:** „Schal“ kann man nicht messen. Besser fragst du nach Stoffen und nach etwas Beobachtbarem: *Verliert offener Sprudel CO₂, und wird er dabei weniger sauer?*\n2. **Hypothese mit chemischem Weil:** In der geschlossenen Flasche steht das Gas unter Druck, deshalb ist viel CO₂ gelöst. Nach dem Öffnen fällt der Druck, und das CO₂ entweicht. Gelöstes CO₂ bildet etwas Kohlensäure, die Protonen abgibt. *Also verliert offener Sprudel CO₂ und wird weniger sauer, weil das Gas ohne den Druck nicht gelöst bleibt.*\n3. **Erwarteter Befund, einmal als Zahl und einmal als Farbe:** In einem Liter kräftigem Sprudel stecken etwa 7 g CO₂. Ein offener Krug Sprudel müsste also in einigen Stunden mehrere Gramm mehr Masse verlieren als ein Krug stilles Wasser. Und Rotkohlsaft müsste im frischen Sprudel etwas rötlicher aussehen als später.\n4. **Gegenbefund, vorher festgelegt:** Verlieren beide Krüge gleich viel Masse, ist nur Wasser verdunstet. Dann stimmt die Hypothese nicht.\n\nEin Satz wie „Sprudel verliert seine Frische“ ist dagegen **nicht prüfbar**. Kein Ergebnis könnte ihm widersprechen.\n\n---\n\n**Aufgabe: Warum Backpulver trocken bleiben soll**\n\nAuf einer Packung Backpulver steht: „Trocken lagern. Angebrochene Packungen bald verbrauchen.“ Backpulver enthält Natriumhydrogencarbonat und ein saures Salz, beide als trockenes Pulver.\n\n1. Formuliere daraus eine Frage, die ein Versuch in der Küche beantworten kann.\n2. Schreib eine Hypothese mit einem chemischen Weil.\n3. Was erwartest du zu beobachten oder zu messen?\n4. Welches Ergebnis würde deiner Hypothese widersprechen?\n5. Prüfe zum Schluss diesen Satz: „Altes Backpulver ist schlechter.“ Warum ist das noch keine prüfbare Hypothese?\n\nProbier es selbst. Ich bin gespannt auf deine Antworten!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 92
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "503dedcb-0efc-5e6b-bbc9-20761a0951f5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.7,
+    "learner": 1.7
+   }
+  }
+ ]
+}

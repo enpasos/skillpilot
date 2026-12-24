@@ -1,0 +1,1037 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "bb7a80f0-0669-56e1-a60f-3fcdbf9f1a6f",
+ "label": "strong-and-weak-acids",
+ "title": "Starke und schwache Säuren",
+ "taskId": "1b7514bb-5966-5973-975d-0bca91591136",
+ "contentSha256": "sha256:475d13d60bf5b91d01926b79c4ebc2609a98d7cc266f83a7076c4ed3141b88f5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendBuild": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c76e1bac74cd13706407dcaafb18d5fa9b5245c7642e35e0f42b31dc1e5700be"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:a44ddd14e56c3ee67da588c93913104351a111f9086d7a4652db6deb2003e55e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "even-pure-water-contains-ions",
+   "strong-and-weak-acids",
+   "predicting-cell-voltages",
+   "electricity-from-two-metals"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 51,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q3-gk/manual/walk-manual-transcript-51.json",
+   "finalSha256": "sha256:ce40eefae4d22ff6832713db5fc6379ac3d3521a92f35d7a6defb11fd8e4e939",
+   "sha256": "sha256:0ba85808e828a9ec5755bdf4252a4f4527a081046fcfcc6881705b530d57af1b",
+   "bytes": 200068,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 13,
+   "firstGoalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 12
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+     "completed": true,
+     "turn": 14,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+     "completed": true,
+     "turn": 19,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1b7514bb-5966-5973-975d-0bca91591136",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:6e97a89ba38ff74d25e5d35dc3204236d038cc4f9f9e10b4adc44e42211dee95",
+    "rubricRevision": "sha256:597108eb66b26c662134a188cb6eb2a92521db6e78a6f022c5a012cb44fa67d3",
+    "fingerprint": "sha256:f9cf297e54344f66cddecad79b5968c09a961a6ee1f60f7e65e3afbc43ab2bbf",
+    "passedAt": "2026-12-24T15:30:15.054351Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 20,
+   "taskCoverage": 1,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:6e97a89ba38ff74d25e5d35dc3204236d038cc4f9f9e10b4adc44e42211dee95",
+    "rubricRevision": "sha256:597108eb66b26c662134a188cb6eb2a92521db6e78a6f022c5a012cb44fa67d3",
+    "fingerprint": "sha256:f9cf297e54344f66cddecad79b5968c09a961a6ee1f60f7e65e3afbc43ab2bbf",
+    "passedAt": "2026-12-24T15:30:15.054351Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+   "toTitle": "Galvanische Elemente deuten",
+   "to": {
+    "block": "electricity-from-two-metals",
+    "unitId": "c56dbae3-49ba-5c59-acf7-5fca462c7d7d"
+   },
+   "turn": 22,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 12,
+   "goalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "1b7514bb-5966-5973-975d-0bca91591136",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:26:55.141Z",
+   "endedAt": "2026-12-24T15:28:29.429Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:28:30.236Z",
+   "endedAt": "2026-12-24T15:30:53.669Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef": "pK-Werte nutzen",
+  "c224281a-f8a3-58cd-8ca3-2c2e134d61ff": "pH-Werte starker Säuren und Basen berechnen",
+  "1b7514bb-5966-5973-975d-0bca91591136": "Dampf für die Wäscherei",
+  "f0939f88-a6af-5334-ac4d-5d54732af25a": "Galvanische Elemente deuten",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie",
+  "1051c091-a044-5a09-8946-60a4b5e5d185": "Photosynthese als Redoxprinzip beschreiben"
+ },
+ "cost": {
+  "coachUsd": 1.8851,
+  "learnerUsd": 0.2065,
+  "totalUsd": 2.0916
+ },
+ "startedAt": "2026-12-24T15:26:55.141Z",
+ "finishedAt": "2026-12-24T15:30:53.669Z",
+ "transcript": [
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: pK-Werte nutzen\n\nWir sind jetzt im Abschnitt **„Starke und schwache Säuren“**. Die Ausgangsfrage:\n\nVerdünnter Essig und Salzsäure enthalten beide **0,10 mol/L Säure**. Wir rechnen bei 25 °C mit Beispielwerten. Die Salzsäure hat den pH-Wert **1,00**, der Essig dagegen **2,878**. Beide haben also gleich viel Säure, trotzdem ist der Essig deutlich weniger sauer.\n\n**Warum ist das so?** Und wie könnte man die „Stärke“ einer Säure mit einer Zahl ausdrücken? Du kennst ja schon das Massenwirkungsgesetz und das Ionenprodukt.\n\nWieder hast du zwei Möglichkeiten:\n- **Erst selbst überlegen:** Wie bei der Autoprotolyse kannst du zuerst eine Gleichung für Essigsäure (CH₃–COOH) und Wasser aufschreiben. Was sagt der pH-Wert 2,878 darüber, wie viele Moleküle ihr Proton abgegeben haben?\n- **Erklärung zuerst:** Ich erkläre dir Säurekonstante K_S, pK_S und pK_B Schritt für Schritt am Beispiel Essig.\n\nWas ist dir lieber?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0939f88-a6af-5334-ac4d-5d54732af25a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: pK-Werte nutzen\n\nWir machen bei diesem Thema weiter. Frühere Gespräche kann ich nicht sehen. Sag mir deshalb kurz: **Was hast du hier schon geschafft? Zum Beispiel K_S aus einem pH-Wert berechnen oder mit pK_S + pK_B = 14,0 arbeiten?**\n\n**Das Wichtigste in Kürze**\n- Säure = Protonendonator, Wasser = Akzeptor. Eine schwache Säure gibt im Gleichgewicht nur einen kleinen Teil ihrer Protonen ab.\n- K_S = c(A⁻) · c(H₃O⁺) / c(HA). pK_S = −lg K_S. **Kleinerer pK_S → stärkere Säure.**\n- Für ein korrespondierendes Paar gilt bei 25 °C: pK_S + pK_B = 14,0. Zur stärkeren Säure gehört also die schwächere Base.\n\n**Übungsaufgabe: Glasätzer und Zahnpasta**\n\nFlusssäure ist eine Lösung von Fluorwasserstoff (HF) in Wasser. Mit ihr ätzt man Glas matt. Sie ist sehr gefährlich: Sie kann tief ins Gewebe eindringen, und Fluorid-Ionen binden dort Calcium-Ionen. Wir rechnen nur mit Beispieldaten für 25 °C. Betrachte vereinfacht nur die Protonenübertragung zwischen Fluorwasserstoff und Wasser. Bei 0,10 mol/L ist der pH-Wert im Modell 2,12.\n\n1. Stell die Gleichung für die Reaktion mit Wasser auf und benenne Donator und Akzeptor. Welcher Anteil der Fluorwasserstoffmoleküle hat reagiert? Berechne K_S und pK_S. Ist Flusssäure stärker als Essigsäure mit pK_S = 4,75? Ist sie eine starke Säure, weil sie so gefährlich ist?\n2. In vielen Zahnpasten steckt ihre korrespondierende Base, das Fluorid-Ion. Ist es eine stärkere oder eine schwächere Base als das Acetat-Ion? Sag es zuerst ohne Rechnung vorher. Prüfe es dann mit den pK_B-Werten.\n3. Wie viel Fluorwasserstoff entsteht, wenn Fluorid-Ionen mit Wasser reagieren? Eine Lösung enthält als einzigen Zusatz Natriumfluorid mit 0,10 mol/L. Jede Formeleinheit liefert ein Fluorid-Ion. Die Natrium-Ionen nehmen an der Reaktion nicht teil. Der pH-Wert im Modell ist 8,1. Vernachlässige die wenigen Hydroxid-Ionen aus der Autoprotolyse. Welcher Anteil der Fluorid-Ionen hat ein Proton aufgenommen? Berechne K_B aus dem pH-Wert. Passt das Ergebnis zu deinem pK_B-Wert?\n\nDu kannst Schritt für Schritt antworten. Wenn du irgendwo hängst, frag einfach, dann erkläre ich dir den Teil an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0939f88-a6af-5334-ac4d-5d54732af25a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.8
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Kurz zum Stand: K_S aus dem pH-Wert und pK_S + pK_B = 14 kenne ich aus deiner Übersicht und dem Unterricht. Ich probiere die Aufgabe direkt.\n\n**1.** HF + H₂O ⇌ F⁻ + H₃O⁺\nHF ist der Protonendonator, H₂O der Akzeptor.\n\n- c(H₃O⁺) = 10^(−2,12) = 0,0076 mol/L = c(F⁻)\n- Anteil: 0,0076 / 0,10 = **7,6 %**\n- c(HF) im Gleichgewicht: 0,10 − 0,0076 = 0,0924 mol/L\n- K_S = 0,0076² / 0,0924 ≈ **6,2 · 10⁻⁴ mol/L**\n- pK_S = **3,21**\n\nFlusssäure ist stärker als Essigsäure, weil 3,21 < 4,75 ist. Sie ist aber keine starke Säure, denn nur etwa 7,6 % der Moleküle haben reagiert. Die Gefährlichkeit kommt vom Eindringen ins Gewebe und vom Binden der Calcium-Ionen, das ist etwas anderes als die Säurestärke.\n\n**2.** Vorhersage: F⁻ ist die schwächere Base als Acetat, weil HF die stärkere Säure ist.\n- pK_B(F⁻) = 14,0 − 3,21 = 10,79\n- pK_B(Acetat) = 14,0 − 4,75 = 9,25\n\nDer größere pK_B-Wert bedeutet die schwächere Base, also passt die Vorhersage.\n\n**3.** F⁻ + H₂O ⇌ HF + OH⁻\n\n- pOH = 14,0 − 8,1 = 5,9\n- c(OH⁻) = 10^(−5,9) = 1,26 · 10⁻⁶ mol/L = c(HF)\n- Anteil: 1,26 · 10⁻⁶ / 0,10 = 1,26 · 10⁻⁵, also etwa **0,0013 %**\n- c(F⁻) bleibt praktisch 0,10 mol/L\n- K_B = (1,26 · 10⁻⁶)² / 0,10 ≈ **1,6 · 10⁻¹¹ mol/L**\n- pK_B = **10,8**\n\nDas passt zu den 10,79 aus Aufgabe 2. Es entsteht also fast kein HF. Da der pH-Wert nur auf eine Nachkommastelle angegeben ist, ist K_B aber nur ein grober Wert.",
+   "coach": [
+    "Super gelöst, alles stimmt:\n\n- **Teil 1:** Die Gleichung ist richtig, und du hast Donator (HF) und Akzeptor (H₂O) korrekt benannt. Anteil 7,6 %, K_S ≈ 6,2 · 10⁻⁴ mol/L, pK_S ≈ 3,21: Alle Werte stimmen. Besonders gut: Du trennst klar zwischen Säurestärke und Gefährlichkeit. Flusssäure ist stärker als Essigsäure, aber trotzdem eine schwache Säure.\n- **Teil 2:** Du hast zuerst richtig vorhergesagt („stärkere Säure → schwächere Base“) und das dann mit pK_B = 10,79 gegenüber 9,25 sauber bestätigt.\n- **Teil 3:** Den Umweg über den pOH hast du richtig genutzt. Anteil ≈ 0,0013 %, K_B ≈ 1,6 · 10⁻¹¹ mol/L und pK_B ≈ 10,8 passen zu Teil 2. Deine Anmerkung zur Genauigkeit wegen des pH-Werts mit nur einer Nachkommastelle ist ein schöner Zusatz.\n\nIch sehe das Lernziel **„pK-Werte nutzen“** damit als erreicht an, und es ist gespeichert. 🎉\n\nWie geht es weiter? Gerade ist **1 Lernkarte** aus dieser Einheit fällig. Die würde ich als Erstes vorschlagen. Danach käme als nächstes Thema zum Beispiel „pH-Werte starker Säuren und Basen berechnen“.\n\nMöchtest du weitermachen, oder hast du zuerst noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c224281a-f8a3-58cd-8ca3-2c2e134d61ff"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dir die fällige Lernkarte geöffnet. Du bearbeitest und bewertest sie direkt in der Lernkarten-Ansicht.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann machen wir mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "chemistry-q3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 16,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: pH-Werte starker Säuren und Basen berechnen\n\nDas schließt direkt an das vorige Thema an. Zum Einstieg eine kleine Denkfrage: Salzsäure mit 0,0010 mol/L hat pH 3,0, Essigsäure mit 0,10 mol/L pH 2,9. Die Lösung der *schwachen* Säure ist also saurer. Wie passt das zusammen?\n\n**Kurz erklärt**\n- **„Stark“ und „konzentriert“ sind zwei verschiedene Dinge.** Eine starke Säure gibt praktisch vollständig ihre Protonen ab. Eine konzentrierte Lösung enthält viel Säure pro Liter. Der pH-Wert hängt von beidem ab.\n- **Starke Säure:** c(H₃O⁺) = c(Säure), also pH = −lg c(Säure). Beispiel: 0,0010 mol/L HCl → pH 3,0.\n- **Starke Base:** Zuerst c(OH⁻) bestimmen, dabei die Formel beachten. Ca(OH)₂ liefert zum Beispiel 2 OH⁻ pro Formeleinheit. Dann rechnest du über das Ionenprodukt: c(H₃O⁺) = 10⁻¹⁴ / c(OH⁻). Oder kürzer: pH = 14,0 − pOH.\n  Beispiel: 0,0080 mol/L Ca(OH)₂ → c(OH⁻) = 0,016 mol/L → pOH ≈ 1,8 → pH ≈ 12,2.\n- **Rückwärts:** Aus dem pH-Wert bekommst du c(H₃O⁺) bzw. c(OH⁻), daraus die Konzentration des Stoffs.\n- **Ist die Protolyse unvollständig?** Vergleiche den gemessenen pH-Wert mit dem, den eine starke Säure dieser Konzentration hätte. 0,10 mol/L Essigsäure müsste als starke Säure pH 1,0 haben. Gemessen werden 2,9, also hat nur etwa 1,3 % reagiert. Dafür brauchst du immer **beides**: den pH-Wert und die Konzentration.\n\n**Übungsaufgabe: Frisch gewaschene Pfandflaschen**\n\nPfandflaschen aus Glas werden mit Natronlauge gewaschen, bevor man sie neu befüllt. In der Anlage setzt sich Kalk ab. Eine Säure löst ihn auf. Die Temperatur beträgt 25 °C. Rechne bei der starken Säure mit vollständiger Protonenabgabe und bei der Lauge mit vollständig getrennten Ionen. Die pH-Angaben sind berechnete Beispielwerte, auf eine Nachkommastelle gerundet.\n\n1. Die Natronlauge enthält 0,25 mol/L NaOH, die Lösung zum Entkalken 0,080 mol/L Salpetersäure, HNO₃. Salpetersäure ist wie Salzsäure eine starke Säure. Welche pH-Werte haben beide Lösungen?\n2. Der Betrieb probiert eine zweite Säure aus, die Glycolsäure, HO–CH₂–COOH, ebenfalls mit 0,080 mol/L. Jedes Molekül kann ein Proton abgeben. Ihr pH-Wert beträgt 2,5. Ist sie stark oder schwach? Welcher Anteil der Moleküle hat sein Proton abgegeben?\n3. Nach dem Waschen spült die Anlage die Lauge mit Wasser ab. Die 500 L Spülwasser enthalten im Modell nur Wasser und Natriumhydroxid. Der pH-Wert liegt bei 11,3. Wie viel Gramm Natriumhydroxid mit M = 40 g/mol sind darin? Hier schließt du vom pH-Wert direkt auf die Konzentration. Warum ginge das bei der Glycolsäure schief?\n\nProbier es wieder direkt. Wenn du an einer Stelle hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c224281a-f8a3-58cd-8ca3-2c2e134d61ff"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0939f88-a6af-5334-ac4d-5d54732af25a"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 30.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! Heute hast du „pK-Werte nutzen“ abgeschlossen, das ist gespeichert. Mit „pH-Werte starker Säuren und Basen berechnen“ kannst du später direkt weitermachen. Starte dafür auf skillpilot.com einfach wieder „Lernen starten“.\n\nFrohe Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: pH-Werte starker Säuren und Basen berechnen\n\nSchön, dass du weitermachst! An diesem Ziel hast du schon gearbeitet. Falls du in einer früheren Sitzung schon Teile gelöst hast: Was davon klappt bei dir schon sicher?\n\nZur Erinnerung die Kernidee: Der pH-Wert hängt von der **Konzentration** und von der **Stärke** der Säure ab.\n- **Starke Säure** (z. B. HCl, HNO₃): Jedes Molekül gibt sein Proton ab, also gilt c(H₃O⁺) = c(Säure) und pH = −lg c(H₃O⁺).\n- **Starke Base** (z. B. NaOH, Ca(OH)₂): Die Ionen liegen vollständig getrennt vor. Achte auf die Zahl der OH⁻ pro Formeleinheit und rechne dann über das Ionenprodukt K_W = 10⁻¹⁴, also c(H₃O⁺) = K_W / c(OH⁻). Der Weg über pOH geht genauso: pH = 14 − pOH.\n- **Rückwärts:** Aus dem pH-Wert bekommst du c(H₃O⁺) = 10^(−pH).\n- **Starke oder schwache Säure?** Ist der gemessene pH-Wert deutlich höher als bei vollständiger Protolyse zu erwarten, dann gibt die Säure ihre Protonen nur unvollständig ab.\n\n**Übung: Frisch gewaschene Pfandflaschen**\n\nPfandflaschen aus Glas werden mit Natronlauge gewaschen, bevor man sie neu befüllt. In der Anlage setzt sich Kalk ab, und eine Säure löst ihn auf. Die Temperatur beträgt 25 °C. Rechne bei der starken Säure mit vollständiger Protonenabgabe und bei der Lauge mit vollständig getrennten Ionen. Die pH-Angaben sind berechnete Beispielwerte, auf eine Nachkommastelle gerundet.\n\n1. Die Natronlauge enthält 0,25 mol/L NaOH, die Lösung zum Entkalken 0,080 mol/L Salpetersäure (HNO₃). Salpetersäure ist wie Salzsäure eine starke Säure. Welche pH-Werte haben beide Lösungen?\n\n2. Der Betrieb probiert eine zweite Säure aus, die Glycolsäure (HO–CH₂–COOH), ebenfalls mit 0,080 mol/L. Jedes Molekül kann ein Proton abgeben. Ihr pH-Wert beträgt 2,5. Ist sie stark oder schwach? Welcher Anteil der Moleküle hat sein Proton abgegeben?\n\n3. Nach dem Waschen spült die Anlage die Lauge mit Wasser ab. Die 500 L Spülwasser enthalten im Modell nur Wasser und Natriumhydroxid. Der pH-Wert liegt bei 11,3. Wie viel Gramm Natriumhydroxid (M = 40 g/mol) sind darin? Hier schließt du vom pH-Wert direkt auf die Konzentration. Warum ginge das bei der Glycolsäure schief?\n\nSchreib deine Rechenwege gern mit dazu. Wenn du irgendwo hängst, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f0939f88-a6af-5334-ac4d-5d54732af25a"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.5
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. pH-Werte**\n\nNatronlauge: Pro NaOH gibt es ein OH⁻, also c(OH⁻) = 0,25 mol/L.\npOH = −lg 0,25 = 0,60, also **pH = 14 − 0,60 = 13,4**\n\nSalpetersäure: stark, also c(H₃O⁺) = 0,080 mol/L.\n**pH = −lg 0,080 = 1,1**\n\nKurzer Check: Die Lauge liegt deutlich über 7 und die Säure deutlich darunter, das passt.\n\n**2. Glycolsäure**\n\nWäre sie stark, müsste der pH-Wert bei gleicher Konzentration wie bei HNO₃ 1,1 sein. Gemessen sind aber 2,5, also ist sie **schwach**.\n\nc(H₃O⁺) = 10^(−2,5) = 0,0032 mol/L\nAnteil: 0,0032 / 0,080 = 0,040, also haben nur etwa **4 %** der Moleküle ihr Proton abgegeben.\n\n**3. Spülwasser**\n\npOH = 14 − 11,3 = 2,7\nc(OH⁻) = 10^(−2,7) = 0,0020 mol/L = c(NaOH)\nn = 0,0020 mol/L · 500 L = 1,0 mol\n**m = 1,0 mol · 40 g/mol = 40 g NaOH**\n\nBei NaOH geht der direkte Schluss, weil alle Ionen getrennt vorliegen und jede Formeleinheit genau ein OH⁻ liefert. Bei der Glycolsäure verrät der pH-Wert nur, wie viele H₃O⁺-Ionen da sind, nicht wie viel Säure insgesamt gelöst ist. Die meisten Moleküle haben ihr Proton ja noch. Man würde die Konzentration also viel zu klein berechnen, hier etwa 0,0032 statt 0,080 mol/L, das ist nur ein Fünfundzwanzigstel.",
+   "coach": [
+    "Super gelöst, alles stimmt:\n\n- **pH aus der Konzentration:** Bei der Natronlauge hast du richtig berücksichtigt, dass jede Formeleinheit NaOH ein OH⁻ liefert, und bist sauber über pOH auf pH 13,4 gekommen. Bei der Salpetersäure kommst du auf pH 1,1. Dein Plausibilitätscheck ist eine gute Gewohnheit.\n- **Schwache Säure erkannt:** Du hast den gemessenen pH-Wert mit dem Wert verglichen, den eine starke Säure hätte, und daraus den Anteil von 4 % berechnet. Du hast also pH-Wert *und* Konzentration zusammen genutzt, genau darauf kommt es an.\n- **Rückwärtsrechnung:** Vom pH-Wert 11,3 bist du über c(OH⁻) und die Stoffmenge auf 40 g NaOH gekommen. Auch deine Begründung passt: Bei der Glycolsäure zeigt der pH-Wert nur die abgegebenen Protonen, nicht die gesamte gelöste Säure. Dass man die Konzentration um den Faktor 25 unterschätzen würde, ist eine schöne Ergänzung.\n\nDamit hast du **dieses Lernziel gemeistert, und es ist gespeichert**. 🎉\n\nAls Nächstes kannst du eines dieser Ziele wählen:\n- **Dampf für die Wäscherei** (Prüfung): unvollständige Protolyse, Säure-Base-Paare und pH-Rechnungen an einem Anwendungsfall\n- **Starke Referenzsäure für die Getränkekontrolle titrieren** (Prüfung)\n- **Galvanische Elemente deuten**\n- **Photosynthese als Redoxprinzip beschreiben**\n- **Säuren und Basen nach Arrhenius erklären**\n\nWomit möchtest du weitermachen? Oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c224281a-f8a3-58cd-8ca3-2c2e134d61ff",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1b7514bb-5966-5973-975d-0bca91591136"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Dampf für die Wäscherei\n\nDas ist eine **Prüfung**. Sie funktioniert wie eine schriftliche Klassenarbeit: Du bearbeitest alle Teile allein und gibst sie zusammen ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder Tipps geben. Erst danach bewerte ich alles und wir besprechen es. Insgesamt gibt es **20 Punkte**.\n\n---\n\n**Dampf für die Wäscherei**\n\nIn einer Großwäscherei laufen die Bügelmaschinen mit Dampf. Er kommt aus Kesseln und strömt durch lange Rohre aus Stahl. Dort kühlt er ab, und ein Teil wird wieder zu flüssigem Wasser. Leicht basisches Wasser kann Stahl vor Rost schützen. Deshalb enthält jeder Kessel neben reinem Wasser eine Base. Jeder Kessel hat eigene Rohre. Die Wäscherei und die Zitate sind erfunden. Alle pH-Werte sind Rechenbeispiele für das vereinfachte Modell bei 25 °C. Auch die gerundeten pK-Werte gelten bei dieser Temperatur.\n\n| Base | Formel | Angabe im Tabellenbuch |\n| --- | --- | --- |\n| Cyclohexylamin | C₆H₁₁–NH₂ | korrespondierende Säure: pK_S = 10,6 |\n| Ethanolamin | HO–CH₂–CH₂–NH₂ | pK_B = 4,5 |\n| Morpholin | C₄H₉NO | korrespondierende Säure: pK_S = 8,5 |\n\nIn allen drei Molekülen nimmt das Stickstoffatom das Proton auf. Bei Morpholin steht die Summenformel. Im Modell können nur ungeladene Moleküle mit dem Wasser verdampfen und so in die Rohre gelangen. Es werden keine Tropfen mitgerissen. Alle Proben bleiben vor Luft geschützt. Heiße Proben kühlt man vor der Messung ab.\n\n**A · Eine Base für Kessel und Rohre.**\nIm ersten Kessel ist Cyclohexylamin gelöst. Das Wasser im Kessel ist basisch, das flüssige Wasser in seinen Rohren auch. Stell die Gleichung für die Reaktion von Cyclohexylamin mit Wasser auf. Benenne Donator und Akzeptor und die beiden korrespondierenden Säure-Base-Paare. Was verraten dir beide Beobachtungen zusammen über die Teilchen im Kessel und das Gleichgewicht?\n\nEin Händler schreibt: „Cyclohexylamin ist die schwächste der drei Basen, das zeigen die Zahlen im Tabellenbuch.“ Stimmt das? Ordne die drei Paare so, dass die Basenstärke abnimmt. Wie ändert sich dabei die Säurestärke? Belege die Reihenfolge mit den Werten für beide Partner und erkläre den Zusammenhang.\n\nDie Vorratslösung Q für den zweiten Kessel enthält nur Wasser und eine der drei Basen mit 0,050 mol/L. Ein Messgerät zeigt im Beispiel pH 10,6, gerundet auf eine Nachkommastelle. Welcher Anteil der Basenmoleküle hat ein Proton aufgenommen? Welche Base ist es? Belege es mit K_B.\n\n**B · Reicht der Messbereich?**\nFür den dritten Kessel gibt es eine Vorratslösung von Kaliumhydroxid, KOH. In 250 mL sind 5,6 g gelöst, die molare Masse ist 56 g/mol. In der Vorratslösung liegen getrennte Kalium- und Hydroxid-Ionen vor. Pro Liter fertiger Kesselfüllung verwendet man 1,0 mL Vorratslösung. Betrachte die Füllung vor dem Heizen.\n\nIm Labor steht noch eine Vergleichslösung mit 0,0025 mol/L Bromwasserstoffsäure. Bromwasserstoff, HBr, ist eine starke Säure und gibt pro Molekül ein Proton ab. Ein anderes Gerät zeigt pH-Werte von 2 bis 10 an. Die Auszubildende Mira sagt: „Für die saure Vergleichslösung reicht der Messbereich. Für das Kesselwasser auch, da ist ja kaum Kaliumhydroxid drin.“ Prüfe Miras Urteil. Welchen Bereich muss ein Gerät für beide Proben mindestens abdecken? Berechne die Grenzen auf eine Nachkommastelle. Nutze beim Kesselwasser das Ionenprodukt. Gib auch die Konzentration der Vorratslösung an.\n\n**C · Auf dem Weg zu den Rohren.**\nMira meint, das Kaliumhydroxid sei durch das Verdünnen zu einer schwachen Base geworden und gelange jetzt mit dem Dampf in die Rohre. Beurteile ihre Aussage. Vergleiche dazu pH-Wert, eingesetzte Basenkonzentration und Herkunft der Hydroxid-Ionen im dritten Kessel und in Q. Wird das flüssige Wasser in den Rohren dieses Kessels basisch? Begründe.\n\n---\n\nNimm dir Zeit und schick mir deine vollständige Lösung zu A, B und C. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen. Viel Erfolg! 💪"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b7514bb-5966-5973-975d-0bca91591136",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b7514bb-5966-5973-975d-0bca91591136",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f0939f88-a6af-5334-ac4d-5d54732af25a"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b7514bb-5966-5973-975d-0bca91591136",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Eine Base für Kessel und Rohre**\n\n**Gleichung:**\nC₆H₁₁–NH₂ + H₂O ⇌ C₆H₁₁–NH₃⁺ + OH⁻\n\n- Donator (gibt das Proton ab): H₂O\n- Akzeptor (nimmt es auf): C₆H₁₁–NH₂\n- Paar 1: C₆H₁₁–NH₃⁺ / C₆H₁₁–NH₂\n- Paar 2: H₂O / OH⁻\n\n**Die beiden Beobachtungen:**\n- Das Kesselwasser ist basisch. Also sind OH⁻-Ionen entstanden und damit auch C₆H₁₁–NH₃⁺-Ionen.\n- Das Wasser in den Rohren ist auch basisch. Also ist Base mit dem Dampf dorthin gelangt. Das können nur ungeladene Moleküle, also gibt es im Kessel auch unprotoniertes C₆H₁₁–NH₂.\n\nIm Kessel liegen demnach Moleküle und Ionen nebeneinander vor. Die Reaktion läuft unvollständig ab und führt zu einem Gleichgewicht mit Hin- und Rückreaktion.\n\n**Händler:** Das stimmt nicht. Die 10,6 ist der pK_S-Wert der korrespondierenden Säure und nicht der pK_B-Wert. Mit pK_S + pK_B = 14 ergibt sich:\n\n| Paar (Säure / Base) | pK_B der Base | pK_S der Säure |\n| --- | --- | --- |\n| Cyclohexylammonium / Cyclohexylamin | 3,4 | 10,6 |\n| Ethanolammonium / Ethanolamin | 4,5 | 9,5 |\n| Morpholinium / Morpholin | 5,5 | 8,5 |\n\nDie Basenstärke nimmt von oben nach unten ab (je größer pK_B, desto schwächer die Base). Cyclohexylamin ist also die **stärkste** der drei Basen.\nDie Säurestärke der korrespondierenden Säuren nimmt dabei zu (pK_S wird kleiner).\nZusammenhang: Je stärker eine Base ein Proton aufnimmt, desto schlechter gibt ihre korrespondierende Säure es wieder ab. Deshalb ist pK_S + pK_B konstant 14.\n\n**Lösung Q:**\npOH = 14 − 10,6 = 3,4\nc(OH⁻) = 10^(−3,4) = 4,0 · 10⁻⁴ mol/L\nAnteil = 4,0 · 10⁻⁴ / 0,050 = 0,0080 = **0,80 %**\n\nK_B = c(BH⁺) · c(OH⁻) / c(B) = (4,0 · 10⁻⁴)² / (0,050 − 0,0004) = 3,2 · 10⁻⁶ mol/L\npK_B = 5,5, also ist es **Morpholin**.\n\n**B · Reicht der Messbereich?**\n\n**Vorratslösung:** n = 5,6 g / 56 g/mol = 0,10 mol\nc = 0,10 mol / 0,250 L = **0,40 mol/L**\n\n**Kesselfüllung:** 1,0 mL auf 1 L ist eine Verdünnung um den Faktor 1000, also c(KOH) = c(OH⁻) = 4,0 · 10⁻⁴ mol/L.\nc(H₃O⁺) = 10⁻¹⁴ / 4,0 · 10⁻⁴ = 2,5 · 10⁻¹¹ mol/L\n**pH = 10,6**\n\n**HBr:** c(H₃O⁺) = 0,0025 mol/L, also **pH = 2,6**\n\n**Urteil:** Bei der Säure hat Mira recht, denn 2,6 liegt zwischen 2 und 10. Beim Kesselwasser hat sie nicht recht, denn 10,6 liegt über 10. Auch wenig KOH macht das Wasser deutlich basisch. Ein Gerät muss mindestens den Bereich **von pH 2,6 bis pH 10,6** abdecken.\n\n**C · Auf dem Weg zu den Rohren**\n\nMira hat nicht recht. Verdünnen macht KOH nicht zu einer schwachen Base. Es liegt weiterhin vollständig in Ionen vor, nur die Konzentration ist kleiner.\n\n| | 3. Kessel (KOH) | Q (Morpholin) |\n| --- | --- | --- |\n| pH | 10,6 | 10,6 |\n| eingesetzte Base | 0,00040 mol/L | 0,050 mol/L (125-mal so viel) |\n| Herkunft der OH⁻ | direkt aus dem gelösten KOH, vollständig | aus der Protonenübertragung von Wasser auf Morpholin, nur 0,80 % |\n\nDer gleiche pH-Wert heißt also nicht, dass die Basen gleich stark sind.\n\n**Rohre:** Das flüssige Wasser dort wird **nicht basisch**. K⁺ und OH⁻ sind geladen und verdampfen nicht, und Tropfen werden nicht mitgerissen. Das KOH bleibt im Kessel. In den Rohren kondensiert reines Wasser mit pH 7 (abgekühlt auf 25 °C, ohne Luft). KOH schützt die Rohre in diesem Modell also nicht. Bei Morpholin wäre das anders, weil ungeladene Moleküle mitverdampfen können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden!** 🎉 Die Prüfung „Dampf für die Wäscherei“ hast du gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung der einzelnen Teile:**\n\n- **A1 · Gleichung, Paare, Gleichgewicht (4/4):** Gleichung, Donator, Akzeptor und beide Säure-Base-Paare sind korrekt. Besonders stark: Du hast beide Beobachtungen verknüpft. Die OH⁻-Ionen im Kessel zeigen, dass protonierte Base entstanden ist. Das basische Wasser in den Rohren zeigt, dass ungeladene Moleküle übrig sind. Also stellt sich ein Gleichgewicht ein, und die Protolyse ist unvollständig. Genau das war der Kern.\n- **A2 · Basen- und Säurestärke (4/4):** Du hast erkannt, dass der Händler pK_S- und pK_B-Werte vermischt. Du hast alle Werte über pK_S + pK_B = 14 umgerechnet, die richtige Reihenfolge angegeben (Cyclohexylamin > Ethanolamin > Morpholin) und den gegenläufigen Trend der Säurestärke begründet. Alle Zahlenpaare (3,4 | 10,6), (4,5 | 9,5) und (5,5 | 8,5) stimmen.\n- **A3 · Lösung Q (4/4):** Du bist von c(OH⁻) = 4,0 · 10⁻⁴ mol/L auf einen Anteil von 0,80 % gekommen. K_B ≈ 3,2 · 10⁻⁶ mol/L hast du sauber mit der Gleichgewichtskonzentration der Base gerechnet, nicht einfach mit 0,050. Daraus folgt pK_B = 5,5, also Morpholin. Den Weg über pOH statt über c(H₃O⁺) zählt genauso, er ist gleichwertig.\n- **B · Messbereich (4/4):** Vorratslösung 0,40 mol/L, Verdünnung um den Faktor 1000, Ionenprodukt, pH 10,6 und pH 2,6 sind alles richtig. Dein Urteil ist genau differenziert: Mira hat nur für die Säure recht, nötig ist ein Bereich von 2,6 bis 10,6.\n- **C · Stark bleibt stark (4/4):** Verdünnen ändert die Konzentration, aber nicht die Basenstärke. Deine Vergleichstabelle (gleicher pH, 125-fache Basenmenge in Q, unterschiedliche Herkunft der OH⁻) entspricht genau der Musterlösung. Auch die Rohre hast du richtig begründet: Ionen verdampfen nicht, also bleibt das Wasser dort neutral. Dein Zusatz, dass Morpholin sich hier anders verhalten würde, passt sehr gut.\n\nDamit hast du die Musterlösung praktisch vollständig getroffen. Mir ist kein Fehler aufgefallen.\n\nAls nächstes Thema steht **Galvanische Elemente deuten** bereit. Weitere Möglichkeiten sind „Photosynthese als Redoxprinzip beschreiben“, „Säuren und Basen nach Arrhenius erklären“ und die Prüfung „Starke Referenzsäure für die Getränkekontrolle titrieren“. Sollen wir mit den galvanischen Elementen weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1b7514bb-5966-5973-975d-0bca91591136",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b7514bb-5966-5973-975d-0bca91591136",
+      "expectedStateVersion": 20,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b7514bb-5966-5973-975d-0bca91591136",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f0939f88-a6af-5334-ac4d-5d54732af25a"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.2,
+    "learner": 19.2
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Galvanische Elemente deuten\n\nStell dir vor: In zwei Zitronen steckt jeweils ein Zinknagel und eine Kupfermünze, und zusammen betreiben sie eine kleine Digitaluhr. **Woher kommt der Strom?**\n\nDu kennst ja schon Redoxreihen und kannst Redoxgleichungen aus Teilgleichungen aufstellen. Darauf baut das Thema auf. Ein Ausgangspunkt dafür: Legt man ein Zinkblech in Kupfersulfatlösung, gibt das Zink seine Elektronen **direkt** an die Cu²⁺-Ionen ab. Dabei wird nur Wärme frei, aber kein nutzbarer Strom.\n\nWas meinst du: Wie müsste man diese Reaktion anders aufbauen, damit die Elektronen durch einen Draht fließen und dabei z. B. eine Lampe oder eine Uhr antreiben? Sag mir einfach deine erste Idee, eine falsche Vermutung ist völlig okay. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Dann erkläre ich dir den Aufbau am Beispiel des Daniell-Elements."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1051c091-a044-5a09-8946-60a4b5e5d185"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 2.2
+   }
+  }
+ ]
+}
