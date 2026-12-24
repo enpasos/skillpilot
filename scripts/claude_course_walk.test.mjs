@@ -388,6 +388,11 @@ test('a walk fails on a missing pause, a score before the evaluation read, a jud
   const exception = evaluateWalk(connector)
   assert.equal(exception.result, 'confirmed')
   assert.ok(exception.findings.includes('connector: turn 20: set_skillpilot_mastery answered NOT_ACTIVE, repaired in the same turn'))
+  // The check of that conversation refused the call too. It is the same exception, unless the coach left one of them unrepaired.
+  const checked = recovered => evaluateWalk({ ...connector, conversations: connector.conversations.map(entry => entry.number !== connector.turns[20].conversation ? entry
+    : { ...entry, hygiene: { ...entry.hygiene, passed: false, failures: ['tools-no-unexpected-errors'], errors: [{ turn: 20, name: 'set_skillpilot_mastery', errorCode: 'NOT_ACTIVE', recovered }] } }) })
+  assert.equal(checked(true).result, 'confirmed')
+  assert.ok(checked(false).reasons.some(reason => reason.endsWith('tools-no-unexpected-errors')))
   const refused = connector.turns[20].tools[0]
   connector.turns[20].tools.unshift(refused, refused)
   connector.turns[20].order.unshift('tool', 'tool')
@@ -617,6 +622,7 @@ function school() {
     { id: 'opening-2', semanticKind: 'orientation' }, { id: 'mole' }, { id: 'g1', requires: ['mole'] }, { id: 'y1', requires: ['mole'] }, { id: 'y2', requires: ['y1'] }, { id: 'b1', requires: ['y2'] },
     { id: 'tg', requires: ['g1'], examData: { taskContent: GAS_TASK, solutionContent: GAS_SOLUTION } }, { id: 'ty', requires: ['y1', 'y2'], examData: { taskContent: YIELD_TASK, solutionContent: 'Die Ausbeute beträgt achtzig Prozent.' } },
     { id: 'extra', requires: ['ty'], examData: { taskContent: 'Mehr', scoring: { steps: [{ description: 'kurz' }] } } }, { id: 'cards', nodeKind: 'memory' },
+    { id: 'practice', requires: ['g1'], examData: { taskContent: 'Übung zum Gas' } },
   ].map(goal => ({ type: 'atomic', title: `Titel ${goal.id}`, ...goal }))
   const block = (unitId, label, goalIds, taskId, maxPoints, passingPoints) => ({ unitId, label, title: `Baustein ${unitId}`, goalIds, taskId, maxPoints, passingPoints, material: material(taskId), contentSha256: `sha256:${unitId}` })
   const course = {
@@ -798,6 +804,7 @@ test('a selection ends when the walk stays away from its focus, a whole course n
   assert.deepEqual(decide([at('g1'), ...elsewhere(6)]), { action: 'learner', escalate: false })
   assert.deepEqual(decide([at('g1'), ...elsewhere(7)]), { action: 'end', reason: 'stalled' })
   assert.deepEqual(decide([...elsewhere(7), at('extra')]), { action: 'learner', escalate: false }, 'a further task of the focus is inside')
+  assert.deepEqual(decide([...elsewhere(7), at('practice'), at(null)]), { action: 'learner', escalate: false }, 'and so is an exam on a goal of a block that stands elsewhere in the view')
   assert.deepEqual(decide([at('g1'), ...Array.from({ length: 7 }, () => at(null))]), { action: 'learner', escalate: false }, 'turns without a goal are the stall rule\'s')
   assert.deepEqual(decide([at('g1'), ...elsewhere(7)], { plan: plan() }), { action: 'learner', escalate: false })
 })

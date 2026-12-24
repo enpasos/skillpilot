@@ -356,7 +356,8 @@ Every evidence file states that layer and
   evidence and ends the walk with an error. Chemistry therefore walks with
   Sonnet 5.5 for the learner. A walk that stays outside its focus for more
   than `stallTurns` turns ends, and the blocks left over are walked with
-  `--blocks`. The learner pauses once in every block, while its
+  `--blocks`. An exam on a goal of these blocks belongs to the focus wherever
+  it stands in the view. The learner pauses once in every block, while its
   middle goal is in progress. In a block with one goal the pause follows a real
   answer. If the coach stored that goal earlier, the pause falls at the closing
   task and the evidence lists it as a finding.

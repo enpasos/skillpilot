@@ -205,6 +205,8 @@ export function selectionPlan(course, chosen, focus) {
   const taskIds = blocks.map(block => block.taskId)
   return {
     rootUnitId: null, courseOpeningId: null, openings: [], blocks, decks, targetGoalIds, otherGoalIds: others.filter(id => !decks.includes(id)), taskIds,
+    // Further exams on a goal of these blocks, wherever they stand in the view: doing one is work on the block.
+    examIds: [...course.goals.values()].filter(goal => goal.examData && goal.requires?.some(id => targetGoalIds.includes(id))).map(goal => goal.id),
     parts: blocks.map(block => ({
       partId: block.unitId, title: block.title, openingId: null, blockIds: [block.unitId],
       pause: { unitId: block.unitId, label: block.label, afterGoals: Math.floor(block.goalIds.length / 2) },
@@ -283,7 +285,7 @@ function answeredGoals(turns, before) {
 /** The turns since the walk left the focus of its selection for goals elsewhere in the subject; 0 while it stays in the focus. */
 export function turnsAway(plan, turns) {
   if (!plan.selection) return 0
-  const inside = goalId => plan.blockOf.has(goalId) || plan.decks.includes(goalId) || plan.otherGoalIds.includes(goalId)
+  const inside = goalId => plan.blockOf.has(goalId) || [plan.decks, plan.otherGoalIds, plan.examIds].some(ids => ids.includes(goalId))
   const away = turns.slice(turns.findLastIndex(turn => turn.after?.activeGoalId && inside(turn.after.activeGoalId)) + 1)
   return away.some(turn => turn.after?.activeGoalId) ? away.length : 0
 }
@@ -571,7 +573,10 @@ export function evaluateWalk(run) {
   for (const conversation of conversations.filter(entry => !own || own.conversations.has(entry.number))) {
     // The Product Owner's rule of 21 December 2026: a mistyped tool name that the host refused is a finding, never an unknown tool.
     const mistyped = mistypedToolCalls(turns.filter(turn => turn.conversation === conversation.number), connectorTools)
+    // The rule of 22 December 2026 above: the turns list a refused call that the coach repeated correctly as a finding.
+    const errors = conversation.hygiene?.errors ?? []
     const failures = (conversation.hygiene?.failures ?? []).filter(failure => !(failure === 'tools-known' && mistyped.length)
+      && !(failure === 'tools-no-unexpected-errors' && errors.length && errors.every(error => error.recovered))
       && !(failure === 'backend-mastery-matches-tool-calls' && savedByTools(turns, conversation, plan.decks)))
     for (const { turn, tool } of mistyped) findings.push(`connector: turn ${turn}: the coach mistyped the name of ${tool}; the host refused the call, and the coach repeated it correctly in the same turn`)
     if (failures.length) reasons.push(`conversation ${conversation.number}: ${failures.join(', ')}`)
