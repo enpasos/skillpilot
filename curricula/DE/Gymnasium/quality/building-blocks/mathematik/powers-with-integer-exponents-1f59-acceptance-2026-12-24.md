@@ -1,0 +1,15 @@
+Verdict: confirmed
+
+Edition: sha256:1d63ce14a5af7356affe630468441684cb9188c321ebfc7c550716e5e678bcb3
+
+Remaining must fix: none.
+
+Omission scripts:
+- tiny-sizes: 9 of 12, pass mark 10, fails.
+- find-the-exponent: 9 of 12, pass mark 10, fails.
+- apply-power-laws: 9 of 12, pass mark 10, fails.
+- explain-the-law: 9 of 12, pass mark 10, fails.
+
+Fair pass: A complete solution by the taught methods gets 12 of 12, other correct methods count in full, and it takes about 15 minutes.
+
+Edition change of 24 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:295271b1de22af625290d2e7913cf84667a503e2954d0ef414dfe66d363efbb1 with this one. The goal now states a^(-n) = 1/a^n for a ≠ 0. Lesson 1 gives exactly this formula and excludes the base 0, with (3/4)^(-2) = 16/9 as a fraction base, so nothing new is demanded.
