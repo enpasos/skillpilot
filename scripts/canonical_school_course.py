@@ -390,3 +390,10 @@ def course(subject):
 def project(view):
     subject, = [s for s, slug in SUBJECTS.items() if slug in view['viewId'].split('-')]
     return course(subject).project(view)
+
+
+if __name__ == '__main__':
+    # Writes the five Chemistry views without a Land. Mathematics and Physics have generators with further steps.
+    for path in sorted((CATALOG.parent / 'composition-views/chemie').glob('de-de-*.view.json')):
+        path.write_text(json.dumps(project(read(path)), ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+        print(path.name)

@@ -49,8 +49,10 @@ the Land's curriculum does not name is a preparation there and is learned where 
 117 cases in 15 Länder). A plan that already holds such a goal keeps it
 (`former-preparations-20261217.json`). A cluster with no goal in the learner's learning basis is no target
 (`LearnerService`). After a change of Chemistry goals
-or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. Open is
-the split of valence-line formulas and resonance (goal `23533087`), which comes with the Q1 content.
+or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. The 29 blocks of the
+introductory phase are built since 23 December 2026: lessons, exercises, closing tasks and the readings of path,
+level and approval. The walk in chat is open for them. Next comes Q1, and with it
+the split of valence-line formulas and resonance (goal `23533087`).
 
 ## Product decision of 17 December 2026 · M8 for the map, M9 for the learning
 

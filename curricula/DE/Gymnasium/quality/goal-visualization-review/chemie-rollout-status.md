@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-10-19T03:56:09.591Z
+Generated: 2026-12-23T23:12:19.287Z
 
 Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 
@@ -16,7 +16,7 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 742 |
+| Alle Ziele in der Landschaft | 771 |
 | Atomare Ziele im Visualisierungs-Scope | 455 |
 | Ziele mit primaerem Visualisierungslink | 455 |
 | Coverage | 100.0% |
@@ -37,7 +37,7 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 102 |
+| `accepted` | 101 |
 | `accepted_pilot` | 5 |
 | `ai_candidate` | 2 |
 | `ai-reviewed` | 5 |
@@ -45,7 +45,7 @@ Scope: canonical `DE Gymnasium Chemie`, atomic goal visualizations.
 | `draft` | 16 |
 | `needs_review` | 9 |
 | `pending-independent-actual-review` | 7 |
-| `pilot` | 299 |
+| `pilot` | 300 |
 
 ## Ledger Decisions
 
