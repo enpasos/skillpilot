@@ -51,11 +51,17 @@ const PHYSICS_DECK_FILES = [
 
 const CHEMISTRY_DECK_FILES = [
   'de_gymnasium_chemistry_flashcards_basics_seki.de.json',
+  'de_gymnasium_chemistry_flashcards_basics_seki.en.json',
   'de_gymnasium_chemistry_flashcards_bonding_structure.de.json',
+  'de_gymnasium_chemistry_flashcards_bonding_structure.en.json',
   'de_gymnasium_chemistry_flashcards_organic_q1.de.json',
+  'de_gymnasium_chemistry_flashcards_organic_q1.en.json',
   'de_gymnasium_chemistry_flashcards_natural_q2.de.json',
+  'de_gymnasium_chemistry_flashcards_natural_q2.en.json',
   'de_gymnasium_chemistry_flashcards_equilibria_q3.de.json',
+  'de_gymnasium_chemistry_flashcards_equilibria_q3.en.json',
   'de_gymnasium_chemistry_flashcards_energy_q4.de.json',
+  'de_gymnasium_chemistry_flashcards_energy_q4.en.json',
   'de_gymnasium_chemistry_flashcards_arrhenius_names_formulas.de.json',
   'de_gymnasium_chemistry_flashcards_arrhenius_names_formulas.en.json',
 ]
