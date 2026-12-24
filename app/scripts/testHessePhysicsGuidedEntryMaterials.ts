@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fingerprintCurrentCurriculumDocument } from './currentCurriculumCatalog'
 import { buildApplicabilityCompilation } from './applicabilityCompiler'
+import { withEarlierImageTexts, type ImageTextsByGoalId } from './lib/physicsCoursePredecessor'
 
 const root = new URL('../../', import.meta.url)
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, root), 'utf8'))
@@ -12,6 +13,11 @@ const bytes = (path: string) => readFileSync(new URL(path, root))
 const hash = (value: unknown) => fingerprintCurrentCurriculumDocument(value).slice(7)
 const imageHash = (path: string) => createHash('sha256').update(bytes(path)).digest('hex')
 const landscape = read('curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json')
+// The reviews bind each goal with the texts its image had then. Only such image texts were completed since.
+const earlierImageTexts: ImageTextsByGoalId =
+  read('scripts/config/physics-course-assessment-replay-20261217.json').previousImageTextsByGoalId ?? {}
+landscape.goals = landscape.goals.map((goal: { id: string }) =>
+  earlierImageTexts[goal.id] ? withEarlierImageTexts(goal, earlierImageTexts[goal.id]) : goal)
 const materialReviewDirectory = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-materials-2026-11-24'
 function currentMaterialReview(file: string) {
   const record = read(`${materialReviewDirectory}/${file}.actual.json`)
