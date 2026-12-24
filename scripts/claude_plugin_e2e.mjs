@@ -78,7 +78,17 @@ export function resolveCli(option, environment = process.env) {
   const result = spawnSync(path, ['--version'], { encoding: 'utf8', env: childEnvironment(environment), timeout: 30_000 })
   const version = /^(\d+\.\d+\.\d+)/u.exec(result.stdout ?? '')?.[1]
   assert.ok(result.status === 0 && version, `Claude Code CLI not found or not runnable: ${path}`)
-  return { path, version }
+  const account = spawnSync(path, ['auth', 'status'], { encoding: 'utf8', env: childEnvironment(environment), timeout: 30_000 })
+  return { path, version, names: namesInAddress(JSON.parse(account.stdout).email) }
+}
+
+/**
+ * The names in the address of the account Claude Code is signed in to, each with the label that replaces it. Claude Code tells the
+ * coach model this address, and the coach now and then calls the learner by the first name in it. Evidence is public.
+ */
+export function namesInAddress(address) {
+  const names = (address ?? '').split('@')[0].split(/[^\p{L}]+/u).filter(name => name.length > 2)
+  return names.map(name => [name[0].toUpperCase() + name.slice(1).toLowerCase(), '[name]'])
 }
 
 /** The plugin candidate: the exact files the personal marketplace publishes. */

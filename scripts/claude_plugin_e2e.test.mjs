@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
   BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, contextOffer, createEventCollector,
-  PLAN_BLOCK_LAST_DAY, learnerSay, parseRunArguments, planBlockDates, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
+  PLAN_BLOCK_LAST_DAY, learnerSay, namesInAddress, parseRunArguments, planBlockDates, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
 } from './claude_plugin_e2e.mjs'
 import {
   APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilReached, validateSuite,
@@ -268,6 +268,9 @@ test('reports carry no session, credential, permanent id or account data', () =>
   for (const forbidden of [SESSION, PERMANENT, 'someone@example.org', 'abcdefghijklmnopqrstuvwxyz', capability, 'secret"']) assert.ok(!serialized.includes(forbidden), forbidden)
   assert.match(cleaned.text, /\[learning-session\].*\[permanent-id\].*\[email\].*\[REDACTED_CREDENTIAL\].*\[opaque:[0-9a-f]{16}\]/u)
   assert.equal(cleaned.count, 3)
+  // Claude Code tells the coach the address of its account; the coach may call the learner by the name in it.
+  assert.equal(sanitizeReport('Gut gelöst, Erika. Erikas Ansatz trägt.', namesInAddress('erika.j-muster2@example.org')), 'Gut gelöst, [name]. [name]s Ansatz trägt.')
+  assert.deepEqual([namesInAddress('erika.j-muster2@example.org').map(([name]) => name), namesInAddress(undefined)], [['Erika', 'Muster'], []])
   assert.equal(renderTranscript([{ type: 'user', text: `Start ${SESSION}` }, { type: 'tool', name: 'x' }, { type: 'assistant', text: 'Hallo' }], [[SESSION, '[learning-session]']]).includes(SESSION), false)
 })
 

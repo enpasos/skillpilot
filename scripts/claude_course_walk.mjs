@@ -824,12 +824,14 @@ function briefTool(tool) {
 }
 
 /** The evidence of one block from a walk through a selection: its phases, its own turns alone, and the walk they come from. */
-export function blockEvidenceDocument({ verdict, mode, course, plan, bindings, header, turns, conversations, sequence, leftOpen, transcript }) {
+export function blockEvidenceDocument({ verdict, mode, course, plan, bindings, header, turns, conversations, sequence, leftOpen, transcript, names }) {
   const { block, own } = verdict
   const inside = [...block.goalIds, block.taskId]
   const held = conversations.filter(entry => own.conversations.has(entry.number))
   const mine = turns.filter(turn => own.turns.has(turn.index)).map(turn => ({
-    index: turn.index, conversation: turn.conversation, step: turn.step, preparedStart: turn.preparedStart, learner: turn.learner, coach: turn.coach,
+    index: turn.index, conversation: turn.conversation, step: turn.step, preparedStart: turn.preparedStart,
+    // Turns recorded before the driver replaced the account's names may still hold them.
+    learner: sanitizeReport(turn.learner, names), coach: sanitizeReport(turn.coach, names),
     tools: (turn.tools ?? []).map(briefTool), order: turn.order, ...(turn.cardPractice ? { cardPractice: turn.cardPractice } : {}), ...(turn.escalated ? { escalated: true } : {}),
     ...(turn.learnerResearch ? { learnerResearch: turn.learnerResearch } : {}),
     state: { activeGoalId: turn.after?.activeGoalId ?? null, masteredBlockGoals: block.goalIds.filter(goalId => mastered(turn.after).has(goalId)).length, closingTaskPassed: mastered(turn.after).has(block.taskId) },
@@ -855,7 +857,7 @@ export function blockEvidenceDocument({ verdict, mode, course, plan, bindings, h
       cardComponent: `the headless host shows no component: the program rated the cards a coach opened as "${CARD_RATING}" in the learner's place`,
       transcriptOrder: 'only the turns of this block, numbered as in the walk; order lists the coach\'s texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length',
     },
-    phases: verdict.phases, activations: verdict.activations, coachTexts: verdict.coachTexts,
+    phases: verdict.phases, activations: verdict.activations, coachTexts: sanitizeReport(verdict.coachTexts, names),
     conversations: held.map(entry => ({
       number: entry.number, reason: entry.reason, endReason: entry.endReason ?? null, startedAt: entry.startedAt ?? null, endedAt: entry.endedAt ?? null,
       checksPassed: entry.hygiene?.passed ?? null, failures: entry.hygiene?.failures ?? [], notes: entry.hygiene?.notes ?? [], backendLogErrors: entry.backendErrors ?? [],
@@ -872,7 +874,7 @@ const conversationSeconds = conversations => conversations.reduce((sum, entry) =
  * What a walk through a selection leaves beside its state: the verdict on every block in walk-<mode>.json and, for every
  * confirmed block, its evidence file below evidence/ and its record in records.json. The course gets them by `record`.
  */
-export function writeSelection({ directory, run, header, course, bindings, transcript, reader, log = () => {} }) {
+export function writeSelection({ directory, run, header, course, bindings, transcript, reader, names, log = () => {} }) {
   const { mode, plan, turns, conversations } = run
   const verdicts = evaluateBlocks(run)
   const passedIn = verdict => verdict.phases.feedback?.savedInTurn ?? null
@@ -885,7 +887,7 @@ export function writeSelection({ directory, run, header, course, bindings, trans
   const sizes = []
   const records = verdicts.filter(verdict => verdict.result === 'confirmed').map(verdict => {
     const { block } = verdict
-    const document = blockEvidenceDocument({ verdict, mode, course, plan, bindings, header, turns, conversations, sequence, leftOpen, transcript })
+    const document = blockEvidenceDocument({ verdict, mode, course, plan, bindings, header, turns, conversations, sequence, leftOpen, transcript, names })
     const bytes = `${JSON.stringify(document, null, 1)}\n`
     assert.ok(!bytes.includes(header.learnerId), 'The evidence names the permanent learner ID')
     assert.ok(Buffer.byteLength(bytes) < 1024 * 1024, 'The evidence file would exceed 1 MB')
@@ -1099,7 +1101,7 @@ async function walkMode({ mode, store, header, options, context, control: shared
   const release = () => { if (!store.runningPid() || store.runningPid() === process.pid) writeFileSync(store.files.pid, '') }
   const performed = `coach ${model} with plugin ${sources.candidate.name} ${sources.candidate.version} in headless Claude Code, learner model ${learnerModel}`
   if (plan.selection) {
-    const outcome = writeSelection({ directory, run, header, course, bindings, transcript, reader: `Automated chat walk through ${options.walk}: ${performed}`, log })
+    const outcome = writeSelection({ directory, run, header, course, bindings, transcript, reader: `Automated chat walk through ${options.walk}: ${performed}`, names: cli.names, log })
     release()
     return outcome
   }

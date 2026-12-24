@@ -1268,7 +1268,7 @@ export class ChatDriver {
     this.work = mkdtempSync(join(tmpdir(), 'skillpilot-block-walkthrough-'))
     this.conversations = []
     this.turns = []
-    this.secrets = [[learnerId, '[permanent-id]']]
+    this.secrets = [[learnerId, '[permanent-id]'], ...(cli?.names ?? [])]
     this.learnerCostUsd = 0
     this.usage = usage
     this.nextConversation = firstConversation

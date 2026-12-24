@@ -253,6 +253,9 @@ hosted Claude.
 Learning sessions, the transport token, permanent IDs, capabilities and
 e-mail addresses are replaced before the report is written. Learners are
 synthetic and exist only in the test schema.
+Claude Code tells the coach model the e-mail address of the account it is
+signed in to, and the coach now and then calls the learner by the first name
+in it. The names in that address are replaced by `[name]`.
 
 ## Cost and duration
 

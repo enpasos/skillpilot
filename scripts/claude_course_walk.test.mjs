@@ -949,9 +949,10 @@ test('each confirmed block gets its evidence: its own turns, the walk it comes f
     run.turns = run.turns.map((turn, at) => ({ ...turn, coachUsdSoFar: Number(((turn.conversation === run.turns[at - 1]?.conversation ? at % 9 + 1 : 1) / 10).toFixed(2)), learnerUsd: turn.step === 'walk' ? 0.01 : 0, seconds: { coach: 2 } }))
     run.turns[12].tools = [save('y2')]
     run.turns[12].order = ['tool', 'coach']
+    run.turns[2].coach = [...run.turns[2].coach, 'Bis gleich, Erika.']
     const header = { learnerId: '11111111-2222-4333-8444-555555555555', status: 'complete', restored: BEFORE, harnessHistory: [] }
     const transcript = { file: 'tmp/walk-manual-transcript-18.json', sha256: 'sha256:full', bytes: 1 }
-    const write = () => writeSelection({ directory, run, header, course: cut, bindings: { coachModel: 'coach', learnerModel: 'learner', harness: {} }, transcript, reader: 'a chat walk' })
+    const write = () => writeSelection({ directory, run, header, course: cut, bindings: { coachModel: 'coach', learnerModel: 'learner', harness: {} }, transcript, reader: 'a chat walk', names: [['Erika', '[name]']] })
     mkdirSync(join(directory, 'evidence'))
     writeFileSync(join(directory, 'evidence', 'purity-and-yield-chat-manual.json'), '{}')
     const { records } = write()
@@ -965,6 +966,7 @@ test('each confirmed block gets its evidence: its own turns, the walk it comes f
     assert.deepEqual([document.setup.restoredResults, document.setup.restoredOpenings, document.walk.leftOpen], [2, ['opening-2'], ['Titel extra']], 'the further task that began last stayed open')
     assert.deepEqual([document.goalTitles.g1, document.goalTitles.y1], ['Titel g1', 'Titel y1'], 'also the next goal has its title')
     assert.ok(!bytes.includes(header.learnerId) && !bytes.includes('"s1"'))
+    assert.equal(document.transcript[2].coach.at(-1), 'Bis gleich, [name].', 'the name of the account that ran the walk stays out of the evidence')
     const summary = JSON.parse(readFileSync(join(directory, 'walk-manual.json'), 'utf8'))
     assert.deepEqual([summary.leftOpen, summary.blocks.map(block => [block.label, block.result])], [['Titel extra'], [['an-unknown-gas', 'confirmed'], ['purity-and-yield', 'notConfirmed']]])
     assert.ok(Math.abs(summary.blocks[0].cost.totalUsd - document.cost.totalUsd) < 1e-9 && document.cost.learnerUsd > 0)
