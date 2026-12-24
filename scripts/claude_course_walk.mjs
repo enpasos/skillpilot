@@ -995,7 +995,10 @@ function walkTarget(options) {
   const walkthrough = forCourse(config, options.course, chosen.variant)
   options.walk = `${options.course}-${chosen.name}`
   return { walkthrough, read: () => {
-    const course = selectedCourse(readCourse(walkthrough), chosen)
+    const whole = readCourse(walkthrough)
+    const unknown = walkthrough.research.goalIds.filter(goalId => !whole.goals.has(goalId))
+    assert.ok(!unknown.length, `The course has no goal ${unknown.join(', ')}, which schoolCourses.${options.course}.researchGoalIds names`)
+    const course = selectedCourse(whole, chosen)
     const plan = selectionPlan(course, chosen, selectionFocus(readView(walkthrough.course, options.course), chosen))
     const refused = refusedExams(course, plan.learner.scopeGoalIds)
     assert.ok(!refused.length, `The coach cannot grade ${refused.join(', ')}: a rubric step has more than ${MAX_RUBRIC_STEP} characters. Shorten it before the walk.`)
