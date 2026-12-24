@@ -40,7 +40,7 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 | Scope | View | Visible goals | Visible memory goals | Checked memory-required goals | Missing visible memory goals |
 | --- | --- | --- | --- | --- | --- |
 | Chemie Gymnasium GK (DE) | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-gk.view.json` | 406 | 10 | 40 | 0 |
-| Chemie Gymnasium LK (DE) | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-lk.view.json` | 824 | 11 | 63 | 0 |
+| Chemie Gymnasium LK (DE) | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-chemistry-lk.view.json` | 825 | 11 | 63 | 0 |
 | Chemie Gymnasium Sek I (DE) | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-seki-chemistry.view.json` | 173 | 3 | 18 | 0 |
 | de-bb-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-gk.view.json` | 250 | 25 | 42 | 0 |
 | de-bb-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-lk.view.json` | 293 | 26 | 48 | 0 |
@@ -51,7 +51,7 @@ Dieser Report ist eine menschenlesbare Audit-Sicht auf die Memory-Review-Ledger.
 | de-by-gym-seki-chemistry | `curricula/DE/Gymnasium/composition-views/chemie/de-by-seki.view.json` | 123 | 2 | 20 | 0 |
 | de-by-gym-chemistry-lk-explicit-source-union-author | `curricula/DE/Gymnasium/composition-views/chemie/de-by-lk.current-pilot.view.json` | 383 | 31 | 46 | 0 |
 | de-de-gym-sekii-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-gk.view.json` | 236 | 9 | 22 | 0 |
-| de-de-gym-sekii-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-lk.view.json` | 654 | 10 | 45 | 0 |
+| de-de-gym-sekii-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-lk.view.json` | 655 | 10 | 45 | 0 |
 | de-hb-gym-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-gk.view.json` | 294 | 29 | 42 | 0 |
 | de-hb-gym-chemistry-lk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-lk.view.json` | 364 | 36 | 51 | 0 |
 | de-hb-gym-sekii-chemistry-gk | `curricula/DE/Gymnasium/composition-views/chemie/de-hb-sekii-gk.view.json` | 253 | 29 | 38 | 0 |

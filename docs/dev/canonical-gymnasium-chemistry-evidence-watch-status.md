@@ -41,7 +41,7 @@ This file is generated from:
 
 | File | Exists | SHA256-12 | Last modified (UTC) |
 | --- | --- | --- | --- |
-| `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json` | `yes` | `d112c53f36b9` | `2026-12-24T13:54:38Z` |
+| `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json` | `yes` | `ba1e63fbc0d2` | `2026-12-24T14:39:00Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-gk.view.json` | `yes` | `a69ed1565a1b` | `2026-12-24T10:58:25Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-lk.view.json` | `yes` | `4e19f04cefa0` | `2026-12-24T10:58:25Z` |
 | `curricula/DE/Gymnasium/composition-views/chemie/de-bb-seki.view.json` | `yes` | `30e8265d2ff9` | `2026-12-24T10:58:25Z` |
@@ -296,7 +296,7 @@ This file is generated from:
 
 | File | Exists | SHA256-12 | Last modified (UTC) |
 | --- | --- | --- | --- |
-| `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json` | `yes` | `d112c53f36b9` | `2026-12-24T13:54:38Z` |
+| `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json` | `yes` | `ba1e63fbc0d2` | `2026-12-24T14:39:00Z` |
 | `curricula/DE/Gymnasium/provenance/chemistry-bundesland-rollout-tracker.json` | `yes` | `372302fbc4b2` | `2026-12-03T20:35:07Z` |
 
 ## `chemistry_source_evidence_watch`

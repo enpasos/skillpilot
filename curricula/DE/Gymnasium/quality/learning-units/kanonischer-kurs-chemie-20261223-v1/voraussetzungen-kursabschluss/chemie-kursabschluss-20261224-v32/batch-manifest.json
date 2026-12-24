@@ -1,0 +1,54 @@
+{
+  "$schema": "https://skillpilot.com/schemas/goal-description-review/v1/goal-description-rollout-batch-manifest.schema.json",
+  "schemaVersion": 1,
+  "validationContract": "goal-description-rollout-batch-v1",
+  "batchId": "chemie-kursabschluss-20261224-v32",
+  "subject": "chemie",
+  "subjectLabel": "Chemie",
+  "configPath": "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen-kursabschluss/chemie-kursabschluss-20261224-v32.config.json",
+  "configDigest": "sha256:9e62e37263dfdbe2d94c5c3cdec6c86fd404ab7e46bdecca8616ed605062b891",
+  "goalIds": [
+    "f4f7f028-10db-53f9-bdae-456e0c6d0896"
+  ],
+  "curriculumAtomicDenominatorAtPreparation": 457,
+  "source": {
+    "baseGoalBookConfigPath": "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen-fundament-1/description-base/goal-book.config.json",
+    "landscapePath": "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "baseBookDigest": "sha256:eb1838dfc8a91eb8aea2b8b35d92501043ab955cb09961b11b6761c7a6b76a7a"
+  },
+  "artifacts": {
+    "bundleDirectory": "bundle",
+    "bookModelPath": "bundle/book-model.json",
+    "bookModelDigest": "sha256:c4292d564a13fec4b6979bc42c6b3c615a9e860e8688fce20f0feeba5cb3a0f0",
+    "bundleManifestPath": "bundle/manifest.json",
+    "bundleFingerprint": "sha256:abfb9543d672ceb1b012fc159b3395ac1bb54eb73031e067249e92b82f2fde42",
+    "reviewInputFingerprint": "sha256:db89b62d913b21e9ddca0c1128d15ae4f3f75ebfeeef828a4014ea61516fb6ba",
+    "rounds": {
+      "first": {
+        "directory": "round-a",
+        "campaignId": "chemie-kursabschluss-20261224-v32-a",
+        "campaignDigest": "sha256:da3009404f3048517890823fb7352527638a0344f511db88f3c1082ac486ae8e",
+        "roundId": "chemie-kursabschluss-20261224-v32-first-pass-a",
+        "independenceGroupId": "chemie-kursabschluss-20261224-v32-independent-a",
+        "batchId": "chemie-kursabschluss-20261224-v32-first-pass-a.batch-001",
+        "batchInputFingerprint": "sha256:6b41296dc9f71320759cd7d0303a3b5e967e3f67764fed94bc9e64d8d42fee4e"
+      },
+      "second": {
+        "directory": "round-b",
+        "campaignId": "chemie-kursabschluss-20261224-v32-b",
+        "campaignDigest": "sha256:57e9cc6a428071edb0d0f9ddf6496c5f54026a8c203d8658430b805d24944ad5",
+        "roundId": "chemie-kursabschluss-20261224-v32-first-pass-b",
+        "independenceGroupId": "chemie-kursabschluss-20261224-v32-independent-b",
+        "batchId": "chemie-kursabschluss-20261224-v32-first-pass-b.batch-001",
+        "batchInputFingerprint": "sha256:d0a77a918f0a4bba482a12f54a7c26b94bac696993e5a338f7a2dfb32f0f466e"
+      }
+    }
+  },
+  "reviewPolicy": {
+    "oneBatchPerRound": true,
+    "blindIndependentFirstPass": true,
+    "aiRecordsAreCandidatesOnly": true,
+    "automaticAcceptance": false
+  }
+}
