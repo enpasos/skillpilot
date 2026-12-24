@@ -39,6 +39,8 @@ PUBLICATION_PROFILE_20261217_COURSE_MAP = ROOT / source_verification.V13_CANDIDA
 PUBLICATION_PROFILE_20261218_PATH_B = ROOT / source_verification.V13_CANDIDATE_20261218_PATH_B.profile_path
 # The ledgers of the school course, renewed with each package until a further generation replaces this one.
 SCHOOL_COURSE = ROOT / "curricula/DE/Gymnasium/quality/learning-units/school-course-cards-20261223-v1"
+# Pictures of the school course that replaced one a person had approved. The new picture has no approval by a person.
+LAPSED_APPROVALS = SCHOOL_COURSE / "human-approval-lapsed.actual.json"
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -283,20 +285,9 @@ def publication_evidence_predecessor_profile() -> dict:
     return profile
 
 
-def lapse_publication_profile(predecessor_path: Path, predecessor_profile: dict, evidence_path: Path,
-                              successor_path: Path, successor_id: str, successor_version: str,
-                              approval_count: int) -> dict:
-    evidence = load(evidence_path)
-    predecessor = predecessor_path.read_bytes()
-    assert predecessor == raw(predecessor_profile)
-    profile = json.loads(predecessor)
-    assert evidence["predecessorProfile"] == {
-        "path": predecessor_path.relative_to(ROOT).as_posix(),
-        "profileId": profile["profileId"], "version": profile["version"],
-        "sha256": hashlib.sha256(predecessor).hexdigest(),
-    }
-    approvals = evidence["humanApprovalLapsed"]
-    assert len(approvals) == len({row["goalId"] for row in approvals}) == approval_count
+def check_lapsed_approvals(approvals: list[dict]) -> None:
+    """Every named approval belonged to a picture that a later one replaced without a new approval by a person."""
+    assert len(approvals) == len({row["goalId"] for row in approvals})
     qa_path = ROOT / "curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json"
     catalog_path = ROOT / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
     qa = {row["goalId"]: row for row in load(qa_path)["records"] if not row.get("language")}
@@ -326,6 +317,23 @@ def lapse_publication_profile(predecessor_path: Path, predecessor_profile: dict,
         for path, digest in images:
             for mirror in ("app/public/assets/goal-visualizations/", "curricula/DE/Gymnasium/visualizations/"):
                 assert hashlib.sha256((ROOT / (mirror + path)).read_bytes()).hexdigest() == digest
+
+
+def lapse_publication_profile(predecessor_path: Path, predecessor_profile: dict, evidence_path: Path,
+                              successor_path: Path, successor_id: str, successor_version: str,
+                              approval_count: int) -> dict:
+    evidence = load(evidence_path)
+    predecessor = predecessor_path.read_bytes()
+    assert predecessor == raw(predecessor_profile)
+    profile = json.loads(predecessor)
+    assert evidence["predecessorProfile"] == {
+        "path": predecessor_path.relative_to(ROOT).as_posix(),
+        "profileId": profile["profileId"], "version": profile["version"],
+        "sha256": hashlib.sha256(predecessor).hexdigest(),
+    }
+    approvals = evidence["humanApprovalLapsed"]
+    assert len(approvals) == approval_count
+    check_lapsed_approvals(approvals)
     counts = profile["expectedCounts"]["quality"]
     changes = evidence["changedQualityCounts"]
     assert changes == {
@@ -621,6 +629,7 @@ def publication_evidence_profile() -> dict:
     if PUBLICATION_PROFILE_20261218_PATH_B.read_bytes() != raw(predecessor):
         raise ValueError("Immutable 18 December path B publication profile differs from its derivation")
     successions = SCHOOL_COURSE / "successions.actual.json"
+    check_lapsed_approvals(load(LAPSED_APPROVALS)["humanApprovalLapsed"])
     return apply_quality_count_record(
         apply_review_successions(predecessor, successions, PUBLICATION_PROFILE_ID, PUBLICATION_PROFILE_VERSION, advance_cards=True),
         PUBLICATION_PROFILE_20261218_PATH_B, successions,
