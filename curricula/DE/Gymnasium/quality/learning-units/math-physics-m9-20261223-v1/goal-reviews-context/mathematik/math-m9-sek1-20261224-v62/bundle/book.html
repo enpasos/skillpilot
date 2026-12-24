@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Mathematik · Geänderte Ziele des Kurses, E1 bis Q1</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Mathematik · Geänderte Ziele des Kurses, E1 bis Q1</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>4 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:e7e821f44e2cb75a48aa9cc74b0bd1aa229036dadb23ef11d571131ea7611055</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Mathematik · Geänderte Ziele des Kurses, E1 bis Q1, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:math-m9-context-20261224-v1-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-1af59ed8c88a920d28b9b682" aria-label="Mathematik"><a href="#goal-0b23413e-a334-5dd3-98e5-de067208819e"><span class="toc-entry-label">Mathematik</span></a></h2>
+          <span class="toc-entry-meta"><span>4 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-0b23413e-a334-5dd3-98e5-de067208819e" data-goal-id="0b23413e-a334-5dd3-98e5-de067208819e" data-page-number="1" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-0b23413e-a334-5dd3-98e5-de067208819e-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-0b23413e-a334-5dd3-98e5-de067208819e-title"><a class="goal-self-link" href="#goal-0b23413e-a334-5dd3-98e5-de067208819e">Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>0b23413e-a334-5dd3-98e5-de067208819e</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:e073f44d59cb5bf7ea4efc823724a3131be6bca8b47c3dbfaf14d406c0297388" data-rendered-digest="sha256:45b7d8d1df598b5bdf778080df3ce57783f12802ffe001206363902aa4c88b95" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/0b23413e-a334-5dd3-98e5-de067208819e/0b23413e-a334-5dd3-98e5-de067208819e.m9-20261223.png" alt="Links schneidet die steigende Gerade die y-Achse in Y(0|2), dort gilt x = 0. In der Mitte liegt die Nullstelle der fallenden Geraden bei N(1|0), dort gilt y = 0. Rechts schneiden sich f(x) = x² und g(x) = x + 2 in S₁(−1|1) und S₂(2|4). Die x-Werte lösen x² = x + 2, durch Einsetzen erhält man die y-Werte.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-0b23413e-a334-5dd3-98e5-de067208819e-description-heading">
+        <p class="section-heading" id="goal-0b23413e-a334-5dd3-98e5-de067208819e-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Achsenschnittpunkte und Schnittpunkte zweier Graphen, insbesondere bei linearen und quadratischen Funktionen, grafisch und rechnerisch bestimmen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-0b23413e-a334-5dd3-98e5-de067208819e-requires-heading">
+          <p class="section-heading" id="goal-0b23413e-a334-5dd3-98e5-de067208819e-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-0b23413e-a334-5dd3-98e5-de067208819e-reverse-heading">
+          <p class="section-heading" id="goal-0b23413e-a334-5dd3-98e5-de067208819e-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-56b4acb5-6024-573f-9890-35fbd21ee343"><span>Schnittwinkel zwischen Funktionsgraphen deuten</span><code>56b4acb5-6024-573f-9890-35fbd21ee343</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-0b23413e-a334-5dd3-98e5-de067208819e-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0b23413e-a334-5dd3-98e5-de067208819e-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-9023226b-fc17-412b-807c-2bb45cd551d5" rel="noreferrer noopener"><span>Quadratische Gleichungen lösen</span> <code>9023226b-fc17-412b-807c-2bb45cd551d5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-2d75fd3f-c68b-4a11-89ae-19a30fefc47a" rel="noreferrer noopener"><span>Parameter linearer Funktionen deuten</span> <code>2d75fd3f-c68b-4a11-89ae-19a30fefc47a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-29ce4053-b5c5-4a82-9ff0-3acc492284d8" rel="noreferrer noopener"><span>Quadratische Funktionen im Graphen deuten</span> <code>29ce4053-b5c5-4a82-9ff0-3acc492284d8</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-0b23413e-a334-5dd3-98e5-de067208819e-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0b23413e-a334-5dd3-98e5-de067208819e-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-9cad015d-6dad-5658-bf0e-84529d49dab4" rel="noreferrer noopener"><span>Reicht die neue Zisterne?</span> <code>9cad015d-6dad-5658-bf0e-84529d49dab4</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-1b70498a-62a0-5a84-99dd-476b8af68da6" rel="noreferrer noopener"><span>Realsituationen mit linearen und quadratischen Funktionen modellieren</span> <code>1b70498a-62a0-5a84-99dd-476b8af68da6</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-e9c401b1-144d-525f-a148-a1113b2e82a8" rel="noreferrer noopener"><span>Polynomgleichungen in Funktionsuntersuchungen lösen</span> <code>e9c401b1-144d-525f-a148-a1113b2e82a8</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 4</span>
+      <span>Buch-Digest <code>sha256:e7e821f44e2cb75a48aa9cc74b0bd1aa229036dadb23ef11d571131ea7611055</code></span>
+      <span>Ziel-Fingerprint <code>sha256:8b1fe6c5689cb1a1a0e5fe3793f9b0460cd2ee2baf4f11ddd1d4d753b1e8bed5</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v62-book&amp;edition=curricular-atomic-v1&amp;goalId=0b23413e-a334-5dd3-98e5-de067208819e&amp;goalFingerprint=sha256%3A8b1fe6c5689cb1a1a0e5fe3793f9b0460cd2ee2baf4f11ddd1d4d753b1e8bed5&amp;pageFingerprint=sha256%3A60231f7ba25801454e1ac83ee62070602c3aa4397175d2df2737f76d48212641&amp;bookDigest=sha256%3Ae7e821f44e2cb75a48aa9cc74b0bd1aa229036dadb23ef11d571131ea7611055&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-56b4acb5-6024-573f-9890-35fbd21ee343" data-goal-id="56b4acb5-6024-573f-9890-35fbd21ee343" data-page-number="2" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-56b4acb5-6024-573f-9890-35fbd21ee343-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-56b4acb5-6024-573f-9890-35fbd21ee343-title"><a class="goal-self-link" href="#goal-56b4acb5-6024-573f-9890-35fbd21ee343">Schnittwinkel zwischen Funktionsgraphen deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>56b4acb5-6024-573f-9890-35fbd21ee343</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:9a64440ed69a61e336e8d3ab37b8676ca1bb454f5a616037c52d2b3daca4f784" data-rendered-digest="sha256:51e0f737e233e834d42b3707ce3ad17e494ffde5d0681de40abda9ec471c4df1" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/56b4acb5-6024-573f-9890-35fbd21ee343/56b4acb5-6024-573f-9890-35fbd21ee343.jpg" alt="Gerade 1 mit m₁ = 1 schneidet die waagerechte Gerade 2 mit m₂ = 0 unter dem kleineren Schnittwinkel α = 45°. Die Formel tan(α) = |(m₂ − m₁)/(1 + m₁m₂)| liefert hier den Wert 1. Ein Sonderfall zeigt Geraden mit den Steigungen 1 und −1: Weil 1 + m₁m₂ = 0 ist, stehen sie senkrecht, also α = 90°.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-56b4acb5-6024-573f-9890-35fbd21ee343-description-heading">
+        <p class="section-heading" id="goal-56b4acb5-6024-573f-9890-35fbd21ee343-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann den Schnittwinkel zweier Funktionsgraphen als Winkel zwischen ihren Tangenten im Schnittpunkt deuten und ihn aus den Tangentensteigungen bestimmen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-56b4acb5-6024-573f-9890-35fbd21ee343-requires-heading">
+          <p class="section-heading" id="goal-56b4acb5-6024-573f-9890-35fbd21ee343-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-0b23413e-a334-5dd3-98e5-de067208819e"><span>Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen</span><code>0b23413e-a334-5dd3-98e5-de067208819e</code><span class="reference-page">S. 1</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-56b4acb5-6024-573f-9890-35fbd21ee343-reverse-heading">
+          <p class="section-heading" id="goal-56b4acb5-6024-573f-9890-35fbd21ee343-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-1675fdde-cba7-5456-ae70-a846e1924a68"><span>Anzahl von Graph-Schnittpunkten anschaulich begründen</span><code>1675fdde-cba7-5456-ae70-a846e1924a68</code><span class="reference-page">S. 3</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-56b4acb5-6024-573f-9890-35fbd21ee343-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-56b4acb5-6024-573f-9890-35fbd21ee343-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-7c0dee9b-a827-456d-9f88-b196fc4e9a13" rel="noreferrer noopener"><span>Sekanten-, Tangenten- und Normalensteigungen bestimmen</span> <code>7c0dee9b-a827-456d-9f88-b196fc4e9a13</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-56b4acb5-6024-573f-9890-35fbd21ee343-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-56b4acb5-6024-573f-9890-35fbd21ee343-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-8cfc3ef7-256c-532f-8b39-ab33c2a259c8" rel="noreferrer noopener"><span>Die Kreuzung im Stickmuster</span> <code>8cfc3ef7-256c-532f-8b39-ab33c2a259c8</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 4</span>
+      <span>Buch-Digest <code>sha256:e7e821f44e2cb75a48aa9cc74b0bd1aa229036dadb23ef11d571131ea7611055</code></span>
+      <span>Ziel-Fingerprint <code>sha256:854d3b75f1e7095026bbe48e4c77bd8f0b3a4fc4cf99c50877fb05bd8c91fd7c</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v62-book&amp;edition=curricular-atomic-v1&amp;goalId=56b4acb5-6024-573f-9890-35fbd21ee343&amp;goalFingerprint=sha256%3A854d3b75f1e7095026bbe48e4c77bd8f0b3a4fc4cf99c50877fb05bd8c91fd7c&amp;pageFingerprint=sha256%3A3dfd3c9aa649d3878ab31586a180e791202e98047685ac63650f506fe13e931c&amp;bookDigest=sha256%3Ae7e821f44e2cb75a48aa9cc74b0bd1aa229036dadb23ef11d571131ea7611055&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-1675fdde-cba7-5456-ae70-a846e1924a68" data-goal-id="1675fdde-cba7-5456-ae70-a846e1924a68" data-page-number="3" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-1675fdde-cba7-5456-ae70-a846e1924a68-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-1675fdde-cba7-5456-ae70-a846e1924a68-title"><a class="goal-self-link" href="#goal-1675fdde-cba7-5456-ae70-a846e1924a68">Anzahl von Graph-Schnittpunkten anschaulich begründen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>1675fdde-cba7-5456-ae70-a846e1924a68</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:2da656d4a4cca0efd028f1e02f6c922043044942eb840fc646999770a3473ec2" data-rendered-digest="sha256:635650fb96bf6aab95f3fd8c6fc6f3ddff7a94f3300bdcd7d12b1904d7f101c6" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/1675fdde-cba7-5456-ae70-a846e1924a68/1675fdde-cba7-5456-ae70-a846e1924a68.jpg" alt="Dreimal die Parabel y = x² mit einer waagerechten Geraden. Die Gerade y = −1 unter dem Scheitel hat keinen Schnittpunkt. Die Gerade y = 0 ist Tangente im Scheitel und hat genau den gemeinsamen Punkt S(0|0). Die Gerade y = 1 über dem Scheitel schneidet die Parabel zweimal, in (−1|1) und (1|1).">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-1675fdde-cba7-5456-ae70-a846e1924a68-description-heading">
+        <p class="section-heading" id="goal-1675fdde-cba7-5456-ae70-a846e1924a68-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann anhand eines vorgegebenen Graphen anschaulich begründen, wie viele Schnittpunkte mit einer Geraden, insbesondere einer Tangente, möglich sind.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-1675fdde-cba7-5456-ae70-a846e1924a68-requires-heading">
+          <p class="section-heading" id="goal-1675fdde-cba7-5456-ae70-a846e1924a68-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-56b4acb5-6024-573f-9890-35fbd21ee343"><span>Schnittwinkel zwischen Funktionsgraphen deuten</span><code>56b4acb5-6024-573f-9890-35fbd21ee343</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-1675fdde-cba7-5456-ae70-a846e1924a68-reverse-heading">
+          <p class="section-heading" id="goal-1675fdde-cba7-5456-ae70-a846e1924a68-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-1675fdde-cba7-5456-ae70-a846e1924a68-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-1675fdde-cba7-5456-ae70-a846e1924a68-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-cf4fe700-dec2-502f-888b-90acefa307bb" rel="noreferrer noopener"><span>Informationen aus Darstellungen entnehmen</span> <code>cf4fe700-dec2-502f-888b-90acefa307bb</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-0264591c-fdd7-41c6-9fb9-7cb3a03f7658" rel="noreferrer noopener"><span>Tangentengleichungen und Steigungswinkel bestimmen</span> <code>0264591c-fdd7-41c6-9fb9-7cb3a03f7658</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-f042385e-f772-42db-9c96-f21a792ac5ea" rel="noreferrer noopener"><span>Tangenten- und Normalengleichungen bestimmen</span> <code>f042385e-f772-42db-9c96-f21a792ac5ea</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-6aed5be9-f62f-482a-9b98-4253c3275e6e" rel="noreferrer noopener"><span>Sekanten-, Tangenten- und Normalensteigungen mit Steigungswinkeln bestimmen</span> <code>6aed5be9-f62f-482a-9b98-4253c3275e6e</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-1675fdde-cba7-5456-ae70-a846e1924a68-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-1675fdde-cba7-5456-ae70-a846e1924a68-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-15316db0-8c6a-5703-bc4e-e5379963e1a3" rel="noreferrer noopener"><span>Wann stimmt die Temperatur im Färbebad?</span> <code>15316db0-8c6a-5703-bc4e-e5379963e1a3</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-f77b9b40-6afc-5d9e-821e-79903bbbcb94" rel="noreferrer noopener"><span>Problemlösestrategien und Argumente entwickeln</span> <code>f77b9b40-6afc-5d9e-821e-79903bbbcb94</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 4</span>
+      <span>Buch-Digest <code>sha256:e7e821f44e2cb75a48aa9cc74b0bd1aa229036dadb23ef11d571131ea7611055</code></span>
+      <span>Ziel-Fingerprint <code>sha256:f0b5bba799f825b5877e1974c9749fe304910e5146c205720623d96b057260e1</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v62-book&amp;edition=curricular-atomic-v1&amp;goalId=1675fdde-cba7-5456-ae70-a846e1924a68&amp;goalFingerprint=sha256%3Af0b5bba799f825b5877e1974c9749fe304910e5146c205720623d96b057260e1&amp;pageFingerprint=sha256%3Af95317acfe3aa7f38fa21a5e45164d13b49b59f70cd033d9accc8bdfc6f7d63a&amp;bookDigest=sha256%3Ae7e821f44e2cb75a48aa9cc74b0bd1aa229036dadb23ef11d571131ea7611055&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908" data-goal-id="f76d00dc-6b31-59cd-b01a-3610eadc9908" data-page-number="4" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-title"><a class="goal-self-link" href="#goal-f76d00dc-6b31-59cd-b01a-3610eadc9908">Monotoniesatz erläutern und Nichtumkehrbarkeit begründen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>f76d00dc-6b31-59cd-b01a-3610eadc9908</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:3a875467d089ea2b0a1c949eb158833e5e549f59745fa66eb75b1ac4d0cee42e" data-rendered-digest="sha256:cb5bb1d992d9a430996e0fff61fc3f1482c7a0ddb372ca7557d31534ee2e9f77" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/f76d00dc-6b31-59cd-b01a-3610eadc9908/f76d00dc-6b31-59cd-b01a-3610eadc9908.jpg" alt="Links zwei Skizzen zum Monotoniesatz: Ist f′(x) &gt; 0 auf einem Intervall, steigt f dort streng monoton, ist f′(x) &lt; 0, fällt f streng monoton. Rechts das Gegenbeispiel f(x) = x³: Die Funktion steigt überall streng, hat aber f′(0) = 0 mit waagerechter Tangente. Die Umkehrung gilt also nicht allgemein.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-description-heading">
+        <p class="section-heading" id="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann für differenzierbare Funktionen aus f′(x) &gt; 0 bzw. f′(x) &lt; 0 an jeder Stelle eines Intervalls strenge Monotonie folgern und mit einem Gegenbeispiel begründen, warum strenge Monotonie nicht an jeder Stelle eine strikt positive bzw. negative Ableitung erzwingt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-requires-heading">
+          <p class="section-heading" id="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-reverse-heading">
+          <p class="section-heading" id="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-9023226b-fc17-412b-807c-2bb45cd551d5" rel="noreferrer noopener"><span>Quadratische Gleichungen lösen</span> <code>9023226b-fc17-412b-807c-2bb45cd551d5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c" rel="noreferrer noopener"><span>Grundlegende Ableitungsregeln auf elementare Funktionsterme anwenden</span> <code>9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f76d00dc-6b31-59cd-b01a-3610eadc9908-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-2f626446-4b32-5674-a687-9cd754bdfede" rel="noreferrer noopener"><span>Aufgabe 3 (Jahrgangsstufe 10, 18 BE)</span> <code>2f626446-4b32-5674-a687-9cd754bdfede</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-3a9d8e9e-01a0-5b2b-bf36-61ebb796306e" rel="noreferrer noopener"><span>Eine Regel auf dem Prüfstand</span> <code>3a9d8e9e-01a0-5b2b-bf36-61ebb796306e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-d143245a-a423-5699-bf00-4c520cd64b86" rel="noreferrer noopener"><span>Monotoniesatz und fehlende Umkehrung eigenständig prüfen</span> <code>d143245a-a423-5699-bf00-4c520cd64b86</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 4</span>
+      <span>Buch-Digest <code>sha256:e7e821f44e2cb75a48aa9cc74b0bd1aa229036dadb23ef11d571131ea7611055</code></span>
+      <span>Ziel-Fingerprint <code>sha256:d7867dcac02da264801c264084fdbe279eac32111ae4112162cbebe7da5fb1b9</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v62-book&amp;edition=curricular-atomic-v1&amp;goalId=f76d00dc-6b31-59cd-b01a-3610eadc9908&amp;goalFingerprint=sha256%3Ad7867dcac02da264801c264084fdbe279eac32111ae4112162cbebe7da5fb1b9&amp;pageFingerprint=sha256%3A88c9702d22c59a562a7b1f3a80265567ec0e469b6c2e8add12ee2598be46cbd6&amp;bookDigest=sha256%3Ae7e821f44e2cb75a48aa9cc74b0bd1aa229036dadb23ef11d571131ea7611055&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>
