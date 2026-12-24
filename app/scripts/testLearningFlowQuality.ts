@@ -257,6 +257,35 @@ for (const [label, change] of badReviews) test('cannot grant with ' + label + ' 
   assert(!check(f).eligible)
 })
 
+test('an offer taught by building blocks rests on the M9 of all of them', () => {
+  const make = () => {
+    const f = fixture()
+    f.expected.units[0].projections[0].blockIds = ['cart', 'speed']
+    f.awardedBlockIds = ['cart', 'speed', 'other']
+    // Its own closing tasks stand in the reviewed blocks, so the four reviews of the unit name the other offers only.
+    f.actual.units[0].projections[0].assessments = []
+    f.reviews.forEach(r => { r.row.projectionKeys = r.row.projectionKeys.filter(key => key !== 'DE-basic') })
+    for (const r of f.reviews) r.revision = reviewRevision(r)
+    return f
+  }
+  const accepted = (f: LearningFlowInput) => check(f).units[0].projections.filter(p => p.accepted).length
+  assert.equal(accepted(make()), 17)
+  const corruptions: ((f: LearningFlowInput) => void)[] = [
+    f => { f.awardedBlockIds = ['cart', 'other'] },
+    f => { delete f.awardedBlockIds },
+    f => { f.expected.units[0].projections[0].blockIds = [] },
+    f => { delete f.expected.units[0].projections[0].blockIds },
+    f => f.actual.units[0].projections[0].blockers.push('missing-learning-place'),
+    f => f.actual.units[0].projections[0].requiredGoalIds.push('unplanned'),
+  ]
+  for (const corrupt of corruptions) {
+    const f = make()
+    corrupt(f)
+    assert.equal(accepted(f), 16, corrupt.toString())
+    assert(!check(f).units[0].accepted)
+  }
+})
+
 test('an additional application cannot replace a regular proof, create credit or bypass the rubric', () => {
   const make = () => {
     const f = fixture()

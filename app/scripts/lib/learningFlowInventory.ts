@@ -307,6 +307,8 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
   const rate = fullId(catalog, '13b338eb')
   const earlyOpening = fullId(catalog, '156708d0')
   const measurement = fullId(catalog, 'ce431132')
+  // The closing tasks of the building blocks examine these goals in the course without a Land.
+  const blockGoals = [...combinedSkills, prediction]
   const cartId = fullId(catalog, 'ee7d5f3d')
   const cart = catalog.goals.find(g => g.id === cartId)!
   if (!cart.examData) throw new Error('Missing E.1 cart task')
@@ -348,7 +350,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     for (const key of [...transferKeys(land), ...preparationKeys(land)]) {
       const expected = land === 'de' && key.includes('physics-lk') ? [...expectedAtoms, 'fb45c7a0'] : expectedAtoms
       plan.projections.push({ key, jurisdiction: land === 'de' ? 'DE' : 'DE-' + land.toUpperCase(),
-        ...(land === 'de' && { applicationTaskIds: [cart.id] }), requiredGoalIds: expected.map(id => fullId(catalog, id)) })
+        ...(land === 'de' && { blockIds: [...nationalBlocks] }), requiredGoalIds: expected.map(id => fullId(catalog, id)) })
     }
   }
   for (const key of [...cameraCourses, 'catalog:physik']) {
@@ -385,6 +387,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
       .map(row => localGoal(row, jurisdiction))
     const combined = combinedSkills.every(id => mandatory.includes(id))
     const selected = new Set([...requiredGoalIds, ...assessments.map(t => t.id)])
+    const national = nationalProfiles.has(key)
     const camera = regular.has(cart.id)
     if (camera) cameraPreparation.forEach(id => selected.add(id))
     // The catalog walk also learns the signed rate in Methods and continues to acceleration.
@@ -421,7 +424,7 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
     const missingOpening = (mandatory.some(id => id !== measurement) && !placements.some(u => u.opening === opening))
       || (mandatory.includes(measurement) && !placements.some(u => u.own.includes(measurement)
         && (u.opening === opening || u.opening === earlyOpening
-          || (key.startsWith('de-de-gym-') && u.ancestry.at(-1) === 'physics-motion-cart'
+          || (national && u.ancestry.at(-1) === 'physics-motion-cart'
             && placements.some(parent => parent.id === 'physics-motion-cart' && parent.opening === opening
               && parent.own.includes(opening))))))
     const keys = new Set<string>()
@@ -501,7 +504,8 @@ function motion(root: string, inputs: VerificationInputReader, catalog: SkillLan
           || (combined && (placements.filter(p => p.own.includes(combinedId)).length !== 1
             || !isDeepStrictEqual(candidates.get(combinedId)?.demonstratedGoalIds, combinedSkills)))
           ? ['invalid-motion-closing'] : []),
-        ...(mandatory.some(id => !assessments.some(t => t.id !== combinedId && t.demonstratedGoalIds.includes(id)))
+        ...(mandatory.some(id => !(national && blockGoals.includes(id))
+          && !assessments.some(t => t.id !== combinedId && t.demonstratedGoalIds.includes(id)))
           ? ['unconfirmed-performance'] : []),
       ] })
   }
@@ -565,8 +569,14 @@ const preparationProfiles = new Set(upperLands.flatMap(preparationKeys))
 // have the same application without that contract. Keep both QA cases explicit.
 const cameraContracts = new Set([...courseKeys('he', 'sekii-'), ...courseKeys('he', '', '-g8'), ...courseKeys('he', '', '-g9')])
 const cameraCourses = [...cameraContracts, ...fullCourseKeys('he')]
-const cameraProfiles = new Set([...cameraCourses, ...allCourseKeys('de'), 'catalog:physik'])
+const cameraProfiles = new Set([...cameraCourses, 'catalog:physik'])
 const reviewedKeys = new Set([...lowerLands.map(lowerKey), ...upperProfiles, ...preparationProfiles, ...cameraProfiles])
+// The course without a Land teaches the cart in its own building blocks: measuring and uniform motion,
+// displacement after the turn, instantaneous velocity and the arrival prediction. Their M9 is the evidence.
+const nationalProfiles = new Set(allCourseKeys('de'))
+const nationalBlocks = ['71774e62-0942-5c6c-b518-121a0e797c4a', 'f8e48cda-0bc0-51a9-877f-1602136eb95c',
+  '8eafd1ce-aec4-5942-bf1f-f0a8a89a31be', 'e5aeee62-98e5-5e14-a939-1d475ccf2a20']
+const blockStatus = 'docs/qa-ci/status/school-building-block-quality-status.json'
 const evidence = gym + '/quality/learning-units'
 const stMotion = evidence + '/math-physics-learning-flow-20261214-st-motion-v1'
 
@@ -681,8 +691,7 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
     const names: Record<string, string> = { mv: 'Mecklenburg-Vorpommern', sh: 'Schleswig-Holstein',
       sl: 'Saarland', sn: 'Sachsen', st: 'Sachsen-Anhalt', hh: 'Hamburg', rp: 'Rheinland-Pfalz', th: 'Thüringen',
       he: 'Hessen', be: 'Berlin und Brandenburg', by: 'Bayern', bw: 'Baden-Württemberg' }
-    const rows = inputs.readText(file).split(/\r?\n/).filter(line => land === 'de'
-      ? line.includes('[KMK-Bildungsstandards Physik,') : line.startsWith('| ' + names[land] + ' |'))
+    const rows = inputs.readText(file).split(/\r?\n/).filter(line => line.startsWith('| ' + names[land] + ' |'))
     if (rows.length !== 1) return []
     sourceEvidence = JSON.stringify([sources, rows[0]])
   }
@@ -706,7 +715,7 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
   const viewStage = (key: string) => key.includes('-seki-') ? 'seki-' : key.includes('-sekii-') ? 'sekii-' : ''
   const views = catalog ? [] : [...new Set(keys.map(viewStage))].flatMap(stage =>
     (stage === 'seki-' ? ['seki'] : ['gk', 'lk']).flatMap(level => ['mathematik', 'physik'].flatMap(subject => {
-      const prefix = land === 'de' && subject === 'physik' ? 'de-de-gym-' + stage + 'physics-' : 'de-' + land + '-' + stage
+      const prefix = 'de-' + land + '-' + stage
       const filename = stage === 'seki-' ? 'de-' + land + '-seki' : prefix + level
       // A single lower physics view in RP can be paired with either mathematics duration.
       const durations = camera && !stage ? ['', '-g8', '-g9']
@@ -724,9 +733,9 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
     const stage = viewStage(key)
     const duration = camera ? key.match(/-g[89](?=[:+])/u)?.[0] ?? '' : ''
     const transfer = [...modelSteps, ...modelTools]
-    if (camera || land === 'de') transfer.push('8aff7aac', 'f6b1d812', 'ee7d5f3d', ...motionClaims.map(([prefix]) => prefix))
+    if (camera) transfer.push('8aff7aac', 'f6b1d812', 'ee7d5f3d', ...motionClaims.map(([prefix]) => prefix))
     if (ramp) transfer.push(land === 'rp' ? 'dfd2628f' : 'd044ffb0')
-    if (land === 'de' || estimateLands.includes(land)) transfer.push('f6b1d812', 'b615830a', 'ec183d9d', 'fb45c7a0')
+    if (estimateLands.includes(land)) transfer.push('f6b1d812', 'b615830a', 'ec183d9d', 'fb45c7a0')
     const places = views.filter(v => v.stage === stage && (!camera || v.duration === duration)
       && (v.subject === 'mathematik' || stage === 'seki-' || key.includes('physics-' + v.level)))
       .map(v => v.view && motionMathPlaces(v.view, goals, v.subject === 'physik' ? transfer : modelTools))
@@ -748,7 +757,7 @@ function upperReviews(root: string, inputs: VerificationInputReader, unit: UnitI
 
 function individualReviews(root: string, unit: UnitInput, inputs: VerificationInputReader): Review[] {
   return [...lowerLands.flatMap(land => lowerReviews(root, inputs, unit, land)),
-    ...upperLands.flatMap(land => upperReviews(root, inputs, unit, land)),
+    ...upperLands.filter(land => land !== 'de').flatMap(land => upperReviews(root, inputs, unit, land)),
     ...lowerLands.flatMap(land => upperReviews(root, inputs, unit, land, 'two_visits')),
     ...upperLands.filter(land => preparationKeys(land).length).flatMap(land => upperReviews(root, inputs, unit, land, 'ramp')),
     ...upperReviews(root, inputs, unit, 'he', 'camera'),
@@ -812,7 +821,6 @@ type MotionCourse = {
   reviewSha256: string
   findings: Record<Exclude<ReviewRow['criterion'], 'transfer'>, string>
   profiles: MotionUpdate['profiles']
-  measurementProbes?: ReviewRow['scoringProbes']
   // Index identical previous rows. Only changed placements need their former context.
   contexts: { ancestry: string[]; after: object[] }[]
   previousPlaces: Record<string, (number | { context: number; node: number | object })[]>
@@ -882,30 +890,6 @@ function courseReview(previous: Review, observed: Review, course: CourseRevision
   return { reference: course.reference, row, revision: binding.revisions[criterion] }
 }
 
-// The national views now offer these separately scored tasks. The targeted
-// coach probes are independent of the two complete motion runs per mode.
-function measurementEvidence(root: string, inputs: VerificationInputReader, review: Review,
-  course: CourseRevision, limits: boolean): Review | undefined {
-  const { row } = review
-  if (row.criterion === 'assessment') {
-    const probes = course.measurementProbes
-      ?.filter(p => p.taskId.startsWith('ee7d5f3d') || p.taskId.startsWith('13f07a51')
-        || (limits && p.taskId.startsWith('7837d03e')))
-    if (probes?.length !== (limits ? 3 : 2)) return undefined
-    return { ...review, row: { ...row, scoringProbes: [...(row.scoringProbes ?? []), ...probes] } }
-  }
-  if (row.criterion !== 'chat') return review
-  const supplementalTraces = []
-  const probes = [estimates + '/chat-de-prediction.json', evidence + '/applications/chat-de-camera.json']
-  if (limits) probes.push(estimates + '/chat-de-limits.json')
-  for (const trace of probes) {
-    if (!inputs.exists(resolve(root, trace))) return undefined
-    supplementalTraces.push({ trace, revision: digest(inputs.readText(resolve(root, trace))) })
-  }
-  const extended = { ...row, supplementalTraces }
-  return { ...review, row: extended }
-}
-
 // The original reports still bind the local placements, individual rubrics and chat exercises.
 // The new report covers the change once and pins the resulting projection and all four decisions
 // separately for every affected profile. The reader never issues its own approval.
@@ -926,22 +910,14 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
     [true, false].every(mode => runs.some(run => run.autoPilot === mode))
   const delta = motionPathDelta(root, inputs)
   const math = motionCourse(root, inputs, 'mathematik', 'f8ca34cae65671569db3ade695b671eb66c5caff539ce9a292fb1a8be3ea173e')
-  const physics = motionCourse(root, inputs, 'physik', 'aee3f6242bef6b2be205572358f6a08dbbc9c609e78039eaf9ac69db501e9dee')
-  const decks = motionCourse(root, inputs, 'physik', '951d44b62fc5b281dbc8d67841849b6927b7926ec2fa866958764aff17532723', 'wagenfahrt-stapel')
-  // Two card texts and the neighbours of one exercise folder changed after all placements above.
+  // Two card texts changed after all placements above.
   const reading = motionCourse(root, inputs, 'physik', '684d0133d800d24a8435b09d652160d0ba3f9d41cdee6078e74f8d8d6cddac51', 'wagenfahrt-karte')
   // Corrected pictures of goals around the unit, one exercise text and the punctuation of one goal.
   const pictures = motionCourse(root, inputs, 'physik', 'bab2e6538a972fde59f985ba1b1121e402144051fce228bb9ff59c8439dd5faf', 'wagenfahrt-bilder')
-  if (!math || !physics || !reading || !pictures) return []
-  return individualReviews(root, unit, inputs).flatMap(newest => {
-    // Every earlier edition is replayed with the neighbours it was signed with.
-    const latest = previousCoursePath(newest, pictures)
-    if (!latest) return []
-    const observed = previousCoursePath(latest, reading)
-    if (!observed) return []
-    const intermediate = previousCoursePath(observed, physics)
-    if (!intermediate) return []
-    const path = previousCoursePath(intermediate, math)
+  if (!math || !reading || !pictures) return []
+  return individualReviews(root, unit, inputs).flatMap(observed => {
+    // The earlier edition is replayed with the neighbours it was signed with.
+    const path = previousCoursePath(observed, math)
     const previous = path && previousMotionReview(path, delta)
     if (!previous) return []
     const { criterion, projectionKeys, landscapeId } = previous.row
@@ -972,23 +948,10 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
       }),
     }
     const signed = { reference, revision: binding.revisions[criterion], row }
-    const priorCourse = courseReview(signed, intermediate, math)
-    if (!priorCourse) return []
-    const currentReview = courseReview(priorCourse, observed, physics)
-    if (!currentReview) return []
-    if (key.startsWith('de-de-gym-')) {
-      const extended = measurementEvidence(root, inputs, currentReview, physics, key.includes('physics-lk'))
-      // Verify the complete previous review, including the individual card traces,
-      // before binding the revised deck placements to the same learning path.
-      if (!extended || !decks?.profiles[key]) return []
-      const placed = courseReview(extended, observed, decks)
-      const answered = placed && courseReview(placed, latest, reading)
-      const drawn = answered && courseReview(answered, newest, pictures)
-      return drawn ? [drawn] : []
-    }
-    const answered = courseReview(currentReview, latest, reading)
-    const drawn = answered && courseReview(answered, newest, pictures)
-    return drawn ? [drawn] : []
+    // Each later edition has its own independent receipt.
+    let review: Review | undefined = signed
+    for (const course of [math, reading, pictures]) review = review && courseReview(review, observed, course)
+    return review ? [review] : []
   })
 }
 
@@ -997,9 +960,12 @@ export function learningFlowInput(root: string, inputs: VerificationInputReader,
   const units = expectedUnits(inputs.readText(resolve(root, dossier)), subject, catalog)
   const actual = subject === 'physik' ? [motion(root, inputs, catalog, new UnitGraph(all.map(({ landscapeId, goals }) => ({ landscapeId, goals }))),
     units.find(unit => unit.id === 'S1.06')!)] : []
+  const status: { courses: { buildingBlocks: { unitId: string; awardedM9: boolean }[] }[] } =
+    JSON.parse(inputs.readText(resolve(root, blockStatus)))
   // Still missing the canonical cuts and an independently enumerated set of Abitur routes.
   return { landscapeId: catalog.landscapeId, m7, expected: { unitsComplete: false, pathsComplete: false, units, paths: [] },
-    actual: { units: actual, paths: [] }, reviews: subject === 'physik' ? motionReviews(root, actual[0], inputs) : [] }
+    actual: { units: actual, paths: [] }, reviews: subject === 'physik' ? motionReviews(root, actual[0], inputs) : [],
+    awardedBlockIds: status.courses.flatMap(c => c.buildingBlocks.filter(b => b.awardedM9).map(b => b.unitId)) }
 }
 
 /** Report a reviewed idea once. Only the explicit goal/task pairs have a one-idea review.
@@ -1033,7 +999,9 @@ export function learningFlowReport(input: LearningFlowInput) {
     p.offeringIds = choices.get(p.key) ?? []
     p.practiceGoalIds = practice.get(p.key) ?? []
   }
-  const offered = new Set(result.projections.filter(p => p.accepted && p.offeringIds?.length).map(p => p.key))
+  // An offer that rests on its building blocks has no review of its own to show here.
+  const own = new Set(plan.projections.filter(p => !p.blockIds).map(p => p.key))
+  const offered = new Set(result.projections.filter(p => p.accepted && p.offeringIds?.length && own.has(p.key)).map(p => p.key))
   const profiles = unit.projections.filter(p => offered.has(p.key))
     .sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0)
   result.reviewedBlocks = [...motionClaims, ...estimateClaims].flatMap(([taskPrefix, goalPrefix]) => {
@@ -1043,9 +1011,9 @@ export function learningFlowReport(input: LearningFlowInput) {
       const task = p.assessments.find(t => t.id.startsWith(taskPrefix)
         && isDeepStrictEqual(t.demonstratedGoalIds, [goal.id]))
       if (!task) continue
-      const own = p.placements.some(part => 'own' in part && Array.isArray(part.own)
+      const placed = p.placements.some(part => 'own' in part && Array.isArray(part.own)
         && part.own.includes(goal.id) && part.own.includes(task.id))
-      if (own && practice.get(p.key)?.includes(goal.id)
+      if (placed && practice.get(p.key)?.includes(goal.id)
         && p.cards.some(card => isDeepStrictEqual(card.originGoalIds, [goal.id]))) {
         return [{ goalId: goal.id, title: goal.title, taskId: task.id, projectionKey: p.key }]
       }
