@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { CompositionView, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
 
-export type NationalSubject = 'mathematik' | 'physik'
+export type NationalSubject = 'mathematik' | 'physik' | 'chemie'
+const viewNames = { mathematik: 'math', physik: 'physics', chemie: 'chemistry' } as const
 export interface NationalCourse {
   subject: NationalSubject
   blocks: Array<{ id: string; term: string; level: string; goalIds: string[]; plannedGoalIds?: string[]; taskId?: string; practiceIds?: string[] }>
@@ -53,7 +54,7 @@ export function nationalCourseTargets(subject: NationalSubject, plan: NationalCo
 }
 
 export function nationalCourseViewIds(subject: NationalSubject): Map<string, string> {
-  const name = subject === 'mathematik' ? 'math' : 'physics'
+  const name = viewNames[subject]
   const views = new Map<string, string>([[`de-de-gym-seki-${name}`, 'seki']])
   for (const course of ['gk', 'lk']) {
     views.set(`de-de-gym-${name}-${course}`, course)
@@ -65,7 +66,7 @@ export function nationalCourseViewIds(subject: NationalSubject): Map<string, str
 export function nationalCoursePlacementIssues(view: CompositionView, profile: string, plan: NationalCourse,
   targets: ReadonlyMap<string, string>, rendered: ReadonlySet<string>, allScheduledIds: ReadonlySet<string>) {
   const errors: string[] = []
-  const name = plan.subject === 'mathematik' ? 'math' : 'physics'
+  const name = viewNames[plan.subject]
   const course = profile === 'seki' ? undefined : profile.slice(-2).toUpperCase()
   const stage = profile === 'seki' ? 'SekI' : profile.startsWith('sekii-') ? 'SekII' : 'CrossStage'
   if (view.scope.stage !== stage || view.scope.courseProfile !== course || view.scope.jurisdiction
@@ -75,7 +76,7 @@ export function nationalCoursePlacementIssues(view: CompositionView, profile: st
   }
   const semesterId = (term: string) => {
     if (term === 'frei') return name + '-extensions'
-    if (/^\d+$/.test(term)) return (name === 'physics' ? 'physics-j' : stage === 'SekI' ? 'math-layout-seki-j' : 'j') + term
+    if (/^\d+$/.test(term)) return (name !== 'math' ? name + '-j' : stage === 'SekI' ? 'math-layout-seki-j' : 'j') + term
     return name + '-' + term.toLowerCase()
   }
   const places = new Map<string, string[]>()

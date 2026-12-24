@@ -24,6 +24,7 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayDeque;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -51,6 +52,7 @@ import org.springframework.web.server.ResponseStatusException;
 @ActiveProfiles("test")
 class LearningPlanNationalCourseIntegrationTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
+    private static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     private static final String SERIES = "12a8dffc-dea7-5f2c-b490-2a1a2bb6901b";
     private static final String MEAN_RATE = "ae20183e-92b5-5521-b8e0-9a8662cf51f5";
     @Autowired LandscapeProperties curriculum;
@@ -84,7 +86,12 @@ class LearningPlanNationalCourseIntegrationTest {
                 new Move("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-physics-gk",
                         "physics-seki-colour",
                         "a4681378-ade4-4f20-bf77-fb020469510f", "cdab9fd1-5054-4a7e-8c9a-4474062ddd23",
-                        "30ee074b-0e3a-552e-9ffb-11226fd627d0", "380c1c2f-51aa-5df1-8fd5-37f3c8abec81"));
+                        "30ee074b-0e3a-552e-9ffb-11226fd627d0", "380c1c2f-51aa-5df1-8fd5-37f3c8abec81"),
+                // Reading a source starts in year 9. Working through a complex one follows in E2.
+                new Move("chemie", CHEMISTRY, "de-de-gym-chemistry-gk",
+                        "de-de-gym-chemistry-gk-direct-acquisition-foundations-20261016",
+                        "5b1bb5d9-07b1-5ba9-b320-cc97be917c60", "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
+                        "030fee39-9bb8-584d-9efc-30564b038c34", "6056b435-f6e7-5833-953c-3770a9d708e2"));
     }
 
     @ParameterizedTest
@@ -96,8 +103,11 @@ class LearningPlanNationalCourseIntegrationTest {
         assertThat(views.findChildScopeOptions(original, Map.of())).isEmpty();
         assertThat(views.resolveStructureReference(original)).isEqualTo(previous.resolveStructureReference(original));
         assertThat(views.resolveStructureReference(original + "-unknown")).isNull();
-        String combined = original.replace(move.view(), "merged:" + move.view().replace("-gk", "-lk") + "+" + move.view());
-        assertThat(views.resolveStructureReference(combined)).isNotNull();
+        // Chemistry named this section after each course. The combined course folds the two into one.
+        String combined = "composition:merged:" + move.view().replace("-gk", "-lk") + "+" + move.view()
+                + ":structure:" + move.formerSection().replace("chemistry-gk-", "chemistry-gk-lk-");
+        assertThat(views.resolveStructureReference(combined)).isNotNull()
+                .isEqualTo(previous.resolveStructureReference(combined));
 
         String id = createLearner(move.landscape(), false);
         LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
@@ -140,7 +150,11 @@ class LearningPlanNationalCourseIntegrationTest {
         assertThat(edit.blocks()).containsExactly(block);
 
         // A reused address still exposes the new root and today's choices for a completely new plan.
-        String root = move.section(move.subject().equals("mathematik") ? "math-root" : "physics-root");
+        String root = move.section(switch (move.subject()) {
+            case "mathematik" -> "math-root";
+            case "physik" -> "physics-root";
+            default -> "chemistry-root";
+        });
         var today = views.resolveStructureReference(root);
         assertThat(today.referencedGoalIds()).isNotEqualTo(previous.resolveStructureReference(root).referencedGoalIds());
         assertThat(views.findRootScopeOptions(move.view())).contains(today);
@@ -176,7 +190,13 @@ class LearningPlanNationalCourseIntegrationTest {
                 new EarlierTarget("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-seki-physics",
                         "physics-seki-measurement-foundations", "8aff7aac-321b-5172-ac55-877876bfd2cd"),
                 new EarlierTarget("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-physics-gk",
-                        "physics-root", "0c305cf9-3923-51cf-a9ae-5849edc99c9f"));
+                        "physics-root", "0c305cf9-3923-51cf-a9ae-5849edc99c9f"),
+                // Oxidation numbers move to E1. The structure of benzene belongs to the advanced course.
+                new EarlierTarget("chemie", CHEMISTRY, "de-de-gym-seki-chemistry",
+                        "de-de-gym-seki-chemistry-source-backed-acid-redox-acquisition",
+                        "4961130b-1ee8-58f2-a319-dff0a864db6a"),
+                new EarlierTarget("chemie", CHEMISTRY, "de-de-gym-chemistry-gk",
+                        "chemistry-root", "4bdbdf32-3021-5a0a-b412-b611166b2d21"));
     }
 
     enum Focus { SECTION, DIRECT, MULTIPLE, NONE, CLUSTER }
@@ -510,6 +530,9 @@ class LearningPlanNationalCourseIntegrationTest {
                         + "math-source-b18ec043-d84d-5b88-a5cf-be01d620c98b-sekii-e", 5, SERIES, 2);
                 case "physik" -> new Topic("CrossStage", "composition:de-de-gym-physics-gk:structure:"
                         + "physics-open-eb31f0a7-f6c0-5737-b09a-90ce3eff41b3", 3, "eb31f0a7-f6c0-5737-b09a-90ce3eff41b3", 3);
+                // These three card decks left the course without a Land. Its own decks hold their cards.
+                case "chemie" -> new Topic("SekII", "composition:de-de-gym-sekii-chemistry-gk:structure:"
+                        + "chemistry-split3-compact-recall-9", 3, "4a98bbee-41cb-5aef-91c6-f18d7bf2a214", 10);
                 default -> throw new IllegalArgumentException(move.subject());
             };
             return Stream.of(Arguments.of(move, topic.stage(), topic.section(), topic.size()),
@@ -552,7 +575,9 @@ class LearningPlanNationalCourseIntegrationTest {
         learners.importLearner(other, backupRoundTrip(id, true));
         assertThat(plans.getPlan(other, subject, day).stale()).isFalse();
         assertThat(learners.getLearningPlanFocusAtomicGoalIds(other, subject, List.of(section))).isEqualTo(goals);
-        assertThat(learners.getMastery(other).keySet()).doesNotContainAnyElementsOf(goals);
+        // A card deck in the plan always shows its own count. It has to stay at nothing passed.
+        var results = learners.getMastery(other);
+        assertThat(goals).allSatisfy(goal -> assertThat(results.getOrDefault(goal, 0.0)).isZero());
     }
 
     @Test
@@ -620,7 +645,8 @@ class LearningPlanNationalCourseIntegrationTest {
 
     private CompositionViewService previousCourse(String subject, Path directory) throws Exception {
         var path = Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views").resolve(subject));
-        String resource = "/curriculum-compatibility/" + subject + "-20261217.json.gz";
+        String resource = "/curriculum-compatibility/" + subject
+                + ("chemie".equals(subject) ? "-20261223" : "-20261217") + ".json.gz";
         try (var stream = new GZIPInputStream(getClass().getResourceAsStream(resource))) {
             Map<String, String> files = json.readValue(stream, new TypeReference<>() {});
             assertThat(files).hasSize(5);
@@ -628,7 +654,13 @@ class LearningPlanNationalCourseIntegrationTest {
         }
         var properties = new LandscapeProperties();
         properties.setDirectory(directory.toString());
-        return new CompositionViewService(properties, json);
+        // The application merges a combined course against the catalog: a deck that one course names as a preparation
+        // and the other one teaches elsewhere leaves the merged section.
+        Map<String, List<String>> contains = new HashMap<>();
+        for (var landscape : catalog.getAll()) for (var goal : landscape.getGoals()) {
+            contains.put(goal.getId(), goal.getContains() == null ? List.of() : List.copyOf(goal.getContains()));
+        }
+        return new CompositionViewService(properties, json, () -> contains);
     }
 
     private Set<String> creditPrerequisites(String id, String next) {

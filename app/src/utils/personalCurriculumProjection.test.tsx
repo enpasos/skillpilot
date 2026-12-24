@@ -23,7 +23,7 @@ import { buildDirectChildrenMap, buildVisibleChildrenMap } from './treeProjectio
 
 const load = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const chemistry = normalizeLandscape(load('../../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json'))!
-const view = load('../../../curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-gk.view.json')
+const view = load('../../../curricula/DE/Gymnasium/composition-views/chemie/de-bb-sekii-gk.view.json')
 const target = '1c1420c2-a8e2-520f-8015-6df637a973bd'
 const prerequisite = 'e7c363d4-e02d-4895-8750-ba62c2eb63fe'
 const orientation = 'a9c22adc-b543-5b0c-a2d8-3189facdff08'

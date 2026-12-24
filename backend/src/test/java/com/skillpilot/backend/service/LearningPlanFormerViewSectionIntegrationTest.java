@@ -1,6 +1,7 @@
 package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
@@ -12,11 +13,16 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * A stored plan names a section by the ID of its view. The Hessian Physics views got new IDs per duration model
@@ -31,6 +37,7 @@ import org.springframework.test.context.ActiveProfiles;
 class LearningPlanFormerViewSectionIntegrationTest {
     static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+    static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     static final String FREE_FALL = "09029573-864f-40ca-bf8a-cee7bf6dcb73";
     static final String CURRENT_VIEW = "merged:de-he-gym-physics-lk-g9+de-he-gym-physics-gk-g9";
     static final String FORMER_VIEW = "merged:de-he-gym-physics-lk+de-he-gym-physics-gk";
@@ -169,6 +176,167 @@ class LearningPlanFormerViewSectionIntegrationTest {
         assertThat(plans.getPlans(id, day).plans()).singleElement()
                 .satisfies(summary -> assertThat(summary.stale()).isFalse());
         assertThat(storedBlocks(id)).isEqualTo(captured);
+    }
+
+    /**
+     * The Chemistry course without a Land was cut anew on 23 December 2026 and no longer teaches buffers in the basic
+     * course. Bavaria does. Its learners had read that course and have a view of their own since: the plan keeps the
+     * section it names, the goal it captured and its place in the learner's scope.
+     */
+    @Test
+    void aChemistryPlanOfALandKeepsItsSectionAndGoalWhenTheCourseWithoutALandChanges() throws Exception {
+        String buffer = "25729c34-33d5-553a-a723-046113a7da47";
+        String current = chemistrySection("de-by", "GK");
+        String former = chemistrySection("de-de", "GK");
+        String id = chemistryLearner("DE-BY", "GK");
+        LocalDate day = LocalDate.now(BERLIN);
+        assertThat(plans.upsert(id, CHEMISTRY, chemistryPlan(0L, current, List.of(buffer), day), day).stale()).isFalse();
+        LearnerLearningPlan stored = planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, CHEMISTRY).orElseThrow();
+        String captured = stored.getBlocksJson().replace(current, former);
+        assertThat(captured).contains(former).doesNotContain(current);
+        stored.setBlocksJson(captured);
+        planRepository.saveAndFlush(stored);
+
+        var read = plans.getPlan(id, CHEMISTRY, day);
+
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).singleElement().satisfies(block -> {
+            assertThat(block.goalId()).isEqualTo(current);
+            assertThat(block.atomicGoalIds()).containsExactly(buffer);
+        });
+        assertThat(planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, CHEMISTRY).orElseThrow().getBlocksJson())
+                .isEqualTo(captured);
+    }
+
+    /**
+     * The curriculum of Schleswig-Holstein names neither the lithium-ion battery nor the detection of aldehydes. The
+     * course without a Land offered both there. The Land's own view teaches them only as preparation and leaves their
+     * task out. A plan from before keeps what it captured. A new plan can hold only what the course still needs.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"GK", "LK", "GK+LK"})
+    void aChemistryPlanOfALandKeepsGoalsThatAreOnlyPreparationsToday(String course) throws Exception {
+        List<String> goals = List.of("6b82f80e-f493-5e6b-9709-2d4eca98c137",
+                "973c12d9-d863-5292-8c68-9c80cdacf9e2", "27045f71-10ed-57d3-ac99-cfbe5d6b515a");
+        String current = chemistrySection("de-sh", course);
+        String id = chemistryLearner("DE-SH", course);
+        LocalDate day = LocalDate.now(BERLIN);
+        String offered = learners.getLearningPlanFocusAtomicGoalIds(id, CHEMISTRY, List.of(current)).iterator().next();
+        assertThat(plans.upsert(id, CHEMISTRY, chemistryPlan(0L, current, List.of(offered), day), day).stale()).isFalse();
+        LearnerLearningPlan stored = planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, CHEMISTRY).orElseThrow();
+        String captured = stored.getBlocksJson().replace(current, chemistrySection("de-de", course))
+                .replace("\"" + offered + "\"", json.writeValueAsString(goals).replace("[", "").replace("]", ""));
+        assertThat(captured).contains(goals).doesNotContain(current);
+        stored.setBlocksJson(captured);
+        stored.setNationalCourseHistory(null);
+        planRepository.saveAndFlush(stored);
+
+        var read = plans.getPlan(id, CHEMISTRY, day);
+
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).singleElement().satisfies(block -> {
+            assertThat(block.goalId()).isEqualTo(current);
+            assertThat(block.atomicGoalIds()).containsExactlyInAnyOrderElementsOf(goals);
+        });
+        assertThat(learners.getPlanningScope(id, CHEMISTRY).scopeAtomicGoalIds()).containsAll(goals);
+        var saved = plans.upsert(id, CHEMISTRY,
+                new LearnerLearningPlanApi.UpsertRequest(read.revision(), "Chemie im Herbst", read.blocks()), day);
+        assertThat(saved.stale()).isFalse();
+        assertThat(saved.blocks()).isEqualTo(read.blocks());
+
+        // A new learner gets a preparation only where another goal of the course needs it: the detection of aldehydes in
+        // every course, the battery in the advanced course. Nothing needs the task.
+        String other = chemistryLearner("DE-SH", course);
+        List<String> unavailable = "GK".equals(course) ? List.of(goals.get(0), goals.get(2)) : List.of(goals.get(2));
+        assertThat(learners.getPlanningScope(other, CHEMISTRY).scopeAtomicGoalIds())
+                .containsAll(goals.stream().filter(goal -> !unavailable.contains(goal)).toList())
+                .doesNotContainAnyElementsOf(unavailable);
+        for (String goal : unavailable) {
+            assertThatThrownBy(() -> plans.upsert(other, CHEMISTRY, chemistryPlan(0L, current, List.of(goal), day), day))
+                    .isInstanceOf(ResponseStatusException.class);
+        }
+    }
+
+    /**
+     * What else an older plan of a Land can hold: two tasks of the Bavarian advanced course that the learner's tree
+     * showed under the whole upper stage, and a lower-stage goal and a card deck of three Länder that stood outside
+     * every section the course has today. The replay of all 119 offerings on 23 December 2026 found these cases.
+     */
+    @ParameterizedTest
+    @CsvSource({
+        "DE-BY, SekII, LK, de-by-gym-sekii-chemistry-lk:structure:chemistry-sekii-lk, b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43, fbd8d2c6-343d-55f4-839d-427ec712b389",
+        "DE-BW, CrossStage, GK+LK, merged:de-bw-gym-chemistry-lk+de-bw-gym-chemistry-gk:structure:chemistry-root, c441d9e8-d9d9-5e55-a189-a37345541321, 1e519951-9850-5a07-ac82-d9f0075e3d05",
+        "DE-HB, CrossStage, GK, '', c441d9e8-d9d9-5e55-a189-a37345541321, 1e519951-9850-5a07-ac82-d9f0075e3d05",
+        "DE-NI, CrossStage, LK, '', fcaf8c9b-bd81-552e-9d91-43649895471e, 1e519951-9850-5a07-ac82-d9f0075e3d05"
+    })
+    void aChemistryPlanOfALandKeepsWhatItsFormerTreeHeld(
+            String land, String stage, String course, String section, String first, String second) throws Exception {
+        String id = chemistryLearner(land, stage, course);
+        LocalDate day = LocalDate.now(BERLIN);
+        String offered = learners.getPlanningScope(id, CHEMISTRY).scopeAtomicGoalIds().iterator().next();
+        assertThat(plans.upsert(id, CHEMISTRY, chemistryPlan(0L, offered, List.of(offered), day), day).stale()).isFalse();
+        LearnerLearningPlan stored = planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, CHEMISTRY).orElseThrow();
+        // Outside every section a goal was chosen on its own.
+        List<String> foci = section.isEmpty() ? List.of(first, second) : List.of("composition:" + section);
+        stored.setBlocksJson(json.writeValueAsString(List.of(new LearnerLearningPlanApi.Block("frueher", "learning",
+                foci.getFirst(), "Chemie", day, day.plusDays(27), null, List.of(first, second), foci, true))));
+        stored.setNationalCourseHistory(null);
+        planRepository.saveAndFlush(stored);
+
+        var read = plans.getPlan(id, CHEMISTRY, day);
+
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).singleElement()
+                .satisfies(kept -> assertThat(kept.atomicGoalIds()).containsExactlyInAnyOrder(first, second));
+        assertThat(learners.getPlanningScope(id, CHEMISTRY).scopeAtomicGoalIds()).contains(first, second);
+        // A new learner of the same course is not offered them.
+        assertThat(learners.getPlanningScope(chemistryLearner(land, stage, course), CHEMISTRY).scopeAtomicGoalIds())
+                .doesNotContain(first, second);
+    }
+
+    /**
+     * In eight Länder the basic course offers no task of "Übungen Q4", and a view can name every task of a collection
+     * as a preparation. A collection without a task is no target. It once was one: the completion of a plan could not
+     * resolve it, and no Chemistry plan of these Länder could be saved.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"GK", "LK", "GK+LK"})
+    void everyTargetOfALandResolvesInTheCompletionOfItsPlans(String course) throws Exception {
+        for (String land : List.of("BB", "BE", "BW", "BY", "HB", "HE", "HH", "MV", "NI", "NW", "RP", "SH", "SL", "SN", "ST", "TH")) {
+            var context = learners.getLearningPlanCompletionContext(chemistryLearner("DE-" + land, course));
+            assertThat(context.level2TargetGoalIds()).as(land).isNotEmpty();
+            assertThat(context.canonicalGoals().keySet()).as(land).containsAll(context.level2TargetGoalIds());
+        }
+    }
+
+    private static String chemistrySection(String land, String course) {
+        String view = land + "-gym-sekii-chemistry-";
+        return "composition:" + ("GK+LK".equals(course) ? "merged:" + view + "lk+" + view + "gk" : view + course.toLowerCase(Locale.ROOT))
+                + ":structure:chemistry-sekii-" + ("GK+LK".equals(course) ? "gk-lk" : course.toLowerCase(Locale.ROOT));
+    }
+
+    private static LearnerLearningPlanApi.UpsertRequest chemistryPlan(
+            long revision, String section, List<String> goals, LocalDate day) {
+        return new LearnerLearningPlanApi.UpsertRequest(revision, "Chemie", List.of(
+                new LearnerLearningPlanApi.Block("auswahl", "learning", section, "Oberstufe Chemie",
+                        day, day.plusDays(27), null, goals, null, true)));
+    }
+
+    private String chemistryLearner(String land, String course) throws Exception {
+        return chemistryLearner(land, "SekII", course);
+    }
+
+    private String chemistryLearner(String land, String stage, String course) throws Exception {
+        Learner learner = learners.createLearner();
+        learner.setSelectedCurriculum(ROOT);
+        learner.setPersonalCurriculum(json.writeValueAsString(Map.of(
+                ROOT, Map.of("selected", true, "filterId", land, "stage", stage, "durationModel", "G9"),
+                "__skillpilot_stage_scope_sek1__", Map.of("selected", "CrossStage".equals(stage)),
+                "__skillpilot_stage_scope_sek2__", Map.of("selected", true),
+                CHEMISTRY, Map.of("selected", true, "filterId", course),
+                "__skillpilotPersonalizationFlow",
+                Map.of("rootLandscapeId", ROOT, "completedOptionIds", List.of(), "migrationCompleted", true))));
+        return learnerRepository.saveAndFlush(learner).getSkillpilotId();
     }
 
     private LearnerLearningPlanApi.UpsertRequest request(long expectedRevision, String section, LocalDate day) {

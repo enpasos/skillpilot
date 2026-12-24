@@ -129,9 +129,10 @@ for (const [id, kind] of expectedKinds) {
     prerequisiteReductionContext, `${raw.landscapeId}:${id}`, rawGoal,
   )), `${id}: semantic-kind source binding is stale`)
   if (id === '993a14e8-60f0-5764-9340-b2447a5fa84b') {
-    assert.notEqual(decisions[0].sourceFingerprint, fingerprintSemanticKindSourceGoal(reviewBindingGoal(
+    // Revised on 23 December 2026. Its classification binds the present goal and no longer needs the frozen comparison.
+    assert.equal(decisions[0].sourceFingerprint, fingerprintSemanticKindSourceGoal(reviewBindingGoal(
       undefined, `${raw.landscapeId}:${id}`, rawGoal,
-    )), `${id}: the reduced raw goal needs the verified comparison context`)
+    )), `${id}: a revised goal is bound as it stands`)
   }
 }
 const heGkFiles = new Set(['de-he-sekii-gk.view.json', 'de-he-gk.view.json', 'de-he-gk-g8.view.json', 'de-he-gk-g9.view.json'])

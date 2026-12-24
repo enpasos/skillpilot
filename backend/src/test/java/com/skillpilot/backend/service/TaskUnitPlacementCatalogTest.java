@@ -256,7 +256,7 @@ class TaskUnitPlacementCatalogTest {
                 }
             }
         }
-        assertThat(views).hasSize(289);
+        assertThat(views).hasSize(334);
         for (var pair : byPair.values()) {
             if (pair.size() != 2) continue;
             Map<String, Object> measured = measure(pair.getFirst(), "GK+LK", folders.get(pair.getFirst().get("viewId")));

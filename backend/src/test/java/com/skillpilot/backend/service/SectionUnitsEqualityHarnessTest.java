@@ -92,7 +92,7 @@ class SectionUnitsEqualityHarnessTest {
                 }
             }
         }
-        assertThat(authored).hasSize(289);
+        assertThat(authored).hasSize(334);
         long started = System.nanoTime();
         // An optional pattern narrows a run to some shapes (a quick check); a full run leaves it unset.
         String only = System.getenv().getOrDefault("SKILLPILOT_UNIT_EQUALITY_ONLY", ".*");

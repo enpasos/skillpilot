@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * M9 report for the building blocks of the canonical Mathematics and Physics courses.
+ * M9 report for the building blocks of the canonical Mathematics, Physics and Chemistry courses.
  * `--write` updates docs/qa-ci/status/school-building-block-quality-status.json, `--check` compares it.
  *
  * The report names no digests. It changes when the state of a block changes, not with every edit of a catalog.
@@ -25,12 +25,15 @@ export const schoolStatusFile = 'docs/qa-ci/status/school-building-block-quality
 export const schoolCourses = [
   { subject: 'mathematik', catalog: 'DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json', materials: 'mathematik' },
   { subject: 'physik', catalog: 'DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json', materials: 'physics' },
+  { subject: 'chemie', catalog: 'DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json', materials: 'chemie' },
 ].map(course => ({ ...course, directory: `${gymnasium}/quality/building-blocks/${course.subject}`,
   assessments: `${gymnasium}/assessments/${course.subject}` }))
 
 const readJson = <T>(path: string): T | null => existsSync(join(root, path)) ? JSON.parse(readFileSync(join(root, path), 'utf8')) as T : null
 const need = <T>(path: string): T => { const value = readJson<T>(path); assert(value, 'Missing ' + path); return value }
 const jsonFiles = (directory: string) => readdirSync(join(root, directory)).filter(name => name.endsWith('.json')).sort()
+/** A course can be cut before its first exercise or lesson is written. */
+const materialFiles = (directory: string) => existsSync(join(root, directory)) ? jsonFiles(directory) : []
 
 /** Every course with the parts its blocks are made of. The report and the reader packets start here. */
 export function readSchoolCourses() {
@@ -47,8 +50,8 @@ export function readSchoolCourses() {
       knowledge, decks,
       performances: readJson<IndispensablePerformances>(`${source.assessments}/indispensable-performances.json`),
       register: readJson<EvidenceRegister>(`${source.directory}/review.json`),
-      exercises: jsonFiles(materials).flatMap(name => need<{ exercises?: GoalExercise[] }>(`${materials}/${name}`).exercises ?? []),
-      lessons: (existsSync(join(root, materials, 'lessons')) ? jsonFiles(`${materials}/lessons`) : [])
+      exercises: materialFiles(materials).flatMap(name => need<{ exercises?: GoalExercise[] }>(`${materials}/${name}`).exercises ?? []),
+      lessons: materialFiles(`${materials}/lessons`)
         .flatMap(name => need<{ lessons: GoalLesson[] }>(`${materials}/lessons/${name}`).lessons),
       comics: buildingBlockComics(catalogs[index].landscapeId).comics,
       readEvidence: (file: string) => existsSync(join(root, source.directory, file)) ? readFileSync(join(root, source.directory, file)) : null,

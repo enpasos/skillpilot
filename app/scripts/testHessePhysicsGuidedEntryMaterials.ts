@@ -171,6 +171,8 @@ type ImageSuccessor = { goalId: string; goalSha256Before: string; goalSha256Afte
   allowedDelta: { path: string; before: unknown; after: unknown } }
 const imageSuccessorPaths = [
   'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-materials-2026-11-24/image-successor-20261201-v1/regular-study-goal-971beafa.actual.json',
+  'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-materials-2026-11-24/image-successor-20261224-v1/regular-study-goal-09029573.actual.json',
+  'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-materials-2026-11-24/image-successor-20261224-v1/regular-study-goal-e0004439.actual.json',
 ]
 const imageSuccessors = new Map(imageSuccessorPaths.map((path) => {
   const successor = read(path) as ImageSuccessor
