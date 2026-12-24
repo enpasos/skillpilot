@@ -80,11 +80,11 @@ Jede Lieferung endet mit Links zum Ansehen. Nach Q3 und nach der Klasse 10 folge
 
 ### Ein Paket einbauen
 
-Lektionen, Übungen, Aufgaben, unverzichtbare Leistungen und die große Frage in beiden Sprachen entstehen in einem Ordner außerhalb des Repositories. Der Einbau läuft in dieser Reihenfolge und lässt sich nach einer Korrektur wiederholen.
+Lektionen, Übungen, Aufgaben, unverzichtbare Leistungen und die große Frage in beiden Sprachen entstehen in einem Ordner außerhalb des Repositories. In der Physik kann `image-texts.json` dort auch die Texte zu Zielbildern ergänzen, vor allem die englischen. Der Einbau läuft in dieser Reihenfolge und lässt sich nach einer Korrektur wiederholen.
 
 1. **Einbauen.** `python3 -B scripts/integrate_building_block_package.py --subject physik --package <Ordner> --date <Datum>` legt die Dateien ab, trägt sie in die Register ein und gibt jedem Baustein seine Abschlussaufgabe. Vorher schreibt `npm --prefix app run report:applicability` den Geltungsbereich jedes Ziels, denn die Aufgabe gilt genau dort, wo alle ihre Voraussetzungen gelten.
 2. **Voraussetzungen prüfen.** `npx tsx scripts/auditTransitiveMinimality.ts --check` läuft vor der Lesung. Eine Aufgabe nennt unter `requires` nur Ziele, die kein anderes ihrer Ziele schon voraussetzt. Unter `coveredGoalIds` stehen alle Ziele des Bausteins. Eine einzige überflüssige Voraussetzung senkt das ganze Fach auf M0.
-3. **Lesen lassen.** Geänderte Karten stehen vor der Lesung im Stapel, weil die Fassung des Bausteins sie einschließt. `schoolBuildingBlockPacket.ts` schreibt die Lesepakete. Der Auftrag nennt je Baustein die gelesene Fassung (`contentSha256`). Nach einer Korrektur bekommen dieselben Leser nur den Unterschied.
+3. **Lesen lassen.** Geänderte Karten stehen vor der Lesung im Stapel, weil die Fassung des Bausteins sie einschließt. `schoolBuildingBlockPacket.ts` schreibt die Lesepakete und nennt Formeln, die nur in einer der beiden Sprachen stehen. Das klären wir vor der Lesung. Der Auftrag nennt je Baustein die gelesene Fassung (`contentSha256`). Nach einer Korrektur bekommen dieselben Leser nur den Unterschied.
 4. **Nachweise eintragen.** `recordBuildingBlockEvidence.ts` bindet Weg, Niveau und Abnahme an die Fassung.
 5. **Abgeleitete Dateien erneuern**, siehe Tabelle. Bringt ein Paket beide Fächer mit, kommt die Mathematik zuerst, weil die Physiksichten ihre Ziele als Vorbereitung lesen.
 6. **Reifestand vergleichen.** `docs/qa-ci/status/curriculum-quality-status.json` darf gegenüber `main` in keinem Fach sinken.

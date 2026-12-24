@@ -90,10 +90,9 @@ def main():
         return documents[path]
 
     def failing():
-        checks = ((sprint.path_a_checks, (read, document)), (sprint.route_checks, (read, document)),
-                  (sprint.shared_motion_checks, (read, document)), (sprint.acceleration_checks, (read, document)))
-        return sorted(key for check, inputs in checks for _, key, _, cases in check(*inputs)
-                      if not all(ok for _, ok, _ in cases))
+        checks = (sprint.path_a_checks(read, document), sprint.route_checks(read, document),
+                  sprint.shared_motion_checks(read, document), sprint.acceleration_checks(read, document, camera=True))
+        return sorted(key for check in checks for _, key, _, cases in check if not all(ok for _, ok, _ in cases))
 
     # A renewed pin can reveal a later binding of the same evidence.
     while True:

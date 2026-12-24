@@ -10,6 +10,8 @@ An author writes the files outside the repository, laid out as inside it:
   indispensable-performances.additions.json                              the performances of these tasks
   big-questions.json                                                     optional: the question of a building block in
                                                                          both languages, {"<block id>": {"de", "en"}}
+  image-texts.json                                                       optional, Physics: the texts of goal images,
+                                                                         {"<goal id>": {"titleEn", "descriptionEn", …}}
 
 This copies them, names them in the registers and gives each building block its closing task. A task belongs to the
 building block whose goals it covers and applies in the Länder where all its prerequisites do. Running it again after a
@@ -38,6 +40,8 @@ SUBJECTS = {
 }
 # "Pfeile für gerichtete Größen lesen und zeichnen", taught in grade 8. A task that asks for such arrows may name it.
 ARROWS = "b77a7e93-22f9-5722-a4cc-f18a149ab030"
+# Its address and its German alternative text bind the evidence of a goal image, so a package leaves them alone.
+IMAGE_TEXTS = {"description", "titleEn", "descriptionEn", "altTextEn"}
 PERIODS = {name: rank for rank, name in enumerate(("E", "Q1", "Q2", "Q3", "Q4", "Abitur"))}
 
 
@@ -185,6 +189,19 @@ def main():
         if asked:
             raise SystemExit(f"{questions.name} names an unknown building block {next(iter(asked))}")
 
+    former_texts = {}
+    images = source / "image-texts.json"
+    if images.is_file():
+        if args.subject != "physik":
+            raise SystemExit("The Mathematics replay knows no image texts yet")
+        for goal_id, texts in read(images).items():
+            links = [link for link in goals[goal_id].get("resourceLinks", []) if link["type"] == "goal-visualization"]
+            if len(links) != 1 or not texts or not texts.keys() <= IMAGE_TEXTS:
+                raise SystemExit(f"{images.name} does not fit the image of {goal_id}")
+            former_texts[goal_id] = {key: links[0].get(key) for key, text in texts.items() if links[0].get(key) != text}
+            links[0].update(texts)
+        print(f"{len(former_texts)} goal images with texts from {images.name}")
+
     catalog_path.write_text(encode(catalog), encoding="utf8")
     course_path.write_text(encode(course), encoding="utf8")
 
@@ -215,6 +232,13 @@ def main():
                 pins[task_id] = {"goalId": task_id}
                 replay["assessments"].append(pins[task_id])
             pins[task_id]["releasedSha256"] = digest(goals[task_id])
+        # What the replay already names is older than what this run replaced.
+        earlier = replay.setdefault("previousImageTextsByGoalId", {})
+        for goal_id, fields in former_texts.items():
+            if fields := {**fields, **earlier.get(goal_id, {})}:
+                earlier[goal_id] = fields
+        if not earlier:
+            del replay["previousImageTextsByGoalId"]
         replay["currentCatalogSha256WithoutLearningUnits"] = digest(project_out_learning_units(catalog))
         path.write_text(encode(replay), encoding="utf8")
     inventory = ROOT / "docs/legal/ai-transparency-inventory.json"

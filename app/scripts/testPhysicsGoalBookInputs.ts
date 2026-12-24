@@ -7,7 +7,7 @@ import {
 } from './lib/w1GoalScopedIndex'
 import { w1AccelerationClosureIds } from './lib/w1AccelerationPreparation'
 import { physicsContainmentBeforeCircuits, physicsViewAtPathA, physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
-import { physicsBeforeCourse } from './lib/physicsCoursePredecessor'
+import { physicsBeforeCourse, withEarlierImageTexts, type ImageTextsByGoalId } from './lib/physicsCoursePredecessor'
 import './testPhysicsCoursePredecessor'
 import './testHePhysicsQuantumTemplate'
 import { projectOutLearningUnits } from './learningUnitLayerProjection'
@@ -1900,7 +1900,13 @@ const e1ReviewPreparation = new Map(preparationBeforeCourse.goals.map(goal =>
   ] as const
   const vertical = 'c5807a37-129e-5df6-8989-482bc7f5683e'
   const ids = [...covered.map(([id]) => id), handover.skillGoalId, vertical]
-  assert.equal(w1RowDigest(ids.map(id => rawGoalById.get(id))), 'b32d0c9460763baebdbe1a22d8b587b48629e03a4e154acd0c2a4eecd68d5df0')
+  // Only the English texts of two pictures were completed since. The rows carry the texts of the pinned edition here.
+  const { previousImageTextsByGoalId = {} } = readJson<{ previousImageTextsByGoalId?: ImageTextsByGoalId }>(
+    'scripts/config/physics-course-assessment-replay-20261217.json')
+  assert.equal(w1RowDigest(ids.map(id => {
+    const goal = rawGoalById.get(id)!, earlier = previousImageTextsByGoalId[id]
+    return earlier ? withEarlierImageTexts(goal, earlier) : goal
+  })), 'b32d0c9460763baebdbe1a22d8b587b48629e03a4e154acd0c2a4eecd68d5df0')
   for (const [id, attempt] of covered) {
     const { directGoals } = readJson<{ directGoals: Array<{ id: string }> }>(
       `${achievableReviewRoot}/${attempt}/round-a/canonical-input.json`)
@@ -1912,7 +1918,7 @@ const e1ReviewPreparation = new Map(preparationBeforeCourse.goals.map(goal =>
     const goal = beforeHeadings.get(id)!
     e1ReviewGoals.set(id, { ...goal, requires: (goal.requires as string[]).slice(0, -1) })
   }
-  // Resource links are outside both scoring capsules. The full current rows above include them.
+  // Resource links are outside both scoring capsules. The pinned rows above include them.
   assert.equal(w1RowDigest(ids.map(id => {
     const goal = { ...e1ReviewGoals.get(id)! }
     delete goal.resourceLinks
