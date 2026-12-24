@@ -302,6 +302,9 @@ its cards. The backend sets the card step in coach chat and decides release;
 neither the coach nor the Cockpit does. Card state is one row per learner,
 deck goal and card (`learner_card_state`). See the product decision on card
 memorization at the top of `AGENTS.md`, §7.2 and §13.
+In Mathematics and Physics a card whose origins all lie outside the
+learner's curriculum is neither offered nor counted (24 December 2026,
+`SrsCardScope.withinCurriculum`).
 
 **Current execution mandate (15 November 2026; steering updated 12–13 December
 2026):** subject and unit work now follows the confirmed weekly sprint goals in
