@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "ccfd4e60-5728-568f-adb7-0b932d8e5aac",
+      "de": {
+        "title": "Der Gipfel am Ende des Zeitfensters",
+        "prompt": "Für $t\\ge0$ und $k>0$ gilt $f_k(t)=t^2e^{-kt}$. Beschreibe Nullstellen, Gipfel und Verhalten für große Zeiten. Für welche Dämpfung ist die Rate gerade am Ende eines Zeitfensters von $t=0$ bis $t=11$ am größten und hat dort eine waagerechte Tangente? Vergleiche diese Kurve mit jeder stärker gedämpften Kurve bei derselben positiven Zeit.",
+        "hint": "Welcher Faktor der Ableitung kann im Inneren sein Vorzeichen wechseln?",
+        "solution": "Der Exponentialfaktor ist positiv, also ist $t=0$ die einzige Nullstelle. Aus $f^{\\prime}_k(t)=t(2-kt)e^{-kt}$ folgt ein Wechsel von Plus zu Minus bei $t=2/k$. Die Gipfelhöhe ist $4/(k^2e^2)$. Für große Zeiten geht das Produkt gegen null, weil exponentieller Abfall jede feste Potenz überwiegt. Aus $2/k=11$ folgt $k=2/11$. Bei jeder festen positiven Zeit verkleinert mehr Dämpfung den Exponenten und damit die Rate.",
+        "evidenceCriteria": [
+          "Leite den Verlauf einschließlich des Gipfels und des Grenzwerts her.",
+          "Bestimme die Dämpfung aus der Gipfelzeit und begründe den Vergleich an jeder positiven Stelle."
+        ]
+      },
+      "en": {
+        "title": "A peak at the end of the time window",
+        "prompt": "For $t\\ge0$ and $k>0$ let $f_k(t)=t^2e^{-kt}$. Describe the zeros, peak and long-term behaviour. Which damping makes the rate largest at the end of the window from $t=0$ to $t=11$, with a horizontal tangent there? Compare this curve with any more strongly damped curve at the same positive time.",
+        "hint": "Which factor of the derivative can change sign inside the interval?",
+        "solution": "The exponential factor is positive, so $t=0$ is the only zero. The derivative $f^{\\prime}_k(t)=t(2-kt)e^{-kt}$ changes from positive to negative at $t=2/k$. The peak height is $4/(k^2e^2)$. Exponential decay dominates every fixed power, so the rate tends to zero. From $2/k=11$ you obtain $k=2/11$. At any fixed positive time, stronger damping lowers the exponent and hence the rate.",
+        "evidenceCriteria": [
+          "Derive the shape of the curve, including the peak and the limit.",
+          "Recover the damping from the peak time and justify the comparison at every positive time."
+        ]
+      }
+    },
+    {
+      "goalId": "0e8417d7-effb-5314-93ba-a571b01726ce",
+      "de": {
+        "title": "Aufnahme in einem Zeitfenster",
+        "prompt": "Im Modell gelangt ein Stoff mit der Rate $r_k(t)=(8t+6)e^{-kt}$ in Milligramm pro Stunde in den Körper. Die Zeit $t\\ge0$ zählt Stunden, $k>0$ ist fest. Finde für $k=4$ eine Stammfunktion, weise sie durch Ableiten nach und berechne die aufgenommene Menge vom Ende der ersten bis zum Ende der dritten Stunde.",
+        "hint": "Was bleibt nach dem Ableiten eines linearen Terms mal Exponentialfunktion vor der Exponentialfunktion stehen?",
+        "solution": "Für $F(t)=(bt+c)e^{-4t}$ ist $F'(t)=(-4bt+b-4c)e^{-4t}$. Aus $-4b=8$ und $b-4c=6$ folgen $b=-2$ und $c=-2$. Die Probe ergibt $(-2+8t+8)e^{-4t}=r_4(t)$. Die Menge ist $\\int_1^3 r_4(t)\\,\\mathrm dt=\\left[F(t)\\right]_1^3=4e^{-4}-8e^{-12}$ Milligramm.",
+        "evidenceCriteria": [
+          "Finde die Stammfunktion und zeige mit der Produktregel, dass die Ableitung die ganze Rate ergibt.",
+          "Werte sie an beiden Zeitgrenzen aus und gib die Menge mit Einheit an."
+        ]
+      },
+      "en": {
+        "title": "Uptake during a time window",
+        "prompt": "A model gives the rate at which a substance enters the body as $r_k(t)=(8t+6)e^{-kt}$ milligrams per hour. Time $t\\ge0$ is in hours and $k>0$ is fixed. For $k=4$, find an antiderivative, verify it by differentiation and calculate the amount taken up from the end of the first hour to the end of the third.",
+        "hint": "When you differentiate a linear expression times an exponential, what remains in front of the exponential?",
+        "solution": "For $F(t)=(bt+c)e^{-4t}$ the derivative is $F'(t)=(-4bt+b-4c)e^{-4t}$. From $-4b=8$ and $b-4c=6$ you obtain $b=-2$ and $c=-2$. Differentiating gives $(-2+8t+8)e^{-4t}=r_4(t)$ as required. The amount is $\\int_1^3 r_4(t)\\,\\mathrm dt=\\left[F(t)\\right]_1^3=4e^{-4}-8e^{-12}$ milligrams.",
+        "evidenceCriteria": [
+          "Find the antiderivative and show by the product rule that its derivative gives the full rate.",
+          "Evaluate it at both endpoints and give the amount with its unit."
+        ]
+      }
+    },
+    {
+      "goalId": "d144a855-9139-55c7-a801-e8b85dab5f01",
+      "de": {
+        "title": "Ein Bogen unter einer Geraden",
+        "prompt": "Die Gerade $y=c$ mit $c>0$ begrenzt zusammen mit dem Graphen von $f_c(x)=x^2/c$ eine Fläche. Berechne ihren Inhalt in Abhängigkeit von $c$. Für welchen Parameter hat sie den Inhalt $75$? Begründe, weshalb eine Verdopplung des Parameters den Inhalt hier nicht verachtfacht.",
+        "hint": "Wo endet der senkrechte Abstand zwischen Gerade und Kurve? Wie verändert sich dieser Abstand an entsprechenden Stellen?",
+        "solution": "Aus $x^2/c=c$ folgen die Ränder $x=\\pm c$. Dazwischen liegt die Gerade oben. Der Inhalt ist $\\int_{-c}^c(c-x^2/c)\\,\\mathrm dx=\\left[cx-x^3/(3c)\\right]_{-c}^c=4c^2/3$. Aus $4c^2/3=75$ folgt wegen $c>0$ der Wert $c=15/2$. Bei doppeltem Parameter verdoppeln sich Breite und Höhe, denn $2c-(2x)^2/(2c)=2(c-x^2/c)$. Der Flächenfaktor ist vier.",
+        "evidenceCriteria": [
+          "Leite die wandernden Grenzen und aus einer Stammfunktion den Flächeninhalt her.",
+          "Bestimme den zulässigen Parameter und erkläre den Flächenfaktor."
+        ]
+      },
+      "en": {
+        "title": "An arch beneath a line",
+        "prompt": "The line $y=c$ with $c>0$ and the graph of $f_c(x)=x^2/c$ enclose a region. Find its area in terms of $c$. Which parameter gives area $75$? Explain why doubling the parameter does not multiply this area by eight.",
+        "hint": "Where does the vertical gap between the line and curve vanish? How does it change at corresponding positions?",
+        "solution": "Solving $x^2/c=c$ gives boundaries $x=\\pm c$. The line lies above the curve between them. The area is $\\int_{-c}^c(c-x^2/c)\\,\\mathrm dx=\\left[cx-x^3/(3c)\\right]_{-c}^c=4c^2/3$. From $4c^2/3=75$ and $c>0$ you obtain $c=15/2$. Doubling the parameter doubles both width and height because $2c-(2x)^2/(2c)=2(c-x^2/c)$. The area therefore grows by a factor of four.",
+        "evidenceCriteria": [
+          "Derive the moving boundaries and use an antiderivative to find the area.",
+          "Find the admissible parameter and explain the area scale factor."
+        ]
+      }
+    },
+    {
+      "goalId": "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01",
+      "de": {
+        "title": "Das Blitzgerät löst verzögert aus",
+        "prompt": "Ein Blitzgerät bleibt nach dem Auslösesignal zunächst dunkel. Das Licht setzt bei $t=19$ Millisekunden ein, soll bei $t=32$ seinen einzigen Gipfel mit Helligkeit $65$ haben und danach gegen null abklingen. Zur Wahl stehen eine Parabel, ein Wachstum mit Obergrenze und das Produkt aus verstrichener Zeit und fallender Exponentialfunktion mit positivem Vorfaktor und positiver Dämpfung. Wähle eine passende Modellklasse, bestimme einen Term für die gesamte Zeit $t\\ge0$ und begründe, warum ein Wachstum mit Obergrenze für diese Vorhersage ausscheidet. Wie ändert sich die Wartezeit vom Aufleuchten bis zum Gipfel bei doppelter Dämpfung?",
+        "hint": "Welche Zeit zählt im Lichtmodell ab null?",
+        "solution": "Bis einschließlich $t=19$ gilt $H(t)=0$. Danach ist $s=t-19$ die Zeit seit dem Aufleuchten. Das Produkt $As\\,e^{-ks}$ mit $A,k>0$ beginnt bei null, steigt bis $s=1/k$ und klingt dann ab. Wachstum mit Obergrenze würde den Rückgang nicht wiedergeben. Zwischen Aufleuchten und Gipfel liegen $32-19=13$ Millisekunden. Aus $1/k=13$ und $13A/e=65$ folgen $k=1/13$ und $A=5e$. Danach gilt also $H(t)=5e(t-19)e^{-(t-19)/13}$. Bei doppelter Dämpfung halbiert sich die Wartezeit auf $13/2$ Millisekunden.",
+        "evidenceCriteria": [
+          "Begründe die Modellwahl mit dem ganzen Verlauf und berücksichtige die Dunkelzeit.",
+          "Gewinne beide Parameter aus den Sollwerten und deute die geänderte Dämpfung als Änderung der Wartezeit."
+        ]
+      },
+      "en": {
+        "title": "A flash unit with a delay",
+        "prompt": "A flash unit stays dark for a short time after the trigger signal. The light starts at $t=19$ milliseconds, should reach its only peak at $t=32$ with brightness $65$, and should then fade towards zero. The available families are a parabola, growth towards a ceiling, and elapsed time times a decaying exponential with a positive coefficient and positive damping. Choose a suitable family, determine a model for the entire time domain $t\\ge0$, and explain why growth towards a ceiling is unsuitable for this forecast. How does doubling the damping change the delay from the start of the light to the peak?",
+        "hint": "Which elapsed time starts at zero in the brightness model?",
+        "solution": "Up to and including $t=19$ the brightness is $H(t)=0$. After that, $s=t-19$ measures time since the light started. The product $As\\,e^{-ks}$ with $A,k>0$ starts at zero, rises until $s=1/k$ and then fades. Growth towards a ceiling would miss the decline. The elapsed time to the peak is $32-19=13$ milliseconds. From $1/k=13$ and $13A/e=65$ we obtain $k=1/13$ and $A=5e$. Thus after the light starts, $H(t)=5e(t-19)e^{-(t-19)/13}$. Doubling the damping halves the waiting time to $13/2$ milliseconds.",
+        "evidenceCriteria": [
+          "Justify the model choice from the full curve and account for the initial darkness.",
+          "Recover both parameters from the specifications and interpret the new damping as a change in the waiting time."
+        ]
+      }
+    },
+    {
+      "goalId": "fcf9af67-7abd-5f69-a22a-b436297d44c5",
+      "de": {
+        "title": "Was geschieht an der flachen Stelle?",
+        "prompt": "Für reelle $a$ und $x$ gilt $f_a(x)=x^3(x-a)$. Beschreibe den Graphen von links nach rechts für beide Vorzeichen des Parameters und für null. Bestimme seine Nullstellen, Extrem- und Wendepunkte und begründe, ob die waagerechte Tangente im Ursprung ein Extremum anzeigt.",
+        "hint": "Welche Faktoren wechseln beim Durchgang durch eine Nullstelle wirklich das Vorzeichen?",
+        "solution": "Beide Enden steigen unbegrenzt. Für $a\\ne0$ sind die Nullstellen $0$ und $a$. Die Ableitung $f'_a(x)=x^2(4x-3a)$ wechselt nur bei $x=3a/4$ von Minus zu Plus. Der Graph fällt bis zum Tiefpunkt mit der Höhe $-27a^4/256$ und steigt danach. Aus $f''_a(x)=6x(2x-a)$ folgen Krümmungswechsel bei $x=0$ und $x=a/2$ mit Höhen $0$ und $-a^4/16$. Zwischen den Wendestellen ist die Kurve rechtsgekrümmt, außerhalb linksgekrümmt. Der Ursprung ist ein waagerechter Wendepunkt, bei positivem Parameter links vom Tiefpunkt, bei negativem rechts. Für $a=0$ bleibt $x^4$: einziger Tiefpunkt und einzige Nullstelle im Ursprung, kein Wendepunkt, da die zweite Ableitung ihr Vorzeichen behält.",
+        "evidenceCriteria": [
+          "Ordne Nullstellen, Extrem- und Wendepunkte für beide Vorzeichen mit ihren Höhen in den Verlauf ein.",
+          "Prüfe mit Vorzeichenwechseln die waagerechte Tangente und den zusammenfallenden Grenzfall."
+        ]
+      },
+      "en": {
+        "title": "What happens at the flat point?",
+        "prompt": "For real $a$ and $x$ let $f_a(x)=x^3(x-a)$. Describe the graph from left to right for either sign of the parameter and for zero. Find its zeros, extrema and inflection points and decide with reasons whether the horizontal tangent at the origin marks an extremum.",
+        "hint": "Which factors actually change sign as you pass through a zero?",
+        "solution": "Both ends rise without bound. For $a\\ne0$ the zeros are $0$ and $a$. The derivative $f'_a(x)=x^2(4x-3a)$ changes from negative to positive only at $x=3a/4$. The graph falls to its minimum at height $-27a^4/256$ and then rises. From $f''_a(x)=6x(2x-a)$ you get changes of concavity at $x=0$ and $x=a/2$, with heights $0$ and $-a^4/16$. The curve is concave down between the inflection points and concave up outside them. The origin is a stationary inflection point, to the left of the minimum for a positive parameter and to its right for a negative parameter. For $a=0$ the function reduces to $x^4$: the origin is its only minimum and zero. The second derivative keeps its sign, so there is no inflection point.",
+        "evidenceCriteria": [
+          "Place the zeros, extrema and inflection points, with their heights, in the curve for both signs.",
+          "Use sign changes to check the horizontal tangent and the case where the points merge."
+        ]
+      }
+    },
+    {
+      "goalId": "1bdac3d8-6b6f-5e27-9c9e-9addf198aa99",
+      "de": {
+        "title": "Eine Höhe auf einer Halbgeraden",
+        "prompt": "Für reelles $a$ wird $f_a(x)=(x-a)^2+13$ nur auf der Halbgeraden $x\\ge0$ betrachtet. Bestimme alle Parameter, für die die Höhe $38$ an genau einer Stelle erreicht wird. Begründe beide Grenzen deines Bereichs.",
+        "hint": "Die beiden rechnerischen Stellen sind verschieden. Welche davon gehören zur Halbgeraden?",
+        "solution": "Die Gleichung verlangt $(x-a)^2=25$. Ihre Stellen $a-5$ und $a+5$ sind verschieden. Genau die rechte muss auf der Halbgeraden liegen, also $a+5\\ge0$ und $a-5<0$. Das ergibt $-5\\le a<5$. Am linken Rand wird nur die Stelle null zugelassen, am rechten liegen bereits beide Stellen auf der Halbgeraden. Darunter liegt keine, darüber liegen beide auf der Halbgeraden.",
+        "evidenceCriteria": [
+          "Leite aus beiden Stellen den ganzen Bereich her und unterscheide die zwei Randfälle."
+        ]
+      },
+      "en": {
+        "title": "A level on a half-line",
+        "prompt": "For real $a$ consider $f_a(x)=(x-a)^2+13$ only on the half-line $x\\ge0$. Find all parameters for which height $38$ is reached at exactly one position. Justify both boundaries of your range.",
+        "hint": "The two algebraic solutions are distinct. Which of them belong to the half-line?",
+        "solution": "The equation gives $(x-a)^2=25$. The positions $a-5$ and $a+5$ are distinct. Only the right one may be on the half-line, so $a+5\\ge0$ and $a-5<0$. This yields $-5\\le a<5$. At the lower boundary only the position zero qualifies. At the upper boundary both positions are already on the half-line. Below the range neither qualifies, and above it both do.",
+        "evidenceCriteria": [
+          "Use both positions to derive the full range and distinguish the two boundary cases."
+        ]
+      }
+    }
+  ]
+}

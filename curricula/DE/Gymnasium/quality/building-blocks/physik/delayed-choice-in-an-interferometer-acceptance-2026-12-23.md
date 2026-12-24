@@ -1,0 +1,13 @@
+Verdict: confirmed
+Edition: sha256:60cd4e4ea325e657a5f0e47941b8a56bc3bfd0d0128f89cf1edfb6b0ef46d14e
+Remaining must fix: none.
+Omission scripts:
+- switch-record: 9 of 12, pass mark 10, fails.
+- single-input: 9 of 12, pass mark 10, fails.
+- earlier-record: 9 of 12, pass mark 10, fails.
+- pooled-counts: 9 of 12, pass mark 10, fails.
+Fair pass: Equivalent reasoning and the measured grey fraction count, and small slips with sound cores cost at most the 0.5-point details.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:6caa5c63470f85fdd8996392135a3ee5d84fc281935acc4c6e6af795254e5c62 with this one. Rubric B in DE and EN now also accepts the one-input argument (a single path alone gives each output half the hits); this is taught in the lesson and refutes a fixed trajectory against the recorded (432,0) then (0,432), with 432/2 = 216 for the detail. Answers calling the switch compatible with fixed paths still miss the core, so omitting B still gives at most 9 of 12 against pass mark 10; the double-slit rewording in the prior knowledge is harmless.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:9eb5e4f1d1e57ed9637782a8b21182aee40d60b03e2252d31a7dc5983af2a37f with this one. Rubric B in DE and EN now says the single-path 50/50 prediction holds always and contradicts the observed switch, so a bare statement of halves no longer reads as enough. This is correct against the recorded (432,0) then (0,432), the detail (about 216 on the unchanged path) and the ceiling of 9 of 12 without B are unchanged, and the level record's remark about the alternative repeating the lesson still applies.

@@ -1,4 +1,5 @@
 Verdict: confirmed (at or above)
+Edition: sha256:edde4b884c847aa87d8dc50c7b52635be03882901470c7ef5e799cef6920a617
 
 Real tasks compared (IQB pool, grundlegend, part B):
 - 2019 WTR, B_Analysis_WTR_1, 1d: mean rate of change from a model over an interval.
@@ -22,3 +23,5 @@ Must fix:
 
 Should improve:
 - Compute one interval rate from a short function term, not only from listed values.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:faa7a55f10c8d41622950c12ca7c4f81d4900e2196fe94ca01e48d06e74b8989 with this one. Changed: one goal picture description and the English big question, which was German and is now a faithful translation of the tank question (40 litres, ten minutes). The car example in the description is consistent with goal 1: (180-50) km / (3-1) h = 65 km/h; the former wishes (tank question not taken up, German image texts in the English packet) remain true.

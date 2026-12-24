@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
 import {
-  mathDurationViewSha256, replayEarlierMathCourse, replayMathCoursePrerequisites, replayMathDurationStagePlacements,
+  mathDurationViewSha256, recordMathGoalEditions, replayEarlierMathCourse, replayMathCoursePrerequisites,
+  replayMathDurationStagePlacements,
   type MathCoursePrerequisiteDelta, type MathDurationStagePlacementPolicy,
 } from './mathDurationStagePlacementPolicy'
 
@@ -384,6 +385,37 @@ for (const invalid of invalidPathB) {
   negatives++
 }
 assert.throws(() => replayMathCoursePrerequisites(live, finalDelta), /Unreviewed/); negatives++
+
+// A reviewed edit of a goal keeps what the goal had before. Its first former value stays through later edits.
+const picture = { type: 'goal-visualization', url: '/old.png', altText: 'Alt', provider: 'P' }
+const withPicture = (goal: (typeof current.goals)[number], data = picture) => ({ ...goal, resourceLinks: [data] })
+const unedited = { goals: current.goals.map(goal => goal.id === chain.id ? withPicture(goal) : goal) }
+const edit = (text: string, requires: string[], url: string) => ({ goals: unedited.goals.map(goal => goal.id === chain.id
+  ? { ...withPicture(goal, { ...picture, url }), description: text, requires } : goal.id === moments.id ? { ...goal, title: text } : goal) })
+const [firstEdit, secondEdit] = [edit('Neu', [], '/new.png'), edit('Neuer', [variable], '/newer.png')]
+const describe = (catalog: typeof unedited) => ({ goals: catalog.goals.map(goal => goal.id === chain.id
+  ? { description: 'Alt', ...goal } : goal.id === moments.id ? { title: 'Alt', ...goal } : goal) })
+const start = describe(unedited)
+const firstLayer = recordMathGoalEditions(firstEdit, start, undefined)!
+const secondLayer = recordMathGoalEditions(secondEdit, firstEdit, firstLayer)!
+assert.deepEqual(firstLayer.goals[chain.id].previous, { description: 'Alt', requires: chain.requires, picture: { url: '/old.png' } })
+assert.deepEqual(secondLayer.goals[chain.id].previous, firstLayer.goals[chain.id].previous)
+assert.deepEqual(secondLayer.goals[moments.id].previous, { title: 'Alt' })
+assert.equal(recordMathGoalEditions(start, secondEdit, secondLayer), undefined)
+const editedGoals = altered(chain.id, { requires: [...chain.requires, variable] })
+const editedChain = editedGoals.find(goal => goal.id === chain.id)
+const replayEdition = (previous: object, before = mathDurationViewSha256(current)) => replayMathCoursePrerequisites({ goals: editedGoals }, {
+  ...finalDelta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256({ goals: editedGoals }),
+  goalEditions: {
+    goals: { [chain.id]: { currentSha256: mathDurationViewSha256(editedChain), previous } }, previousCatalogSha256WithoutLearningUnits: before,
+  },
+})
+assert.deepEqual(replayEdition({ requires: chain.requires }), earlier)
+for (const previous of [{}, { requires: [...chain.requires, variable] }, { contains: [] }, { examData: {} }, { picture: {} }, { picture: { role: 'primary' } }]) {
+  assert.throws(() => replayEdition(previous), /Invalid Mathematics goal edition/); negatives++
+}
+assert.throws(() => replayEdition({ requires: [] }), /goal editions do not restore/); negatives++
+assert.throws(() => replayEdition({ requires: chain.requires }, 'wrong'), /goal editions do not restore/); negatives++
 
 // Pinning a changed result cannot bypass the caller's existing strict compiler.
 // This helper only transports authored tree operations; it does not approve goals.

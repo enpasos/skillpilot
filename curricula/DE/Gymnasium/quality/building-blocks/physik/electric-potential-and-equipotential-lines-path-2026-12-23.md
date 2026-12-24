@@ -9,3 +9,5 @@ Closing task:
 - D: field components from potential drop and mean field between circles; transfer: recover the vector from a table (about 112 V/m) and refute the note with 40 V/m.
 Must fix: none.
 Should improve: none.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Same edition of the block; the prior-knowledge voltage goal now writes |U|=E d in TeX with commas instead of dashes. The meaning of voltage as potential difference, which the potential and equipotential path builds on, is unchanged.

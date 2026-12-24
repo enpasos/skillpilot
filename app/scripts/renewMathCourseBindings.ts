@@ -4,8 +4,10 @@
  * seven edits by hand: the semantic-kind ledger, the calendar pins, the review bindings of the course's task series and
  * the current offer receipt of the Physics arrow check, which lists every catalog. It changes no decision and no text.
  *
- *   npx tsx scripts/renewMathCourseBindings.ts --goal <goalId> [--goal <goalId> ...] [--write]
+ *   npx tsx scripts/renewMathCourseBindings.ts --goal <goalId> [--goal <goalId> ...] [--before <file>] [--write]
  *
+ * After an edit of a goal's text, prerequisites, tags or picture, --before names the catalog as it stood before the edits
+ * (git show <commit>:<catalog> > <file>). The calendar pins then keep what each goal had, once and for good.
  * Name every goal whose catalog entry changed. Only these entries of the ledger are renewed; many older entries are bound
  * to the text of their review on purpose, and the ledger's own checks report a changed goal that was not named. The
  * package digest needs the compiled release model and follows with
@@ -20,7 +22,7 @@ import { projectOutLearningUnits } from './learningUnitLayerProjection'
 import { authoredBlockBindings } from './lib/authoredAssessmentReview'
 import { mathCourseTasks } from './lib/mathCourseTasks'
 import { winningsAndSuccessCounts } from './lib/mathCourseTaskSeries'
-import { renewMathCoursePins, type MathCoursePrerequisiteDelta } from './mathDurationStagePlacementPolicy'
+import { recordMathGoalEditions, renewMathCoursePins, type MathCoursePrerequisiteDelta } from './mathDurationStagePlacementPolicy'
 
 const root = resolve(import.meta.dirname, '../..')
 const quality = 'curricula/DE/Gymnasium/quality/'
@@ -28,11 +30,13 @@ const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf
 const args = process.argv.slice(2)
 const named: string[] = []
 let write = false
+let before: SkillLandscape | undefined
 while (args.length) {
   const arg = args.shift()
   if (arg === '--write') write = true
   else if (arg === '--goal' && args[0]) named.push(args.shift()!)
-  else throw new Error('Usage: renewMathCourseBindings.ts --goal <goalId> [--goal <goalId> ...] [--write]')
+  else if (arg === '--before' && args[0]) before = read(args.shift()!)
+  else throw new Error('Usage: renewMathCourseBindings.ts --goal <goalId> [--goal <goalId> ...] [--before <file>] [--write]')
 }
 
 const catalog: SkillLandscape = read('curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
@@ -79,7 +83,14 @@ for (const { goalId } of mathCourseTasks) {
   if (!parent) throw new Error(`The catalog holds no closing task ${goalId}`)
   courseTasks.push({ goalId, parentId: parent.id, currentSha256: '' })
 }
-const pins = renewMathCoursePins(projectOutLearningUnits(catalog), delta)
+const live = projectOutLearningUnits(catalog)
+if (before) {
+  const goalEditions = recordMathGoalEditions({ goals: live.goals.filter(goal => !courseTasks.some(row => row.goalId === goal.id)) },
+    projectOutLearningUnits(before), delta.goalEditions)
+  if (goalEditions) delta.goalEditions = goalEditions
+  else delete delta.goalEditions
+}
+const pins = renewMathCoursePins(live, delta)
 const { blocks } = read('scripts/config/canonical-course-mathematik.json')
 const series = authoredBlockBindings(root, catalog, blocks, winningsAndSuccessCounts)
 const receiptPath = read('scripts/config/physics-arrow-current-receipts.json').k4CurrentOffer as string

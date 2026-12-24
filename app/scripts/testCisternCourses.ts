@@ -296,9 +296,9 @@ function checkStockCredit(root: string, read: (path: string) => string, math: Sk
       for (const language of ['de', 'en'] as const) {
         const practice = findUnitPracticeExercise(goals.get(model), [], () => undefined, language, shared)
         assert.deepEqual(practice, exercise[language])
-        assert(practice?.evidenceCriteria?.length && practice.prompt.includes('10 cm²'))
-        assert(!practice.prompt.includes('8 cm²'))
-        assert(practice.solution.includes('48 cm³') && practice.solution.includes('8 cm²'))
+        assert(practice?.evidenceCriteria?.length && practice.prompt.includes(language === 'de' ? 'Ein Zylinder soll' : 'a cylinder should'))
+        assert(!practice.prompt.includes('34'))
+        assert(practice.solution.includes('$680\\pi/20=34\\pi$') && practice.solution.includes('$107\\,\\mathrm{cm}^2$'))
         assert.equal(findUnitPracticeExercise(goals.get(beaker), [], () => undefined, language, shared), undefined)
         assert.equal(findUnitPracticeExercise({ ...goals.get(model)!, landscapeId: 'other' },
           [], () => undefined, language, shared), undefined)

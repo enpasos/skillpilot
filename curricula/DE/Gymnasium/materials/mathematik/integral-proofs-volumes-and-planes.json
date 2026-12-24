@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "ced4f794-9b42-4be4-bde5-7d44f134a140",
+      "de": {
+        "title": "Eine Naht im Verlauf",
+        "prompt": "In einem Gewächshaus zeigt ein Zähler die seit Beginn zugeflossene Wassermenge an. Bis Minute $14$ gilt $I_0(t)=3t$, danach $I_0(t)=42+3(t-14)+(t-14)^2$, jeweils in Litern. Jemand vermutet wegen des Formelwechsels einen Sprung der Zuflussrate. Entscheide das anhand der mittleren Raten links und rechts am Wechsel.",
+        "hint": "Was liest du genau am Übergang ab? Vergleiche damit die Ablesung einen kleinen Schritt davor oder danach.",
+        "solution": "Am Übergang steht $42$. Für $h<0$ ist der Quotient $(3(14+h)-42)/h=3$, für $h>0$ ist er $(3h+h^2)/h=3+h$. Von beiden Seiten nähert er sich $3$ Litern je Minute. Auch die Raten in der Nähe, links $3$ und rechts $3+2(t-14)$, schließen dort stetig an. Es gibt keinen Sprung.",
+        "evidenceCriteria": [
+          "Bestimme die beiden mittleren Raten am Übergang mit ihren Vorzeichen.",
+          "Entscheide anhand der beiden Grenzwerte, ob die Vermutung zutrifft."
+        ]
+      },
+      "en": {
+        "title": "A join in the record",
+        "prompt": "In a greenhouse a meter shows the water delivered since the start. Up to minute $14$ it reads $I_0(t)=3t$ and afterwards $I_0(t)=42+3(t-14)+(t-14)^2$, in litres. Someone suspects that the rate jumps because the formula changes. Decide by examining the average rates on either side of the change.",
+        "hint": "What does the meter read at the join? Compare this with the reading a short step before or after it.",
+        "solution": "The reading at the join is $42$. For $h<0$ the quotient is $(3(14+h)-42)/h=3$, and for $h>0$ it is $(3h+h^2)/h=3+h$. Both sides approach $3$ litres per minute. The nearby rates, $3$ on the left and $3+2(t-14)$ on the right, also join continuously there. There is no jump.",
+        "evidenceCriteria": [
+          "Find the two average rates at the join with the correct signs.",
+          "Use both limits to decide whether the suspected jump occurs."
+        ]
+      }
+    },
+    {
+      "goalId": "3bf1ce9e-f4d3-502e-9d6e-94f7b7f697d4",
+      "de": {
+        "title": "Zwei Hälften eines Pflanzstreifens",
+        "prompt": "Ein Pflanzstreifen hat an der Stelle $x$ die Breite $14/x$, alle Längen in Metern. Er reicht von $x=6$ bis $x=24$. Wo teilst du ihn quer, damit die beiden Flächen gleich groß sind? Begründe, auf welcher Seite der Längenmitte der Schnitt liegt.",
+        "hint": "Wie hängen die beiden Teilflächen von den Verhältnissen ihrer Grenzen ab?",
+        "solution": "Am Schnitt $u$ gilt $14\\ln(u/6)=14\\ln(24/u)$. Der Logarithmus nimmt verschiedene Werte an verschiedenen positiven Stellen an, also $u/6=24/u$. Es folgt $u^2=144$, damit $u=12$. Der Schnitt liegt links von der Längenmitte $15$: Wo der Streifen breiter ist, genügt eine kürzere Strecke für dieselbe Fläche.",
+        "evidenceCriteria": [
+          "Bestimme die Schnittstelle aus den beiden Flächen.",
+          "Erkläre die Lage des Schnitts mit der veränderlichen Breite."
+        ]
+      },
+      "en": {
+        "title": "Two halves of a planting strip",
+        "prompt": "A planting strip has width $14/x$ at position $x$, with lengths in metres. It runs from $x=6$ to $x=24$. Where should a crosswise cut divide it into equal areas? Explain on which side of the halfway point along its length the cut lies.",
+        "hint": "How do the two areas depend on the ratios of their limits?",
+        "solution": "At the cut $u$ the area condition is $14\\ln(u/6)=14\\ln(24/u)$. Distinct positive inputs have distinct logarithms, so $u/6=24/u$. Thus $u^2=144$ and $u=12$. The cut is to the left of the length midpoint $15$ because the wider part needs less length for the same area.",
+        "evidenceCriteria": [
+          "Determine the cut position from the two areas.",
+          "Explain the cut position using the varying width."
+        ]
+      }
+    },
+    {
+      "goalId": "0f180645-37ce-5b6b-8a36-ad7b31168b1a",
+      "de": {
+        "title": "Was erfassen zwei kurze Zylinder?",
+        "prompt": "Ein Glasstück hat auf $0\\le x\\le8$ kreisrunde Querschnitte mit Radius $r(x)=2+x/4$ in Millimetern, auch $x$ zählt Millimeter. Teile es bei $x=4$. Schließe sein Volumen mit je zwei Zylindern nach unten und oben ein. Erkläre, weshalb feinere Unterteilungen den genauen Wert liefern.",
+        "hint": "Welche Kreisfläche passt durch den ganzen jeweiligen Abschnitt?",
+        "solution": "Die Radien an den drei Stellen sind $2,3,4$ Millimeter. Weil der Radius steigt, liefern die linken Enden $4\\pi(2^2+3^2)=52\\pi\\,\\mathrm{mm}^3$, die rechten $4\\pi(3^2+4^2)=100\\pi\\,\\mathrm{mm}^3$. Die Zylinder passen hinein oder umfassen das Stück. Bei immer kleineren Scheibenbreiten unterscheiden sich die Randflächen überall immer weniger. Ihre größte Differenz mal Gesamtlänge begrenzt den Abstand der Summen. Der gemeinsame Grenzwert ist das Volumen.",
+        "evidenceCriteria": [
+          "Ordne die beiden Volumensummen den passenden Schranken zu.",
+          "Erkläre das Zusammenrücken der Schranken über die Querschnittsflächen."
+        ]
+      },
+      "en": {
+        "title": "What do two short cylinders capture?",
+        "prompt": "A glass piece on $0\\le x\\le8$ has circular sections of radius $r(x)=2+x/4$ in millimetres, with $x$ also in millimetres. Split it at $x=4$. Bound its volume from below and above using two cylinders each time. Explain why finer partitions recover the exact volume.",
+        "hint": "Which disc fits all the way through each section?",
+        "solution": "The three radii in millimetres are $2,3,4$. Since the radius increases, the left ends give $4\\pi(2^2+3^2)=52\\pi\\,\\mathrm{mm}^3$ and the right ends $4\\pi(3^2+4^2)=100\\pi\\,\\mathrm{mm}^3$. The cylinders fit inside or enclose the piece. As the maximum slice width shrinks, the differences in end areas become small everywhere. The greatest difference times the total length bounds the gap between the sums. Their common limit is the volume.",
+        "evidenceCriteria": [
+          "Assign each cylinder sum to the appropriate bound.",
+          "Explain why the bounds converge using the cross-sectional areas."
+        ]
+      }
+    },
+    {
+      "goalId": "19481f5d-94de-4a74-b765-cbebd1525994",
+      "de": {
+        "title": "Welcher Teil ist Glas?",
+        "prompt": "Die Fläche zwischen $r_a(x)=\\sqrt{45-x}$ und $r_i(x)=\\sqrt{x+9}$ auf $3\\le x\\le9$ rotiert um die waagerechte $x$-Achse. Alle Längen stehen in Millimetern. Ermittle das Volumen der Glashülse. Eine Rechnung benutzt das Quadrat der Differenz beider Radien. Prüfe sie an einem Querschnitt.",
+        "hint": "Welcher Teil der äußeren Kreisscheibe fehlt?",
+        "solution": "Außenfläche minus Lochfläche gibt $\\pi((45-x)-(x+9))=\\pi(36-2x)$. Das Volumen ist $\\pi\\left[36x-x^2\\right]_3^9=144\\pi\\,\\mathrm{mm}^3$. Zum Beispiel bei $x=9$ beträgt die Glasfläche $18\\pi$, der Vorschlag liefert $\\pi(6-\\sqrt{18})^2$. Das ist kleiner: Ein Kreis mit der Wanddicke als Radius ersetzt keinen Ring.",
+        "evidenceCriteria": [
+          "Berechne das Volumen aus den beiden Randfunktionen.",
+          "Prüfe den Vorschlag an einem konkreten Schnitt."
+        ]
+      },
+      "en": {
+        "title": "Which part is glass?",
+        "prompt": "The region between $r_a(x)=\\sqrt{45-x}$ and $r_i(x)=\\sqrt{x+9}$ on $3\\le x\\le9$ rotates around the horizontal $x$ axis. All lengths are in millimetres. Find the volume of the glass sleeve. One calculation uses the square of the difference of the radii. Test it at one cross section.",
+        "hint": "Which part of the outer disc is missing?",
+        "solution": "Subtracting the hole from the outer disc gives $\\pi((45-x)-(x+9))=\\pi(36-2x)$. The volume is $\\pi\\left[36x-x^2\\right]_3^9=144\\pi\\,\\mathrm{mm}^3$. For example, at $x=9$ the area of glass is $18\\pi$, while the proposal gives $\\pi(6-\\sqrt{18})^2$. This is smaller because a disc whose radius equals the wall thickness does not replace the washer.",
+        "evidenceCriteria": [
+          "Calculate the volume from the two boundary curves.",
+          "Test the proposal at a specific cross section."
+        ]
+      }
+    },
+    {
+      "goalId": "e9181209-1506-59df-9053-17f36b91bb06",
+      "de": {
+        "title": "Ein Fach unter einem schrägen Deckel",
+        "prompt": "Ein Verpackungsfach hat senkrecht zur Längsachse rechtwinklige Dreiecke als Querschnitte. Entlang der Länge $L$ bleibt die waagerechte Kathete $b$ konstant. Die senkrechte Kathete wächst geradlinig von $d$ auf $3d$. Alle Maße sind positiv. Leite eine Formel für das Volumen her. Erkläre, ob die Schnittfläche am Ende neunmal so groß ist wie am Anfang.",
+        "hint": "Welche der beiden Längen im Flächeninhalt des Dreiecks verändert sich?",
+        "solution": "Im Abstand $x$ vom Anfang ist die senkrechte Kathete $d+2dx/L$. Die halbe Rechteckfläche ergibt $A(x)=bd(1+2x/L)/2$. Damit ist $V=\\int_0^L A(x)\\,\\mathrm dx=bdL$. Am Ende ist die Fläche dreimal so groß. Nur eine Kathete hat sich verdreifacht. Der quadratische Faktor gälte bei ähnlicher Vergrößerung in beiden Richtungen.",
+        "evidenceCriteria": [
+          "Leite die Formel aus den Dreiecksquerschnitten her.",
+          "Begründe den Flächenfaktor mit den Veränderungen beider Katheten."
+        ]
+      },
+      "en": {
+        "title": "A compartment under a sloping lid",
+        "prompt": "The cross sections of a packing compartment perpendicular to its length are right triangles. Along the length $L$ the horizontal leg $b$ stays constant. The vertical leg grows linearly from $d$ to $3d$. All dimensions are positive. Derive a volume formula. Explain whether the end section has nine times the area of the first.",
+        "hint": "Which of the two lengths in the triangle area changes?",
+        "solution": "At distance $x$ from the start the vertical leg is $d+2dx/L$. Half the enclosing rectangle gives $A(x)=bd(1+2x/L)/2$. Thus $V=\\int_0^L A(x)\\,\\mathrm dx=bdL$. The final area is three times the initial area. Only one leg trebles. A squared scale factor would require a similar enlargement in both directions.",
+        "evidenceCriteria": [
+          "Derive the formula from the triangular sections.",
+          "Justify the area factor using what happens to each leg."
+        ]
+      }
+    },
+    {
+      "goalId": "5b54f272-f588-5009-8b42-eb15f846d3e2",
+      "de": {
+        "title": "Zwei Losbücher vergleichen",
+        "prompt": "In zwei Serien werden Lose unabhängig mit Zurücklegen gezogen. In der ersten Serie gilt $n=135$ und $p=2/5$, in der zweiten $n=216$ und $p=1/4$. Vergleiche die erwarteten Trefferzahlen und entscheide mit Rechnung, welche Serie relativ stärker streut. Weshalb reicht die Anzahl der Ziehungen zum Vergleich nicht?",
+        "hint": "Wie viel vom Erwartungswert macht jeweils eine Standardabweichung aus?",
+        "solution": "Beide Erwartungswerte betragen $54$. Die relativen Streuungen sind $\\sqrt{(3/5)/54}=1/\\sqrt{90}$ und $\\sqrt{(3/4)/54}=1/\\sqrt{72}$. Die zweite Serie streut relativ stärker, obwohl sie mehr Ziehungen hat. Die Trefferchance ist kleiner. Das Gesetz für wachsendes $n$ setzt ein festes $p$ voraus.",
+        "evidenceCriteria": [
+          "Vergleiche die beiden Erwartungswerte und berechne die relativen Streuungen.",
+          "Begründe die Rangfolge unter Berücksichtigung der Trefferchancen."
+        ]
+      },
+      "en": {
+        "title": "Comparing two sets of draws",
+        "prompt": "Tickets are drawn independently with replacement in two series. The first has $n=135$ and $p=2/5$, the second $n=216$ and $p=1/4$. Compare the expected hit counts and determine by calculation which series has greater relative spread. Why is the number of draws alone insufficient?",
+        "hint": "What fraction of each mean is one standard deviation?",
+        "solution": "Both means equal $54$. The relative spreads are $\\sqrt{(3/5)/54}=1/\\sqrt{90}$ and $\\sqrt{(3/4)/54}=1/\\sqrt{72}$. The second series has greater relative spread despite the extra draws. It has a smaller hit probability. The sample-size rule for increasing $n$ assumes fixed $p$.",
+        "evidenceCriteria": [
+          "Compare the means and calculate the relative spreads.",
+          "Justify the ranking with reference to the hit probabilities."
+        ]
+      }
+    },
+    {
+      "goalId": "0f4f9957-8afe-4aab-9dd8-c26c9aee2afd",
+      "de": {
+        "title": "Ein Dach mit verstellbarer Neigung",
+        "prompt": "Eine Dachfläche liegt in $E:z=2x-y+8$. Eine zweite liegt in $F_k:z=kx-y+3k$. Bestimme alle Werte von $k$, für die es keine gemeinsame Gerade gibt, und deute die Lage. Welche Gerade ist für $k=5$ beiden Ebenen gemeinsam?",
+        "hint": "Welche Gleichung bleibt, wenn du die beiden Höhen gleichsetzt?",
+        "solution": "Gleiche Höhen verlangen $(2-k)x=3k-8$. Nur bei $k=2$ verschwindet der Koeffizient und es bleibt $0=-2$. Die Ebenen sind dann echt parallel. Sonst ist $x$ bestimmt und $y$ frei. Für $k=5$ gilt $x=-7/3$. Die gemeinsame Gerade besteht aus allen $P(-7/3\\mid t\\mid10/3-t)$ mit $t\\in\\mathbb R$.",
+        "evidenceCriteria": [
+          "Bestimme den Ausnahmeparameter aus dem Gleichungssystem und deute die Lösungsmenge.",
+          "Beschreibe die ganze gemeinsame Gerade für den angegebenen Parameter."
+        ]
+      },
+      "en": {
+        "title": "A roof with adjustable slope",
+        "prompt": "One roof surface lies in $E:z=2x-y+8$ and the other in $F_k:z=kx-y+3k$. Find all values of $k$ for which there is no common line and interpret the relationship. What line do the planes share for $k=5$?",
+        "hint": "What equation remains when you equate the heights?",
+        "solution": "Equal heights require $(2-k)x=3k-8$. Only for $k=2$ does the coefficient vanish, leaving $0=-2$. The planes are then parallel and distinct. Otherwise $x$ is fixed and $y$ is free. For $k=5$ we get $x=-7/3$. The common line consists of all $P(-7/3, t,10/3-t)$ with $t\\in\\mathbb R$.",
+        "evidenceCriteria": [
+          "Find the exceptional parameter from the system and interpret its solution set.",
+          "Describe the entire common line for the specified parameter."
+        ]
+      }
+    }
+  ]
+}

@@ -119,7 +119,8 @@ for (const deck of inventory.decks) for (const reference of deck.references) {
 assert.equal(inventory.decks.length, inventory.summary.memoryGoals)
 assert.equal(deckReferences, inventory.summary.deckReferences)
 // Keep the 15 earlier decks and 26 references. Two bilingual circuit decks and the
-// English edition of Fields Q1 add five references. Both languages use the same cards.
+// English edition of Fields Q1 add five references, the English editions of Waves Q2,
+// Quantum Q3 and Structure Q4 three more. Both languages use the same cards.
 const circuitDecks = [
   ['69f0038a-6e2b-55b5-8ff0-d2ea8852e793', 'fields_q1', Array.from({ length: 14 }, (_, i) =>
     'physics_q1_c' + String(i + 1).padStart(2, '0'))],
@@ -127,7 +128,7 @@ const circuitDecks = [
   ['3701f1c3-aa3d-59e9-8cfc-cac6df053f0c', 'discharge_record', ['physics_discharge_record_tail', 'physics_discharge_record_capacitance']],
 ] as const
 assert.equal(inventory.summary.memoryGoals, 15 + 2)
-assert.equal(inventory.summary.deckReferences, 26 + 5)
+assert.equal(inventory.summary.deckReferences, 26 + 5 + 3)
 for (const [goalId, name, cardIds] of circuitDecks) {
   const decks = inventory.decks.filter((deck: { goalId: string }) => deck.goalId === goalId)
   assert.equal(decks.length, 1, name)

@@ -24,6 +24,7 @@ import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } fr
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { loadCanonicalCatalog } from './deriveKnowledgeContext'
 import { concreteExamReadinessIssues } from './lib/concreteExamReadiness'
+import { acceptedExerciseSha256 } from './lib/correctedExercise'
 import { KnowledgeContextIndex } from './lib/knowledgeContext'
 import type { UnitGraph } from './lib/learningUnitContracts'
 import { checkViewLearningUnits, inProfileMergeOrder, projectSourceViewUnits, repositoryUnitMaterials } from './lib/viewLearningUnits'
@@ -948,7 +949,10 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       assert(exercise.prompt.trim() && exercise.solution.trim() && exercise.hint.trim() && (exercise.evidenceCriteria?.length ?? 0) >= 2)
       // Chat delivers the prompt and criteria only. A check value in the solution would be inaccessible.
       if (ext.name === 'prediction') {
-        assert.match(exercise.prompt, lang === 'de' ? /3,2 s mit einer Unsicherheit von 0,1 s/u : /3\.2 s with an uncertainty of 0\.1 s/u)
+        assert.match(exercise.prompt, lang === 'de' ? /eine Zeit von \$3\{,\}2\\,\\mathrm\{s\}\$ seit dem Start/u
+          : /an elapsed time of \$3\.2\\,\\mathrm\{s\}\$ from the start/u)
+        assert.match(exercise.prompt, lang === 'de' ? /ungünstigsten Fall etwa \$0\{,\}2\\,\\mathrm\{s\}\$/u
+          : /worst-case uncertainty is about \$0\.2\\,\\mathrm\{s\}\$/u)
       } else {
         assert.match(exercise.prompt, lang === 'de' ? /1,75 cm\/s.*jede Geschwindigkeit/u : /1\.75 cm\/s.*every velocity/u)
         assert.match(exercise.evidenceCriteria!.join(' '), lang === 'de' ? /Zwischenwerte/u : /intermediate value/u)
@@ -1472,7 +1476,8 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert.equal(sha(JSON.stringify(ext.exam)), row.releasedGoalSha256)
         assert.equal(row.sourceArtifact.path, ext.exam.examData!.sourceArtifactPath)
         assert.equal(row.exercise.path, gym + '/materials/physics/motion-' + ext.name + '.json')
-        for (const file of [row.sourceArtifact, row.exercise]) assert.equal(sha(bindUpper(file.path)), file.sha256, file.path)
+        assert.equal(sha(bindUpper(row.sourceArtifact.path)), row.sourceArtifact.sha256, row.sourceArtifact.path)
+        assert.equal(sha(bindUpper(row.exercise.path)), acceptedExerciseSha256(row.exercise, bindUpper), row.exercise.path)
         goalExercises.push(row.exercise.path)
         for (const lang of ['de', 'en']) bindUpper(gym + '/memory-decks/de_gymnasium_physics_flashcards_motion_' + ext.name + '.' + lang + '.json')
       }

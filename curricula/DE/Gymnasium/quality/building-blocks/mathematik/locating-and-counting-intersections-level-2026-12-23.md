@@ -1,7 +1,9 @@
 Verdict: confirmed (at or above)
-Edition: sha256:3fc22c508d097d0d251e381c597de11a02bf4c16bc97526d5d5a8925aa6334bd
+Edition: sha256:3ee98bf521875fb910e3c9687fe7dd9bf9cfe6aa715c2e1ad6b878a1eb9fcf20
 Real tasks compared: basic level, with calculator/MMS: 2021 B Analysis WTR 1b (line parallel to g, one common point) and 1e (parameter for exactly two common points); 2025 B Analysis WTR_1 1c (exactly one further common point from a given factorised difference); 2024 B Analysis WTR_2 2b (read the single meeting time from a figure).
 Comparison: The closing task asks for more independence and more linked steps: counting with a touching point (A), judging a claim (A), existence and uniqueness argued in context (B), enclosure with error bound (C), a reverse question (D). The real parts give the graph or factorisation and ask for one step.
 What real tasks demand beyond this: counting common points from a term by factoring and reading a double zero (2025 1c): taught in the earlier block "Nullstellen und Vielfachheiten durch Zerlegen finden" (3d865c99). Choosing a parameter for a required number of common points (2021 1e): the later block "Nullstellen und Extremstellen mit einem Parameter" (eeaa07a6). Demands more than basic level: C and D (bisection with guaranteed error, start width backwards); no comparable basic part seen.
 Must fix: none.
 Should improve: the closing task still gives the course in prose only; one part with a drawn graph would match 2021 1b. The corrected lesson now counts a tangent and a further crossing from a term, and the exercise asks for a sketch and a line.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:3fc22c508d097d0d251e381c597de11a02bf4c16bc97526d5d5a8925aa6334bd with this one. Lesson 1 now justifies the rise and fall of d(x)=x³−3x+2 by the sign of d′=3x²−3 in both languages; d(−3)=−16, d(−1)=4, d(−2)=0, d(1)=0 and the common slope 3 recompute. The only prior-knowledge change is the removed angle-convention paragraph, which this block does not use.
