@@ -135,6 +135,12 @@ public class CoachToolFacade {
             String description,
             @com.fasterxml.jackson.annotation.JsonIgnore String descriptionEn) {
 
+        /**
+         * The longest step text a chat lane accepts. The main field of a task can hold the rule in both languages.
+         * A step above the limit would leave the learner with a task that nobody can grade.
+         */
+        public static final int MAX_DESCRIPTION_LENGTH = 4000;
+
         public ExamScoringStep(String id, double points, String description) {
             this(id, points, description, null);
         }
