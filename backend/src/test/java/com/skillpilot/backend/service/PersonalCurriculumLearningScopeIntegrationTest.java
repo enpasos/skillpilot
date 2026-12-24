@@ -32,7 +32,10 @@ import com.skillpilot.backend.repository.PlannedGoalRepository;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -62,31 +65,41 @@ class PersonalCurriculumLearningScopeIntegrationTest {
     @Test
     void actualChemistrySupportBecomesALearnablePlanningTargetWithoutEnrollingUnneededSupport() throws Exception {
         String target = "1c1420c2-a8e2-520f-8015-6df637a973bd";
+        String equations = "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66";
         String preparation = "e7c363d4-e02d-4895-8750-ba62c2eb63fe";
         String orientation = "a9c22adc-b543-5b0c-a2d8-3189facdff08";
         byte[] sourceBefore = Files.readAllBytes(CHEMISTRY);
-        List<LearningGoal> goals = new ArrayList<>();
+        Map<String, LearningGoal> catalog = new LinkedHashMap<>();
         for (JsonNode node : mapper.readTree(sourceBefore).path("goals")) {
-            if (Set.of(target, preparation, orientation).contains(node.path("id").asText()))
-                goals.add(mapper.treeToValue(node, LearningGoal.class));
+            LearningGoal goal = mapper.treeToValue(node, LearningGoal.class);
+            catalog.put(goal.getId(), goal);
         }
-        assertThat(goals).hasSize(3);
+        Set<String> basis = withPrerequisites(catalog, target);
+        assertThat(basis).contains(equations, preparation, orientation);
+        List<LearningGoal> goals = new ArrayList<>(basis.stream().map(catalog::get).toList());
         goals.add(atom(Q));
+        List<Map<String, Object>> entries = new ArrayList<>(List.of(entry(target)));
+        basis.stream().filter(id -> !id.equals(target)).forEach(id -> entries.add(support(id)));
+        entries.add(support(Q));
         var fixture = fixture(landscape("c436b994-8f44-5134-b9f8-0c9f5d6a5ba0", goals), "LK",
-                entry(target), support(preparation), support(orientation), support(Q));
+                entries.toArray(Map[]::new));
 
-        assertThat(targets(fixture)).containsExactlyInAnyOrder(target, preparation, orientation);
+        assertThat(targets(fixture)).containsExactlyInAnyOrderElementsOf(basis);
         var metadata = projection(fixture);
         assertThat(metadata.seedAtomicGoalIds()).containsExactly(target);
-        assertThat(metadata.requiredByPaths()).containsEntry(preparation, List.of(target, preparation))
-                .containsEntry(orientation, List.of(target, orientation));
+        assertThat(metadata.requiredByPaths())
+                .containsEntry(preparation, List.of(target, equations, preparation))
+                .containsKey(orientation).doesNotContainKey(Q);
         assertThat(fixture.service().getFrontier(LEARNER)).containsExactly(orientation);
         assertThat(fixture.service().getRichFrontier(LEARNER)).extracting(FrontierGoal::id)
                 .containsExactly(orientation);
-        fixture.mastered(orientation);
-        assertThat(fixture.service().getFrontier(LEARNER)).containsExactly(preparation);
+        Set<String> beforePreparation = withPrerequisites(catalog, preparation);
+        beforePreparation.remove(preparation);
+        fixture.mastered(beforePreparation.toArray(String[]::new));
+        assertThat(fixture.service().getFrontier(LEARNER)).contains(preparation)
+                .doesNotContain(equations, target, Q);
         assertThat(fixture.service().getRichFrontier(LEARNER)).extracting(FrontierGoal::id)
-                .containsExactly(preparation);
+                .contains(preparation).doesNotContain(equations, target, Q);
         assertThat(fixture.service().setPlannedGoals(LEARNER, Set.of(preparation)))
                 .containsExactly(preparation);
         assertNoMasteryWrites(fixture);
@@ -423,6 +436,20 @@ class PersonalCurriculumLearningScopeIntegrationTest {
         return fixture.service().getLearnerLandscapeClosure(LEARNER, fixture.primary().getLandscapeId(), "de")
                 .stream().filter(l -> l.getLandscapeId().equals(fixture.primary().getLandscapeId()))
                 .findFirst().orElseThrow().getPersonalCurriculumProjection();
+    }
+
+    /** The goal and everything it needs, directly or through other goals. */
+    private static Set<String> withPrerequisites(Map<String, LearningGoal> catalog, String goalId) {
+        Set<String> found = new LinkedHashSet<>(Set.of(goalId));
+        Deque<String> open = new ArrayDeque<>(found);
+        while (!open.isEmpty()) {
+            for (String required : catalog.get(open.remove()).getRequires()) {
+                if (found.add(required)) {
+                    open.add(required);
+                }
+            }
+        }
+        return found;
     }
 
     private static LearningGoal atom(String id, String... requires) {

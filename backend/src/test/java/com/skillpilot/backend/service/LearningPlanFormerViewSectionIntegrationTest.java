@@ -259,15 +259,15 @@ class LearningPlanFormerViewSectionIntegrationTest {
 
     /**
      * What else an older plan of a Land can hold: two tasks of the Bavarian advanced course that the learner's tree
-     * showed under the whole upper stage, and a lower-stage goal and a card deck of three Länder that stood outside
-     * every section the course has today. The replay of all 119 offerings on 23 December 2026 found these cases.
+     * showed under the whole upper stage, and a goal and a card deck of three Länder that no goal of the course needs
+     * today. The replay of all 119 offerings on 23 and 24 December 2026 found these cases.
      */
     @ParameterizedTest
     @CsvSource({
         "DE-BY, SekII, LK, de-by-gym-sekii-chemistry-lk:structure:chemistry-sekii-lk, b0ebce3a-eeed-5bf6-ae5e-e0cba5628e43, fbd8d2c6-343d-55f4-839d-427ec712b389",
-        "DE-BW, CrossStage, GK+LK, merged:de-bw-gym-chemistry-lk+de-bw-gym-chemistry-gk:structure:chemistry-root, c441d9e8-d9d9-5e55-a189-a37345541321, 1e519951-9850-5a07-ac82-d9f0075e3d05",
-        "DE-HB, CrossStage, GK, '', c441d9e8-d9d9-5e55-a189-a37345541321, 1e519951-9850-5a07-ac82-d9f0075e3d05",
-        "DE-NI, CrossStage, LK, '', fcaf8c9b-bd81-552e-9d91-43649895471e, 1e519951-9850-5a07-ac82-d9f0075e3d05"
+        "DE-BW, CrossStage, GK+LK, merged:de-bw-gym-chemistry-lk+de-bw-gym-chemistry-gk:structure:chemistry-root, 8ceb1749-fce0-584f-a2b8-0a309282329a, 1e519951-9850-5a07-ac82-d9f0075e3d05",
+        "DE-HB, CrossStage, GK, '', 7964cb36-e9b1-5176-9426-a82041a5b72f, 1e519951-9850-5a07-ac82-d9f0075e3d05",
+        "DE-NI, CrossStage, LK, '', 7964cb36-e9b1-5176-9426-a82041a5b72f, 1e519951-9850-5a07-ac82-d9f0075e3d05"
     })
     void aChemistryPlanOfALandKeepsWhatItsFormerTreeHeld(
             String land, String stage, String course, String section, String first, String second) throws Exception {

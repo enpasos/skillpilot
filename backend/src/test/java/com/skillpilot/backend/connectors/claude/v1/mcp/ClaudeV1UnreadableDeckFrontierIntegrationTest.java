@@ -170,6 +170,7 @@ class ClaudeV1UnreadableDeckFrontierIntegrationTest {
             passable.forEach(id -> passed.add(new Mastery(learner, id, 1.0)));
             masteries.saveAllAndFlush(passed);
         }
+        nativeFrontier = nativeAtomicFrontier();
         assertThat(nativeFrontier).as("the prepared backend frontier").hasSizeGreaterThan(1);
         newChat();
         JsonNode unavailable = context();

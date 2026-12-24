@@ -2412,10 +2412,8 @@ public class LearnerControllerIntegrationTest {
      * preparations, learned where a target needs them (23 December 2026).
      */
     private static final Map<String, Set<String>> CHEMISTRY_SEK_I_PREPARATIONS = Map.of(
-            "DE-BB", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "79db6d68-b402-5563-a348-f2784fed8867"),
-            "DE-BE", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "79db6d68-b402-5563-a348-f2784fed8867"),
-            "DE-HB", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "965ca297-5dbf-5e58-b5f0-6559a4433646"),
-            "DE-NI", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "965ca297-5dbf-5e58-b5f0-6559a4433646"),
+            "DE-HB", Set.of("965ca297-5dbf-5e58-b5f0-6559a4433646"),
+            "DE-NI", Set.of("965ca297-5dbf-5e58-b5f0-6559a4433646"),
             "DE-SL", Set.of("79db6d68-b402-5563-a348-f2784fed8867"),
             "DE-SN", Set.of("79db6d68-b402-5563-a348-f2784fed8867"),
             "DE-ST", Set.of("5a709938-e0f5-42b7-94f0-cfded08963a2"),
@@ -2464,6 +2462,20 @@ public class LearnerControllerIntegrationTest {
                 case "DE-BY" -> additions.add("9ec85782-e8b4-5fd2-8352-588064ecd0ed");
                 case "DE-MV", "DE-SL", "DE-SN", "DE-ST" -> additions.add("a44af1fa-5988-5b7d-b206-691c6bbf7dd4");
                 default -> { }
+            }
+            // Telling pure substances from mixtures is a goal of its own now, and seven more curricula name the states
+            // of matter in the particle model (24 December 2026).
+            additions.add("2ab953f1-797d-5565-b3ba-640ea040effd");
+            if (Set.of("DE-HH", "DE-MV", "DE-NW", "DE-SH", "DE-SL", "DE-SN", "DE-ST").contains(jurisdiction)) {
+                additions.add("988888bb-1f88-55f9-9a44-f3f60469a297");
+            }
+            // These curricula name neither the two kinds of formula nor the two kinds of compound, and no target needs
+            // them any more.
+            if (Set.of("DE-BB", "DE-BE", "DE-HB", "DE-NI").contains(jurisdiction)) {
+                removals.add("7964cb36-e9b1-5176-9426-a82041a5b72f");
+            }
+            if (Set.of("DE-BB", "DE-BE").contains(jurisdiction)) {
+                removals.add("79db6d68-b402-5563-a348-f2784fed8867");
             }
         }
         Set<String> preparationsNow = CANONICAL_CHEMISTRY_ID.equals(landscapeId) && "SekI".equals(stage)
@@ -2787,22 +2799,22 @@ public class LearnerControllerIntegrationTest {
                 { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SN", "169", "169" },
                 { "Biologie", CANONICAL_BIOLOGY_ID, "DE-ST", "166", "166" },
                 { "Biologie", CANONICAL_BIOLOGY_ID, "DE-TH", "171", "171" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BB", "93", "93" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BE", "93", "93" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BW", "84", "84" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BY", "105", "105" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HB", "84", "84" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HE", "105", "105" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HH", "61", "61" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-MV", "64", "64" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NI", "85", "85" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NW", "62", "62" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-RP", "62", "62" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SH", "63", "63" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SL", "65", "65" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "65", "65" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "63", "63" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "66", "66" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BB", "94", "94" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BE", "94", "94" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BW", "85", "85" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BY", "106", "106" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HB", "85", "85" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HE", "106", "106" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HH", "63", "63" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-MV", "66", "66" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NI", "86", "86" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NW", "64", "64" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-RP", "63", "63" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SH", "65", "65" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SL", "67", "67" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "67", "67" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "65", "65" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "67", "67" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "172", "172" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "175", "175" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-HB", "131", "131" },
