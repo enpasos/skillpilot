@@ -664,11 +664,12 @@ class LearnerServiceCanonicalProjectionTest {
                 .doesNotContain(CANONICAL_CHEMISTRY_SEK1_PROTECTIVE_MEASURES_ID,
                         CANONICAL_CHEMISTRY_SEK1_RISK_MINIMIZATION_ID, CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID);
 
+        // A disposal route is chosen from the hazard label, so reading the label comes first.
         assertThat(learnerService.getRichFrontier(LEARNER_ID))
                 .extracting(FrontierGoal::id)
-                .contains(CANONICAL_CHEMISTRY_SEK1_HAZARD_LABELS_ID, CANONICAL_CHEMISTRY_SEK1_DISPOSAL_ROUTES_ID,
+                .contains(CANONICAL_CHEMISTRY_SEK1_HAZARD_LABELS_ID,
                         CANONICAL_CHEMISTRY_SEK1_STATES_ID, CANONICAL_CHEMISTRY_SEK1_SOLUTION_PREPARATION_ID)
-                .doesNotContain(CANONICAL_CHEMISTRY_SEK1_PROTECTIVE_MEASURES_ID,
+                .doesNotContain(CANONICAL_CHEMISTRY_SEK1_DISPOSAL_ROUTES_ID, CANONICAL_CHEMISTRY_SEK1_PROTECTIVE_MEASURES_ID,
                         CANONICAL_CHEMISTRY_SEK1_RISK_MINIMIZATION_ID, CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID);
 
         // Boiling points tell a pure substance from a mixture, and only a mixture can be separated.
@@ -681,8 +682,9 @@ class LearnerServiceCanonicalProjectionTest {
                 .contains(CANONICAL_CHEMISTRY_SEK1_PURE_SUBSTANCES_ID)
                 .doesNotContain(CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID);
         mastered.add(new Mastery(learner, CANONICAL_CHEMISTRY_SEK1_PURE_SUBSTANCES_ID, 1.0));
+        mastered.add(new Mastery(learner, CANONICAL_CHEMISTRY_SEK1_HAZARD_LABELS_ID, 1.0));
         assertThat(learnerService.getUncompactedRichFrontier(LEARNER_ID)).extracting(FrontierGoal::id)
-                .contains(CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID);
+                .contains(CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID, CANONICAL_CHEMISTRY_SEK1_DISPOSAL_ROUTES_ID);
     }
 
     @Test
