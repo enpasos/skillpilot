@@ -2458,6 +2458,13 @@ public class LearnerControllerIntegrationTest {
                 case "DE-NW" -> removals.add("5e2eb826-6e60-5273-91d6-c23f6dfa33b1"); // particle size and surface
                 default -> { }
             }
+            // The curricula name the resonance model (BY) and tests for ions (MV, SL, SN, ST) in the lower stage.
+            // Both goals became targets there with the Q1 blocks (24 December 2026).
+            switch (jurisdiction) {
+                case "DE-BY" -> additions.add("9ec85782-e8b4-5fd2-8352-588064ecd0ed");
+                case "DE-MV", "DE-SL", "DE-SN", "DE-ST" -> additions.add("a44af1fa-5988-5b7d-b206-691c6bbf7dd4");
+                default -> { }
+            }
         }
         Set<String> preparationsNow = CANONICAL_CHEMISTRY_ID.equals(landscapeId) && "SekI".equals(stage)
                 ? CHEMISTRY_SEK_I_PREPARATIONS.getOrDefault(jurisdiction, Set.of()) : Set.of();
@@ -2783,18 +2790,18 @@ public class LearnerControllerIntegrationTest {
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BB", "93", "93" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BE", "93", "93" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BW", "84", "84" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BY", "104", "104" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BY", "105", "105" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HB", "84", "84" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HE", "105", "105" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HH", "61", "61" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-MV", "63", "63" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-MV", "64", "64" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NI", "85", "85" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NW", "62", "62" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-RP", "62", "62" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SH", "63", "63" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SL", "64", "64" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "64", "64" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "62", "62" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SL", "65", "65" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "65", "65" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "63", "63" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "66", "66" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "172", "172" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "175", "175" },
