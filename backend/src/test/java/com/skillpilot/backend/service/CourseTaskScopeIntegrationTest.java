@@ -62,6 +62,7 @@ import org.springframework.web.server.ResponseStatusException;
 class CourseTaskScopeIntegrationTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+    private static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     /**
      * "Q2-Klausuraufgaben Physik selbstständig lösen" (GK, LK), a task of "Übungen Q2": requires the Leistungskurs goal
@@ -146,7 +147,8 @@ class CourseTaskScopeIntegrationTest {
     @ParameterizedTest
     @CsvSource({
         PHYSICS + ",GK,2",
-        PHYSICS + ",LK,9"
+        PHYSICS + ",LK,9",
+        CHEMISTRY + ",LK,1"
     })
     void nationalBlocksAdmitOnlyTheirReviewedTeachingTargets(String subject, String course, int count) throws Exception {
         var review = NationalCourseTargets.forCourse(subject, course);
@@ -181,6 +183,9 @@ class CourseTaskScopeIntegrationTest {
                         .doesNotContain("dfeda6e5-3256-557c-a706-bec0d0c89ff4", "092017a7-1ce1-54b7-a14c-1658b72d70a7");
                 assertThat(learnerService.resolveLearningPlanGoalIds(id, subject, List.of(block)))
                         .contains(closingExam, "6a73cacc-e86d-5248-a180-fd3da8454b0f", "3a4b2f86-5c59-5429-8fb4-75d9b2589cb5");
+            } else if (CHEMISTRY.equals(subject)) {
+                // Fixing a film belongs to the basic course in Saxony and to the national advanced course.
+                assertThat(targets(id)).contains("61c1d898-07b3-53a0-b8a0-a7c49006eff9");
             }
         }
         String land = learner(subject, "DE-HE", "SekII", null, course);
@@ -188,7 +193,7 @@ class CourseTaskScopeIntegrationTest {
     }
 
     @ParameterizedTest
-    @CsvSource({MATHEMATICS, PHYSICS})
+    @CsvSource({MATHEMATICS, PHYSICS, CHEMISTRY})
     void eachNationalDeckKeepsCardsThatWaitForTheirLearningBasis(String subject) throws Exception {
         var target = AopTestUtils.getUltimateTargetObject(learnerService);
         for (String stage : List.of("SekI", "SekII", "CrossStage")) {
