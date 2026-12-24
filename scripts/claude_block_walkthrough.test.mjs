@@ -1028,12 +1028,13 @@ test('other plain notations of the same formulas count as shown, and a missing o
 test('a school course may name its learner model, a rule for its learner and, for a further level, its view, learner and subject', () => {
   const json = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'))
   const config = json(WALKTHROUGH_CONFIG)
-  const [basic, elevated] = [forCourse(config, 'chemie'), forCourse(config, 'chemie', 'LK')]
-  assert.deepEqual([basic.course.viewId, elevated.course.viewId], ['de-de-gym-sekii-chemistry-gk', 'de-de-gym-sekii-chemistry-lk'])
+  const [basic, elevated, lower] = [forCourse(config, 'chemie'), forCourse(config, 'chemie', 'LK'), forCourse(config, 'chemie', 'SekI')]
+  assert.deepEqual([basic, elevated, lower].map(entry => entry.course.viewId), ['de-de-gym-sekii-chemistry-gk', 'de-de-gym-sekii-chemistry-lk', 'de-de-gym-seki-chemistry'])
   assert.deepEqual([basic.learnerModel, elevated.learnerModel, config.learnerModel], ['claude-sonnet-5-6', 'claude-sonnet-5-6', 'claude-sonnet-5-5'])
   for (const persona of [elevated.persona, elevated.walk.persona]) assert.ok(persona.includes('Chemie im Leistungskurs') && !persona.includes('Lineare Algebra'))
   const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
-  for (const { course } of [basic, elevated]) assert.ok(learnerProfiles[course.learnerProfile] && !('levels' in course) && !('learnerModel' in course))
+  for (const persona of [lower.persona, lower.walk.persona]) assert.ok(persona.includes('Chemie der Klassen 8 bis 10'))
+  for (const { course } of [basic, elevated, lower]) assert.ok(learnerProfiles[course.learnerProfile] && !('levels' in course) && !('learnerModel' in course))
   const { levels, learnerModel, personaAddition, ...plain } = config.schoolCourses.chemie
   const other = { ...config, schoolCourses: { physik: plain } }
   const physics = forCourse(other, 'physik')

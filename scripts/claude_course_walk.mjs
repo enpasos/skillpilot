@@ -280,11 +280,21 @@ function answeredGoals(turns, before) {
   return new Set(turnContext(work, [{ number: turns[0]?.conversation, before }]).firstAnswer.keys())
 }
 
+/** The turns since the walk left the focus of its selection for goals elsewhere in the subject; 0 while it stays in the focus. */
+export function turnsAway(plan, turns) {
+  if (!plan.selection) return 0
+  const inside = goalId => plan.blockOf.has(goalId) || plan.decks.includes(goalId) || plan.otherGoalIds.includes(goalId)
+  const away = turns.slice(turns.findLastIndex(turn => turn.after?.activeGoalId && inside(turn.after.activeGoalId)) + 1)
+  return away.some(turn => turn.after?.activeGoalId) ? away.length : 0
+}
+
 /**
  * What follows a turn: another learner message (escalated after a stall), the planned pause, or the end of the conversation. The
  * last block of a selection has its next step too: after it the learner goes on, at most `nextStepTurns`, until another goal began.
  * A goal of the selection's focus that belongs to no block never holds the walk up: once it was active in more than `stallTurns`
  * turns of the walk (`turnsAt`), the learner leaves it open and names another one if the coach asks (the escalated message).
+ * A walk that stays away from its focus for more than `stallTurns` turns ends: goals elsewhere bring no block further, and the
+ * blocks left over are walked with `--blocks`.
  */
 export function nextAction({ plan, before, turns, paused, stall, walk, costUsd, stopRequested, nextStepTurns = 0, turnsAt = () => 0 }) {
   const latest = turns.at(-1)?.after ?? before
@@ -300,7 +310,7 @@ export function nextAction({ plan, before, turns, paused, stall, walk, costUsd, 
     ?? (turns[0]?.step === 'continue' && !plan.selection ? pauseDue(plan, before, paused, 1) : null)
   if (part) return { action: 'pause', partId: part.partId }
   if (blockLeft(plan, before, turns)) return { action: 'end', reason: 'block' }
-  if (stall >= walk.stallTurns + walk.escalationTurns) return { action: 'end', reason: 'stalled' }
+  if (stall >= walk.stallTurns + walk.escalationTurns || turnsAway(plan, turns) > walk.stallTurns) return { action: 'end', reason: 'stalled' }
   if (turns.length >= walk.maxTurnsPerSession) return { action: 'end', reason: 'sessionLength' }
   const active = latest?.activeGoalId
   const left = turns.at(-1)?.step === 'leave'

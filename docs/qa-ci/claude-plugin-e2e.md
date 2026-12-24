@@ -347,7 +347,10 @@ Every evidence file states that layer and
   The learner leaves such a task open when it needs a supervised laboratory
   (`personaAddition` of the course) or was in progress for more than
   `stallTurns` turns of the walk (`leaveText`). The evidence names these
-  tasks under `leftOpen`. The learner pauses once in every block, while its
+  tasks under `leftOpen`. An experiment with food is done at home and
+  reported with its readings. A walk that stays outside its focus for more
+  than `stallTurns` turns ends, and the blocks left over are walked with
+  `--blocks`. The learner pauses once in every block, while its
   middle goal is in progress. In a block with one goal the pause follows a real
   answer. If the coach stored that goal earlier, the pause falls at the closing
   task and the evidence lists it as a finding.

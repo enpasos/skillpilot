@@ -790,6 +790,18 @@ test('a further goal that does not come to its end is left open, a goal of a blo
   }
 })
 
+test('a selection ends when the walk stays away from its focus, a whole course never does', () => {
+  const { plan: walk } = school()
+  const at = active => ({ after: S(active, BEFORE, []), tools: [] })
+  const decide = (turns, extra = {}) => nextAction({ plan: walk, before: S(null, BEFORE, []), turns, paused: new Set(['gas', 'yield']), stall: 0, walk: WALK, costUsd: 1, stopRequested: false, ...extra })
+  const elsewhere = count => Array.from({ length: count }, (_, index) => at(index % 2 ? null : 'mole'))
+  assert.deepEqual(decide([at('g1'), ...elsewhere(6)]), { action: 'learner', escalate: false })
+  assert.deepEqual(decide([at('g1'), ...elsewhere(7)]), { action: 'end', reason: 'stalled' })
+  assert.deepEqual(decide([...elsewhere(7), at('extra')]), { action: 'learner', escalate: false }, 'a further task of the focus is inside')
+  assert.deepEqual(decide([at('g1'), ...Array.from({ length: 7 }, () => at(null))]), { action: 'learner', escalate: false }, 'turns without a goal are the stall rule\'s')
+  assert.deepEqual(decide([at('g1'), ...elsewhere(7)], { plan: plan() }), { action: 'learner', escalate: false })
+})
+
 test('a further exam the learner leaves open between two blocks spoils neither of them', () => {
   const run = schoolWalk()
   const s = active => S(active, [...BEFORE, 'g1', 'tg'], ['extra', 'y1'])
