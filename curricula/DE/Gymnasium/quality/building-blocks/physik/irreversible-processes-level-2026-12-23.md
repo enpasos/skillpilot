@@ -1,6 +1,6 @@
 Verdict: confirmed (at or above)
 
-Edition: sha256:cb4ef7ccf9371ddf979167f922be7bb3423799cc1f6e3ca69b25a4758dacc9ff
+Edition: sha256:4f31a63ec5ef800b1bd9c7e9a0c63894bc4e20b3b002f4cca9559ae4ee48b16f
 
 Real tasks compared: Only two found. Bremen Abitur, Grundkurs Physik (basic level) 2017, task 1.d second bullet (p. 3), https://bildung.bremen.de/sixcms/media.php/13/Physik%2BGK%2B2017.pdf; 2020, task 2.b first part (p. 4), https://bildung.bremen.de/sixcms/media.php/13/Physik%2BGK%2B2020.pdf.
 
@@ -11,3 +11,5 @@ What real tasks demand beyond this: Heat-engine efficiency from an energy-flow d
 Must fix: none.
 
 Should improve: none needed for the level.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:cb4ef7ccf9371ddf979167f922be7bb3423799cc1f6e3ca69b25a4758dacc9ff with this one. The consequence sentence in lesson 1 (DE and EN) now applies only where work was put into an irreversible process, and two pictures are new. The new sentence is correct and natural, both languages agree, closing tasks A to D do not depend on the old wording, and the 100 J = 30 J + 70 J picture balances.

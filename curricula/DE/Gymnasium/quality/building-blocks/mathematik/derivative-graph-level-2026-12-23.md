@@ -1,4 +1,5 @@
 Verdict: confirmed (at or above)
+Edition: sha256:79fa371d79cad6ca73e75de2edfeb611391fb9dd06af9cb662acdf13bbe48cd7
 
 Real tasks compared (IQB pool, grundlegend):
 - 2022 part B MMS, B_Analysis_MMS_1, c: two statements judged from the graph of f′.
@@ -23,3 +24,5 @@ Must fix:
 Should improve:
 - If figures are possible, add a drawn curve or a justified choice between graphs.
 - Ask where the profile has parallel tangents.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:222617316936bd62de665d4e38551f56922a8dbb3a2d54679778b24b375cb4ee with this one. Two new picture descriptions (−x²+4 with f′=−2x; x³−3x with extrema (−1|2), (1|−2)) and the English big question, now in English. The signs and points recompute, and the English question matches the German one; the English packet still shows German image titles, so that wish in the record stands.

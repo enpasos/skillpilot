@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:07e1a19089a96045e19d0f37ed59d0c4a9b05a08cd862f1a7fbccfe4939d2251
+Edition: sha256:6eafc68d75ef3bc019319692e45ffc438ae9234822455db3320d84d71ce81021
 Path:
 - Straight-line motion with friction: net force with sign gives the acceleration, mean speed gives braking time and distance, the model ends at rest; example and exercise correct.
 - Road traffic: reaction plus braking distance, limiting speed by bracketing, linear against quadratic scaling, safety gap behind another bike, limits of two measurements; example and exercise correct.
@@ -12,3 +12,5 @@ Must fix: none.
 Should improve:
 - Exercise of goal 2 (noted for later): name the surface in the last question and replace the untaught proportionality symbol.
 - Add a card on the braking distance or its fourfold growth.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:07e1a19089a96045e19d0f37ed59d0c4a9b05a08cd862f1a7fbccfe4939d2251 with this one. Only the pictures and descriptions for straight-line motion with friction and for safety distances are new. Recomputed: -4 N on 2 kg gives -2 m/s², so 6 m/s ends after 3 s; 50 km/h with 1 s reaction is about 14 m and a further 14 m of braking corresponds to about 6.9 m/s², and nothing contradicts the records.

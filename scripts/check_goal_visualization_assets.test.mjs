@@ -146,14 +146,16 @@ function datedFixture({ url = datedUrl, qaUrl = url, qaSubject = 'physik', qaSta
 }
 
 test('a dated Gymnasium image can use its active subject QA binding', () => {
-  const result = check(datedFixture())
-  assert.equal(result.status, 0, result.output)
+  for (const url of [datedUrl, datedUrl.replace('.png', '.jpg')]) {
+    const result = check(datedFixture({ url }))
+    assert.equal(result.status, 0, result.output)
+  }
 })
 
 test('identical dated image copies must still match the active QA digest', () => {
   const result = check(datedFixture({ hash: `sha256:${'0'.repeat(64)}` }))
   assert.equal(result.status, 1)
-  assert.match(result.output, /dated PNG edition hash differs from QA/)
+  assert.match(result.output, /dated edition hash differs from QA/)
 })
 
 test('a dated Gymnasium image fails if its scope, path, or QA binding is invalid', () => {
@@ -167,7 +169,7 @@ test('a dated Gymnasium image fails if its scope, path, or QA binding is invalid
   ]) {
     const result = check(datedFixture(options))
     assert.equal(result.status, 1, result.output)
-    assert.match(result.output, /image filename must be .* or a QA-bound dated PNG edition/)
+    assert.match(result.output, /image filename must be .* or a QA-bound dated edition/)
   }
 })
 
@@ -206,12 +208,12 @@ function retiredDatedFixture({ entryOverrides = {}, witnessOverrides = {}, runti
   return root
 }
 
-test('retired dated PNG stays only with the archived exact positive review and same-goal active successor', () => {
+test('retired dated image stays only with the archived exact positive review and same-goal active successor', () => {
   const result = check(retiredDatedFixture())
   assert.equal(result.status, 0, result.output)
 })
 
-test('retired dated PNG rejects absent, wrong-goal, wrong-path, wrong-hash or rejected archive witnesses', () => {
+test('retired dated image rejects absent, wrong-goal, wrong-path, wrong-hash or rejected archive witnesses', () => {
   for (const changes of [
     { omitWitness: true },
     { witnessOverrides: { goalId: '10000000-0000-0000-0000-000000000000' } },
@@ -228,7 +230,7 @@ test('retired dated PNG rejects absent, wrong-goal, wrong-path, wrong-hash or re
   }
 })
 
-test('retired dated PNG rejects a successor of another goal or an unlinked same-goal successor', () => {
+test('retired dated image rejects a successor of another goal or an unlinked same-goal successor', () => {
   const mismatch = check(retiredDatedFixture({ entryOverrides: {
     supersededBy: successorRelativePath.replaceAll(datedGoalId, '10000000-0000-0000-0000-000000000000'),
   } }))
@@ -241,13 +243,13 @@ test('retired dated PNG rejects a successor of another goal or an unlinked same-
   assert.match(unlinked.output, /successor chain does not reach the current primary of its goal/)
 })
 
-test('retired dated PNG still demands all three historical copies match the witnessed digest', () => {
+test('retired dated image still demands all three historical copies match the witnessed digest', () => {
   const result = check(retiredDatedFixture({ runtimeBytes: 'tampered runtime bytes' }))
   assert.equal(result.status, 1, result.output)
   assert.match(result.output, /pinned historical asset hash changed/)
 })
 
-test('an unbound retired dated PNG remains an orphan in all three copies', () => {
+test('an unbound retired dated image remains an orphan in all three copies', () => {
   const result = check(retiredDatedFixture({ omitEntry: true }))
   assert.equal(result.status, 1, result.output)
   assert.equal((result.output.match(/orphan image/g) ?? []).length, 3, result.output)

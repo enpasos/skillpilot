@@ -498,7 +498,7 @@ abstract class ClaudeV1SectionWalkSupport {
         String prompt = practice.required("prompt").asText();
         String criteria = practice.required("evidenceCriteria").toString();
         if (extension == PREDICTION) {
-            assertThat(prompt).contains("36-cm-Marke", "2,2 s", "3,2 s mit einer Unsicherheit von 0,1 s",
+            assertThat(prompt).contains("36-cm-Marke", "2,2 s", "$3{,}2\\,\\mathrm{s}$ seit dem Start",
                     "bevor du die Kontrolle aufdeckst");
             assertThat(criteria).contains("inneren Punkt", "Anpassung und Kontrolle");
         } else {

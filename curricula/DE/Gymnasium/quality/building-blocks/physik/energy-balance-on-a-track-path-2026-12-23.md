@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:7ecdce4dfc0884b50b1539c4df7a64f6df8dbbbc1fe95ff80718076da6869a63
+Edition: sha256:70afa5e6c08f78dc714702983fb6d2875bb108f65a561ea014ff910e8794954e
 Path:
 - Potenzielle Energie: system Earth and body, signed height, zero level, mgh from the lifting work; example and exercise correct.
 - Mechanische Energie: sum of kinetic and potential energy of one state; example and exercise correct.
@@ -13,3 +13,5 @@ Closing task:
 Must fix: none.
 Should improve:
 - C: a forgotten zero level (1,71 m above the line) still costs only the detail.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:7ecdce4dfc0884b50b1539c4df7a64f6df8dbbbc1fe95ff80718076da6869a63 with this one. Only the pictures and descriptions for mechanical energy, conservation of energy and friction are new. The balances add up (100+0, 40+60, 0+100 J; 70 J mechanical plus 30 J internal = 100 J) and agree with the goals and the record statements on system and zero level.

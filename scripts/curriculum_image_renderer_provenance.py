@@ -25,12 +25,12 @@ PHYSICS_MANIFEST_SHA256 = "sha256:831ab223898d271e4db6312445cff8a23fc0e1aef4a40d
 # Historical consumers iterate TRUSTED_MANIFESTS directly. Preserve the math-only
 # default and select Physics explicitly for its independent source-bound proof.
 TRUSTED_MANIFESTS = {
-    "curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-h6-koerpereigenschaften-20261204-v1/manifest.json": "sha256:b63f072ef6cb8248b449cf2e15aae5c8099a8eb41876adb3b4354d7d548d0a89",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-h6-koerpereigenschaften-20261204-v1/retained-m9-20261224.manifest.json": "sha256:e6212a3ad62ba7eba77b97ff2fde02901d994acbb90baa258553ea1b541773ee",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-h3-werkzeugeinstellungen-20261204-v1/manifest.json": "sha256:cab582bd517de182c9885c7012bd6ab5fdb7b72bcbef7f652ab54cc24af8bb96",
-    MANIFEST_PATH: MANIFEST_SHA256,
-    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261202-renderer-b03-v1/manifest.json": "sha256:fb8c55d5c97b92afc4bdc844e56cb1fbb43d04f3871a3e85d49fcd6e461c1f2d",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261202-renderer-v1/retained-m9-20261224.manifest.json": "sha256:8a6359ea44293ff2e2153eed8e228c1d8a003f9a14044723a3d6517597941ebe",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261202-renderer-b03-v1/retained-m9-20261224.manifest.json": "sha256:6da1fc4f1e3d126845cd84810ea4226d6ac86dc0c5d4716f3777e2cdb1031e36",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261203-renderer-b04-v1/manifest.json": "sha256:ba8a610f76cdcc4fd3bbd913ded98253e152144f133478fe3c56c15961ab1b3b",
-    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-phase2-20261203-renderer-v1/manifest.json": "sha256:9bdce99fba9712dfb2a9579e028b5455d2679074f3a86d1a3b1276a5f3137d30",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-phase2-20261203-renderer-v1/retained-m9-20261224.manifest.json": "sha256:c4d9cc5806757feb8dedab41aa0fd282b3aac56871a120212ef79cae92446338",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-extremum-feedback-20261210-renderer-v1/manifest.json": "sha256:7216b41bf38eeba498b8851b53f05312fd9b62427b774aa8b0cc3908d17fcfa4",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-tangent-slope-20261212-renderer-v1/manifest.json": "sha256:f1badc69cb7e900c383546d5d3b4d047e7ad2cae0464ec94abe3353af1486274",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-complex-components-20261212-renderer-v1/manifest.json": "sha256:19f5c0111c995a7170302a865614a5087f0ace66971c7071d600c199c97922ed",

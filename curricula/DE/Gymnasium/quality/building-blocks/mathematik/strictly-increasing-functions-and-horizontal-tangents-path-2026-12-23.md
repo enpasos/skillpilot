@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:bb65cf587e54bfa860c5025fdbb237d7ffdcfb5fddcd82412100a7193afae5ad
+Edition: sha256:ef0fce6b9fc66f5fea49bcd29d386d5c82e5d8945d96cd294d42b7db42fb9bf4
 
 Path:
 - Goal 1 (f76d00dc): monotonicity theorem with its hypotheses explained, reason by the mean value theorem, counterexample x^3, the role of the interval, parameter case; examples and exercise correct.
@@ -15,3 +15,7 @@ Must fix: none.
 
 Should improve:
 - Lesson 1, x^3: say "and from zero onwards strictly again, hence also across it".
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:bb65cf587e54bfa860c5025fdbb237d7ffdcfb5fddcd82412100a7193afae5ad with this one. Lesson 1 now says that x³ increases strictly up to zero and from zero onwards, hence across zero (DE, EN), which is correct and solves the former path wish. The two new descriptions (monotonicity theorem with x³, precise wording on [0;4]) agree with the goals and the records.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Block unchanged; the reworded prior goal on written solutions keeps structure, justified steps, correct citation of definitions and theorems and a conclusion, which is what revising statements into precise theorems relies on. The path holds.

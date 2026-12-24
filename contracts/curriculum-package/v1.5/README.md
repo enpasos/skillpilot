@@ -67,6 +67,14 @@ for the individual resources in the archive. A passing technical check or a
 primary-image quality decision gives no new editorial or redistribution
 approval to another edition.
 
+## Number of provenance reports
+
+Each closing task of the Mathematics course has an author source of its own
+under `data/assessment-sources/`, carried in the role `provenance-report`. The
+1.5 profile therefore allows 1,000 files in this role; the sealed profiles 1.0
+through 1.3 keep their limit of 100. The limits of the whole archive are the
+same in every profile.
+
 ## Reproduce the language example
 
 The example has one task, two scoring steps, an external link and two

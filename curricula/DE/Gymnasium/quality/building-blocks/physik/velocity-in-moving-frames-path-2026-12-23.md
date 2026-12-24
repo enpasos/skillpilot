@@ -1,6 +1,6 @@
 Verdict: confirmed
 
-Edition: sha256:bd152f033715d30d9195ba2282363e0adce056070e942316a56f5a40c3ef7103
+Edition: sha256:a339164609e2194e3ccbf7bb7e76db92c96212ed4de07e72b4e0e489c4682ab8
 
 Path:
 - Reference frames and velocity superposition: chain through a named intermediate frame and separate scale construction; example (37° west of north, 2 m/s, 16 s) and exercise (13 cm/s, 23° west of north) correct.
@@ -15,3 +15,5 @@ Must fix: none.
 
 Should improve:
 - none.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:bd152f033715d30d9195ba2282363e0adce056070e942316a56f5a40c3ef7103 with this one. The new description of the boat picture was checked against the superposition goal: 3 m/s across the water and 4 m/s current give a 5 m/s ground velocity, pointing obliquely downstream. It contradicts no statement in the three records.

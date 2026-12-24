@@ -2211,6 +2211,7 @@ public class LearnerControllerIntegrationTest {
         applyReviewedAccelerationChanges(scopes);
         attachReviewedPreparations(scopes, "/course-order-reviewed-preparations.json", 20, 56, 131);
         attachReviewedPreparations(scopes, "/path-b-reviewed-preparations.json", 8, 6, 20);
+        attachReviewedPreparations(scopes, "/q2-q3-reviewed-preparations.json", 9, 4, 18);
         return scopes;
     }
 
@@ -2414,10 +2415,8 @@ public class LearnerControllerIntegrationTest {
     private static final Map<String, Set<String>> CHEMISTRY_SEK_I_PREPARATIONS = Map.of(
             "DE-BB", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "79db6d68-b402-5563-a348-f2784fed8867"),
             "DE-BE", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "79db6d68-b402-5563-a348-f2784fed8867"),
-            "DE-HB", Set.of("17fe22c4-1248-5f37-9d0c-52ee4571d09f", "7964cb36-e9b1-5176-9426-a82041a5b72f",
-                    "965ca297-5dbf-5e58-b5f0-6559a4433646"),
-            "DE-NI", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "8576b82b-811a-5e13-b5dc-ec5d42030565",
-                    "965ca297-5dbf-5e58-b5f0-6559a4433646"),
+            "DE-HB", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "965ca297-5dbf-5e58-b5f0-6559a4433646"),
+            "DE-NI", Set.of("7964cb36-e9b1-5176-9426-a82041a5b72f", "965ca297-5dbf-5e58-b5f0-6559a4433646"),
             "DE-SL", Set.of("79db6d68-b402-5563-a348-f2784fed8867"),
             "DE-SN", Set.of("79db6d68-b402-5563-a348-f2784fed8867"),
             "DE-ST", Set.of("5a709938-e0f5-42b7-94f0-cfded08963a2"),
@@ -2448,15 +2447,34 @@ public class LearnerControllerIntegrationTest {
             additions.add(CourseTaskScopeTestData.DATA_TASK);
         }
         // The curricula name neither lattice energy (BW, HB) nor a metal model (NI) in the lower stage; a wrong
-        // prerequisite of the salt classes brought them in. No target needs the other two (23 December 2026).
+        // prerequisite of the salt classes brought them in. No target needs the others (23 December 2026).
         if (CANONICAL_CHEMISTRY_ID.equals(landscapeId) && "SekI".equals(stage)) {
             switch (jurisdiction) {
-                case "DE-BW", "DE-HB" -> removals.add("c441d9e8-d9d9-5e55-a189-a37345541321");
+                case "DE-BW" -> removals.add("c441d9e8-d9d9-5e55-a189-a37345541321");
+                case "DE-HB" -> removals.addAll(Set.of("c441d9e8-d9d9-5e55-a189-a37345541321",
+                        "17fe22c4-1248-5f37-9d0c-52ee4571d09f")); // Discuss the significance of redox reactions
                 case "DE-NI" -> removals.addAll(Set.of("fcaf8c9b-bd81-552e-9d91-43649895471e",
-                        "e313c1ee-a617-54ed-adea-c183da1e03d8")); // purity of a substance
+                        "e313c1ee-a617-54ed-adea-c183da1e03d8", // purity of a substance
+                        "8576b82b-811a-5e13-b5dc-ec5d42030565")); // Chemically justify fire conditions and fire protection
                 case "DE-NW" -> removals.add("5e2eb826-6e60-5273-91d6-c23f6dfa33b1"); // particle size and surface
                 default -> { }
             }
+            // The curricula name the resonance model (BY) and tests for ions (MV, SL, SN, ST) in the lower stage.
+            // Both goals became targets there with the Q1 blocks (24 December 2026).
+            switch (jurisdiction) {
+                case "DE-BY" -> additions.add("9ec85782-e8b4-5fd2-8352-588064ecd0ed");
+                case "DE-MV", "DE-SL", "DE-SN", "DE-ST" -> additions.add("a44af1fa-5988-5b7d-b206-691c6bbf7dd4");
+                default -> { }
+            }
+        }
+        // The basic level of the KMK standards names the product rule, simple compositions of functions and parameters
+        // in context. The three goals are regular in the Grundkurs since 24 December 2026.
+        String parameterGoal = "91e2f564-3bc8-4924-af85-2a3fa84c1471";
+        boolean basicLevelGoals = CANONICAL_MATH_ID.equals(landscapeId) && "CrossStage".equals(stage) && "GK".equals(course)
+                && Set.of("DE-RP", "DE-SH").contains(jurisdiction);
+        if (basicLevelGoals) {
+            additions.addAll(Set.of(parameterGoal, "cf48c918-f6c1-5429-8da6-14df43f2f550",
+                    "d8f1fd06-785e-5d15-a8e5-7d8b36f91287"));
         }
         Set<String> preparationsNow = CANONICAL_CHEMISTRY_ID.equals(landscapeId) && "SekI".equals(stage)
                 ? CHEMISTRY_SEK_I_PREPARATIONS.getOrDefault(jurisdiction, Set.of()) : Set.of();
@@ -2478,6 +2496,8 @@ public class LearnerControllerIntegrationTest {
         seeds.addAll(additions);
         softly.assertThat(projection.seedAtomicGoalIds()).as(key + " exact reviewed seed identities")
                 .containsExactlyInAnyOrderElementsOf(seeds);
+        // SH already learned the parameter goal as a preparation.
+        if (basicLevelGoals && "DE-SH".equals(jurisdiction)) additions.remove(parameterGoal);
         if (CANONICAL_MATH_ID.equals(landscapeId) && "SekI".equals(stage)) {
             // Only preparation changes. A statistical survey needs no differentiation.
             if (Set.of("DE-BB", "DE-BE").contains(jurisdiction)) {
@@ -2664,12 +2684,14 @@ public class LearnerControllerIntegrationTest {
         // The cistern task adds one target in each sampled cross-stage course.
         // In HE, GK gains the core exam and LK replaces one combined exam with two.
         // Path A adds ten shared assessment targets. HE G8 and SH also gain prerequisites.
+        // The basic level of the KMK standards adds the product rule, simple compositions and parameters to the
+        // Grundkurse of RP and SH (24 December 2026).
         String[][] scopes = {
                 { "DE-HE", "GK", "779", "793" },
                 { "DE-HE", "LK", "937", "951" },
-                { "DE-RP", "GK", "714", "724" },
+                { "DE-RP", "GK", "717", "727" },
                 { "DE-RP", "LK", "843", "853" },
-                { "DE-SH", "GK", "719", "723" },
+                { "DE-SH", "GK", "722", "726" },
                 { "DE-SH", "LK", "822", "826" }
         };
         SoftAssertions softly = new SoftAssertions();
@@ -2782,18 +2804,18 @@ public class LearnerControllerIntegrationTest {
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BB", "93", "93" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BE", "93", "93" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BW", "84", "84" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BY", "104", "104" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BY", "105", "105" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HB", "84", "84" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HE", "105", "105" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-HH", "61", "61" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-MV", "63", "63" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-MV", "64", "64" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NI", "85", "85" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-NW", "62", "62" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-RP", "62", "62" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SH", "63", "63" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SL", "64", "64" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "64", "64" },
-                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "62", "62" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SL", "65", "65" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-SN", "65", "65" },
+                { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-ST", "63", "63" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-TH", "66", "66" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-BW", "172", "172" },
                 { "Physik", CANONICAL_PHYSICS_ID, "DE-BY", "175", "175" },

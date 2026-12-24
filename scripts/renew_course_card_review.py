@@ -7,6 +7,8 @@ evidence profile serves this whole work: the folder SCHOOL_COURSE holds the curr
 row for every changed or new card. A goal ledger moves there as well once a goal text changes; until then the
 unchanged ledger of the previous generation counts. Earlier generations stay as they are.
 
+A picture that replaces one a person had approved goes into human-approval-lapsed.actual.json.
+
 The records compare the ledgers with the previous generation, count their decisions and bind the bytes.
 generate_curriculum_package_v13_contracts.py refuses ledgers that differ from them. Every decision stands in the
 ledger with its reader, this script adds none. Order after a package: memoryCardReview.ts (fingerprints and report),
@@ -82,23 +84,30 @@ def main() -> None:
              "noMemoryNeeded": goals["no_memory_needed"], "memoryRequired": goals["memory_required"],
              "cardLedgerDecisions": sum(cards.values()), "activeKeptCardDecisions": cards["kept"],
              "authoringOnlyRemovedCardDecisions": cards["remove"]}
+    lapsed = json.loads(contracts.LAPSED_APPROVALS.read_text(encoding="utf8"))["humanApprovalLapsed"]
+    contracts.check_lapsed_approvals(lapsed)
+    after["humanApprovedVisualizations"] -= len(lapsed)
+    after["openVisualizations"] += len(lapsed)
     after["publishedQualityDecisions"] = (after["semanticAtomicityDecisions"] + after["memoryGoalDecisions"]
                                           + after["activeKeptCardDecisions"] + after["visualizationDecisions"])
     changed = [change["cardId"] for change in reviews[1]["cards"]["changes"]]
+    reasons = dict.fromkeys(("humanApprovedVisualizations", "openVisualizations"),
+                            f"New pictures without an approval by a person, listed in {contracts.LAPSED_APPROVALS.name}.")
+    cards_reason = "The packages of the school course added or revised these cards: " + ", ".join(changed) + "."
     profile = contracts.apply_review_successions(
         predecessor, SUCCESSIONS, contracts.PUBLICATION_PROFILE_ID, contracts.PUBLICATION_PROFILE_VERSION, advance_cards=True)
     profile["expectedCounts"]["quality"] = after
     predecessor_path = contracts.PUBLICATION_PROFILE_20261218_PATH_B
     COUNTS.write_bytes(contracts.raw({
         "schemaVersion": 1,
-        "basis": "Counted by scripts/renew_course_card_review.py from the two goal ledgers and the card ledger.",
+        "basis": "Counted by scripts/renew_course_card_review.py from the two goal ledgers, the card ledger and the list of lapsed approvals.",
         "predecessorProfile": {"path": predecessor_path.relative_to(ROOT).as_posix(), "profileId": predecessor["profileId"],
                                "version": predecessor["version"], "sha256": hashlib.sha256(predecessor_path.read_bytes()).hexdigest()},
         "successorProfile": {"path": contracts.PUBLICATION_PROFILE.relative_to(ROOT).as_posix(), "profileId": profile["profileId"],
                              "version": profile["version"], "sha256": hashlib.sha256(contracts.raw(profile)).hexdigest()},
         "reviewSuccessions": {"path": SUCCESSIONS.relative_to(ROOT).as_posix(), "sha256": digest(SUCCESSIONS.relative_to(ROOT).as_posix())[7:]},
         "changedQualityCounts": {name: {"before": before[name], "after": value,
-                                        "reason": "The packages of the school course added or revised these cards: " + ", ".join(changed) + "."}
+                                        "reason": reasons.get(name, cards_reason)}
                                  for name, value in after.items() if value != before[name]},
         "unchangedQualityCounts": {name: value for name, value in after.items() if value == before[name]},
     }))

@@ -1,6 +1,6 @@
 Verdict: confirmed (at or above)
 
-Edition: sha256:f8621e3762ca68762d31ae97775bc5c1fe2a6b464390033b77dc97db5b6732b5
+Edition: sha256:4e1021a39a38ee30f230f9fb019eb4d01ec32c8fe51055cb6a17dc8ad4112327
 
 Real tasks compared:
 Near matches only; no basic-level air-drag terminal-speed task found in the sources searched.
@@ -14,3 +14,5 @@ What real tasks demand beyond this: Balances with electric force, buoyancy or a 
 Must fix: none.
 
 Should improve: one task or exercise asking how a doubled mass or changed area shifts terminal speed; the lesson teaches it, the closing task does not test it.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:f8621e3762ca68762d31ae97775bc5c1fe2a6b464390033b77dc97db5b6732b5 with this one. Only the terminal-speed picture and its description are new. Weight stays 2 N while drag grows 0, 1, 2 N and the forces balance at constant speed, which agrees with the path record on the force balance and arrows.

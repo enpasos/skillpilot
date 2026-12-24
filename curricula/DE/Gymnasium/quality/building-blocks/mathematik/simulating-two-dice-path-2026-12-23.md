@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:da96ebaf5f02c7418e4ef7a3c156c674847377a236767c12f02a195077839187
+Edition: sha256:ea598b5d6013ba15a80691de37a2a9ddda9a5a2662ad0613a8db460bff3ba21e
 Path:
 - Zufallsexperimente mit Software simulieren: teaches one trial as two independent uniform draws (with the spreadsheet command), the counting rule over 36 equally likely ordered pairs, absolute and relative frequencies, a column chart, comparison of runs by shares and chance variation against impossibility; example and exercise correct.
 Closing task:
@@ -11,3 +11,5 @@ Must fix: none.
 Should improve:
 - The label 3 can be read straight from the table.
 - The cores of steps A and D join several abilities.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:da96ebaf5f02c7418e4ef7a3c156c674847377a236767c12f02a195077839187 with this one. Changed only the description of the simulation picture. The counts 10+12+8+11+9+10 give 60 throws and 12/60=20 % for the two, consistent with the relative-frequency content of the single goal and the records.

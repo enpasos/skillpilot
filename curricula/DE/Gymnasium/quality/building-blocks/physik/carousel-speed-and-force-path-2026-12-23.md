@@ -1,6 +1,6 @@
 Verdict: confirmed
 
-Edition: sha256:f5cb13028e2e5b2fb87b3af0aed879fe025e7ba566ef67dc10d4d0cfdfd0eaed
+Edition: sha256:6b875bfa4321c42f1403bdde8fe1be169145ab91eebef54d8a141eaa7774b20e
 
 Change since sha256:220de203e43e6abc1e8413ffa896dd4ea0b8fbadbfc5df426d48599f0b41da6d: the model solution (parts B, C, D, German and English) writes F instead of F_z or F_c for the net force towards the centre; checked, nothing else differs.
 
@@ -18,5 +18,9 @@ Closing task:
 Must fix: none.
 
 Should improve:
-- Goal image 2 still writes aᵣ and Fᵣₑₛ instead of a_z and F_z in TeX.
+- Goal image 2 still writes aᵣ and Fᵣₑₛ instead of a_z and F_z in TeX. (solved)
 - English rubric B: "includes an outward force" should read "assumes", so that naming a centrifugal force only to reject it is not caught.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:f5cb13028e2e5b2fb87b3af0aed879fe025e7ba566ef67dc10d4d0cfdfd0eaed with this one. Both image descriptions were checked and both pictures opened: the derivation image now writes a_z and F_z, its 2 N arrow is twice the 1 N bar; the model train gives 2·3²/1.5=12 N with an arrow twice the 6 N bar. The record's wish about the notation in goal image 2 is solved.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:21773cf8fd9d8c9230bd91e5857caad75e455ad2d2070c588c48c3a93e601542 with this one. The two goal texts were typeset, 'Beträge' was added for the tangential and angular speed, and the net force is now called F instead of F_z or F_c. F=mv²/r agrees with the derivation in the lesson (which still names it F_z) and with the model solution; German and English say the same, and no rubric step depends on the symbol.

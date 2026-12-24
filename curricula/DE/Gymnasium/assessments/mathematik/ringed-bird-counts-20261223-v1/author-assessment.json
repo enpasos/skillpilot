@@ -1,0 +1,112 @@
+{
+  "id": "e69a1e8d-c0c8-5761-853c-768abf80861f",
+  "shortKey": "assess_ringed_bird_counts",
+  "type": "atomic",
+  "nodeKind": "exam",
+  "tags": [
+    "LK",
+    "canonical",
+    "phase:SekII",
+    "Practice",
+    "Assessment",
+    "ExamTask"
+  ],
+  "weight": 1,
+  "description": "Du prüfst Prognosen für Vogelzählungen und rekonstruierst einen Zählumfang.",
+  "descriptionEn": "Assess predictions for bird counts and recover the size of a survey.",
+  "requires": [
+    "4d906967-9f4b-5dc8-af7a-d403b95d61f5"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityFromRequires": true
+  },
+  "dimensionTags": {
+    "framework": "canonical-gymnasium-math",
+    "demandLevel": "AB3",
+    "processCompetencies": [
+      "K2.3",
+      "K3.3"
+    ],
+    "guidingIdeas": [
+      "L5"
+    ],
+    "phase": "Q3",
+    "area": "Probability",
+    "topicCode": "CANONICAL.MATH.SEK2.ASSESS_RINGED_BIRD_COUNTS"
+  },
+  "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/ringed-bird-counts-20261223-v1/author-assessment.json",
+  "title": "Beringte Vögel an den Zählstellen",
+  "titleEn": "Ringed birds at the counting stations",
+  "examData": {
+    "reviewStatus": "draft",
+    "reviewNote": "Course placement and final review of this edition are pending.",
+    "coveredGoalIds": [
+      "f85419c4-63ac-5d6d-b73b-fcb12a0ff89f",
+      "4d906967-9f4b-5dc8-af7a-d403b95d61f5"
+    ],
+    "coveredStrands": [
+      "L5"
+    ],
+    "demandLevels": [
+      "AB2",
+      "AB3"
+    ],
+    "scoring": {
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "steps": [
+        {
+          "id": "A",
+          "points": 3,
+          "description": "Kern: Leite das Prognoseintervall für den Anteil aus der Streuung bei unabhängig gezählten Vögeln her. Wer die beiden Einträge je Vogel als unabhängig zählt oder die Anzahlstreuung durch $\\sqrt n$ teilt, erreicht den Kern nicht. Detail: Sage den Anteil ohne Ring voraus und begründe die Näherung mit der Streuung der Anzahl. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Fehlt der Kern oder widerspricht die Antwort ihm, zählt der Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen-, Schreib- und Rundungsfehler lassen einen belegten Kern bestehen. Ein Fehler, der die Fehlvorstellung ausdrückt, ist kein kleiner Fehler. Folgefehler zählen nur an der ersten Stelle.",
+          "descriptionEn": "Essential: Derive the prediction interval for the proportion from the spread for independently counted birds. Treating both records of a bird as independent or dividing the spread of the count by $\\sqrt n$ misses the core. Detail: Predict the proportion without a ring and use the spread of the count to justify the approximation. For all steps: Award $2.5$ marks for demonstrated essential reasoning and another $0.5$ for the detail. A missing or contradicted core earns zero for that step. Accept equivalent evidence elsewhere and other valid methods. Minor arithmetic, notation and rounding errors preserve credit for sound reasoning. An error that expresses the misconception is substantive. Count a carried error only where it first occurs."
+        },
+        {
+          "id": "B",
+          "points": 3,
+          "description": "Kern: Rekonstruiere den kurzen Zählumfang aus dem Unterschied der beiden Prognosebreiten. Wer die Skalierung der Breiten auslässt oder die volle Breite als Abstand zur Mitte einsetzt, erreicht den Kern nicht. Detail: Rechne den Umfang in Zählgänge um.",
+          "descriptionEn": "Essential: Recover the short survey size from the difference between the two prediction widths. Omitting the scaling of the widths or using a full width as the margin misses the core. Detail: Convert the sample size to visits."
+        },
+        {
+          "id": "C",
+          "points": 3,
+          "description": "Kern: Ordne die Grenzen dem Anteil in einer künftigen Zählung bei bekannter Ringwahrscheinlichkeit zu. Wer sie als Schätzgrenzen für die Ringwahrscheinlichkeit deutet, erreicht den Kern nicht. Detail: Bestimme die Ringwahrscheinlichkeit aus der Intervallmitte.",
+          "descriptionEn": "Essential: Identify the endpoints as a prediction for the proportion in a future count at a known ring probability. Reading them as estimation limits for the ring probability misses the core. Detail: Find the ring probability from the midpoint."
+        },
+        {
+          "id": "D",
+          "points": 3,
+          "description": "Kern: Widerlege den behaupteten Beweis mit einer unter dem Modell möglichen Zählung außerhalb der Prognose. Wer ein Ergebnis außerhalb bei gültigem Modell für unmöglich hält, erreicht den Kern nicht. Detail: Bestimme die Restwahrscheinlichkeit mit beiden eingeschlossenen Grenzen.",
+          "descriptionEn": "Essential: Refute the claimed proof by showing that an outside count is possible under the model. Treating an outside count as impossible under the model misses the core. Detail: Calculate the outside probability accounting for both included endpoints."
+        }
+      ]
+    },
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/ringed-bird-counts-20261223-v1/author-assessment.json",
+    "taskContent": "An jeder Zählstelle werden Vögel unabhängig voneinander beobachtet, und die Wahrscheinlichkeit für einen Ring ist dort bekannt und bleibt gleich.\n\n**A.** An der ersten Stelle trägt ein Vogel mit Wahrscheinlichkeit $9/16$ einen Ring. Für die nächste Zählung sind $896$ Einträge vorgesehen, weil zwei Beobachter den Ringstatus jedes Vogels je einmal fehlerfrei eintragen. Bestimme ein begründetes Prognoseintervall zur Zwei-Sigma-Regel für den Anteil **ohne** Ring in diesen Einträgen. Erkläre, ob du die Sigma-Näherung mit der von dir verwendeten Anzahl benutzen darfst.\n\n**B.** Für eine zweite Stelle mit genau $22$ Vögeln je Zählgang verwenden zwei Pläne $c=2$ und $p=11/36$. Der lange Plan umfasst sechzehnmal so viele Zählgänge wie der kurze. Ihre vollen Prognosebreiten für den Anteil mit Ring unterscheiden sich ungerundet um $1/24$. Wie viele Zählgänge sieht der kurze Plan vor? Leite seinen Umfang aus dem Unterschied her.\n\n**C.** An einer dritten Stelle steht auf dem Zählblatt nur „Zwei-Sigma-Bereich: $[0{,}58;0{,}70]$, berechnet aus der Ringwahrscheinlichkeit“. Die Grenzen sind nicht gerundet. Eine Besucherin sagt: „Ihr kennt die Ringwahrscheinlichkeit also nicht genau. Ihr wisst nur, dass sie zwischen diesen Grenzen liegt.“ Korrigiere ihre Deutung und erkläre, wofür die Grenzen gelten. Mit welcher Ringwahrscheinlichkeit wurde gerechnet?\n\n**D.** An der letzten Stelle gilt $p=3/8$ für einen Ring. Für $168$ Vögel sind $51$ bis $75$ Ringe vorhergesagt, beide Grenzen eingeschlossen. Gezählt werden $78$ Ringe. „Das beweist, dass unsere Ringwahrscheinlichkeit falsch ist“, sagt ein Beobachter. Prüfe sein Urteil mit der Wahrscheinlichkeit für eine Zahl außerhalb dieses Bereichs. Für die Ringzahl $X$ liefern die Grenzen $k=50,51,75,76$ der Reihe nach die gerundeten Summenwerte $P(X\\le k)$ von $0{,}0219$, $0{,}0321$, $0{,}9759$, $0{,}9835$.",
+    "solutionContent": "**A.** Jeder Vogel erscheint zweimal. Der Anteil in den Einträgen ist deshalb genau der Anteil unter den $896/2=448$ unabhängig erfassten Vögeln. Für einen Vogel ohne Ring gilt $p=7/16$. Die Zahl $X$ dieser Vögel hat $\\mu=196$ und $\\sigma=\\sqrt{448(7/16)(9/16)}=10{,}5$. Bei zwei Sigma liegen die Grenzen für die Anzahl bei $196\\pm21$. Für den Anteil ergibt das $[175/448;217/448]$, also $[0{,}390625;0{,}484375]$. Unabhängigkeit und konstantes $p$ sind gegeben und die Streuung der Anzahl übersteigt drei. Die Sigma-Näherung ist also erlaubt.\n\n**B.** Beim Sechzehnfachen des Umfangs sinkt die Breite auf ein Viertel wegen des Faktors $1/\\sqrt n$. Der Unterschied beträgt drei Viertel der Prognosebreite im kurzen Plan. Diese beträgt $(4/3)(1/24)=1/18$. Die halbe Breite ist $1/36$. Deshalb gilt $(1/36)^2=4(11/36)(25/36)/n$. Multiplikation mit $36^2n$ liefert $n=1100$. Das sind $1100/22=50$ Zählgänge.\n\n**C.** Die Ringwahrscheinlichkeit ist vorab genau bekannt, denn aus ihr wurden die Grenzen berechnet. Sie gelten für den Anteil mit Ring in einer künftigen Zählung. Er schwankt von Zählung zu Zählung und liegt gewöhnlich in diesem Bereich. Gerechnet wurde mit der Mitte $p=(0{,}58+0{,}70)/2=0{,}64$.\n\n**D.** Auch bei der vorausgesetzten Ringwahrscheinlichkeit können beide Ränder überschritten werden: Unterhalb liegen die Anzahlen bis $50$, oberhalb die Anzahlen ab $76$. Die Restwahrscheinlichkeit ist $P(X\\le50)+1-P(X\\le75)\\approx0{,}0219+1-0{,}9759=0{,}0460$. Die Zahl $78$ ist bei richtigem Modell also selten, aber möglich. Sie ist kein Beweis gegen die Ringwahrscheinlichkeit.",
+    "taskContentEn": "The model treats bird sightings as independent and assigns each counting station its own fixed, known probability that a bird has a ring.\n\n**A.** At the first station a bird has a ring with probability $9/16$. The next survey will produce $896$ records because two observers each record the ring status of every bird once, without error. Derive a two-sigma prediction interval for the proportion **without** a ring in these records. Explain whether you may use the sigma approximation with the sample size you worked with.\n\n**B.** For a second station recording exactly $22$ birds on each visit, two survey plans use $c=2$ and $p=11/36$. The long plan has sixteen times as many visits as the short one. Their unrounded full prediction widths for the proportion with rings differ by $1/24$. How many visits does the short plan call for? Derive its size from the difference.\n\n**C.** At a third station the count sheet says only “Two-sigma range: $[0.58,\\,0.70]$, calculated from the ring probability”. The endpoints are not rounded. A visitor says, “So you don't know the exact ring probability. All you know is that it lies between these endpoints.” Correct her interpretation and explain what the endpoints apply to. Which ring probability was used in the calculation?\n\n**D.** At the last station $p=3/8$ for a ring. For $168$ birds the predicted count runs from $51$ to $75$ rings, including both endpoints. The actual count is $78$ rings. An observer says, “That proves our ring probability is wrong.” Assess the claim using the probability of a count outside this range. For the ring count $X$ and cutoffs $k=50,51,75,76$ the rounded cumulative probabilities $P(X\\le k)$ are $0.0219$, $0.0321$, $0.9759$ and $0.9835$ respectively.",
+    "solutionContentEn": "**A.** Each bird appears twice, so the recorded proportion equals the proportion among the $896/2=448$ independently sampled birds. For a bird without a ring, $p=7/16$. The count $X$ has $\\mu=196$ and $\\sigma=\\sqrt{448(7/16)(9/16)}=10.5$. The two-sigma endpoints for the count are $196\\pm21$. For the proportion this gives $[175/448;217/448]$, or $[0.390625,\\,0.484375]$. Independence and constant $p$ are given, and the standard deviation of the count exceeds three. The sigma approximation may therefore be used.\n\n**B.** Multiplying the size by sixteen divides the width by four because of the factor $1/\\sqrt n$. The difference is therefore three quarters of the width for the short plan. Its full width is $(4/3)(1/24)=1/18$ and its margin is $1/36$. Hence $(1/36)^2=4(11/36)(25/36)/n$. Multiplication by $36^2n$ gives $n=1100$. This means $1100/22=50$ visits.\n\n**C.** The ring probability is known exactly in advance, because the endpoints were calculated from it. They apply to the proportion with rings in a future count. This proportion varies from count to count and usually lies within the range. The calculation used the midpoint $p=(0.58+0.70)/2=0.64$.\n\n**D.** Even under the stated ring probability there are outcomes beyond either endpoint. The lower tail includes counts up to $50$ and the upper tail starts at $76$. The remaining probability is $P(X\\le50)+1-P(X\\le75)\\approx0.0219+1-0.9759=0.0460$. The count $78$ is therefore unusual but possible under a correct model. It does not prove the ring probability wrong."
+  },
+  "phase": "Q3"
+}
