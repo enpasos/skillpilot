@@ -1866,6 +1866,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/linear-algebra/u15/u15-06-fast-fourier-transform.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "2143e9e8-b176-545b-b2fa-91bbb6c8cf5c",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Von der Sekante zur Tangente: Wie schnell kühlt es genau jetzt ab?",
+        "path": "/comics/mathematik/e1-ableitung/momentane-aenderungsrate",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-01-momentane-rate.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-01-momentane-rate.de.thumb.webp"
+      },
+      "en": {
+        "title": "From Secant to Tangent: How Fast Is It Cooling Right Now?",
+        "path": "/comics/mathematik/e1-ableitung/momentane-aenderungsrate/en",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-01-momentane-rate.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-01-momentane-rate.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "7e613c02-b0e9-4eb3-8bc0-93c37c30bf44",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Knick im Graphen: Warum hat nicht jede durchgezogene Linie eine Steigung?",
+        "path": "/comics/mathematik/e1-ableitung/differenzierbarkeit-knick",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-02-differenzierbarkeit.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-02-differenzierbarkeit.de.thumb.webp"
+      },
+      "en": {
+        "title": "A Corner on the Graph: Why Doesn't Every Unbroken Line Have a Slope?",
+        "path": "/comics/mathematik/e1-ableitung/differenzierbarkeit-knick/en",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-02-differenzierbarkeit.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-02-differenzierbarkeit.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "01acfcc8-7204-5c22-8774-13f6383f4fd4",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Vom Höhenprofil zum Steigungsgraphen: Was zeigt die Ableitungsfunktion $f'$?",
+        "path": "/comics/mathematik/e1-ableitung/ableitungsfunktion",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-03-ableitungsfunktion.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-03-ableitungsfunktion.de.thumb.webp"
+      },
+      "en": {
+        "title": "From Height Profile to Slope Graph: What Does the Derivative Function $f'$ Show?",
+        "path": "/comics/mathematik/e1-ableitung/ableitungsfunktion/en",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-03-ableitungsfunktion.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-03-ableitungsfunktion.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "269675a9-13cd-4a3a-ab75-63794f5c9710",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Flächen unter der Zeitachse: Warum zählen sie bei der Akku-Bilanz negativ?",
+        "path": "/comics/mathematik/e1-ableitung/orientierte-flaechen",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-04-orientierte-flaechen.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-04-orientierte-flaechen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Areas Below the Time Axis: Why Do They Count Minus on a Battery Graph?",
+        "path": "/comics/mathematik/e1-ableitung/orientierte-flaechen/en",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-04-orientierte-flaechen.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-04-orientierte-flaechen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "845440ce-f63f-5835-903f-739145ca27bd",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Den Ableitungsgraphen lesen: Warum reicht $f'(x) = 0$ noch nicht für einen Gipfel?",
+        "path": "/comics/mathematik/e1-ableitung/ableitungsgraph-und-extrema",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-05-ableitungsgraph-extrema.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-05-ableitungsgraph-extrema.de.thumb.webp"
+      },
+      "en": {
+        "title": "Reading the Derivative Graph: Why Isn't $f'(x) = 0$ Enough for a Peak?",
+        "path": "/comics/mathematik/e1-ableitung/ableitungsgraph-und-extrema/en",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-05-ableitungsgraph-extrema.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-05-ableitungsgraph-extrema.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "e9445479-c188-5c09-842d-faa5e8678099",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum klappt $(x^n)' = nx^{n-1}$ sogar für $\\frac{1}{x} = x^{-1}$? Die Potenzregel verstehen",
+        "path": "/comics/mathematik/e1-ableitung/potenzregel",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-06-potenzregel.de.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-06-potenzregel.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why Does $(x^n)' = nx^{n-1}$ Even Work for $\\frac{1}{x} = x^{-1}$? Understanding the Power Rule",
+        "path": "/comics/mathematik/e1-ableitung/potenzregel/en",
+        "pdfPath": "/comics/mathematik/e1-ableitung/e1-abl-06-potenzregel.en.oer.pdf",
+        "thumbPath": "/comics/mathematik/e1-ableitung/e1-abl-06-potenzregel.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -2092,6 +2200,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "coursePaths": {
       "de": "/comics/linear-algebra",
       "en": "/comics/linear-algebra/en"
+    }
+  },
+  {
+    "unitId": "3a8d96bd-a42c-52a0-88ce-65778c0754f4",
+    "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/mathematik/e1-ableitung",
+      "en": "/comics/mathematik/e1-ableitung/en"
+    },
+    "coursePaths": {
+      "de": "/comics/mathematik",
+      "en": "/comics/mathematik/en"
     }
   }
 ]
