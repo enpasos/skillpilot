@@ -724,6 +724,16 @@ const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
 // current source views. It remains an ordinary curricular goal in the ledger.
 const ATLAS_PREPARATION_ONLY_GOAL_ID = '13b338eb-f761-5817-9058-11043b9cb253'
 const EXPECTED_ATLAS_TARGET_COUNT = 502
+// Goals of the national course that no Land places yet: they stand in the
+// national views only and therefore have no page in the nationwide atlas.
+const NATIONAL_COURSE_ONLY_GOAL_IDS = [
+  '185bba34-05b8-5159-b26a-0f7fefe36c1e',
+  'f76f047b-afb1-579e-8701-4a58a498ca65',
+  'b1cd5ae5-035f-5ce6-8b85-1ac9755b3b8c',
+  'e5843313-d5b4-590c-95c0-e770c7d8ad67',
+  'e8a2f235-3702-573a-a305-d13231acc501',
+  '73d52175-f28e-5046-8193-9212da8d0ce9',
+]
 const RESISTANCE_ATLAS_TARGET = '14fc5a25-0c9b-510f-8bdc-b3ec14704d07'
 const DISCHARGE_ATLAS_TARGET = '6d9cfc4f-2464-5ca6-9e50-361fa4cf658e'
 const CIRCUIT_ATLAS_TARGETS = [RESISTANCE_ATLAS_TARGET, DISCHARGE_ATLAS_TARGET]
@@ -6258,10 +6268,13 @@ for (const row of w1VectorAtlas.views) {
 assert.equal(atlasCurricularAtomicGoalIds.size, EXPECTED_ATLAS_TARGET_COUNT)
 assert(atlasPreparationOnlyOccurrences > 0, 'the omitted target page must have a real authored prerequisite-only placement')
 assert.deepEqual(
-  [...reviewedAtomicGoalIds].filter((goalId) => !atlasCurricularAtomicGoalIds.has(goalId)),
-  [ATLAS_PREPARATION_ONLY_GOAL_ID],
-  'the nationwide atlas contains all current ordinary targets; only the explicit preparation-only atom has no target page',
+  [...reviewedAtomicGoalIds].filter((goalId) => !atlasCurricularAtomicGoalIds.has(goalId)).sort(compareCodePoints),
+  [ATLAS_PREPARATION_ONLY_GOAL_ID, ...NATIONAL_COURSE_ONLY_GOAL_IDS].sort(compareCodePoints),
+  'the nationwide atlas contains all current ordinary targets except the preparation-only atom and the goals no Land places yet',
 )
+const nationalAdvancedView = readFileSync(resolve(repoRoot,
+  'curricula/DE/Gymnasium/composition-views/physik/de-de-gym-physics-lk.view.json'), 'utf8')
+NATIONAL_COURSE_ONLY_GOAL_IDS.forEach((id) => assert(nationalAdvancedView.includes(id), `${id}: missing in the national course`))
 
 assert.equal(mvAtlas.canonicalNationalProfiles.length, 2)
 const canonicalProfileTargetIds = new Set<string>()
@@ -6981,6 +6994,24 @@ const extensionExclusions = movedToExtensions.reduce((count, goalId) => {
   return count + activeDurationPolicy.decisions.filter(row => row.jurisdiction && lands.includes(row.jurisdiction)).length
 }, 0)
 assert.equal(extensionExclusions, 1)
+// The goals no Land places yet stand in the national full courses only, so every
+// lower-stage authority leaves them out there.
+const nationalGoalExclusions = NATIONAL_COURSE_ONLY_GOAL_IDS.reduce((count, goalId) => {
+  const level = physicsCourse.blocks.find(({ goalIds }) => goalIds.includes(goalId))?.level
+  assert(level, goalId)
+  return count + lowerAuthorities.length * ['seki', 'gk', 'lk'].filter(profile => courseLevels[profile].includes(level)).length
+}, 0)
+assert.equal(nationalGoalExclusions, 153)
+// The harmonic pendulum needs the graphical resolution of a weight. That goal therefore
+// also applies in the Länder that do not name it: the three national views expose it
+// there, and the stage authority of each of these Länder leaves it out.
+const HARMONIC_PENDULUM_GOAL_ID = 'e8a2f235-3702-573a-a305-d13231acc501'
+assert(rawGoalById.get(HARMONIC_PENDULUM_GOAL_ID)?.requires?.includes(GRAPHICAL_WEIGHT_GOAL_ID))
+const landsNamingGraphicalWeight = rawGoalById.get(GRAPHICAL_WEIGHT_GOAL_ID)?.applicability?.jurisdiction
+assert(landsNamingGraphicalWeight?.length === 5)
+const widenedExclusions = 3 * activeDurationPolicy.decisions
+  .filter(row => row.jurisdiction && !landsNamingGraphicalWeight.includes(row.jurisdiction)).length
+assert.equal(widenedExclusions, 36)
 // Sek I has no upper-course choice. The three national views now expose
 // the whole lower stage of each Land. Bind the measured changes separately
 // from the earlier editions and keep every other metric exactly as before.
@@ -6996,9 +7027,9 @@ function withPhysicsCourse(rule: BellMvRouteRule, control?: 'noMv' | 'interferen
   const tagControl = control === 'interference' || control === 'both'
   const extraExclusions = control === 'noMv' ? 3 : control === 'both' ? 16 : 0
   return { status: tagControl ? 'fail' : rule.status, metrics: { ...metrics,
-    [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions
+    [excluded]: metrics[excluded] - 1266 - extraExclusions + additionalExclusions + nationalGoalExclusions + widenedExclusions
       - lowerAuthorities.length * movedToAdvancedBlocks.length - (control === 'noMv' ? 0 : extensionExclusions),
-    [selected]: metrics[selected] + 945,
+    [selected]: metrics[selected] + 945 + widenedExclusions,
     [imported]: metrics[imported] + 53,
     [preparations]: metrics[preparations] + 26,
     nationalProjectionScopesWithInvalidExposureFamily: tagControl ? 2 : 0,
@@ -7627,11 +7658,18 @@ for (const label of Object.keys(w1WarningTaskIds) as W1WarningLabel[]) {
     w1NegativeControls += 1
   }
 }
-// Present state, no totals: the registry keeps its 129 earlier rows, G is not
-// accepted by this lane, and no Physics warning is left unaccepted.
+// Present state, no totals: the registry keeps its 129 earlier rows, and no
+// Physics warning is left unaccepted.
 const w1PriorWarningRows = readJson<{ acceptedWarnings: unknown[] }>(`${forceWarningRoot}/accepted-warnings.predecessor.json`).acceptedWarnings
 assert.deepEqual(w1WarningRegistryRows.slice(0, w1PriorWarningRows.length), w1PriorWarningRows)
-assert(!w1WarningRegistryRows.some(row => row.goalId === '77b44d13-4368-5950-a943-decb377c7302'))
+// The harmonic pendulum of 24 Dec 2026 widens G beyond its five Länder. One review of its own
+// explains that; the W1 lane still accepts nothing for G.
+assert.deepEqual(
+  w1WarningRegistryRows.filter(row => row.goalId === GRAPHICAL_WEIGHT_GOAL_ID)
+    .map(row => (row as unknown as { evidence: { reviewPath: string } }).evidence.reviewPath),
+  ['curricula/DE/Gymnasium/quality/learning-units/math-physics-m9-20261223-v1/applicability-review-20261224.json'],
+  'only the review of the harmonic pendulum may accept the wider scope of the graphical weight resolution',
+)
 const w1AcceptedWarningKeys = new Set(w1WarningRegistryRows.map(row => w1WarningKey(row as unknown as Parameters<typeof w1WarningKey>[0])))
 assert.deepEqual(w1CurrentTaskCompilations[0].physicsWarnings.filter(row => !w1AcceptedWarningKeys.has(w1WarningKey(row))), [],
   'no Physics applicability warning is left unaccepted')
