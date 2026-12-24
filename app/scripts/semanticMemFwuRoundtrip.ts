@@ -117,6 +117,9 @@ type GoalVisualizationRecord = {
   provider: string | null
   description: string | null
   altText: string | null
+  titleEn: string | null
+  descriptionEn: string | null
+  altTextEn: string | null
   lang: string | null
   license: string | null
   reviewStatus: string | null
@@ -864,6 +867,15 @@ const reconstructGoalVisualizations = (model: RdfModel): GoalVisualizationRecord
     const role = nullableLiteral(model, reference, P.role)
     const goalId = source ? skillpilotId(model, source) : null
     const zipPath = image ? nullableLiteral(model, image, P.zipPath) : null
+    const lang = image
+      ? (nullableLiteral(model, image, P.inLanguage) ?? nullableLiteral(model, image, P.dctermsLanguage))
+      : null
+    // The text in the image's own language, and the English one that may stand beside it.
+    const textIn = (predicate: string, language: string | null) => (image && language
+      ? literalObjects(model, image, predicate)
+        .find((value) => value.lang?.toLowerCase() === language.toLowerCase())?.value ?? null
+      : null)
+    const englishText = (predicate: string) => (/^en(?:-|$)/iu.test(lang ?? '') ? null : textIn(predicate, 'en'))
     const record: GoalVisualizationRecord = {
       referenceIri: reference,
       imageIri: image,
@@ -878,13 +890,14 @@ const reconstructGoalVisualizations = (model: RdfModel): GoalVisualizationRecord
       sha256: image ? nullableLiteral(model, image, P.sha256) : null,
       skillpilotId: image ? nullableLiteral(model, image, P.skillpilotId) : null,
       role,
-      title: image ? nullableLiteral(model, image, P.title) : null,
+      title: textIn(P.title, lang),
       provider: image ? nullableLiteral(model, image, P.provider) : null,
-      description: image ? nullableLiteral(model, image, P.description) : null,
-      altText: image ? nullableLiteral(model, image, P.accessibilitySummary) : null,
-      lang: image
-        ? (nullableLiteral(model, image, P.inLanguage) ?? nullableLiteral(model, image, P.dctermsLanguage))
-        : null,
+      description: textIn(P.description, lang),
+      altText: textIn(P.accessibilitySummary, lang),
+      titleEn: englishText(P.title),
+      descriptionEn: englishText(P.description),
+      altTextEn: englishText(P.accessibilitySummary),
+      lang,
       license: image
         ? (nullableLiteral(model, image, P.schemaLicense) ?? nullableLiteral(model, image, P.dctermsLicense))
         : null,
@@ -2377,6 +2390,9 @@ const visualizationLinkFromRecord = (record: GoalVisualizationRecord): JsonValue
   provider: record.provider,
   description: record.description,
   altText: record.altText,
+  titleEn: record.titleEn,
+  descriptionEn: record.descriptionEn,
+  altTextEn: record.altTextEn,
   lang: record.lang,
   license: record.license,
   reviewStatus: record.reviewStatus,
@@ -2396,6 +2412,9 @@ const visualizationIndexAssetFromRecord = (record: GoalVisualizationRecord): Jso
   provider: record.provider,
   description: record.description,
   altText: record.altText,
+  titleEn: record.titleEn,
+  descriptionEn: record.descriptionEn,
+  altTextEn: record.altTextEn,
   lang: record.lang,
   license: record.license,
   reviewStatus: record.reviewStatus,
