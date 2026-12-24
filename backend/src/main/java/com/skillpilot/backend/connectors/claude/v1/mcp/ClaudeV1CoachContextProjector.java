@@ -14,6 +14,7 @@ import com.skillpilot.backend.ai.CoachUnitProjection;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.GoalSourceLink;
 import com.skillpilot.backend.api.LearnerGoals;
+import com.skillpilot.backend.api.LearningModeOption;
 import com.skillpilot.backend.api.LevelCompletionResponse;
 import com.skillpilot.backend.api.LearnerPlanTodayStatus;
 import com.skillpilot.backend.service.learningplan.UnifiedLearningPlanStatusFormatter;
@@ -81,6 +82,12 @@ public class ClaudeV1CoachContextProjector {
                     + "Voice. If this fresh context's goalVisualization and "
                     + "presentationInstruction require rendering, the renderer remains the next SkillPilot tool. "
                     + "Host discovery is not a SkillPilot tool call.";
+    /** The next learning area belongs to the chat (binding learning rule of 23 November 2026). */
+    static final String NEXT_AREA_INSTRUCTION =
+            "The current focus has no goal left to start. The learner chooses the next learning area here in chat: "
+                    + "offer that step, and when the learner wants to go on, read get_skillpilot_navigation_options, "
+                    + "name its areas and set the chosen one with set_skillpilot_focus. Do not send the learner to "
+                    + "the Cockpit or the website for this choice.";
     private static final String GOAL_VISUALIZATION_ASSET_PREFIX =
             "/assets/goal-visualizations/";
 
@@ -217,8 +224,11 @@ public class ClaudeV1CoachContextProjector {
             Map<String, Object> stateMachineContext = new LinkedHashMap<>();
             stateMachineContext.put("state", stateMachine.state());
             stateMachineContext.put("requiredAction", stateMachine.requiredAction());
+            if ("setScope".equals(stateMachine.requiredAction())) {
+                stateMachineContext.put("instruction", NEXT_AREA_INSTRUCTION);
+            }
             if (stateMachine.modeOptions() != null && !stateMachine.modeOptions().isEmpty()) {
-                stateMachineContext.put("modeOptions", stateMachine.modeOptions());
+                stateMachineContext.put("modeOptions", chatModeOptions(stateMachine.modeOptions(), language));
             }
             context.put("stateMachine", stateMachineContext);
         }
@@ -313,6 +323,15 @@ public class ClaudeV1CoachContextProjector {
         }
 
         return context;
+    }
+
+    /** Cards are practised in the component of this chat, so no option points to the Cockpit. */
+    private List<LearningModeOption> chatModeOptions(List<LearningModeOption> options, String language) {
+        return options.stream().map(option -> !"openCockpitPractice".equals(option.action()) ? option
+                : new LearningModeOption(option.id(), localized(language, "Karteikarten lernen", "Learn with flashcards"),
+                        localized(language, "Lerne fällige Karteikarten direkt hier im Chat, Karte für Karte.",
+                                "Learn due flashcards directly here in the chat, one card at a time."),
+                        ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE, "chat", option.goalId())).toList();
     }
 
     Map<String, Object> projectCardStep(SrsCardStepFacts facts, long stateVersion) {
