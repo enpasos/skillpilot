@@ -16,3 +16,5 @@ Must fix: none.
 
 Should improve:
 - none.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Only one prior-knowledge lesson changed: the sine and cosine goal now names the period, and its lesson adds that both waves repeat after a full turn through 2π (checked in German and English; 2π is correct for both functions). The full old and new prior packets differ in exactly these two lines per language, nothing was removed, the angle 2π rests on radian measure in the course's prior knowledge, and the path record stays true.
