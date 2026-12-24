@@ -1604,6 +1604,24 @@ class MathematicsStageViewsTest(unittest.TestCase):
         n.add_acquisition_places(view)
         self.assertEqual(n.acquisitions[0]['path'], ['sek1', 'j7', 'j7-required-foundations'])
 
+    def test_repair_pass_reports_windows_only_for_the_goals_it_places(self):
+        # A repair pass (`only`) runs on a replayed, not yet regrouped order. A published preparation may stand there
+        # behind its use, so only the goals the pass places itself may report an unresolved learning window.
+        def conflicts(only):
+            n = object.__new__(Normalizer)
+            n.goals = {g: dict(id=g, title=g, contains=[], requires=r, phase=p) for g, r, p in [
+                ('early-target', ['preparation'], 'J5'), ('preparation', ['late-target'], 'J5'), ('late-target', [], 'J9')]}
+            n.cache = {}; n.parents = defaultdict(list); n.evidence = defaultdict(lambda: defaultdict(list))
+            n.decisions = {}; n.acquisitions = []; n.math_atoms = set(n.goals); n.learning_window_conflicts = []
+            n.add_acquisition_places(dict(viewId='repair-pass', scope=dict(jurisdiction='DE-DE', stage='CrossStage'),
+                rootNodes=[structure('root', 'Mathematik', [structure('sek1', 'Sekundarstufe I', [
+                    structure('j5', 'Jahrgangsstufe 5', [dict(kind='goalEntry', goalId='early-target')]),
+                    structure('j9', 'Jahrgangsstufe 9', [dict(kind='goalEntry', goalId='late-target')])])])]), only=only)
+            return [(row['goalId'], row['prerequisiteGoalId']) for row in n.learning_window_conflicts]
+        self.assertEqual(conflicts(None), [('preparation', 'late-target')])
+        self.assertEqual(conflicts({'preparation'}), [('preparation', 'late-target')])
+        self.assertEqual(conflicts({'another-goal'}), [])
+
     def test_preparation_cannot_precede_another_preparation(self):
         n = object.__new__(Normalizer)
         n.goals = {g: dict(id=g, title=g, contains=[], requires=r, phase=p) for g, r, p in [
@@ -2496,7 +2514,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
 
     def test_hessian_seki_groups_move_goals_and_recover_replays(self):
         # MS (5 December 2026): the twelve Sek I sections of the five Hessian views for G9 or without a duration get topic
-        # children by the G9 syllabus, and twelve trigonometry goals move from 10.1 and 10.3 to 10.4. A child exists
+        # children by the G9 syllabus, and twelve trigonometry goals move from 10.1 and 10.3 to 10.4. Since 24 December
+        # 2026 five goals on simple fractions, decimals and the number line move from 6.1 to 5.1 and 5.2, because goals
+        # of year 5 require them. A child exists
         # exactly where it holds a regular understanding goal of the view's course, with at most eight; the G8 views stay
         # untouched.
         n = self.normalizer
@@ -2504,11 +2524,14 @@ class MathematicsStageViewsTest(unittest.TestCase):
         configured = config['sections']
         children = {child['id']: child for section in configured.values() for child in section}
         self.assertEqual(len(configured), 12)
-        self.assertEqual(len(children), 55)
+        self.assertEqual(len(children), 56)
         s101, s103, s104 = 'he-lower-10-g9-10-1', 'he-lower-10-g9-10-3', 'he-lower-10-g9-10-4'
-        self.assertEqual([(move['origin'], move['destination']) for move in config['moves']], [(s101, s104), (s103, s104)])
-        twelve = {goal for move in config['moves'] for goal in move['goalIds']}
+        self.assertEqual([(move['origin'], move['destination']) for move in config['moves']], [
+            (s101, s104), (s103, s104), ('he-lower-6-g9-6-1', 'he-lower-5-g9-5-1'),
+            ('he-lower-6-g9-6-1', 'he-lower-5-g9-5-2')])
+        twelve = {goal for move in config['moves'][:2] for goal in move['goalIds']}
         self.assertEqual(len(twelve), 12)
+        self.assertEqual([len(move['goalIds']) for move in config['moves'][2:]], [4, 1])
         # Children a view does not build: their goals are no regular understanding goal of its course there.
         absent = {
             'seki-g9': {'he-lower-6-g9-6-2-reflections-constructing', 'he-lower-10-g9-10-3-space-coordinates',
@@ -2563,7 +2586,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
 
                 expected = [key for key in children if key not in missing]
                 self.assertEqual({key for key in by_id if key in children}, set(expected))
-                self.assertEqual(len(expected), 52 if name == 'seki-g9' else 48)
+                self.assertEqual(len(expected), 53 if name == 'seki-g9' else 49)
                 # Codex review of MS: no goal of an earlier sibling child requires, also transitively, a goal of a later
                 # one, in the order of the generated view (independent of the list order of the group file).
                 self.assertEqual(seki_backward_demands(n, view, configured), [])
@@ -2591,11 +2614,17 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 # W2: the twelve stand in 10.4 and neither in 10.1 nor in 10.3.
                 self.assertLessEqual(twelve, atoms_under(s104))
                 self.assertFalse(twelve & (atoms_under(s101) | atoms_under(s103)))
-                # Order from the actual demand: the 10.4 children follow one another; in the school year 10 now 10.4
+                for move in config['moves'][2:]:
+                    self.assertLessEqual(set(move['goalIds']), atoms_under(move['destination']))
+                    self.assertFalse(set(move['goalIds']) & atoms_under(move['origin']))
+                # Order from the actual demand: the 10.4 children up to the functions follow one another; in the school year 10 now 10.4
                 # follows 10.3 and 10.1 no longer does; the display order stays 10.3, 10.1, 10.2, 10.4.
                 built = structures(s104)
+                # Since 24 December 2026 the trigonometric relations require only the unit circle in degrees of the
+                # first child and no longer the sine and cosine functions.
+                chain = [child for child in built if child != s104 + '-trigonometric-relations']
                 self.assertEqual({(edge['after'], edge['unit']) for edge in by_id[s104]['childOrder']['after']},
-                                 set(zip(built, built[1:])))
+                                 set(zip(chain, chain[1:])) | {(built[0], child) for child in built if child not in chain})
                 year = 'j10-g9' if name.endswith('g9') else 'j10'
                 self.assertEqual([key for key in structures(year) if key.startswith('he-lower-10-g9-10-')][:4],
                                  [s103, s101, 'he-lower-10-g9-10-2', s104])
@@ -2604,17 +2633,17 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertNotIn((s103, s101), year_edges)
                 self.assertNotIn((s101, s104), year_edges)
                 # Replays: the cut view normalizes to itself, and so does the tree before the cut, with every child
-                # dissolved and the twelve goals back in their origin sections.
+                # dissolved and the moved goals back in their origin sections.
                 original = copy.deepcopy(view)
                 flat = copy.deepcopy(view)
                 flat_ids = {node['id']: node for node in sections(flat['rootNodes'])}
                 for section_id in configured:
                     flat_ids[section_id]['children'] = list(entries(flat_ids[section_id]))
                 for move in config['moves']:
-                    back = [entry for entry in flat_ids[s104]['children']
+                    back = [entry for entry in flat_ids[move['destination']]['children']
                             if entry.get('goalId') and n.atoms(entry['goalId']) <= set(move['goalIds'])]
                     for entry in back:
-                        flat_ids[s104]['children'].remove(entry)
+                        flat_ids[move['destination']]['children'].remove(entry)
                         flat_ids[move['origin']]['children'].append(entry)
                 self.assertEqual(sum(len(n.atoms(entry['goalId']) & twelve) for entry in entries(flat_ids[s104])), 0)
                 authority = n.authority_views.pop(view['viewId'], None)
@@ -2692,7 +2721,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
 
         def pre_cut(name, move_back=True, keep=()):
             # The tree before the cut: every child dissolved (except in the sections named in keep) and, unless told
-            # otherwise, the twelve goals back in 10.1 and 10.3, where they stood on e7bf3b467d.
+            # otherwise, the moved goals of every dissolved destination back in their origin.
             view = cut_view(name)
             by_id = ids(view)
             for section_id in configured['sections']:
@@ -2700,10 +2729,12 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     by_id[section_id]['children'] = list(entries(by_id[section_id]))
             if move_back:
                 for move in configured['moves']:
-                    back = [entry for entry in by_id[s104]['children']
+                    if move['destination'] in keep:
+                        continue
+                    back = [entry for entry in by_id[move['destination']]['children']
                             if entry.get('goalId') and n.atoms(entry['goalId']) <= set(move['goalIds'])]
                     for entry in back:
-                        by_id[s104]['children'].remove(entry)
+                        by_id[move['destination']]['children'].remove(entry)
                         by_id[move['origin']]['children'].append(entry)
             return view
 
@@ -2723,6 +2754,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
         moved_from_101 = next(goal for goal in radian['goalIds'] if goal in configured['moves'][0]['goalIds'])
         moved_from_103 = configured['sections'][s104][0]['goalIds'][0]
         self.assertIn(moved_from_103, configured['moves'][1]['goalIds'])
+        moved_from_61 = next(goal for child in configured['sections']['he-lower-5-g9-5-1'] for goal in child['goalIds']
+                             if goal in configured['moves'][2]['goalIds'])
         task, deck = 'c82e4a0a-0af8-54a3-99f1-2789ec4dc3ea', '4eefbd04-9e49-41ea-a087-9ad6ac71ec5a'
         saved_inputs = dict(n.full_view_inputs)
         n.normalize(read(VIEW_DIR / 'de-he-gk-g9.view.json'))
@@ -2764,8 +2797,12 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     by_id['he-lower-5-g9-5-2']['children'].append(entry)
                     refused(view, f'Sek I goal {goal} of {first["id"]} is missing from its origin he-lower-5-g9-5-1$')
                 with self.subTest(view=name, case='moved goal not at its origin before the cut'):
-                    refused(pre_cut(name, move_back=False), f'Sek I goal {moved_from_103} of {s104}-triangles-solids is '
-                                                            f'missing from its origin {s103}$')
+                    # The moves into 5.1 and 5.2 come first in the group file, so their case is checked on its own.
+                    refused(pre_cut(name, move_back=False),
+                            f'Sek I goal {moved_from_61} of he-lower-5-g9-5-1-divisibility-fractions is '
+                            'missing from its origin he-lower-6-g9-6-1$')
+                    refused(pre_cut(name, move_back=False, keep=('he-lower-5-g9-5-1', 'he-lower-5-g9-5-2')),
+                            f'Sek I goal {moved_from_103} of {s104}-triangles-solids is missing from its origin {s103}$')
                 reconfigured(lambda config: config['sections']['he-lower-5-g9-5-1'][0]['goalIds'].__setitem__(0, typo))
                 for state, view in (('cut', cut_view(name)), ('pre-cut', pre_cut(name))):
                     with self.subTest(view=name, case=f'one wrong character in a goal ID, {state}'):
