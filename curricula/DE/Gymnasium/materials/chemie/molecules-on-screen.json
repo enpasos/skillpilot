@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+  "exercises": [
+    {
+      "goalId": "707998c1-872d-582d-a2d6-14e7d967cbdb",
+      "de": {
+        "title": "Wie lang sind die beiden Bindungen?",
+        "prompt": "Baue 3-Methylbut-1-en, $\\mathrm{CH_2{=}CH{-}CH(CH_3){-}CH_3}$, selbst in einem Modellierprogramm. Nummeriere die Hauptkette von links nach rechts. Kontrolliere an den Wasserstoffatomen, ob die Doppelbindung und die Seitenkette richtig sitzen. Zeige das Molekül räumlich an.\n\nMiss vor der Minimierung den Winkel an C2 zwischen C1 und C3. Minimiere die Energie. Miss denselben Winkel und die beiden angrenzenden Bindungslängen. Gib dein eigenes Rohprotokoll mit Programm, Methode, Halbstrukturformel, Ansicht, Arbeitsschritten, Atomen, Werten und Einheiten ab. Ein Bild brauchst du nicht.\n\nDreh das ganze Modell, bis die beiden Bindungen im Bild möglichst gleich lang aussehen. Lies die Längen erneut ab. Was hat sich geändert, was ist gleich geblieben? Begründe.\n\nOhne Programm kannst du die letzte Frage mit Beispieldaten bearbeiten. Vor dem Drehen beträgt eine Länge $133{,}8\\,\\mathrm{pm}$, die andere $151{,}2\\,\\mathrm{pm}$. Die eigene Durchführung bleibt dann offen.",
+        "hint": "Zeichne zuerst die Hauptkette. Zieh die Seitenkette von dem Atom aus, an dem in der Formel die Klammer steht. Achte beim Winkel auf die Reihenfolge der Klicks.",
+        "solution": "Ein Beispiel mit Vergleichswerten aus einer UFF-Rechnung in RDKit zeigt, was ins Protokoll gehört. Deine Werte hängen auch von deiner Ausgangszeichnung ab.\n\nIch habe $\\mathrm{CH_2{=}CH{-}CH(CH_3){-}CH_3}$ als Kugel-Stab-Modell aufgebaut. An C1 zähle ich zwei Wasserstoffatome, an C2 und C3 je eines. Die beiden Endgruppen an C3 tragen je drei. Insgesamt sind es zehn. Vor dem Minimieren lag der Winkel von C1 über C2 zu C3 bei rund $124{,}9^\\circ$.\n\nNach der Minimierung mit UFF lese ich an denselben Atomen $122{,}9^\\circ$ ab. Von C1 zu C2 sind es $133{,}8\\,\\mathrm{pm}$ und von C2 zu C3 $151{,}2\\,\\mathrm{pm}$.\n\nBeim Drehen sehe ich die längere Bindung schräg von vorn. Sie wirkt kürzer. Das Messwerkzeug liefert weiter $133{,}8\\,\\mathrm{pm}$ und $151{,}2\\,\\mathrm{pm}$. Ich habe nur die Blickrichtung geändert. Die Atome haben sich gegeneinander nicht verschoben.",
+        "evidenceCriteria": [
+          "Den eigenen räumlichen Aufbau mit Halbstrukturformel, Ansicht und Kontrolle der Wasserstoffatome belegen.",
+          "Programm und Methode mit dem Winkel vor und nach der Minimierung und beiden Bindungslängen samt Atomen und Einheiten protokollieren.",
+          "Die erneuten Ablesungen von der scheinbaren Länge im gedrehten Bild unterscheiden und begründen."
+        ]
+      },
+      "en": {
+        "title": "How long are the two bonds?",
+        "prompt": "Build 3-methylbut-1-ene, $\\mathrm{CH_2{=}CH{-}CH(CH_3){-}CH_3}$, yourself in a modelling program. Number the main chain from left to right. Use the hydrogen atoms to check the positions of the double bond and the branch. Display the molecule in three dimensions.\n\nBefore minimisation measure the angle at C2 between C1 and C3. Minimise the energy. Measure the same angle and the two adjacent bond lengths. Submit your own raw record with program, method, condensed structural formula, view, steps, atoms, values and units. You do not need a picture.\n\nRotate the whole model until the two bonds look as nearly equal in length as possible. Read the lengths again. What has changed and what has stayed the same? Explain.\n\nWithout a program you can work on the last question using sample data. Before rotation one length is $133{.}8\\,\\mathrm{pm}$ and the other $151{.}2\\,\\mathrm{pm}$. The practical work then remains outstanding.",
+        "hint": "Draw the main chain first. Drag the branch out from the atom just before the brackets in the formula. When measuring the angle, pay attention to the order of your clicks.",
+        "solution": "An example with comparison values from a UFF calculation in RDKit shows what to record. Your values also depend on your starting drawing.\n\nI built $\\mathrm{CH_2{=}CH{-}CH(CH_3){-}CH_3}$ as a ball-and-stick model. I count two hydrogen atoms on C1 and one each on C2 and C3. Both end groups attached to C3 carry three each. That makes ten altogether. Before minimisation the angle from C1 through C2 to C3 was about $124{.}9^\\circ$.\n\nAfter minimisation with UFF I read $122{.}9^\\circ$ for the same atoms. The distance from C1 to C2 is $133{.}8\\,\\mathrm{pm}$ and from C2 to C3 it is $151{.}2\\,\\mathrm{pm}$.\n\nAfter rotation I see the longer bond at an angle, partly end-on. It looks shorter. The measuring tool still gives $133{.}8\\,\\mathrm{pm}$ and $151{.}2\\,\\mathrm{pm}$. I only changed the viewing direction. The atoms have not moved relative to each other.",
+        "evidenceCriteria": [
+          "Document your own three-dimensional model with the condensed structural formula, view and a check of the hydrogen atoms.",
+          "Record the program and method with the angle before and after minimisation and both bond lengths, including atoms and units.",
+          "Distinguish the repeated readings from the apparent lengths in the rotated view and explain why they differ."
+        ]
+      }
+    },
+    {
+      "goalId": "321d801d-28e4-54a2-bd31-8c07bda2f392",
+      "de": {
+        "title": "Zwei Formen derselben Kette",
+        "prompt": "Zwei Rechnungen mit UFF beginnen mit verschieden gefalteten Ketten von Pentan, $\\mathrm{CH_3{-}CH_2{-}CH_2{-}CH_2{-}CH_3}$. Die Tabelle zeigt Beispieldaten nach der Minimierung. Der Winkel liegt am mittleren Kohlenstoffatom C3 zwischen C2 und C4.\n\n| Rechnung | Winkel | Abstand der beiden äußeren Kohlenstoffatome |\n| --- | --- | --- |\n| X | $111{,}0^\\circ$ | $504{,}7\\,\\mathrm{pm}$ |\n| Y | $112{,}6^\\circ$ | $457{,}3\\,\\mathrm{pm}$ |\n\nWelche Anordnung erwartest du am mittleren Atom nach dem Hybridisierungsmodell? Vergleiche beide Winkel damit. Kannst du mit dieser Zeichnung allein einen der beiden Abstände ausschließen?\n\nErkläre, wie die Enden einander näher kommen können, obwohl sich der Winkel bei C3 sogar etwas öffnet. Unterscheide das Drehen des ganzen Modells vom Drehen eines Teils um eine Einfachbindung.\n\nDu willst auch den Platzbedarf der Wasserstoffatome an den Kettenenden zeigen. Welche Darstellung ergänzt die Zahlen sinnvoll? Begründe deine Wahl. Was kannst du aus den beiden Rechnungen über die häufigere Form sagen?",
+        "hint": "Stell dir vor, du hältst eine der beiden mittleren Bindungen eines beweglichen Modells fest und schwenkst ein Ende um diese Bindung. Welche Winkel müssen sich dabei ändern?",
+        "solution": "C3 hat vier Nachbarn. Vier $sp^3$-Orbitale zeigen zu den Ecken eines Tetraeders. Der ideale Winkel beträgt $109{,}5^\\circ$. Der Winkel bei X ist um $1{,}5^\\circ$ größer, der bei Y um $3{,}1^\\circ$. Beides passt näherungsweise. Wie die ganze Kette gefaltet ist, legt der Winkel an einem Atom nicht fest. Ich kann keinen Abstand ausschließen.\n\nWenn ich das ganze Modell drehe, bleibt der Abstand gleich. Drehe ich aber einen Teil um die Bindung zwischen C2 und C3, schwenkt ein Ende relativ zum anderen. Der Winkel an C3 kann dabei gleich bleiben. Selbst bei etwas größerem Winkel kann die Kette so enger gefaltet sein. Bei Y sind die Enden um $504{,}7\\,\\mathrm{pm}-457{,}3\\,\\mathrm{pm}=47{,}4\\,\\mathrm{pm}$ näher beieinander.\n\nIch drehe beide Kalottenmodelle im gleichen Maßstab. So sehe ich auch den Platzbedarf der Wasserstoffatome an den Enden. Bei X liegen die beiden äußeren Kohlenstoffatome weiter auseinander. Die Rechnungen sagen nur, bei welchen Formen die Suche jeweils angehalten hat. Wie häufig sie vorkommen, wurde nicht bestimmt.",
+        "evidenceCriteria": [
+          "Beide Winkel mit dem Tetraederwinkel vergleichen und die Grenze der Vorhersage für die gesamte Kette benennen.",
+          "Die Abstandsänderung durch eine Drehung um eine Einfachbindung von einem Wechsel der Blickrichtung unterscheiden.",
+          "Die Kalottenansicht mit dem Platzbedarf begründen und die Aussage über die Häufigkeit begrenzen."
+        ]
+      },
+      "en": {
+        "title": "Two shapes of the same chain",
+        "prompt": "Two UFF calculations start with differently folded chains of pentane, $\\mathrm{CH_3{-}CH_2{-}CH_2{-}CH_2{-}CH_3}$. The table shows sample data after minimisation. The angle is at the central carbon atom C3 between C2 and C4.\n\n| Run | Angle | Distance between the two outer carbon atoms |\n| --- | --- | --- |\n| X | $111{.}0^\\circ$ | $504{.}7\\,\\mathrm{pm}$ |\n| Y | $112{.}6^\\circ$ | $457{.}3\\,\\mathrm{pm}$ |\n\nWhat arrangement do you expect at the central atom from the hybridisation model? Compare both angles with it. Can the drawing alone rule out either distance?\n\nExplain how the ends can come closer together even though the angle at C3 opens up slightly. Distinguish rotating the whole model from rotating part of it about a single bond.\n\nYou also want to show how much space the hydrogen atoms at the ends of the chain take up. Which view would you choose to go with the numbers? Explain your choice. What do the two calculations tell you about which shape is more common?",
+        "hint": "Imagine holding a central bond of a flexible model steady and swinging one end around that bond. Which angles have to change?",
+        "solution": "C3 has four neighbours. Four $sp^3$ orbitals point towards the corners of a tetrahedron. X is $1{.}5^\\circ$ above the ideal angle of $109{.}5^\\circ$ and Y is $3{.}1^\\circ$ above it. Both fit approximately. The angle at one atom does not fix how the whole chain folds. I cannot rule out either distance.\n\nRotating the whole model leaves the distance unchanged. But if I rotate one part about the bond between C2 and C3, one end swings relative to the other. The angle at C3 can stay the same. Even with a slightly larger angle the chain can fold more tightly this way. In Y the ends are $504{.}7\\,\\mathrm{pm}-457{.}3\\,\\mathrm{pm}=47{.}4\\,\\mathrm{pm}$ closer together.\n\nI rotate both space-filling models at the same scale. That shows the space taken up by the hydrogen atoms at the ends too. In X the two outer carbon atoms are further apart. The calculations only tell me where each search stopped. They did not determine how common the shapes are.",
+        "evidenceCriteria": [
+          "Compare both angles with the tetrahedral angle and state the limit of predictions for the whole chain.",
+          "Distinguish a distance change due to rotation about a single bond from a change of viewing direction.",
+          "Justify the space-filling view using the space occupied and limit the conclusion about frequency."
+        ]
+      }
+    }
+  ]
+}
