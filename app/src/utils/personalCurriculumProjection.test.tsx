@@ -24,8 +24,8 @@ import { buildDirectChildrenMap, buildVisibleChildrenMap } from './treeProjectio
 const load = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const chemistry = normalizeLandscape(load('../../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json'))!
 const view = load('../../../curricula/DE/Gymnasium/composition-views/chemie/de-bb-sekii-gk.view.json')
-const target = '1c1420c2-a8e2-520f-8015-6df637a973bd'
-const prerequisite = 'e7c363d4-e02d-4895-8750-ba62c2eb63fe'
+const target = '49235cbe-6658-5e7e-8bd4-398416bcebdc'
+const prerequisite = 'e9d74940-1e0e-4511-9718-4851f49ad7a5'
 const orientation = 'a9c22adc-b543-5b0c-a2d8-3189facdff08'
 
 // A matching canonical year or orphan composition node is context, not a
@@ -269,7 +269,7 @@ try {
     selectedId="" audience="learner" allowClusterPlanning expandedGoalIds={new Set([preparation.id])}
     onToggleExpanded={() => undefined} visibleChildrenByParentOverride={visible} /> }))
   assert.match(html, /Notwendige Grundlagen/u)
-  assert.match(html, /Chemische Symbole und Formeln sicher nutzen/u)
+  assert.match(html, /Periodensystem zur Strukturdeutung nutzen/u)
   const aggregateRow = html.slice(html.indexOf(`data-goal-id="${preparation.id}"`), html.indexOf('data-goal-id=', html.indexOf(`data-goal-id="${preparation.id}"`) + 1))
   assert.doesNotMatch(aggregateRow, /aria-pressed=/u, 'The preparation aggregate has no focus control.')
   assert.match(html, /aria-pressed="false"/u, 'Canonical prerequisite targets keep their focus controls.')

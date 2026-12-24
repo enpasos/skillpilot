@@ -110,11 +110,11 @@ test('the actual audit validates current ledgers and records pending routes with
   const report = await auditSemanticLearningRoutes(repositoryRoot)
   assert.deepEqual(report.summary, {
     registeredScopes: 12, directlyRequiredScopes: 4, ledgerBackedScopes: 6,
-    passingScopes: 5, failingScopes: 1, unavailableScopes: 6, routeFindings: 2,
+    passingScopes: 5, failingScopes: 1, unavailableScopes: 6, routeFindings: 1,
   })
   for (const scope of report.scopes.filter(scope => scope.status === 'required')) assert.equal(scope.outcome, 'pass', scope.scopeId)
   assert.deepEqual(report.scopes.filter(scope => scope.outcome === 'fail').map(scope => [scope.scopeId, scope.findings!.length]), [
-    ['canonical-chemistry-sek2', 2],
+    ['canonical-chemistry-sek2', 1],
   ])
   for (const [scopeId, count] of [['canonical-physics-sek1', 135], ['canonical-physics-sek2', 399]] as const) {
     const scope = report.scopes.find(scope => scope.scopeId === scopeId)!
