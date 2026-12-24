@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Mathematik · Geänderte Ziele des Kurses, 6 bis 7</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Mathematik · Geänderte Ziele des Kurses, 6 bis 7</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>19 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Mathematik · Geänderte Ziele des Kurses, 6 bis 7, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:math-m9-context-20261224-v1-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-1af59ed8c88a920d28b9b682" aria-label="Mathematik"><a href="#goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a"><span class="toc-entry-label">Mathematik</span></a></h2>
+          <span class="toc-entry-meta"><span>19 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a" data-goal-id="22fb19c1-9b26-5090-a8ae-6cea79ee581a" data-page-number="1" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-title"><a class="goal-self-link" href="#goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a">Systematisch probieren und Muster erkennen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>22fb19c1-9b26-5090-a8ae-6cea79ee581a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:8a2131f8871d068c63d50ee72ae7103443af02d35d01a2a8706a45b5ff74d620" data-rendered-digest="sha256:6acb176d432b5d8faa3781a168c98c89ee6b8a16bf7b088725839ade3f0f68ba" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/22fb19c1-9b26-5090-a8ae-6cea79ee581a/22fb19c1-9b26-5090-a8ae-6cea79ee581a.m9-20261224.png" alt="Links stehen vier Treppen aus Quadraten, die hinauf und wieder hinunter gehen, mit den Höhen 1, 2, 3 und 4 und den Anzahlen 1, 4, 9 und 16. In der Mitte steht das Muster 1 = 1 · 1, 4 = 2 · 2, 9 = 3 · 3, 16 = 4 · 4, und Mira vermutet: „Die Anzahl ist immer Höhe mal Höhe.“ Rechts wird die Vermutung an der Höhe 5 geprüft: 5 · 5 = 25. Die Türme haben 1, 2, 3, 4, 5, 4, 3, 2 und 1 Quadrate, zusammen 25, also passt die Vermutung auch hier.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-description-heading">
+        <p class="section-heading" id="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann systematisch Beispiele oder Zahlenwerte variieren, Muster erkennen und daraus einen Lösungsweg ableiten oder eine Vermutung formulieren.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-requires-heading">
+          <p class="section-heading" id="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-reverse-heading">
+          <p class="section-heading" id="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-295f61e0-0f47-515b-be57-27170a5eee7a" rel="noreferrer noopener"><span>Vorwärts- und Rückwärtsarbeiten anwenden</span> <code>295f61e0-0f47-515b-be57-27170a5eee7a</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-22fb19c1-9b26-5090-a8ae-6cea79ee581a-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd" rel="noreferrer noopener"><span>Problemlösestrategien reflektiert wählen</span> <code>99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-ce9d31d4-ce7a-506b-84e2-8d23411524f8" rel="noreferrer noopener"><span>Treppen für die Bühne</span> <code>ce9d31d4-ce7a-506b-84e2-8d23411524f8</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:c2ded74797d6bde11017be1c4c7da9275938beb8eb8c46a06a24d156183f579c</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=22fb19c1-9b26-5090-a8ae-6cea79ee581a&amp;goalFingerprint=sha256%3Ac2ded74797d6bde11017be1c4c7da9275938beb8eb8c46a06a24d156183f579c&amp;pageFingerprint=sha256%3A7db66884ad05bef3dda108741ade82a677c2357bbbc71c2b639379eb45919962&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc" data-goal-id="2bb4bb91-7929-483a-b735-44275f6b5cdc" data-page-number="2" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-title"><a class="goal-self-link" href="#goal-2bb4bb91-7929-483a-b735-44275f6b5cdc">Zuordnungen analysieren</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>2bb4bb91-7929-483a-b735-44275f6b5cdc</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:3dd21c3379f7917545cfcf7a2e31e84a84d5dcdcf42221a5187ecf67b9959dd7" data-rendered-digest="sha256:e7dbd305a3096fbdd8ccc687565b6adccf5b10a3ae84bbf0f04a15fec404174a" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/2bb4bb91-7929-483a-b735-44275f6b5cdc/2bb4bb91-7929-483a-b735-44275f6b5cdc.m9-20261224.png" alt="Links steht eine Tabelle: Nach 0, 1, 2, 3 und 4 Tagen ist eine Kletterpflanze 6, 10, 14, 18 und 22 cm hoch, von Zeile zu Zeile kommen 4 cm dazu. In der Mitte liegen die Punkte (0|6), (1|10), (2|14), (3|18) und (4|22) im Koordinatensystem auf einer Geraden, unter jedem Punkt steht eine Pflanze mit genau dieser Höhe. Rechts steht die Bedeutung: am Anfang 6 cm, jeden Tag 4 cm dazu. Doppelte Zeit heißt nicht doppelte Höhe: nach 2 Tagen 14 cm, nach 4 Tagen 22 cm und nicht 28 cm.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-description-heading">
+        <p class="section-heading" id="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Zuordnungstabellen erstellen, grafisch darstellen und einfache Zusammenhänge zwischen zwei Größen deuten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-requires-heading">
+          <p class="section-heading" id="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-reverse-heading">
+          <p class="section-heading" id="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca"><span>Proportionale Zusammenhänge mit Quotientengleichheit prüfen</span><code>c1f50bcc-7848-4e49-b9de-0ec030cc6bca</code><span class="reference-page">S. 10</span></a></li><li><a href="#goal-093397e0-eec8-45bb-9a5a-a24827876df5"><span>Dreisatz in proportionalen Sachsituationen anwenden</span><code>093397e0-eec8-45bb-9a5a-a24827876df5</code><span class="reference-page">S. 4</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-25593605-5e13-55cc-9a05-8f3d737e15e9" rel="noreferrer noopener"><span>Punkte, Strecken und Geraden im Koordinatensystem darstellen</span> <code>25593605-5e13-55cc-9a05-8f3d737e15e9</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-ca8b2e67-7d14-5baf-8404-26820fe3d548" rel="noreferrer noopener"><span>Brüche und Dezimalbrüche ineinander umwandeln</span> <code>ca8b2e67-7d14-5baf-8404-26820fe3d548</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-b41cb496-dad5-596e-9c23-cdcbdab3ec2e" rel="noreferrer noopener"><span>Anteilssachprobleme mit rationalen Zahlen modellieren</span> <code>b41cb496-dad5-596e-9c23-cdcbdab3ec2e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-f39c49c7-003b-471a-a33e-6cfea1d7b7b1" rel="noreferrer noopener"><span>Tabellen erstellen und beschriften</span> <code>f39c49c7-003b-471a-a33e-6cfea1d7b7b1</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-2bb4bb91-7929-483a-b735-44275f6b5cdc-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-ce9d31d4-ce7a-506b-84e2-8d23411524f8" rel="noreferrer noopener"><span>Treppen für die Bühne</span> <code>ce9d31d4-ce7a-506b-84e2-8d23411524f8</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-7dea79d2-67f2-4d92-b6cc-ad1b953dca3d" rel="noreferrer noopener"><span>Funktionen als eindeutige Zuordnungen charakterisieren</span> <code>7dea79d2-67f2-4d92-b6cc-ad1b953dca3d</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-e02c58a2-2a32-49bd-b110-7b307e0317fb" rel="noreferrer noopener"><span>Abhängige und unabhängige Größen bei Funktionen unterscheiden</span> <code>e02c58a2-2a32-49bd-b110-7b307e0317fb</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-09f47964-2cd0-410e-93ee-9632b582fc91" rel="noreferrer noopener"><span>Funktionsbegriff und Darstellungen verstehen</span> <code>09f47964-2cd0-410e-93ee-9632b582fc91</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:ffca5c2a44f180b9b765629d147a6d85f642e14006bd75568c6054f953717cc2</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=2bb4bb91-7929-483a-b735-44275f6b5cdc&amp;goalFingerprint=sha256%3Affca5c2a44f180b9b765629d147a6d85f642e14006bd75568c6054f953717cc2&amp;pageFingerprint=sha256%3A659636d6c64ed8ccd9a1fd61c983d59c01201d8aa30cf75cbf2969b6bd73769e&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c" data-goal-id="79dd11f0-ed20-5b92-a215-b061a2098c0c" data-page-number="3" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-title"><a class="goal-self-link" href="#goal-79dd11f0-ed20-5b92-a215-b061a2098c0c">Maßstabsaufgaben mit gleichartigen Längeneinheiten lösen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>79dd11f0-ed20-5b92-a215-b061a2098c0c</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:61f969cd6ffdd5c4c7a81f430092821ddb031206fe355a5f9aaf3dbc9706bd57" data-rendered-digest="sha256:563cca969e4757c04b79f2be49589d7aec2b2f868c01db3a650a6b00931bdb99" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/79dd11f0-ed20-5b92-a215-b061a2098c0c/79dd11f0-ed20-5b92-a215-b061a2098c0c.m9-20261224.jpg" alt="Links steht das Modell einer Ziegelmauer, 3 cm lang, rechts die wirkliche Mauer in derselben Form, 3 m lang. Zwischen beiden steht der Maßstab 1 : 100. Darunter wird umgerechnet: 3 m = 300 cm. Beide Längen stehen dann in derselben Einheit im Verhältnis 3 cm : 300 cm = 1 : 100.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-description-heading">
+        <p class="section-heading" id="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in Karten-, Plan- oder Modellsituationen einen Maßstab als Verhältnis von dargestellter zu realer Länge deuten, beide Längen in eine gemeinsame Einheit umrechnen und eine gesuchte dargestellte oder reale Länge bestimmen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-requires-heading">
+          <p class="section-heading" id="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-reverse-heading">
+          <p class="section-heading" id="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-596345cd-679e-5c7b-955f-e8cb1ec81e96" rel="noreferrer noopener"><span>Einfache proportionale Sachaufgaben mit Dreisatz lösen</span> <code>596345cd-679e-5c7b-955f-e8cb1ec81e96</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-79dd11f0-ed20-5b92-a215-b061a2098c0c-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-949fdeb2-cd4c-5ca8-b1c2-052bea0b620e" rel="noreferrer noopener"><span>Zwei Karten von der Schatzinsel</span> <code>949fdeb2-cd4c-5ca8-b1c2-052bea0b620e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-2041f4ec-620d-4a20-9922-6ebf16f8f8fa" rel="noreferrer noopener"><span>Kongruente sowie maßstäblich vergrößerte und verkleinerte Figuren zeichnen und begründen</span> <code>2041f4ec-620d-4a20-9922-6ebf16f8f8fa</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:d84164883895f74b57a9297ddc4bfb9c8b30afda93fde2799c7a0ab3cb681c73</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=79dd11f0-ed20-5b92-a215-b061a2098c0c&amp;goalFingerprint=sha256%3Ad84164883895f74b57a9297ddc4bfb9c8b30afda93fde2799c7a0ab3cb681c73&amp;pageFingerprint=sha256%3A1a16e8e80f2b4e6451ed943ee5b2d983bcac4318718e41af107689ffbe610240&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-093397e0-eec8-45bb-9a5a-a24827876df5" data-goal-id="093397e0-eec8-45bb-9a5a-a24827876df5" data-page-number="4" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-093397e0-eec8-45bb-9a5a-a24827876df5-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-093397e0-eec8-45bb-9a5a-a24827876df5-title"><a class="goal-self-link" href="#goal-093397e0-eec8-45bb-9a5a-a24827876df5">Dreisatz in proportionalen Sachsituationen anwenden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>093397e0-eec8-45bb-9a5a-a24827876df5</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:c699716ac7a73742c86fcaefd213932253925c91fd5008405a377f1bf8884c9e" data-rendered-digest="sha256:508ab84c878105e73b61f2f4771bcaee738837f72d8d67779f0b0d74ab52efcb" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/093397e0-eec8-45bb-9a5a-a24827876df5/093397e0-eec8-45bb-9a5a-a24827876df5.jpg" alt="Ein Dreisatz in drei Spalten: 3 kg Äpfel kosten 6 Euro, 1 kg kostet 2 Euro und 5 kg kosten 10 Euro. Pfeile zeigen für Menge und Preis erst geteilt durch 3 und dann mal 5. Darüber steht, dass der Preis pro kg gleich bleibt.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-093397e0-eec8-45bb-9a5a-a24827876df5-description-heading">
+        <p class="section-heading" id="goal-093397e0-eec8-45bb-9a5a-a24827876df5-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann proportionale Sachsituationen mit dem Dreisatz lösen, Zwischenschritte nachvollziehbar darstellen und Ergebnisse im Kontext deuten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-093397e0-eec8-45bb-9a5a-a24827876df5-requires-heading">
+          <p class="section-heading" id="goal-093397e0-eec8-45bb-9a5a-a24827876df5-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-2bb4bb91-7929-483a-b735-44275f6b5cdc"><span>Zuordnungen analysieren</span><code>2bb4bb91-7929-483a-b735-44275f6b5cdc</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-093397e0-eec8-45bb-9a5a-a24827876df5-reverse-heading">
+          <p class="section-heading" id="goal-093397e0-eec8-45bb-9a5a-a24827876df5-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-093397e0-eec8-45bb-9a5a-a24827876df5-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-093397e0-eec8-45bb-9a5a-a24827876df5-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-596345cd-679e-5c7b-955f-e8cb1ec81e96" rel="noreferrer noopener"><span>Einfache proportionale Sachaufgaben mit Dreisatz lösen</span> <code>596345cd-679e-5c7b-955f-e8cb1ec81e96</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-093397e0-eec8-45bb-9a5a-a24827876df5-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-093397e0-eec8-45bb-9a5a-a24827876df5-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-949fdeb2-cd4c-5ca8-b1c2-052bea0b620e" rel="noreferrer noopener"><span>Zwei Karten von der Schatzinsel</span> <code>949fdeb2-cd4c-5ca8-b1c2-052bea0b620e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-a157b619-e875-5db6-b26a-607a39de00dc" rel="noreferrer noopener"><span>Aufgabe 4 (Jahrgangsstufe 7, 7 BE)</span> <code>a157b619-e875-5db6-b26a-607a39de00dc</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:3e289cf053f5bd05aa7b8c9079e9952e6e53d96eed61775ee810a37e69ccad2d</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=093397e0-eec8-45bb-9a5a-a24827876df5&amp;goalFingerprint=sha256%3A3e289cf053f5bd05aa7b8c9079e9952e6e53d96eed61775ee810a37e69ccad2d&amp;pageFingerprint=sha256%3A45ea515c1bf53cebefbac2df9a0b2366521a05ac202f59d12dadea61328fece8&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-15505229-efec-4d01-8e71-acf15f9c2424" data-goal-id="15505229-efec-4d01-8e71-acf15f9c2424" data-page-number="5" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-15505229-efec-4d01-8e71-acf15f9c2424-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-15505229-efec-4d01-8e71-acf15f9c2424-title"><a class="goal-self-link" href="#goal-15505229-efec-4d01-8e71-acf15f9c2424">Arithmetisches Mittel bestimmen und deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>15505229-efec-4d01-8e71-acf15f9c2424</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:26b30773d000e060083a303745991efa53a5251e401da2bfb0e13818048b8d47" data-rendered-digest="sha256:9284b0094b338d511287f9d8be496254e9da73339700315a761993758a910f9f" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/15505229-efec-4d01-8e71-acf15f9c2424/15505229-efec-4d01-8e71-acf15f9c2424.m9-20261224.png" alt="Links stehen über vier Kindern Stapel mit 13, 4, 0 und 11 Heften, zusammen 28. In der Mitte sind die Hefte gleichmäßig verteilt: 28 : 4 = 7, also hat jedes Kind 7 Hefte, und das Kind mit 0 zählt mit. Rechts stehen die vier Zahlen in den Zellen A1 bis A4 einer Tabelle, und die Eingabe =MITTELWERT(A1:A4) ergibt in Zelle A5 die 7. Unten steht: Das Mittel sagt, wie viel jedes Kind hätte, wenn alle gleich viel hätten.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-15505229-efec-4d01-8e71-acf15f9c2424-description-heading">
+        <p class="section-heading" id="goal-15505229-efec-4d01-8e71-acf15f9c2424-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann das arithmetische Mittel aus Daten bestimmen, auch mit einem Tabellenkalkulationsprogramm berechnen, und seine Bedeutung bei der Interpretation von Daten im Kontext erläutern.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-15505229-efec-4d01-8e71-acf15f9c2424-requires-heading">
+          <p class="section-heading" id="goal-15505229-efec-4d01-8e71-acf15f9c2424-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-15505229-efec-4d01-8e71-acf15f9c2424-reverse-heading">
+          <p class="section-heading" id="goal-15505229-efec-4d01-8e71-acf15f9c2424-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-2242c379-ddbb-4f03-8aed-13f49a4674e8"><span>Median bestimmen und mit dem arithmetischen Mittel vergleichen</span><code>2242c379-ddbb-4f03-8aed-13f49a4674e8</code><span class="reference-page">S. 6</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-15505229-efec-4d01-8e71-acf15f9c2424-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-15505229-efec-4d01-8e71-acf15f9c2424-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-91571d3f-3651-4477-ba21-320fc4077453" rel="noreferrer noopener"><span>Absolute und relative Häufigkeiten bestimmen und darstellen</span> <code>91571d3f-3651-4477-ba21-320fc4077453</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-15505229-efec-4d01-8e71-acf15f9c2424-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-15505229-efec-4d01-8e71-acf15f9c2424-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2" rel="noreferrer noopener"><span>Spannweite und Quartile bestimmen und Boxplots erstellen</span> <code>3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-e402f330-8ac6-525f-b3ff-bc4be229d131" rel="noreferrer noopener"><span>Streuungsmaße von Daten bestimmen und deuten</span> <code>e402f330-8ac6-525f-b3ff-bc4be229d131</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:87741913df06976dddd2ebf399cf0ea8cefa14b3c3d1d68a2d98309c213abf99</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=15505229-efec-4d01-8e71-acf15f9c2424&amp;goalFingerprint=sha256%3A87741913df06976dddd2ebf399cf0ea8cefa14b3c3d1d68a2d98309c213abf99&amp;pageFingerprint=sha256%3Af5d62ff1b2953b1a0062e2f82cf9d36bab105e44b344a6c07ce6e16009a11edc&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8" data-goal-id="2242c379-ddbb-4f03-8aed-13f49a4674e8" data-page-number="6" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-title"><a class="goal-self-link" href="#goal-2242c379-ddbb-4f03-8aed-13f49a4674e8">Median bestimmen und mit dem arithmetischen Mittel vergleichen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>2242c379-ddbb-4f03-8aed-13f49a4674e8</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:20b6fbe8a24a051a20cbb68ebe7f5166c696509f355df55432b600dd291f92a2" data-rendered-digest="sha256:1f85b80a332589b59bb8cd73f87e72eed84adf4ac21bb6de40b9552caa1f65c1" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/2242c379-ddbb-4f03-8aed-13f49a4674e8/2242c379-ddbb-4f03-8aed-13f49a4674e8.m9-20261224.jpg" alt="Die geordneten Werte 2, 3, 4, 5 und 100 stehen in einer Reihe. Ein Pfeil zeigt auf den mittleren Wert, also ist der Median 4. Das arithmetische Mittel ist (2 + 3 + 4 + 5 + 100) : 5 = 22,8, weil der Ausreißer 100 es nach oben zieht. Auf zwei Bändern steht: Ein Ausreißer ändert den Median kaum, den Durchschnitt aber stark.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-description-heading">
+        <p class="section-heading" id="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann zu Datensätzen den Median bestimmen, ihn als weiteren Lagewert neben dem arithmetischen Mittel deuten und die Aussagekraft beider Kenngrößen in Sachzusammenhängen kritisch vergleichen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-requires-heading">
+          <p class="section-heading" id="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-15505229-efec-4d01-8e71-acf15f9c2424"><span>Arithmetisches Mittel bestimmen und deuten</span><code>15505229-efec-4d01-8e71-acf15f9c2424</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-reverse-heading">
+          <p class="section-heading" id="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-2242c379-ddbb-4f03-8aed-13f49a4674e8-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-616c72a4-972d-5cc0-b903-e2a24bcb150c" rel="noreferrer noopener"><span>Lageparameter für Datenanalysen auswählen und vergleichen</span> <code>616c72a4-972d-5cc0-b903-e2a24bcb150c</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 6 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:1c76dda01bd509d5c102611a6b978f987beecb946c9904e77a873787ab807871</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=2242c379-ddbb-4f03-8aed-13f49a4674e8&amp;goalFingerprint=sha256%3A1c76dda01bd509d5c102611a6b978f987beecb946c9904e77a873787ab807871&amp;pageFingerprint=sha256%3Afd8fff4e75e3cf6ccc4b61f70c3c719a7c02d0814713b50922c4dbef7597166e&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=6" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-34200b88-c616-58f6-aa03-efb9fd766f88" data-goal-id="34200b88-c616-58f6-aa03-efb9fd766f88" data-page-number="7" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-34200b88-c616-58f6-aa03-efb9fd766f88-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-34200b88-c616-58f6-aa03-efb9fd766f88-title"><a class="goal-self-link" href="#goal-34200b88-c616-58f6-aa03-efb9fd766f88">Mittelsenkrechten konstruieren und begründen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>34200b88-c616-58f6-aa03-efb9fd766f88</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:86092329ee4a0652b1ba3df44e0806d7444e56128fb62266e7eb74ba721af6bd" data-rendered-digest="sha256:ed73a85198d691874db289b0a139533c2e5adcd94cef811f5f7103a40a341180" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/34200b88-c616-58f6-aa03-efb9fd766f88/34200b88-c616-58f6-aa03-efb9fd766f88.phase2-20261203.png" alt="Durch M, den Mittelpunkt von AB, verläuft die Mittelsenkrechte g. P liegt auf g, die Strecken PA und PB sind gleich lang.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-34200b88-c616-58f6-aa03-efb9fd766f88-description-heading">
+        <p class="section-heading" id="goal-34200b88-c616-58f6-aa03-efb9fd766f88-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann die Mittelsenkrechte einer Strecke mit Geodreieck und Zirkel konstruieren und die Konstruktion mithilfe gleicher Abstände zu den Endpunkten begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-34200b88-c616-58f6-aa03-efb9fd766f88-requires-heading">
+          <p class="section-heading" id="goal-34200b88-c616-58f6-aa03-efb9fd766f88-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-34200b88-c616-58f6-aa03-efb9fd766f88-reverse-heading">
+          <p class="section-heading" id="goal-34200b88-c616-58f6-aa03-efb9fd766f88-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-34200b88-c616-58f6-aa03-efb9fd766f88-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-34200b88-c616-58f6-aa03-efb9fd766f88-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-1dd0266c-41b4-5481-b64b-7b718cfe799b" rel="noreferrer noopener"><span>Kreise aus Mittelpunkt und Radius zeichnen und begründen</span> <code>1dd0266c-41b4-5481-b64b-7b718cfe799b</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-2331caf2-ccb2-5492-9fc6-48763b848bae" rel="noreferrer noopener"><span>Winkel messen, zeichnen und benennen</span> <code>2331caf2-ccb2-5492-9fc6-48763b848bae</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-c31d3a7a-778b-5ae3-9aa4-7b5674047f83" rel="noreferrer noopener"><span>Parallele und senkrechte Geraden konstruieren</span> <code>c31d3a7a-778b-5ae3-9aa4-7b5674047f83</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-34200b88-c616-58f6-aa03-efb9fd766f88-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-34200b88-c616-58f6-aa03-efb9fd766f88-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-b174a9db-01b0-5b35-b3da-b8287213c2ba" rel="noreferrer noopener"><span>Plätze auf der Gemeindewiese</span> <code>b174a9db-01b0-5b35-b3da-b8287213c2ba</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-dcda6fdf-108f-5ea1-bce7-6f30d6443517" rel="noreferrer noopener"><span>Seitenhalbierende in Dreiecken konstruieren</span> <code>dcda6fdf-108f-5ea1-bce7-6f30d6443517</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-cf8c5677-f3c5-5563-8f0a-68443fbab7bf" rel="noreferrer noopener"><span>Geometrische Probleme mit Ortslinien konstruieren</span> <code>cf8c5677-f3c5-5563-8f0a-68443fbab7bf</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 7 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:dc4dca8134d1219547f517d7be16083e560c3fe8b89d43b3604c77c872a55961</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=34200b88-c616-58f6-aa03-efb9fd766f88&amp;goalFingerprint=sha256%3Adc4dca8134d1219547f517d7be16083e560c3fe8b89d43b3604c77c872a55961&amp;pageFingerprint=sha256%3A0d976006debe1c1eb3971a5728b007fe553285d6a270174552ef676b045d833f&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=7" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-f509a549-aee5-5468-af73-5b1efa3f342c" data-goal-id="f509a549-aee5-5468-af73-5b1efa3f342c" data-page-number="8" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-f509a549-aee5-5468-af73-5b1efa3f342c-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-f509a549-aee5-5468-af73-5b1efa3f342c-title"><a class="goal-self-link" href="#goal-f509a549-aee5-5468-af73-5b1efa3f342c">Winkelhalbierende konstruieren und begründen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>f509a549-aee5-5468-af73-5b1efa3f342c</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:2a8c41aa3a453223de211faf8331f55d5853ff6c74dbd089cd13b9f82c281c32" data-rendered-digest="sha256:b5e6cd3e5e8f07137088a534aaa6b9a94dcd63231fb2e27ecfb44f5ed2373d17" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/f509a549-aee5-5468-af73-5b1efa3f342c/f509a549-aee5-5468-af73-5b1efa3f342c.png" alt="Das Bild führt die Zirkelkonstruktion an einem spitzen Winkel mit den Punkten D, E und F vor und zeigt die gleich langen Lote zu beiden Schenkeln.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-f509a549-aee5-5468-af73-5b1efa3f342c-description-heading">
+        <p class="section-heading" id="goal-f509a549-aee5-5468-af73-5b1efa3f342c-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann die Winkelhalbierende eines Winkels mit Geodreieck und Zirkel konstruieren und die Konstruktion mithilfe gleicher Abstände zu den Schenkeln begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-f509a549-aee5-5468-af73-5b1efa3f342c-requires-heading">
+          <p class="section-heading" id="goal-f509a549-aee5-5468-af73-5b1efa3f342c-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-f509a549-aee5-5468-af73-5b1efa3f342c-reverse-heading">
+          <p class="section-heading" id="goal-f509a549-aee5-5468-af73-5b1efa3f342c-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-f509a549-aee5-5468-af73-5b1efa3f342c-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f509a549-aee5-5468-af73-5b1efa3f342c-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-31a89d59-7d45-5e60-a8e8-561001b05f2d" rel="noreferrer noopener"><span>Punktmengen zu Abstandsbedingungen darstellen und begründen</span> <code>31a89d59-7d45-5e60-a8e8-561001b05f2d</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-2331caf2-ccb2-5492-9fc6-48763b848bae" rel="noreferrer noopener"><span>Winkel messen, zeichnen und benennen</span> <code>2331caf2-ccb2-5492-9fc6-48763b848bae</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-c31d3a7a-778b-5ae3-9aa4-7b5674047f83" rel="noreferrer noopener"><span>Parallele und senkrechte Geraden konstruieren</span> <code>c31d3a7a-778b-5ae3-9aa4-7b5674047f83</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-f509a549-aee5-5468-af73-5b1efa3f342c-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f509a549-aee5-5468-af73-5b1efa3f342c-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-b174a9db-01b0-5b35-b3da-b8287213c2ba" rel="noreferrer noopener"><span>Plätze auf der Gemeindewiese</span> <code>b174a9db-01b0-5b35-b3da-b8287213c2ba</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-cf8c5677-f3c5-5563-8f0a-68443fbab7bf" rel="noreferrer noopener"><span>Geometrische Probleme mit Ortslinien konstruieren</span> <code>cf8c5677-f3c5-5563-8f0a-68443fbab7bf</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 8 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:6e9ee93b9dd50d95bafb3a9a603c33b27209e727e86fe4a89de47ec120f7243e</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=f509a549-aee5-5468-af73-5b1efa3f342c&amp;goalFingerprint=sha256%3A6e9ee93b9dd50d95bafb3a9a603c33b27209e727e86fe4a89de47ec120f7243e&amp;pageFingerprint=sha256%3Ae46aa54c1d38cdde0cadb704c083fe85f1b5946c7f64d038c55cbc3cb27decf5&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=8" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-8da730f1-8947-498d-9e78-7fb20b00a994" data-goal-id="8da730f1-8947-498d-9e78-7fb20b00a994" data-page-number="9" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-8da730f1-8947-498d-9e78-7fb20b00a994-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-8da730f1-8947-498d-9e78-7fb20b00a994-title"><a class="goal-self-link" href="#goal-8da730f1-8947-498d-9e78-7fb20b00a994">Symmetrien in Figuren erkennen und beschreiben</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>8da730f1-8947-498d-9e78-7fb20b00a994</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:26d942aafb9c9295bb334d7789bc8c44f79d6173f8ff01df0c74f34d03506256" data-rendered-digest="sha256:5bad004d0158c9f09f396d23bfe1b8874f2db11dc2bab7bb5d59644f36949f65" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/8da730f1-8947-498d-9e78-7fb20b00a994/8da730f1-8947-498d-9e78-7fb20b00a994.jpg" alt="Das Bild stellt ein gleichschenkliges Dreieck, ein Rechteck und ein unregelmäßiges Viereck mit einer, zwei und keiner Symmetrieachse gegenüber.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-8da730f1-8947-498d-9e78-7fb20b00a994-description-heading">
+        <p class="section-heading" id="goal-8da730f1-8947-498d-9e78-7fb20b00a994-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Symmetrien in ebenen Figuren erkennen, geeignete Symmetrieachsen oder Symmetrieeigenschaften benennen und die Beobachtungen fachsprachlich beschreiben.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-8da730f1-8947-498d-9e78-7fb20b00a994-requires-heading">
+          <p class="section-heading" id="goal-8da730f1-8947-498d-9e78-7fb20b00a994-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-8da730f1-8947-498d-9e78-7fb20b00a994-reverse-heading">
+          <p class="section-heading" id="goal-8da730f1-8947-498d-9e78-7fb20b00a994-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-de393ab3-d2af-5476-8b46-315185abb805"><span>Besondere Dreiecke untersuchen</span><code>de393ab3-d2af-5476-8b46-315185abb805</code><span class="reference-page">S. 17</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-8da730f1-8947-498d-9e78-7fb20b00a994-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-8da730f1-8947-498d-9e78-7fb20b00a994-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-2331caf2-ccb2-5492-9fc6-48763b848bae" rel="noreferrer noopener"><span>Winkel messen, zeichnen und benennen</span> <code>2331caf2-ccb2-5492-9fc6-48763b848bae</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-8da730f1-8947-498d-9e78-7fb20b00a994-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-8da730f1-8947-498d-9e78-7fb20b00a994-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-b0342d14-c69a-5404-9d34-c0d6446c4c58" rel="noreferrer noopener"><span>Zeichen einer erfundenen Schrift</span> <code>b0342d14-c69a-5404-9d34-c0d6446c4c58</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-6833664b-bd8b-44a2-95bc-c0b78ff89e31" rel="noreferrer noopener"><span>Kongruente und ähnliche Figuren erkennen und Eigenschaften geometrischer Abbildungen beschreiben</span> <code>6833664b-bd8b-44a2-95bc-c0b78ff89e31</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 9 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:87eda4508ccf8eaaac626ed7c763f3eab6a146b119c002ca225ddeb1863da642</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=8da730f1-8947-498d-9e78-7fb20b00a994&amp;goalFingerprint=sha256%3A87eda4508ccf8eaaac626ed7c763f3eab6a146b119c002ca225ddeb1863da642&amp;pageFingerprint=sha256%3A7fa4614294725f97308825f31c115f83559527504f17e059f5e9dfc34690c264&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=9" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca" data-goal-id="c1f50bcc-7848-4e49-b9de-0ec030cc6bca" data-page-number="10" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-title"><a class="goal-self-link" href="#goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca">Proportionale Zusammenhänge mit Quotientengleichheit prüfen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>c1f50bcc-7848-4e49-b9de-0ec030cc6bca</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:2b4d6f42a3c300b5c778579ebabebd28484c8e94ae552d0550364fae2908e1d2" data-rendered-digest="sha256:2b115b2cb8aeebf16b9af9fc497fcce9e3f2291f3af7bc744806d2b3211867aa" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/c1f50bcc-7848-4e49-b9de-0ec030cc6bca/c1f50bcc-7848-4e49-b9de-0ec030cc6bca.jpg" alt="Das Bild prüft Obstpreise mit dem dreimal gleichen Quotienten 3 Euro je Kilogramm und widerlegt die Proportionalität bei den Quotienten 3 und 2,5.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-description-heading">
+        <p class="section-heading" id="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in Tabellen und Sachsituationen prüfen, ob das Verhältnis zugeordneter Größen konstant ist, und die Quotientengleichheit fachsprachlich begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-requires-heading">
+          <p class="section-heading" id="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-2bb4bb91-7929-483a-b735-44275f6b5cdc"><span>Zuordnungen analysieren</span><code>2bb4bb91-7929-483a-b735-44275f6b5cdc</code><span class="reference-page">S. 2</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-reverse-heading">
+          <p class="section-heading" id="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44"><span>Proportionale Zuordnungen als Ursprungsgeraden deuten und darstellen</span><code>f3167cab-bb23-4bb9-8a27-22e3c5015d44</code><span class="reference-page">S. 11</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-fa72cf74-a31e-402e-90d7-422c118f4a5b" rel="noreferrer noopener"><span>Umgekehrt proportionale Größen mit Hyperbeln beschreiben</span> <code>fa72cf74-a31e-402e-90d7-422c118f4a5b</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 10 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:41d307de060e1edc2e7dd65de65b0c01dbe4fc682d42747ddcad5f81e4dfd1fc</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=c1f50bcc-7848-4e49-b9de-0ec030cc6bca&amp;goalFingerprint=sha256%3A41d307de060e1edc2e7dd65de65b0c01dbe4fc682d42747ddcad5f81e4dfd1fc&amp;pageFingerprint=sha256%3Afd041f4faf25db75dde15aaa43c17a493693e6ed52354dd231c5054adc5c5114&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=10" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44" data-goal-id="f3167cab-bb23-4bb9-8a27-22e3c5015d44" data-page-number="11" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-title"><a class="goal-self-link" href="#goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44">Proportionale Zuordnungen als Ursprungsgeraden deuten und darstellen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>f3167cab-bb23-4bb9-8a27-22e3c5015d44</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:69b1ded879561be0716cc12196c6d5d90e2e039a63d3895f6e2bff8d2d9e4d6a" data-rendered-digest="sha256:70999a00982f9f92bada0125825ce9e10062be57ea7c82ff6b32bcc35b3a7926" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/f3167cab-bb23-4bb9-8a27-22e3c5015d44/f3167cab-bb23-4bb9-8a27-22e3c5015d44.jpg" alt="Das Bild verbindet y = 2x mit den Tabellenpaaren bis 3 und 6 und der Ursprungsgeraden durch dieselben Punkte.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-description-heading">
+        <p class="section-heading" id="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann proportionale Zuordnungen in Tabellen und als Ursprungsgeraden in Graphen darstellen und deuten und dabei erläutern, dass bei Eingabewerten ungleich null der konstante Quotient aus Ausgabe- und Eingabewert der Steigung der Geraden entspricht.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-requires-heading">
+          <p class="section-heading" id="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-c1f50bcc-7848-4e49-b9de-0ec030cc6bca"><span>Proportionale Zusammenhänge mit Quotientengleichheit prüfen</span><code>c1f50bcc-7848-4e49-b9de-0ec030cc6bca</code><span class="reference-page">S. 10</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-reverse-heading">
+          <p class="section-heading" id="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f3167cab-bb23-4bb9-8a27-22e3c5015d44-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-a157b619-e875-5db6-b26a-607a39de00dc" rel="noreferrer noopener"><span>Aufgabe 4 (Jahrgangsstufe 7, 7 BE)</span> <code>a157b619-e875-5db6-b26a-607a39de00dc</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-bac1dd75-a55a-5cc6-94cc-e050917f4c9d" rel="noreferrer noopener"><span>Holunder für das Schulfest</span> <code>bac1dd75-a55a-5cc6-94cc-e050917f4c9d</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186" rel="noreferrer noopener"><span>Lineare Funktionen beschreiben</span> <code>af3d6bff-c5fb-4ec6-a9f0-c0be09fc9186</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 11 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:76bcd611bad1d57ad625989a86db144eaea64fb8c8b760f078405e9686e72bd7</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=f3167cab-bb23-4bb9-8a27-22e3c5015d44&amp;goalFingerprint=sha256%3A76bcd611bad1d57ad625989a86db144eaea64fb8c8b760f078405e9686e72bd7&amp;pageFingerprint=sha256%3Aba7713377d7228028845384429caac2b6613061dc4c39958626dc50322fdc27b&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=11" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a" data-goal-id="71d43fcc-d787-4874-ae4a-2336364e9c0a" data-page-number="12" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-title"><a class="goal-self-link" href="#goal-71d43fcc-d787-4874-ae4a-2336364e9c0a">Grundaufgaben der Prozentrechnung lösen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>71d43fcc-d787-4874-ae4a-2336364e9c0a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:0219cd491f91d0e6db7479709b2ad82dfb0c9e0d54da7f06cb3edeffdaeb9ba8" data-rendered-digest="sha256:9beb0507bde42c23996ec9bbfe4a8f1fd764f70560ee7dfd52218e501cad2378" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/71d43fcc-d787-4874-ae4a-2336364e9c0a/71d43fcc-d787-4874-ae4a-2336364e9c0a.jpg" alt="Das Bild rechnet mit 80 Euro, 15 Euro und 18 Euro je eine der drei Grundaufgaben mit der Grundgleichung vor.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-description-heading">
+        <p class="section-heading" id="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in einfachen Sachzusammenhängen wie Rabatt und Zins aus zwei der Größen Grundwert, Prozentwert und Prozentsatz die dritte bestimmen und dabei die Grundgleichung der Prozentrechnung und den Dreisatz nachvollziehbar anwenden.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-requires-heading">
+          <p class="section-heading" id="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-reverse-heading">
+          <p class="section-heading" id="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a"><span>Einfache Zinsrechnung im Prozentkontext anwenden</span><code>bd8fd6d5-7155-45a5-96f0-008a4e9acb3a</code><span class="reference-page">S. 15</span></a></li><li><a href="#goal-72b6bfa5-8e34-4029-8f85-0277207c485e"><span>Prozentangaben in Texten deuten und prüfen</span><code>72b6bfa5-8e34-4029-8f85-0277207c485e</code><span class="reference-page">S. 13</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-71d43fcc-d787-4874-ae4a-2336364e9c0a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-596345cd-679e-5c7b-955f-e8cb1ec81e96" rel="noreferrer noopener"><span>Einfache proportionale Sachaufgaben mit Dreisatz lösen</span> <code>596345cd-679e-5c7b-955f-e8cb1ec81e96</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-ca8b2e67-7d14-5baf-8404-26820fe3d548" rel="noreferrer noopener"><span>Brüche und Dezimalbrüche ineinander umwandeln</span> <code>ca8b2e67-7d14-5baf-8404-26820fe3d548</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 12 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:554dfef313d575a2bda811a07978be0b781c92ed568ff805ca6451690370d297</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=71d43fcc-d787-4874-ae4a-2336364e9c0a&amp;goalFingerprint=sha256%3A554dfef313d575a2bda811a07978be0b781c92ed568ff805ca6451690370d297&amp;pageFingerprint=sha256%3A1c709d1da93038b37ea65a351dea297d71748a1514038ce52bf7600dea08e5ad&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=12" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-72b6bfa5-8e34-4029-8f85-0277207c485e" data-goal-id="72b6bfa5-8e34-4029-8f85-0277207c485e" data-page-number="13" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-title"><a class="goal-self-link" href="#goal-72b6bfa5-8e34-4029-8f85-0277207c485e">Prozentangaben in Texten deuten und prüfen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>72b6bfa5-8e34-4029-8f85-0277207c485e</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:8c4fae29ce9f9e56b86b47d58c811cbe8954f91a940756ed21a3a062ac0dc30c" data-rendered-digest="sha256:57734faf021eb34f62e70b9f1ca9967d60720886d6c80ca1811d42bb52f7bddd" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/72b6bfa5-8e34-4029-8f85-0277207c485e/72b6bfa5-8e34-4029-8f85-0277207c485e.jpg" alt="Das Bild übersetzt drei von fünf und jeder Siebte in 60 % und rund 14 % und nennt den Schritt von 20 % auf 25 % einen Anstieg um 5 Prozentpunkte.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-description-heading">
+        <p class="section-heading" id="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Prozentangaben in einfachen Texten erschließen, mathematisch relevante Informationen herausarbeiten, zwischen Prozent und Prozentpunkten unterscheiden und gebräuchliche alternative Darstellungen wie &quot;jeder Siebte&quot; oder &quot;drei von fünf&quot; kritisch prüfen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-requires-heading">
+          <p class="section-heading" id="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-71d43fcc-d787-4874-ae4a-2336364e9c0a"><span>Grundaufgaben der Prozentrechnung lösen</span><code>71d43fcc-d787-4874-ae4a-2336364e9c0a</code><span class="reference-page">S. 12</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-reverse-heading">
+          <p class="section-heading" id="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-804d7443-9976-5d81-a47d-1601f42f7e0e"><span>Prozentrechnungen in anspruchsvolleren Sachzusammenhängen anwenden</span><code>804d7443-9976-5d81-a47d-1601f42f7e0e</code><span class="reference-page">S. 14</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-72b6bfa5-8e34-4029-8f85-0277207c485e-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-47c515c9-2174-58c7-a844-6865fc67c243" rel="noreferrer noopener"><span>Aufgabe 6 (Jahrgangsstufe 6, 6 BE)</span> <code>47c515c9-2174-58c7-a844-6865fc67c243</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2" rel="noreferrer noopener"><span>Spannweite und Quartile bestimmen und Boxplots erstellen</span> <code>3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 13 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:d17bb9c064b69fdbf229ad73aea306435b87db301ce3c81871a6b8e50b480526</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=72b6bfa5-8e34-4029-8f85-0277207c485e&amp;goalFingerprint=sha256%3Ad17bb9c064b69fdbf229ad73aea306435b87db301ce3c81871a6b8e50b480526&amp;pageFingerprint=sha256%3Ad433b51996b74388d62f909e84f7cc37497cafe551a87a203d670e5329087c46&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=13" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-804d7443-9976-5d81-a47d-1601f42f7e0e" data-goal-id="804d7443-9976-5d81-a47d-1601f42f7e0e" data-page-number="14" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-title"><a class="goal-self-link" href="#goal-804d7443-9976-5d81-a47d-1601f42f7e0e">Prozentrechnungen in anspruchsvolleren Sachzusammenhängen anwenden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>804d7443-9976-5d81-a47d-1601f42f7e0e</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:416e980871ccf5ace7c41d123aac1bf7f236ece911c13fe7a8454046becbd329" data-rendered-digest="sha256:c287695e05e2b4aafb3429c3a9716fb02c6d2096c9d984b456ce4820f9a47271" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/804d7443-9976-5d81-a47d-1601f42f7e0e/804d7443-9976-5d81-a47d-1601f42f7e0e.jpg" alt="Das Bild rechnet den Weg 80 Euro, 60 Euro, 66 Euro mit wechselndem Grundwert und prüft beide Zwischenwerte.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-description-heading">
+        <p class="section-heading" id="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Prozentrechnungen in mehrschrittigen Sachzusammenhängen anwenden, Zwischenergebnisse prüfen und die Bedeutung der Prozentsätze im Kontext erläutern.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-requires-heading">
+          <p class="section-heading" id="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-72b6bfa5-8e34-4029-8f85-0277207c485e"><span>Prozentangaben in Texten deuten und prüfen</span><code>72b6bfa5-8e34-4029-8f85-0277207c485e</code><span class="reference-page">S. 13</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-reverse-heading">
+          <p class="section-heading" id="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-804d7443-9976-5d81-a47d-1601f42f7e0e-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-31429c52-dc82-5e2c-862f-db2cdf7361d7" rel="noreferrer noopener"><span>Pullis der Schülerfirma</span> <code>31429c52-dc82-5e2c-862f-db2cdf7361d7</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-bb736def-061a-5371-b5c9-cc695f85cd3a" rel="noreferrer noopener"><span>Aufgabe 6 (Jahrgangsstufe 7, 4 BE)</span> <code>bb736def-061a-5371-b5c9-cc695f85cd3a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-1842da92-ca2c-5fed-a946-e6413a6285bb" rel="noreferrer noopener"><span>Zinssatz tabellarisch näherungsweise bestimmen</span> <code>1842da92-ca2c-5fed-a946-e6413a6285bb</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 14 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:79f66b0d83b8c4447632795e558c1c467406a1570111cb7b8144d3191b27314e</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=804d7443-9976-5d81-a47d-1601f42f7e0e&amp;goalFingerprint=sha256%3A79f66b0d83b8c4447632795e558c1c467406a1570111cb7b8144d3191b27314e&amp;pageFingerprint=sha256%3A01c82b60ba3ab32a2ee6e66cbe7dd75e34e5453608f65f6ed386fec594e8320c&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=14" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a" data-goal-id="bd8fd6d5-7155-45a5-96f0-008a4e9acb3a" data-page-number="15" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-title"><a class="goal-self-link" href="#goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a">Einfache Zinsrechnung im Prozentkontext anwenden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>bd8fd6d5-7155-45a5-96f0-008a4e9acb3a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:f6fd735d75e0d19fb2e622c45710657d1bce327d162d9111f78c59c632193095" data-rendered-digest="sha256:430a454b790133a0adbec1faa8e9dd421b0c330a8ba4a1b42c474b5517fe1d9f" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/bd8fd6d5-7155-45a5-96f0-008a4e9acb3a/bd8fd6d5-7155-45a5-96f0-008a4e9acb3a.jpg" alt="Das Bild führt ein Sparbeispiel mit 200 EUR, 3 % und einem Jahr bis zum Endbetrag 206 EUR vor.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-description-heading">
+        <p class="section-heading" id="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann einfache Zinsprobleme in vertrauten Sachzusammenhängen als Prozentrechnung darstellen und lösen sowie die Ergebnisse nachvollziehbar im Kontext deuten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-requires-heading">
+          <p class="section-heading" id="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-71d43fcc-d787-4874-ae4a-2336364e9c0a"><span>Grundaufgaben der Prozentrechnung lösen</span><code>71d43fcc-d787-4874-ae4a-2336364e9c0a</code><span class="reference-page">S. 12</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-reverse-heading">
+          <p class="section-heading" id="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-bd8fd6d5-7155-45a5-96f0-008a4e9acb3a-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-31429c52-dc82-5e2c-862f-db2cdf7361d7" rel="noreferrer noopener"><span>Pullis der Schülerfirma</span> <code>31429c52-dc82-5e2c-862f-db2cdf7361d7</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-bb736def-061a-5371-b5c9-cc695f85cd3a" rel="noreferrer noopener"><span>Aufgabe 6 (Jahrgangsstufe 7, 4 BE)</span> <code>bb736def-061a-5371-b5c9-cc695f85cd3a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-367a59ce-a388-5c93-b6f9-a3b0c6c3b45e" rel="noreferrer noopener"><span>Begriffe des Zinseszinses erläutern</span> <code>367a59ce-a388-5c93-b6f9-a3b0c6c3b45e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-1842da92-ca2c-5fed-a946-e6413a6285bb" rel="noreferrer noopener"><span>Zinssatz tabellarisch näherungsweise bestimmen</span> <code>1842da92-ca2c-5fed-a946-e6413a6285bb</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 15 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:a33582c8922091522465eee59995ac82f59624879d2af4e7829c022d927bbe30</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=bd8fd6d5-7155-45a5-96f0-008a4e9acb3a&amp;goalFingerprint=sha256%3Aa33582c8922091522465eee59995ac82f59624879d2af4e7829c022d927bbe30&amp;pageFingerprint=sha256%3A388933e0e241e917f8fae4fda4a8837c148b69600d2fc6e384a93cd033b4e31b&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=15" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e" data-goal-id="fc047e6e-5d6d-460f-99fc-ade3a23b9a8e" data-page-number="16" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-title"><a class="goal-self-link" href="#goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e">Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>fc047e6e-5d6d-460f-99fc-ade3a23b9a8e</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:f1ccb058e6fa41ee7e6ae4152d6c41aaff6fac5a1d6fdd67eb586687353b196b" data-rendered-digest="sha256:28a15e7f53987ef08eac74cc8217d654bc733c412da5a0ca2af951c32f23585a" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/fc047e6e-5d6d-460f-99fc-ade3a23b9a8e/fc047e6e-5d6d-460f-99fc-ade3a23b9a8e.m9-20261224.png" alt="Drei Felder zeigen Winkelbeziehungen. A: Eine Gerade schneidet zwei parallele Geraden g und h; für die Innenwinkel α und β auf derselben Seite gilt: Wenn g ∥ h, dann α + β = 180°. B: Im Dreieck ist α + β + γ = 180°. C: Eine Diagonale teilt das Viereck in zwei Dreiecke, also ist α + β + γ + δ = 180° + 180° = 360°.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-description-heading">
+        <p class="section-heading" id="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Winkelbeziehungen an Parallelen, in Dreiecken und in Vielecken fachsprachlich beschreiben und diese Beziehungen für einfache geometrische Argumentationen nutzen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-requires-heading">
+          <p class="section-heading" id="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-reverse-heading">
+          <p class="section-heading" id="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-f0a49da2-018b-4cda-adbd-27047b610a0f"><span>Kongruenzsätze anwenden und begründen</span><code>f0a49da2-018b-4cda-adbd-27047b610a0f</code><span class="reference-page">S. 18</span></a></li><li><a href="#goal-de393ab3-d2af-5476-8b46-315185abb805"><span>Besondere Dreiecke untersuchen</span><code>de393ab3-d2af-5476-8b46-315185abb805</code><span class="reference-page">S. 17</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-c31d3a7a-778b-5ae3-9aa4-7b5674047f83" rel="noreferrer noopener"><span>Parallele und senkrechte Geraden konstruieren</span> <code>c31d3a7a-778b-5ae3-9aa4-7b5674047f83</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-b37851f1-d64a-47ec-a54a-1e70fa5586a9" rel="noreferrer noopener"><span>Besondere Linien in Dreiecken beschreiben</span> <code>b37851f1-d64a-47ec-a54a-1e70fa5586a9</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 16 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:e74256d7d55f0a954c7be30cd75e037712db87dc259450ef3aa0108f6f9556d1</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=fc047e6e-5d6d-460f-99fc-ade3a23b9a8e&amp;goalFingerprint=sha256%3Ae74256d7d55f0a954c7be30cd75e037712db87dc259450ef3aa0108f6f9556d1&amp;pageFingerprint=sha256%3A84e4fe28afb861081a043ba2603ab75577af37e42b9fb04f50bf751b6148640f&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=16" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-de393ab3-d2af-5476-8b46-315185abb805" data-goal-id="de393ab3-d2af-5476-8b46-315185abb805" data-page-number="17" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-de393ab3-d2af-5476-8b46-315185abb805-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-de393ab3-d2af-5476-8b46-315185abb805-title"><a class="goal-self-link" href="#goal-de393ab3-d2af-5476-8b46-315185abb805">Besondere Dreiecke untersuchen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>de393ab3-d2af-5476-8b46-315185abb805</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:4879a493d27544f81d966741ea54a06dbdddfc4766a153f315cf70c345f556b6" data-rendered-digest="sha256:095c005cb92770c6eaabf90e612fe97186c579df281954df8a864a99b0e43081" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/de393ab3-d2af-5476-8b46-315185abb805/de393ab3-d2af-5476-8b46-315185abb805.jpg" alt="Das Bild stellt gleichseitiges, gleichschenkliges und rechtwinkliges Dreieck mit ihren Merkmalen wie 60 Grad und 90 Grad vor.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-de393ab3-d2af-5476-8b46-315185abb805-description-heading">
+        <p class="section-heading" id="goal-de393ab3-d2af-5476-8b46-315185abb805-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann rechtwinklige, spitzwinklige, stumpfwinklige, gleichschenklige und gleichseitige Dreiecke anhand ihrer Seiten- und Winkeleigenschaften identifizieren und beschreiben sowie passende Eigenschaften in einfachen Begründungen nutzen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-de393ab3-d2af-5476-8b46-315185abb805-requires-heading">
+          <p class="section-heading" id="goal-de393ab3-d2af-5476-8b46-315185abb805-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-8da730f1-8947-498d-9e78-7fb20b00a994"><span>Symmetrien in Figuren erkennen und beschreiben</span><code>8da730f1-8947-498d-9e78-7fb20b00a994</code><span class="reference-page">S. 9</span></a></li><li><a href="#goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e"><span>Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen</span><code>fc047e6e-5d6d-460f-99fc-ade3a23b9a8e</code><span class="reference-page">S. 16</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-de393ab3-d2af-5476-8b46-315185abb805-reverse-heading">
+          <p class="section-heading" id="goal-de393ab3-d2af-5476-8b46-315185abb805-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-de393ab3-d2af-5476-8b46-315185abb805-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-de393ab3-d2af-5476-8b46-315185abb805-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-41a7f68e-ef35-501d-b6d5-0b3068cbe028" rel="noreferrer noopener"><span>Das Tor von der Seite</span> <code>41a7f68e-ef35-501d-b6d5-0b3068cbe028</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-0f6c1df6-0e30-54ae-8098-e9422833ba80" rel="noreferrer noopener"><span>Lösbarkeit von Dreieckskonstruktionen begründen</span> <code>0f6c1df6-0e30-54ae-8098-e9422833ba80</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-21342eb9-9cfd-4fbf-b28e-60aa2b48f702" rel="noreferrer noopener"><span>Lage- und Winkelbeziehungen am Kreis begründen und nutzen</span> <code>21342eb9-9cfd-4fbf-b28e-60aa2b48f702</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-4d78bbcc-89b8-47f0-aa45-516199e4da5d" rel="noreferrer noopener"><span>Satz des Pythagoras anwenden</span> <code>4d78bbcc-89b8-47f0-aa45-516199e4da5d</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 17 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:45f918b14aea004e9a6d2f27a473bc87823afa37e3b9581096fedffa4203af1e</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=de393ab3-d2af-5476-8b46-315185abb805&amp;goalFingerprint=sha256%3A45f918b14aea004e9a6d2f27a473bc87823afa37e3b9581096fedffa4203af1e&amp;pageFingerprint=sha256%3Acc55afa56aa8830fd3a492b2f123e3c1df3f09e6736825dfd739c80eac638918&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=17" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-f0a49da2-018b-4cda-adbd-27047b610a0f" data-goal-id="f0a49da2-018b-4cda-adbd-27047b610a0f" data-page-number="18" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-title"><a class="goal-self-link" href="#goal-f0a49da2-018b-4cda-adbd-27047b610a0f">Kongruenzsätze anwenden und begründen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>f0a49da2-018b-4cda-adbd-27047b610a0f</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:41049bdaa8eb3233730b23b7f62b9f2c3cf5c5b3cde0bad5aab19e01bb231f60" data-rendered-digest="sha256:c81a8d4c1c641a076afe7b6b193f16abc08b750e150f0be0abea04ffa32ee88d" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/f0a49da2-018b-4cda-adbd-27047b610a0f/f0a49da2-018b-4cda-adbd-27047b610a0f.m9-20261224.jpg" alt="Feld 1 zeigt zu jedem Kongruenzsatz zwei kongruente Dreiecke: SSS mit drei gleichen Seiten, SWS mit zwei Seiten und dem eingeschlossenen Winkel, WSW mit einer Seite und den zwei anliegenden Winkeln. Feld 2 vergleicht die Dreiecke ABC und DEF: |AB| = |DE|, ∠B = ∠E = 60°, |BC| = |EF|. Feld 3 schließt daraus nach dem Kongruenzsatz SWS: ΔABC ≅ ΔDEF.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-description-heading">
+        <p class="section-heading" id="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann einen geeigneten Kongruenzsatz auswählen, seine Voraussetzungen an zwei Dreiecken prüfen und damit deren Kongruenz nachvollziehbar begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-requires-heading">
+          <p class="section-heading" id="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-fc047e6e-5d6d-460f-99fc-ade3a23b9a8e"><span>Winkelbeziehungen in Figuren beschreiben und für geometrische Argumentationen nutzen</span><code>fc047e6e-5d6d-460f-99fc-ade3a23b9a8e</code><span class="reference-page">S. 16</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-reverse-heading">
+          <p class="section-heading" id="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-3017e774-8d9f-5129-828f-7684db5afc1e"><span>Dreiecke aus Kongruenzangaben konstruieren</span><code>3017e774-8d9f-5129-828f-7684db5afc1e</code><span class="reference-page">S. 19</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f0a49da2-018b-4cda-adbd-27047b610a0f-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-21342eb9-9cfd-4fbf-b28e-60aa2b48f702" rel="noreferrer noopener"><span>Lage- und Winkelbeziehungen am Kreis begründen und nutzen</span> <code>21342eb9-9cfd-4fbf-b28e-60aa2b48f702</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-6833664b-bd8b-44a2-95bc-c0b78ff89e31" rel="noreferrer noopener"><span>Kongruente und ähnliche Figuren erkennen und Eigenschaften geometrischer Abbildungen beschreiben</span> <code>6833664b-bd8b-44a2-95bc-c0b78ff89e31</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-ffd1ae26-c461-4439-9b18-d835c8f38e1a" rel="noreferrer noopener"><span>Ähnlichkeit und Strahlensatz anwenden</span> <code>ffd1ae26-c461-4439-9b18-d835c8f38e1a</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-4d78bbcc-89b8-47f0-aa45-516199e4da5d" rel="noreferrer noopener"><span>Satz des Pythagoras anwenden</span> <code>4d78bbcc-89b8-47f0-aa45-516199e4da5d</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-b04bd2d6-21d4-5ac5-9a77-b5f950a41c24" rel="noreferrer noopener"><span>Kongruenzbeziehungen ebener Figuren untersuchen</span> <code>b04bd2d6-21d4-5ac5-9a77-b5f950a41c24</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 18 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:bac41cb6027d6dee31efe933b01a34ae6b92a41acd0ab07e5cc745fbf54e5a49</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=f0a49da2-018b-4cda-adbd-27047b610a0f&amp;goalFingerprint=sha256%3Abac41cb6027d6dee31efe933b01a34ae6b92a41acd0ab07e5cc745fbf54e5a49&amp;pageFingerprint=sha256%3Aa71f23f14a1db0921b8aa40e075c41bcbe5eeb2c16dd0cbab5aff2d327bac5b1&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=18" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-3017e774-8d9f-5129-828f-7684db5afc1e" data-goal-id="3017e774-8d9f-5129-828f-7684db5afc1e" data-page-number="19" data-chapter-ids="structure:math-m9-context-20261224-v1-scope-all" aria-labelledby="goal-3017e774-8d9f-5129-828f-7684db5afc1e-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-3017e774-8d9f-5129-828f-7684db5afc1e-title"><a class="goal-self-link" href="#goal-3017e774-8d9f-5129-828f-7684db5afc1e">Dreiecke aus Kongruenzangaben konstruieren</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>3017e774-8d9f-5129-828f-7684db5afc1e</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-1af59ed8c88a920d28b9b682">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:90cc10eb382f715b7cfc217685d2ee8c86eef357d7d651b7d71ef31877799a71" data-rendered-digest="sha256:64e6cbc3f003a997b463b70f995fb81c3bbe5a2679403a343b0cec6e6fdc90d8" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/3017e774-8d9f-5129-828f-7684db5afc1e/3017e774-8d9f-5129-828f-7684db5afc1e.png" alt="Ein Dreieck ABC mit AB = 7 cm, AC = 5 cm und BC = 6 cm liegt neben Zirkel und Geodreieck. Das Bild zeigt ein mögliches Ergebnis, nicht die Konstruktion oder deren Nachweis.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-3017e774-8d9f-5129-828f-7684db5afc1e-description-heading">
+        <p class="section-heading" id="goal-3017e774-8d9f-5129-828f-7684db5afc1e-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann ein durch zulässige Seiten- und Winkelangaben bestimmtes Dreieck mit Geodreieck und Zirkel konstruieren und die Konstruktionsschritte nachvollziehbar dokumentieren.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-3017e774-8d9f-5129-828f-7684db5afc1e-requires-heading">
+          <p class="section-heading" id="goal-3017e774-8d9f-5129-828f-7684db5afc1e-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-f0a49da2-018b-4cda-adbd-27047b610a0f"><span>Kongruenzsätze anwenden und begründen</span><code>f0a49da2-018b-4cda-adbd-27047b610a0f</code><span class="reference-page">S. 18</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-3017e774-8d9f-5129-828f-7684db5afc1e-reverse-heading">
+          <p class="section-heading" id="goal-3017e774-8d9f-5129-828f-7684db5afc1e-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-3017e774-8d9f-5129-828f-7684db5afc1e-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-3017e774-8d9f-5129-828f-7684db5afc1e-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-1dd0266c-41b4-5481-b64b-7b718cfe799b" rel="noreferrer noopener"><span>Kreise aus Mittelpunkt und Radius zeichnen und begründen</span> <code>1dd0266c-41b4-5481-b64b-7b718cfe799b</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-2331caf2-ccb2-5492-9fc6-48763b848bae" rel="noreferrer noopener"><span>Winkel messen, zeichnen und benennen</span> <code>2331caf2-ccb2-5492-9fc6-48763b848bae</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-3017e774-8d9f-5129-828f-7684db5afc1e-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-3017e774-8d9f-5129-828f-7684db5afc1e-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-0f6c1df6-0e30-54ae-8098-e9422833ba80" rel="noreferrer noopener"><span>Lösbarkeit von Dreieckskonstruktionen begründen</span> <code>0f6c1df6-0e30-54ae-8098-e9422833ba80</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-3a69dab2-3fe8-5076-a980-5b7ac1bd1127" rel="noreferrer noopener"><span>Wurzelstrecken mit dem Satz des Pythagoras konstruieren</span> <code>3a69dab2-3fe8-5076-a980-5b7ac1bd1127</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 19 von 19</span>
+      <span>Buch-Digest <code>sha256:64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26</code></span>
+      <span>Ziel-Fingerprint <code>sha256:f9564c7842c2190915f104d884b98ffd4c38527d0af89a54bf00a9808e596cda</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-m9-sek1-20261224-v45-book&amp;edition=curricular-atomic-v1&amp;goalId=3017e774-8d9f-5129-828f-7684db5afc1e&amp;goalFingerprint=sha256%3Af9564c7842c2190915f104d884b98ffd4c38527d0af89a54bf00a9808e596cda&amp;pageFingerprint=sha256%3Ac4fb39ba3afa6eb8f6c2e7f49c2d549cb3ec88a7601949826f845bff921de36e&amp;bookDigest=sha256%3A64f94e8c1fe53ae3c0a3e093f7e21ab9d9d8150d2f8844bf2c9fb9ca6544ab26&amp;page=19" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

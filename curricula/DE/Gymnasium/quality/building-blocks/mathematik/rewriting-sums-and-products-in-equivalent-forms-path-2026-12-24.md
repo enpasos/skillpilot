@@ -1,0 +1,20 @@
+Verdict: confirmed
+Edition: sha256:98e040b56e7a1097e58ac1ce5d1f0f1d7abc405d33e680ac84d15d9801d78b2f
+
+Path:
+- Goal 1: equivalence with every admissible substitution, counterexample against a fitting number; example and exercise correct.
+- Goal 2: distributive law by area and a law for every step; example and exercise correct.
+- Goal 3: expanding with a negative factor, like terms, check by substitution; example and exercise correct.
+- Goal 4: factoring out a common factor chosen by the question, check by multiplying back; example and exercise correct.
+
+Closing task:
+- A: goals 1 and 3; transfer: judging a claimed proof by one fitting number.
+- B: goal 3; transfer: term from a new situation with a negative factor.
+- C: goals 1 and 2; transfer: two counting ways shown equal by laws.
+- D: goal 4; transfer: reverse question, factor fixed by a condition and not the greatest one.
+
+Must fix: none.
+
+Should improve:
+- Align the general "missing technical term" sentence of the rubric with core C.
+- Exercise "Ein Schritt ohne Gesetz": avoid factoring language before goal 4.
