@@ -2054,6 +2054,31 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + live["viewId"]):
                     CIRCUITS.source(other)
 
+    def test_the_essentials_deck_closes_the_first_stage_that_teaches_one_of_its_goals(self):
+        from generate_physics_circuit_places import ESSENTIALS
+        origins = card_origins(authoring.graph.GOALS[ESSENTIALS])
+        for name, view in self.views.items():
+            with self.subTest(view=name):
+                target = authoring.graph.role_atoms(view)["target"]
+                seeds = course_seeds(target, authoring.graph.GOALS, view["scope"])
+                places = [(stage, child) for root in view["rootNodes"] for stage in root["children"]
+                          for child in authoring.graph.walk(stage.get("children", ()))
+                          if child.get("goalId") == ESSENTIALS]
+                if not origins & seeds:
+                    self.assertEqual(places, [])
+                    continue
+                (stage, entry), = places
+                self.assertEqual(entry, {"kind": "goalEntry", "goalId": ESSENTIALS})
+                self.assertIs(stage["children"][-1], entry)
+                first = next(stage for root in view["rootNodes"] for stage in root["children"]
+                             if stage["kind"] == "structure"
+                             and authoring.graph.role_atoms({"rootNodes": [stage]})["target"] & origins & seeds)
+                self.assertIs(stage, first)
+                if view["scope"].get("jurisdiction"):
+                    # Without the deck the published course comes back. It adds no preparation.
+                    published = CIRCUITS.source(view)
+                    self.assertNotIn(ESSENTIALS, authoring.graph.role_atoms(published)["target"])
+
     def test_rolling_cart_opens_only_the_local_motion_core(self):
         intro = CART_OPENING
         tangent = "bf8517a9-142b-5789-826a-767f3b277998"

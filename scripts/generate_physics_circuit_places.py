@@ -29,6 +29,8 @@ AFTER = {
 FLASH = "cf93e0c9-f911-5305-af90-07dbb5c9f6fa"
 PREPARATION = "physics-change-and-accumulation-preparation"
 FLASH_SECTION = "physics-change-and-accumulation"
+# The essentials deck closes the first stage that teaches one of its goals, as in the national course.
+ESSENTIALS = "d01eab0c-35d5-5b3f-b683-4e591dc19b00"
 NEW_IDS = frozenset(i for ids in AFTER.values() for i in ids) | {FLASH}
 
 
@@ -320,13 +322,30 @@ class CircuitProjection:
         view = deepcopy(published)
         raw = self.roles(view)["target"]
         seeds = course_seeds(raw, self.live, view["scope"])
-        former, learning = (seeds | {p for key in seeds for p in requires(key)}
-                            for requires in (self.course_requires, self.current_requires))
-        receipt = self._settle(view, raw, former, learning, (self.course, self.course_requires),
-                               (self.live, self.current_requires), set())
+        extra, admitted = set(), set()
+        if ESSENTIALS not in raw and (stage := self._essentials_stage(view, seeds)) is not None:
+            stage["children"].append({"kind": "goalEntry", "goalId": ESSENTIALS})
+            extra.add(id(stage["children"][-1]))
+            admitted.add(ESSENTIALS)
+        former = seeds | {p for key in seeds for p in self.course_requires(key)}
+        learning = seeds | admitted | {p for key in seeds | admitted for p in self.current_requires(key)}
+        receipt = self._settle(view, raw | admitted, former, learning, (self.course, self.course_requires),
+                               (self.live, self.current_requires), extra, admitted)
         changed = any(receipt.values())
         self.revisions[view["viewId"]] = {"beforeSha256": fingerprint(published), **receipt} if changed else None
         return view
+
+    def _essentials_stage(self, view, seeds):
+        """The stage of this view that first teaches a goal with a card of the lower secondary essentials."""
+        if ESSENTIALS not in self.live:
+            return None
+        from canonical_school_course import card_origins
+        origins = card_origins(self.live[ESSENTIALS]) & seeds
+        for root in view["rootNodes"]:
+            for stage in root.get("children", ()):
+                if stage["kind"] == "structure" and self.roles({"rootNodes": [stage]})["target"] & origins:
+                    return stage
+        return None
 
     def _retire(self, view, requires, prior_places):
         raw = self.roles(view)["target"]
