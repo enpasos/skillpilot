@@ -14,10 +14,17 @@ import java.util.regex.Pattern;
 /** Reviewed additions only. A scope filters the offer, never grants or clears a result. */
 public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> jointOrigins, Set<String> countedOrigins,
         Set<String> preparations, Set<String> nationalOrigins, boolean useProbabilityAlternative,
-        Set<String> coveredCardIds) {
+        Set<String> coveredCardIds, Set<String> curriculumGoals) {
 
     public SrsCardScope {
         coveredCardIds = Set.copyOf(coveredCardIds);
+    }
+
+    private SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> jointOrigins, Set<String> countedOrigins,
+            Set<String> preparations, Set<String> nationalOrigins, boolean useProbabilityAlternative,
+            Set<String> coveredCardIds) {
+        this(wholeDeck, cards, jointOrigins, countedOrigins, preparations, nationalOrigins,
+                useProbabilityAlternative, coveredCardIds, null);
     }
 
     public SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> jointOrigins, Set<String> countedOrigins,
@@ -94,7 +101,16 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
                 && basis.contains(TREE_AND_TABLE) && !requiredOnly.contains(TREE_AND_TABLE);
         if (!national && !alternative) return this;
         return new SrsCardScope(wholeDeck, cards, jointOrigins, countedOrigins, preparations,
-                national ? Set.copyOf(basis) : null, alternative, coveredCardIds);
+                national ? Set.copyOf(basis) : null, alternative, coveredCardIds, curriculumGoals);
+    }
+
+    /**
+     * A shared deck grows with every course that uses it. A card none of whose goals occurs in the learner's
+     * curriculum, not even as a preparation, is neither asked nor counted there. A card without a goal stays.
+     */
+    public SrsCardScope withinCurriculum(Set<String> goals) {
+        return new SrsCardScope(wholeDeck, cards, jointOrigins, countedOrigins, preparations,
+                nationalOrigins, useProbabilityAlternative, coveredCardIds, Set.copyOf(goals));
     }
 
     /** Deck metadata, independent of tag order. Rule tags never select cards or identify the deck. */
@@ -147,7 +163,7 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
         // Never empty a required deck, even when several cards are covered together.
         if (covered.isEmpty() || covered.size() == original.size()) return this;
         return new SrsCardScope(wholeDeck, cards, jointOrigins, countedOrigins, preparations,
-                nationalOrigins, useProbabilityAlternative, covered);
+                nationalOrigins, useProbabilityAlternative, covered, curriculumGoals);
     }
 
     /** Project only this edition of the question. The shared deck and the learner's card key stay intact. */
@@ -161,6 +177,7 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
         if (coveredCardIds.contains(card.id())) return false;
         var origins = card.understandingGoalIds();
         if (nationalOrigins != null && Collections.disjoint(nationalOrigins, origins)) return false;
+        if (curriculumGoals != null && !origins.isEmpty() && Collections.disjoint(curriculumGoals, origins)) return false;
         if (!wholeDeck && !cards.contains(card.id())) return true;
         if (origins.isEmpty()) return false;
         // Working with changes of speed can require a preparation alone. The extra card

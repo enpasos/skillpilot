@@ -48,6 +48,17 @@ class SrsCardRulesTest {
     }
 
     @Test
+    void aCardWhoseGoalsAreAllOutsideTheCurriculumIsNeitherAskedNorCounted() {
+        var cards = List.of(card("ordinary", "regular"), card("prep", "preparation"), card("missing", "outside"),
+                card("shared", "outside", "regular"), card("empty"));
+        var scope = SrsCardScope.UNCHANGED.withinCurriculum(Set.of("regular", "preparation"));
+        var release = new SrsCardRelease(Set.of("regular"), Set.of()).within(scope);
+        assertThat(release.countedCards(cards)).containsExactly(cards.get(0), cards.get(1), cards.get(3), cards.get(4));
+        assertThat(cards.stream().filter(release::isReleased)).containsExactly(cards.get(1), cards.get(4));
+        assertThat(SrsCardRelease.all().countedCards(cards)).hasSize(5);
+    }
+
+    @Test
     void conditionalProbabilityUsesTheEquivalentRegularGoalOnlyWhenTheOriginalIsAbsent() throws Exception {
         String deckId = "ffbdd7a9-45c6-54f1-988c-58256ca05eeb";
         String primary = "c3b9c561-dd83-5903-9ec6-49c7f51bafd5";
