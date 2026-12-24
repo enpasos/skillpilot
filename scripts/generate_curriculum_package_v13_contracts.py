@@ -39,6 +39,8 @@ PUBLICATION_PROFILE_20261217_COURSE_MAP = ROOT / source_verification.V13_CANDIDA
 PUBLICATION_PROFILE_20261218_PATH_B = ROOT / source_verification.V13_CANDIDATE_20261218_PATH_B.profile_path
 # The ledgers of the school course, renewed with each package until a further generation replaces this one.
 SCHOOL_COURSE = ROOT / "curricula/DE/Gymnasium/quality/learning-units/school-course-cards-20261223-v1"
+# Pictures of the school course that replaced one a person had approved. The new picture has no approval by a person.
+LAPSED_APPROVALS = SCHOOL_COURSE / "human-approval-lapsed.actual.json"
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -283,6 +285,40 @@ def publication_evidence_predecessor_profile() -> dict:
     return profile
 
 
+def check_lapsed_approvals(approvals: list[dict]) -> None:
+    """Every named approval belonged to a picture that a later one replaced without a new approval by a person."""
+    assert len(approvals) == len({row["goalId"] for row in approvals})
+    qa_path = ROOT / "curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json"
+    catalog_path = ROOT / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
+    qa = {row["goalId"]: row for row in load(qa_path)["records"] if not row.get("language")}
+    goals = {row["id"]: row for row in load(catalog_path)["goals"]}
+    history = {row["path"]: row for row in load(ROOT / "scripts/config/historical-goal-visualization-assets.json")["assets"]}
+    for row in approvals:
+        goal = goals[row["goalId"]]
+        current = qa[row["goalId"]]
+        assert goal["title"] == row["title"]
+        assert row["historicalHumanReviewer"] and row["historicalHumanReviewedAt"]
+        assert current["humanApproved"] == row["currentHumanApproved"] == "no"
+        assert not current["humanReviewer"] and current["humanReviewedAt"] is None
+        old = row["oldImageUrl"].removeprefix("/assets/goal-visualizations/")
+        new = row["newImageUrl"].removeprefix("/assets/goal-visualizations/")
+        assert old != new and row["oldImageSha256"] != row["newImageSha256"]
+        assert history[old]["sha256"] == row["oldImageSha256"] and history[old]["supersededBy"] == new
+        # A later picture leaves the approval lapsed. The register of replaced pictures must lead to it without a gap.
+        images = [(old, row["oldImageSha256"]), (new, row["newImageSha256"])]
+        while (latest := images[-1][0]) in history:
+            assert history[latest]["sha256"] == images[-1][1]
+            successor = history[latest]["supersededBy"]
+            assert successor not in dict(images)
+            following = history[successor]["sha256"] if successor in history else current["assetSha256"].removeprefix("sha256:")
+            images.append((successor, following))
+        assert current["imageUrl"] == "/assets/goal-visualizations/" + images[-1][0]
+        assert current["assetSha256"] == current["aiApprovedAssetSha256"] == "sha256:" + images[-1][1]
+        for path, digest in images:
+            for mirror in ("app/public/assets/goal-visualizations/", "curricula/DE/Gymnasium/visualizations/"):
+                assert hashlib.sha256((ROOT / (mirror + path)).read_bytes()).hexdigest() == digest
+
+
 def lapse_publication_profile(predecessor_path: Path, predecessor_profile: dict, evidence_path: Path,
                               successor_path: Path, successor_id: str, successor_version: str,
                               approval_count: int) -> dict:
@@ -296,28 +332,8 @@ def lapse_publication_profile(predecessor_path: Path, predecessor_profile: dict,
         "sha256": hashlib.sha256(predecessor).hexdigest(),
     }
     approvals = evidence["humanApprovalLapsed"]
-    assert len(approvals) == len({row["goalId"] for row in approvals}) == approval_count
-    qa_path = ROOT / "curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json"
-    catalog_path = ROOT / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
-    qa = {row["goalId"]: row for row in load(qa_path)["records"] if not row.get("language")}
-    goals = {row["id"]: row for row in load(catalog_path)["goals"]}
-    history = {row["path"]: row for row in load(ROOT / "scripts/config/historical-goal-visualization-assets.json")["assets"]}
-    for row in approvals:
-        goal = goals[row["goalId"]]
-        current = qa[row["goalId"]]
-        assert goal["title"] == row["title"]
-        assert row["historicalHumanReviewer"] and row["historicalHumanReviewedAt"]
-        assert current["humanApproved"] == row["currentHumanApproved"] == "no"
-        assert not current["humanReviewer"] and current["humanReviewedAt"] is None
-        assert current["imageUrl"] == row["newImageUrl"]
-        assert current["assetSha256"] == current["aiApprovedAssetSha256"] == "sha256:" + row["newImageSha256"]
-        old = row["oldImageUrl"].removeprefix("/assets/goal-visualizations/")
-        new = row["newImageUrl"].removeprefix("/assets/goal-visualizations/")
-        assert old != new and row["oldImageSha256"] != row["newImageSha256"]
-        assert history[old]["sha256"] == row["oldImageSha256"] and history[old]["supersededBy"] == new
-        for path, digest in ((old, row["oldImageSha256"]), (new, row["newImageSha256"])):
-            for mirror in ("app/public/assets/goal-visualizations/", "curricula/DE/Gymnasium/visualizations/"):
-                assert hashlib.sha256((ROOT / (mirror + path)).read_bytes()).hexdigest() == digest
+    assert len(approvals) == approval_count
+    check_lapsed_approvals(approvals)
     counts = profile["expectedCounts"]["quality"]
     changes = evidence["changedQualityCounts"]
     assert changes == {
@@ -613,6 +629,7 @@ def publication_evidence_profile() -> dict:
     if PUBLICATION_PROFILE_20261218_PATH_B.read_bytes() != raw(predecessor):
         raise ValueError("Immutable 18 December path B publication profile differs from its derivation")
     successions = SCHOOL_COURSE / "successions.actual.json"
+    check_lapsed_approvals(load(LAPSED_APPROVALS)["humanApprovalLapsed"])
     return apply_quality_count_record(
         apply_review_successions(predecessor, successions, PUBLICATION_PROFILE_ID, PUBLICATION_PROFILE_VERSION, advance_cards=True),
         PUBLICATION_PROFILE_20261218_PATH_B, successions,

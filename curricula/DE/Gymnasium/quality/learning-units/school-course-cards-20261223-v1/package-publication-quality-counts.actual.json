@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "basis": "Counted by scripts/renew_course_card_review.py from the two goal ledgers and the card ledger.",
+  "basis": "Counted by scripts/renew_course_card_review.py from the two goal ledgers, the card ledger and the list of lapsed approvals.",
   "predecessorProfile": {
     "path": "contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261218-path-b.profile.json",
     "profileId": "de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261218-path-b",
@@ -11,13 +11,24 @@
     "path": "contracts/curriculum-package/v1.3/profiles/de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261223-school-course.profile.json",
     "profileId": "de-gymnasium-mathematik-publication-evidence-v1.3-candidate-20261223-school-course",
     "version": "1.3.17",
-    "sha256": "dbec4b4e4042d64ada48a2322d9162d20bc3b41d44b13e0ff4129b0a19930972"
+    "sha256": "aca42b295f426d652b7292fbc03706940d6a6fc97861e618dfe288bc540f22aa"
   },
   "reviewSuccessions": {
     "path": "curricula/DE/Gymnasium/quality/learning-units/school-course-cards-20261223-v1/successions.actual.json",
-    "sha256": "c9e0500fde58d0c3824dcba021029e0ff76bda5f6fa8fd221bc48e4b32a771ec"
+    "sha256": "9c0272ed061dfd38e6707f4cb2e660499f4d2da7977a765d1d6c9cac6b75b9d8"
   },
-  "changedQualityCounts": {},
+  "changedQualityCounts": {
+    "humanApprovedVisualizations": {
+      "before": 110,
+      "after": 75,
+      "reason": "New pictures without an approval by a person, listed in human-approval-lapsed.actual.json."
+    },
+    "openVisualizations": {
+      "before": 704,
+      "after": 739,
+      "reason": "New pictures without an approval by a person, listed in human-approval-lapsed.actual.json."
+    }
+  },
   "unchangedQualityCounts": {
     "semanticAtomicityDecisions": 814,
     "memoryGoalDecisions": 814,
@@ -29,8 +40,6 @@
     "visualizationDecisions": 814,
     "visualizationScopeGoals": 814,
     "missingGoalVisualizations": 0,
-    "humanApprovedVisualizations": 110,
-    "openVisualizations": 704,
     "publishedQualityDecisions": 2518
   }
 }

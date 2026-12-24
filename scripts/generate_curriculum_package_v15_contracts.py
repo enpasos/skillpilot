@@ -11,6 +11,7 @@ import curriculum_package_v15_contracts as language
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACTS = ROOT / "contracts/curriculum-package"
 DESTINATION = CONTRACTS / "v1.5"
+MAX_PROVENANCE_REPORTS = 1000
 
 
 def load(version, name):
@@ -147,6 +148,9 @@ def generated():
                   "canonical-landscape": language.LANDSCAPE_SCHEMA_ID}.get(role["role"])
         if schema:
             role["validationSchemaIds"] = [schema]
+        if role["role"] == "provenance-report":
+            # Every closing task keeps its own author source, so the reports grow with the course.
+            role["maximum"] = MAX_PROVENANCE_REPORTS
     build_schema = successor("v1.3", "release-model-build-profile.schema.json")
     build_schema["title"] = "Release-model build inputs for runtime 1.5"
     build_schema["properties"]["profileId"] = {"const": language.BUILD_PROFILE_ID}

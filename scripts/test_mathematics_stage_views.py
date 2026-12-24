@@ -9,7 +9,6 @@ from collections import Counter, defaultdict
 import unittest
 from unittest.mock import patch
 
-from earlier_goal_fields import restore_goal_fields
 from generate_mathematics_foreign_acquisition_policy import authored_places, earliest_consumer
 from generate_mathematics_seki_excerpts import POLICY as SEKI_POLICY, build_excerpt
 from math_course_predecessor import Q3_ASSESSMENT_EDITIONS
@@ -17,13 +16,6 @@ from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR
 
 HARMONIC_TASK = '2f4b2db0-c4e6-5229-bc51-6b6f189b21e3'
 PREVIOUS_Q3 = {current: former for former, current in Q3_ASSESSMENT_EDITIONS.items()}
-
-
-def catalog_before_later_edits(replay):
-    """The live catalog without the edits of later packages, as the replay reads it first."""
-    catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
-    restore_goal_fields(catalog['goals'], replay.get('laterEditsByGoalId', {}))
-    return catalog
 
 
 def understands(goal):
@@ -83,13 +75,14 @@ def seki_backward_demands(n, view, configured):
 class MathematicsPathBReplayTest(unittest.TestCase):
     def test_q3_replay_preserves_the_original_solutions_and_scope(self):
         from math_course_predecessor import (_remove_course_tasks, _restore_assessment_editions,
-                                             _restore_q3_assessments, _sha256)
+                                             _restore_goal_editions, _restore_q3_assessments, _sha256)
         replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
         change = replay['q3Assessments']
         self.assertEqual(change['previousCatalogSha256WithoutLearningUnits'],
                          'b45e491ab1ba053983c88a1792cd6a21968e5cf4aa9ce8e842f84fa0f81c2902')
-        catalog = catalog_before_later_edits(replay)
+        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
         _remove_course_tasks(catalog, replay['courseTasks'])
+        _restore_goal_editions(catalog, replay['goalEditions'])
         for layer in reversed(replay['assessmentEditions']):  # Later layers are undone first, as in the replay.
             _restore_assessment_editions(catalog, layer)
         _restore_q3_assessments(copy.deepcopy(catalog), change)
@@ -111,10 +104,12 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                                             dict(change, currentSha256ByGoalId=pins))
 
     def test_a_revised_edition_restores_only_its_unchanged_predecessor(self):
-        from math_course_predecessor import _remove_course_tasks, _restore_assessment_editions, _sha256
+        from math_course_predecessor import (_remove_course_tasks, _restore_assessment_editions,
+                                             _restore_goal_editions, _sha256)
         replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
-        catalog = catalog_before_later_edits(replay)
+        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
         _remove_course_tasks(catalog, replay['courseTasks'])
+        _restore_goal_editions(catalog, replay['goalEditions'])
         layer = replay['assessmentEditions'][-1]
         _restore_assessment_editions(copy.deepcopy(catalog), layer)
         goals = {row['id']: row for row in catalog['goals']}
@@ -135,8 +130,8 @@ class MathematicsPathBReplayTest(unittest.TestCase):
 
     def test_course_tasks_leave_the_calendar_only_as_they_were_released(self):
         from math_course_predecessor import _remove_course_tasks, _sha256
-        replay = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')
-        layer, catalog = replay['courseTasks'], catalog_before_later_edits(replay)
+        layer = read(ROOT / 'app/scripts/config/math-course-prerequisite-replay-20261217.json')['courseTasks']
+        catalog = read(ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json')
         listed = read(ROOT / 'scripts/config/mathematics-course-tasks.json')['tasks']
         self.assertEqual([task['goalId'] for task in listed], [task['goalId'] for task in layer['tasks']])
         _remove_course_tasks(copy.deepcopy(catalog), layer)
@@ -154,6 +149,52 @@ class MathematicsPathBReplayTest(unittest.TestCase):
         used['goals'][0]['requires'] = [*used['goals'][0].get('requires', []), last['id']]
         with self.assertRaisesRegex(ValueError, 'course tasks do not restore'):
             _remove_course_tasks(used, layer)
+
+    def test_an_edited_goal_gets_back_only_its_former_text_prerequisites_and_picture(self):
+        from math_course_predecessor import _restore_goal_editions, _sha256
+        picture = dict(type='goal-visualization', url='/alt.png', altText='Alt', provider='P')
+        old = dict(id='goal', type='atomic', title='T', description='Alt', requires=['a'], contains=[],
+                   resourceLinks=[picture, dict(type='tool', url='/werkzeug')], examData=dict(points=3))
+        new = dict(old, description='Neu', requires=['a', 'b'], resourceLinks=[dict(picture, url='/neu.png', altText='Neu'),
+                                                                              old['resourceLinks'][1]])
+        former = dict(description='Alt', requires=['a'], picture=dict(url='/alt.png', altText='Alt'))
+        cluster = dict(id='group', type='cluster', title='Neu', contains=['goal'])
+
+        def restore(goal, previous, key='goal', **override):
+            # Every live goal is pinned anew. The predecessor still binds everything else.
+            rows = [copy.deepcopy(goal), copy.deepcopy(cluster)]
+            pins = {g['id']: _sha256(g) for g in rows}
+            layer = dict(goals={key: dict(currentSha256=pins.get(key, ''), previous=previous)},
+                         previousCatalogSha256WithoutLearningUnits=_sha256(dict(goals=[old, cluster])))
+            _restore_goal_editions(dict(goals=rows), dict(layer, **override))
+            return rows[0]
+
+        self.assertEqual(restore(new, former), old)
+        for previous in ({}, dict(former, description='Neu'), dict(former, description=' '), dict(former, titleEn='T'),
+                         dict(former, requires=['a', 'b']), dict(former, requires=['a', 'a']), dict(former, picture={}),
+                         dict(former, picture=dict(url='/neu.png')), dict(former, picture=dict(role='primary')),
+                         dict(former, examData=dict(points=2)), dict(former, contains=[])):
+            with self.subTest(previous=previous), self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(new, previous)
+        for goal in (dict(new, resourceLinks=[]), dict(new, resourceLinks=[new['resourceLinks'][0]] * 2)):
+            with self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(goal, former)
+        # An English picture text that came later leaves the picture again. Any other field was there before.
+        english = dict(new, resourceLinks=[dict(new['resourceLinks'][0], altTextEn='New'), new['resourceLinks'][1]])
+        self.assertEqual(restore(english, dict(former, picture=dict(former['picture'], altTextEn=None))), old)
+        for added in (dict(titleEn=None), dict(url=None), dict(altTextEn='New')):
+            with self.subTest(added=added), self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(english, dict(former, picture=dict(former['picture'], **added)))
+        for key, previous in (('group', dict(title='Alt')), ('missing', former)):
+            with self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(new, previous, key=key)
+        # An unnamed edit, also one of the exam, never passes.
+        for goal in (dict(new, title='Anders'), dict(new, examData=dict(points=4))):
+            with self.assertRaisesRegex(ValueError, 'goal editions do not restore'):
+                restore(goal, former)
+        for override in (dict(goals={}), dict(other='unexpected')):
+            with self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal editions'):
+                restore(new, former, **override)
 
     def test_only_the_two_reviewed_applications_gain_their_preparations(self):
         from math_course_predecessor import _restore_application_preparations, _sha256
@@ -186,23 +227,6 @@ class MathematicsPathBReplayTest(unittest.TestCase):
                          dict(currentSha256ByGoalId={late: _sha256(current[0]), sample: _sha256(old[1])})):
             with self.assertRaisesRegex(ValueError, 'Path B application'):
                 restore(current, **override)
-
-    def test_a_later_edit_of_a_goal_is_undone(self):
-        link = dict(type='goal-visualization', title='Bild', url='/neu.png', altText='Neu', altTextEn='New')
-        former = dict(type='goal-visualization', title='Bild', url='/alt.jpg', altText='Alt')
-        source = dict(type='lesson', url='/quelle')
-        catalog = [dict(id='named', descriptionEn='New', requires=['new'], resourceLinks=[source, link]),
-                   dict(id='other', resourceLinks=[dict(link)])]
-        image = dict(url='/alt.jpg', altText='Alt', altTextEn=None)
-        restored = copy.deepcopy(catalog)
-        restore_goal_fields(restored, dict(named=dict(descriptionEn='Old', requires=[], image=image)))
-        self.assertEqual(restored, [dict(id='named', descriptionEn='Old', requires=[], resourceLinks=[source, former]), catalog[1]])
-        for goal_id, fields in (('absent', dict(image=image)), ('absent', dict(requires=[])), ('named', {}), ('named', dict(image={})),
-                                ('named', dict(requires=['new'])), ('named', dict(title='Anderes Ziel')), ('other', dict(requires=[])),
-                                ('named', dict(image=dict(url='/neu.png'))), ('named', dict(image=dict(title='Anderes Bild'))),
-                                ('named', dict(image=dict(descriptionEn=None)))):
-            with self.subTest(goal_id, **fields), self.assertRaisesRegex(ValueError, 'Invalid earlier goal: ' + goal_id):
-                restore_goal_fields(copy.deepcopy(catalog), {goal_id: fields})
 
     def test_only_versioned_distribution_images_restore_the_original_urls(self):
         from math_course_predecessor import _restore_path_b_visualizations, _sha256
@@ -495,14 +519,6 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertTrue(source)
                 linear.insert(i, row)
                 self.assertEqual(authored_places(view, n)[goal]['place'], ('SekI', 'J8'))
-
-            # The current catalogue links conditional probability to the opening.
-            # In year 8 the opening no longer orders the two upper topics.
-            # Account for exactly this edge in the independent reconstruction.
-            after = groups['math-layout-sekii-j11-12']['childOrder']['after']
-            edge = dict(unit='stochastics-sekii-j11-12', after='analysis-basics-sekii-j11-12')
-            self.assertEqual(after.count(edge), 1)
-            after.remove(edge)
 
         for state, year, exam_year in [('ni', 'J5', 'J7'), ('nw', 'J5_6', 'J7_8'), ('sn', 'J5', 'J7')]:
             # Reconstruct the previous full courses and the excerpt derived from GK.
@@ -1366,7 +1382,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                              'target')
 
     def test_foreign_acquisition_policy_has_current_atomic_witnesses(self):
-        from generate_physics_circuit_places import physics_view_before_math_course, physics_view_before_physics_course
+        from generate_physics_circuit_places import physics_view_before_math_course, physics_view_before_physics_course, walk
         n = self.normalizer
         predecessor_path = ROOT / 'app/scripts/config/math-foreign-acquisition-demand.json'
         successor_path = ROOT / 'app/scripts/config/math-foreign-acquisition-demand-v2.json'
@@ -1448,12 +1464,21 @@ class MathematicsStageViewsTest(unittest.TestCase):
 
         with patch('normalize_mathematics_stage_views.read', prior_catalog):
             historical = Normalizer()
+        # A section before a goal repeats its title, and corrected titles are newer than the pins.
+        physics = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'
+        former = {goal['id']: goal['title'] for goal in prior_catalog(ROOT / physics)['goals']}
+        renamed = [(goal['id'], former[goal['id']], goal['title']) for goal in read(ROOT / physics)['goals']
+                   if former.get(goal['id'], goal['title']) != goal['title']]
         places_by_view = {}
         for path, digest in policy['currentPhysicsSourcePins'].items():
             view = read(ROOT / path)
             self.assertEqual((ROOT / path).read_bytes(), encode(view).encode(), path)
             before_physics = physics_view_before_physics_course(view)
             original = physics_view_before_math_course(before_physics)
+            for key, former, title in renamed:
+                for row in walk(original['rootNodes']):
+                    if 'children' in row and row['id'].endswith(key):
+                        row['label'] = row['label'].replace(title, former)
             self.assertEqual(hashlib.sha256(encode(original).encode()).hexdigest(), digest, path)
             places_by_view[view['viewId']] = authored_places(before_physics, historical)
         rows = [row for values in policy['views'].values() for row in values]
@@ -1499,8 +1524,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
         # This includes both revised wave paths and the first-use semesters.
         # In the course without a Land the new closing task on circular motion
         # extends the path of ten witnesses by one step (23 December 2026).
+        # There the closing tasks on standing waves and on the wave equation are
+        # now the first use for two and eight witnesses (24 December 2026).
         self.assertEqual(hashlib.sha256(json.dumps(sorted(live.items()), sort_keys=True).encode()).hexdigest(),
-                         'bcdd9a677cb7bc1e4a1cd22dcb4f45b93254ac6c44979103b4b177a5a8dc03d4')
+                         '9aee946547355cb7a778b9efa46205ae9ddefaabfd9ab76db570c5cd188117b3')
 
     def test_planar_source_target_keeps_one_earlier_learning_place(self):
         policy = read(ROOT / 'app/scripts/config/math-planar-vector-placements.json')
@@ -3169,12 +3196,24 @@ class MathematicsStageViewsTest(unittest.TestCase):
             '52e57eb5-7cd1-5df0-a8c6-7b090f097d9f': 1,  # Vierfeldertafeln
             '70efdec0-110c-5564-849b-bc05cfff0f6a': 1,  # Kombinationen
             '935a68e3-b0c5-5a4a-9b2f-ac43007fdd2e': 1,  # Fakultäten
+            '976def9e-c81c-5875-9d87-a1024318ce48': 4,  # Raumgerade am Punkt spiegeln (Hessen LK)
             'c3b9c561-dd83-5903-9ec6-49c7f51bafd5': 1,  # Bedingte
             'd711bc18-c27c-4739-8289-edac53dc8ba3': 5,  # Zufallsgrößen
             'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a': 3,  # Binomialkoeffizienten
         })
+        # Parallel and perpendicular edges of simple bodies no longer need vectors,
+        # so the two Hessian Sek I views lose the chain behind them (24 December 2026).
+        self.assertEqual(retired_by_path, {key: 2 for key in (
+            '3b6fa042-af1e-5c48-a9d0-798a2ab876d0',  # Betrag in der Ebene
+            '50eb5156-5046-5887-80dc-3128c5f8cbd6',  # Längen und Winkel einfacher Körper
+            '68d4faef-1a56-5898-9c31-80b7d5d2e430',  # Abstand zweier Punkte im Raum
+            '69eda7f9-1898-5220-932d-e7bec839b7af',  # Streckenlängen im Raum
+            '9460c3ff-e72d-4107-bc73-087d217200aa',  # Skalarprodukt und Orthogonalität
+            'be0e8715-3c3a-5ffb-937a-0b6bce4f01d8',  # Vektoren im Raum
+            'bffb05f4-9887-54d8-99f0-5ec670e8e04c',  # Rechnen mit ebenen Vektoren
+            'fb7a4fa0-03b5-53b4-bd86-608480b748a1',  # Betrag im Raum
+        )})
         # The two counting skills still prepare the hypergeometric model.
-        self.assertEqual(retired_by_path, {})
         unordered = '1b67aeb4-2a55-531f-94da-283b4e3df5f1'
         self.assertIn(unordered, n.goals['1462c189-8679-5f32-bf58-6e81e99e4635']['requires'])
         self.assertNotIn(unordered, n.prerequisite_closure('0408ac7f-0530-5de5-b248-cf581c9b5a17'))

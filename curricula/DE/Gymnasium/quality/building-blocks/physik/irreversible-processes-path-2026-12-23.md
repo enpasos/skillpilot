@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:cb4ef7ccf9371ddf979167f922be7bb3423799cc1f6e3ca69b25a4758dacc9ff
+Edition: sha256:4f31a63ec5ef800b1bd9c7e9a0c63894bc4e20b3b002f4cca9559ae4ee48b16f
 
 Path:
 - Goal 1 (reversible and irreversible): teaches the criterion, the ideal limit, irreversible examples as usable experience and the consequence for energy conversion; example and exercise correct.
@@ -14,4 +14,8 @@ Closing task:
 Must fix: none.
 
 Should improve:
-- Word the consequence for energy conversion in lesson 1 so that it applies only where work was invested.
+- Word the consequence for energy conversion in lesson 1 so that it applies only where work was invested. (solved)
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:cb4ef7ccf9371ddf979167f922be7bb3423799cc1f6e3ca69b25a4758dacc9ff with this one. The consequence sentence in lesson 1 (DE and EN) now applies only where work was put into an irreversible process, and two pictures are new. The new sentence is correct and natural, both languages agree, closing tasks A to D do not depend on the old wording, and the 100 J = 30 J + 70 J picture balances.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only change is the clearer prior goal on 'heat energy' versus internal energy. The energy balances in closing B to D rely on that distinction, which is now stated more explicitly, so the path on irreversibility and degradation holds.

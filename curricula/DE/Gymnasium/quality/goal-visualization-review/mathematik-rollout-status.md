@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-24T11:58:17.777Z
+Generated: 2026-12-24T14:50:19.037Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -16,7 +16,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1412 |
+| Alle Ziele in der Landschaft | 1464 |
 | Atomare Ziele im Visualisierungs-Scope | 814 |
 | Ziele mit primaerem Visualisierungslink | 814 |
 | Coverage | 100.0% |
@@ -38,10 +38,10 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 29 |
-| `ai-reviewed` | 10 |
-| `approved` | 13 |
-| `pilot` | 762 |
+| `accepted` | 23 |
+| `ai-reviewed` | 7 |
+| `approved` | 9 |
+| `pilot` | 775 |
 
 ## Ledger Decisions
 
@@ -178,29 +178,29 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `74dc4b0d-a167-564c-bdc1-5cf510aee280` | Algebraische Terme ausmultiplizieren | `deferred_provider_limitation` | `sha256:a03a52c3259669e99836770640c2e19ad1e77a7b15a119f5a167ba10c5c539fd` |
 | `96c55cb6-d2c7-5145-8567-b5f570f55a8a` | Algebraische Terme faktorisieren | `deferred_provider_limitation` | `sha256:ad705c2b94b1e59d06d82d6834e4fcef28fb58bcd0750afb75c4a1109e2f920b` |
 | `e2bf726a-126c-5c66-9fbb-6e04c129bb0f` | Äquivalenz durch Begründung oder Gegenbeispiel prüfen | `deferred_provider_limitation` | `sha256:8a49fe5712e844c33ec5f3fdb15cf426c43be60d7008b725650f97d748dba8b5` |
-| `308f19e2-e202-5300-a2fa-1eaa717f4e73` | Asymptotisches Verhalten exponentieller Funktionen deuten | `deferred_provider_limitation` | `sha256:3f4b1c6120b0ab626c5b4f8e384fc8518cef7e29dd02a13c5560fcd141d4f9df` |
+| `308f19e2-e202-5300-a2fa-1eaa717f4e73` | Asymptotisches Verhalten exponentieller Funktionen deuten | `deferred_provider_limitation` | `sha256:e6a76a0b6ca6f593904954c44bb7ea3d14feb9d4b58b6f4cf8c7cb9784b2f800` |
 | `21676dae-8619-59d1-89e3-a35bb2297e2c` | Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren | - | `sha256:c0a71332b8ed8877f8e87ae7898007aeb29e4436680bf804b2e17692051d773a` |
 | `85eda551-cfc1-52c6-a252-4c7394c1f7e6` | Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren | - | `sha256:3e76f9f36d4f0b9e9187ee2f85e08c0e45b9300bd143ff2c29568d5c1dd1aedb` |
-| `e495fa38-b198-5280-a405-9e41cafd6d17` | Bernoulli-Experimente und -Ketten identifizieren und parametrisieren | `deferred_provider_limitation` | `sha256:165fb00a213aa4f21401a2e4a121c1121cce7dc27ed28ab047c932520e01152b` |
+| `e495fa38-b198-5280-a405-9e41cafd6d17` | Bernoulli-Experimente und -Ketten identifizieren und parametrisieren | `deferred_provider_limitation` | `sha256:5c0db75e5405895dc33c7617f6b15895cce31e45c67bc013ebc64b6aea3fc029` |
 | `aa00edfa-cf8d-500e-994f-7e33a5ebd045` | Binomialwahrscheinlichkeiten bestimmen und deuten | `deferred_provider_limitation` | `sha256:58cd2f73b87e66856188dc09c03562dbd8cb6186174e3745014e6162f6dfb837` |
 | `6a3502ee-b616-5db7-88fc-8951f33c9f63` | Den Kehrsatz des Pythagoras beweisen | - | `sha256:dd76447150b51af15d97264ef9eccd3d656ac51d2a380582a80028de145450c6` |
 | `487ec508-f421-5a5a-a84c-98f88a8fb3e5` | Den Satz des Pythagoras geometrisch beweisen | - | `sha256:bd98f29244650f931965ec217ab32ec0dae003ecb26c2b7f1a0b83b6495190fa` |
 | `9b6f4d7d-a804-5666-b7ea-85bb3c73da4a` | Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen | `deferred_provider_limitation` | `sha256:cfc3330cbdeee3ec592a19662174cb7f4f80af70cb3c857c185baf2a5015ada0` |
-| `f257b71b-0250-5b4b-86bb-f317f79c355a` | Die Schwerpunktformel eines Dreiecks mit Ortsvektoren herleiten (LK) | - | `sha256:3bfabb593d9656f186c1338dfdd285eb738b20bf52581bb20251f444d5b411f6` |
-| `a7778885-17aa-5eeb-a6a7-fbf4c8d55a16` | Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK) | `deferred_provider_limitation` | `sha256:0aab1d68fb4f8e45fa13525b19a836fb00a2efa921822f397ac7f32c7144ef94` |
+| `f257b71b-0250-5b4b-86bb-f317f79c355a` | Die Schwerpunktformel eines Dreiecks mit Ortsvektoren herleiten (LK) | - | `sha256:cc43dcc4f8982da0adde70aac1b1d0f1c182cb3ffc199a24b2a190489513a569` |
+| `a7778885-17aa-5eeb-a6a7-fbf4c8d55a16` | Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK) | `deferred_provider_limitation` | `sha256:e6e17f71e56d6a3991b567451945c43e1d5e3b2d77e2f34ed0cc3a9d124ae558` |
 | `a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0` | Die Zahlbereichserweiterung zu komplexen Zahlen mathematisch begründen (LK) | `deferred_provider_limitation` | `sha256:ac42af07cb94d6131e20ee4d3de6a7011661b4a19f21c536615692372486f70b` |
 | `3017e774-8d9f-5129-828f-7684db5afc1e` | Dreiecke aus Kongruenzangaben konstruieren | `deferred_provider_limitation` | `sha256:90cc10eb382f715b7cfc217685d2ee8c86eef357d7d651b7d71ef31877799a71` |
 | `570d5931-f126-5bb4-8b7f-db236d6b727f` | Eine Kreistangente im Berührpunkt konstruieren | `deferred_provider_limitation` | `sha256:48971c7fddbb8ab7fdf890a2a65f0063ad7ea617df5341823ae5c23f84031778` |
-| `976def9e-c81c-5875-9d87-a1024318ce48` | Eine Raumgerade an einem Punkt spiegeln (LK) | - | `sha256:fdc3c40b33180d1e6ea07a76380bfa855b08282e7e0ddf921e8701c18e100c63` |
+| `976def9e-c81c-5875-9d87-a1024318ce48` | Eine Raumgerade an einem Punkt spiegeln (LK) | - | `sha256:a88da81e42825ebffe3a81e5cbc811116e820bce467b320d65d53f99e4aaf2a9` |
 | `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `deferred_provider_limitation` | `sha256:4fbd8328581da6ab5f79903b9d874bcf0c5d2f765c4582897e222c4b4240332e` |
 | `a1c79897-6ded-57f8-bee1-2d365a5083c9` | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen | - | `sha256:8697ead37c9f52e0dbf5474a6a2f964fb249118e0f52b3d29134dbf660d57a23` |
 | `53d52b0c-1fd7-4a36-bc14-ba41e7dc6d5d` | Fixgeraden affiner Abbildungen untersuchen (LK, A1) | - | `sha256:cf5253f1819d27b671c6d780fc3e22b46ff24b127508603bb069771aa890863c` |
 | `1a63bf83-1dd5-4eb2-bd8e-f9cfa02f4c42` | Fixpunktmengen affiner Abbildungen bestimmen (LK, A1) | - | `sha256:e8432615942c82fd684f6e33994eeaa20e7e278d40a8483c4e41cd4979cae88e` |
 | `2f073195-52ef-5219-926c-f3f58ebdc556` | Flächeninhalte von Kreisen und Kreisausschnitten bestimmen | - | `sha256:75f10fcf70cc0e3b7c2c34a1cabd50eab3d6f10657256e207210b948c53968f5` |
-| `5518ceb3-f668-5b52-a9b1-57653b16ca98` | Funktions- und Ableitungsgraphen in Beziehung setzen | - | `sha256:e88426d1ac5bba09ec3ac51fb87380342fb29577f2da3f9b3d03e14871390fc2` |
+| `5518ceb3-f668-5b52-a9b1-57653b16ca98` | Funktions- und Ableitungsgraphen in Beziehung setzen | - | `sha256:908bd0b39983e463536a47fc3392962afaec979bf7af90baed4028a917c34d99` |
 | `bc6e4c14-d4f7-537e-8e83-9b5c0086e807` | Graphen einfacher Hyperbeln mit Asymptoten zeichnen | `deferred_provider_limitation` | `sha256:0a92fbd2f1b3327e58d1e6dd05a6dbac7d426ba4e4cd4dc3e0a3d545ffe5d1d7` |
 | `ad26e4d9-b025-57ec-8f25-df4a2415cc62` | Größen mit geeigneten Messmitteln erfassen | `deferred_provider_limitation` | `sha256:110889b4aa70f56e8cc5803ca3cf482bb5400f2a48ea90d4abdf98dcc73f82c1` |
-| `04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8` | Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK) | `deferred_provider_limitation` | `sha256:afef00903c8d8c8d60da5d9e1191b428ff421499e59159cd7d85401626e08056` |
+| `04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8` | Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK) | `deferred_provider_limitation` | `sha256:579872722ce77aea68631aabadb72d185737051401e5cb884fb92ce70e77ece5` |
 | `8823e26e-694c-581b-9adf-4db7db6f43c9` | Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen | `deferred_provider_limitation` | `sha256:1d1942cdde3d42dd8086ad98ded83431986b4f6e27487e9f88c450a3d0cfc8a7` |
 | `d2b8f4e7-2418-412b-881f-917f04d26fca` | Hoch- und Tiefpunkte mit der zweiten Ableitung bestimmen | - | `sha256:8e5eb6aaaa0ed3fc7833f86d98c22b09945fa5eb2394dcbb7cfe34ed6a0bc8ae` |
 

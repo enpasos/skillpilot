@@ -20,6 +20,16 @@ C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfu
 - **Ältere Übungen zur Bewegung.** „Trifft der Wagen rechtzeitig ein?“ (`motion-prediction.json`) nennt verwirrende Ablesegrenzen. „Hält der Wagen noch vor der Linie?“ (`motion-stopping.json`) benutzt das Zeichen $\propto$ ohne Erklärung und nennt am Ende den Untergrund nicht. An beiden hängt die Abnahme der Einheit `S1.06`, eine Änderung braucht dort eine neue Fassung mit Beleg.
 - **Ältere Aufgaben.** `6634ef12` braucht schon die Kettenregel. `af7ec286` verlangt 87,5 Prozent zum Bestehen, erlaubt sind höchstens 85. `dd99528a` rechnet den neuen Ort mit der neuen Geschwindigkeit, die Lektion mit der alten. `3791c574` ist viel länger als eine Abschlussaufgabe.
 - **Karten.** Beide Karten im Baustein `ef8fd5d8` fragen dieselbe Definition ab, eine Karte zu $\lg b/\lg a$ oder zur Verdoppelungszeit wäre nützlicher. Für den Bremsweg $s_B=v_0^2/(2|a|)$ und für die Wahl des Systems bei der Arbeit fehlt eine Karte. Die erste Karte in `44f62a27` lässt Kalibrierung und Ableseunsicherheit weg.
+- **Voraussetzungen und Themenfolgen der Länder.** Diese Voraussetzungen sind im Kurs ohne Land sinnvoll, widersprechen aber der Themenfolge einzelner Länder: `cb0e05ff`, `dfa53498`, `48e77690` und `2eecd0e2` → `7eeff2de`; `dfa53498` und `c5413852` → `6270e558`; `51bc5513` → `1a1c09f0`; `b1f00a6d` → `5c57dbc7`; `8c97c234` → `d1e26b52`; `d2860d7f` → `53afbda1`. Drei weitere hätten dort nur zusätzliche Vorbereitungen gebracht: `c15fe32d` → `9023226b`, `3bf1ce9e` → `3a5bf7e5` und `b9bbd2a8`, `2ac2e902` → `97b3232d`. Sie stehen deshalb nicht im Graphen. Der Kurs ordnet die Bausteine passend, und die Lektionen erklären den nötigen Gedanken selbst.
+- **Räumliche Ziele in Klasse 9.** `eb070ed2` und `b4fd63de` sind in Hessen Ziele der Klasse 9, ihr Text und ihre Lektion arbeiten aber mit Vektoren auf dem Stand von Q3. Beim Bau der Klasse 9 prüfen, ob die frühere Stufe ein eigenes Ziel braucht.
+- **Abstände im Raum.** `fac75b4a` (Abstandsverfahren auswählen) steht in vielen Ländersichten vor dem Lotfußpunktverfahren. Es gehört in deren Abstandsgruppe.
+- **Aus den Lesungen von Q3.** Diese Punkte halten keinen Baustein auf.
+  - `2f8a3a90` (alte Aufgabe zum Thema von `1a2f287d`) nennt in der Lösung einen falschen Grund. Vor der nächsten Nutzung berichtigen.
+  - Veröffentlichte Aufgaben auf grundlegendem Niveau verlangen den Lotfußpunkt auf einer Geraden. Der Kurs lehrt ihn erst im Leistungskurs (`d2f009c6`).
+  - `f77b9b40` nennt Verhältnisziele, die es nicht prüft. `d110ab96` braucht späteres Wissen. `3c8c4a64` nennt einen Zwischenwert anders, als er sich ergibt ($994{,}9744$).
+  - `45b3a745` zählt die Ordnungen links der Mitte negativ, die Karten und der neue Baustein `bb304d37` nicht.
+  - `6644a4dc` steht jetzt als Übung in `0671f3a2` und hat noch keinen englischen Text.
+  - Zusätzliche Übungen wünschen sich die Leser zu $\mu$ und $\sigma$ am Graphen der Normalverteilung, zum Potenzialtopf bei Farbstoffmolekülen und zu mehreren Elektronen im Topf.
 - **Natürlicher Logarithmus.** Er steht bisher nur im Leistungskursbaustein `f48b5d47`, kein Ziel des Grundkurses nennt ihn. Beim Bau von Q1 klären.
 
 ## Mathematik
@@ -216,7 +226,7 @@ Die Gruppierung aus Fassung 2 erzeugt Kreise zwischen ganzen Bausteinen. Die Ein
 | 6 | `50eb5156 → 9460c3ff` | E | Längen und Winkel zuerst im rechtwinkligen Schnitt, später mit vektorieller Orthogonalität begründen. |
 | 7 | `5390691d → 4af3dfb9` | O | Figuren erkennen und beschreiben, bevor ihre Eigenschaften in Flächenrechnungen eingehen. |
 | 8 | `58f613da → a9fde754` | E | Achsparallele Richtung direkt ablesen. Durchstoßpunkte erst bei konkreten Schnittfragen bestimmen. |
-| 9 | `5d9c156b → 9f9c7ece` | F | Teilverhältnisse von Strecken brauchen keine Körperoberflächen. |
+| 9 | `5d9c156b → 9f9c7ece` | F | Teilverhältnisse von Strecken brauchen keine Körperoberflächen. Erledigt am 23. Dezember 2026, das Ziel verlangt jetzt nur Geraden im Raum. |
 | 10 | `6c122f0e → e663cc67` | E | Einfache Körper zuerst mit rechtwinkligen Hilfsdreiecken bearbeiten. Allgemeine Dreieckssätze bei schiefen Schnitten ergänzen. |
 | 11 | `9cc650e0 → 66a96282` | O | Die Punkt-Normalen-Form vor dem Ausmultiplizieren zur Koordinatenform einführen. |
 | 12 | `bea0e5a0 → 571793bd` | O | Der ausdrücklich verlangte Vektormittelwert braucht die Multiplikation mit ½. |

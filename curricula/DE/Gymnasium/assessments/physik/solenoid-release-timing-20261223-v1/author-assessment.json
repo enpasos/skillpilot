@@ -1,0 +1,123 @@
+{
+  "id": "fbcbd147-0be2-5c1d-b5f5-57f840e9d274",
+  "shortKey": "assess_solenoid_release_timing",
+  "type": "atomic",
+  "nodeKind": "exam",
+  "tags": [
+    "LK",
+    "canonical",
+    "phase:SekII",
+    "Practice",
+    "Assessment",
+    "ExamTask"
+  ],
+  "weight": 1,
+  "description": "Die lernende Person erklärt die Polung einer Ventilspule, bestimmt ihre Induktivität und Spannungen aus einem Stromverlauf und legt den Entladewiderstand anhand der Energiebilanz aus.",
+  "descriptionEn": "The learner explains the polarity of a valve coil, infers its inductance, determines voltages from a current history and chooses the discharge resistance using an energy balance.",
+  "requires": [
+    "692db5b6-8be1-5c7b-8307-3a02afb21ea0",
+    "a1389d4e-dc97-5557-babe-a31a2bd57217"
+  ],
+  "contains": [],
+  "applicability": {
+    "jurisdiction": [
+      "DE-BB",
+      "DE-BE",
+      "DE-BW",
+      "DE-BY",
+      "DE-HB",
+      "DE-HE",
+      "DE-HH",
+      "DE-MV",
+      "DE-NI",
+      "DE-NW",
+      "DE-RP",
+      "DE-SH",
+      "DE-SL",
+      "DE-SN",
+      "DE-ST",
+      "DE-TH"
+    ]
+  },
+  "extendedData": {
+    "applicabilityFromRequires": true
+  },
+  "dimensionTags": {
+    "framework": "canonical-gymnasium-physics",
+    "demandLevel": "AB3",
+    "processCompetencies": [
+      "PK2_MODELLIEREN",
+      "PK3_MATHEMATISIEREN"
+    ],
+    "guidingIdeas": [
+      "LI_FELDER",
+      "LI_ENERGIE"
+    ],
+    "phase": "Q2",
+    "area": "Selbstinduktion und magnetische Energie",
+    "topicCode": "CANONICAL.PHYSICS.Q2.ASSESS_SOLENOID_RELEASE_TIMING"
+  },
+  "sourceRef": "curricula/DE/Gymnasium/assessments/physik/solenoid-release-timing-20261223-v1/author-assessment.json",
+  "title": "Wann ist die Feldenergie des Ventils abgegeben?",
+  "titleEn": "When has the valve released its field energy?",
+  "examData": {
+    "reviewStatus": "draft",
+    "reviewNote": "Independent review and course placement pending.",
+    "coveredGoalIds": [
+      "37f28bc4-def2-57cf-a06b-191dfd228205",
+      "692db5b6-8be1-5c7b-8307-3a02afb21ea0",
+      "a1389d4e-dc97-5557-babe-a31a2bd57217"
+    ],
+    "coveredStrands": [
+      "LI_FELDER",
+      "LI_ENERGIE"
+    ],
+    "demandLevels": [
+      "AB1",
+      "AB2",
+      "AB3"
+    ],
+    "scoring": {
+      "maxPoints": 15,
+      "passingPoints": 12.5,
+      "steps": [
+        {
+          "id": "A",
+          "points": 3,
+          "description": "Kern: Den Wechsel der Wirkung auf den weiter positiven Strom aus der Umkehr seiner eigenen Flussänderung erklären. Wer die Spannung stets gegen den Strom richtet, bei gleicher Änderungsrate trotz größerer Induktivität eine schwächere Wirkung erwartet oder den Strom beim Schalten umkehren lässt, erreicht den Kern nicht. Detail: Die stärkere Selbstinduktionsspannung der Ersatzspule bei gleicher Änderungsrate angeben. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$. Ohne Kern oder bei ausdrücklichem Widerspruch zum Kern zählt der Schritt null. Gleichwertige Belege zählen überall in der Antwort. Bei tragfähigem Kern kosten kleine Rechen-, Einheiten-, Schreib- und Rundungsfehler zusammen höchstens den Detailpunkt. Das gilt auch für ein versehentlich falsch übertragenes Vorzeichen, sofern es der physikalischen Deutung nicht widerspricht. Konsistente Folgefehler werden nur einmal gewertet.",
+          "descriptionEn": "Core: Explain the changed effect on the still positive current from the reversal of the coil’s own flux change. Saying the voltage always opposes current, predicting a weaker response for a larger inductance at the same rate or reversing current on switching misses the core. Detail: Predict a greater self-induced voltage magnitude in the replacement coil for the same rate of change. For all steps: A supported core earns $2.5$ marks and the detail a further $0.5$. A missing or explicitly contradicted core earns zero for that step. Accept equivalent evidence anywhere in the response. With a sound core, minor arithmetic, unit, notation and rounding errors together cost at most the detail mark. This also applies to a sign copied incorrectly if it does not contradict the physical interpretation. Penalise a consistent carried-forward error only once."
+        },
+        {
+          "id": "B",
+          "points": 3,
+          "description": "Kern: Die Induktivität aus dem zeitlichen Abbau des Spannungsrestes oder einer gleichwertigen Auswertung des ansteigenden Stroms erschließen. Wer die ansteigenden Spannungswerte wie einen exponentiell abfallenden Rest behandelt, erreicht den Kern nicht. Detail: Die Schätzung vom Nachweis eines ganzen Kurvenverlaufs unterscheiden.",
+          "descriptionEn": "Core: Infer inductance from the falling voltage shortfall or an equivalent analysis of the rising current. Treating the rising voltages themselves as the exponentially falling residual misses the core. Detail: Distinguish the estimate from verification of the full curve."
+        },
+        {
+          "id": "C",
+          "points": 3,
+          "description": "Kern: Aus der Stromänderung in jedem Abschnitt die Selbstinduktionsspannung mit Vorzeichen bestimmen. Wer sie an der Höhe des Stroms festmacht oder beim Anstieg den Strom antreiben lässt, erreicht den Kern nicht. Detail: Die Erwartung für den Durchgang durch null mit der dort andauernden Stromänderung widerlegen.",
+          "descriptionEn": "Core: Determine the signed self-induced voltage in each interval from the change in current. Tying it to the size of the current, or letting it drive the current on while it rises, misses the core. Detail: Refute the expectation for the passage through zero using the ongoing change in current."
+        },
+        {
+          "id": "D",
+          "points": 3,
+          "description": "Kern: Die Feldenergien für beide Betriebsströme aus der quadratischen Stromabhängigkeit bestimmen und so die Erwartung prüfen. Wer die Energie im gleichen Verhältnis wie den Strom ansetzt, erreicht den Kern nicht. Detail: Die Batterie als Quelle der zum Feldaufbau aufgenommenen Energie erklären.",
+          "descriptionEn": "Core: Determine the field energies for both operating currents using the quadratic current dependence to test the expectation. Scaling the energy in proportion to the current misses the core. Detail: Explain the battery’s role as the source of the energy stored during field build-up."
+        },
+        {
+          "id": "E",
+          "points": 3,
+          "description": "Kern: Den kleinsten ausreichenden Widerstand aus dem erlaubten Rest der Feldenergie und dem Quadrat des Stroms erschließen. Wer den Stromanteil als Energieanteil verwendet oder die Entladung nach einer Zeitkonstante für beendet hält, erreicht den Kern nicht. Detail: Die Wahl im Protokoll mit dem Energieanteil nach einer Zeitkonstante widerlegen.",
+          "descriptionEn": "Core: Infer the smallest sufficient resistance from the permitted remainder of field energy and the square of the current. Using the current fraction as the energy fraction or treating discharge as complete after one time constant misses the core. Detail: Refute the choice in the log using the energy fraction after one time constant."
+        }
+      ]
+    },
+    "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/physik/solenoid-release-timing-20261223-v1/author-assessment.json",
+    "taskContent": "**A.** Eine Ventilspule mit festgehaltenem Kern hat konstante Induktivität. Beim Einschalten treibt die Batterie den Strom in positiver Richtung, beim Trennen bleibt sofort ein geschlossener Entladekreis. Jemand erwartet in beiden Phasen eine induzierte Spannung gegen den Strom. Prüfe diese Erwartung anhand des eigenen Flusses und sage für eine Ersatzspule mit größerer Induktivität voraus, was sich bei derselben Stromänderung pro Sekunde ändert.\n\n**B.** Beim Einschalten liegen konstant $18{,}9\\,\\mathrm V$ an der Reihenschaltung aus idealer Spule und $27\\,\\Omega$ Gesamtwiderstand. Zu einem Zeitpunkt misst man am Widerstand $6{,}9\\,\\mathrm V$ und $33\\,\\mathrm{ms}$ später an der idealen Spule einen Spannungsabfall von $3{,}0\\,\\mathrm V$ in Stromrichtung. Die Spannungen sind auf $0{,}1\\,\\mathrm V$ gerundet. Bestimme aus diesem Verlauf die Induktivität und erläutere, wie weit die Messung das verwendete Modell stützt. Bei Bedarf gilt $\\ln4\\approx1{,}386$.\n\n**C.** Eine zweite, ebenfalls ideale Ventilspule hat die konstante Induktivität $0{,}25\\,\\mathrm H$. Ein Steuergerät gibt ihren Strom vor. Zwischen den Tabellenwerten ändert er sich gleichmäßig.\n\n| Zeit in $\\mathrm{ms}$ | $0$ | $5$ | $19$ | $32$ |\n|---|---:|---:|---:|---:|\n| Strom in $\\mathrm A$ | $0{,}00$ | $0{,}38$ | $0{,}38$ | $-0{,}14$ |\n\nBestimme für jeden Abschnitt die Selbstinduktionsspannung mit Vorzeichen und Einheit. Eine positive Spannung treibt Strom in positiver Richtung an. Jemand erwartet null Volt in dem Augenblick, in dem der Strom im letzten Abschnitt durch null geht. Prüfe diese Erwartung am Verlauf.\n\n**D.** Im Normalbetrieb wird die Spule aus C bei $0{,}60\\,\\mathrm A$ von der Batterie getrennt und entlädt sich vollständig über einen Widerstand. Im Sparbetrieb soll ein Drittel dieses Stroms genügen. Die Werkstatt erwartet, dass drei Entladungen im Sparbetrieb zusammen so viel Wärme liefern wie eine im Normalbetrieb. Prüfe das anhand der Energie, die jedes Mal im Feld steckt. Erkläre, woher diese Energie beim Einschalten stammt.\n\n**E.** Das Ventil soll nach dem Trennen der Batterie schnell schließen. Dafür müssen nach $15\\,\\mathrm{ms}$ mindestens $96\\,\\%$ der anfänglichen Feldenergie der Spule aus C als Wärme abgegeben sein. Im Protokoll ist der Entladewiderstand so gewählt, dass die Zeitkonstante $15\\,\\mathrm{ms}$ beträgt, weil die Entladung dann vorbei sei. Prüfe diese Wahl anhand der Energiebilanz und bestimme den kleinsten Widerstand, der ausreicht. Ein exakter Term genügt.",
+    "solutionContent": "**A.** Beim Einschalten wächst mit dem Strom der eigene Fluss. Die induzierte Spannung hemmt den Anstieg. Beim Trennen nimmt der Fluss ab. Jetzt treibt die induzierte Spannung den bisherigen Strom weiter. Die Polung kehrt sich bei weiterhin positivem Strom um. Die Ersatzspule erzeugt bei gleicher Stromänderung pro Sekunde in beiden Fällen einen größeren Spannungsbetrag.\n\n**B.** Der Spannungsabfall an der idealen Spule ist der fehlende Anteil bis zum Endwert der Widerstandsspannung. Er fällt exponentiell, hier von $18{,}9-6{,}9=12{,}0$ auf $3{,}0$ in $\\mathrm V$. Daher gilt $e^{-33\\,\\mathrm{ms}/\\tau}=3/12$. Es folgen $\\tau=33\\,\\mathrm{ms}/\\ln4\\approx23{,}8\\,\\mathrm{ms}$ und $L=R\\tau\\approx0{,}643\\,\\mathrm H$. Die gerundeten Werte liefern eine Schätzung unter der Modellannahme. Zwei Werte allein bestätigen den Verlauf dazwischen nicht.\n\n**C.** Die Spannung hängt von der Änderung des Stroms ab, nicht von seiner Höhe: $U_\\text{ind}=-L\\cdot\\Delta I/\\Delta t$. Im ersten Abschnitt sind es $-0{,}25\\cdot0{,}38/0{,}005\\,\\mathrm V=-19\\,\\mathrm V$, gegen den Anstieg gerichtet. Im zweiten ändert sich der Strom nicht, dort sind es $0\\,\\mathrm V$. Im dritten ändert er sich um $-0{,}14\\,\\mathrm A-0{,}38\\,\\mathrm A=-0{,}52\\,\\mathrm A$ in $13\\,\\mathrm{ms}$. Das ergibt $+0{,}25\\cdot0{,}52/0{,}013\\,\\mathrm V=+10\\,\\mathrm V$. Auch während der Strom durch null geht, sinkt er gleichmäßig weiter. In diesem Augenblick liegen deshalb ebenfalls $+10\\,\\mathrm V$ an und nicht null Volt.\n\n**D.** Im Normalbetrieb gilt $W=\\frac12LI^2=0{,}5\\cdot0{,}25\\cdot0{,}60^2\\,\\mathrm J=0{,}045\\,\\mathrm J$. Im Sparbetrieb mit $0{,}20\\,\\mathrm A$ sind nur $0{,}005\\,\\mathrm J$ gespeichert. Das ist wegen des Stromquadrats ein Neuntel. Drei Entladungen liefern zusammen $0{,}015\\,\\mathrm J$, also nur ein Drittel der Wärme einer Entladung im Normalbetrieb. Die Erwartung ist falsch. Beim Aufbau liefert die Batterie gegen die induzierte Spannung elektrische Energie an die Spule. Dieser Anteil wird im Magnetfeld gespeichert.\n\n**E.** Im geschlossenen Kreis wird die ganze abgegebene Feldenergie im Widerstand zu Wärme. Nach einer Zeitkonstante sind erst $1-e^{-2}\\approx86{,}5\\,\\%$ abgegeben. Die Entladung ist dann nicht vorbei und die Wahl im Protokoll reicht nicht. Im Feld darf höchstens der Anteil $1-0{,}96=0{,}04$ bleiben. Die Feldenergie fällt mit dem Quadrat des Stroms, also gilt $e^{-2t/\\tau}=0{,}04$. Daraus folgt $\\tau=2\\cdot15\\,\\mathrm{ms}/\\ln25\\approx9{,}32\\,\\mathrm{ms}$ und $R=L/\\tau\\approx26{,}8\\,\\Omega$. Mit kleinerem Widerstand wäre $\\tau$ größer und es bliebe zu viel Energie im Feld.",
+    "taskContentEn": "**A.** A valve coil with its core held still has constant inductance. At switch-on the battery drives current in the positive direction. Disconnection immediately leaves a closed discharge loop. Someone expects the induced voltage to oppose the current in both phases. Test this expectation using the coil’s own flux. Predict what changes if a replacement coil has greater inductance at the same rate of current change.\n\n**B.** At switch-on a constant $18.9\\,\\mathrm V$ is applied across the ideal coil in series with a total resistance of $27\\,\\Omega$. At one instant the resistor voltage is measured as $6.9\\,\\mathrm V$ and, $33\\,\\mathrm{ms}$ later, the voltage drop across the ideal coil in the current direction as $3.0\\,\\mathrm V$. Voltages are rounded to the nearest $0.1\\,\\mathrm V$. Use this record to determine the inductance and explain how far the readings support the model you use. If needed, $\\ln4\\approx1.386$.\n\n**C.** A second valve coil, also ideal, has a constant inductance of $0.25\\,\\mathrm H$. A control unit sets its current. Between the values in the table the current changes uniformly.\n\n| Time in $\\mathrm{ms}$ | $0$ | $5$ | $19$ | $32$ |\n|---|---:|---:|---:|---:|\n| Current in $\\mathrm A$ | $0.00$ | $0.38$ | $0.38$ | $-0.14$ |\n\nDetermine the self-induced voltage in each interval with its sign and unit. A positive voltage drives current in the positive direction. Someone expects zero volts at the instant when the current passes through zero in the last interval. Test this expectation against the current history.\n\n**D.** In normal operation the coil in C is disconnected from the battery at $0.60\\,\\mathrm A$ and discharges completely through a resistor. In energy-saving mode one third of this current should be enough. The workshop expects three discharges in energy-saving mode to give as much heat in total as one in normal operation. Test this using the energy held in the field each time. Explain where this energy comes from at switch-on.\n\n**E.** The valve must close quickly once the battery is disconnected. After $15\\,\\mathrm{ms}$, at least $96\\,\\%$ of the initial field energy of the coil in C must have been released as heat. In the log the discharge resistance is chosen to make the time constant $15\\,\\mathrm{ms}$, on the grounds that the discharge is then over. Test this choice using the energy balance and determine the smallest resistance that is sufficient. An exact expression will do.",
+    "solutionContentEn": "**A.** At switch-on the coil’s own flux grows with the current. The induced voltage slows the rise. After disconnection the flux decreases. The induced voltage now drives current in its original direction. Its polarity reverses while the current remains positive. For the same rate of current change the replacement coil produces a larger voltage magnitude in both cases.\n\n**B.** The ideal coil’s voltage drop is the shortfall from the final resistor voltage. It decays exponentially. It falls from $18.9-6.9=12.0$ to $3.0$ in $\\mathrm V$. Hence $e^{-33\\,\\mathrm{ms}/\\tau}=3/12$, which gives $\\tau=33\\,\\mathrm{ms}/\\ln4\\approx23.8\\,\\mathrm{ms}$ and $L=R\\tau\\approx0.643\\,\\mathrm H$. The rounded readings give an estimate conditional on the model. Two readings cannot confirm the intervening curve.\n\n**C.** The voltage depends on the change in current, not on its size: $U_\\text{ind}=-L\\cdot\\Delta I/\\Delta t$. In the first interval it is $-0.25\\cdot0.38/0.005\\,\\mathrm V=-19\\,\\mathrm V$, opposing the rise. In the second the current does not change, so the voltage is $0\\,\\mathrm V$. In the third the current changes by $-0.14\\,\\mathrm A-0.38\\,\\mathrm A=-0.52\\,\\mathrm A$ in $13\\,\\mathrm{ms}$. This gives $+0.25\\cdot0.52/0.013\\,\\mathrm V=+10\\,\\mathrm V$. The current keeps falling uniformly as it passes through zero. At that instant the voltage is therefore also $+10\\,\\mathrm V$, not zero.\n\n**D.** In normal operation $W=\\frac12LI^2=0.5\\cdot0.25\\cdot0.60^2\\,\\mathrm J=0.045\\,\\mathrm J$. In energy-saving mode at $0.20\\,\\mathrm A$ only $0.005\\,\\mathrm J$ is stored. This is one ninth because energy scales as current squared. Three discharges together give $0.015\\,\\mathrm J$, only one third of the heat from one discharge in normal operation. The expectation is wrong. During field build-up the battery supplies electrical energy to the coil against its induced voltage. This share is stored in the magnetic field.\n\n**E.** In the closed loop all the energy released by the field becomes heat in the resistor. After one time constant only $1-e^{-2}\\approx86.5\\,\\%$ has been released. The discharge is not over by then, and the choice in the log is not sufficient. At most the fraction $1-0.96=0.04$ may remain in the field. Field energy falls with the square of the current, so $e^{-2t/\\tau}=0.04$. This gives $\\tau=2\\cdot15\\,\\mathrm{ms}/\\ln25\\approx9.32\\,\\mathrm{ms}$ and $R=L/\\tau\\approx26.8\\,\\Omega$. With a smaller resistance $\\tau$ would be longer and too much energy would remain in the field."
+  },
+  "phase": "Q2"
+}

@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:c1f72228da36fb5335db05c63b88ff1d489baad03e74b76c2df1a0f37e6f2bbf
+Edition: sha256:e752b537e3462668215b8b26328bdfc220591a22b14d46fd29d523ded2c4e95c
 Path:
 - Kooperativ Ergebnisse erarbeiten: teaches sharing the work without overlap, slips with every reading, count and total, an executable mutual check and one joint log line, then weighting by counts and reverse reasoning; example and exercise correct.
 - Streuungsmaße bestimmen und deuten: empirical variance (division by the number of values) and standard deviation with units, spread against accuracy; example and exercise correct.
@@ -15,3 +15,5 @@ Should improve:
 - The detail of step A joins the counts and the mutual check for 0.5 points.
 - Part A can still be solved by trying the possible splits.
 - The handling of the unusual reading asked in part C earns no points of its own.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:c1f72228da36fb5335db05c63b88ff1d489baad03e74b76c2df1a0f37e6f2bbf with this one. Changed only picture descriptions for cooperation, spread, experiment data and communication. {4,6} and {1,9} have mean 5 and standard deviations 1 and 4; 4, 5, 5, 6, 10 has mean 30/5=6, median 5, range 6; 40 cm^2 and 26 cm fit an 8 by 5 rectangle, with no conflict with the records.

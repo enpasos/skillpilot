@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import assert from 'node:assert/strict'
 import {
-  mathDurationViewSha256, replayEarlierMathCourse, replayMathCoursePrerequisites, replayMathDurationStagePlacements,
+  mathDurationViewSha256, recordMathGoalEditions, replayEarlierMathCourse, replayMathCoursePrerequisites,
+  replayMathDurationStagePlacements,
   type MathCoursePrerequisiteDelta, type MathDurationStagePlacementPolicy,
 } from './mathDurationStagePlacementPolicy'
 
@@ -313,30 +314,6 @@ for (const { id } of images) {
   assert.throws(() => replayImages(id), /Path B visualization:/); negatives++
   assert.throws(() => replayImages(undefined, id), /Path B visualization:/); negatives++
 }
-// A later edit of a goal is undone before any other layer: its image link, its prerequisites and one of its texts.
-const [{ id: pictured, previous: picture }] = images
-function replayLaterEdits(laterEditsByGoalId: MathCoursePrerequisiteDelta['laterEditsByGoalId']) {
-  const link = { ...picture, url: '/later.png', altText: 'Later', altTextEn: 'Later' }
-  const catalog = { goals: current.goals.map(goal => goal.id === pictured ? { ...goal, resourceLinks: [link] }
-    : goal.id === dimensions ? { ...goal, descriptionEn: 'Later' } : goal.id === 'lesson' ? { ...goal, requires: ['later'] } : goal) }
-  return replayMathCoursePrerequisites(catalog, {
-    ...finalDelta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256(catalog), laterEditsByGoalId,
-  })
-}
-const image = { url: picture.url, altText: picture.altText, altTextEn: null }
-const recorded = { [pictured]: { image }, [dimensions]: { descriptionEn: 'Check measurements' }, lesson: { requires: ['now'] } }
-assert.deepEqual(replayLaterEdits(recorded), earlier)
-for (const edits of [
-  { absent: { image } }, { [pictured]: {} }, { [pictured]: { image: {} } }, { [dimensions]: { image } },
-  { [pictured]: { image: { ...image, url: '/later.png' } } }, { [pictured]: { image: { ...image, title: 'other' } } },
-  { [pictured]: { image: { ...image, descriptionEn: null } } },
-  { lesson: { requires: ['later'] } }, { lesson: { title: 'other' } },
-]) {
-  assert.throws(() => replayLaterEdits({ ...recorded, ...edits }), /Invalid earlier goal/); negatives++
-}
-for (const incomplete of [undefined, { [pictured]: recorded[pictured] }, { ...recorded, [pictured]: { image: { ...image, altText: 'Wrong' } } }]) {
-  assert.throws(() => replayLaterEdits(incomplete), /Mathematics/); negatives++
-}
 const altered = (id: string, change: object) => current.goals.map(g => g.id === id ? { ...g, ...change } : g)
 for (const goals of [
   [...updated, ...closings.slice().reverse()], [...updated, closings[0]],
@@ -408,6 +385,46 @@ for (const invalid of invalidPathB) {
   negatives++
 }
 assert.throws(() => replayMathCoursePrerequisites(live, finalDelta), /Unreviewed/); negatives++
+
+// A reviewed edit of a goal keeps what the goal had before. Its first former value stays through later edits.
+const picture = { type: 'goal-visualization', url: '/old.png', altText: 'Alt', provider: 'P' }
+const withPicture = (goal: (typeof current.goals)[number], data = picture) => ({ ...goal, resourceLinks: [data] })
+const unedited = { goals: current.goals.map(goal => goal.id === chain.id ? withPicture(goal) : goal) }
+const edit = (text: string, requires: string[], url: string) => ({ goals: unedited.goals.map(goal => goal.id === chain.id
+  ? { ...withPicture(goal, { ...picture, url }), description: text, requires } : goal.id === moments.id ? { ...goal, title: text } : goal) })
+const [firstEdit, secondEdit] = [edit('Neu', [], '/new.png'), edit('Neuer', [variable], '/newer.png')]
+const describe = (catalog: typeof unedited) => ({ goals: catalog.goals.map(goal => goal.id === chain.id
+  ? { description: 'Alt', ...goal } : goal.id === moments.id ? { title: 'Alt', ...goal } : goal) })
+const start = describe(unedited)
+const firstLayer = recordMathGoalEditions(firstEdit, start, undefined)!
+const secondLayer = recordMathGoalEditions(secondEdit, firstEdit, firstLayer)!
+assert.deepEqual(firstLayer.goals[chain.id].previous, { description: 'Alt', requires: chain.requires, picture: { url: '/old.png' } })
+assert.deepEqual(secondLayer.goals[chain.id].previous, firstLayer.goals[chain.id].previous)
+assert.deepEqual(secondLayer.goals[moments.id].previous, { title: 'Alt' })
+assert.equal(recordMathGoalEditions(start, secondEdit, secondLayer), undefined)
+const editedGoals = altered(chain.id, { requires: [...chain.requires, variable] })
+const replayEdition = (previous: object, before = mathDurationViewSha256(current), goals = editedGoals, id = chain.id) => replayMathCoursePrerequisites({ goals }, {
+  ...finalDelta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256({ goals }),
+  goalEditions: {
+    goals: { [id]: { currentSha256: mathDurationViewSha256(goals.find(goal => goal.id === id)), previous } }, previousCatalogSha256WithoutLearningUnits: before,
+  },
+})
+assert.deepEqual(replayEdition({ requires: chain.requires }), earlier)
+for (const previous of [{}, { requires: [...chain.requires, variable] }, { contains: [] }, { examData: {} }, { picture: {} }, { picture: { role: 'primary' } }]) {
+  assert.throws(() => replayEdition(previous), /Invalid Mathematics goal edition/); negatives++
+}
+assert.throws(() => replayEdition({ requires: [] }), /goal editions do not restore/); negatives++
+assert.throws(() => replayEdition({ requires: chain.requires }, 'wrong'), /goal editions do not restore/); negatives++
+// An English text that a picture got later is recorded as absent, and the replay takes it off again.
+const [{ id: pictured, previous: untranslated }] = images
+const translated = altered(pictured, { resourceLinks: [{ ...untranslated, altTextEn: 'Later' }] })
+const translation = recordMathGoalEditions({ goals: translated }, current, undefined)!
+assert.deepEqual(translation.goals[pictured].previous, { picture: { altTextEn: null } })
+assert.deepEqual(replayEdition(translation.goals[pictured].previous, undefined, translated, pictured), earlier)
+assert.equal(recordMathGoalEditions(current, { goals: translated }, translation), undefined)
+for (const picture of [{ titleEn: null }, { url: null }, { altTextEn: 'Later' }]) {
+  assert.throws(() => replayEdition({ picture }, undefined, translated, pictured), /Invalid Mathematics goal edition/); negatives++
+}
 
 // Pinning a changed result cannot bypass the caller's existing strict compiler.
 // This helper only transports authored tree operations; it does not approve goals.

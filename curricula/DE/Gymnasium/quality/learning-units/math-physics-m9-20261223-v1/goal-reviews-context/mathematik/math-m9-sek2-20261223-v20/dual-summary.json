@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:4ccfbe4edf7a9a70607e56a85b256abe8ec9ff24f6c5a47669d040edb0bae61a",
+  "reviewInputFingerprint": "sha256:bb6b2509b10e04b32ddd9b30e1d7704cc9e72ff7a96bb5cdb9fe87148b34aeb1",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "math-m9-sek2-20261223-v20-a",
+      "roundId": "math-m9-sek2-20261223-v20-first-pass-a",
+      "independenceGroupId": "math-m9-sek2-20261223-v20-independent-a",
+      "runIds": [
+        "math-m9-sek2-20261223-v20-first-pass-a.batch-001-sonnet"
+      ],
+      "providers": [
+        "Anthropic Claude Code"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude Code::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "math-m9-sek2-20261223-v20-b",
+      "roundId": "math-m9-sek2-20261223-v20-first-pass-b",
+      "independenceGroupId": "math-m9-sek2-20261223-v20-independent-b",
+      "runIds": [
+        "math-m9-sek2-20261223-v20-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-astra::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "firstRecordId": "math-m9-sek2-20261223-v20-first-pass-a.batch-001-sonnet-5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "secondRecordId": "math-m9-sek2-20261223-v20-first-pass-b.batch-001-codex-5f328147-619c-568d-9a0d-e1787ca0c01b",
+      "firstRunId": "math-m9-sek2-20261223-v20-first-pass-a.batch-001-sonnet",
+      "secondRunId": "math-m9-sek2-20261223-v20-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

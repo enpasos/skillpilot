@@ -1,8 +1,13 @@
 Verdict: confirmed
 
-Edition: sha256:f415e2e83a86a2216b7f26c8abe54ed7a3f74383f4e96050fb6cad78fad0089e
+Edition: sha256:ff06b0b3ccc946a604ad901d8b348e3657767a70d360aff59173e9cca41c1fc2
 
-Checked corrections: The one earlier must fix is settled in both languages: "Der Graph der Wurzelfunktion" / "The curve of the root function" now comes before the shift paragraph, so the reference is unambiguous. All changed passages are mathematically correct and clear: k′(5)=−1/4; z is u shifted 2 right and 1 down; u′(4)=−5/256; z′(x)=u′(4) only at x=6. The new E wording no longer rejects correct methods that avoid the derivative. German and English agree in lesson, exercise, closing task, model solution and scoring, including numbers and order. Model solution A–E recomputes correctly.
+Checked corrections: The earlier report listed no remaining must fix, so none needed settling. The changed passages are correct and understandable in both languages:
+- D: 7/√h > 14 exactly when 0 < h < 1/4, and w(0) = 19. Task, model solution and scoring agree.
+- E: The new justification requirement is covered by "Begründe deine Entscheidungen" / "Give reasons for your decisions".
+- Prior knowledge: The German list has 57 entries, including the added factor and sum rules.
+
+German and English agree in content, numbers and order.
 
 Remaining must fix: none
 
@@ -13,17 +18,21 @@ Omission scripts:
 - endpoint-bound: 12/15, fails (pass mark 12.5)
 - parallel-tangent: 12/15, fails (pass mark 12.5)
 
-Fair pass: Full marks are reachable from what the block and secured prior knowledge teach. A small slip in essential reasoning costs nothing; one in a requested detail costs at most 0.5. The scoring demands nothing the task does not ask.
+Fair pass: Full marks are reachable from the lesson and secured prior knowledge. A small slip in essential reasoning costs nothing; one in a requested detail costs at most 0.5. I found no scoring demand that the task does not ask for.
 
-Reverse question and given approach: A is the reverse question (recover n and c from height and slope); E also works back from a slope. D has the learner judge a given argument (B and C judge captions).
+Reverse question and given approach: A asks the reverse question (recover n and c from height and slope). D has the learner judge a given argument; B and C judge captions.
 
 Should improve:
-- Lesson, shift paragraph: it states slope invariance only for sideways shifts, but the example also shifts upward. Add that shifting up or down changes no slope either.
-- Lesson: replace "so steil wie" / "as steep as" with "hat dieselbe Steigung wie" / "has the same slope as", since the sign matters.
-- Scoring: the general 2.5 + 0.5 rule still sits inside bullet `A`; move it above the bullets.
+- D task: "steiler als die Steigung 14" / "steeper than a slope of 14" compares a line with a number. Use "eine größere Steigung als 14 hat" / "has a slope greater than 14".
+- D scoring: "Erklären, dass" / "Explain that" could credit a bare assertion. Use "Begründen, warum" / "Explain why", matching the task.
+- Lesson, shift paragraph: also say that shifting up or down changes no slope.
+- Lesson: replace "so steil wie" / "as steep as" with "hat dieselbe Steigung wie" / "has the same slope as".
+- Scoring: move the general 2.5 + 0.5 rule out of bullet `A`, above the bullets.
 
 ---
 
-Read on 2026-12-24 in 3 rounds. The reader of the first round had the complete block. Every later reader had the report before, each changed passage and the complete new edition. The report above is the last one.
+Read on 2026-12-24 in 4 rounds. The reader of the first round had the complete block. Every later reader had the report before, each changed passage and the complete new edition. The report above is the last one.
 
 Rounds 1 and 2 did not confirm. In round 1 the German scoring of part E could be read as a point without a derivative. In round 2 a new paragraph separated a sentence of the lesson from the curve it speaks about. Both are corrected, and round 3 confirmed.
+
+Two editions of this block were written on the same day in two branches. The last reader checked the joined edition in both languages.

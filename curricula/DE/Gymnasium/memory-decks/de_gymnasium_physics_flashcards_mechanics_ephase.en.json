@@ -20,8 +20,8 @@
     },
     {
       "id": "physics_e_cov_002",
-      "front": "Which axes would you use to test a fall from rest for constant acceleration, and what does the slope tell you?",
-      "back": "Plot squared time since release horizontally and distance fallen since release vertically. For constant acceleration the points should lie within reading uncertainty of a line through the origin. Distance fallen equals half the acceleration times squared time, so twice the slope gives gravitational acceleration.",
+      "front": "For a fall from rest, you plot distance fallen against time since release squared. How do you find gravitational acceleration from the slope of the straight line?",
+      "back": "Gravitational acceleration is twice the slope.",
       "originGoalIds": [
         "264dc31c-ec92-5e39-a8b8-16f1d74366d4"
       ],
@@ -36,7 +36,7 @@
     {
       "id": "physics_e_cov_003",
       "front": "A digital distance sensor reports the same position twice. Could there have been a reversal in between?",
-      "back": "Yes. A brief excursion can end before the next sample. A small excursion can also be below position resolution or lost in noise. Compare duration with the sampling interval and displacement with position uncertainty. An independent, simultaneous record may reveal what was missed.",
+      "back": "Yes, the object can reverse direction and return to the same position between readings.",
       "originGoalIds": [
         "691c11d0-fa6a-5d2e-a19c-086e89c3c233"
       ],
@@ -140,8 +140,8 @@
     },
     {
       "id": "physics_e_cov_010",
-      "front": "How are time, speed and distance related when you release a ball from rest?",
-      "back": "Count elapsed time $t$ and downward distance $s$ from release, with down positive. With negligible drag and constant gravitational acceleration $g$, speed $v$ grows steadily: $v=gt$. The average speed since release is half the final speed. The distance is therefore $s=gt^2/2$.",
+      "front": "For a ball falling from rest, how is the distance $s$ after time $t$ related to its final speed $v$ and the constant gravitational acceleration $g$?",
+      "back": "With no air resistance, $s=\\tfrac12vt=\\tfrac12gt^2$.",
       "originGoalIds": [
         "09029573-864f-40ca-bf8a-cee7bf6dcb73"
       ],
@@ -156,7 +156,7 @@
     {
       "id": "physics_e_cov_011",
       "front": "When can a point represent a ball in a contact prediction?",
-      "back": "Choose a point that represents the event. The bottom of a rigid falling sphere is the first point to meet a level floor. When tracking that point, you can leave out shape and rotation as long as they do not change the prediction at the accuracy needed. Test the result against a measurement.",
+      "back": "When the chosen point represents first contact and ignoring shape and rotation keeps the predicted time within the required accuracy.",
       "originGoalIds": [
         "d6dc0e02-831d-4894-a61a-852bcc74f147"
       ],
@@ -260,8 +260,8 @@
     },
     {
       "id": "physics_e_cov_019",
-      "front": "Inertial frame vs non-inertial frame?",
-      "back": "In an inertial frame, Newton’s laws hold without fictitious forces.\n\nAn accelerated frame of reference is non-inertial.",
+      "front": "In which type of reference frame do Newton’s laws hold without fictitious forces?",
+      "back": "In an inertial frame.",
       "originGoalIds": [
         "00245a43-eb89-47d2-92d7-21799dbec9f3"
       ],
@@ -427,8 +427,8 @@
     },
     {
       "id": "physics_e_cov_029",
-      "front": "Momentum balance with external forces?",
-      "back": "In an inertial frame, for a materially closed system with total momentum $\\vec P=\\sum_i\\vec p_i$:\n\n$\\frac{\\mathrm d\\vec P}{\\mathrm dt}=\\sum\\vec F_\\mathrm{ext}$.\n\nIf the net external force is zero throughout the interval considered, $\\vec P$ remains constant throughout.",
+      "front": "What condition on the net external force keeps total momentum constant throughout for a closed system of fixed material content in an inertial frame?",
+      "back": "It must be zero throughout the interval.",
       "originGoalIds": [
         "f524f05c-4456-4fc3-a1f7-f40741fc1f16"
       ],
@@ -531,8 +531,8 @@
     },
     {
       "id": "physics_e_cov_036",
-      "front": "Two balls launch horizontally from the same height at different speeds. How do their landings compare?",
-      "back": "With negligible drag, both start their vertical fall from rest with the same constant gravitational acceleration $g$. After time $t$ the downward distance is $gt^2/2$. Equal drop heights give simultaneous landings. Each covers its horizontal launch speed times that shared flight time. The faster ball lands farther from its start.",
+      "front": "Two balls are launched horizontally at the same time from the same height at different speeds. How do their landings on level ground compare without air resistance?",
+      "back": "They land at the same time, with the faster ball landing farther from its starting point.",
       "originGoalIds": [
         "89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2"
       ],
@@ -1352,8 +1352,8 @@
     },
     {
       "id": "physics_e_cov_094",
-      "front": "Instantaneous net external force on a momentum–time graph?",
-      "back": "For a body of fixed mass moving along a line in an inertial frame:\n\n$F_{\\mathrm{net}}(t)=\\frac{\\mathrm dp}{\\mathrm dt}$.\n\nIt equals the tangent slope at the time considered, not the secant slope over a finite interval. Its sign follows the chosen positive direction; its unit is $\\mathrm N$.",
+      "front": "For a body of fixed mass moving along a straight line in an inertial frame, which slope on the momentum–time graph gives the instantaneous net force?",
+      "back": "The slope of the tangent at that instant.",
       "originGoalIds": [
         "059c1adc-e4d2-5222-a923-15abc417d59f"
       ],

@@ -2039,6 +2039,21 @@ class PhysicsStageAuthoring(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + live["viewId"]):
                             CIRCUITS.source(view)
 
+    def test_a_corrected_goal_title_renames_its_preparation_and_nothing_else(self):
+        self.assertTrue(CIRCUITS.titles)
+        for goal, (former, title) in CIRCUITS.titles.items():
+            live, identifier = next((view, key) for view in self.views.values() if view["scope"].get("jurisdiction")
+                                    for key in view_sections(view) if key.endswith(goal))
+            with self.subTest(view=live["viewId"], section=identifier):
+                self.assertTrue(view_sections(live)[identifier]["label"].endswith(": " + title))
+                published = CIRCUITS.source(live)
+                self.assertTrue(view_sections(published)[identifier]["label"].endswith(": " + former))
+                self.assertEqual(CIRCUITS.author(published), live)
+                other = copy.deepcopy(live)
+                view_sections(other)["physics-root"]["label"] += " (neu)"
+                with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + live["viewId"]):
+                    CIRCUITS.source(other)
+
     def test_rolling_cart_opens_only_the_local_motion_core(self):
         intro = CART_OPENING
         tangent = "bf8517a9-142b-5789-826a-767f3b277998"

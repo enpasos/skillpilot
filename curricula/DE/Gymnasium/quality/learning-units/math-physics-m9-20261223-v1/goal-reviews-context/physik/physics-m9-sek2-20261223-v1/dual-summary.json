@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:742512db95f3e8983c06a0075d2b0ddc2761d012f35e4a32344846893481d7b5",
+  "reviewInputFingerprint": "sha256:db0bd8389d5e4f2913cc2aa5d908605a7bfa7389c9bbc06866d4d4aa25938345",
+  "goalCount": 3,
+  "rounds": {
+    "first": {
+      "campaignId": "physics-m9-sek2-20261223-v1-a",
+      "roundId": "physics-m9-sek2-20261223-v1-first-pass-a",
+      "independenceGroupId": "physics-m9-sek2-20261223-v1-independent-a",
+      "runIds": [
+        "physics-m9-sek2-20261223-v1-first-pass-a.batch-001-sonnet"
+      ],
+      "providers": [
+        "Anthropic Claude Code"
+      ],
+      "modelIdentities": [
+        "Anthropic Claude Code::claude-sonnet-5-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physics-m9-sek2-20261223-v1-b",
+      "roundId": "physics-m9-sek2-20261223-v1-first-pass-b",
+      "independenceGroupId": "physics-m9-sek2-20261223-v1-independent-b",
+      "runIds": [
+        "physics-m9-sek2-20261223-v1-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-astra::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 3,
+    "unavailable": 0,
+    "requiresSynthesis": 3
+  },
+  "goals": [
+    {
+      "goalId": "f36a5946-f2a8-59b8-b3bd-a2f246defa4f",
+      "firstRecordId": "physics-m9-sek2-20261223-v1-first-pass-a.batch-001-sonnet-f36a5946-f2a8-59b8-b3bd-a2f246defa4f",
+      "secondRecordId": "physics-m9-sek2-20261223-v1-first-pass-b.batch-001-codex-f36a5946-f2a8-59b8-b3bd-a2f246defa4f",
+      "firstRunId": "physics-m9-sek2-20261223-v1-first-pass-a.batch-001-sonnet",
+      "secondRunId": "physics-m9-sek2-20261223-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "revise",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "2973da95-2cfc-5817-9c99-3c0c82777369",
+      "firstRecordId": "physics-m9-sek2-20261223-v1-first-pass-a.batch-001-sonnet-2973da95-2cfc-5817-9c99-3c0c82777369",
+      "secondRecordId": "physics-m9-sek2-20261223-v1-first-pass-b.batch-001-codex-2973da95-2cfc-5817-9c99-3c0c82777369",
+      "firstRunId": "physics-m9-sek2-20261223-v1-first-pass-a.batch-001-sonnet",
+      "secondRunId": "physics-m9-sek2-20261223-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+      "firstRecordId": "physics-m9-sek2-20261223-v1-first-pass-a.batch-001-sonnet-2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+      "secondRecordId": "physics-m9-sek2-20261223-v1-first-pass-b.batch-001-codex-2eecd0e2-a7ca-4568-9b12-3d47706c65fb",
+      "firstRunId": "physics-m9-sek2-20261223-v1-first-pass-a.batch-001-sonnet",
+      "secondRunId": "physics-m9-sek2-20261223-v1-first-pass-b.batch-001-codex",
+      "firstDecision": "revise",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

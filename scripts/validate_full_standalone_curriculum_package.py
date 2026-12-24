@@ -4423,16 +4423,17 @@ def renderer_provenance_self_test() -> int:
                 decision["programDrawingEvidence"] = renderers.drawing_evidence(row)
             versioned.append(projection(decision))
 
-    # A package holds one image per goal. A versioned image has replaced the imported one of its goal.
+    # A later picture of a goal takes the place of its import, so a package never holds both.
     replaced = {row[0]["resourceId"] for row in versioned}
-    kept = [row for row in imports if row[0]["resourceId"] not in replaced]
-    if not versioned or not kept or codes(imports, 1) or codes(versioned + kept, 2):
+    current = versioned + [row for row in imports if row[0]["resourceId"] not in replaced]
+    if not versioned or not imports or codes(imports, 1) or codes(current, 2):
         raise ValidationFailure("Actual versioned image and historic import projections must validate")
     count = 2
     imported = imports[0]
     ordinary = next(row for row in versioned if row[0]["ownerGoalId"] not in registered)
     own = next(row for row in versioned if "programDrawingEvidence" in row[0])
-    composite = next(row for row in versioned if registered.get(row[0]["ownerGoalId"], {}).get("techniqueKind") == "imagegen-composite")
+    composite = next(row for row in versioned if (entry := registered.get(row[0]["ownerGoalId"]))
+                     and entry["techniqueKind"] == "imagegen-composite" and entry["artifactPath"] == row[0]["artifactPath"])
 
     def negative(row: tuple[dict, dict, dict], code: str, mutate: Any, version: int = 2) -> None:
         nonlocal count

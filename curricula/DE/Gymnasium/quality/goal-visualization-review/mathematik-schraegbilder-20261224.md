@@ -7,6 +7,8 @@ Am 24. Dezember 2026 haben je zwei voneinander unabhängige Lesungen durch Claud
 
 Im Schrägbild entscheidet die genaue Lage über richtig und falsch. Deshalb zeichnet ein Programm alle acht Bilder nach derselben Zeichenregel, die auch die Lektionen verwenden: Eine Einheit in y-Richtung geht nach rechts, eine in z-Richtung nach oben, eine in x-Richtung eine halbe nach links und eine halbe nach unten. Die früheren Bilder hatten verschiedene Achsen und zum Teil sachliche Fehler. Sie bleiben unter ihrer alten Adresse erhalten, jede neue Zeichnung hat eine eigene.
 
+Sieben der acht Bilder waren am 23. Dezember 2026 schon örtlich berichtigt worden. Die Abschnitte unten beschreiben die Fassungen davor. Die Zeichnungen lösen auch die berichtigten Bilder ab, weil dort die Achsen nicht überall so liegen wie in den Lektionen: Beim Quader lief die Tiefe weiter nach rechts hinten, beim Punkt im Raum lief die x-Achse weiter waagerecht. Die Prüfung dieser Zwischenfassungen steht in den [früheren Fassungen](mathematik-schraegbilder-20261224-fruehere-fassungen.json).
+
 | Lernziel-ID | Lernziel | KI-Entscheidung | Bild und SHA-256 |
 | --- | --- | --- | --- |
 | `f242a3e8-55a3-492e-8354-b81b24cdbb78` | Punkte im räumlichen Koordinatensystem als Tupel angeben und deuten | `accepted_pilot_after_regeneration` | [Zeichnung](../../../../../app/public/assets/goal-visualizations/mathematik/f242a3e8-55a3-492e-8354-b81b24cdbb78/f242a3e8-55a3-492e-8354-b81b24cdbb78.schraegbild-20261224.png) · `b9aa7c9e114990583efe444fbf70b2b7259b36e3cbdf98096647b55470ef8607` |
