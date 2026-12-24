@@ -1,0 +1,55 @@
+{
+  "$schema": "https://skillpilot.com/schemas/goal-description-review/v1/goal-description-rollout-batch-manifest.schema.json",
+  "schemaVersion": 1,
+  "validationContract": "goal-description-rollout-batch-v1",
+  "batchId": "chemie-kurs-20261223-v4",
+  "subject": "chemie",
+  "subjectLabel": "Chemie",
+  "configPath": "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen/chemie-kurs-20261223-v4.config.json",
+  "configDigest": "sha256:fe18538375ad3b8c72fb6907c919a057f3296f6bbf5a584a371b726aa7e5f567",
+  "goalIds": [
+    "c441d9e8-d9d9-5e55-a189-a37345541321",
+    "197bc2c5-835e-59e7-9263-5684e89799cc"
+  ],
+  "curriculumAtomicDenominatorAtPreparation": 455,
+  "source": {
+    "baseGoalBookConfigPath": "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-chemie-20261223-v1/voraussetzungen/description-base/goal-book.config.json",
+    "landscapePath": "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json",
+    "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+    "baseBookDigest": "sha256:de60b11106d4c72cdc8827d08c422e9275ce97127d33e47ac8c4ad010b7c96f2"
+  },
+  "artifacts": {
+    "bundleDirectory": "bundle",
+    "bookModelPath": "bundle/book-model.json",
+    "bookModelDigest": "sha256:62b8f99987c8b22736c4083ffdad39d73d5a57cc0f1e4e687f90db9953c6a311",
+    "bundleManifestPath": "bundle/manifest.json",
+    "bundleFingerprint": "sha256:e3d4b1ab9be426b24a2b2b60a92f2eb5a38d3669e4ebcaca71bbf3e0924fed89",
+    "reviewInputFingerprint": "sha256:fad77a7484e31ba6c6c0d6068a92f244606263a915d028a7efc6624665accffb",
+    "rounds": {
+      "first": {
+        "directory": "round-a",
+        "campaignId": "chemie-kurs-20261223-v4-a",
+        "campaignDigest": "sha256:8362c1874c632dee9532d3818abf1263d55488b1e7bbdfba2e09c908fbd142fb",
+        "roundId": "chemie-kurs-20261223-v4-first-pass-a",
+        "independenceGroupId": "chemie-kurs-20261223-v4-independent-a",
+        "batchId": "chemie-kurs-20261223-v4-first-pass-a.batch-001",
+        "batchInputFingerprint": "sha256:10f876b725603312f9b1f1e1aa3ac4205c5440e2f24e44672c4adcab9a7f72e3"
+      },
+      "second": {
+        "directory": "round-b",
+        "campaignId": "chemie-kurs-20261223-v4-b",
+        "campaignDigest": "sha256:b3318f23b51e4575ea93433c842688a9376be1331c31abe337ffa91fed52400f",
+        "roundId": "chemie-kurs-20261223-v4-first-pass-b",
+        "independenceGroupId": "chemie-kurs-20261223-v4-independent-b",
+        "batchId": "chemie-kurs-20261223-v4-first-pass-b.batch-001",
+        "batchInputFingerprint": "sha256:d6649108af4cb0dd16147ae4a3e71e4b42fc21f869da62b4b51df3ad13895ba8"
+      }
+    }
+  },
+  "reviewPolicy": {
+    "oneBatchPerRound": true,
+    "blindIndependentFirstPass": true,
+    "aiRecordsAreCandidatesOnly": true,
+    "automaticAcceptance": false
+  }
+}

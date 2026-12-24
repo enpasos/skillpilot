@@ -7,7 +7,7 @@ import { CANONICAL_GYMNASIUM_ROOT_ID as rootId } from '../src/utils/curriculumDi
 import { startViteTestServer } from './viteTestServer'
 
 const chemistry = JSON.parse(readFileSync(new URL('../../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json', import.meta.url), 'utf8')) as SkillLandscape
-const chemistryView = JSON.parse(readFileSync(new URL('../../curricula/DE/Gymnasium/composition-views/chemie/de-de-gym-sekii-chemistry-gk.view.json', import.meta.url), 'utf8'))
+const chemistryView = JSON.parse(readFileSync(new URL('../../curricula/DE/Gymnasium/composition-views/chemie/de-bb-sekii-gk.view.json', import.meta.url), 'utf8'))
 const chemistryId = chemistry.landscapeId
 const chemistryRoot = chemistry.goals.find((goal) => goal.tags?.includes('root'))!
 const target = '1c1420c2-a8e2-520f-8015-6df637a973bd'

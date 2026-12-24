@@ -179,7 +179,14 @@ public class CompositionViewService {
             "merged:de-de-gym-physics-lk+de-de-gym-physics-gk",
             "de-de-gym-sekii-physics-gk",
             "de-de-gym-sekii-physics-lk",
-            "merged:de-de-gym-sekii-physics-lk+de-de-gym-sekii-physics-gk");
+            "merged:de-de-gym-sekii-physics-lk+de-de-gym-sekii-physics-gk",
+            "de-de-gym-seki-chemistry",
+            "de-de-gym-chemistry-gk",
+            "de-de-gym-chemistry-lk",
+            "merged:de-de-gym-chemistry-lk+de-de-gym-chemistry-gk",
+            "de-de-gym-sekii-chemistry-gk",
+            "de-de-gym-sekii-chemistry-lk",
+            "merged:de-de-gym-sekii-chemistry-lk+de-de-gym-sekii-chemistry-gk");
 
     /** The active national course of this subject, including a course supplied by a package. */
     boolean isNationalCourse(String viewId, Supplier<String> landscapeId) {
@@ -262,19 +269,21 @@ public class CompositionViewService {
     }
 
     /**
-     * A stored plan can name a section before the national course was regrouped on 17 December 2026.
+     * A stored plan can name a section before the national course was regrouped on 17 December 2026
+     * (Chemistry on 23 December 2026).
      * Resolve its address only in the same repository course. The old tree contributes no offerings,
      * learning places or new targets. LearnerService intersects the references with the current targets
      * and the plan keeps the atoms it actually captured. A combined course uses its original merge.
      */
     private Object previousCourseRoots(Map<String, Object> view) {
-        String subject = switch (asString(view.get("landscapeId"))) {
-            case "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced" -> "mathematik";
-            case "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a" -> "physik";
+        String history = switch (asString(view.get("landscapeId"))) {
+            case "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced" -> "mathematik-20261217";
+            case "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a" -> "physik-20261217";
+            case "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0" -> "chemie-20261223";
             default -> null;
         };
-        if (subject == null || asMap(view.get("scope")).containsKey("jurisdiction")) return null;
-        var previous = previousCourses.computeIfAbsent(subject, this::readPreviousCourse);
+        if (history == null || asMap(view.get("scope")).containsKey("jurisdiction")) return null;
+        var previous = previousCourses.computeIfAbsent(history, this::readPreviousCourse);
         if (view.get("mergedFromViewIds") instanceof List<?> ids) {
             if (ids.size() != 2 || !view.get("viewId").equals("merged:" + ids.get(0) + "+" + ids.get(1))) return null;
             List<Map<String, Object>> sources = new ArrayList<>();
@@ -295,8 +304,8 @@ public class CompositionViewService {
                 && previous.get("viewId").equals(current.get("viewId")) && previous.get("scope").equals(current.get("scope"));
     }
 
-    private Map<String, Map<String, Object>> readPreviousCourse(String subject) {
-        String path = "/curriculum-compatibility/" + subject + "-20261217.json.gz";
+    private Map<String, Map<String, Object>> readPreviousCourse(String history) {
+        String path = "/curriculum-compatibility/" + history + ".json.gz";
         try (var resource = CompositionViewService.class.getResourceAsStream(path)) {
             if (resource == null) throw new IllegalStateException("Missing course history " + path);
             try (var zipped = new GZIPInputStream(resource)) {

@@ -86,7 +86,7 @@ PINNED_HELPER_SHA256 = {
     "backend/src/main/resources/claude-mcp-regression-report.html": "0237929c224ab7cf1e512cfedbb31e2401766d80a4b5e16bc937dcbf5b01addf",
     "backend/src/main/resources/db/changelog/changes/030-add-oauth-client-security.yaml": "1e35e8063d2bb93423223f0d427935d9fdd616cccc705bfec235abc25d5823d9",
     # The backend checks this membership table against the installed course and its exact block IDs.
-    "backend/src/main/resources/curriculum-compatibility/national-course-targets.json": "38c26cc529bb9c1b1b28bed16e9ce81538ba5b418d8b0ce7d177f841b3f9fa7b",
+    "backend/src/main/resources/curriculum-compatibility/national-course-targets.json": "8086db1bc9a203ffdeeb394c937300976e210a2314923c528637fa4665e04418",
     # The frozen unit ID table (1 December 2026): StoredUnitIds needs it on the classpath for every unit lookup.
     "backend/src/main/resources/declared-course-units/computed-unit-ids-2026-12-01.json": "21a21bec3274d4506770214ab8465e057e9dfdc8afadf75919001c5d6d0c96bd",
     "scripts/v1.3/package_consumer_browser_smoke.cjs": "f3bc947aee48eb9bbeac8e9f975b655f35cde6dfbd3f0a947801230ca0a92643",
