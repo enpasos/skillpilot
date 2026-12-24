@@ -12638,7 +12638,7 @@ public class LearnerService {
                 frontierAtomic,
                 sequentialAutopilotSearchAtomic,
                 sequentialAutopilotAnchorGoalId,
-                projection == null ? Map.of() : projection.structuralGoals());
+                projection == null ? Map.of() : projection.structuralGoals(), projection);
         if (nextGoal == null || nextGoal.id() == null || nextGoal.id().isBlank()) {
             return null;
         }
@@ -12681,7 +12681,8 @@ public class LearnerService {
                     return state == null || !state.recallPassed() || state.testedAfter(boundary.getOccurredAt());
                 }));
         if (!hasPractice) return fallback;
-        FrontierGoal choice = chooseAutopilotFrontierGoal(learner, frontier, frontier, anchor, projection.structuralGoals());
+        FrontierGoal choice = chooseAutopilotFrontierGoal(learner, frontier, frontier, anchor,
+                projection.structuralGoals(), projection);
         if (choice == null || !ownsCardWork(projection.visibleGoals().get(choice.id()))) return fallback;
         var unit = projectedAtomicTargetIds(List.of(box.context().section().focusId()), projection);
         return unit.contains(anchor) && unit.contains(choice.id()) ? choice : fallback;
@@ -12790,7 +12791,8 @@ public class LearnerService {
             List<FrontierGoal> frontierAtomic,
             List<FrontierGoal> sequentialAutopilotSearchAtomic,
             String sequentialAutopilotAnchorGoalId,
-            Map<String, LearningGoal> structuralGoals) {
+            Map<String, LearningGoal> structuralGoals,
+            GoalProjection projection) {
         if (frontierAtomic == null || frontierAtomic.isEmpty()) {
             return null;
         }
@@ -12799,13 +12801,12 @@ public class LearnerService {
         if (isSequentialLearningStrategy(learner)
                 && sequentialAutopilotAnchorGoalId != null
                 && !sequentialAutopilotAnchorGoalId.isBlank()) {
-            FrontierGoal localNext = findSequentialLocalFrontierGoal(
-                    sequentialAutopilotAnchorGoalId,
-                    sequentialAutopilotSearchAtomic == null || sequentialAutopilotSearchAtomic.isEmpty()
-                            ? automaticChoices
-                            : sequentialAutopilotSearchAtomic.stream()
-                                    .filter(goal -> !goal.voluntaryStudy()).toList(),
-                    structuralGoals);
+            List<FrontierGoal> open = sequentialAutopilotSearchAtomic == null || sequentialAutopilotSearchAtomic.isEmpty()
+                    ? automaticChoices
+                    : sequentialAutopilotSearchAtomic.stream().filter(goal -> !goal.voluntaryStudy()).toList();
+            FrontierGoal inView = nextInLearnerView(learner, sequentialAutopilotAnchorGoalId, open, projection);
+            FrontierGoal localNext = inView != null ? inView
+                    : findSequentialLocalFrontierGoal(sequentialAutopilotAnchorGoalId, open, structuralGoals);
             if (localNext != null) {
                 if (localNext.studyGuidance() != null && !localNext.studyGuidance().recommendedPreparationGoalIds().isEmpty()) {
                     List<String> preparation = localNext.studyGuidance().recommendedPreparationGoalIds();
@@ -12823,6 +12824,77 @@ public class LearnerService {
             // skips an earlier open goal.
         }
         return automaticChoices.isEmpty() ? null : automaticChoices.getFirst();
+    }
+
+    /**
+     * "Schritt für Schritt" follows the learner's tree. Where a view places the completed goal, its sections are that
+     * tree. AutoPilot stays in the nearest one that can go on: with its first open goal in the offered order, or else
+     * with an open goal elsewhere that its goals need. So the closing task of a unit comes before the next unit, and
+     * missing prior knowledge comes before a later topic.
+     * A task that {@link TaskUnitPlacement} moved to the end of its unit still stands at its authored place in the
+     * offered order, so it waits for the open goals of the section. A view lists preparations where they are learned
+     * and exam tasks side by side, not in a learning order. After one of them the catalog decides among the others.
+     */
+    private FrontierGoal nextInLearnerView(Learner learner, String anchorGoalId, List<FrontierGoal> open,
+            GoalProjection projection) {
+        if (projection == null || projection.compositionViewIds().isEmpty()) return null;
+        Set<String> anchorSections = learnerViewSections(anchorGoalId, projection, false);
+        boolean preparation = anchorSections.isEmpty();
+        if (preparation) anchorSections = learnerViewSections(anchorGoalId, projection, true);
+        Set<String> movedTasks = projection.taskPlacements().values().stream()
+                .flatMap(placement -> placement.moves().stream()).map(TaskUnitPlacement.Placement::taskId)
+                .collect(Collectors.toSet());
+        java.util.function.Predicate<String> task = id -> isExamGoal(projection.visibleGoals().get(id));
+        Map<String, Set<String>> sectionsByGoal = new HashMap<>();
+        for (String section : anchorSections) {
+            List<FrontierGoal> here = open.stream()
+                    .filter(goal -> sectionsByGoal.computeIfAbsent(goal.id(), id -> {
+                        Set<String> sections = learnerViewSections(id, projection, false);
+                        return sections.isEmpty() ? learnerViewSections(id, projection, true) : sections;
+                    }).contains(section)).toList();
+            if (here.isEmpty()) {
+                List<FrontierGoal> needed = openPrerequisites(learner, section, open, projection);
+                if (needed.isEmpty()) continue;
+                return needed.getFirst();
+            }
+            List<FrontierGoal> own = here.stream().filter(goal -> !movedTasks.contains(goal.id())).toList();
+            List<FrontierGoal> next = own.isEmpty() ? here : own;
+            boolean unordered = preparation
+                    || task.test(anchorGoalId) && next.stream().map(FrontierGoal::id).allMatch(task);
+            FrontierGoal local = unordered
+                    ? findSequentialLocalFrontierGoal(anchorGoalId, next, projection.structuralGoals()) : null;
+            return local != null ? local : next.getFirst();
+        }
+        return null;
+    }
+
+    /** The open goals that the targets of a section need, directly or through other goals, in the offered order. */
+    private List<FrontierGoal> openPrerequisites(Learner learner, String section, List<FrontierGoal> open,
+            GoalProjection projection) {
+        try {
+            var graph = prerequisiteGraph(learner, projection);
+            List<String> targets = projectedAtomicTargetIds(List.of(section), projection).stream()
+                    .filter(graph::containsKey).toList();
+            Set<String> needed = frontierPrerequisiteCompiler.normalizePrerequisites(graph)
+                    .matchingTransitivePrerequisites(targets, open.stream().map(FrontierGoal::id).collect(Collectors.toSet()));
+            return open.stream().filter(goal -> needed.contains(goal.id())).toList();
+        } catch (CompletionCompilationException unavailable) {
+            // The order is a convenience. Without the graph the next larger section decides.
+            return List.of();
+        }
+    }
+
+    /** The sections of the learner's views around a goal, nearest first, for its places as a target or as a preparation. */
+    private Set<String> learnerViewSections(String goalId, GoalProjection projection, boolean preparation) {
+        Set<String> sections = new LinkedHashSet<>();
+        for (String viewId : projection.compositionViewIds()) {
+            var paths = preparation
+                    ? compositionViewService.findCoachPreparationPaths(
+                            viewId, goalId, projection.structuralGoals(), projection.learnerViews())
+                    : projectedFocusPaths(viewId, goalId, projection);
+            paths.forEach(path -> path.forEach(section -> sections.add(section.syntheticGoalId())));
+        }
+        return sections;
     }
 
     private boolean isSequentialLearningStrategy(Learner learner) {

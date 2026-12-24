@@ -82,18 +82,9 @@ def main():
         return now
 
     sprint.review_digest = compare
-    documents = {}
-
-    def document(path):
-        if path not in documents:
-            documents[path] = json.loads(read(path) or b"{}")
-        return documents[path]
 
     def failing():
-        checks = ((sprint.path_a_checks, (read, document)), (sprint.route_checks, (read, document)),
-                  (sprint.shared_motion_checks, (read, document)), (sprint.acceleration_checks, (read, document)))
-        return sorted(key for check, inputs in checks for _, key, _, cases in check(*inputs)
-                      if not all(ok for _, ok, _ in cases))
+        return sorted(key for _, key, _, cases in sprint.evidence(read) if not all(ok for _, ok, _ in cases))
 
     # A renewed pin can reveal a later binding of the same evidence.
     while True:

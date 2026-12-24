@@ -30,6 +30,7 @@ import com.skillpilot.backend.repository.PlannedGoalRepository;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -154,6 +155,7 @@ class LearnerServiceCanonicalProjectionTest {
     private static final String CANONICAL_CHEMISTRY_SEK1_RISK_MINIMIZATION_ID = "ebaae4f5-cc13-5493-98b1-10e1abeb638f";
     private static final String CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID = "5a709938-e0f5-42b7-94f0-cfded08963a2";
     private static final String CANONICAL_CHEMISTRY_SEK1_STATES_ID = "326d45bf-9f77-57d5-a054-93e76b034dd5";
+    private static final String CANONICAL_CHEMISTRY_SEK1_PURE_SUBSTANCES_ID = "2ab953f1-797d-5565-b3ba-640ea040effd";
     private static final String CANONICAL_CHEMISTRY_SEK1_SOLUTIONS_ID = "53fd1bfd-facb-54ae-b2dc-f667ed1414fc";
     private static final String CANONICAL_CHEMISTRY_SEK1_SOLUTION_PREPARATION_ID = "1351706f-4ea6-56e9-951b-87b24cbcdee8";
     private static final String CANONICAL_CHEMISTRY_SEK1_ACID_BASE_ID = "d2ccd1d5-56f7-583f-9724-e97441367f91";
@@ -657,18 +659,32 @@ class LearnerServiceCanonicalProjectionTest {
         // availability remains visible in the uncompacted frontier.
         assertThat(learnerService.getUncompactedRichFrontier(LEARNER_ID))
                 .extracting(FrontierGoal::id)
-                .contains(CANONICAL_CHEMISTRY_SEK1_HAZARDS_ID, CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID,
-                        CANONICAL_CHEMISTRY_SEK1_STATES_ID, CANONICAL_CHEMISTRY_SEK1_SOLUTION_PREPARATION_ID)
-                .doesNotContain(CANONICAL_CHEMISTRY_SEK1_PROTECTIVE_MEASURES_ID,
-                        CANONICAL_CHEMISTRY_SEK1_RISK_MINIMIZATION_ID);
-
-        assertThat(learnerService.getRichFrontier(LEARNER_ID))
-                .extracting(FrontierGoal::id)
-                .contains(CANONICAL_CHEMISTRY_SEK1_HAZARD_LABELS_ID, CANONICAL_CHEMISTRY_SEK1_DISPOSAL_ROUTES_ID,
-                        CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID, CANONICAL_CHEMISTRY_SEK1_STATES_ID,
+                .contains(CANONICAL_CHEMISTRY_SEK1_HAZARDS_ID, CANONICAL_CHEMISTRY_SEK1_STATES_ID,
                         CANONICAL_CHEMISTRY_SEK1_SOLUTION_PREPARATION_ID)
                 .doesNotContain(CANONICAL_CHEMISTRY_SEK1_PROTECTIVE_MEASURES_ID,
-                        CANONICAL_CHEMISTRY_SEK1_RISK_MINIMIZATION_ID);
+                        CANONICAL_CHEMISTRY_SEK1_RISK_MINIMIZATION_ID, CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID);
+
+        // A disposal route is chosen from the hazard label, so reading the label comes first.
+        assertThat(learnerService.getRichFrontier(LEARNER_ID))
+                .extracting(FrontierGoal::id)
+                .contains(CANONICAL_CHEMISTRY_SEK1_HAZARD_LABELS_ID,
+                        CANONICAL_CHEMISTRY_SEK1_STATES_ID, CANONICAL_CHEMISTRY_SEK1_SOLUTION_PREPARATION_ID)
+                .doesNotContain(CANONICAL_CHEMISTRY_SEK1_DISPOSAL_ROUTES_ID, CANONICAL_CHEMISTRY_SEK1_PROTECTIVE_MEASURES_ID,
+                        CANONICAL_CHEMISTRY_SEK1_RISK_MINIMIZATION_ID, CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID);
+
+        // Boiling points tell a pure substance from a mixture, and only a mixture can be separated.
+        List<Mastery> mastered = new ArrayList<>(List.of(
+                new Mastery(learner, LEGACY_SEK1_CHEMISTRY_WORKING_METHODS_ID, 1.0),
+                new Mastery(learner, LEGACY_SEK1_CHEMISTRY_SUBSTANCES_ID, 1.0),
+                new Mastery(learner, CANONICAL_CHEMISTRY_SEK1_STATES_ID, 1.0)));
+        when(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID)).thenReturn(mastered);
+        assertThat(learnerService.getUncompactedRichFrontier(LEARNER_ID)).extracting(FrontierGoal::id)
+                .contains(CANONICAL_CHEMISTRY_SEK1_PURE_SUBSTANCES_ID)
+                .doesNotContain(CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID);
+        mastered.add(new Mastery(learner, CANONICAL_CHEMISTRY_SEK1_PURE_SUBSTANCES_ID, 1.0));
+        mastered.add(new Mastery(learner, CANONICAL_CHEMISTRY_SEK1_HAZARD_LABELS_ID, 1.0));
+        assertThat(learnerService.getUncompactedRichFrontier(LEARNER_ID)).extracting(FrontierGoal::id)
+                .contains(CANONICAL_CHEMISTRY_SEK1_SEPARATION_ID, CANONICAL_CHEMISTRY_SEK1_DISPOSAL_ROUTES_ID);
     }
 
     @Test
@@ -684,11 +700,12 @@ class LearnerServiceCanonicalProjectionTest {
         assertThat(frontier)
                 .extracting(FrontierGoal::id)
                 .contains(
-                        CANONICAL_CHEMISTRY_SEK1_OXIDATION_REDUCTION_ID,
                         CANONICAL_CHEMISTRY_SEK1_COMBUSTION_ID,
                         CANONICAL_CHEMISTRY_SEK1_REACTION_ENERGY_ID,
                         CANONICAL_CHEMISTRY_SEK1_MASS_CONSERVATION_ID)
-                .doesNotContain(CANONICAL_CHEMISTRY_SEK1_REACTION_CHARACTERISTICS_ID, LEGACY_SEK1_CHEMISTRY_REACTION_CHARACTERISTICS_ID);
+                // Oxidation and reduction build on the combustion of simple substances.
+                .doesNotContain(CANONICAL_CHEMISTRY_SEK1_REACTION_CHARACTERISTICS_ID, LEGACY_SEK1_CHEMISTRY_REACTION_CHARACTERISTICS_ID,
+                        CANONICAL_CHEMISTRY_SEK1_OXIDATION_REDUCTION_ID);
     }
 
     @Test

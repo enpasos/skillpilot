@@ -170,6 +170,7 @@ class ClaudeV1UnreadableDeckFrontierIntegrationTest {
             passable.forEach(id -> passed.add(new Mastery(learner, id, 1.0)));
             masteries.saveAllAndFlush(passed);
         }
+        nativeFrontier = nativeAtomicFrontier();
         assertThat(nativeFrontier).as("the prepared backend frontier").hasSizeGreaterThan(1);
         newChat();
         JsonNode unavailable = context();
@@ -255,9 +256,12 @@ class ClaudeV1UnreadableDeckFrontierIntegrationTest {
         doReturn(null).when(decks).resolveDeckResource(eq(UNRESOLVED_DECK_GOAL), anyString());
     }
 
-    /** The coach context of the same learner whose deck is readable; its one card is not released. */
+    /** The coach context of the same learner whose deck is readable; its one card waits for a goal still ahead. */
     private JsonNode validContext() throws Exception {
-        return readableContext("00000000-0000-4000-8000-000000000000");
+        List<String> onOffer = nativeAtomicFrontier();
+        String ahead = learnerService.getPlanningScope(learnerId, CHEMISTRY).openAtomicGoalIds().stream()
+                .filter(goal -> !onOffer.contains(goal) && !UNRESOLVED_DECK_GOAL.equals(goal)).findFirst().orElseThrow();
+        return readableContext(ahead);
     }
 
     /** The coach context with a readable one-card deck whose card belongs to {@code originGoalId}. */

@@ -5754,7 +5754,8 @@ public class LearnerServiceTest {
                 List.of(frontierGoal("SEK2_TASK")),
                 List.of(frontierGoal("SEK2_TASK")),
                 "J5_TASK_1",
-                goals);
+                goals,
+                null);
 
         assertThat(selected).isNotNull();
         assertThat(selected.id()).isEqualTo("SEK2_TASK");
@@ -5774,7 +5775,8 @@ public class LearnerServiceTest {
                 frontier,
                 frontier,
                 "J5_TASK_1",
-                goals);
+                goals,
+                null);
 
         assertThat(selected).isNotNull();
         assertThat(selected.id()).isEqualTo("J5_TASK_2");
