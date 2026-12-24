@@ -48,8 +48,8 @@ const RECALL_RECORD = 'record_skillpilot_verified_recall_results'
 const MAX_HOST_FAILURES = 3
 /** The course levels of `--level` and the level of the blocks each of them walks. */
 const COURSE_LEVELS = { GK: 'G', LK: 'L' }
-/** The connector refuses the evaluation of an exam with a longer rubric step (ClaudeV1McpContractAdapter.MAX_SCORING_DESCRIPTION_LENGTH). */
-const MAX_RUBRIC_STEP = 2000
+/** The connector refuses the evaluation of an exam with a longer rubric step (CoachToolFacade.ExamScoringStep.MAX_DESCRIPTION_LENGTH). */
+export const MAX_RUBRIC_STEP = 4000
 const USAGE = 'Usage: node scripts/claude_course_walk.mjs check'
   + ' | run --mode manual|autopilot|both [--resume] [--state-dir tmp/PATH (one mode)] [--detach] [--manage-backend] [--max-load N] [--usage-limit SHARE] [--model ID] [--learner-model ID] [--claude-bin PATH] [--no-evidence]'
   + ' | status [--mode manual|autopilot|both] [--state-dir tmp/PATH (one mode)]'

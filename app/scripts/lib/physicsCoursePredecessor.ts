@@ -3,12 +3,15 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import type { SkillLandscape } from '../../src/landscapeTypes'
+import type { LearningGoal, SkillLandscape } from '../../src/landscapeTypes'
 import { projectOutLearningUnits } from '../learningUnitLayerProjection'
 
+/** The texts a goal image had in an earlier edition; one it did not have is given as null. */
+export type ImageTextsByGoalId = Record<string, Record<string, string | null>>
 type Additions = {
   currentCatalogSha256WithoutLearningUnits: string
   assessments: { goalId: string; releasedSha256: string }[]
+  previousImageTextsByGoalId?: ImageTextsByGoalId
 }
 type CourseDelta = {
   currentCatalogSha256WithoutLearningUnits: string
@@ -20,7 +23,23 @@ type CourseDelta = {
 const physicsRoot = 'bf980fff-b62b-4ea4-a20d-31681a7ad785'
 const quantumTask = 'b585ff81-6332-5d11-ae63-ee6a9928c00d'
 const decks = new Set(['69f0038a-6e2b-55b5-8ff0-d2ea8852e793', '266b6cf8-d49d-5197-862c-9998fcf179a5'])
+// A goal image keeps its address and its German alternative text. Its other texts can be completed.
+const imageTexts = new Set(['description', 'titleEn', 'descriptionEn', 'altTextEn'])
 const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value, null, 2) + '\n').digest('hex')
+
+/** The same goal with the earlier texts of its image. Everything else stays as it is. */
+export function withEarlierImageTexts<T extends Pick<LearningGoal, 'id' | 'resourceLinks'>>(goal: T, fields: Record<string, string | null>): T {
+  const links = goal.resourceLinks ?? []
+  const images = links.filter(link => link.type === 'goal-visualization')
+  assert(images.length === 1 && Object.keys(fields).length, 'Earlier image texts: ' + goal.id)
+  const image = { ...images[0] }
+  for (const [key, text] of Object.entries(fields)) {
+    assert(imageTexts.has(key) && Reflect.get(image, key) && Reflect.get(image, key) !== text, 'Earlier image texts: ' + goal.id)
+    if (text === null) Reflect.deleteProperty(image, key)
+    else Reflect.set(image, key, text)
+  }
+  return { ...goal, resourceLinks: links.map(link => link === images[0] ? image : link) }
+}
 
 // Every addition must be the same released task in both ordered tails.
 // The earlier catalog hash also covers every field outside those tails.
@@ -42,6 +61,11 @@ export function physicsBeforeAssessments(live: SkillLandscape, additions: Additi
   prior.goals.splice(-ids.length)
   parent.contains.splice(-ids.length)
   assert(!prior.goals.some(goal => ids.includes(goal.id)), 'Duplicate Physics assessment')
+  for (const [id, fields] of Object.entries(additions.previousImageTextsByGoalId ?? {})) {
+    const index = prior.goals.findIndex(goal => goal.id === id)
+    assert(index >= 0, 'Earlier image texts: ' + id)
+    prior.goals[index] = withEarlierImageTexts(prior.goals[index], fields)
+  }
   assert.equal(digest(prior), expected, 'Physics assessments do not restore the previous catalog')
   return prior
 }

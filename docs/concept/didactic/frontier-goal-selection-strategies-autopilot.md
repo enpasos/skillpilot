@@ -44,7 +44,7 @@ Once the Personal Curriculum is set up, the entire learning path must be availab
 
 #### Current runtime behavior
 
-- **AutoPilot off.** The coach offers the eligible goals. The learner chooses in chat. When following a plan, its next goal appears first. “Continue” selects that goal. Naming just a subject switches focus and leaves the goal open.
+- **AutoPilot off.** The coach offers the eligible goals. The learner chooses in chat. When following a plan, its next goal appears first. Without a plan, the Claude coach first names the goal that continues the current unit up to its closing task. “Continue” selects that goal. Naming just a subject switches focus and leaves the goal open.
 - **AutoPilot on.** The backend chooses from the same frontier. When the learner follows a plan, plan continuation takes priority. The learner can still ask for another goal from the offer. Assessments and unit assignments have their own rules for continuing.
 - **After completion.** Once the save is confirmed, the coach reports success and names the next goal if the backend has selected one. Even if that goal is already active, the learner has time for questions or a break. Teaching the new goal begins once the learner wants to continue.
 

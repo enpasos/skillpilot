@@ -28,7 +28,7 @@ Nach Einrichtung des Persönlichen Lehrplans muss der gesamte Lernweg im Coach-C
 
 #### Aktueller Implementierungsstand
 
-- **AutoPilot aus.** Der Coach bietet die erreichbaren Ziele an. Die Person wählt im Chat. Folgt sie einem Plan, steht dessen nächstes Ziel an erster Stelle. „Weiter“ wählt dieses Ziel. Wer nur ein Fach nennt, wechselt den Fokus und lässt die Zielwahl offen.
+- **AutoPilot aus.** Der Coach bietet die erreichbaren Ziele an. Die Person wählt im Chat. Folgt sie einem Plan, steht dessen nächstes Ziel an erster Stelle. Ohne Plan nennt der Claude-Coach zuerst das Ziel, das die laufende Einheit bis zu ihrer Abschlussaufgabe weiterführt. „Weiter“ wählt dieses Ziel. Wer nur ein Fach nennt, wechselt den Fokus und lässt die Zielwahl offen.
 - **AutoPilot an.** Das Backend wählt aus derselben Frontier. Bei einem verfolgten Plan hat die Planfortsetzung Vorrang. Ein ausdrücklich gewünschtes anderes angebotenes Ziel bleibt wählbar. Für Prüfungen und Einheitenaufträge gelten die jeweiligen Regeln zur Fortsetzung.
 - **Nach einem Abschluss.** Sobald das Speichern bestätigt ist, meldet der Coach den Erfolg und nennt gegebenenfalls das vom Backend gewählte nächste Ziel. Auch wenn dieses Ziel bereits aktiv ist, bleibt Zeit für Rückfragen oder eine Pause. Erst wenn die Person weiterlernen möchte, beginnt der Unterricht zum neuen Ziel.
 
