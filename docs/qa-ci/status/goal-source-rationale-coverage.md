@@ -8,7 +8,11 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `app/public/data/goal-source-rationales-math-public.json`
 
+<<<<<<< /tmp/claude-1000/s/834049916271/scratchpad/chk/mf-o
 Generated: 2026-12-24T20:18:24.236Z
+=======
+Generated: 2026-12-24T19:07:55.250Z
+>>>>>>> /tmp/claude-1000/s/834049916271/scratchpad/chk/mf-t
 
 Dieser Report misst, wie weit die oeffentliche Mathematik-Quellenbegruendung schon skaliert. Er ist ein Status- und Arbeitslisten-Artefakt: offene Eintraege blockieren die Runtime nicht, machen aber sichtbar, welche Ziel- und Relationstexte noch aufgebaut werden muessen.
 

@@ -71,6 +71,32 @@ class CircuitSourceGraphTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Physics course assessment"):
                 replay(*rows)
 
+    def test_completed_image_texts_restore_the_published_picture(self):
+        from generate_physics_circuit_places import fingerprint
+        from physics_course_predecessor import _before_assessments
+        root = {"id": "bf980fff-b62b-4ea4-a20d-31681a7ad785", "type": "cluster", "contains": ["old"]}
+        picture = {"type": "goal-visualization", "url": "/old.png", "altText": "Ein Graph", "description": "Notiz"}
+        task = {"id": "task", "type": "atomic", "nodeKind": "exam", "contains": [], "examData": {"reviewStatus": "released"}}
+        published = {"goals": [root, {"id": "old", "resourceLinks": [picture]}]}
+
+        def replay(completed, earlier):
+            live = {"goals": [dict(root, contains=["old", "task"]), {"id": "old", "resourceLinks": [completed]}, task]}
+            config = {"assessments": [{"goalId": "task", "releasedSha256": fingerprint(task)}],
+                      "currentCatalogSha256WithoutLearningUnits": fingerprint(live),
+                      "previousImageTextsByGoalId": {"old": earlier}}
+            return _before_assessments(live, config, fingerprint(published))
+
+        completed = dict(picture, description="Ort über der Zeit", altTextEn="A graph")
+        earlier = {"description": "Notiz", "altTextEn": None}
+        self.assertEqual(replay(completed, earlier), published)
+        # The address and the German alternative text bind the evidence of the picture, and every other change needs its entry.
+        for changed, fields in ((completed, {"altTextEn": None}), (completed, {}), (dict(completed, url="/new.png"), earlier),
+                                (dict(completed, url="/new.png"), {**earlier, "url": "/old.png"}),
+                                (dict(completed, altText="Anders"), {**earlier, "altText": "Ein Graph"}),
+                                (completed, {**earlier, "titleEn": None})):
+            with self.assertRaisesRegex(ValueError, "restore the previous catalog|earlier Physics image texts"):
+                replay(changed, fields)
+
     def test_appended_assessments_follow_their_course_edition(self):
         config = generator.ROOT / "scripts/config/physics-course-assessment-replay-20261217.json"
         physics = [row["goalId"] for row in json.loads(config.read_text())["assessments"]]
