@@ -80,6 +80,12 @@ class UnitLearningMaterialServiceTest {
         assertThat(local.exercise(other, "de")).isPresent();
         assertThat(service.goalExercise(PHYSICS, other, "de")).isEmpty();
         assertThat(service.goalExercise("other-landscape", goal, "de")).isEmpty();
+        var complete = service.sharedExercise(PHYSICS, goal).orElseThrow();
+        assertThat(complete.de().prompt()).isEqualTo(source.at("/exercises/0/de/prompt").asText());
+        assertThat(complete.de().hint()).isNotBlank().isEqualTo(source.at("/exercises/0/de/hint").asText());
+        assertThat(complete.en().solution()).isNotBlank().isEqualTo(source.at("/exercises/0/en/solution").asText());
+        assertThat(service.sharedExercise(PHYSICS, other)).isEmpty();
+        assertThat(service.sharedExercise("other-landscape", goal)).isEmpty();
         assertThat(service.find(PHYSICS, "other-view", node)).isEmpty();
     }
 

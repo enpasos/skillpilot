@@ -30,11 +30,12 @@ import { GoalCard } from '../components/GoalCard'
 import { MaterialSelectionPanel } from '../components/MaterialSelectionPanel'
 import { GoalExamPassHistory } from '../components/GoalExamPassHistory'
 import { GoalExerciseMaterial } from '../components/GoalExerciseMaterial'
+import { useSharedGoalExercise } from '../hooks/useSharedGoalExercise'
 import { GoalLesson } from '../components/GoalLesson'
 import { UnitIntroduction } from '../components/UnitIntroduction'
 import { requestUnitIntroductionGate, unitIntroductionForSelection } from '../utils/unitIntroduction'
 import { clearUnitStudyIntent, readUnitStudyIntent, saveUnitStudyIntent, unitStudyIntentDecision } from '../utils/unitStudyIntent'
-import { findUnitPracticeExercise, GOAL_EXERCISES, isUnitMaterialSource, UNIT_MAP_LEARNING_MATERIALS } from '../utils/unitLearningMaterial'
+import { findUnitPracticeExercise, isUnitMaterialSource, UNIT_MAP_LEARNING_MATERIALS } from '../utils/unitLearningMaterial'
 import { GoalAdditionalMaterials } from '../components/GoalAdditionalMaterials'
 import { GoalFirstPartyComicAction } from '../components/GoalFirstPartyComicAction'
 import { LearnerGoalFeedbackAction } from '../components/LearnerGoalFeedbackAction'
@@ -1269,15 +1270,16 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     return { open: goalMark('open'), active: goalMark('active'), own: goalMark('own') }
   }, [localizedLanguage])
 
+  const sharedExercise = useSharedGoalExercise(currentGoal)
   const goalExercise = useMemo(() => {
     if (!currentGoal || !visibleGoals.has(currentGoal.id)) return
-    if (!GOAL_EXERCISES.some(item => item.landscapeId === currentGoal.landscapeId && item.goalId === currentGoal.id)
+    if (!sharedExercise
       && !UNIT_MAP_LEARNING_MATERIALS.some(material => material.exercises.some(exercise => exercise.goalId === currentGoal.id))) return
     return findUnitPracticeExercise(currentGoal, buildCollapsedFocusPath(currentGoal.id), id => {
       const scope = navigationGoals.get(id)
       return scope && UNIT_MAP_LEARNING_MATERIALS.find(material => isUnitMaterialSource(material, scope))
-    }, localizedLanguage)
-  }, [currentGoal, visibleGoals, buildCollapsedFocusPath, navigationGoals, localizedLanguage])
+    }, localizedLanguage, sharedExercise ? [sharedExercise] : [])
+  }, [currentGoal, visibleGoals, buildCollapsedFocusPath, navigationGoals, localizedLanguage, sharedExercise])
 
   const currentIntroduction = useMemo(() => unitIntroductionForSelection(currentGoal ?? undefined,
     currentGoal ? buildCollapsedFocusPath(currentGoal.id) : [], navigationGoals, UNIT_MAP_LEARNING_MATERIALS),

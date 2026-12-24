@@ -177,7 +177,7 @@ try {
         return json({ status: 404, body: { error: 'Optional content pilot disabled' } })
       }
       // Most goals have no lesson; reading that is no write.
-      if (request.method() === 'GET' && path.startsWith('/api/ui/goal-lessons/')) return route.fulfill({ status: 204 })
+      if (request.method() === 'GET' && /^\/api\/ui\/goal-(lessons|exercises)\//.test(path)) return route.fulfill({ status: 204 })
       const match = /^\/api\/ui\/learners\/(fixture-learner-[ab])(?:\/(state|learning-plans|resume))?$/u.exec(path)
       if (match && (request.method() === 'GET' || (match[2] === 'resume' && request.method() === 'POST'))) {
         if (match[2] === 'resume') return json({ body: {
