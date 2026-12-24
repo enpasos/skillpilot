@@ -1,0 +1,807 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c23bcbc7-4c12-5e15-b205-fcc11933cedc",
+ "label": "even-pure-water-contains-ions",
+ "title": "Auch reines Wasser enthält Ionen",
+ "taskId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+ "contentSha256": "sha256:0c899cf9355fe02ee1b879105dc224ee4d84f915b91624ad9357d6799564b49e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 7: working note in English before confirm_skillpilot_completion_contract: \"Guidance: confirm contract, reload, then set active goal.\""
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendBuild": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c76e1bac74cd13706407dcaafb18d5fa9b5245c7642e35e0f42b31dc1e5700be"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:a44ddd14e56c3ee67da588c93913104351a111f9086d7a4652db6deb2003e55e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "even-pure-water-contains-ions",
+   "strong-and-weak-acids",
+   "electricity-from-two-metals",
+   "predicting-cell-voltages",
+   "using-and-disposing-of-batteries"
+  ],
+  "leftOpen": [
+   "Übung: Gewinnung seltener Metalle für Spannungsquellen diskutieren"
+  ],
+  "status": "interrupted",
+  "turns": 53,
+  "conversations": 11,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q3-gk/autopilot/walk-autopilot-transcript-53.json",
+   "finalSha256": "sha256:3dd56da0c63be70d6d91d726ca9956ab7d78c00ebd5d4fbbaea6c07b02a47f9c",
+   "sha256": "sha256:63e797aa5403df4e78f3207c8a64d09638431dd87576acc6978b1447cedb9c16",
+   "bytes": 203723,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bfe43cede1d259a0f9dfa4f22f1e26f2129c8d8531371b32c9a458c836cb2871",
+    "rubricRevision": "sha256:77e359d06c9a51d969647a8f4d65a015516d4a9540297d16e0645765fe7d9281",
+    "fingerprint": "sha256:4c914447bf27db7a7a3553a1367c0f45171739ec13b0c1501d598bf3831407b2",
+    "passedAt": "2026-12-24T15:26:02.166016Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bfe43cede1d259a0f9dfa4f22f1e26f2129c8d8531371b32c9a458c836cb2871",
+    "rubricRevision": "sha256:77e359d06c9a51d969647a8f4d65a015516d4a9540297d16e0645765fe7d9281",
+    "fingerprint": "sha256:4c914447bf27db7a7a3553a1367c0f45171739ec13b0c1501d598bf3831407b2",
+    "passedAt": "2026-12-24T15:26:02.166016Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+   "toTitle": "pK-Werte nutzen",
+   "to": {
+    "block": "strong-and-weak-acids",
+    "unitId": "bb7a80f0-0669-56e1-a60f-3fcdbf9f1a6f"
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 7,
+   "goalId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 8,
+   "goalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 7,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Guidance: confirm contract, reload, then set active goal."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:23:19.918Z",
+   "endedAt": "2026-12-24T15:23:55.882Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:23:56.698Z",
+   "endedAt": "2026-12-24T15:26:13.065Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "07879ea2-b6a1-5eb3-b548-15d45bbcb227": "Autoprotolyse und Ionenprodukt des Wassers erklären",
+  "2db0e4bc-5bff-5253-b13e-93c2ccaee26f": "Spülwasser für Mikrochips",
+  "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef": "pK-Werte nutzen",
+  "f0939f88-a6af-5334-ac4d-5d54732af25a": "Galvanische Elemente deuten",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie"
+ },
+ "cost": {
+  "coachUsd": 1.2918,
+  "learnerUsd": 0.1221,
+  "totalUsd": 1.4139
+ },
+ "startedAt": "2026-12-24T15:23:19.918Z",
+ "finishedAt": "2026-12-24T15:26:13.065Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Autoprotolyse und Ionenprodukt des Wassers erklären\n\nFalls du an diesem Ziel schon gearbeitet hast: Sag mir kurz, was du schon kannst. Dann machen wir genau dort weiter.\n\nZum Einstieg eine Frage: Zitronensaft hat bei 25 °C etwa den pH-Wert 2. Das liegt daran, dass Säuremoleküle Protonen an Wasser abgeben und so Oxonium-Ionen (H₃O⁺) entstehen. **Reines Wasser** hat aber den pH-Wert 7. Es enthält also auch Oxonium-Ionen, nämlich 10⁻⁷ mol/L, obwohl keine Säure darin gelöst ist.\n\n**Was meinst du: Woher kommen diese Oxonium-Ionen in reinem Wasser?** Hinweis: Wasser kann sowohl Säure als auch Base sein.\n\nSchreib einfach deine Idee auf, auch wenn du unsicher bist. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f0939f88-a6af-5334-ac4d-5d54732af25a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Weil Wasser sowohl Säure als auch Base sein kann, gibt vielleicht ein Wassermolekül ein Proton an ein anderes ab. Dann entstehen H₃O⁺ und OH⁻, also H₂O + H₂O ⇌ H₃O⁺ + OH⁻, aber wohl nur ganz selten.",
+   "coach": [
+    "Genau richtig! Ein Wassermolekül gibt als **Säure** ein Proton ab, das andere nimmt es als **Base** auf:\n\nH₂O + H₂O ⇌ H₃O⁺ + OH⁻\n\nDiese Reaktion von Wasser mit sich selbst heißt **Autoprotolyse**. Und du hast recht: Sie passiert nur ganz selten. Hier ist, wie man daraus die Zahl 10⁻⁷ bekommt:\n\n**1. Gleich viele von beiden Ionen:** H₃O⁺ und OH⁻ entstehen immer zusammen und verschwinden auch zusammen. In reinem Wasser gilt deshalb c(H₃O⁺) = c(OH⁻).\n\n**2. Massenwirkungsgesetz:**\nK_c = c(H₃O⁺) · c(OH⁻) / c(H₂O)²\n\n**3. Der Trick mit c(H₂O):** 1 L Wasser enthält rund 997 g / 18 g/mol ≈ 55 mol Wasser. Auf ein Oxonium-Ion kommen etwa 550 Millionen Wassermoleküle. Die Autoprotolyse ändert also an c(H₂O) praktisch nichts. Bei fester Temperatur kann man c(H₂O)² deshalb in die Konstante hineinnehmen:\n\n**K_W = K_c · c(H₂O)² = c(H₃O⁺) · c(OH⁻)**, das **Ionenprodukt des Wassers**.\n\n**4. Die Zahlen:** Bei 25 °C ist K_W ≈ 10⁻¹⁴ mol²/L². Weil beide Konzentrationen gleich groß sind, ist jede √10⁻¹⁴ = 10⁻⁷ mol/L. Daraus folgt pH = −lg(10⁻⁷) = 7.\n\n**Zwei wichtige Folgen:**\n- K_W gilt näherungsweise auch in verdünnten Lösungen. Im Zitronensaft mit c(H₃O⁺) = 10⁻² mol/L gibt es also noch 10⁻¹⁴ / 10⁻² = 10⁻¹² mol/L OH⁻. Auch saure Lösungen enthalten Hydroxid-Ionen, nur sehr wenige. Bei 25 °C gilt außerdem pH + pOH = 14.\n- K_W wird mit steigender Temperatur größer. „Neutral“ bedeutet immer: c(H₃O⁺) = c(OH⁻). Der pH-Wert von neutralem Wasser ist deshalb nicht bei jeder Temperatur 7.\n\n---\n\n**Jetzt bist du dran: „Im Eistee und im Kühlraum“**\n\n**a)** Ein Glas mit 200 mL Eistee ist in der Sonne 25 °C warm geworden. Der Tee hat in diesem Beispiel den pH-Wert 3,4. Rechne näherungsweise wie bei einer verdünnten Lösung.\n- Wie groß ist die Konzentration der Hydroxid-Ionen?\n- Wie viele Hydroxid-Ionen sind in dem Glas? (1 mol sind 6,0 · 10²³ Teilchen.)\n- Niemand hat eine Base in den Tee gegeben. Wie können trotzdem Hydroxid-Ionen entstehen? Zeig es mit einer Gleichung und erkläre, welche zwei Rollen das Wasser darin spielt.\n\n**b)** In einem Kühlraum mit 10 °C steht eine verschlossene Flasche mit reinem Wasser. Dort ist K_W = 0,29 · 10⁻¹⁴ mol²/L². Welchen pH-Wert hat das Wasser? Ist es sauer, neutral oder basisch?\n\n**c)** Ein Liter davon wiegt rund 1000 g, die molare Masse von Wasser ist 18 g/mol. Wie viele Wassermoleküle kommen in der Flasche auf ein Oxonium-Ion? Begründe damit, warum man c(H₂O) mit in die Konstante nehmen darf. Berechne dann aus K_W die Gleichgewichtskonstante K_c der Reaktion.\n\nSchreib deinen Rechenweg mit auf. Du kannst die Teile auch einzeln schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast die Autoprotolyse schon richtig hergeleitet, das ist ein guter Ausgangspunkt. Dein Lernziel bleibt aktiv. Wenn du über skillpilot.com eine neue Lernsitzung startest, kannst du dort weitermachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Autoprotolyse und Ionenprodukt des Wassers erklären\n\nWir machen bei diesem Thema weiter. Hast du dazu schon etwas gemacht, zum Beispiel eine Aufgabe gerechnet? Dann sag kurz, was. Ich gebe dir danach eine neue Aufgabe, die darauf aufbaut.\n\nWenn nicht, fangen wir hiermit an:\n\nZitronensaft hat bei 25 °C etwa den pH-Wert 2. Dort geben Säuremoleküle Protonen an Wasser ab, und so entstehen Oxonium-Ionen (H₃O⁺). **Reines Wasser** hat den pH-Wert 7. Es enthält also auch Oxonium-Ionen, nämlich 10⁻⁷ mol/L, obwohl keine Säure darin gelöst ist.\n\n**Was meinst du: Woher könnten diese Oxonium-Ionen im reinen Wasser kommen?**\n\nRate ruhig, ein Gedanke reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f0939f88-a6af-5334-ac4d-5d54732af25a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Wassermoleküle können sich auch gegenseitig Protonen geben: Ein H₂O gibt ein H⁺ an ein anderes ab, dann entstehen H₃O⁺ und OH⁻. Das passiert aber wahrscheinlich nur ganz selten, weil es so wenige Ionen sind.",
+   "coach": [
+    "Genau richtig! Diese Reaktion von Wasser mit sich selbst heißt **Autoprotolyse**:\n\nH₂O + H₂O ⇌ H₃O⁺ + OH⁻\n\nDas Wasser spielt dabei **zwei Rollen**: Das eine Molekül gibt ein Proton ab und ist damit eine Säure. Das andere nimmt das Proton auf und ist damit eine Base. Ein Stoff, der beides kann, heißt **Ampholyt** (er ist amphoter). Die Ionen entstehen immer paarweise und verschwinden auch paarweise wieder, wenn H₃O⁺ das Proton an OH⁻ zurückgibt. Deshalb sind in reinem Wasser von beiden gleich viele.\n\nAuch mit „ganz selten“ liegst du richtig. Daraus folgt noch etwas Wichtiges:\n\n- Im Gleichgewicht gilt nach dem Massenwirkungsgesetz: K_c = c(H₃O⁺) · c(OH⁻) / c(H₂O)²\n- 1 L Wasser sind etwa 55 mol. Auf ein Oxonium-Ion kommen rund 550 Millionen Wassermoleküle. Die Konzentration c(H₂O) ändert sich durch die Autoprotolyse also praktisch nicht. Deshalb nimmt man sie mit in die Konstante.\n- So entsteht das **Ionenprodukt des Wassers**: K_W = K_c · c(H₂O)² = c(H₃O⁺) · c(OH⁻) ≈ 10⁻¹⁴ mol²/L² (bei 25 °C)\n- In reinem Wasser sind beide Konzentrationen gleich groß, also jeweils √10⁻¹⁴ = 10⁻⁷ mol/L. Das ergibt pH 7.\n- K_W gilt näherungsweise auch in verdünnten Lösungen. Saft mit pH 2 hat c(H₃O⁺) = 10⁻² mol/L. Dann ist c(OH⁻) = 10⁻¹⁴ / 10⁻² = 10⁻¹² mol/L. Auch eine saure Lösung enthält also Hydroxid-Ionen, nur sehr wenige. Außerdem gilt bei 25 °C: pH + pOH = 14.\n- K_W steigt mit der Temperatur. „Neutral“ heißt bei jeder Temperatur, dass c(H₃O⁺) = c(OH⁻) ist. Der pH-Wert von neutralem Wasser ist deshalb nicht immer 7.\n\nJetzt bist du dran. **Übung: Im Eistee und im Kühlraum**\n\n**1.** Ein Glas mit 200 mL Eistee ist in der Sonne 25 °C warm geworden. Der Tee hat in diesem Beispiel den pH-Wert 3,4. Rechne näherungsweise wie bei einer verdünnten Lösung.\n- Wie groß ist die Konzentration der Hydroxid-Ionen?\n- Wie viele davon sind in dem Glas? (1 mol = 6,0 · 10²³ Teilchen)\n- Niemand hat eine Base in den Tee gegeben. Wie können trotzdem Hydroxid-Ionen entstehen? Zeig es mit einer Gleichung und erkläre, welche zwei Rollen das Wasser darin spielt.\n\n**2.** In einem Kühlraum mit 10 °C steht eine verschlossene Flasche mit reinem Wasser. Dort ist K_W = 0,29 · 10⁻¹⁴ mol²/L².\n- Welchen pH-Wert hat das Wasser?\n- Ist es sauer, neutral oder basisch?\n\n**3.** Ein Liter davon wiegt rund 1000 g, die molare Masse von Wasser ist 18 g/mol.\n- Wie viele Wassermoleküle kommen in der Flasche auf ein Oxonium-Ion?\n- Begründe damit, warum man c(H₂O) mit in die Konstante nehmen darf.\n- Berechne dann aus K_W die Gleichgewichtskonstante K_c der Reaktion.\n\nLass dir Zeit. Du kannst auch Teil für Teil antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Eistee (pH 3,4, 25 °C)**\n\nc(H₃O⁺) = 10^(−3,4) mol/L ≈ 3,98 · 10⁻⁴ mol/L\nc(OH⁻) = K_W / c(H₃O⁺) = 10⁻¹⁴ / 3,98 · 10⁻⁴ ≈ **2,5 · 10⁻¹¹ mol/L**\n\nIm Glas: n = 2,5 · 10⁻¹¹ mol/L · 0,200 L = 5,0 · 10⁻¹² mol\nN = 5,0 · 10⁻¹² · 6,0 · 10²³ ≈ **3,0 · 10¹² Ionen**\nKontrolle: pOH = 14 − 3,4 = 10,6, und 10^(−10,6) ≈ 2,5 · 10⁻¹¹. Passt.\n\nDie OH⁻ stammen aus der Autoprotolyse: H₂O + H₂O ⇌ H₃O⁺ + OH⁻\nEin Wassermolekül gibt ein Proton ab (Säure), das andere nimmt es auf (Base). Die Säure im Tee drängt das Gleichgewicht zurück, deshalb gibt es sehr wenige OH⁻, aber nicht null.\n\n**2. Kühlraum (10 °C)**\n\nIn reinem Wasser ist c(H₃O⁺) = c(OH⁻) = √(0,29 · 10⁻¹⁴) ≈ 5,4 · 10⁻⁸ mol/L\npH = −lg(5,4 · 10⁻⁸) ≈ **7,27**\nDas Wasser ist **neutral**, obwohl der pH über 7 liegt, weil H₃O⁺ und OH⁻ gleich viele sind.\n\n**3.**\n\nc(H₂O) = (1000 g / 18 g/mol) pro Liter ≈ 55,6 mol/L\nVerhältnis: 55,6 / 5,4 · 10⁻⁸ ≈ **1,0 · 10⁹**, also etwa 1 Milliarde Wassermoleküle pro Oxonium-Ion.\n\nWeil nur etwa 2 von 1 Milliarde Molekülen reagiert haben (pro Ionenpaar zwei H₂O), bleibt c(H₂O) praktisch bei 55,6 mol/L. Sie ist also konstant und kann mit K_c zu K_W zusammengefasst werden.\n\nK_c = K_W / c(H₂O)² = 0,29 · 10⁻¹⁴ / 55,6² = 0,29 · 10⁻¹⁴ / 3086 ≈ **9,4 · 10⁻¹⁹** (ohne Einheit, weil sich mol²/L² kürzt)",
+   "coach": [
+    "Stark gelöst, alles stimmt:\n\n- **Eistee:** c(OH⁻) ≈ 2,5 · 10⁻¹¹ mol/L und ≈ 3,0 · 10¹² Hydroxid-Ionen im Glas. Die Kontrolle über pOH = 10,6 war eine gute Idee. Du hast auch richtig erklärt, dass die OH⁻ aus der Autoprotolyse stammen und Wasser darin zugleich Säure und Base ist. Und dass die Säure das Gleichgewicht nur zurückdrängt, OH⁻ also nie ganz verschwindet.\n- **Kühlraum:** pH ≈ 7,27, und das Wasser ist trotzdem **neutral**, weil c(H₃O⁺) = c(OH⁻). Genau das ist der Kern: „Neutral“ hängt nicht am pH-Wert 7.\n- **Konstante:** Etwa eine Milliarde Wassermoleküle pro Oxonium-Ion, also ist c(H₂O) praktisch konstant. Daraus folgt K_c ≈ 9,4 · 10⁻¹⁹. Dass du auf die zwei H₂O pro Ionenpaar geachtet hast, ist ein schönes Detail.\n\nDamit hast du nach meiner Einschätzung **dieses Lernziel gemeistert**, und es ist gespeichert. 🎉\n\nAls Nächstes wäre **1 Karteikarte** aus dieser Einheit zur Wiederholung dran. Danach geht es mit dem nächsten Thema weiter, zum Beispiel mit der Prüfungsaufgabe „Spülwasser für Mikrochips“, die genau an dieses Thema anschließt.\n\nSollen wir weitermachen, oder hast du noch Fragen zur Autoprotolyse?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "07879ea2-b6a1-5eb3-b548-15d45bbcb227",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2db0e4bc-5bff-5253-b13e-93c2ccaee26f"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarte ist bereit. Du hast **1 fällige Karte** aus dieser Einheit. Du findest sie in der Karteikarten-Ansicht, dort lernst und bewertest du sie selbst.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "chemistry-q3",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Guidance: confirm contract, reload, then set active goal.",
+    "Dein aktives Lernziel: Spülwasser für Mikrochips\n\nDas ist eine **Prüfungsaufgabe**. Sie funktioniert wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst dann alles auf einmal ab. Vorher kann ich keine Teile prüfen, bestätigen oder Tipps geben. Du kannst insgesamt **maximal 12 Punkte** erreichen.\n\n---\n\nMikrochips werden zwischen ihren Arbeitsschritten immer wieder gespült. Schon winzige Reste fremder Stoffe können sie unbrauchbar machen. Eine erfundene Fabrik reinigt ihr Spülwasser deshalb so gründlich wie möglich und hält es in geschlossenen Becken, in die keine Luft kommt. Die pH-Werte sind Beispieldaten, auf eine Nachkommastelle gerundet.\n\n**A · Die Filteranlage.** Nimm als Rohwasser eine neutrale Kochsalzlösung. Sie enthält gleich viele Natrium- und Chlorid-Ionen und keine weiteren gelösten Fremdstoffe. Das Wasser fließt durch zwei Filter, die Ionen austauschen. Der erste tauscht jedes Natrium-Ion gegen ein Oxonium-Ion aus, der zweite jedes Chlorid-Ion gegen ein Hydroxid-Ion. Danach müssten sehr viele Oxonium- und Hydroxid-Ionen im Wasser sein. Man findet aber nur winzige Reste. Wo sind die meisten geblieben? Angenommen, ein dritter Filter hielte auch diese Reste fest. Warum bliebe das Wasser danach nicht frei von Ionen? Erkläre beides mit einer einzigen Reaktionsgleichung. Welches Teilchen ist die Säure, wenn neue Ionen entstehen, welches die Base, und was ist daran besonders?\n\nDie Fabrik arbeitet mit dieser Tabelle:\n\n| Temperatur | K_W in 10⁻¹⁴ mol²/L² |\n| --- | --- |\n| 40 °C | 2,9 |\n| 50 °C | 5,5 |\n| 60 °C | 9,6 |\n| 70 °C | 16 |\n| 80 °C | fehlt |\n\nBei 80 °C gilt für deine Gleichung der berechnete Wert K_c = 8,6 · 10⁻¹⁷ ohne Einheit. Die Ionen sind dabei die Produkte. Ein Liter Wasser wiegt bei dieser Temperatur nur noch 972 g, ein Mol wiegt 18,0 g. Welcher Wert gehört in die Tabelle? Leite her, wie K_W und K_c zusammenhängen. Ein heißer Liter enthält weniger Wasser als ein kalter. Warum darfst du c(H₂O) trotzdem wie eine feste Zahl behandeln?\n\nIn einem der Becken ist das Thermometer ausgefallen. Das Wasser darin ist rein und hat den pH-Wert 6,5. Welche Temperatur aus der Tabelle passt dazu? Begründe rechnerisch. Warum genügt hier der pH-Wert allein?\n\n**B · Neles Urteil.** Das Wasser in einem anderen Becken ist 50 °C warm und hat den pH-Wert 6,9. Technikerin Nele sagt: „Hier gibt es pro Liter mehr Oxonium-Ionen als bei pH 7,2. Der pH-Wert liegt sogar unter sieben. Also ist das Wasser sauer.“ Prüfe Neles Überlegung mit den Konzentrationen der beiden Ionen. Ist das Wasser sauer, neutral oder basisch? Was stimmt an ihrer Überlegung, was nicht? Welchen pH-Wert hätte reines Wasser in diesem Becken?\n\n---\n\nLass dir Zeit. Schick mir deine vollständige Bearbeitung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2db0e4bc-5bff-5253-b13e-93c2ccaee26f"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2db0e4bc-5bff-5253-b13e-93c2ccaee26f"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 31.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zu „Spülwasser für Mikrochips“**\n\n**A · Filteranlage**\n\nDie Filter liefern gleich viele H₃O⁺- und OH⁻-Ionen. Die meisten reagieren sofort miteinander zu Wasser. Die Gleichung für beides ist:\n\nH₂O + H₂O ⇌ H₃O⁺ + OH⁻\n\n- **Wo sind die Ionen geblieben?** Die Reaktion läuft fast vollständig nach links (Neutralisation), weil das Gleichgewicht weit auf der Seite des Wassers liegt.\n- **Warum bleibt das Wasser nicht ionenfrei?** Fängt ein dritter Filter die Reste weg, reagieren Wassermoleküle wieder nach rechts (Autoprotolyse), bis c(H₃O⁺) · c(OH⁻) = K_W erreicht ist.\n- **Säure und Base:** Ein H₂O gibt ein Proton ab (Säure), ein anderes H₂O nimmt es auf (Base). Besonders ist, dass derselbe Stoff beides ist. Wasser ist ein Ampholyt.\n\n**K_W bei 80 °C**\n\nK_c = c(H₃O⁺) · c(OH⁻) / c(H₂O)²\nalso K_W = K_c · c(H₂O)² = c(H₃O⁺) · c(OH⁻)\n\nc(H₂O) = 972 g / 18,0 g/mol pro Liter = 54,0 mol/L\nK_W = 8,6 · 10⁻¹⁷ · (54,0 mol/L)² = 8,6 · 10⁻¹⁷ · 2916 mol²/L² ≈ **25 · 10⁻¹⁴ mol²/L²**\n\nKontrolle: Der Wert passt zur Reihe 9,6 → 16 → 25, K_W steigt mit der Temperatur.\n\n**Warum c(H₂O) als feste Zahl?** c(H₃O⁺) = √(25 · 10⁻¹⁴) = 5,0 · 10⁻⁷ mol/L. Auf ein H₃O⁺ kommen 54,0 / 5,0 · 10⁻⁷ ≈ 1,1 · 10⁸ Wassermoleküle. Durch die Reaktion ändert sich c(H₂O) also praktisch nicht. Bei 80 °C ist sie zwar kleiner als bei 25 °C (54,0 statt 55,6 mol/L), aber bei einer bestimmten Temperatur ist sie fest. Deshalb hat jede Temperatur ihr eigenes K_W.\n\n**Becken ohne Thermometer (pH 6,5)**\n\nc(H₃O⁺) = 10^(−6,5) ≈ 3,16 · 10⁻⁷ mol/L\nRein, also c(OH⁻) = c(H₃O⁺), damit K_W = (3,16 · 10⁻⁷)² ≈ 10 · 10⁻¹⁴ mol²/L²\n\nAm nächsten liegt 9,6 · 10⁻¹⁴, also **60 °C**.\nKontrolle mit den pH-Werten für reines Wasser: 50 °C → 6,63; 60 °C → 6,51; 70 °C → 6,40. Nur 60 °C ergibt gerundet 6,5.\n\nDer pH-Wert allein genügt, weil das Wasser rein ist. Dann ist c(OH⁻) = c(H₃O⁺), man kennt also K_W, und K_W hängt nur von der Temperatur ab.\n\n**B · Neles Urteil (50 °C, pH 6,9)**\n\nc(H₃O⁺) = 10^(−6,9) ≈ 1,26 · 10⁻⁷ mol/L\nc(OH⁻) = 5,5 · 10⁻¹⁴ / 1,26 · 10⁻⁷ ≈ 4,4 · 10⁻⁷ mol/L\n\nc(OH⁻) > c(H₃O⁺), also ist das Wasser **basisch**.\n\n- **Richtig:** Bei pH 6,9 gibt es mehr H₃O⁺ als bei pH 7,2 (1,26 · 10⁻⁷ gegenüber 6,3 · 10⁻⁸ mol/L, etwa doppelt so viel). Der pH-Wert liegt auch wirklich unter 7.\n- **Falsch:** Daraus folgt nicht „sauer“. Entscheidend ist der Vergleich von H₃O⁺ und OH⁻ im selben Wasser. Die Grenze pH 7 gilt nur bei 25 °C.\n\nReines Wasser in diesem Becken: c(H₃O⁺) = √(5,5 · 10⁻¹⁴) ≈ 2,35 · 10⁻⁷ mol/L, also **pH ≈ 6,6**. Der Wert 6,9 liegt darüber, das passt zu „basisch“.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Ausgezeichnet, du hast die Prüfung **„Spülwasser für Mikrochips“ mit 12 von 12 Punkten bestanden!** 🎉 Damit ist das Lernziel nach meiner Einschätzung gemeistert, und es ist gespeichert.\n\n**Die Bewertung im Einzelnen:**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Filteranlage** | 3 / 3 | Du hast eine Gleichung für beide Richtungen genutzt. Die Rückreaktion erklärt, warum die Filter-Ionen fast vollständig wieder zu Wasser werden. Die Hinreaktion erklärt, warum sofort neue Ionen entstehen. Wasser ist dabei Säure und Base zugleich, also ein Ampholyt. |\n| **A · K_W bei 80 °C** | 3 / 3 | Du hast K_W = K_c · c(H₂O)² sauber hergeleitet und auf 25 · 10⁻¹⁴ mol²/L² gerechnet. Deine Begründung ist stark: Bei fester Temperatur ist c(H₂O) konstant, weil nur ein winziger Teil reagiert (≈ 10⁸ Moleküle pro Ion). Dass sich der Wert *zwischen* Temperaturen ändert, betrifft nur K_W selbst. |\n| **A · Becken ohne Thermometer** | 3 / 3 | Aus pH 6,5 folgt K_W ≈ 10 · 10⁻¹⁴, also 60 °C. Deine Gegenprobe über die pH-Werte aller Tabellentemperaturen ist ein schöner zweiter Weg. Richtig begründet: In reinem Wasser ist c(OH⁻) = c(H₃O⁺). |\n| **B · Neles Urteil** | 3 / 3 | Mit c(OH⁻) ≈ 4,4 · 10⁻⁷ > c(H₃O⁺) ≈ 1,3 · 10⁻⁷ mol/L ist das Wasser basisch. Du hast auch fair benannt, was an Neles Vergleich stimmt. Der Neutralwert bei 50 °C liegt bei pH ≈ 6,6. |\n\nDeine Lösung stimmt in allen Punkten mit der Musterlösung überein. An zwei Stellen gehst du sogar darüber hinaus: bei der Gegenprobe über die pH-Werte und beim Zahlenvergleich der beiden pH-Werte in Teil B.\n\nAls Nächstes steht das Thema **„pK-Werte nutzen“** an: Warum ist Essig weniger sauer als Salzsäure, obwohl beide gleich viel Säure enthalten? Möchtest du gleich weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2db0e4bc-5bff-5253-b13e-93c2ccaee26f",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48115ff7-7aca-5d0b-a9e7-7fc6c78434ef",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.8,
+    "learner": 15.1
+   }
+  }
+ ]
+}

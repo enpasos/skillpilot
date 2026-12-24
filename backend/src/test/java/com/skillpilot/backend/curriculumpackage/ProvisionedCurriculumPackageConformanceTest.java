@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:817b6240acebb665ef1575a518f3cfc4fba95273b1389a6ea31ee8c615da5700");
+                .isEqualTo("sha256:d798dfc4c538eb51e83f5ed425f97ec40b3c3929ff34f7044e407fb6b40be69d");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -54,7 +54,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(snapshot.viewsById()).hasSize(100);
         assertThat(snapshot.offeringsById()).hasSize(140);
         assertThat(snapshot.decksByKey()).hasSize(12);
-        assertThat(snapshot.resourcesById()).hasSize(954);
+        assertThat(snapshot.resourcesById()).hasSize(955);
         assertThat(snapshot.resourcesByPublicUrl()).hasSize(878);
         long cardCount = snapshot.decksByKey().values().stream().mapToLong(deck -> {
             try {
@@ -74,17 +74,17 @@ class ProvisionedCurriculumPackageConformanceTest {
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
                         .mapToLong(CurriculumRuntimeSnapshot.Artifact::bytes)
                         .sum())
-                .isEqualTo(1_288_451_460L);
+                .isEqualTo(1_285_318_253L);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/jpeg"))
                         .count())
-                .isEqualTo(544);
+                .isEqualTo(539);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(311);
+                .isEqualTo(316);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))
@@ -321,7 +321,7 @@ class ProvisionedCurriculumPackageConformanceTest {
                 new CurriculumPackageArtifactReader(reader));
         assertThat(resources.generationSha256()).isEqualTo(snapshot.generationSha256());
         assertThat(resources.deckHrefs()).hasSize(12);
-        assertThat(resources.resourceHrefs()).hasSize(954);
+        assertThat(resources.resourceHrefs()).hasSize(955);
         var germanDeck = resources.resolveDeck(
                         PACKAGE_ID,
                         PACKAGE_VERSION,

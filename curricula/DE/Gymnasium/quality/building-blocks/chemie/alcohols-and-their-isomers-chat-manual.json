@@ -1,0 +1,1136 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ab96b0bf-f627-5aa4-aedb-7f990779bb46",
+ "label": "alcohols-and-their-isomers",
+ "title": "Alkanole und ihre Isomere",
+ "taskId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+ "contentSha256": "sha256:5f63a7c664e37f1b417a529739825804993dfd90d8352e576f6e017523c8b62a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "carbon-goes-round",
+   "the-greenhouse-effect-and-climate-action",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "fuel-from-the-field",
+   "comparing-fuels-fairly"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 277,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/manual/walk-manual-transcript-277.json",
+   "finalSha256": "sha256:84680beb039300a2456ef2f083344f1cf7088ce60a4e1c346cb5f5dcbca3bfe6",
+   "sha256": "sha256:2095fab235a23cca18cec8d8326248794dbf98ed0bf6a23d25d2c92c5d18a82f",
+   "bytes": 1116863,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 83,
+   "firstGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 82
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+     "completed": true,
+     "turn": 85,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+     "completed": true,
+     "turn": 89,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e9b61d96-a271-5e69-b872-8c463f822be1",
+     "completed": true,
+     "turn": 91,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 87,
+   "conversation": 15,
+   "stoppedAtGoalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 88,
+   "newLearningSession": true,
+   "resumedAtGoalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3a817c9320e02a7a9673bf6f768a8b2717bbbec620b177795962428f58eaa665",
+    "rubricRevision": "sha256:28fd4595e5a60130de4c726ce15a5715c2dd7390e0e1e624de5dff8b0bac7820",
+    "fingerprint": "sha256:84d818a0e5d9660a62dc53c9e1161563dc6eb6f8e67d58bc66f87df93a376c8e",
+    "passedAt": "2026-12-24T14:53:02.849719Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 92,
+   "taskCoverage": 1,
+   "handedInTurn": 93,
+   "evaluatedInTurn": 93,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 93,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 93,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3a817c9320e02a7a9673bf6f768a8b2717bbbec620b177795962428f58eaa665",
+    "rubricRevision": "sha256:28fd4595e5a60130de4c726ce15a5715c2dd7390e0e1e624de5dff8b0bac7820",
+    "fingerprint": "sha256:84d818a0e5d9660a62dc53c9e1161563dc6eb6f8e67d58bc66f87df93a376c8e",
+    "passedAt": "2026-12-24T14:53:02.849719Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+   "toTitle": "Oxidierbarkeit von Alkanolen vergleichen",
+   "to": {
+    "block": "oxidising-alcohols",
+    "unitId": "5e37f908-5ad3-5e0a-bdf3-fc9ffe9150d9"
+   },
+   "turn": 94,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 82,
+   "goalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 86,
+   "goalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 90,
+   "goalId": "e9b61d96-a271-5e69-b872-8c463f822be1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 92,
+   "goalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 94,
+   "goalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:49:13.816Z",
+   "endedAt": "2026-12-24T14:50:33.234Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:50:33.955Z",
+   "endedAt": "2026-12-24T14:53:40.208Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "536b48b2-7822-5b7e-9059-ad43400da7e0": "Alkanole benennen",
+  "345fdca9-038f-51e2-9bea-b6ac416a734a": "Alkanol-Strukturformeln fachgerecht darstellen",
+  "e9b61d96-a271-5e69-b872-8c463f822be1": "Konstitutionsisomere von Alkanolen diskutieren",
+  "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede": "Nur ein Name auf der Flasche",
+  "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2": "Oxidierbarkeit von Alkanolen vergleichen",
+  "e1214210-406e-5075-b83c-086b3972ed66": "Ethanol-Eigenschaften aus der Hydroxygruppe ableiten"
+ },
+ "cost": {
+  "coachUsd": 2.1383,
+  "learnerUsd": 0.2285,
+  "totalUsd": 2.3668
+ },
+ "startedAt": "2026-12-24T14:49:13.816Z",
+ "finishedAt": "2026-12-24T14:53:40.208Z",
+ "transcript": [
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Alkanole benennen**\n\nVieles davon kennst du schon aus der Käse-Prüfung. Kurz zusammengefasst:\n\n- Ein Alkanol ist ein Alkan, bei dem ein H-Atom durch eine **OH-Gruppe** ersetzt ist. Der Name endet auf **-ol**.\n- **Drei Schritte:**\n  1. Suche die längste Kette, die das C-Atom mit der OH-Gruppe enthält.\n  2. Nummeriere vom Ende, das **näher an der OH-Gruppe** liegt.\n  3. Setze die Verzweigungen mit derselben Zählung nach vorne.\n  - Beispiel: CH₃–CH(CH₃)–CH₂–CH(OH)–CH₃ heißt **4-Methylpentan-2-ol** und nicht „2-Methylpentan-4-ol“, denn die OH-Gruppe hat Vorrang.\n- **Probe rückwärts:** Baue aus dem Namen das Molekül und fülle mit H auf, bis jedes C-Atom vier Bindungen hat.\n\n---\n\n**Übung: „Lockstoffe für Palmrüssler“**\n\nPalmrüssler sind Käfer, deren Larven Palmen zerstören. Man fängt sie in Fallen, die nach ihren eigenen Lockstoffen riechen. Drei Arten benutzen drei verschiedene Alkanole:\n\n- (a) CH₃–CH₂–CH(CH₃)–CH(OH)–CH₂–CH₂–CH₂–CH₃\n- (b) CH₃–CH₂–CH₂–CH(CH₃)–CH(OH)–CH₂–CH₂–CH₂–CH₃\n- (c) 5-Methyloctan-4-ol\n\n1. **Benenne (a)** und begründe beide Nummern.\n2. **Schreib für (c) die Halbstrukturformel auf.**\n3. In (b) bekommt die Hydroxygruppe von beiden Seiten dieselbe Nummer. **Welche Angabe entscheidet jetzt, von wo man zählt? Benenne den Stoff.**\n\nTeil 3 ist neu. Überleg dir, was nach der OH-Gruppe als Nächstes zählen könnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e1214210-406e-5075-b83c-086b3972ed66"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alkanole benennen\n\nEin kleines Rätsel zum Einstieg: Auf manchen Handdesinfektionsmitteln stehen **Propan-1-ol** und **Propan-2-ol**. Die beiden Namen unterscheiden sich nur in einer Zahl.\n\n- CH₃–CH₂–CH₂–OH → Propan-1-ol\n- CH₃–CH(OH)–CH₃ → Propan-2-ol\n\n**Was gibt die Zahl an, und warum braucht man sie bei Propan, bei Ethanol aber nicht?**\n\nSchreib einfach deine Idee, auch wenn du dir nicht sicher bist. Wenn dir das Thema neu ist, erkläre ich dir die Benennungsregeln gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e1214210-406e-5075-b83c-086b3972ed66"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Zahl sagt, an welchem C-Atom die OH-Gruppe hängt, gezählt vom Ende der Kette: bei Propan-1-ol am äußeren, bei Propan-2-ol am mittleren. Bei Ethanol braucht man sie nicht, weil beide C-Atome gleichwertig sind, also kommt immer derselbe Stoff heraus, egal wo man die OH-Gruppe dranhängt.",
+   "coach": [
+    "Ganz genau! Die Zahl ist die Position der OH-Gruppe. Bei Ethanol sind beide C-Atome gleichwertig, deshalb braucht man dort keine Zahl.\n\n**Bei größeren, verzweigten Alkanolen gehst du in drei Schritten vor.** Beispiel: CH₃–CH(CH₃)–CH₂–CH(OH)–CH₃\n\n1. **Längste Kette suchen, zu der das C-Atom mit der OH-Gruppe gehört.** Hier sind das 5 C-Atome, also Pentan.\n2. **Von dem Ende aus nummerieren, das näher an der OH-Gruppe liegt.** Von rechts bekommt die OH-Gruppe die 2, von links die 4. Du zählst also von rechts: …pentan-2-ol.\n3. **Die Verzweigungen vorne nennen, mit derselben Zählung.** Die Methylgruppe sitzt an C4. Der Name ist also **4-Methylpentan-2-ol**.\n\nAchtung, ein häufiger Fehler ist „2-Methylpentan-4-ol“. Bei Alkanolen hat die OH-Gruppe Vorrang vor der Verzweigung.\nZur Kontrolle kannst du rückwärts gehen: Aus dem Namen das Gerüst bauen, mit H auffüllen und mit dem Molekül vom Anfang vergleichen.\n\n---\n\n**Aufgabe: Lockstoffe für Palmrüssler**\n\nPalmrüssler sind Käfer, deren Larven Palmen zerstören. Man fängt sie in Fallen, die nach ihren eigenen Lockstoffen riechen. Drei Arten benutzen drei verschiedene Alkanole:\n\n(a) CH₃–CH₂–CH(CH₃)–CH(OH)–CH₂–CH₂–CH₂–CH₃\n\n(b) CH₃–CH₂–CH₂–CH(CH₃)–CH(OH)–CH₂–CH₂–CH₂–CH₃\n\n(c) 5-Methyloctan-4-ol\n\n1. Benenne (a) und begründe beide Nummern.\n2. Schreib für (c) die Halbstrukturformel auf.\n3. In (b) bekommt die Hydroxygruppe von beiden Seiten dieselbe Nummer. Welche Angabe entscheidet jetzt, von wo man zählt? Benenne den Stoff."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. (a): 3-Methyloctan-4-ol**\nDie längste Kette mit dem C-Atom der OH-Gruppe hat 8 C-Atome, also Octan. Von links sitzt die OH-Gruppe an C4, von rechts an C5. Deshalb zähle ich von links. Mit derselben Zählung sitzt die Methylgruppe an C3.\n\n**2. (c): 5-Methyloctan-4-ol**\nCH₃–CH₂–CH₂–CH(OH)–CH(CH₃)–CH₂–CH₂–CH₃\nOctan hat 8 C-Atome, die OH-Gruppe sitzt an C4 und die Methylgruppe an C5.\n\n**3. (b): 4-Methylnonan-5-ol**\nDie Kette hat 9 C-Atome, und die OH-Gruppe sitzt von beiden Seiten an C5. Dann entscheidet die Position der Verzweigung: Sie soll die kleinere Nummer bekommen. Von links ist die Methylgruppe an C4, von rechts an C6, also zähle ich von links.\n\nKontrolle: (a) und (c) haben beide 9 C-Atome (8 in der Kette + 1 Methyl), (b) hat 10 (9 + 1). Das passt zu den Formeln.",
+   "coach": [
+    "Alles richtig, sehr sauber gelöst!\n\n- **(a) 3-Methyloctan-4-ol:** Du hast die längste Kette mit dem C-Atom der OH-Gruppe gewählt und so gezählt, dass die OH-Gruppe die kleinere Nummer bekommt. Die Methylgruppe hast du mit derselben Zählung benannt.\n- **(c):** CH₃–CH₂–CH₂–CH(OH)–CH(CH₃)–CH₂–CH₂–CH₃ stimmt. Du hast aus dem Namen das Molekül gebaut, also den Weg rückwärts.\n- **(b) 4-Methylnonan-5-ol:** Hier hast du die Sonderregel richtig angewendet. Wenn die OH-Gruppe von beiden Seiten dieselbe Nummer bekommt, entscheidet die Verzweigung.\n- Mit dem Abzählen der C-Atome hast du deine Lösungen zusätzlich überprüft. Das ist eine gute Gewohnheit.\n\nDu kannst Alkanole also in beide Richtungen benennen und auch den Sonderfall begründen. Nach meiner Einschätzung beherrschst du **dieses Lernziel „Alkanole benennen“**, und es ist jetzt gespeichert. 🎉\n\nAls Nächstes würde gut **„Alkanol-Strukturformeln fachgerecht darstellen“** passen. Sollen wir damit weitermachen, oder hast du zuerst noch Fragen zum Benennen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "345fdca9-038f-51e2-9bea-b6ac416a734a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Alkanol-Strukturformeln fachgerecht darstellen\n\nWenn du im Netz nach einem Duftstoff suchst, findest du oft nur eine **Zickzacklinie mit „OH“ daran**. Ein C oder H steht da nirgends.\n\n**Was meinst du: Wo sind die Kohlenstoff- und Wasserstoffatome geblieben, und wie könntest du sie aus der Zickzacklinie wieder herauslesen?**\n\nSchreib einfach deine Idee. Ich kann dir die drei Schreibweisen (Strukturformel, Halbstrukturformel, Skelettformel) auch gern zuerst an einem Beispiel erklären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e1214210-406e-5075-b83c-086b3972ed66"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Einheit heute! Wenn du weitermachen möchtest, startest du auf skillpilot.com einfach wieder mit „Lernen starten“. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alkanol-Strukturformeln fachgerecht darstellen\n\nFalls du hier schon mal angefangen hast: Sag mir kurz, was du schon geschafft hast. Sonst legen wir einfach los.\n\n**Kurz zur Wiederholung: drei Schreibweisen für dasselbe Molekül**\n- **Strukturformel:** Jedes Atom und jede Bindung wird gezeichnet, auch jedes H mit eigenem Strich.\n- **Halbstrukturformel:** Jedes C wird mit seinen H zusammengefasst, z. B. CH₃–CH₂–OH (Ethanol).\n- **Skelettformel:** Jedes Ende und jeder Knick der Zickzacklinie steht für ein C-Atom. C und H werden nicht hingeschrieben, nur andere Atome wie OH.\n\n**Die Regel zum Übersetzen:** Jedes C-Atom hat 4 Bindungen. Zähl an jedem Punkt die Striche, und was bis 4 fehlt, sind H-Atome.\nUnd achte auf die Schreibweise am linken Rand: **HO–CH₂**, nicht OH–CH₂, denn das C hängt am O, nicht am H.\n\n---\n\n**Übung: Ein Alkanol für biegsame Kunststoffe**\n\n**a)** Aus einem Alkanol macht man Weichmacher, die Kunststoffe biegsam halten. Seine Skelettformel ist eine Zickzacklinie aus sechs Punkten. Am ersten Punkt hängt OH. Vom zweiten Punkt zweigt eine Linie mit zwei weiteren Punkten ab. Schreib die **Halbstrukturformel** und die **Summenformel** auf und **benenne** den Stoff.\n\n**b)** Jetzt umgekehrt: Übersetze CH₃–C(CH₃)(OH)–CH₂–CH₂–CH₃ in eine **Skelettformel**. Zeichne sie oder beschreib sie in Worten: Wie viele Punkte hat die Zickzacklinie, und was hängt an welchem Punkt?\n\n**c)** In einem Heft steht CH₃–CH₂(OH)–CH₂–CH₃. Warum kann es dieses Molekül nicht geben? Verbessere die Formel so, dass ein Alkanol daraus wird. Wie viele Striche hat seine vollständige Strukturformel? Zeichne sie auf Papier und zähl nach.\n\nDu kannst die Teile einzeln oder alle zusammen schicken. Und wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e1214210-406e-5075-b83c-086b3972ed66"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.9
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die sechs Punkte sind die C-Atome C1 bis C6, OH hängt an C1. An C2 zweigen zwei weitere C ab, also eine Ethylgruppe.\n\n- Halbstrukturformel: HO–CH₂–CH(CH₂–CH₃)–CH₂–CH₂–CH₂–CH₃\n- Summenformel: Es sind 6 + 2 = 8 C. Die H zähle ich als 2 + 1 + 5 (Ethyl) + 2 + 2 + 2 + 3 = 17, plus 1 H am O, also **C₈H₁₈O**.\n- Name: Die längste Kette mit der OH-Gruppe hat 6 C, also **2-Ethylhexan-1-ol**.\n- Probe: CₙH₂ₙ₊₂O mit n = 8 ergibt C₈H₁₈O, passt.\n\n**b)** Die Zickzacklinie hat **5 Punkte** (Pentan-Kette). Am zweiten Punkt hängen zwei Dinge: ein kurzer Strich für die CH₃-Gruppe und ein Strich mit OH. Das ist 2-Methylpentan-2-ol.\n\n**c)** Das zweite C in CH₃–CH₂(OH)–CH₂–CH₃ hätte 2 Bindungen zu C, 2 zu H und 1 zu O. Das sind 5 Bindungen, aber C kann nur 4 haben.\n\nRichtig ist **CH₃–CH(OH)–CH₂–CH₃** (Butan-2-ol).\n\nIn der Strukturformel sind es **14 Striche**: 3 C–C, 1 C–O, 1 O–H und 9 C–H. Probe: (4 · 4 + 10 · 1 + 1 · 2) : 2 = 28 : 2 = 14, passt.",
+   "coach": [
+    "Alles richtig, und deine Proben sind gut gewählt:\n\n- **a)** Kette und Verzweigung hast du richtig erkannt. Die Halbstrukturformel stimmt, die H-Zählung kommt auf C₈H₁₈O, und der Name 2-Ethylhexan-1-ol ist korrekt. Die Kontrolle mit CₙH₂ₙ₊₂O ist ein guter Trick.\n- **b)** Fünf Punkte, und am zweiten Punkt hängen sowohl die Methylgruppe als auch OH. Genau so sieht die Skelettformel aus. Den Namen 2-Methylpentan-2-ol hast du sogar zusätzlich genannt.\n- **c)** Du hast den Fehler mit den fünf Bindungen am C erkannt, die Formel zu Butan-2-ol berichtigt und 14 Striche gezählt. Die Probe über die Summe der Bindigkeiten ist sehr elegant.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Alkanol-Strukturformeln fachgerecht darstellen“**, und es ist gespeichert. 🎉\n\nAls Nächstes würde gut passen:\n- **Konstitutionsisomere von Alkanolen diskutieren**: Das baut direkt auf dem auf, was du gerade gemacht hast.\n- **Oxidierbarkeit von Alkanolen vergleichen**: primäre, sekundäre und tertiäre Alkanole\n- **Ethanol-Eigenschaften aus der Hydroxygruppe ableiten**\n\nMöchtest du mit einem davon weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "345fdca9-038f-51e2-9bea-b6ac416a734a",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e9b61d96-a271-5e69-b872-8c463f822be1"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konstitutionsisomere von Alkanolen diskutieren\n\n**Worum es geht:** Von Propan leiten sich genau zwei Alkanole ab, Propan-1-ol und Propan-2-ol. Beide haben die Summenformel C₃H₈O, also dieselben Atome. Sie unterscheiden sich nur darin, **welches Atom mit welchem verbunden ist**, und diese Verknüpfung heißt **Konstitution**. Stoffe mit gleicher Summenformel, aber verschiedener Verknüpfung nennt man **Konstitutionsisomere**. Es sind wirklich verschiedene Stoffe: Propan-1-ol siedet bei 97 °C, Propan-2-ol bei 82 °C.\n\n**So findest du alle Isomere, ohne zu raten:**\n1. Zuerst alle **Kohlenstoffgerüste** aufschreiben.\n2. Dann an jedem Gerüst die **verschiedenen Plätze** für die OH-Gruppe suchen. **Gleichwertige** Plätze zählen nur einmal. Bei Propan liefert die OH-Gruppe am linken oder am rechten Rand dasselbe Molekül, nur umgedreht.\n\n**Beispiel C₄H₁₀O:** Es gibt zwei Gerüste, eine Viererkette und eine Dreierkette mit Zweig.\n- An der Viererkette gibt es zwei Plätze, außen und innen: Butan-1-ol und Butan-2-ol.\n- Am verzweigten Gerüst sind die drei äußeren C gleichwertig und zählen als ein Platz, dazu kommt die Mitte: 2-Methylpropan-1-ol und 2-Methylpropan-2-ol.\n- Insgesamt sind das **vier** Alkanole.\n\n**Achtung, typischer Fehler:** CH₃–CH(OH)–CH₂–CH₃ und CH₃–CH₂–CH(OH)–CH₃ sehen verschieden aus, sind aber dasselbe Molekül, nur von der anderen Seite gelesen. Prüf deshalb jede Formel mit ihrem **Namen**: Gleiche Moleküle haben immer denselben Namen.\n\n---\n\n**Übung: Ein Gerüst mit sechs Kohlenstoffatomen**\n\nDas Alkan 3-Methylpentan hat das Gerüst CH₃–CH₂–CH(CH₃)–CH₂–CH₃. Ersetze darin ein Wasserstoffatom durch eine Hydroxygruppe.\n\n**a)** Welche verschiedenen Alkanole sind möglich? Schreib zu jedem die Halbstrukturformel und den Namen auf. Warum sind es weniger als sechs, obwohl das Gerüst sechs Kohlenstoffatome hat?\n\n**b)** Vergleiche deine Alkanole: Was haben sie gemeinsam, und worin unterscheiden sie sich?\n\n**c)** Dieser Stoff hat ebenfalls sechs Kohlenstoffatome: CH₃–CH₂–CH₂–O–CH₂–CH₂–CH₃. Ist er ein Konstitutionsisomer deiner Alkanole? Ist er selbst ein Alkanol?\n\nEin Tipp für die Namen: Such immer die längste Kette, **die das C mit der OH-Gruppe enthält**. Das ist nicht immer die Kette, die im Gerüst zuerst ins Auge fällt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9b61d96-a271-5e69-b872-8c463f822be1",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9b61d96-a271-5e69-b872-8c463f822be1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e1214210-406e-5075-b83c-086b3972ed66"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9b61d96-a271-5e69-b872-8c463f822be1",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9b61d96-a271-5e69-b872-8c463f822be1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Es gibt **vier** verschiedene Alkanole. Ich habe das Gerüst so nummeriert: C1–C2–C3(CH₃)–C4–C5.\n\n1. OH am Kettenende (C1 oder C5): HO–CH₂–CH₂–CH(CH₃)–CH₂–CH₃, **3-Methylpentan-1-ol**\n2. OH an C2 oder C4: CH₃–CH(OH)–CH(CH₃)–CH₂–CH₃, **3-Methylpentan-2-ol**\n3. OH an C3: CH₃–CH₂–C(CH₃)(OH)–CH₂–CH₃, **3-Methylpentan-3-ol**\n4. OH an der Methylgruppe: HO–CH₂–CH(CH₂–CH₃)–CH₂–CH₃, **2-Ethylbutan-1-ol** (die längste Kette mit dem OH-tragenden C hat hier nur 4 C)\n\nEs sind weniger als sechs, weil das Gerüst symmetrisch ist: C1 und C5 sind gleichwertig, C2 und C4 auch. 6 C minus 2 doppelte Plätze ergibt 4.\n\n**b)** Gemeinsam haben alle die Summenformel C₆H₁₄O, die OH-Gruppe und dasselbe Kohlenstoffgerüst. Sie unterscheiden sich in der Stelle der OH-Gruppe, also in der Konstitution. Dadurch sind 3-Methylpentan-1-ol und 2-Ethylbutan-1-ol primär, 3-Methylpentan-2-ol ist sekundär und 3-Methylpentan-3-ol tertiär. Ich würde auch erwarten, dass sie verschiedene Siedetemperaturen haben.\n\n**c)** CH₃–CH₂–CH₂–O–CH₂–CH₂–CH₃ hat 6 C, 14 H und 1 O, also auch C₆H₁₄O. Damit ist er ein **Konstitutionsisomer** meiner Alkanole. Er ist aber **kein Alkanol**, weil das O zwischen zwei C-Atomen sitzt und es keine OH-Gruppe gibt. Ich glaube, so etwas heißt Ether.",
+   "coach": [
+    "Wieder alles richtig, und du hast sogar mehr gezeigt, als gefragt war:\n\n- **a)** Du hast alle vier Alkanole gefunden und richtig benannt. Bei **2-Ethylbutan-1-ol** bist du nicht in die Falle getappt und hast die längste Kette mit dem OH-tragenden C gesucht. Die Begründung über die Symmetrie, also dass C1/C5 und C2/C4 gleichwertig sind, trifft den Kern.\n- **b)** Die gemeinsame Summenformel C₆H₁₄O und der verschiedene Platz der OH-Gruppe sind genau der Vergleich, um den es geht. Die Einteilung in primär, sekundär und tertiär ist ein guter Zusatz, den du gleich beim Thema Oxidierbarkeit wieder brauchst.\n- **c)** Richtig: gleiche Summenformel, also ein Konstitutionsisomer, aber ohne OH-Gruppe und damit kein Alkanol. Und ja, das ist ein **Ether** (Dipropylether).\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Konstitutionsisomere von Alkanolen diskutieren“**, und es ist gespeichert. 🎉\n\nAls Nächstes steht die Prüfung **„Nur ein Name auf der Flasche“** an. Darin geht es darum, zu einer Summenformel alle Alkanole zu finden, sie zu benennen und darzustellen. Das passt also genau zu dem, was du heute gemacht hast. Möchtest du die Prüfung angehen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9b61d96-a271-5e69-b872-8c463f822be1",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9b61d96-a271-5e69-b872-8c463f822be1",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nur ein Name auf der Flasche\n\nDas ist eine **Prüfung**. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst einmal ab. Bis dahin kann ich nichts prüfen, bestätigen oder Tipps geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. **Maximal 12 Punkte.**\n\n---\n\nIm Labor steht eine alte Flasche. Auf dem Etikett liest man nur einen Namen und eine Formel: „Amylalkohol, C₅H₁₂O“. Amylalkohol braucht man bis heute, um den Fettgehalt von Milch zu bestimmen. Welches Alkanol in der Flasche ist, sagt das Etikett nicht.\n\n**A · Was kann drin sein?**\n\nFinde alle Alkanole mit dieser Summenformel. Geh systematisch vor und schreib zu jedem die Halbstrukturformel auf. Begründe, warum keines fehlt und keines doppelt vorkommt.\n\nBenenne jedes deiner Alkanole. Stell zwei mit verschiedenen Kohlenstoffgerüsten auch als Skelettformel dar. Zeichne sie oder beschreibe sie in Worten: Wie viele Punkte hat die Zickzacklinie, und was hängt an welchem Punkt? Erkläre an einem der beiden Namen, von welcher Seite du zählst und warum.\n\nEine Analyse zeigt, dass die Flasche ein Gemisch aus zwei dieser Alkanole enthält. Vom selteneren der beiden weiß man: Am Kohlenstoffatom mit der Hydroxygruppe sitzen zwei Wasserstoffatome, am benachbarten Kohlenstoffatom sitzt genau eines. Welches Alkanol ist es? Zeige, was nach dem ersten Hinweis noch möglich ist und wie der zweite entscheidet.\n\n**B · Noch eines gefunden?**\n\nAuf Janas Liste steht schon CH₃–CH(CH₃)–CH(OH)–CH₃ mit dem Namen 2-Methylbutan-3-ol. Nun zeichnet sie CH₃–CH(OH)–CH(CH₃)–CH₃ und sagt: „Hier sitzt die Hydroxygruppe an Nummer 2 und die Methylgruppe an Nummer 3. Der Stoff heißt also 3-Methylbutan-2-ol. Zwei Namen, zwei Stoffe: Ich habe ein weiteres Isomer gefunden.“\n\nPrüfe beide Namen und ihren Schluss. Was stimmt, was nicht? Woran erkennst du sicher, ob zwei Formeln dasselbe Molekül zeigen?\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1214210-406e-5075-b83c-086b3972ed66"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung: Nur ein Name auf der Flasche**\n\n## A · Was kann drin sein?\n\n**Vorgehen:** Zuerst suche ich alle Gerüste mit 5 C, dann an jedem Gerüst alle verschiedenen Plätze für OH.\n\n**Gerüst 1: Fünferkette** (C1 = C5 und C2 = C4 sind gleichwertig, also 3 Plätze)\n1. HO–CH₂–CH₂–CH₂–CH₂–CH₃: **Pentan-1-ol**\n2. CH₃–CH(OH)–CH₂–CH₂–CH₃: **Pentan-2-ol**\n3. CH₃–CH₂–CH(OH)–CH₂–CH₃: **Pentan-3-ol**\n\n**Gerüst 2: Viererkette mit einem Methylzweig** (die zwei CH₃ am verzweigten C sind gleichwertig, also 4 Plätze)\n\n4. HO–CH₂–CH(CH₃)–CH₂–CH₃: **2-Methylbutan-1-ol**\n5. CH₃–C(CH₃)(OH)–CH₂–CH₃: **2-Methylbutan-2-ol**\n6. CH₃–CH(CH₃)–CH(OH)–CH₃: **3-Methylbutan-2-ol**\n7. CH₃–CH(CH₃)–CH₂–CH₂–OH: **3-Methylbutan-1-ol**\n\n**Gerüst 3: Dreierkette mit zwei Methylzweigen** (alle vier äußeren C sind gleichwertig, das mittlere C hat kein H, also 1 Platz)\n\n8. HO–CH₂–C(CH₃)₂–CH₃: **2,2-Dimethylpropan-1-ol**\n\nEs sind also **8 Alkanole**.\n\n**Warum keines fehlt:** Bei 5 C kann die längste Kette nur 5, 4 oder 3 C haben. Dazu gehört jeweils genau ein Gerüst. An jedem Gerüst habe ich jedes C geprüft, das noch ein H trägt.\n\n**Warum keines doppelt ist:** Gleichwertige Plätze habe ich nur einmal gezählt, und alle 8 Namen sind verschieden.\n\n**Skelettformeln**\n- **Pentan-2-ol:** Zickzacklinie mit 5 Punkten, OH am zweiten Punkt.\n- **2-Methylbutan-1-ol:** Zickzacklinie mit 4 Punkten, OH am ersten Punkt, am zweiten Punkt ein kurzer Strich (CH₃).\n\n**Zählrichtung bei Pentan-2-ol:** Ich zähle von dem Ende, das näher an der OH-Gruppe liegt, damit sie die kleinstmögliche Nummer bekommt. Von dieser Seite ist es Position 2, von der anderen wäre es 4.\n\n**Das seltenere Alkanol**\n- Hinweis 1: Zwei H am C mit der OH-Gruppe heißt, es ist eine CH₂–OH-Gruppe (primär). Möglich sind noch Pentan-1-ol, 2-Methylbutan-1-ol, 3-Methylbutan-1-ol und 2,2-Dimethylpropan-1-ol.\n- Hinweis 2: Ich zähle die H am Nachbar-C:\n  - Pentan-1-ol: 2 H\n  - 2-Methylbutan-1-ol: **1 H**\n  - 3-Methylbutan-1-ol: 2 H\n  - 2,2-Dimethylpropan-1-ol: 0 H\n\nEs ist also **2-Methylbutan-1-ol**.\n\n## B · Noch eines gefunden?\n\n- **„2-Methylbutan-3-ol“** ist falsch benannt. Die OH-Gruppe gibt die Zählrichtung vor und muss die kleinste Nummer bekommen. Also wird vom anderen Ende gezählt: OH an C2, Methyl an C3.\n- **„3-Methylbutan-2-ol“** ist richtig.\n- **Der Schluss ist falsch:** Beide Formeln zeigen dasselbe Molekül, nur einmal von links und einmal von rechts geschrieben. In beiden hängt die OH-Gruppe an einem C, das direkt neben dem C mit der Methylgruppe sitzt und außerdem ein CH₃ trägt. Jana hat also kein neues Isomer gefunden.\n- **Richtig ist** an ihrer Aussage, dass bei der zweiten Schreibweise OH an Nummer 2 und Methyl an Nummer 3 sitzt.\n- **Sicheres Erkennen:** Ich benenne beide Formeln nach den Regeln (längste Kette mit dem OH-tragenden C, OH möglichst kleine Nummer). Kommt derselbe Name heraus, ist es dasselbe Molekül. Anders gesagt: Die Atome sind in derselben Reihenfolge miteinander verbunden. Zwei verschiedene Namen helfen nur dann weiter, wenn beide regelgerecht gebildet sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Nur ein Name auf der Flasche“** mit **12 von 12 Punkten** bestanden, und das Ergebnis ist gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Alle Isomere | 3/3 | Du hast alle 8 Alkanole gefunden, sauber nach den drei Gerüsten geordnet und jeweils mit Halbstrukturformel. Vollständigkeit und Doppelte hast du über die gleichwertigen Plätze begründet. |\n| **A2** Namen und Skelettformeln | 3/3 | Alle 8 Namen stimmen. Die beiden Skelettformeln (Pentan-2-ol und 2-Methylbutan-1-ol) haben verschiedene Gerüste und sind eindeutig beschrieben. Die Zählrichtung hast du über die kleinste Nummer für die OH-Gruppe erklärt. |\n| **A3** Rückwärtsfrage | 3/3 | Nach dem ersten Hinweis bleiben alle vier primären Alkanole. Mit 2 / 1 / 2 / 0 H am Nachbar-C hast du dann eindeutig auf 2-Methylbutan-1-ol geschlossen. |\n| **B** Janas Liste | 3/3 | Du hast den falschen Namen berichtigt, den neuen Namen bestätigt und erkannt, dass beide Formeln dasselbe Molekül zeigen. Als sicheres Kriterium nennst du die gleiche Verknüpfung der Atome, und dass zwei Namen nur dann zwei Stoffe beweisen, wenn beide regelgerecht gebildet sind. |\n\n**Abgleich mit der Musterlösung:** Die Musterlösung kommt auf dieselben 8 Alkanole und dieselben Schlüsse. Als Skelettformeln nimmt sie 3-Methylbutan-1-ol und 2,2-Dimethylpropan-1-ol (drei Punkte, am mittleren zwei Striche ohne Buchstaben). Deine Wahl ist genauso gültig, denn verlangt waren nur zwei verschiedene Gerüste. Besonders gut: Bei B hast du nicht nur gesagt, dass „2-Methylbutan-3-ol“ falsch ist, sondern auch genau, warum. Jana hat von der falschen Seite gezählt, obwohl die OH-Gruppe Vorrang hat.\n\nAls Nächstes würde gut passen: **„Oxidierbarkeit von Alkanolen vergleichen“**. Die Einteilung in primär, sekundär und tertiär, die du schon zweimal von dir aus benutzt hast, steht da im Mittelpunkt. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+      "expectedStateVersion": 70,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3cf6d21f-ae61-53b5-8f57-a76a3feb4ede",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e1214210-406e-5075-b83c-086b3972ed66"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.5,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Oxidierbarkeit von Alkanolen vergleichen\n\n**Ein Versuch zum Einstieg:** Eine Lehrkraft glüht drei Kupferbleche, bis sie mit schwarzem Kupferoxid (CuO) überzogen sind. Dann taucht sie jedes heiß in ein anderes Alkanol. Alle drei Alkanole haben die Summenformel C₄H₁₀O.\n\n| Alkanol | Halbstrukturformel | Blech danach |\n|---|---|---|\n| Butan-1-ol | CH₃–CH₂–CH₂–CH₂–OH | rot |\n| Butan-2-ol | CH₃–CH₂–CH(OH)–CH₃ | rot |\n| 2-Methylpropan-2-ol | CH₃–C(CH₃)(OH)–CH₃ | schwarz |\n\n**Der Schlüssel liegt am C-Atom mit der OH-Gruppe:**\n- Ist es mit höchstens einem anderen C verbunden, ist das Alkanol **primär**. Es trägt dann zwei H.\n- Mit zwei anderen C ist es **sekundär** und trägt ein H.\n- Mit drei anderen C ist es **tertiär** und trägt kein H.\n\n**Warum das entscheidet:** Beim Oxidieren entsteht an diesem C eine **C=O-Doppelbindung**. Dafür muss das C eine andere Bindung aufgeben, und am leichtesten geht das mit einer **C–H-Bindung**. Dieses H und das H der OH-Gruppe bilden mit dem O aus dem Kupferoxid Wasser:\n\nCH₃–CH₂–CH(OH)–CH₃ + CuO → CH₃–CH₂–CO–CH₃ + Cu + H₂O\n\nDie Oxidationszahl des C steigt dabei von 0 auf +II, die von Kupfer sinkt von +II auf 0, und das Blech wird rot. Beim **tertiären** Alkanol fehlt dieses H. Dann müsste eine C–C-Bindung brechen, und das schafft das Kupferoxid nicht. Primäre Alkanole haben dort sogar zwei H und lassen sich mit genug Oxidationsmittel **zweimal** nacheinander oxidieren, sekundäre nur einmal.\n\n**Wichtig: Die Bedingungen gehören immer dazu.** In einer Flamme verbrennen alle drei Alkanole: C₄H₁₀O + 6 O₂ → 4 CO₂ + 5 H₂O. Dort brechen auch C–C-Bindungen.\n\n**Achtung, Falle:** Verlass dich nicht auf die Zahl im Namen. Butan-2-ol und 2-Methylpropan-2-ol tragen beide die „2“, aber das eine ist sekundär und das andere tertiär.\n\n---\n\n**Übung: Drei Gläser, zwei werden farblos**\n\nDrei Reagenzgläser enthalten eine saure Lösung mit violetten MnO₄⁻-Ionen. Diese Ionen sind ein Oxidationsmittel. Nehmen sie Elektronen auf, werden sie zu fast farblosen Mn²⁺-Ionen. Bindungen zwischen Kohlenstoffatomen brechen unter diesen Bedingungen nicht. In jedes Glas kommt ein anderes Alkanol: Pentan-1-ol, Pentan-3-ol oder 2-Methylbutan-2-ol. Nach einigen Minuten sind Glas 1 und Glas 3 farblos. Glas 2 ist noch violett.\n\n**a)** Schreib die drei Halbstrukturformeln auf. Welches Alkanol ist primär, welches sekundär, welches tertiär? Bestimme auch jedes Mal die Oxidationszahl des Kohlenstoffatoms mit der Hydroxygruppe.\n\n**b)** Welches Alkanol war in Glas 2? Begründe. Was weißt du über Glas 1 und Glas 3, und was verrät der Versuch nicht?\n\n**c)** Jemand behauptet: „2-Methylbutan-2-ol lässt sich nicht oxidieren.“ Unter welchen Bedingungen stimmt das? Nenne eine Reaktion, bei der es nicht stimmt, und stell ihre Gleichung auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e1214210-406e-5075-b83c-086b3972ed66"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.1,
+    "learner": 1.8
+   }
+  }
+ ]
+}

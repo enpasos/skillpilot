@@ -1,0 +1,981 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "3ebd22d3-3fd9-5fda-ab32-ced936c6ed29",
+ "label": "ordering-and-naming-hydrocarbons",
+ "title": "Kohlenwasserstoffe ordnen und benennen",
+ "taskId": "062159a5-fba9-5054-a98f-727640d889d9",
+ "contentSha256": "sha256:3988799b43ff945d1321138537ed41b543e382e0bacdb6da83ce0d55eae242cb",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "carbon-goes-round",
+   "the-greenhouse-effect-and-climate-action",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "fuel-from-the-field",
+   "comparing-fuels-fairly"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 277,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/manual/walk-manual-transcript-277.json",
+   "finalSha256": "sha256:84680beb039300a2456ef2f083344f1cf7088ce60a4e1c346cb5f5dcbca3bfe6",
+   "sha256": "sha256:2095fab235a23cca18cec8d8326248794dbf98ed0bf6a23d25d2c92c5d18a82f",
+   "bytes": 1116863,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "062159a5-fba9-5054-a98f-727640d889d9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eb1ec873ad82d5388b9525a9b216937c811186131ae81dccfb62be33c5af07c8",
+    "rubricRevision": "sha256:4eddd7e6051ce1118cbe4193c58fecce309addcdd321314fbbb9acb39cb42858",
+    "fingerprint": "sha256:3b22ab8666b2466ee83d606090fe235647ba461e400205918ca2b6544ae150c0",
+    "passedAt": "2026-12-24T14:19:05.645427Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 20,
+   "taskCoverage": 1,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:eb1ec873ad82d5388b9525a9b216937c811186131ae81dccfb62be33c5af07c8",
+    "rubricRevision": "sha256:4eddd7e6051ce1118cbe4193c58fecce309addcdd321314fbbb9acb39cb42858",
+    "fingerprint": "sha256:3b22ab8666b2466ee83d606090fe235647ba461e400205918ca2b6544ae150c0",
+    "passedAt": "2026-12-24T14:19:05.645427Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+   "toTitle": "Eigenschaften über Wechselwirkungen erklären",
+   "to": {
+    "block": "from-molecular-structure-to-boiling-point",
+    "unitId": "f145aa21-4806-5b1d-a018-8fea0060733d"
+   },
+   "turn": 22,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "062159a5-fba9-5054-a98f-727640d889d9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 22,
+   "goalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:15:24.928Z",
+   "endedAt": "2026-12-24T14:16:08.452Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:16:09.146Z",
+   "endedAt": "2026-12-24T14:19:37.556Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "dd58c029-176f-5d99-923e-1c1fda6cf58e": "Alkane, Alkene und Alkine beschreiben",
+  "062159a5-fba9-5054-a98f-727640d889d9": "Im Kraftstofflabor",
+  "3d3231f9-039d-5ce5-9e8e-af219c7fee08": "Eigenschaften über Wechselwirkungen erklären",
+  "f6d7386c-dda4-501d-84da-0c881362e724": "Lernkarten - Organische Stoffklassen – Kursauswahl",
+  "02dc29ae-4046-556a-b048-d64a0feb8f16": "Stoffe nach Struktur und Eigenschaften ordnen"
+ },
+ "cost": {
+  "coachUsd": 1.8807,
+  "learnerUsd": 0.2554,
+  "totalUsd": 2.1361
+ },
+ "startedAt": "2026-12-24T14:15:24.928Z",
+ "finishedAt": "2026-12-24T14:19:37.556Z",
+ "transcript": [
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Alkane, Alkene und Alkine beschreiben\n\n**Ein Rätsel zum Einstieg:** Zwei Gaskartuschen fürs Camping enthalten je einen Stoff mit der Summenformel C₄H₁₀. Bei leichtem Frost brennt der Kocher aber nur mit einer davon. Ihr Inhalt siedet schon bei −12 °C, der andere erst bei −0,5 °C.\n\nDie Erklärung steckt darin, **wie die Atome verknüpft sind**. Kohlenstoff bildet vier Bindungen, Wasserstoff eine. Vier C-Atome können zum Beispiel eine gerade Kette bilden:\n\nCH₃–CH₂–CH₂–CH₃ (**Butan**)\n\n**Deine erste Überlegung:** Wie könnte man dieselben 4 C-Atome und 10 H-Atome noch anders verknüpfen, sodass trotzdem jedes C vier Bindungen hat? Schreib deine Idee als Halbstrukturformel auf, zum Beispiel im Stil CH₃–CH(…)–… Wenn du eine Idee hast, wie der Stoff heißen könnte, schreib sie gern dazu.\n\nWenn du lieber zuerst eine Erklärung zu Namen und Formeln möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd58c029-176f-5d99-923e-1c1fda6cf58e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d3231f9-039d-5ce5-9e8e-af219c7fee08"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alkane, Alkene und Alkine beschreiben\n\nDarum geht es: Zwei Gaskartuschen fürs Camping enthalten beide einen Stoff mit der Summenformel C₄H₁₀. Bei leichtem Frost brennt der Kocher aber nur mit einer davon. Ihr Inhalt siedet schon bei −12 °C, der andere erst bei −0,5 °C. Gleiche Atome, gleiche Anzahl, und trotzdem verhalten sich die Stoffe anders.\n\nDie Antwort steckt darin, **wie die Atome verknüpft sind**. Darum geht es in diesem Lernziel:\n- **Isomere** sind Stoffe mit gleicher Summenformel, aber anderem Bau. Ein Beispiel ist Butan als gerade Kette und Methylpropan mit einer Verzweigung.\n- **Homologe Reihen** sind Stofffamilien. Von einem Glied zum nächsten kommt jeweils eine CH₂-Gruppe dazu, zum Beispiel Methan, Ethan, Propan, Butan …\n- **Systematische Namen** geben den Bau des Moleküls an. Du übersetzt sie in Strukturformeln und Skelettformeln und umgekehrt.\n- Dazu kommen **Alkene** mit einer Doppelbindung und **Alkine** mit einer Dreifachbindung.\n\nFalls du schon einmal an diesem Thema gearbeitet hast, sag mir kurz, was du davon schon kannst. Dann steigen wir gezielt dort ein.\n\nSonst eine Frage für den Einstieg: **Hast du eine Idee, wie die vier C-Atome in C₄H₁₀ unterschiedlich verbunden sein könnten?** Du kannst auch einfach sagen „erklär's mir“. Dann zeige ich dir Schritt für Schritt, wie man Halbstrukturformeln und Skelettformeln liest und Namen bildet."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d3231f9-039d-5ce5-9e8e-af219c7fee08"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Entweder hängen alle vier C-Atome in einer geraden Kette aneinander (C–C–C–C), oder drei bilden eine Kette und das vierte zweigt am mittleren C ab, die H-Atome füllen dann jeweils auf vier Bindungen auf. Erklär mir bitte, wie man daraus Halbstruktur- und Skelettformeln schreibt und die Namen bildet.",
+   "coach": [
+    "Deine Idee stimmt: Das sind genau die beiden Isomere von C₄H₁₀. Jetzt bringen wir sie aufs Papier.\n\n## 1. Halbstrukturformel\nAn jedes C-Atom schreibst du direkt die H-Atome, die es trägt. So kommt jedes C auf vier Bindungen:\n- Ein **Kettenende** hat einen C-Nachbarn und trägt deshalb 3 H, also **CH₃**.\n- Ein C **in der Kette** hat zwei C-Nachbarn und trägt 2 H, also **CH₂**.\n- Ein **Verzweigungspunkt** mit drei C-Nachbarn trägt 1 H, also **CH**.\n\nFür deine beiden Ideen heißt das:\n- Gerade Kette: **CH₃–CH₂–CH₂–CH₃**\n- Verzweigt: **CH₃–CH(CH₃)–CH₃**. Die Klammer bedeutet: Diese Gruppe hängt am C-Atom direkt davor.\n\nBei der *vollen* Strukturformel zeichnest du dagegen jedes H an einem eigenen Strich.\n\n## 2. Skelettformel\nHier zeichnest du eine Zickzacklinie. **Jede Ecke und jedes Ende steht für ein C-Atom.** Die H-Atome lässt du weg und denkst sie dir dazu.\n- Butan hat 4 C, also 3 Striche im Zickzack: ／＼／\n- Methylpropan besteht aus 2 Strichen im Zickzack (3 C) und einem dritten Strich, der vom mittleren Eckpunkt abgeht. Das sieht aus wie ein „Y“ bzw. ein Mercedesstern ohne Ring.\n\nEin häufiger Fehler: die Enden mitzuzählen vergessen. Sie sind auch C-Atome.\n\n## 3. Namen bilden, Schritt für Schritt\n1. **Längste Kette suchen**, auch wenn sie „um die Ecke“ läuft. Ihre Länge bestimmt den Stammnamen: Meth-, Eth-, Prop-, But-, Pent-, Hex-, Hept-, Oct- + **-an**.\n2. **Seitenketten benennen**: CH₃ heißt **Methyl**, C₂H₅ heißt **Ethyl**.\n3. **Nummerieren**, und zwar so, dass die Seitenketten möglichst **kleine Nummern** bekommen.\n4. **Zusammensetzen**: Nummer + Seitenkette + Stammname. Gleiche Seitenketten zählst du mit **Di-, Tri-**, verschiedene ordnest du **alphabetisch**.\n\nAngewendet auf deine Ideen:\n- CH₃–CH₂–CH₂–CH₃ hat eine Kette aus 4 C und heißt **Butan**.\n- CH₃–CH(CH₃)–CH₃ hat als längste Kette 3 C (Propan) mit einer Methylgruppe an C2. Der Name lautet also **2-Methylpropan**. Die „2“ wird oft weggelassen, weil die Methylgruppe nirgendwo anders sitzen kann. Methylpropan ist übrigens der Stoff, mit dem der Kocher auch bei Frost brennt.\n\nEin größeres Beispiel aus Benzin: CH₃–C(CH₃)₂–CH₂–CH(CH₃)–CH₃\nDie längste Kette hat 5 C, also Pentan. Von links nummeriert sitzen die Methylgruppen an 2, 2 und 4, von rechts an 2, 4 und 4. Links gewinnt. Der Name ist **2,2,4-Trimethylpentan**.\n\n## 4. Homologe Reihen und Mehrfachbindungen\n- **Alkane:** CₙH₂ₙ₊₂, nur Einfachbindungen. Jedes Glied hat ein CH₂ mehr als das vorige.\n- **Alkene:** Bei einer Doppelbindung verliert jeder der beiden Bindungspartner ein H. Daraus folgt **CₙH₂ₙ**, Endung **-en**.\n- **Alkine:** Eine Dreifachbindung kostet noch einmal zwei H. Daraus folgt **CₙH₂ₙ₋₂**, Endung **-in**.\n- Die Hauptkette muss die Mehrfachbindung enthalten. Die Nummer gibt an, wo sie beginnt, und soll so klein wie möglich sein. Beispiel: CH₂=CH–CH₂–CH₂–CH₃ heißt **Pent-1-en**.\n\n---\n\n**Jetzt bist du dran: „Vom Reifegas zum Schweißgas“**\n\n**a)** In einer Benzinprobe steckt CH₃–CH₂–CH₂–CH(C₂H₅)–CH₂–CH₃. Wie heißt der Stoff? Zeichne seine Skelettformel oder beschreibe sie so genau, dass jemand sie danach zeichnen kann.\n\n**b)** Bananen reifen schneller, wenn Ethen in der Luft ist (CH₂=CH₂). Schreib die Halbstrukturformeln der nächsten beiden Alkene auf und benenne sie. Die Doppelbindung soll am Anfang der Kette liegen. Vom zweiten gibt es ein Isomer mit verzweigter Kette. Daraus macht man die Grundmasse für Kaugummi. Wie sieht es aus, und wie heißt es?\n\n**c)** Zum Schweißen nimmt man Ethin (CH≡CH). Ein anderes Alkin hat sechzehn Wasserstoffatome. Wie viele Kohlenstoffatome hat es? Wie viele Wasserstoffatome fehlen ihm im Vergleich zum Alkan mit gleich vielen Kohlenstoffatomen? Erkläre das mit den Bindungen, nicht mit der allgemeinen Formel.\n\nTipp zu a): Pass bei der längsten Kette gut auf, sie läuft vielleicht durch die Seitenkette."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dann können wir mit der Aufgabe „Vom Reifegas zum Schweißgas“ einsteigen. Und dein Einstieg mit den zwei Isomeren von C₄H₁₀ war schon genau richtig."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Alkane, Alkene und Alkine beschreiben\n\nEin Einstieg mit einem echten Rätsel: Zwei Camping-Gaskartuschen enthalten beide einen Stoff mit der Summenformel C₄H₁₀. Bei leichtem Frost funktioniert der Kocher aber nur mit einer davon. Der Grund ist, dass die Atome verschieden verknüpft sind. In der einen Kartusche ist das unverzweigte **Butan** (CH₃–CH₂–CH₂–CH₃), in der anderen das verzweigte **Methylpropan** (CH₃–CH(CH₃)–CH₃). Methylpropan siedet schon bei −12 °C. Stoffe mit gleicher Summenformel, aber anderem Bau heißen **Isomere**.\n\nFalls du an diesem Thema schon gearbeitet hast: Was kannst du schon gut, zum Beispiel Namen geben, Skelettformeln zeichnen oder mit den Formeln Cₙ…H rechnen? Du kannst auch gleich mit dieser Aufgabe anfangen:\n\n**Vom Reifegas zum Schweißgas**\n\n1. In einer Benzinprobe steckt CH₃–CH₂–CH₂–CH(C₂H₅)–CH₂–CH₃. Wie heißt der Stoff? Zeichne seine Skelettformel oder beschreibe sie so genau, dass jemand sie danach zeichnen kann.\n\n2. Bananen reifen schneller, wenn Ethen in der Luft ist, CH₂=CH₂. Schreib die Halbstrukturformeln der nächsten beiden Alkene auf und benenne sie. Die Doppelbindung soll am Anfang der Kette liegen. Vom zweiten gibt es ein Isomer mit verzweigter Kette. Daraus macht man die Grundmasse für Kaugummi. Wie sieht es aus, und wie heißt es?\n\n3. Zum Schweißen nimmt man Ethin, CH≡CH. Ein anderes Alkin hat sechzehn Wasserstoffatome. Wie viele Kohlenstoffatome hat es? Wie viele Wasserstoffatome fehlen ihm im Vergleich zum Alkan mit gleich vielen Kohlenstoffatomen? Erkläre das mit den Bindungen, nicht mit der allgemeinen Formel.\n\nWenn dir etwas davon neu ist, erkläre ich es dir gern zuerst an einem Beispiel, etwa wie man Verbindungen benennt oder Skelettformeln liest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d3231f9-039d-5ce5-9e8e-af219c7fee08"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Benennen und Formeln kenne ich noch ein bisschen, bei Skelettformeln bin ich unsicher. Ich probiere es gleich.\n\n**1.** Die längste Kette geht nicht einfach durch den C₂H₅-Rest: Von der linken CH₃-Gruppe über das CH nach rechts sind es 6 C (3 + 1 + 2). Über den Ethylrest wären es auch nur 6 bzw. 5 C. Also ist es ein Hexan mit einer Ethylgruppe am dritten C (von rechts gezählt, damit die Zahl klein ist): **3-Ethylhexan**.\nSkelettformel: eine Zickzacklinie mit 5 Strichen (6 Ecken und Enden = 6 C). Am dritten Punkt geht ein Seitenzweig aus 2 Strichen ab.\nProbe: 8 C, also C₈H₁₈.\n\n**2.** Die nächsten beiden Alkene:\n- CH₂=CH–CH₃: **Propen**\n- CH₂=CH–CH₂–CH₃: **But-1-en**\n\nDas verzweigte Isomer von Buten ist CH₂=C(CH₃)–CH₃: **Methylpropen**. Alle drei Butenformeln, die ich hier brauche, sind C₄H₈, das passt.\n\n**3.** Ein Alkan hat an jedem C zwei H und dazu noch zwei an den Kettenenden. Bei einer Dreifachbindung sind zwischen zwei C zwei Bindungen mehr als bei einer Einfachbindung. Jedes der beiden C hat dadurch zwei Plätze weniger für H, also **fehlen 4 H**.\nDas Alkan hätte dann 16 + 4 = 20 H. 20 − 2 (Enden) = 18, und 18 : 2 = **9 C**. Das Alkin ist also C₉H₁₆ (ein Nonin), das Alkan dazu C₉H₂₀.",
+   "coach": [
+    "Das ist eine starke Lösung, alle drei Teile stimmen.\n\n- **1.** **3-Ethylhexan** ist richtig. Du hast geprüft, ob eine Kette durch den Ethylrest länger wäre, und von der richtigen Seite nummeriert (3 statt 4). Deine Beschreibung der Skelettformel passt genau: 5 Striche, und am dritten Punkt ein Zweig aus 2 Strichen. Die Probe mit C₈H₁₈ stimmt auch.\n- **2.** **Propen**, **But-1-en** und **Methylpropen** sind richtig. Man liest oft auch „2-Methylpropen“. Die 2 kann man aber weglassen, weil die Methylgruppe nirgendwo anders sitzen kann. Gut auch, dass du mit C₄H₈ geprüft hast, dass es Isomere sind.\n- **3.** Die Rechnung ergibt **9 C** und **4 fehlende H**. Die Begründung über die zwei zusätzlichen Bindungen an jedem der beiden C-Atome ist genau die gesuchte Erklärung.\n\nBisher hast du aber nur aus Namen Skelettformeln gemacht, noch nicht umgekehrt. Ein Teil fehlt auch noch: zu entscheiden, ob zwei Formeln **denselben Stoff**, **Isomere** oder **Nachbarn in einer homologen Reihe** zeigen. Bei Skelettformeln bist du ja ohnehin unsicher, deshalb geht es genau darum:\n\n**Fünf Skelettformeln.** Die Punkte (Enden und Ecken) zählst du jeweils von links ab 1.\n\n- **A:** Zickzacklinie mit 4 Strichen (Punkte 1–5). An Punkt 2 geht ein zusätzlicher Strich nach unten ab.\n- **B:** Zickzacklinie mit 3 Strichen (Punkte 1–4). An Punkt 3 geht ein zusätzlicher Strich nach oben ab.\n- **C:** Zickzacklinie mit 4 Strichen, ohne Abzweig.\n- **D:** Zickzacklinie mit 3 Strichen (Punkte 1–4). An Punkt 2 geht ein zusätzlicher Strich nach oben ab. Zwischen Punkt 3 und 4 ist ein Doppelstrich.\n- **E:** Zickzacklinie mit 3 Strichen, ohne Abzweig.\n\n**a)** Gib für A bis E jeweils Namen und Summenformel an.\n**b)** Entscheide für die Paare **A–B**, **A–C**, **C–E** und **C–D**: Zeigen sie denselben Stoff, Isomere, Glieder einer homologen Reihe oder nichts davon? Begründe jeweils kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.1,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Namen und Summenformeln**\n\nJede Ecke und jedes Ende ist ein C, die H ergänze ich so, dass jedes C vier Bindungen hat.\n\n- **A:** 5 C in der Kette und eine Methylgruppe am 2. C: **2-Methylpentan**, C₆H₁₄\n- **B:** 4 C in der Kette und eine Methylgruppe an Punkt 3. Ich zähle von rechts, dann ist es Position 2: **2-Methylbutan**, C₅H₁₂\n- **C:** 5 C ohne Abzweig: **Pentan**, C₅H₁₂\n- **D:** 4 C in der Kette, eine Methylgruppe und eine Doppelbindung. Die Doppelbindung bekommt die kleinste Zahl, also zähle ich von rechts. Dann sitzt die Methylgruppe am 3. C: **3-Methylbut-1-en**, C₅H₁₀\n- **E:** 4 C ohne Abzweig: **Butan**, C₄H₁₀\n\n**b) Paare**\n\n- **A–B:** C₆H₁₄ und C₅H₁₂ unterscheiden sich um CH₂. Beide sind Alkane mit einer Methylgruppe am 2. C, also **Nachbarn in einer homologen Reihe**.\n- **A–C:** auch C₆H₁₄ und C₅H₁₂, beide Alkane, also auch **homologe Reihe** (Alkane, CₙH₂ₙ₊₂). Hier war ich kurz unsicher, weil A verzweigt ist und C nicht. Ich habe nach der allgemeinen Formel entschieden.\n- **C–E:** Pentan und Butan, beide unverzweigt, Unterschied CH₂: **Nachbarn in der homologen Reihe**.\n- **C–D:** C₅H₁₂ und C₅H₁₀. Die Summenformeln sind verschieden, also weder derselbe Stoff noch Isomere. Der Unterschied ist H₂ und nicht CH₂, und das eine ist ein Alkan, das andere ein Alken. Also **nichts davon**.",
+   "coach": [
+    "Das hast du sehr gut gemacht, und du hast dabei einen Fehler in meiner Aufgabe entdeckt.\n\n**a) ist komplett richtig.** Bei **A** hast du richtig gezählt: 4 Striche ergeben 5 Punkte in der Kette, dazu kommt der Abzweig. Das sind 6 C, also **2-Methylpentan**, C₆H₁₄. Eigentlich sollte A dasselbe Molekül wie B sein, da habe ich mich verzählt. Deine Lösung stimmt, meine Aufgabe war falsch. Auch das schwierige **D** hast du sauber gelöst: Die Doppelbindung bekommt die kleinste Nummer, also heißt der Stoff **3-Methylbut-1-en**.\n\n**b)**\n- **C–E** und **C–D** sind richtig begründet. Dass bei C–D H₂ fehlt und nicht CH₂, ist genau der entscheidende Punkt.\n- **A–B** passt auch: Beide sind gleich gebaut, mit einer Methylgruppe an C-2. Die Kette ist nur um ein CH₂ länger.\n- Bei **A–C** warst du zu Recht unsicher. Beide gehören zwar zu den Alkanen. Direkte **Nachbarn** in einer homologen Reihe sind aber Stoffe, bei denen nur ein CH₂ in derselben Bauweise dazukommt. Der Nachbar von Pentan ist Hexan. A hat zwar auch die Formel C₆H₁₄, ist aber ein **Isomer von Hexan**, kein direkter Nachbar von Pentan.\n\nWeil mein A danebenging, fehlt noch ein Fall: zu erkennen, dass zwei verschieden aussehende Formeln **denselben Stoff** zeigen. Dazu eine kurze Aufgabe:\n\n- **F:** Zickzacklinie mit 3 Strichen (Punkte 1–4, von links). An Punkt 2 geht ein Strich nach unten ab.\n- **G:** CH₃–CH₂–CH(CH₃)–CH₃\n- **H:** CH₃–CH(CH₃)–CH(CH₃)–CH₃\n\n**a)** Benenne G und H.\n**b)** Entscheide und begründe für die Paare **B–F**, **B–G** und **A–H**: derselbe Stoff, Isomere, Glieder einer homologen Reihe oder nichts davon?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.2,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) Namen**\n\n- **G:** Die längste Kette hat 4 C, die Methylgruppe sitzt von rechts gezählt am 2. C. Das ist **2-Methylbutan**, C₅H₁₂.\n- **H:** Die längste Kette hat 4 C, mit je einer Methylgruppe am 2. und 3. C. Das ist **2,3-Dimethylbutan**, C₆H₁₄.\n\n**b) Paare**\n\n- **B–F:** F hat 4 C in der Kette und eine Methylgruppe an Punkt 2, also ist es auch 2-Methylbutan. Es ist **derselbe Stoff**. Bei B geht der Strich nach oben an Punkt 3, bei F nach unten an Punkt 2. Das ist nur gespiegelt bzw. gedreht gezeichnet. Von der anderen Seite gezählt ist es dieselbe Verknüpfung.\n- **B–G:** G ist ebenfalls 2-Methylbutan, also **derselbe Stoff**. Es ist nur einmal als Skelettformel und einmal als Halbstrukturformel geschrieben.\n- **A–H:** A ist 2-Methylpentan und H ist 2,3-Dimethylbutan. Beide sind C₆H₁₄, aber anders verknüpft (eine Methylgruppe an einer 5er-Kette gegenüber zwei an einer 4er-Kette). Es sind also **Isomere**.\n\nKurz geprüft: Für „derselbe Stoff“ habe ich nicht auf das Aussehen geschaut, sondern ob der Name gleich ist. Bei A–H ist die Summenformel gleich, der Name aber nicht.",
+   "coach": [
+    "Alles richtig, und dein Prüfkriterium am Ende ist genau das entscheidende.\n\n- **B–F** und **B–G:** Du hast erkannt, dass es nur auf die Verknüpfung der Atome ankommt. Ob die Formel gespiegelt, gedreht oder als Skelett- statt Halbstrukturformel geschrieben ist, spielt keine Rolle. Gleicher Name heißt derselbe Stoff.\n- **A–H:** Die Summenformel ist gleich, der Bau ist verschieden. Also sind es Isomere, richtig begründet.\n- **2,3-Dimethylbutan** hast du mit „Di“ und beiden Positionsnummern korrekt benannt.\n\nInsgesamt hast du gezeigt, dass du Namen, Halbstrukturformeln und Skelettformeln in beide Richtungen ineinander umwandeln kannst, auch mit Mehrfachbindungen. Du kannst sicher entscheiden, ob zwei Formeln denselben Stoff, Isomere oder Glieder einer homologen Reihe zeigen. Und du kannst die Wasserstoffzahl von Alkenen und Alkinen über die Bindungen erklären. Damit hast du **dieses Lernziel** nach meiner Einschätzung gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes sind 2 Lernkarten aus dieser Einheit fällig. Danach käme die Prüfung **„Im Kraftstofflabor“**, die genau dieses Thema abfragt.\n\nSollen wir mit den Lernkarten weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "062159a5-fba9-5054-a98f-727640d889d9"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 2 fälligen Lernkarten aus der Einführungsphase (E2) sind bereit. Du übst sie im Lernkarten-Fenster und bewertest dort selbst, wie gut du sie wusstest.\n\nSag mir einfach Bescheid, wenn du fertig bist. Danach geht es mit der Prüfung **„Im Kraftstofflabor“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "f6d7386c-dda4-501d-84da-0c881362e724",
+      "practiceScopeId": "chemistry-e2",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 22,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die 2 Lernkarten geübt und bewertet, wir können weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Im Kraftstofflabor\n\nDas ist eine Prüfung und läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst am Ende alles auf einmal ab. Vorher prüfe oder bestätige ich nichts und gebe keine Tipps. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Du kannst die Prüfung auch ohne Wertung abbrechen. Es gibt höchstens **12 Punkte**.\n\n---\n\nEin Kraftstofflabor untersucht Kohlenwasserstoffe. Ringförmige Moleküle kommen in dieser Aufgabe nicht vor.\n\n**A · Drei Proben und eine neue Reihe.** Von Probe 1 gibt es eine Skelettformel: eine Zickzacklinie aus fünf Strichen. An der zweiten und an der vierten Ecke von links geht je ein weiterer Strich ab. Probe 2 heißt 3-Ethyl-2-methylpentan, Probe 3 heißt Oct-1-en.\n\nWie heißt Probe 1? Zeichne die Skelettformel von Probe 2 oder beschreibe sie so genau, dass man sie danach zeichnen kann. Welche der drei Proben sind Isomere? Begründe mit den Summenformeln.\n\nAus Buta-1,3-dien, CH₂=CH–CH=CH₂, macht man Kautschuk für Reifen. Mit ihm beginnt eine homologe Reihe, in der jedes Molekül zwei Doppelbindungen hat. Schreib die Halbstrukturformeln der nächsten beiden Glieder auf. Leite die allgemeine Summenformel dieser Reihe her und prüfe sie am ersten Glied. Eine unbekannte Probe hat die Summenformel C₅H₈. Was verrät dir das über ihre Mehrfachbindungen, und was bleibt offen? Belege es mit zwei Halbstrukturformeln.\n\nEin Alken hat zwölf Wasserstoffatome. Keines davon sitzt an den beiden Kohlenstoffatomen der Doppelbindung. Gib Halbstrukturformel und Namen an. Zeige, dass nur ein Molekül passt.\n\n**B · Sechs Namen auf einer Liste.** Jonas sucht alle Isomere von Heptan, die genau eine Seitenkette haben. Er schreibt auf: 2-Methylhexan, 3-Methylhexan, 4-Methylhexan, 5-Methylhexan, 2-Ethylpentan, 3-Ethylpentan. „Bei jedem Namen komme ich auf C₇H₁₆“, sagt er. „Also sind das sechs verschiedene Stoffe.“ Was stimmt daran, was nicht? Prüfe jeden Namen und erkläre, was Jonas übersehen hat. Wie viele verschiedene Stoffe sind es, und wie heißen sie richtig?\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "062159a5-fba9-5054-a98f-727640d889d9"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "062159a5-fba9-5054-a98f-727640d889d9",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "062159a5-fba9-5054-a98f-727640d889d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3d3231f9-039d-5ce5-9e8e-af219c7fee08"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "062159a5-fba9-5054-a98f-727640d889d9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n**Probe 1:** Fünf Striche ergeben 6 Punkte, also 6 C in der Kette. Die zweite und vierte Ecke (Enden nicht mitgezählt) sind Punkt 3 und 5. Von rechts gezählt sind das C-2 und C-4: **2,4-Dimethylhexan**, C₈H₁₈.\n\n**Probe 2 (3-Ethyl-2-methylpentan):** Zickzacklinie mit 4 Strichen (Punkte 1–5). An Punkt 2 geht ein Strich ab (Methyl). An Punkt 3 geht ein Zweig aus zwei Strichen mit Knick ab (Ethyl). Summenformel: C₈H₁₈.\n\n**Probe 3 (Oct-1-en):** C₈H₁₆.\n\n**Isomere** sind Probe 1 und 2: beide C₈H₁₈, aber verschieden verknüpft (6er-Kette gegenüber 5er-Kette). Probe 3 ist zu keiner der beiden isomer, weil ihr 2 H fehlen.\n\n**Diene, nächste zwei Glieder:**\n- CH₂=CH–CH=CH–CH₃ (Penta-1,3-dien)\n- CH₂=CH–CH=CH–CH₂–CH₃ (Hexa-1,3-dien)\n\n**Allgemeine Formel:** Ein Alkan ist CₙH₂ₙ₊₂. Jede Doppelbindung braucht an beiden beteiligten C je einen Platz, also fallen 2 H weg. Bei zwei Doppelbindungen sind es 4 H weniger: **CₙH₂ₙ₋₂**.\nProbe mit n = 4: C₄H₆, passt zu Butadien.\n\n**C₅H₈:** Das Alkan wäre C₅H₁₂, es fehlen also 4 H. Ohne Ringe heißt das entweder zwei Doppelbindungen oder eine Dreifachbindung. Welches von beiden vorliegt (und wo), verrät die Summenformel nicht.\n- CH₂=CH–CH=CH–CH₃ (Penta-1,3-dien)\n- CH≡C–CH₂–CH₂–CH₃ (Pent-1-in)\n\n**Alken mit 12 H:** Ein Alken ist CₙH₂ₙ, also n = 6. Wenn an den beiden C der Doppelbindung kein H sitzt, braucht jedes davon noch zwei C-Nachbarn, zusammen vier Gruppen. Von 6 C bleiben nach Abzug der 2 genau 4 C übrig, also ist jede Gruppe eine CH₃-Gruppe. Eine längere Gruppe geht nicht, sonst bliebe für eine andere kein C.\n(CH₃)₂C=C(CH₃)₂: **2,3-Dimethylbut-2-en**, C₆H₁₂.\n\n**B**\n\nRichtig ist, dass alle sechs Namen zu C₇H₁₆ führen. Falsch ist der Schluss daraus: Gleiche Summenformel heißt nicht, dass es verschiedene Stoffe sind. Jonas hat nicht geprüft, von welcher Seite man zählt und welche Kette die längste ist.\n\n| Name auf der Liste | Prüfung | richtiger Name |\n|---|---|---|\n| 2-Methylhexan | stimmt | 2-Methylhexan |\n| 3-Methylhexan | stimmt | 3-Methylhexan |\n| 4-Methylhexan | von der anderen Seite gezählt ist es C-3 | 3-Methylhexan |\n| 5-Methylhexan | von der anderen Seite gezählt ist es C-2 | 2-Methylhexan |\n| 2-Ethylpentan | die längste Kette läuft durch den Ethylrest und hat 6 C | 3-Methylhexan |\n| 3-Ethylpentan | längste Kette 5 C, stimmt | 3-Ethylpentan |\n\nEs sind also **drei** verschiedene Stoffe: **2-Methylhexan, 3-Methylhexan und 3-Ethylpentan**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden!** 🎉 Die Prüfung **„Im Kraftstofflabor“** ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\n**Bewertung im Einzelnen**\n\n- **A1: Proben benennen, Skelettformel, Isomere (3/3).** **2,4-Dimethylhexan** ist richtig, auch weil du bedacht hast, dass „Ecken“ die Enden nicht mitzählen, und von rechts nummeriert hast. Deine Beschreibung der Skelettformel von Probe 2 ist eindeutig zeichenbar. Die Isomerie hast du sauber mit C₈H₁₈ begründet und Probe 3 mit C₈H₁₆ ausgeschlossen.\n- **A2: Dien-Reihe und C₅H₈ (3/3).** Die beiden nächsten Glieder stimmen. Die Formel CₙH₂ₙ₋₂ hast du über die Bindungen hergeleitet und am Butadien geprüft. Bei C₅H₈ hast du klar getrennt, was die Formel verrät (4 H fehlen) und was offen bleibt (zwei Doppelbindungen oder eine Dreifachbindung), jeweils mit Beispielformel.\n- **A3: Alken mit 12 H (3/3).** Du hast n = 6 bestimmt und begründet, warum genau vier Methylgruppen passen und keine längere Gruppe möglich ist. Der Name **2,3-Dimethylbut-2-en** ist richtig.\n- **B: Jonas' Liste (3/3).** Du hast benannt, was stimmt (alle C₇H₁₆) und warum das nicht reicht. Die Tabelle zeigt beide Fehlerarten: zweimal vom falschen Ende gezählt, einmal nicht die längste Kette gewählt. Ergebnis: **drei** Stoffe, alle richtig benannt.\n\n**Zur Musterlösung:** Sie deckt sich inhaltlich mit deiner Lösung. Ein Zusatz daraus: In der Dien-Reihe dürfen die Doppelbindungen auch an anderen Stellen liegen, zum Beispiel CH₂=CH–CH₂–CH=CH₂ (Penta-1,4-dien). Deine Wahl mit Penta-1,3-dien und Hexa-1,3-dien war genauso richtig.\n\nAls Nächstes käme das Thema **„Eigenschaften über Wechselwirkungen erklären“**. Dabei geht es darum, wie Van-der-Waals-Kräfte und Wasserstoffbrücken Siedetemperaturen und Löslichkeit beeinflussen. Das passt gut zu den Gaskartuschen vom Anfang.\n\nSollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "062159a5-fba9-5054-a98f-727640d889d9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "062159a5-fba9-5054-a98f-727640d889d9",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "062159a5-fba9-5054-a98f-727640d889d9",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3d3231f9-039d-5ce5-9e8e-af219c7fee08"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.4,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften über Wechselwirkungen erklären\n\nDieses Thema knüpft an die Gaskartuschen vom Anfang an. Ein Rätsel zum Einstieg:\n\nAus einem Feuerzeug strömt **Butan** als Gas. Im Tank schwappt **Benzin**, zum Beispiel Hexan, C₆H₁₄. Auf dem Tisch steht eine **Kerze aus Wachs** mit Ketten wie C₂₅H₅₂. Alle drei bestehen fast nur aus Kohlenstoff und Wasserstoff. Trotzdem ist bei 20 °C eines ein Gas, eines flüssig und eines fest.\n\nButan siedet bei −0,5 °C und Hexan bei 69 °C. Wachs schmilzt erst bei etwa 50 °C.\n\n**Was ist deine erste Idee:** Woran könnte das liegen? Und was passiert eigentlich mit den Molekülen, wenn ein Stoff siedet?\n\nRate ruhig, das ist noch keine Prüfung. Wenn dir das Thema ganz neu ist, erkläre ich es dir auch direkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02dc29ae-4046-556a-b048-d64a0feb8f16"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d3231f9-039d-5ce5-9e8e-af219c7fee08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 1.6
+   }
+  }
+ ]
+}

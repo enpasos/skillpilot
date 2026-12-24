@@ -1,0 +1,887 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "90cf221f-f72e-50f5-9577-eaee26d8443f",
+ "label": "measuring-heat-of-reaction-and-finding-it-by-a-detour",
+ "title": "Reaktionswärme messen und auf Umwegen berechnen",
+ "taskId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+ "contentSha256": "sha256:14af67c569e95a15c93ac50a331f292d05fa6a00b2b6aed1e462a37c9c531f6d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendBuild": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36242b58af9267999a0d860c3e4b7d7c7a29894bc8e2169d5b275b12f1616b5e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3459c4dfd52e5732d5382d20725c012d3fa0a69bba60008d5c26ead2de8874a3",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 12,
+  "sequence": [
+   "heat-work-and-internal-energy",
+   "measuring-heat-of-reaction-and-finding-it-by-a-detour",
+   "reaction-enthalpies-from-tables-and-bonds",
+   "how-fast-does-a-reaction-go",
+   "collisions-that-lead-to-a-reaction",
+   "the-catalytic-converter-in-a-car"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 69,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q2-gk/autopilot/walk-autopilot-transcript-69.json",
+   "finalSha256": "sha256:ff04299dc8453f588b646f42d9205e86229c10598c917ed6d0bac0cf14e756a7",
+   "sha256": "sha256:95e7934d62dda84f739d5432b0c11d212e5e6f3b6d8a514b8d9e1954a8aa3c44",
+   "bytes": 252352,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+   "chosenBy": "backend",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+     "completed": true,
+     "turn": 17,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 13,
+   "conversation": 3,
+   "stoppedAtGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 14,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8c214970dfeb51ad748c5bf013d755727f480017749a16ef61f2f5239a61aeaa",
+    "rubricRevision": "sha256:84223059b85f78e592c5334feb15cad8e68590a1a3b9b2d9053586bcca222f8d",
+    "fingerprint": "sha256:a1732edaa1a9bd5bc8578298b2402b878156484dec7031c3c63165bb0cd5bf2c",
+    "passedAt": "2026-12-24T15:24:55.565285Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 19,
+   "taskCoverage": 0.973,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8c214970dfeb51ad748c5bf013d755727f480017749a16ef61f2f5239a61aeaa",
+    "rubricRevision": "sha256:84223059b85f78e592c5334feb15cad8e68590a1a3b9b2d9053586bcca222f8d",
+    "fingerprint": "sha256:a1732edaa1a9bd5bc8578298b2402b878156484dec7031c3c63165bb0cd5bf2c",
+    "passedAt": "2026-12-24T15:24:55.565285Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+   "toTitle": "Standard-Reaktionsenthalpien aus Bildungsenthalpien berechnen",
+   "to": {
+    "block": "reaction-enthalpies-from-tables-and-bonds",
+    "unitId": "60858b43-1644-5fdc-9272-05522618f1c7"
+   },
+   "turn": 20,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 19,
+   "goalId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 9
+  },
+  {
+   "turn": 20,
+   "goalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:21:46.083Z",
+   "endedAt": "2026-12-24T15:22:16.940Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:22:17.776Z",
+   "endedAt": "2026-12-24T15:25:07.213Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4a08f31f-204c-5339-9d9f-5d2af28d5d5c": "Enthalpien berechnen",
+  "4334bf1c-227c-5380-b7ca-0906f17e7ff2": "Ein Thermometer im Gärtank",
+  "4663fd80-1618-5211-8020-18f4b80979fc": "Standard-Reaktionsenthalpien aus Bildungsenthalpien berechnen",
+  "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3": "Hirschhornsalz im Zylinder",
+  "3e433dae-99f9-5a95-ad63-d5fa0b5f6836": "Reaktionsenthalpien aus Bindungsverhältnissen begründen",
+  "9ca180a2-07f7-559e-bf3a-d638ebbea75d": "Energieerhaltung und Hess-Satz abrufen"
+ },
+ "cost": {
+  "coachUsd": 1.6951,
+  "learnerUsd": 0.2127,
+  "totalUsd": 1.9078
+ },
+ "startedAt": "2026-12-24T15:21:46.083Z",
+ "finishedAt": "2026-12-24T15:25:07.213Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe: Hirschhornsalz im Zylinder**\n\n## A · Vier Anordnungen\n\n**Systemarten**\n1. **Offenes System:** CO₂ entweicht (Stoffaustausch). Durch das Glas und die Oberfläche kann Wärme hinein, und das Gas verrichtet beim Wegschieben der Luft Arbeit.\n2. **Geschlossenes System:** Es ist verschraubt, also kommt kein Stoff hinaus. Wärme geht durch die Wand (vom Bad ins Gemisch). Arbeit gibt es nicht, weil das Volumen starr ist.\n3. **Geschlossenes System:** Kein Stoffaustausch, aber Wärme geht durch die Wand, und über den Kolben wird Arbeit verrichtet.\n4. **Isoliertes System:** Die Hülle ist dicht (kein Stoff), wärmedicht (keine Wärme) und starr (keine Arbeit).\n\n**Anordnung 4:** Die Energie, die das Bad verliert, steckt jetzt im Gemisch, genauer in der inneren Energie der Produkte. Die Reaktion ist endotherm. Die innere Energie der ganzen Hülle bleibt gleich: Q = 0 und W = 0, also ΔU = 0.\n\n**Anordnung 3:** Das Gemisch wird kälter, deshalb fließt Wärme vom Bad ins Gemisch: Q = +9,30 kJ.\nIn der Gesamtbilanz stammt die Energie für den Kolben aus der inneren Energie des Wasserbads. Von den 9,30 kJ, die es als Wärme abgibt, geht ein Teil in die Arbeit am Kolben, der Rest erhöht die innere Energie des Gemischs.\n\n- Gasmenge: 0,25 mol CO₂\n- W = −0,25 · 2,44 kJ = −0,61 kJ\n- ΔU = Q + W = 9,30 kJ − 0,61 kJ = +8,69 kJ\n\n**Anordnung 2:** Anfangs- und Endzustand der Stoffe sind praktisch dieselben wie in Anordnung 3, also ist ΔU gleich. Weil W = 0 ist, gilt Q = ΔU = **+8,69 kJ**. Diese Wärme nimmt das Gemisch aus dem Bad auf.\n\n**Reaktionsgrößen** (0,25 mol Umsatz, also mal 4):\n- Δ_rU = 4 · 8,69 = **+34,8 kJ/mol**\n- Δ_rH = 4 · 9,30 = **+37,2 kJ/mol**\n\nProbe: 37,2 − 34,8 = 2,4 kJ/mol, das passt zu 1 mol Gas.\n\n**Notrutsche:** Gesucht ist die Reaktion **Y**. Nimmt die Gasmenge zu, muss das System unter dem Kolben Arbeit gegen die Luft verrichten. Dann wird dort weniger Wärme frei als im starren Gefäß (43,4 statt 50,7 kJ).\n\n- X: Unter dem Kolben wird 7,3 kJ mehr frei, die Luft verrichtet also Arbeit am System. 7,3 / 2,44 ≈ 3, also **Δn = −3 mol**.\n- Y: Unter dem Kolben wird 7,3 kJ weniger frei. 7,3 / 2,44 ≈ 3, also **Δn = +3 mol**.\n- Z: Kein Unterschied, also **Δn = 0 mol**.\n\n## B · Dicht und gedämmt\n\n**Richtig** ist, dass kein Stoff hinauskommt und keine Wärme durchgeht (Q = 0).\n\n**Falsch** ist, dass das System isoliert ist. Der Kolben bewegt sich, also wird Arbeit über die Grenze übertragen. Die Luft ist ein geschlossenes (wärmegedämmtes) System.\n\n**Innere Energie:** ΔU = Q + W = W < 0. Die Luft verrichtet Arbeit, indem sie den Kolben gegen den Außendruck hebt. Weil keine Wärme nachfließen kann, stammt diese Energie aus ihrer inneren Energie. Diese nimmt ab, und die Luft kühlt sich ab.\n\n**Umbau:** Mira müsste den Kolben fest arretieren bzw. ein starres Gefäß verwenden, zusätzlich zur Dämmung und Dichtung. Dann ist W = 0 und Q = 0, das System ist isoliert und ΔU = 0. Die Luft bleibt dann allerdings verdichtet und hebt nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden! 🎉\n\nNach meiner Bewertung hast du die Prüfung **„Hirschhornsalz im Zylinder“** bestanden, und sie ist als gemeistert gespeichert.\n\n**A1 · Systemarten (3/3)**\nAlle vier Einordnungen stimmen: offen, geschlossen, geschlossen, isoliert. Du hast jede davon damit begründet, was über die Grenze kommt. Wichtig war, dass du den Zylinder trotz des beweglichen Kolbens richtig als *geschlossen* eingeordnet hast. Für Anordnung 4 hast du außerdem richtig erklärt, dass das Gemisch gewinnt, was das Bad verliert, und dass $\\Delta U$ in der ganzen Hülle null bleibt.\n\n**A2 · Bilanz und Reaktionsgrößen (3/3)**\n$Q = +9{,}30$ kJ, $W = -0{,}61$ kJ und $\\Delta U = +8{,}69$ kJ sind richtig. Daraus hast du sauber hergeleitet, dass im starren Gefäß 8,69 kJ Wärme übergehen. $\\Delta_\\mathrm{r}U \\approx +34{,}8$ kJ/mol und $\\Delta_\\mathrm{r}H = +37{,}2$ kJ/mol stimmen ebenfalls; in der Musterlösung steht 34,76, deine Rundung ist gleichwertig. Gut fand ich auch deine Probe mit der Differenz von etwa 2,4 kJ/mol. Das Wasserbad hast du richtig als eigentliche Energiequelle für den Kolben benannt.\n\n**A3 · Notrutsche (3/3)**\nDu hast Y gewählt und richtig begründet: Unter dem Kolben wird weniger Wärme frei, weil das System Arbeit verrichtet. Die Gasmengen stimmen: Y +3 mol, X −3 mol, Z 0 mol.\n\n**B · Miras Behauptung (3/3)**\nDu hast klar getrennt, was an Miras Aussage stimmt und was nicht. Die Luft verrichtet Arbeit ohne Wärmenachschub, also gilt $\\Delta U = W < 0$. Mit dem festgeklemmten Kolben hast du auch den richtigen Umbau genannt. Dein Zusatz, dass die Luft dann eben auch nichts mehr hebt, passt genau.\n\nEine kleine Ergänzung aus der Musterlösung: Bei Anordnung 3 kann das abgekühlte Gemisch den Kolben kurzfristig auch selbst antreiben. Über den ganzen Vorgang gesehen liefert aber das Bad die Energie, und genau so hast du es beschrieben.\n\n---\n\nAls Nächstes käme das Lernziel **„Enthalpien berechnen“**. Darin geht es um Kalorimetrie und den Satz von Hess.\n\nMöchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.7,
+    "learner": 14.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Enthalpien berechnen\n\nWir machen bei diesem Thema weiter. Es geht um zwei Dinge:\n\n1. **Kalorimetrie:** Aus der Temperaturänderung von Wasser berechnest du die Wärme mit Q = m · c · ΔT. Daraus folgt Δ_rH = −Q/n. Das Minuszeichen ist wichtig: Wenn das Wasser wärmer wird, hat die Reaktion Wärme abgegeben, Δ_rH ist also negativ. Nimmt auch das Gefäß Wärme auf oder strömt Wärme aus der Umgebung ein, wird der berechnete Betrag zu klein.\n2. **Satz von Hess:** Manche Reaktionen kann man kaum direkt messen, zum Beispiel C + ½ O₂ → CO. Dann rechnest du über einen Umweg mit bekannten Werten. Kehrst du eine Gleichung um, wechselt das Vorzeichen. Verdoppelst du sie, verdoppelt sich der Wert. Für CO ergibt sich −393,5 + 283 = −110,5 kJ/mol.\n\nDie passende Übung dazu heißt **„Natron auf zwei Wegen“**. Du löst Natron (NaHCO₃) einmal in Wasser und einmal in Essig. Die Pappbecher dienen dabei als Kalorimeter. Anschließend verbindest du beide Messungen mit dem Satz von Hess.\n\nDamit ich nicht wiederhole, was du schon kannst: **Was hast du bei diesem Lernziel schon gelöst oder gemessen?** Vielleicht hast du schon Messwerte aus dem Natron-Versuch oder eine erste Rechnung. Wenn du lieber von vorn anfangen willst, erkläre ich dir zuerst ein Beispiel ausführlicher."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e433dae-99f9-5a95-ad63-d5fa0b5f6836"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Von vorn brauche ich nicht anzufangen, aber gemessen oder gerechnet habe ich zu diesem Lernziel noch nichts. Den Natron-Versuch kann ich zu Hause machen. Sag mir bitte kurz, welche Mengen ich nehmen und was ich messen soll.",
+   "coach": [
+    "Gut, dann geht es mit dem Versuch los. Hier die Kurzfassung:\n\n**Material**\n- reines Natron (kein Backpulver)\n- hellen Haushaltsessig mit 5 % Säure (keine Essigessenz)\n- Küchenwaage und ein Digitalthermometer, das Zehntelgrade anzeigt\n- hohe Pappbecher mit mindestens 500 mL Inhalt; stell immer **zwei Becher ineinander**\n- Schutzbrille tragen. Wasser, Essig und Natron vorher auf Zimmertemperatur bringen.\n\n**Mengen**\n- 20 g Natron abwiegen und in **vier gleiche Häufchen** teilen (je 5 g)\n- pro Durchgang **100 g Wasser** bzw. **100 g Essig**\n\n**Ablauf (4 Durchgänge)**\n1. **Wasser:** Temperatur von 100 g Wasser messen, ein Häufchen Natron hineingeben, umrühren und die **tiefste Temperatur** aufschreiben.\n2. **Essig:** Dasselbe mit 100 g Essig. Stell den Becher dafür in die Spüle und öffne ein Fenster. Gib das Natron **in kleinen Portionen** dazu, denn es schäumt stark. Leg **keinen Deckel** auf.\n3. Beide Versuche mit frischen Portionen **wiederholen**.\n4. Gieß die Flüssigkeiten nach dem Sprudeln mit viel Wasser in den Ausguss.\n\n**Notiere für jeden Durchgang** in deinem Rohprotokoll:\n- die Masse von Natron und Flüssigkeit\n- die Anfangstemperatur und die tiefste Temperatur\n- was du beobachtest\n\nSchick mir danach dein Protokoll, also alle vier Durchgänge. Dann geht es mit der Auswertung weiter. Du bildest für jede Flüssigkeit den Mittelwert der Temperaturänderung und berechnest daraus Q und Δ_rH je Mol Natron. Anschließend verbinden wir beide Messungen mit dem Satz von Hess.\n\nViel Erfolg beim Messen! 🧪"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Enthalpien berechnen\n\nDarum geht es: Manche Reaktionswärmen kann man kaum direkt messen. Ein Beispiel ist die Bildung von Kohlenstoffmonooxid (CO) beim Grillen mit zu wenig Luft, weil ein Teil davon sofort weiter zu CO₂ verbrennt. Du lernst dafür zwei Werkzeuge kennen:\n\n1. **Kalorimetrie:** Aus der Temperaturänderung des Wassers berechnest du die Wärme mit Q = m · c · ΔT. Daraus folgt Δᵣ H = −Q/n. Das Minuszeichen kommt daher, dass Q die Wärme ist, die das Wasser aufnimmt. Die Reaktion hat genau diese Wärme abgegeben.\n2. **Satz von Hess:** Du kombinierst bekannte Reaktionen wie Bausteine zur gesuchten Reaktion. Drehst du eine Reaktion um, wechselt das Vorzeichen. Verdoppelst du sie, verdoppelt sich auch der Wert.\n\nBevor wir loslegen, eine kurze Frage: Hast du schon an diesem Ziel gearbeitet, zum Beispiel an der Aufgabe „Natron auf zwei Wegen“? Wenn nicht, wie möchtest du einsteigen?\n\n- **a)** Ich erkläre dir die beiden Werkzeuge zuerst an einem konkreten Beispiel.\n- **b)** Du sagst mir erst, was du schon darüber weißt, und ich baue darauf auf.\n- **c)** Du startest direkt mit der Übungsaufgabe. Dafür misst du selbst mit Natron, Wasser und Essig, oder du rechnest mit Beispieldaten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e433dae-99f9-5a95-ad63-d5fa0b5f6836"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter. Am liebsten a): Erklär mir bitte die beiden Werkzeuge zuerst an einem konkreten Beispiel, an dem Ziel habe ich noch nicht gearbeitet.",
+   "coach": [
+    "## Werkzeug 1: Kalorimetrie, also Wärme über die Temperatur messen\n\n**Versuch:** 1,2 g Kohlenstoff (Graphit) verbrennen vollständig zu CO₂. Um das Reaktionsgefäß herum sind 2000 g Wasser. Das Wasser wird 4,7 K wärmer.\n\n**Schritt 1: Welche Wärme hat das Wasser aufgenommen?**\nQ = m · c · ΔT = 2000 g · 4,18 J/(g·K) · 4,7 K ≈ 39 300 J = **39,3 kJ**\n\n**Schritt 2: Wie viel Stoff wurde umgesetzt?**\nn = m / M = 1,2 g / 12 g/mol = **0,10 mol**\n\n**Schritt 3: Vorzeichen bestimmen und auf ein Mol beziehen**\nDas Wasser hat Wärme *aufgenommen*. Also hat die Reaktion diese Wärme *abgegeben*:\nΔᵣ H = −Q / n = −39,3 kJ / 0,10 mol = **−393 kJ/mol** (exotherm)\n\nBei einer Fehlerquelle muss man aufpassen: Auch das Gefäß und die Umgebung nehmen etwas Wärme auf. Diese Wärme fehlt in der Rechnung. Deshalb fällt der gemessene **Betrag zu klein** aus. Das gilt auch bei endothermen Vorgängen, bei denen Wärme von außen nachfließt.\n\n## Werkzeug 2: Satz von Hess, also der Umweg\n\n**Gesucht:** C + ½ O₂ → CO. Diese Reaktion lässt sich nicht sauber messen.\n\n**Bekannt sind zwei Reaktionen:**\n- (1) C + O₂ → CO₂  Δᵣ H = −393,5 kJ/mol\n- (2) CO + ½ O₂ → CO₂  Δᵣ H = −283 kJ/mol\n\n**Vorgehen:** Du willst CO auf der Produktseite haben. Also drehst du (2) um, und dabei wechselt das Vorzeichen:\n- (2′) CO₂ → CO + ½ O₂  Δᵣ H = **+283 kJ/mol**\n\nJetzt addierst du (1) und (2′). CO₂ steht auf beiden Seiten und fällt weg, vom O₂ bleibt ½ O₂ übrig:\n\nC + ½ O₂ → CO  Δᵣ H = −393,5 + 283 = **−110,5 kJ/mol**\n\n**Warum funktioniert das?** Die Enthalpieänderung hängt nur vom Anfangs- und Endzustand ab, nicht vom Weg. Wenn du eine Gleichung mit einem Faktor multiplizierst, multiplizierst du den Wert mit demselben Faktor. Für 2 C + O₂ → 2 CO gilt also −221 kJ/mol.\n\n---\n\n## Jetzt du: zwei kurze Aufgaben\n\n**A) Kalorimetrie:** Du löst 0,050 mol eines Salzes in 100 g Wasser. Die Temperatur *sinkt* um 1,5 K. Berechne Δᵣ H je Mol Salz und achte auf das Vorzeichen.\n\n**B) Hess:** Gegeben sind\n- S + O₂ → SO₂  Δᵣ H = −297 kJ/mol\n- 2 SO₂ + O₂ → 2 SO₃  Δᵣ H = −198 kJ/mol\n\nBestimme Δᵣ H für **S + 1½ O₂ → SO₃**.\n\nSchreib mir deine Rechenwege. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Kalorimetrie**\n\n1. Q = m · c · ΔT = 100 g · 4,18 J/(g·K) · (−1,5 K) = −627 J = −0,627 kJ. Das Wasser hat also Wärme abgegeben.\n2. Δᵣ H = −Q/n = +0,627 kJ / 0,050 mol = **+12,5 kJ/mol**\n\nCheck: Die Temperatur sinkt, also ist der Vorgang endotherm und das Vorzeichen muss positiv sein. Das passt. Weil Wärme von außen nachfließt, ist der wahre Betrag wahrscheinlich etwas größer. Ich habe außerdem angenommen, dass die Lösung dasselbe c wie Wasser hat und dass nur die 100 g Wasser zählen.\n\n**B) Hess**\n\n- (1) S + O₂ → SO₂  Δᵣ H = −297 kJ/mol\n- (2) 2 SO₂ + O₂ → 2 SO₃  Δᵣ H = −198 kJ/mol\n\nIch brauche nur 1 SO₃, also halbiere ich (2):\n(2′) SO₂ + ½ O₂ → SO₃  Δᵣ H = −99 kJ/mol\n\n(1) + (2′): SO₂ fällt weg, und beim O₂ ergibt 1 + ½ = 1½.\n\nS + 1½ O₂ → SO₃  Δᵣ H = −297 + (−99) = **−396 kJ/mol**",
+   "coach": [
+    "Sehr gut gemacht! **A)** Die Rechnung ist sauber und das Vorzeichen richtig begründet. Dass du ohne Hinweis an die nachfließende Wärme und an deine Modellannahmen (gleiches c, nur 100 g) gedacht hast, ist genau die Denkweise, die hier zählt. **B)** Das Halbieren samt Wert und das Kürzen von SO₂ sind korrekt, also −396 kJ/mol. ✔️\n\nDiese beiden Aufgaben sind damit erledigt. Zum ganzen Lernziel fehlt noch ein Baustein: einen **selbst gemessenen** Wert mit einem **Tabellenwert** über den Satz von Hess verknüpfen. Dabei kommt auch das **Umdrehen** einer Gleichung vor. Genau das übst du hier:\n\n---\n\n**C) Kupfersulfat und Wasser**\n\nWasserfreies Kupfersulfat (CuSO₄, weiß) nimmt Wasser auf und wird zu blauem Kupfersulfat-Pentahydrat:\n\nCuSO₄(s) + 5 H₂O(l) → CuSO₄·5H₂O(s)  Δᵣ H = ?\n\nDiese Reaktion lässt sich kaum direkt messen, weil sie unvollständig und ungleichmäßig abläuft.\n\n**Messung:** Du löst 0,020 mol wasserfreies CuSO₄ in 100 g Wasser. Die Temperatur **steigt** um 3,2 K. Rechne mit c = 4,18 J/(g·K) und nur mit den 100 g.\n\n**Tabellenwert:** Für das Lösen des Pentahydrats gilt\nCuSO₄·5H₂O(s) → CuSO₄(aq) + 5 H₂O(l)  Δᵣ H = +11,7 kJ/mol\n\n1. Berechne aus deiner Messung Δᵣ H für das Lösen von wasserfreiem CuSO₄ je Mol.\n2. Bestimme mit dem Satz von Hess Δᵣ H für die Bildung des Pentahydrats (Gleichung oben). Schreib die Teilgleichungen so auf, dass man sieht, welche du umdrehst und was sich kürzt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**C) Kupfersulfat und Wasser**\n\n**1. Lösen von wasserfreiem CuSO₄**\n\nQ = m · c · ΔT = 100 g · 4,18 J/(g·K) · 3,2 K = 1337,6 J ≈ 1,34 kJ\n\nΔᵣ H = −Q/n = −1,34 kJ / 0,020 mol ≈ **−66,9 kJ/mol**\n\nDie Temperatur steigt, also ist der Vorgang exotherm, und das Minus passt.\n\n**2. Satz von Hess**\n\n(1) Meine Messung, so wie sie ist:\nCuSO₄(s) → CuSO₄(aq)  Δᵣ H = −66,9 kJ/mol\n\n(2′) Den Tabellenwert drehe ich um, deshalb wechselt das Vorzeichen:\nCuSO₄(aq) + 5 H₂O(l) → CuSO₄·5H₂O(s)  Δᵣ H = **−11,7 kJ/mol**\n\n(1) + (2′): CuSO₄(aq) steht auf beiden Seiten und kürzt sich.\n\nCuSO₄(s) + 5 H₂O(l) → CuSO₄·5H₂O(s)  Δᵣ H = −66,9 + (−11,7) = **−78,6 kJ/mol**\n\n**Check:** Die Zielgleichung stimmt, und die Bildung des blauen Salzes ist exotherm. Weil bei meiner Messung etwas Wärme an Gefäß und Umgebung verloren geht, ist der wahre Betrag wahrscheinlich etwas größer als 78,6 kJ/mol.",
+   "coach": [
+    "Perfekt gelöst! Deine Messung hast du richtig ausgewertet (−66,9 kJ/mol, exotherm). Beim Tabellenwert hast du die Gleichung umgedreht und dabei das Vorzeichen gewechselt. Mit CuSO₄(aq) hast du die richtige Größe gekürzt und kommst auf **−78,6 kJ/mol**. Auch die Fehlerquelle hast du richtig eingeschätzt: Weil Wärme verloren geht, ist der wahre Betrag eher größer.\n\nInsgesamt hast du alle Teile gezeigt:\n- Kalorimeterversuche auswerten, und zwar sowohl exotherm als auch endotherm\n- den Wärmeaustausch mit der Umgebung berücksichtigen\n- Gleichungen beim Satz von Hess skalieren und umdrehen\n- einen gemessenen Wert mit einem Tabellenwert verknüpfen\n\n🎉 Meiner Einschätzung nach beherrschst du das Lernziel **„Enthalpien berechnen“**. Das ist jetzt auch gespeichert.\n\n**Als Nächstes:** In dieser Einheit ist 1 Lernkarte fällig. Die würde ich als Erstes mit dir wiederholen. Danach kannst du dir das nächste Thema aussuchen, zum Beispiel die Prüfung „Ein Thermometer im Gärtank“, die genau zu dem passt, was du gerade gelernt hast.\n\nWollen wir weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4334bf1c-227c-5380-b7ca-0906f17e7ff2"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nGib mir Bescheid, wenn du fertig bist. Dann suchst du dir das nächste Thema aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9ca180a2-07f7-559e-bf3a-d638ebbea75d",
+      "practiceScopeId": "chemistry-q2",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bin fertig.",
+   "coach": [
+    "Dein aktives Lernziel: Ein Thermometer im Gärtank\n\nDas ist eine **Prüfung**. Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst sie dann einmal komplett ab. Bis dahin kann ich nichts prüfen, bestätigen oder Tipps geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung beenden. **Maximal 12 Punkte.**\n\n---\n\nIn diesem Rechenbeispiel braucht eine Fabrik für einen Kunststoff aus Pflanzen Milchsäure, C₃H₆O₃. Bakterien machen sie in großen Tanks aus Traubenzucker. Diese Umwandlung ohne Sauerstoff heißt Milchsäuregärung.\n\nC₆H₁₂O₆ → 2 C₃H₆O₃\n\nSie dauert Tage, und der Inhalt des Tanks wird dabei langsam wärmer. Die Gärungen laufen bei konstantem Druck ab. Rechne mit Beispieldaten. Vernachlässige Nebenreaktionen, Rührarbeit und den Einfluss kleiner Temperaturunterschiede. Lass auch die Wärme beim Lösen und Mischen weg. So kannst du für die gelösten Stoffe mit den Werten für festen Traubenzucker, feste Milchsäure und flüssiges Ethanol rechnen. Für Wasser und für den Tankinhalt gilt näherungsweise c = 4,18 J/(g·K). Atommassen: H 1 u, C 12 u, O 16 u.\n\n**A · Vom Thermometer zur Reaktion.** Im Labor verbrennen 2,25 g feste Milchsäure in reinem Sauerstoff vollständig zu Kohlenstoffdioxid und flüssigem Wasser. Das geschieht in einem dichten, starren Gefäß, das in Wasser steht. Gefäß und Wasser nehmen zusammen so viel Wärme auf wie 2400 g Wasser. Die elektrische Zündung liefert zusätzlich zur Verbrennung 7,2 J. Die gesamte frei werdende Wärme erreicht Gefäß und Wasser. Die Temperatur steigt von 20,15 °C auf 23,50 °C. Stell die Reaktionsgleichung auf und bestimme unter Berücksichtigung der Zündung Δᵣ H je Mol Milchsäure. Das Gefäß ist starr. Warum darfst du aus der gemessenen Wärme hier trotzdem die Reaktionsenthalpie berechnen?\n\nVerbrennt 1 mol Traubenzucker zu denselben Produkten, werden 2803 kJ Wärme frei. Berechne damit und mit deinem Ergebnis Δᵣ H für die Gärung zu Milchsäure. Zeig, wie du die Verbrennungsenthalpien verknüpfst. Warum lässt sich dieser Wert schlecht direkt messen, etwa in einem Becher mit Zuckerlösung und Bakterien?\n\nNun rückwärts: In einen zweiten Tank ist vielleicht Hefe geraten. Sie macht aus Traubenzucker keine Milchsäure, sondern Ethanol und Kohlenstoffdioxid:\n\nC₆H₁₂O₆ → 2 C₂H₆O + 2 CO₂\n\nFür diese Gärung gilt im Modell Δᵣ H = −69 kJ/mol. Der Tank enthält 10 000 kg Flüssigkeit und ist gut gedämmt. An einem Tag sind darin 90 kg Traubenzucker verschwunden, und die Flüssigkeit ist 0,80 K wärmer geworden. In diesem Tank lief nur eine der beiden Gärungen ab. Die Differenz zwischen der frei gewordenen Wärme und der Wärmeaufnahme der Flüssigkeit beträgt höchstens 1800 kJ. Welche Gärung passt? Prüfe beide Möglichkeiten rechnerisch mit dieser Grenze. Wo könnte die fehlende Wärme geblieben sein?\n\n**B · Zweimal Wärme?** Emre möchte mit Resten von Traubenzucker heizen. Er sagt: „Verbrenne ich den Zucker direkt, wird einmal Wärme frei. Lasse ich ihn erst von Hefe zu Ethanol vergären und verbrenne dann das Ethanol, wird zweimal Wärme frei. Der Umweg bringt also mehr.“ Vergleiche bei gleichem Druck und gleicher Anfangs- und Endtemperatur. Nimm an, dass kein Ethanol verloren geht und Emre die gesamte Wärme beider Wege nutzen kann. Verbrennt 1 mol Ethanol zu Kohlenstoffdioxid und flüssigem Wasser, werden 1367 kJ frei. Was stimmt an Emres Gedanken, und wo steckt der Fehler? Begründe, und vergleiche beide Wege auch mit Zahlen für 1 mol Traubenzucker.\n\n---\n\nSchick mir deine vollständige Lösung mit allen Rechenwegen, wenn du fertig bist. Viel Erfolg! 🍀"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4334bf1c-227c-5380-b7ca-0906f17e7ff2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4334bf1c-227c-5380-b7ca-0906f17e7ff2"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4663fd80-1618-5211-8020-18f4b80979fc"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 37.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Thermometer zur Reaktion**\n\n**1. Reaktionsgleichung**\n\nC₃H₆O₃(s) + 3 O₂(g) → 3 CO₂(g) + 3 H₂O(l)\n\n**2. Verbrennungsenthalpie**\n\n- M(C₃H₆O₃) = 3·12 + 6·1 + 3·16 = 90 g/mol\n- n = 2,25 g / 90 g/mol = 0,025 mol\n- ΔT = 23,50 °C − 20,15 °C = 3,35 K\n- Q = 2400 g · 4,18 J/(g·K) · 3,35 K = 33 607,2 J\n- Davon stammen 7,2 J aus der Zündung: Q(Verbrennung) = 33 600 J = 33,6 kJ\n- Δᵣ H = −33,6 kJ / 0,025 mol = **−1344 kJ/mol**\n\n**Warum trotz starrem Gefäß Δᵣ H?** Bei konstantem Volumen misst man eigentlich die Änderung der inneren Energie ΔᵣU. Es gilt ΔᵣH = ΔᵣU + Δn(Gas)·R·T. Hier stehen links 3 mol Gas (O₂) und rechts 3 mol Gas (CO₂), also ist Δn(Gas) = 0. Die Volumina der Feststoffe und Flüssigkeiten kann man vernachlässigen. Deshalb ist ΔᵣH ≈ ΔᵣU.\n\n**3. Gärung zu Milchsäure (Satz von Hess)**\n\n- (1) C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O  Δᵣ H = −2803 kJ/mol\n- (2′) Die Milchsäureverbrennung umgedreht und verdoppelt: 6 CO₂ + 6 H₂O → 2 C₃H₆O₃ + 6 O₂  Δᵣ H = +2688 kJ/mol\n\nBeim Addieren kürzen sich 6 O₂, 6 CO₂ und 6 H₂O:\n\nC₆H₁₂O₆ → 2 C₃H₆O₃  Δᵣ H = −2803 + 2688 = **−115 kJ/mol**\n\n**Warum schlecht direkt messbar?** Die Gärung dauert Tage, und die wenige Wärme wird nur langsam frei. In einem Becher geht sie fast so schnell an die Umgebung verloren, wie sie entsteht, sodass die Temperatur kaum steigt. Außerdem weiß man nicht genau, wie viel Zucker wirklich zu Milchsäure umgesetzt wurde, weil die Umsetzung unvollständig sein kann und die Bakterien selbst Zucker zum Wachsen brauchen.\n\n**4. Welche Gärung lief im zweiten Tank?**\n\n- n(Zucker) = 90 000 g / 180 g/mol = 500 mol\n- Wärmeaufnahme: Q = 10 000 000 g · 4,18 J/(g·K) · 0,80 K = 33 440 kJ\n\n| Möglichkeit | frei gewordene Wärme | Differenz zu 33 440 kJ | höchstens 1800 kJ? |\n|---|---|---|---|\n| Milchsäuregärung | 500 · 115 = 57 500 kJ | 24 060 kJ | nein |\n| Ethanolgärung | 500 · 69 = 34 500 kJ | 1060 kJ | ja |\n\nEs passt die **Ethanolgärung**, also ist wohl Hefe im Tank.\n\nDie fehlenden 1060 kJ können in die Tankwand, die Einbauten und trotz Dämmung in die Umgebung gegangen sein. Auch das entweichende CO₂ nimmt Wärme mit, vor allem weil dabei etwas Wasser und Ethanol verdunsten.\n\n**B · Zweimal Wärme?**\n\n**Weg 1, direkt:**\nC₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O  Δᵣ H = −2803 kJ/mol\n\n**Weg 2, Umweg:**\n- C₆H₁₂O₆ → 2 C₂H₆O + 2 CO₂  Δᵣ H = −69 kJ/mol\n- 2 C₂H₆O + 6 O₂ → 4 CO₂ + 6 H₂O  Δᵣ H = 2 · (−1367) = −2734 kJ/mol\n- Summe: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O  Δᵣ H = −69 − 2734 = **−2803 kJ/mol**\n\n**Was stimmt:** Beim Umweg wird wirklich zweimal Wärme frei, weil beide Schritte exotherm sind.\n\n**Wo der Fehler liegt:** Zweimal heißt nicht mehr. Beide Wege haben denselben Anfangszustand (Zucker und O₂) und denselben Endzustand (CO₂ und flüssiges Wasser) bei gleichem Druck und gleicher Temperatur. Nach dem Satz von Hess ist die gesamte Enthalpieänderung deshalb gleich. Das Ethanol liefert beim Verbrennen nur 2734 kJ, also genau um die 69 kJ weniger, die schon bei der Gärung frei geworden sind. Der Umweg bringt somit **keinen Gewinn**: 2803 kJ auf beiden Wegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 🎉 Bestanden: 12 von 12 Punkten\n\nIch habe die Prüfung **„Ein Thermometer im Gärtank“** als bestanden gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A1:** Verbrennung der Milchsäure | 3 / 3 | Die Gleichung mit 3 O₂ und 3 CO₂ stimmt. Die Zündenergie hast du richtig abgezogen, das Ergebnis auf ein Mol bezogen und das Vorzeichen richtig gesetzt: −1344 kJ/mol. Die Begründung zum starren Gefäß ist sogar genauer als in der Musterlösung: Mit Δn(Gas) = 0 gilt Δᵣ H ≈ Δᵣ U. |\n| **A2:** Gärung nach Hess | 3 / 3 | Die Milchsäureverbrennung hast du umgedreht und verdoppelt, also +2688 kJ/mol. Das ergibt −115 kJ/mol. Dass die Gärung tagelang dauert und dabei Wärme abfließt, ist der Kernpunkt. Dein Hinweis, dass die Bakterien selbst Zucker verbrauchen und der Umsatz unklar ist, ist ein sinnvolles Zusatzargument. |\n| **A3:** Rückwärtsfrage | 3 / 3 | Du hast 500 mol Zucker berechnet, beide Wärmebilanzen mit der Grenze von 1800 kJ verglichen (Differenz 1060 kJ gegen 24 060 kJ) und daraus eindeutig auf die Hefe geschlossen. Für die fehlende Wärme nennst du plausible Erklärungen: die Tankwand und die Verdunstung mit dem entweichenden CO₂. |\n| **B:** Emres Umweg | 3 / 3 | Was stimmt (beide Schritte sind exotherm), was falsch ist (gleicher Anfangs- und Endzustand, also gleiche Enthalpie) und die Zahlenprobe 69 + 2734 = 2803 kJ sind alle drin. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht dieselben Wege wie du. Bei B rechnet sie das CO₂ noch einmal nach: 2 mol aus der Gärung und 4 mol aus der Ethanolverbrennung ergeben dieselben 6 mol wie beim direkten Verbrennen. Inhaltlich hast du genau dasselbe gezeigt.\n\nDu hast die Kalorimetrie, den Satz von Hess und das Rückwärtsdenken sehr sicher verbunden. Stark gemacht! 💪\n\n**Als Nächstes** käme das Thema **„Standard-Reaktionsenthalpien aus Bildungsenthalpien berechnen“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4334bf1c-227c-5380-b7ca-0906f17e7ff2",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.8,
+    "learner": 17
+   }
+  }
+ ]
+}

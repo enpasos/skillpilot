@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Mathematik · Orte und Verschiebungen im räumlichen Schrägbild</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Mathematik · Orte und Verschiebungen im räumlichen Schrägbild</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>6 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:ee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Mathematik · Orte und Verschiebungen im räumlichen Schrägbild, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:math-path-a-context-20261216-v1-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-310b08e1a6d6f1206acb514a" aria-label="Mathematik"><a href="#goal-19f170e4-b88f-4c06-b72a-ce6923748bb4"><span class="toc-entry-label">Mathematik</span></a></h2>
+          <span class="toc-entry-meta"><span>6 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4" data-goal-id="19f170e4-b88f-4c06-b72a-ce6923748bb4" data-page-number="1" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-title"><a class="goal-self-link" href="#goal-19f170e4-b88f-4c06-b72a-ce6923748bb4">Vektoren im räumlichen Koordinatensystem als Tupel angeben und deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>19f170e4-b88f-4c06-b72a-ce6923748bb4</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:90e1c7e4bfa2bf867f8e5dea29eb550e921add6413de1e322d07c67d0ed4b50b" data-rendered-digest="sha256:6ae7c85c468386f8461ea9392ebdfef555a1362999cd7b18fe19e0406f426ac5" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/19f170e4-b88f-4c06-b72a-ce6923748bb4/19f170e4-b88f-4c06-b72a-ce6923748bb4.schraegbild-20261224.png" alt="Schrägbild mit einem Achsenkreuz und zwei Flugwegen in einer Halle. x zeigt zum Tor, y zum Fenster, z nach oben. Die beiden Drohnen starten an verschiedenen Orten. Jede fliegt zwei Meter vom Tor weg, drei Meter zum Fenster hin und einen Meter nach oben. Diese drei Teilwege sind gestrichelt. Die Pfeile vom Start zum Ziel haben gleiche Richtung und gleiche Länge, sie stellen also denselben Vektor dar. Das Ziel hängt vom Start ab. Rechts steht der Befehl mit den Einträgen minus zwei, drei und eins als Zeile und als Spalte. Sie geben der Reihe nach die Änderungen in x, y und z an. Das Minus kehrt nur die x-Richtung um.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-description-heading">
+        <p class="section-heading" id="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Vektoren im räumlichen Koordinatensystem als Tupel darstellen, Koordinateneinträge fachsprachlich deuten und die Bedeutung einfacher Richtungsangaben im Kontext erklären.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-requires-heading">
+          <p class="section-heading" id="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-reverse-heading">
+          <p class="section-heading" id="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-25593605-5e13-55cc-9a05-8f3d737e15e9" rel="noreferrer noopener"><span>Punktlagen und daraus bestimmte lineare Objekte im Koordinatensystem darstellen</span> <code>25593605-5e13-55cc-9a05-8f3d737e15e9</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-19f170e4-b88f-4c06-b72a-ce6923748bb4-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-571793bd-34f1-539e-969c-dfcc2dfa96b3" rel="noreferrer noopener"><span>Vektoren mit Skalaren multiplizieren und geometrisch deuten</span> <code>571793bd-34f1-539e-969c-dfcc2dfa96b3</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-075f1ef2-6860-4b20-9df2-878157eb395e" rel="noreferrer noopener"><span>Punkte und Vektoren im Raum koordinatisieren</span> <code>075f1ef2-6860-4b20-9df2-878157eb395e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-c63bbffd-8d1c-5fe2-a428-db194e6fe592" rel="noreferrer noopener"><span>Vektoren komponentenweise addieren und subtrahieren</span> <code>c63bbffd-8d1c-5fe2-a428-db194e6fe592</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 6</span>
+      <span>Buch-Digest <code>sha256:ee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47</code></span>
+      <span>Ziel-Fingerprint <code>sha256:9c3706084105b9e18508b98057727d60ae9d2d16447d57c75af4e42079ec48db</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-kurs-schraegbilder-20261224-v1-book&amp;edition=curricular-atomic-v1&amp;goalId=19f170e4-b88f-4c06-b72a-ce6923748bb4&amp;goalFingerprint=sha256%3A9c3706084105b9e18508b98057727d60ae9d2d16447d57c75af4e42079ec48db&amp;pageFingerprint=sha256%3Ab0dea57e4cc41743f8258cc548bd2b7413266d09256725958c4889b18f28bece&amp;bookDigest=sha256%3Aee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78" data-goal-id="f242a3e8-55a3-492e-8354-b81b24cdbb78" data-page-number="2" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-title"><a class="goal-self-link" href="#goal-f242a3e8-55a3-492e-8354-b81b24cdbb78">Punkte im räumlichen Koordinatensystem als Tupel angeben und deuten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>f242a3e8-55a3-492e-8354-b81b24cdbb78</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:b9aa7c9e114990583efe444fbf70b2b7259b36e3cbdf98096647b55470ef8607" data-rendered-digest="sha256:28991f08ec34444f90a6b0a7554765dff484c8892919efb6962238add4aa261b" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/f242a3e8-55a3-492e-8354-b81b24cdbb78/f242a3e8-55a3-492e-8354-b81b24cdbb78.schraegbild-20261224.png" alt="Schrägbild eines räumlichen Koordinatensystems. Der Ursprung O ist eine Bodenmarke, x zeigt nach Osten, y nach Norden, z nach oben. Von O führen drei Meter in x-Richtung und sechs Meter in y-Richtung zum Punkt F auf dem Boden. Vier Meter senkrecht darüber hängt die Lampe L. In der Reihenfolge x, y, z hat L die Koordinaten drei, sechs, vier und F die Koordinaten drei, sechs, null. Dünne Hilfslinien führen zurück zur Marke sechs auf der y-Achse und zur Marke vier auf der z-Achse. Der Ort steht erst fest, wenn Ursprung, Richtungen und Einheit bekannt sind.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-description-heading">
+        <p class="section-heading" id="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Punkte im räumlichen Koordinatensystem als Tupel darstellen, Koordinateneinträge fachsprachlich deuten und die Bedeutung einfacher Ortsangaben im Kontext erklären.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-requires-heading">
+          <p class="section-heading" id="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-reverse-heading">
+          <p class="section-heading" id="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-25593605-5e13-55cc-9a05-8f3d737e15e9" rel="noreferrer noopener"><span>Punktlagen und daraus bestimmte lineare Objekte im Koordinatensystem darstellen</span> <code>25593605-5e13-55cc-9a05-8f3d737e15e9</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-f242a3e8-55a3-492e-8354-b81b24cdbb78-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-853905c5-e82b-592f-a485-1ff84c8bb22e" rel="noreferrer noopener"><span>Aufgabe 6 (Jahrgangsstufe 9, 13 BE)</span> <code>853905c5-e82b-592f-a485-1ff84c8bb22e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-075f1ef2-6860-4b20-9df2-878157eb395e" rel="noreferrer noopener"><span>Punkte und Vektoren im Raum koordinatisieren</span> <code>075f1ef2-6860-4b20-9df2-878157eb395e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-235ae698-369f-4dbe-b46f-87e8b65bb03d" rel="noreferrer noopener"><span>Geraden und Strecken im Raum parametrisch beschreiben</span> <code>235ae698-369f-4dbe-b46f-87e8b65bb03d</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 6</span>
+      <span>Buch-Digest <code>sha256:ee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47</code></span>
+      <span>Ziel-Fingerprint <code>sha256:c8493b7928d52723eab6e05ff780394aebc7cc0a9374487b4f371807f0948511</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-kurs-schraegbilder-20261224-v1-book&amp;edition=curricular-atomic-v1&amp;goalId=f242a3e8-55a3-492e-8354-b81b24cdbb78&amp;goalFingerprint=sha256%3Ac8493b7928d52723eab6e05ff780394aebc7cc0a9374487b4f371807f0948511&amp;pageFingerprint=sha256%3A8ba09401e3a3493bb759078aa6b02a9dc618759f39acf5ff93c3a6695e396b2d&amp;bookDigest=sha256%3Aee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914" data-goal-id="57f6d5e4-7c24-4e70-9cf6-737f01d79914" data-page-number="3" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-title"><a class="goal-self-link" href="#goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914">Punkte und Geraden im räumlichen Koordinatensystem darstellen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>57f6d5e4-7c24-4e70-9cf6-737f01d79914</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:77a42c5d9ddea18aad8823a3057e96f521180b941a0938fc37f9a66aa64f95d2" data-rendered-digest="sha256:1134d6501ac733e8961ab17b2c85a496fe2c98f2513622582cd3f7fdd52b2d13" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/57f6d5e4-7c24-4e70-9cf6-737f01d79914/57f6d5e4-7c24-4e70-9cf6-737f01d79914.schraegbild-20261224.png" alt="Schrägbild mit einem waagerechten Rohr g an der Rückwand und einer senkrechten Stange h zwei Meter davor. Das Rohr führt durch A mit den Koordinaten null, eins, drei und durch B mit null, fünf, drei. Die Stange führt durch C mit zwei, vier, null und durch D mit zwei, vier, fünf. Im Bild kreuzen sich beide beim Bildpaar drei, drei. Dort liegt auf dem Rohr der Punkt null, drei, drei und auf der Stange der Punkt zwei, vier, vier. Auf dem Rohr ist überall x gleich null, auf der Stange überall x gleich zwei. Deshalb treffen sie sich im Raum nicht.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-description-heading">
+        <p class="section-heading" id="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Punkte und einfache Geraden in einem räumlichen kartesischen Koordinatensystem oder in passenden Schrägbildern darstellen und die Darstellung fachsprachlich erklären.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-requires-heading">
+          <p class="section-heading" id="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-reverse-heading">
+          <p class="section-heading" id="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-25593605-5e13-55cc-9a05-8f3d737e15e9" rel="noreferrer noopener"><span>Punktlagen und daraus bestimmte lineare Objekte im Koordinatensystem darstellen</span> <code>25593605-5e13-55cc-9a05-8f3d737e15e9</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-57f6d5e4-7c24-4e70-9cf6-737f01d79914-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-03ddf664-f0ca-5e54-897e-75bea8040c7e" rel="noreferrer noopener"><span>Die Inspektion der Bühnenhaube</span> <code>03ddf664-f0ca-5e54-897e-75bea8040c7e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-235ae698-369f-4dbe-b46f-87e8b65bb03d" rel="noreferrer noopener"><span>Geraden und Strecken im Raum parametrisch beschreiben</span> <code>235ae698-369f-4dbe-b46f-87e8b65bb03d</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 6</span>
+      <span>Buch-Digest <code>sha256:ee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47</code></span>
+      <span>Ziel-Fingerprint <code>sha256:196a4bc4beece46c6eeec2fe9691d31b1bdb02f9df03c211c8b9d948daaa8f0d</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-kurs-schraegbilder-20261224-v1-book&amp;edition=curricular-atomic-v1&amp;goalId=57f6d5e4-7c24-4e70-9cf6-737f01d79914&amp;goalFingerprint=sha256%3A196a4bc4beece46c6eeec2fe9691d31b1bdb02f9df03c211c8b9d948daaa8f0d&amp;pageFingerprint=sha256%3A34b65993f89dba9de8dada114ecfadea0418d45de92f647b7bb5ffaf8c8550fb&amp;bookDigest=sha256%3Aee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-7680701b-35e3-519e-beaa-09753e733756" data-goal-id="7680701b-35e3-519e-beaa-09753e733756" data-page-number="4" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-7680701b-35e3-519e-beaa-09753e733756-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-7680701b-35e3-519e-beaa-09753e733756-title"><a class="goal-self-link" href="#goal-7680701b-35e3-519e-beaa-09753e733756">Schrägbilder räumlicher Objekte zeichnen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>7680701b-35e3-519e-beaa-09753e733756</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:e85d197c1c0b2d7c22a8950fe5383e65b4cad33aed742c2a8c5615d3d47a5f37" data-rendered-digest="sha256:3643078853ad5fef6dd0519dfef15c59e79c7b7fd84a06e679f6de61a04ef388" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/7680701b-35e3-519e-beaa-09753e733756/7680701b-35e3-519e-beaa-09753e733756.schraegbild-20261224.png" alt="Drei Schritte zum Schrägbild eines Quaders, vier Einheiten lang in x-Richtung, fünf breit in y-Richtung und drei hoch in z-Richtung. y zeigt nach rechts, z nach oben, x schräg nach links unten. Erst entsteht vom Ursprung O aus das Rechteck bei x gleich null, fünf breit und drei hoch. Für das Rechteck bei x gleich vier rückt jede Ecke pro x-Einheit eine halbe Einheit nach links und eine halbe nach unten, insgesamt also zwei und zwei. Zuletzt werden die entsprechenden Ecken verbunden. Der Blick kommt von der Seite großer x-, y- und z-Werte. Deshalb sind die drei Kanten an O verdeckt und gestrichelt. Kanten, die am Quader parallel sind, bleiben im Bild parallel.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-7680701b-35e3-519e-beaa-09753e733756-description-heading">
+        <p class="section-heading" id="goal-7680701b-35e3-519e-beaa-09753e733756-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann geeignete Schrägbilder räumlicher Objekte zeichnen und die Darstellung fachsprachlich erläutern.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-7680701b-35e3-519e-beaa-09753e733756-requires-heading">
+          <p class="section-heading" id="goal-7680701b-35e3-519e-beaa-09753e733756-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-7680701b-35e3-519e-beaa-09753e733756-reverse-heading">
+          <p class="section-heading" id="goal-7680701b-35e3-519e-beaa-09753e733756-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071"><span>Punkte im Raum mit Koordinaten beschreiben</span><code>d81d888c-6ffa-5751-8a4b-ce2ff3085071</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-7680701b-35e3-519e-beaa-09753e733756-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-7680701b-35e3-519e-beaa-09753e733756-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-aae119f2-925f-5fc1-b795-b52c9e980863" rel="noreferrer noopener"><span>Räumliche Objekte im Koordinatensystem verorten</span> <code>aae119f2-925f-5fc1-b795-b52c9e980863</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 6</span>
+      <span>Buch-Digest <code>sha256:ee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47</code></span>
+      <span>Ziel-Fingerprint <code>sha256:66be1f01388c899d5abf4e6c4ef9bc4bfa5b99f11bc4c33ce0f33106d66ebaa6</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-kurs-schraegbilder-20261224-v1-book&amp;edition=curricular-atomic-v1&amp;goalId=7680701b-35e3-519e-beaa-09753e733756&amp;goalFingerprint=sha256%3A66be1f01388c899d5abf4e6c4ef9bc4bfa5b99f11bc4c33ce0f33106d66ebaa6&amp;pageFingerprint=sha256%3A110426d633bd16df6ca4385b044f3ad766f416e31cc1a5c55dcecf8536c896fa&amp;bookDigest=sha256%3Aee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071" data-goal-id="d81d888c-6ffa-5751-8a4b-ce2ff3085071" data-page-number="5" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-title"><a class="goal-self-link" href="#goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071">Punkte im Raum mit Koordinaten beschreiben</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>d81d888c-6ffa-5751-8a4b-ce2ff3085071</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:845dcf65ff71a8e22eb1978b6b360ca4049140ecd78810fddef43c865bcdd5d6" data-rendered-digest="sha256:26b46b65920a0f3ff5765d8fb879bcfcc0bf0d14ccb0de8480fd392e7b33bc91" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/d81d888c-6ffa-5751-8a4b-ce2ff3085071/d81d888c-6ffa-5751-8a4b-ce2ff3085071.schraegbild-20261224.png" alt="Schrägbild mit einem Raster auf dem Boden, der Ebene z gleich null. Der Ballon P hat die Koordinaten fünf, vier, sechs. Genau unter ihm liegt auf dem Boden der Lotpunkt F, vom Ursprung aus fünf Meter in x-Richtung und vier Meter in y-Richtung. Von F bis P sind es sechs Meter, das ist die Höhe. Im Bild liegt F zweieinhalb Bildeinheiten unter der y-Achse und P dreieinhalb darüber. Wer im Bild ab der y-Achse zählt, kommt also nur auf dreieinhalb. Das ist zu kurz, denn diese Achse liegt nicht unter dem Ballon, sondern fünf Meter weiter hinten.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-description-heading">
+        <p class="section-heading" id="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Punkte im Raum mithilfe von Koordinaten fachsprachlich beschreiben und in Darstellungen verorten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-requires-heading">
+          <p class="section-heading" id="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-7680701b-35e3-519e-beaa-09753e733756"><span>Schrägbilder räumlicher Objekte zeichnen</span><code>7680701b-35e3-519e-beaa-09753e733756</code><span class="reference-page">S. 4</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-reverse-heading">
+          <p class="section-heading" id="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e"><span>Geometriesoftware zur Raumorientierung nutzen</span><code>eb6bfdd9-3cbe-51b5-9798-a741bdc2782e</code><span class="reference-page">S. 6</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-d379e28b-d9d5-5cab-b383-318e0499c0c7" rel="noreferrer noopener"><span>Einfache geometrische Körper im Raum beschreiben</span> <code>d379e28b-d9d5-5cab-b383-318e0499c0c7</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-5748633c-113f-5ea8-9041-24da55919de7" rel="noreferrer noopener"><span>Projektionen auf Koordinatenebenen untersuchen</span> <code>5748633c-113f-5ea8-9041-24da55919de7</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-68d4faef-1a56-5898-9c31-80b7d5d2e430" rel="noreferrer noopener"><span>Abstand zweier Punkte im Raum berechnen</span> <code>68d4faef-1a56-5898-9c31-80b7d5d2e430</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 6</span>
+      <span>Buch-Digest <code>sha256:ee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47</code></span>
+      <span>Ziel-Fingerprint <code>sha256:e035474596b18a0936897d25cb55cab1b9513146d89946af1a2cd679f9c67f90</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-kurs-schraegbilder-20261224-v1-book&amp;edition=curricular-atomic-v1&amp;goalId=d81d888c-6ffa-5751-8a4b-ce2ff3085071&amp;goalFingerprint=sha256%3Ae035474596b18a0936897d25cb55cab1b9513146d89946af1a2cd679f9c67f90&amp;pageFingerprint=sha256%3A986583bd20829eefa88d097936ec39b26685d1cc891d727b444bc21c648c85e5&amp;bookDigest=sha256%3Aee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e" data-goal-id="eb6bfdd9-3cbe-51b5-9798-a741bdc2782e" data-page-number="6" data-chapter-ids="structure:math-path-a-context-20261216-v1-scope-all" aria-labelledby="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-title"><a class="goal-self-link" href="#goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e">Geometriesoftware zur Raumorientierung nutzen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>eb6bfdd9-3cbe-51b5-9798-a741bdc2782e</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-310b08e1a6d6f1206acb514a">Mathematik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:f2d748e0514bb7bb03967730893943c92f99a5dc7b4c029b5878088ab92c9ad3" data-rendered-digest="sha256:e87f16e6bb0c15331e7ef83f3995e9affaa5ac1a29d6b79d101ec01956d72184" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/mathematik/eb6bfdd9-3cbe-51b5-9798-a741bdc2782e/eb6bfdd9-3cbe-51b5-9798-a741bdc2782e.schraegbild-20261224.png" alt="Drei Fenster einer Geometriesoftware zeigen den Kranhaken H mit den Koordinaten vier, sechs, fünf. Eine Einheit ist ein Meter. Im Schrägbild zeigt x schräg nach links unten, y nach rechts und z nach oben. H liegt beim Bildpaar vier, drei. An derselben Bildstelle erschiene auch der Punkt sechs, sieben, sechs. Gestrichelte Linien führen von den Achsenmarken x gleich vier und y gleich sechs zum Bodenpunkt vier, sechs, null. Von ihm führt eine durchgezogene Linie fünf Einheiten senkrecht hinauf zu H. In der Draufsicht zeigt x nach rechts und y nach oben. Sie zeigt x gleich vier und y gleich sechs, die Höhe z fehlt. In der Seitenansicht entlang der x-Achse zeigt y nach rechts und z nach oben. Sie zeigt y gleich sechs und z gleich fünf, x fehlt. In diesen beiden Fenstern führen gestrichelte Linien von den Achsenmarken direkt zu H. Nur die Ansicht wechselt. Der Punkt und seine drei Koordinaten bleiben gleich.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-description-heading">
+        <p class="section-heading" id="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Geometriesoftware nutzen, um räumliche Objekte im dreidimensionalen Koordinatensystem darzustellen, Ansichten zu variieren und Koordinaten- bzw. Lageinformationen zu überprüfen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-requires-heading">
+          <p class="section-heading" id="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-d81d888c-6ffa-5751-8a4b-ce2ff3085071"><span>Punkte im Raum mit Koordinaten beschreiben</span><code>d81d888c-6ffa-5751-8a4b-ce2ff3085071</code><span class="reference-page">S. 5</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-reverse-heading">
+          <p class="section-heading" id="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-eb6bfdd9-3cbe-51b5-9798-a741bdc2782e-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-03ddf664-f0ca-5e54-897e-75bea8040c7e" rel="noreferrer noopener"><span>Die Inspektion der Bühnenhaube</span> <code>03ddf664-f0ca-5e54-897e-75bea8040c7e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-6cff2b2e-be7f-531a-8849-e5fb3a55978a" rel="noreferrer noopener"><span>Quader mit Geometriesoftware aus zwei Ansichten prüfen</span> <code>6cff2b2e-be7f-531a-8849-e5fb3a55978a</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 6 von 6</span>
+      <span>Buch-Digest <code>sha256:ee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47</code></span>
+      <span>Ziel-Fingerprint <code>sha256:5fddb3d49a83541aa8f76a159bc635893b2182310f66acfeb046b90ab94b241a</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=math-kurs-schraegbilder-20261224-v1-book&amp;edition=curricular-atomic-v1&amp;goalId=eb6bfdd9-3cbe-51b5-9798-a741bdc2782e&amp;goalFingerprint=sha256%3A5fddb3d49a83541aa8f76a159bc635893b2182310f66acfeb046b90ab94b241a&amp;pageFingerprint=sha256%3A74a75f0afc7ab5ec760c76a825e953f0992bd82b5f116cc8aeb6232bc790f21e&amp;bookDigest=sha256%3Aee1f5826a2567ff4d53fb46cf964817e112b94e85d243d7316a61cda7e88af47&amp;page=6" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

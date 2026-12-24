@@ -1,0 +1,700 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "35c8de35-5574-5808-bf10-525845bda703",
+ "label": "recognising-types-of-reaction",
+ "title": "Reaktionstypen erkennen",
+ "taskId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+ "contentSha256": "sha256:ee14a88e85ac0befd7d9b50c866803d5a3f4dcdca699489cf5f056b403bccaa9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 11 the backend offered 7a05a1ce-45d3-571e-be51-afcd8dfd33ca with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "order recognising-types-of-reaction: goals outside the block became active before its closing task: 119f0da6-4f21-5e90-9697-34776e48691c",
+  "pause Reaktionstypen erkennen: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 4: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e2c93679be7f79aac76c2310890c2c7343d69fcba359459351fae94cf53e3c68"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e86f7384",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "recognising-types-of-reaction",
+   "five-bottles-without-labels",
+   "amino-acids-are-acid-and-base-at-once"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 52,
+  "conversations": 7,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e86f7384/autopilot/walk-autopilot-transcript-52.json",
+   "finalSha256": "sha256:f3a0c6c3c2f71006938c11d5361731204accd6fdbf9ab60dc533f7d0fbaf66c3",
+   "sha256": "sha256:a5eb849a63841c62e6e015b60ef8700b1af4177d7c75933fc98db820501696d0",
+   "bytes": 200358,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 53,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 4,
+   "firstGoalId": "7a05a1ce-45d3-571e-be51-afcd8dfd33ca",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 11
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7a05a1ce-45d3-571e-be51-afcd8dfd33ca",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "119f0da6-4f21-5e90-9697-34776e48691c"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 15,
+   "conversation": 2,
+   "stoppedAtGoalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 3,
+   "turn": 16,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1ea33c8b1d6d8db594c36ae52a85b1e02081bef6304b1a3d752f56ca51e33b16",
+    "rubricRevision": "sha256:8f39b1116a85b66da7bfb65f262f5ccefa73e49ff7d18cd35904d5ffe6632518",
+    "fingerprint": "sha256:1aea5c6a96b28c6e1b6f8174a2d65992cf6f6c8da368e8cd827d64ae9f80bcee",
+    "passedAt": "2026-12-24T15:49:11.602285Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 16,
+   "taskCoverage": 0.99,
+   "handedInTurn": 17,
+   "evaluatedInTurn": 17,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 17,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 17,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1ea33c8b1d6d8db594c36ae52a85b1e02081bef6304b1a3d752f56ca51e33b16",
+    "rubricRevision": "sha256:8f39b1116a85b66da7bfb65f262f5ccefa73e49ff7d18cd35904d5ffe6632518",
+    "fingerprint": "sha256:1aea5c6a96b28c6e1b6f8174a2d65992cf6f6c8da368e8cd827d64ae9f80bcee",
+    "passedAt": "2026-12-24T15:49:11.602285Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "toTitle": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+   "to": {
+    "block": "radicals-in-chain-reactions",
+    "unitId": "c219686a-d0c5-5cf8-91e2-184a522e6b4b"
+   },
+   "turn": 17,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 11,
+   "goalId": "7a05a1ce-45d3-571e-be51-afcd8dfd33ca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "119f0da6-4f21-5e90-9697-34776e48691c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 17,
+   "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:44:58.008Z",
+   "endedAt": "2026-12-24T15:48:16.968Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 3,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:48:18.010Z",
+   "endedAt": "2026-12-24T15:49:19.551Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7a05a1ce-45d3-571e-be51-afcd8dfd33ca": "Reaktionstypen mechanistisch einordnen",
+  "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579": "Vom Benzinzusatz zum Acrylglas",
+  "119f0da6-4f21-5e90-9697-34776e48691c": "Reaktionstypen aus tatsächlichen Teilchenänderungen bestimmen",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+  "3be2d0b7-c22f-57d4-886a-10fc04a629f5": "Radikalische Substitution nachvollziehen"
+ },
+ "cost": {
+  "coachUsd": 0.665,
+  "learnerUsd": 0.2498,
+  "totalUsd": 0.9148
+ },
+ "startedAt": "2026-12-24T15:44:58.008Z",
+ "finishedAt": "2026-12-24T15:49:19.551Z",
+ "transcript": [
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Radikalische Substitution nachvollziehen\n\nWillkommen zurück! Wir starten mit einem Rätsel aus dem Abzug: Zwei Gläser enthalten Hexan mit etwas Brom. Eines ist in Alufolie gewickelt, das andere steht unter einer Lampe. Nach einigen Minuten ist das beleuchtete Glas farblos, das dunkle noch braun.\n\n**Warum reagiert Brom mit einem Alkan erst, wenn Licht darauf fällt?**\n\nSchreib einfach deine erste Idee dazu auf. Sie muss nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir gern Schritt für Schritt.\n\nFalls du dieses Ziel schon einmal bearbeitet hast, sag mir kurz, was du schon allein gelöst hast. Dann stelle ich dir eine Aufgabe, die darauf aufbaut."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme Nummer 1: Reaktionstypen mechanistisch einordnen.",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionstypen mechanistisch einordnen\n\nBananen reifen schneller, wenn Ethen in der Luft ist. In manchen Reifekammern steht dafür ein heißes Gerät, in das man Ethanol füllt. Heraus kommen Ethen und Wasserdampf. Unter hohem Druck läuft dieselbe Reaktion rückwärts:\n\nCH₃–CH₂–OH ⇌ CH₂=CH₂ + H₂O\n\n**Wird hier etwas addiert, ersetzt oder übertragen?** Schreib kurz deine Idee auf. Dein Vorwissen aus Substitution und Addition hilft dir dabei.\n\n**Die Leitfragen**\n1. **Welche Bindungen lösen sich, und welche entstehen?** Vorwärts verliert ein C-Atom die OH-Gruppe und sein Nachbar ein H-Atom. Zwischen beiden entsteht eine zweite Bindung. Das ist eine **Eliminierung**. Rückwärts öffnet sich die Doppelbindung, und beide C-Atome nehmen je einen Teil auf. Das ist eine **Addition**.\n2. **Wer gibt, und wer nimmt?** Eine Säure gibt Protonen ab, ein Reduktionsmittel Elektronen. Auch ein Elektronenpaar hat einen Donator. Addiert Ethen Wasser mit Hilfe eines Protons, bringt das Proton kein Elektron mit. Beide Elektronen der neuen Bindung stammen aus der Doppelbindung. Sie ist der Donator, das Proton der Akzeptor.\n\n| Was geschieht | Typ | Rückwärts |\n|---|---|---|\n| Teile lagern sich an eine Doppelbindung an | Addition | Eliminierung |\n| Zwei Moleküle verbinden sich, ein kleines wird frei, meist Wasser | Kondensation | Hydrolyse |\n| Ein Atom oder eine Gruppe wird ersetzt | Substitution | Substitution |\n| Protonen gehen über | Protonenübergang | Protonenübergang |\n| Elektronen gehen über | Redoxreaktion | Redoxreaktion |\n\n**Wo die Donator-Frage nicht hilft:** Bei Radikalen. Nimmt ein Br· einem Hexan ein H-Atom weg, gibt zur neuen H–Br-Bindung jede Seite ein Elektron. Keine ist allein der Donator.\n\n**Zwei Fallen**\n- **Die Farbe täuscht.** Brom verliert seine braune Farbe mit Hexan im Licht (Substitution) und mit Hex-1-en schon im Dunkeln (Addition).\n- **Die Stoffklasse reicht nicht.** Ethanol kann Wasser abspalten oder einen Ester bilden. Schau auf die Bindungen und die übergehenden Teilchen.\n\n**Deine Aufgabe: Iod auf dem Weg in die Luft**\nIod gelangt aus dem Meer in die Luft. Ein Teil davon steckt in Iodmethan, CH₃–I. Im Wasser sind viele Chlorid-Ionen:\n\nCH₃–I + Cl⁻ ⇌ CH₃–Cl + I⁻\n\nAn der Oberfläche treffen Iodid-Ionen auf Ozon aus der Luft:\n\nO₃ + 2 I⁻ + 2 H⁺ → O₂ + I₂ + H₂O\n\nFür Ozon allein gilt: O₃ + 2 H⁺ + 2 e⁻ → O₂ + H₂O. In der Luft wird Iodmethan vom Sonnenlicht gespalten: CH₃–I → CH₃· + I·\n\na) Zu welchem Reaktionstyp gehört die Reaktion mit den Chlorid-Ionen, zu welchem die mit Ozon? Begründe beides. Nenne jedes Mal Donator und Akzeptor und sag, was übergeht. Wie viel davon kommt bei der Reaktion mit Ozon auf ein Iodid-Ion?\nb) Mit vielen Iodid-Ionen läuft die erste Reaktion auch rückwärts. Zu welchem Typ gehört die Rückreaktion, und wer ist dann der Donator?\nc) Die C–I-Bindung löst sich im Meerwasser und im Sonnenlicht. Wo bleiben jedes Mal ihre beiden Elektronen? Woran erkennst du das? In welchem Fall hilft die Frage nach Donator und Akzeptor nicht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7a05a1ce-45d3-571e-be51-afcd8dfd33ca",
+      "expectedStateVersion": 11,
+      "redirect": true
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a05a1ce-45d3-571e-be51-afcd8dfd33ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7a05a1ce-45d3-571e-be51-afcd8dfd33ca",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a05a1ce-45d3-571e-be51-afcd8dfd33ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine erste Idee:** Die Reaktion mit Chlorid ist ein Austausch von Iod gegen Chlor, also eine Substitution. Die mit Ozon ist eine Redoxreaktion. Beim Licht bin ich mir bei der Frage nach Donator und Akzeptor unsicher.\n\n**a) Chlorid-Ionen und Ozon**\n- **CH₃–I + Cl⁻ → CH₃–Cl + I⁻** ist eine **Substitution**. Cl⁻ wird gegen I⁻ ausgetauscht.\n - Donator ist das Cl⁻-Ion, das mit einem freien Elektronenpaar am C-Atom angreift.\n - Akzeptor ist das C-Atom der CH₃–I-Gruppe.\n - Es geht ein Elektronenpaar über. Das Iod verlässt das Molekül als I⁻ und nimmt das Bindungselektronenpaar der C–I-Bindung mit.\n- **O₃ + 2 I⁻ + 2 H⁺ → O₂ + I₂ + H₂O** ist eine **Redoxreaktion**.\n - Donator ist I⁻: 2 I⁻ → I₂ + 2 e⁻.\n - Akzeptor ist O₃: O₃ + 2 H⁺ + 2 e⁻ → O₂ + H₂O.\n - Es gehen Elektronen über. Zwei I⁻ geben zusammen 2 e⁻ ab, **auf ein Iodid-Ion kommt also 1 Elektron.** Ein O₃ nimmt 2 e⁻ auf.\n - Die Probe: Die Elektronen links und rechts heben sich auf.\n\n**b) Rückreaktion**\nDie Rückreaktion CH₃–Cl + I⁻ → CH₃–I + Cl⁻ ist ebenfalls eine **Substitution**. Der Donator ist jetzt das I⁻-Ion. Es greift mit einem Elektronenpaar das C-Atom an, das der Akzeptor ist. Das Cl⁻ geht mit dem Bindungselektronenpaar ab.\n\n**c) Wo bleiben die Elektronen der C–I-Bindung?**\n- **Im Meerwasser:** Beide Elektronen bleiben beim Iod, und es entsteht I⁻. Man erkennt das an der Ladung. Es entstehen Ionen, und der Angriff kommt von einem Teilchen mit freiem Elektronenpaar (Cl⁻).\n- **Im Sonnenlicht:** Jedes Fragment nimmt ein Elektron mit, und es entstehen CH₃· und I·. Man erkennt das am Punkt für das ungepaarte Elektron. Beide Teilchen sind ungeladen.\n- **Wo die Donator-Akzeptor-Frage nicht hilft:** Bei der Spaltung durch Licht. Dort gibt jede Seite je ein Elektron, und keine Seite ist allein der Donator. Es geht auch nichts von einem Teilchen auf ein anderes über, die Bindung wird nur getrennt. Das entspricht dem Br· mit Hexan aus deinem Beispiel.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Ziel „Reaktionstypen mechanistisch einordnen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Substitution:** Du hast die Reaktion mit Chlorid und ihre Rückreaktion als Substitution eingeordnet. Cl⁻ bzw. I⁻ ist jeweils der Donator des Elektronenpaars, und das C-Atom ist der Akzeptor.\n- **Redoxreaktion:** Du hast die Reaktion mit Ozon als Redoxreaktion erkannt. Jedes Iodid-Ion gibt ein Elektron ab, und ein O₃ nimmt zwei auf.\n- **Elektronen der C–I-Bindung:** Im Meerwasser nimmt das Iod beide Elektronen mit, im Sonnenlicht behält jede Seite eines. Du hast richtig gesagt, dass die Donator-Akzeptor-Frage bei der Lichtspaltung nicht hilft.\n\nAls Nächstes steht eine **Abschlussaufgabe** an, mit dem Titel „Reaktionstypen aus tatsächlichen Teilchenänderungen bestimmen“. Sie funktioniert wie eine schriftliche Prüfung: Du bearbeitest alles selbstständig und gibst einmal ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Sie umfasst 12 BE.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Reaktionstypen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a05a1ce-45d3-571e-be51-afcd8dfd33ca",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a05a1ce-45d3-571e-be51-afcd8dfd33ca",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "119f0da6-4f21-5e90-9697-34776e48691c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "119f0da6-4f21-5e90-9697-34776e48691c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nIch ordne nach der Einheit, die tatsächlich übergeht.\n\n**A: NH₃ + H₃O⁺ → NH₄⁺ + H₂O**\n- Typ: Protonenübergang (Protolyse).\n- Übergehende Einheit: ein Proton H⁺.\n- Donator ist H₃O⁺. Akzeptor ist NH₃, das das Proton über sein freies Elektronenpaar bindet.\n- Es ändern sich keine Oxidationszahlen. Das spricht gegen eine Redoxreaktion.\n\n**B: Zn + Cu²⁺ → Zn²⁺ + Cu**\n- Typ: Redoxreaktion.\n- Übergehende Einheit: Elektronen, und zwar 2 e⁻ pro Zn-Atom.\n- Donator ist Zn (Zn → Zn²⁺ + 2 e⁻). Akzeptor ist Cu²⁺ (Cu²⁺ + 2 e⁻ → Cu).\n- Die Oxidationszahlen ändern sich: Zn von 0 auf +II, Cu von +II auf 0. Die Elektronen links und rechts heben sich auf.\n\n**C: OH⁻ + CH₃Br → CH₃OH + Br⁻**\n- Typ: Substitution.\n- Übergehende Einheit: ein Elektronenpaar. Donator ist OH⁻ (freies Elektronenpaar am O), Akzeptor ist das C-Atom. Br verlässt das Molekül als Br⁻ und nimmt das Bindungselektronenpaar der C–Br-Bindung mit.\n- Es ist keine Redoxreaktion, denn C hat in CH₃Br und in CH₃OH die Oxidationszahl −II.\n- Es ist keine Protolyse, denn kein Proton geht über.\n\n**Warum „S_N2\" durch die Schrittfolge bewiesen wird:** Die Bruttogleichung passt auch zu einem zweistufigen Weg (S_N1). Dabei spaltet zuerst Br⁻ ab, es entsteht ein Carbenium-Ion, und danach greift OH⁻ an. Die Formel allein unterscheidet die beiden Wege nicht. Nur die angegebene Schrittfolge tut das. Der Rückseitenangriff des O-Elektronenpaars und die C–Br-Spaltung laufen gleichzeitig in einem Schritt ab, ohne Zwischenprodukt. Das bedeutet „bimolekular\" (2). Gäbe es eine Zwischenstufe, wäre es S_N1.\n\n**Grenze:** Der Mechanismus in C ist eine Modellangabe (Unterrichtsannahme), kein Messergebnis. Ohne Experiment, also ohne Kinetik oder Stereochemie, ist er nicht belegt. Er gilt auch nur für CH₃Br in diesem Modell. Auf tertiäre Halogenalkane darf ich ihn nicht einfach übertragen.\n\n**Aufgabe 2**\n\n**D: CH₂=CH₂ + HBr → CH₃CH₂Br**\n- Typ: elektrophile Addition in zwei Schritten.\n- Schritt 1: Das π-Elektronenpaar der Doppelbindung ist der Donator, das Proton von HBr der Akzeptor. Beide Elektronen der neuen C–H-Bindung stammen aus der Doppelbindung. Es entsteht ein elektrophiles C-Atom (Carbenium-Ion).\n- Schritt 2: Br⁻ ist der Donator seines Elektronenpaars, das C-Atom der Akzeptor.\n- Insgesamt wird HBr an die Doppelbindung angelagert, und aus der Doppelbindung wird eine Einfachbindung. Das ist eine Addition. Radikale treten nicht auf, denn jeder Schritt überträgt ein Elektronenpaar.\n\n**E: CH₃COOH + H₂O ⇌ CH₃COO⁻ + H₃O⁺**\n- Typ: Protonenübergang (Protolyse).\n- Hinwärts ist CH₃COOH der Donator und H₂O der Akzeptor. Rückwärts ist H₃O⁺ der Donator und CH₃COO⁻ der Akzeptor.\n- Die Umkehrbarkeit ist hier gezeigt. Gibt man H₃O⁺ zu, steigt die Konzentration rechts, und das Gleichgewicht verschiebt sich nach links. Der Anteil CH₃COO⁻ sinkt, wie beobachtet.\n\n**Aussage 1: „Jede Protonenbeteiligung bedeutet reine Protolyse.\"**\nDas ist falsch. In D geht ebenfalls ein Proton über. Es bindet aber an das π-Elektronenpaar einer C=C-Bindung, nicht an ein freies Elektronenpaar einer Base. Die Gesamtänderung ist eine Addition, denn die Doppelbindung öffnet sich und Br wird gebunden. Der Protonenübergang ist hier nur ein Teilschritt. Den Typ bestimmt die Änderung der Bindungen insgesamt.\n\n**Aussage 2: „Jede gezeichnete Reaktion läuft leicht rückwärts.\"**\nDas ist falsch. Für E ist die Umkehr gezeigt. Für D sind keine Bedingungen für eine Umkehr angegeben. Die Rückreaktion wäre eine Eliminierung von HBr, und die braucht in der Regel andere Bedingungen. Dass man einen Pfeil rückwärts zeichnen kann, belegt nichts.\n\n**Grenze:** Das Modell nennt für E nur eine qualitative Verschiebung bei einer „kleinen passenden Menge\" H₃O⁺. Zahlenwerte wie Gleichgewichtslage oder Energie fehlen. Für D fehlen Bedingungen und Energien völlig. Deshalb kann ich über die Lage der Gleichgewichte oder die Leichtigkeit einer Umkehr keine quantitative Aussage treffen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 BE, bestanden.** Nach meiner Einschätzung ist die Abschlussaufgabe bestanden. Das Ergebnis ist gespeichert.\n\n**Aufgabe 1 (6 BE)**\n- **Zuordnung (4 von 4):**\n  - A ist ein Protonenübergang, mit H₃O⁺ als Donator und NH₃ als Akzeptor.\n  - B ist eine Redoxreaktion. Zn gibt 2 e⁻ ab, und Cu²⁺ nimmt sie auf.\n  - C ist eine Substitution. OH⁻ ist der Elektronenpaar-Donator, das C-Atom der Akzeptor und Br⁻ die Abgangsgruppe.\n  - Du hast klar begründet, dass erst der gleichzeitige Rückseitenangriff mit C–Br-Spaltung S_N2 festlegt. Die Bilanz allein ließe auch S_N1 zu.\n  - Mit den Oxidationszahlen (C bleibt bei −II) hast du auch gezeigt, dass C keine Redoxreaktion ist.\n- **Geltungsgrenze (2 von 2):** Du hast festgehalten, dass der Mechanismus eine Modellangabe ist, die ohne Experiment nicht belegt wäre, und dass er sich nicht einfach auf andere Halogenalkane übertragen lässt.\n\n**Aufgabe 2 (6 BE)**\n- **Fachliche Leistung (4 von 4):** D ist eine elektrophile Addition. Der Protonenübergang ist dort nur ein Teilschritt, und den Typ bestimmt die Gesamtänderung der Bindungen. E ist eine reversible Protolyse, und die Beobachtung mit H₃O⁺ passt dazu. Beide Aussagen hast du zu Recht als falsch geprüft.\n- **Geltungsgrenze (2 von 2):** Du hast festgehalten, dass das Modell bei E nur qualitativ ist und für D keine Bedingungen für eine Umkehr nennt. Deshalb machst du keine unbelegte quantitative Aussage.\n\nDie Musterlösung deckt sich mit deiner Abgabe. Der Kerngedanke, dass Reaktionstyp und Mechanismus verschiedene Präzisionsstufen sind, kam bei dir deutlich heraus.\n\nAls Nächstes steht die Abschlussaufgabe **„Vom Benzinzusatz zum Acrylglas“** an. Dabei ordnest du die Schritte eines Synthesewegs ein, liest einen Mechanismus rückwärts, schließt aus zwei Produkten auf den Ausgangsstoff und prüfst eine fremde Einordnung. Sie läuft wieder wie eine schriftliche Prüfung.\n\nIst das okay, oder möchtest du vorher noch etwas zur eben bestandenen Aufgabe besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "119f0da6-4f21-5e90-9697-34776e48691c"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "119f0da6-4f21-5e90-9697-34776e48691c",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "119f0da6-4f21-5e90-9697-34776e48691c",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 23.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Du hast heute zwei Ziele gemeistert: die radikalische Substitution und die mechanistische Einordnung von Reaktionstypen. Die Abschlussaufgabe dazu hast du mit 12 von 12 BE bestanden. Das Ziel zur quellenkritischen Bewertung ist noch offen. Als Nächstes steht „Vom Benzinzusatz zum Acrylglas“ an. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vom Benzinzusatz zum Acrylglas\n\nDas ist eine Prüfung, so wie eine Klausur. Du arbeitest allein und gibst alles einmal ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Du kannst schriftlich oder gesprochen antworten. Die maximale Punktzahl ist **12**.\n\n---\n\nScheiben aus Acrylglas sind leicht und splittern kaum. Ein möglicher Weg dorthin beginnt mit einem Stoff, den man sonst dem Benzin zusetzt. Nebenprodukte sind weggelassen.\n\n| Schritt | Reaktion |\n| --- | --- |\n| 1 | \\(\\mathrm{CH_3{-}C(CH_3)_2{-}O{-}CH_3\\rightleftharpoons CH_2{=}C(CH_3){-}CH_3+CH_3{-}OH}\\) |\n| 2 | \\(\\mathrm{2\\,CH_2{=}C(CH_3){-}CH_3+3\\,O_2\\rightarrow2\\,CH_2{=}C(CH_3){-}COOH+2\\,H_2O}\\) |\n| 3 | \\(\\mathrm{CH_2{=}C(CH_3){-}COOH+CH_3{-}OH\\rightleftharpoons CH_2{=}C(CH_3){-}COO{-}CH_3+H_2O}\\) |\n| 4 | \\(\\mathrm{R\\cdot+CH_2{=}C(CH_3){-}COO{-}CH_3\\rightarrow R{-}CH_2{-}C\\cdot(CH_3){-}COO{-}CH_3}\\) |\n\nIn Schritt 4 ist \\(\\mathrm{R\\cdot}\\) ein Radikal, an ihm hängt die schon gewachsene Kette. Der Schritt wiederholt sich viele Male, so entstehen die langen Moleküle des Kunststoffs.\n\nSchritt 1 braucht eine Säure \\(\\mathrm{HA}\\) und läuft in drei Teilschritten ab:\n- (a) Das Sauerstoffatom bindet ein Proton von \\(\\mathrm{HA}\\). Übrig bleibt \\(\\mathrm{A^-}\\).\n- (b) Die Bindung zwischen dem Sauerstoffatom und dem Kohlenstoffatom mit den drei \\(\\mathrm{CH_3}\\)-Gruppen bricht. Methanol, \\(\\mathrm{CH_3{-}OH}\\), geht weg und nimmt beide Elektronen dieser Bindung mit. Das Kohlenstoffatom ist jetzt positiv geladen.\n- (c) \\(\\mathrm{A^-}\\) nimmt einer dieser \\(\\mathrm{CH_3}\\)-Gruppen ein Proton weg. Die beiden Elektronen der Bindung bleiben im Molekül und bilden die zweite Bindung der Doppelbindung.\n\n**A · Der Weg.**\n1. Welcher Reaktionstyp ist Schritt 1, welcher Schritt 3, welcher Schritt 4? Begründe jedes Mal mit den Bindungen, die sich lösen und bilden. Kannst du für die Elektronen der neuen Bindung in Schritt 4 einen Donator und einen Akzeptor nennen? Begründe auch das.\n2. Die Schritte 1 und 3 laufen auch rückwärts. Welcher Reaktionstyp ist jede Rückreaktion? Lies für Schritt 1 die Teilschritte von hinten nach vorn und beschreibe, was geschieht. Worte genügen, Teilgleichungen sind auch erlaubt. Woher kommen in den rückwärts gelesenen Teilschritten von Schritt 1 jedes Mal die beiden Elektronen einer neuen Bindung?\n3. Ein anderer Benzinzusatz hat die Summenformel \\(\\mathrm{C_6H_{14}O}\\). Mit Säure reagiert er genauso wie der Stoff in Schritt 1, und das Gerüst aus Kohlenstoffatomen bleibt gleich. Aus diesem einen Stoff entstehen Methanol und zwei Alkene nebeneinander: \\(\\mathrm{CH_2{=}C(CH_3){-}CH_2{-}CH_3}\\) und \\(\\mathrm{CH_3{-}C(CH_3){=}CH{-}CH_3}\\). Welche Halbstrukturformel hat der Zusatz? Begründe, warum keine andere passt.\n\n**B · Ein Blick auf Schritt 2.** Der Stoff \\(\\mathrm{CH_2{=}C(CH_3){-}CH_3}\\) heißt 2-Methylpropen. Für den Sauerstoff gilt in Schritt 2 die Teilgleichung \\(\\mathrm{O_2+4\\,H^++4\\,e^-\\rightarrow2\\,H_2O}\\).\n\nEmil sagt: „2-Methylpropen hat eine Doppelbindung, und nachher stecken Sauerstoffatome im Molekül. Also ist Schritt 2 eine Addition.\"\n- Was stimmt daran, was nicht?\n- Zu welchem Reaktionstyp gehört Schritt 2 wirklich?\n- Nenne Donator und Akzeptor und gib an, was übergeht und wie viel davon auf ein Molekül 2-Methylpropen kommt.\n\n---\n\nSchick deine Antworten gesammelt als eine Abgabe. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage nach, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A1**\n- **Schritt 1: Eliminierung.** Die C-O-Bindung zum Methanol und eine C-H-Bindung einer CH₃-Gruppe lösen sich. Neu entsteht die zweite C=C-Bindung. Aus einem Molekül werden zwei, das Methanol wird abgespalten.\n- **Schritt 3: Veresterung, also Kondensation (Substitution am Carboxyl-C).** Die C-OH-Bindung der Säure und die O-H-Bindung des Methanols lösen sich. Es bildet sich eine neue C-O-Bindung (Ester), und aus OH und H entsteht Wasser. Zwei Moleküle werden unter Abspaltung von Wasser verknüpft.\n- **Schritt 4: Radikalische Addition.** Die π-Bindung der C=C löst sich. Es bildet sich eine neue C-C-Einfachbindung zwischen R und dem CH₂-Kohlenstoff, und die Doppelbindung wird zur Einfachbindung. Am anderen C bleibt ein einzelnes Elektron, das Radikal.\n- **Donator/Akzeptor in Schritt 4:** Ich kann keinen echten Donator und Akzeptor für ein Elektronenpaar nennen. Das Radikal R· liefert ein Elektron, die π-Bindung des Alkens liefert das andere. Jeder Partner steuert also ein Elektron bei (homolytisch), und kein Partner gibt das ganze Paar.\n\n**A2**\n- **Rückreaktion von Schritt 1:** Addition (Methanol addiert sich an das Alken).\n- **Rückreaktion von Schritt 3:** Hydrolyse des Esters, also Substitution am Carboxyl-C. Der Ester wird mit Wasser gespalten.\n- **Schritt 1 rückwärts gelesen:**\n  - (c) rückwärts: Die C=C des 2-Methylpropens nimmt ein Proton von HA auf. Es entsteht das positive tertiäre C-Kation, und A⁻ bleibt zurück.\n  - (b) rückwärts: Das Methanol-O greift mit seinem freien Elektronenpaar das C⁺ an. Es bildet sich die C-O-Bindung, und das O ist jetzt positiv geladen (Oxonium).\n  - (a) rückwärts: A⁻ nimmt das Proton vom O ab. Es entstehen HA und der Ether.\n- **Herkunft der Elektronen jeder neuen Bindung:**\n  - (c) rückwärts: aus der π-Bindung der C=C, sie bildet die neue C-H-Bindung.\n  - (b) rückwärts: aus einem freien Elektronenpaar am O des Methanols.\n  - (a) rückwärts: aus einem freien Elektronenpaar von A⁻.\n\n**A3**\n- **Bilanz:** Wird CH₃OH abgespalten, bleibt C₆H₁₄O − CH₄O = C₅H₁₀, das passt zu den beiden Alkenen (C₅H₁₀).\n- **Halbstrukturformel des Zusatzes:** CH₃-C(CH₃)(O-CH₃)-CH₂-CH₃ (2-Methoxy-2-methylbutan).\n- **Begründung:** Beide Alkene haben ein Gerüst aus 2-Methylbutan und eine Doppelbindung am C2. Das C2 muss also das Kation-Zentrum sein, und dort muss das O-CH₃ sitzen. Es ist ein tertiäres Kation wie in Schritt 1. Verliert es ein H von der CH₃-Gruppe, entsteht CH₂=C(CH₃)-CH₂-CH₃. Verliert es ein H vom CH₂, entsteht CH₃-C(CH₃)=CH-CH₃. Säße das O an C1, C3 oder C4, ergäbe sich ein anderes Gerüst oder ein anderes Alken. Dann würde nicht genau dieses Paar entstehen.\n\n**B**\n- **Was stimmt:** Das Edukt hat eine C=C, und im Produkt stecken Sauerstoffatome.\n- **Was nicht stimmt:** Bei einer Addition würde sich etwas an die C=C anlagern, und die Doppelbindung würde verschwinden. Hier bleibt die C=C im Produkt erhalten. Der Sauerstoff kommt an die CH₃-Gruppe, die zur COOH wird.\n- **Reaktionstyp:** Schritt 2 ist eine Redoxreaktion.\n- **Oxidationszahlen:** Das C der CH₃-Gruppe geht von −3 auf +3 in COOH (−3: drei H, ein C-Partner; +3: =O gibt +2, OH gibt +1, C-Partner 0).\n- **Donator und Akzeptor:** Donator ist 2-Methylpropen (die Methylgruppe, die oxidiert wird). Akzeptor ist O₂, das zu H₂O reduziert wird. Es gehen Elektronen über.\n- **Elektronen pro Molekül:** Je Molekül 2-Methylpropen sind es 6 e⁻.\n- **Teilgleichung:** C₄H₈ + 2 H₂O → C₄H₆O₂ + 6 H⁺ + 6 e⁻\n- **Kontrolle mit der Gesamtgleichung:** 3 O₂ nehmen 12 e⁻ auf, das ergibt 12 e⁻ für 2 Moleküle und damit 6 e⁻ für 1 Molekül. Die Atombilanz stimmt ebenfalls: links C₈H₁₆O₆, rechts C₈H₁₆O₆.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast **12 von 12 Punkten** erreicht. Aus meiner Sicht ist das Lernziel „Vom Benzinzusatz zum Acrylglas“ damit gemeistert, und das ist gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3/3):** Du hast Schritt 1 als Eliminierung, Schritt 3 als Kondensation und Schritt 4 als Addition eingeordnet. Dabei hast du jeweils mit den Bindungen argumentiert, die sich lösen und bilden. In Schritt 4 hast du richtig erkannt, dass sich kein Donator und kein Akzeptor nennen lässt, weil jede Seite ein Elektron zur neuen Bindung gibt.\n- **A2 (3/3):**\n  - Du hast Schritt 1 rückwärts als Addition gelesen.\n  - Die Elektronen für die neue C–H-Bindung kommen aus der π-Bindung. Die für die C–O-Bindung kommen vom freien Elektronenpaar am Sauerstoff des Methanols. Bei (a) kommen sie von A⁻.\n  - Die Rückreaktion von Schritt 3 hast du als Hydrolyse benannt.\n- **A3 (3/3):** Du hast 2-Methoxy-2-methylbutan angegeben und gezeigt, dass das C2 in beiden Alkenen zur Doppelbindung gehört. Die Bilanz C₆H₁₄O − CH₄O = C₅H₁₀ hast du ebenfalls geprüft. Sowohl das Wasserstoffatom vom CH₃ als auch das vom CH₂ führen zu genau diesem Alkenpaar.\n- **B (3/3):** Du hast Emils Ansatz differenziert beurteilt. Richtig beobachtet sind die Doppelbindung und der Sauerstoff im Produkt. Eine Addition scheidet aber aus, weil die C=C erhalten bleibt. Schritt 2 ist eine Redoxreaktion mit 2-Methylpropen als Donator und O₂ als Akzeptor. Auf ein Molekül 2-Methylpropen kommen 6 e⁻, und du hast das über die Gesamtgleichung (12 e⁻ für 2 Moleküle) kontrolliert.\n\n**Zur Musterlösung:** Du bist an keiner Stelle davon abgewichen. Bei A2 reichte mir deine Beschreibung von (c), (b) und (a) rückwärts in Worten. Teilgleichungen waren nicht verlangt. Deine Oxidationszahlen-Betrachtung (C von −3 auf +3) ist ein zusätzlicher, korrekter Beleg.\n\n**Wie geht es weiter?** Als Nächstes steht „Halogenkohlenwasserstoffe quellenkritisch bewerten“ an. Dabei recherchierst du selbst, prüfst Quellen und wägst Nutzen und Folgen eines Stoffs ab. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+      "expectedStateVersion": 14,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e9c5c5f-7e38-5934-b9f0-710ddcdbd579",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 29.8
+   }
+  }
+ ]
+}

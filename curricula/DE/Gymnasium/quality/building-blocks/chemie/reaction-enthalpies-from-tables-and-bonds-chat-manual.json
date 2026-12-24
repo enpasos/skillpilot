@@ -1,0 +1,932 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "60858b43-1644-5fdc-9272-05522618f1c7",
+ "label": "reaction-enthalpies-from-tables-and-bonds",
+ "title": "Reaktionsenthalpien aus Tabellen und Bindungen",
+ "taskId": "e8bb26f4-b909-51f6-b69d-b5d539fa9540",
+ "contentSha256": "sha256:24bdde9b1df45b6ca3860274e3483834e4dc95130d030e4f51ea3bacc49464bd",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendBuild": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36242b58af9267999a0d860c3e4b7d7c7a29894bc8e2169d5b275b12f1616b5e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3459c4dfd52e5732d5382d20725c012d3fa0a69bba60008d5c26ead2de8874a3",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 12,
+  "sequence": [
+   "heat-work-and-internal-energy",
+   "measuring-heat-of-reaction-and-finding-it-by-a-detour",
+   "reaction-enthalpies-from-tables-and-bonds",
+   "how-fast-does-a-reaction-go",
+   "collisions-that-lead-to-a-reaction"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 59,
+  "conversations": 11,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q2-gk/manual/walk-manual-transcript-59.json",
+   "finalSha256": "sha256:f66b34ce502509fae720963f8cb70ee0782528a63488b68e8a1c9d0c94c336df",
+   "sha256": "sha256:9c6630138627cdd17220c522da87e309d5bc55265818a0aad7c2572cfecc0fed",
+   "bytes": 246003,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 25,
+   "conversation": 5,
+   "stoppedAtGoalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 26,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e8bb26f4-b909-51f6-b69d-b5d539fa9540",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:08f564a8b052da3243812d9719fad3e18a7bbeb517e10f6eb453e3d1c7af16be",
+    "rubricRevision": "sha256:5e592582f7f7f884ae7188d3075018ed6cb341386859ef03e6ea02f4edd6f152",
+    "fingerprint": "sha256:dd973d9aa3761edb8c95c9fd9d2d9e21fa4ad85f37aba0fef9022b5fdf803fbc",
+    "passedAt": "2026-12-24T15:29:35.871932Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 0.99,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:08f564a8b052da3243812d9719fad3e18a7bbeb517e10f6eb453e3d1c7af16be",
+    "rubricRevision": "sha256:5e592582f7f7f884ae7188d3075018ed6cb341386859ef03e6ea02f4edd6f152",
+    "fingerprint": "sha256:dd973d9aa3761edb8c95c9fd9d2d9e21fa4ad85f37aba0fef9022b5fdf803fbc",
+    "passedAt": "2026-12-24T15:29:35.871932Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9ca180a2-07f7-559e-bf3a-d638ebbea75d",
+   "toTitle": "Energieerhaltung und Hess-Satz abrufen",
+   "to": {
+    "deck": true
+   },
+   "turn": 30,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 24,
+   "goalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "e8bb26f4-b909-51f6-b69d-b5d539fa9540",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 30,
+   "goalId": "9ca180a2-07f7-559e-bf3a-d638ebbea75d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:26:43.780Z",
+   "endedAt": "2026-12-24T15:27:56.154Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:27:56.902Z",
+   "endedAt": "2026-12-24T15:30:07.374Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4663fd80-1618-5211-8020-18f4b80979fc": "Standard-Reaktionsenthalpien aus Bildungsenthalpien berechnen",
+  "3e433dae-99f9-5a95-ad63-d5fa0b5f6836": "Reaktionsenthalpien aus Bindungsverhältnissen begründen",
+  "e8bb26f4-b909-51f6-b69d-b5d539fa9540": "Ein Satellit weicht aus",
+  "9ca180a2-07f7-559e-bf3a-d638ebbea75d": "Energieerhaltung und Hess-Satz abrufen",
+  "56bc6377-1291-58bc-b433-5b9f673888e9": "Geschwindigkeiten bestimmen"
+ },
+ "cost": {
+  "coachUsd": 1.7143,
+  "learnerUsd": 0.1814,
+  "totalUsd": 1.8957
+ },
+ "startedAt": "2026-12-24T15:26:43.780Z",
+ "finishedAt": "2026-12-24T15:30:07.374Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Standard-Reaktionsenthalpien aus Bildungsenthalpien berechnen\n\nDas schließt direkt an dein Hess-Wissen an. Statt jedes Mal einen Umweg selbst zu bauen, nimmst du **Standardbildungsenthalpien** Δ_fH⁰ aus einer Tabelle.\n\n**Was ist Δ_fH⁰?** Das ist die Reaktionsenthalpie, wenn 1 mol eines Stoffes aus den Elementen entsteht, bei 1 bar (Standardzustand) und angegebener Temperatur, hier 25 °C. Für Elemente in ihrer stabilsten Form (z. B. O₂, Graphit) ist sie **per Definition null**.\n\n**Die Regel:**\n$$\\Delta_\\mathrm{r}H^0 = \\sum \\nu\\cdot\\Delta_\\mathrm{f}H^0(\\text{Produkte}) - \\sum \\nu\\cdot\\Delta_\\mathrm{f}H^0(\\text{Edukte})$$\nJeden Wert multiplizierst du mit der Zahl vor der Formel (ν).\n\n**Warum das funktioniert (Hess):** Denk dir einen Umweg. Die Edukte zerfallen zuerst in die Elemente. Das ist die Bildung rückwärts, also mit umgekehrtem Vorzeichen, deshalb das „minus Edukte“. Dann bilden sich aus den Elementen die Produkte.\n\n**Beispiel Methan:** CH₄ + 2 O₂ → CO₂ + 2 H₂O(l)\nΔ_fH⁰ in kJ/mol: CH₄ −74,8 | CO₂ −393,5 | H₂O(l) −285,8 | O₂ 0\n\n$$\\Delta_\\mathrm{r}H^0=[-393{,}5+2\\cdot(-285{,}8)-(-74{,}8)]\\,\\mathrm{kJ/mol}=-890{,}3\\,\\mathrm{kJ/mol}$$\n\nMinus heißt exotherm: Das System gibt Wärme ab. Plus heißt endotherm: Es nimmt Wärme auf.\n⚠️ **Typischer Fehler:** −74,8 einfach dazuaddieren. Der Zerfall des Methans in seine Elemente *kostet* 74,8 kJ.\n\n**Und warum gibt ein Kilogramm Wasserstoff mehr Wärme ab als ein Kilogramm Methan?** Je Mol liefert H₂ nur 285,8 kJ, Methan 890,3 kJ. Aber 1 kg H₂ sind 496 mol, 1 kg CH₄ nur 62,3 mol. Das ergibt etwa 142 000 kJ gegenüber 55 500 kJ.\n\n---\n\n**Übung: Was passiert mit dem Löschmittel?**\n\nManche Pulverlöscher enthalten Natron, NaHCO₃. In der Flamme zerfällt es. Das Wasser entsteht dabei als Dampf:\n\n$$\\mathrm{2\\,NaHCO_3\\rightarrow Na_2CO_3+CO_2+H_2O}$$\n\n| Stoff | NaHCO₃ | Na₂CO₃ | CO₂ | H₂O flüssig | H₂O Dampf |\n|---|---|---|---|---|---|\n| Δ_fH⁰ in kJ/mol | −950,8 | −1130,7 | −393,5 | −285,8 | −241,8 |\n\n1. Berechne die Standard-Reaktionsenthalpie. Ist der Zerfall exotherm oder endotherm, und was bedeutet das Vorzeichen für die Flamme?\n2. Schätze mit den Tabellenwerten ab, wie viel Wärme beim vollständigen Zerfall von 1,00 kg Natron umgesetzt wird. Ein Mol Natron wiegt 84,0 g.\n3. Andere Löscher sprühen Kohlenstoffdioxid. Brennendes Magnesium geht darin aber nicht aus, denn es reagiert so weiter:\n$$\\mathrm{2\\,Mg+CO_2\\rightarrow2\\,MgO+C}$$\nSetze für den Kohlenstoff Graphit ein, seine Bezugsform. Die Standard-Reaktionsenthalpie beträgt −809,7 kJ/mol. Wie groß ist die Standardbildungsenthalpie von Magnesiumoxid, MgO? Warum wäre dieser Löscher hier gefährlich?\n\nSchick mir deine Lösung. Wenn dir vorher noch etwas unklar ist, frag gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e433dae-99f9-5a95-ad63-d5fa0b5f6836"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Standard-Reaktionsenthalpien aus Bildungsenthalpien berechnen\n\n**Worum es geht:** In manchen Gasnetzen wird Wasserstoff ins Erdgas (vor allem Methan, CH₄) gemischt. Ein Kilogramm Wasserstoff gibt beim Verbrennen mehr als doppelt so viel Wärme ab wie ein Kilogramm Methan. Mit Bildungsenthalpien kannst du so etwas selbst ausrechnen.\n\n**Das Werkzeug in Kürze:**\n- Die **Standardbildungsenthalpie** ΔfH⁰ ist die Reaktionsenthalpie, wenn 1 mol eines Stoffes aus den Elementen entsteht (bei 1 bar, hier 25 °C). Für Elemente in ihrer stabilsten Form (z. B. O₂) ist sie per Definition **null**.\n- **Satz von Hess:** Stell dir einen Umweg vor. Erst zerfallen die Edukte in die Elemente, dann bilden sich daraus die Produkte. Der Zerfall ist die Bildung rückwärts, deshalb dreht sich sein Vorzeichen um. Daraus folgt:\n  **ΔrH⁰ = Σ ΔfH⁰(Produkte) − Σ ΔfH⁰(Edukte)**. Jeder Wert wird mit der Zahl vor der Formel multipliziert.\n- **Beispiel Methan:** CH₄ + 2 O₂ → CO₂ + 2 H₂O(l)\n  ΔrH⁰ = [−393,5 + 2·(−285,8) − (−74,8)] kJ/mol = **−890,3 kJ/mol**\n- **Vorzeichen:** Minus heißt, das System gibt Wärme ab (exotherm). Plus heißt, es nimmt Wärme auf (endotherm).\n- **Typische Falle:** −74,8 *addieren* statt abziehen. Dann verwechselst du Bildung und Zerfall.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Ansonsten ist hier deine Übung:\n\n---\n\n**Was passiert mit dem Löschmittel?**\n\nManche Pulverlöscher enthalten Natron, NaHCO₃. In der Flamme zerfällt es. Das Wasser entsteht dabei als Dampf:\n\n2 NaHCO₃ → Na₂CO₃ + CO₂ + H₂O\n\n| Stoff | NaHCO₃ | Na₂CO₃ | CO₂ | H₂O flüssig | H₂O Dampf |\n|---|---|---|---|---|---|\n| ΔfH⁰ in kJ/mol | −950,8 | −1130,7 | −393,5 | −285,8 | −241,8 |\n\n1. Berechne die Standard-Reaktionsenthalpie. Ist der Zerfall exotherm oder endotherm, und was bedeutet das Vorzeichen für die Flamme?\n2. Schätze mit den Tabellenwerten ab, wie viel Wärme beim vollständigen Zerfall von 1,00 kg Natron umgesetzt wird. Ein Mol Natron wiegt 84,0 g.\n\nAndere Löscher sprühen Kohlenstoffdioxid. Brennendes Magnesium geht darin aber nicht aus, denn es reagiert so weiter:\n\n2 Mg + CO₂ → 2 MgO + C\n\n3. Setze für den Kohlenstoff Graphit ein, seine Bezugsform. Die Standard-Reaktionsenthalpie beträgt −809,7 kJ/mol. Wie groß ist die Standardbildungsenthalpie von Magnesiumoxid, MgO? Warum wäre dieser Löscher hier gefährlich?\n\nSchreib mir deine Rechenwege. Wenn du irgendwo hängst, frag einfach. 🔥🧯"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3e433dae-99f9-5a95-ad63-d5fa0b5f6836"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.5
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Produkte minus Edukte, mit Wasser als Dampf:\nΔrH⁰ = [−1130,7 + (−393,5) + (−241,8)] − 2·(−950,8) kJ/mol\n= −1766,0 + 1901,6 = **+135,6 kJ/mol**\n\nDer Zerfall ist **endotherm**. Das Plus heißt, dass das Natron Wärme aufnimmt. Diese Wärme wird der Flamme entzogen, sie kühlt also ab, was beim Löschen hilft.\n\n**2.** n = 1000 g / 84,0 g/mol ≈ 11,9 mol\nDie 135,6 kJ gelten für 2 mol NaHCO₃, pro Mol sind es also 67,8 kJ.\nQ ≈ 11,9 mol · 67,8 kJ/mol ≈ **807 kJ** werden aufgenommen.\nDas ist nur eine Abschätzung, weil die Tabellenwerte für 25 °C gelten und es in der Flamme viel heißer ist.\n\n**3.** Mg und C sind Elemente, also ist ihr ΔfH⁰ = 0.\n−809,7 = 2·ΔfH⁰(MgO) − (−393,5)\n2·ΔfH⁰(MgO) = −809,7 − 393,5 = −1203,2\nΔfH⁰(MgO) = **−601,6 kJ/mol**\n\nProbe: 2·(−601,6) + 393,5 = −809,7 ✓\n\nDer Löscher wäre gefährlich, weil Magnesium mit CO₂ stark exotherm weiterreagiert. Das CO₂ erstickt den Brand also nicht, sondern dient selbst als Oxidationsmittel, und dabei wird weiter viel Wärme frei.",
+   "coach": [
+    "Alles richtig, und sauber begründet! 🎉\n\n- **Teil 1:** Du hast korrekt den Wert für **Wasserdampf** genommen und +135,6 kJ/mol erhalten. Auch die Deutung stimmt: Der Zerfall ist endotherm und entzieht der Flamme Wärme. Das ist ein Teil der Löschwirkung.\n- **Teil 2:** Du hast daran gedacht, dass die 135,6 kJ für **2 mol** Natron gelten. Damit kommst du auf rund **807 kJ** pro Kilogramm. Dein Hinweis, dass die Tabellenwerte für 25 °C gelten und das Ergebnis deshalb nur eine Abschätzung ist, war gut mitgedacht.\n- **Teil 3:** Hier hast du die Rechnung umgekehrt, also aus der Reaktionsenthalpie eine unbekannte Bildungsenthalpie berechnet. Du kommst richtig auf **−601,6 kJ/mol** und hast sogar eine Probe gemacht. Deine Begründung trifft es: CO₂ wirkt hier als Oxidationsmittel, und die Reaktion setzt viel Wärme frei.\n\nDamit beherrschst du nach meiner Einschätzung das Lernziel **„Standard-Reaktionsenthalpien aus Bildungsenthalpien berechnen“**. Es ist in SkillPilot gespeichert.\n\nAls nächstes Thema würde sich **„Reaktionsenthalpien aus Bindungsverhältnissen begründen“** anbieten. Dort geht es darum, *warum* Reaktionsenthalpien unterschiedlich ausfallen. Zur Auswahl stehen außerdem:\n- Energieerhaltung und Hess-Satz abrufen (Lernkarten)\n- Geschwindigkeiten bestimmen\n- Gleichgewichtsdynamik nachweisen\n- Wissenschaftliche Gültigkeitskriterien anwenden\n- Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten\n- Chemische Sachverhalte fachlich diskutieren\n\nSollen wir mit den Bindungsverhältnissen weitermachen, möchtest du ein anderes Thema oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4663fd80-1618-5211-8020-18f4b80979fc",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3e433dae-99f9-5a95-ad63-d5fa0b5f6836"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsenthalpien aus Bindungsverhältnissen begründen\n\n**Die Leitfrage:** „Im Wasserstoff steckt viel Energie“, heißt es oft. Aber wo? In der Bindung zwischen den beiden H-Atomen?\n\n**Die Idee:** Die **Bindungsenthalpie** gibt an, wie viel Energie du brauchst, um in einem Gas 1 mol einer Bindung zu spalten. Entsteht die Bindung, wird derselbe Betrag frei. Daraus folgt:\n**ΔrH ≈ Σ(gespaltene Bindungen) − Σ(gebildete Bindungen)**\n\n| Bindung | H–H | O=O | C–H | O–H | C=O in CO₂ |\n|---|---|---|---|---|---|\n| kJ/mol | 436 | 498 | 413 | 463 | 804 |\n\n**Beispiel: gleiche Sauerstoffmenge, Wasser als Dampf**\n- 4 H₂ + 2 O₂ → 4 H₂O: Das Spalten kostet 4·436 + 2·498 = 2740 kJ. Beim Bilden von 8 O–H werden 3704 kJ frei. Ergebnis: **−964 kJ/mol**\n- CH₄ + 2 O₂ → CO₂ + 2 H₂O: Das Spalten kostet 2648 kJ, frei werden 2·804 + 4·463 = 3460 kJ. Ergebnis: **−812 kJ/mol**\n\nBeim **Spalten** unterscheiden sich die beiden kaum. Den Unterschied machen die **neuen Bindungen**: Bei Methan entstehen 2 C=O statt 4 weiterer O–H. Das setzt nur 1608 statt 1852 kJ frei.\n\n**Zwei wichtige Punkte:**\n1. Das Spalten der H–H-Bindung *liefert* keine Energie, es *kostet* 436 kJ/mol. Energie wird frei, weil die neuen Bindungen zusammen **stärker** sind als die alten.\n2. „Energiereich“ ergibt nur **im Vergleich** Sinn: Das System H₂ + O₂ ist energiereich *verglichen mit* dem Wasser, das daraus entsteht. Das Wasser ist in diesem Vergleich energiearm.\n\n(Mit Bildungsenthalpien kommt man auf −967,2 und −802,3 kJ/mol. Die kleine Abweichung entsteht, weil Bindungsenthalpien meist Mittelwerte aus vielen Molekülen sind. Außerdem gelten sie nur für Gase.)\n\n---\n\n**Übung: Eine Flamme ohne Sauerstoff**\n\nWasserstoff brennt auch in Chlor. So stellt man in der Industrie Chlorwasserstoff für Salzsäure her. In Fluor läuft die Reaktion noch viel heftiger ab, damit arbeiten nur Fachleute. Alle Stoffe hier sind Gase.\n\n| Reaktion | aus Bildungsenthalpien berechnet, ΔrH in kJ/mol |\n|---|---|\n| H₂ + Cl₂ → 2 HCl | −184,6 |\n| H₂ + F₂ → 2 HF | −546,6 |\n| H₂ + Br₂ → 2 HBr | −103,5 |\n\n| Bindung | H–H | Cl–Cl | F–F | Br–Br | H–Cl | H–F |\n|---|---|---|---|---|---|---|\n| Bindungsenthalpie in kJ/mol | 436 | 242 | 159 | 193 | 431 | 567 |\n\n1. Schätze die ersten beiden Reaktionsenthalpien aus den Bindungsenthalpien ab. Welche Bindungen sind der Grund, dass sie so weit auseinanderliegen? Wie viel trägt das Spalten bei, wie viel das Bilden?\n2. Welches System ist in jeder Reaktion energiereicher? Jemand folgert aus den ersten beiden Zahlen: „Fluorwasserstoff ist energieärmer als Chlorwasserstoff.“ Ist dieser Vergleich erlaubt?\n3. Bestimme aus der dritten Reaktion die Bindungsenthalpie von H–Br.\n\nSchreib mir deine Rechenwege und Begründungen. Fragen sind jederzeit willkommen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9ca180a2-07f7-559e-bf3a-d638ebbea75d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke dir für heute! Das Ziel zu den Bildungsenthalpien hast du richtig stark abgeschlossen. Die Aufgabe „Eine Flamme ohne Sauerstoff“ läuft dir nicht weg. Bis zum nächsten Mal und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsenthalpien aus Bindungsverhältnissen begründen\n\nWir machen bei diesem Lernziel weiter. Hast du davon schon etwas bearbeitet, zum Beispiel die Rechnung Wasserstoff gegen Methan? Sag mir kurz, was du schon kannst. Dann suche ich die nächste Aufgabe passend aus.\n\nZur Erinnerung die Grundidee: Wenn Bindungen gespalten werden, kostet das Energie. Wenn neue Bindungen entstehen, wird Energie frei. Δ_rH ≈ (Summe der gespaltenen Bindungen) − (Summe der gebildeten Bindungen).\n\nWenn du direkt loslegen willst, hier ist die Übung:\n\n**Eine Flamme ohne Sauerstoff**\n\nWasserstoff brennt auch in Chlor. So stellt man in der Industrie Chlorwasserstoff für Salzsäure her. In Fluor läuft die Reaktion noch viel heftiger ab, damit arbeiten nur Fachleute. Alle Stoffe hier sind Gase.\n\n| Reaktion | aus Bildungsenthalpien berechnet, Δ_rH in kJ/mol |\n| --- | --- |\n| H₂ + Cl₂ → 2 HCl | −184,6 |\n| H₂ + F₂ → 2 HF | −546,6 |\n| H₂ + Br₂ → 2 HBr | −103,5 |\n\n| Bindung | H–H | Cl–Cl | F–F | Br–Br | H–Cl | H–F |\n| --- | --- | --- | --- | --- | --- | --- |\n| Bindungsenthalpie in kJ/mol | 436 | 242 | 159 | 193 | 431 | 567 |\n\n1. Schätze die ersten beiden Reaktionsenthalpien aus den Bindungsenthalpien ab. Wegen welcher Bindungen liegen sie so weit auseinander? Wie viel macht dabei das Spalten aus, wie viel das Bilden?\n2. Welches System ist in jeder Reaktion energiereicher? Jemand folgert aus den ersten beiden Zahlen: „Fluorwasserstoff ist energieärmer als Chlorwasserstoff.“ Darf man das so vergleichen?\n3. Bestimme aus der dritten Reaktion die Bindungsenthalpie von H–Br.\n\nDu kannst alles auf einmal schicken oder Teil für Teil. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9ca180a2-07f7-559e-bf3a-d638ebbea75d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Abschätzung** (gespalten minus gebildet)\n\n- H₂ + Cl₂: gespalten 436 + 242 = 678, gebildet 2 · 431 = 862, also Δ_rH ≈ 678 − 862 = **−184 kJ/mol**\n- H₂ + F₂: gespalten 436 + 159 = 595, gebildet 2 · 567 = 1134, also Δ_rH ≈ 595 − 1134 = **−539 kJ/mol**\n\nBeide Werte passen gut zur Tabelle (−184,6 und −546,6).\n\nDer Unterschied ist 355 kJ/mol und liegt an den Bindungen F–F/Cl–Cl und H–F/H–Cl, denn H–H kommt in beiden Reaktionen vor.\n- Spalten: 242 − 159 = 83 kJ/mol weniger Aufwand beim Fluor\n- Bilden: 1134 − 862 = 272 kJ/mol mehr Energie frei bei H–F\n\nProbe: 83 + 272 = 355. Den größeren Anteil macht also die starke H–F-Bindung aus.\n\n**2. Energiereicher** sind in allen Reaktionen die Edukte, weil Δ_rH negativ ist und Energie abgegeben wird.\n\nDen Satz „HF ist energieärmer als HCl“ darf man so nicht folgern. Die beiden Reaktionen haben verschiedene Ausgangsstoffe und also verschiedene Nullpunkte. Man kann nur sagen, dass HF im Vergleich zu seinen Elementen viel tiefer liegt als HCl im Vergleich zu seinen.\n\n**3. H–Br**\n\n−103,5 = (436 + 193) − 2x\n2x = 629 + 103,5 = 732,5\nx ≈ **366 kJ/mol**\n\nProbe: 629 − 732,5 = −103,5. Der Wert liegt auch unter H–Cl (431) und H–F (567), das passt, weil Br das größte der drei Atome ist und die Bindung dadurch länger ist.",
+   "coach": [
+    "Sehr stark gelöst, alle drei Teile stimmen:\n\n- **Abschätzung:** Du hast beide Werte sauber aus gespaltenen und gebildeten Bindungen berechnet (−184 und −539 kJ/mol). Den Unterschied hast du richtig aufgeteilt: 83 kJ/mol kommen vom Spalten, 272 kJ/mol vom Bilden. Dein Hinweis, dass H–H sich herauskürzt, war genau der richtige Gedanke.\n- **Energiereich/energiearm:** Du hast die Edukte jeweils relativ zu ihren Produkten als energiereicher eingestuft. Den Vergleich HF gegen HCl hast du zu Recht abgelehnt, weil die beiden Systeme aus verschiedenen Atomen bestehen. Genau das ist der Kern von „energiereich ist nur im Vergleich sinnvoll“.\n- **H–Br:** Die Rückrechnung auf ≈ 366 kJ/mol ist richtig. Gut, dass du die Probe gemacht und den Wert mit H–Cl und H–F verglichen hast.\n\nDamit hast du nach meiner Einschätzung das Lernziel **„Reaktionsenthalpien aus Bindungsverhältnissen begründen“** gemeistert. Es ist gespeichert.\n\nAls Nächstes passt die Prüfung **„Ein Satellit weicht aus“** gut. Darin berechnest du Reaktionsenthalpien bei einem Raketentreibstoff und begründest sie mit den Bindungen. Du kannst aber auch ein anderes Thema wählen:\n- Energieerhaltung und Hess-Satz abrufen (Lernkarten)\n- Geschwindigkeiten bestimmen\n- Gleichgewichtsdynamik nachweisen\n- Wissenschaftliche Gültigkeitskriterien anwenden\n- Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten\n- Chemische Sachverhalte fachlich diskutieren\n\nWomit möchtest du weitermachen? Oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e433dae-99f9-5a95-ad63-d5fa0b5f6836",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e8bb26f4-b909-51f6-b69d-b5d539fa9540"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Satellit weicht aus\n\nDas ist eine Prüfung. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst sie dann gesammelt ab. Bis dahin kann ich nichts prüfen, bestätigen oder Tipps geben. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nEin Satellit muss einem Stück Weltraumschrott ausweichen. In seinem Tank ist flüssiges Hydrazin, H₂N–NH₂. Ein Ventil öffnet sich, und das Hydrazin fließt über ein Metall. Dort zerfällt es, ganz ohne Sauerstoff. Die Gase strömen aus einer Düse und schieben den Satelliten an. Hydrazin ist giftig, am Boden arbeiten nur Fachleute in Schutzanzügen damit.\n\nWir beschreiben den Vorgang mit zwei Reaktionen. Zuerst läuft Reaktion 1 ab.\n\n  3 N₂H₄ → 4 NH₃ + N₂\n\nEin Teil des Ammoniaks, NH₃, zerfällt danach weiter. Das ist Reaktion 2:\n\n  2 NH₃ → N₂ + 3 X\n\nX steht für die Formel eines Gases. Wenn aus einzelnen Atomen 3 mol dieses Gases entstehen, werden insgesamt 1308 kJ frei.\n\n| Stoff | N₂H₄ flüssig | NH₃ gasförmig |\n| --- | --- | --- |\n| Δ_fH⁰ in kJ/mol | +50,6 | −45,9 |\n\n| Bindung | N–N | N–H | N≡N |\n| --- | --- | --- | --- |\n| Bindungsenthalpie in kJ/mol | 163 | 391 | 945 |\n\nUm 1 mol flüssiges Hydrazin zu verdampfen, braucht man 44,7 kJ.\n\n**A · Zwei Reaktionen im Triebwerk.** Bestimme aus der Atombilanz die Formel für X. Berechne für beide Reaktionen die Standard-Reaktionsenthalpie aus den Bildungsenthalpien. Sind sie exotherm oder endotherm? Erkläre jeweils, was das Vorzeichen bedeutet. Wie verändert der weitere Zerfall des Ammoniaks die Temperatur der heißen Gase im Triebwerk? Nimm an, dass der Druck gleich bleibt, keine Wärme von außen kommt und sich die Vorzeichen der Reaktionsenthalpien bei hoher Temperatur nicht ändern.\n\nBetrachte nun ein geschlossenes System bei konstantem Standarddruck. Es leistet nur Volumenarbeit. Darin reagieren 3,00 mol flüssiges Hydrazin vollständig nach Reaktion 1. Ein unbekannter Teil des Ammoniaks zerfällt danach nach Reaktion 2. Anfangs- und Endtemperatur entsprechen der Tabellentemperatur. Im Modell gibt das System insgesamt 262 kJ Wärme ab. Wie viel Prozent des Ammoniaks sind zerfallen? Wie viel Wärme hätte das System abgegeben, wenn alles Ammoniak zerfallen wäre? Begründe diesen Grenzwert direkt mit der Gesamtgleichung und den Bildungsenthalpien.\n\nIn beiden Reaktionen entsteht je Formelumsatz 1 mol Stickstoff. Trotzdem sind deine beiden Reaktionsenthalpien sehr verschieden. Begründe das mit den Bindungen, die gespalten und neu gebildet werden. Schätze dazu beide Reaktionsenthalpien für gasförmige Stoffe ab. Bei einer der beiden Reaktionen weicht dein Ergebnis deutlich von dem aus den Bildungsenthalpien ab. Was ist der Hauptgrund?\n\n**B · Die stärkste Bindung.** In einem erfundenen Kommentar steht: „Die Bindung im Stickstoffmolekül ist die stärkste in der Tabelle. Deshalb müsste man beim Spalten dieser Bindung besonders viel Energie gewinnen. Jeder Zerfall, bei dem Stickstoff entsteht, gibt Wärme ab.“ Prüfe die Aussagen. Vergleiche dazu flüssiges Hydrazin mit dem Gasgemisch aus denselben Atomen nach vollständigem Zerfall von Hydrazin und Ammoniak. Welches System ist energiereicher, welches energieärmer? Begründe. Prüfe den letzten Satz an beiden Reaktionen.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist. Falls du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e8bb26f4-b909-51f6-b69d-b5d539fa9540",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e8bb26f4-b909-51f6-b69d-b5d539fa9540",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ca180a2-07f7-559e-bf3a-d638ebbea75d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e8bb26f4-b909-51f6-b69d-b5d539fa9540",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zwei Reaktionen im Triebwerk**\n\n**Formel für X:** Bei 2 NH₃ → N₂ + 3 X sind die 2 N schon im N₂. Die 6 H verteilen sich auf 3 X, also **X = H₂**. Aus den 1308 kJ folgt außerdem H–H = 1308 / 3 = 436 kJ/mol.\n\n**Reaktionsenthalpien** (Produkte minus Edukte):\n- R1: 4 · (−45,9) + 0 − 3 · (+50,6) = −183,6 − 151,8 = **−335,4 kJ/mol**, exotherm. Die Produkte haben eine kleinere Enthalpie als die Edukte, die Differenz wird als Wärme abgegeben.\n- R2: 0 + 3 · 0 − 2 · (−45,9) = **+91,8 kJ/mol**, endotherm. Die Produkte haben eine größere Enthalpie, das System muss Energie aufnehmen.\n\nIm Triebwerk kommt keine Wärme von außen. R2 nimmt die Energie deshalb aus den heißen Gasen, und **sie kühlen ab**.\n\n**Zerfallsanteil:** 3 mol N₂H₄ sind genau ein Formelumsatz von R1, dabei entstehen 4 mol NH₃. Zerfällt davon der Anteil α, läuft R2 mit 2α Formelumsätzen ab.\n\n−262 = −335,4 + 2α · 91,8\n183,6 α = 73,4\nα ≈ 0,400, also **40,0 %**\n\n**Alles zerfallen (α = 1):** Q = −335,4 + 183,6 = −151,8 kJ, das System gibt also **151,8 kJ** ab.\nKontrolle mit der Gesamtgleichung: 3 N₂H₄(l) → 3 N₂ + 6 H₂. Die Produkte sind Elemente mit Δ_fH⁰ = 0, also ist Δ_rH = −3 · 50,6 = −151,8 kJ. Das passt. Mehr als alles kann nicht zerfallen, deshalb ist das der Grenzwert (die kleinste mögliche Wärmeabgabe).\n\n**Abschätzung aus Bindungen** (gasförmig, gespalten minus gebildet):\n- R1: gespalten 3 · 163 + 12 · 391 = 5181; gebildet 12 · 391 + 945 = 5637; Δ_rH ≈ **−456 kJ/mol**\n- R2: gespalten 6 · 391 = 2346; gebildet 945 + 3 · 436 = 2253; Δ_rH ≈ **+93 kJ/mol**\n\n**Warum so verschieden:** In R1 bleibt die Zahl der N–H-Bindungen gleich (12). Netto werden nur 3 schwache N–N-Bindungen (489 kJ) durch eine N≡N-Bindung (945 kJ) ersetzt, deshalb wird viel Energie frei. In R2 müssen 6 N–H-Bindungen (2346 kJ) gespalten werden, und N≡N plus 3 H–H (2253 kJ) bringen etwas weniger zurück.\n\n**Abweichung:** R2 passt gut (93 gegen 91,8). R1 weicht deutlich ab (−456 gegen −335,4). Der Hauptgrund ist, dass Hydrazin in Wirklichkeit **flüssig** ist, die Abschätzung aber für Gas gilt. Das Verdampfen von 3 mol kostet 3 · 44,7 = 134,1 kJ. Für gasförmiges Hydrazin wäre Δ_rH = −335,4 − 134,1 = −469,5 kJ/mol, und das liegt nah bei −456. Der Rest kommt wohl daher, dass Bindungsenthalpien teils Mittelwerte sind.\n\n**B · Die stärkste Bindung**\n\n- „N≡N ist die stärkste Bindung in der Tabelle“: Das stimmt (945 kJ/mol).\n- „Beim Spalten gewinnt man viel Energie“: Das ist falsch. Spalten **kostet** immer Energie, bei N≡N besonders viel. Frei werden die 945 kJ/mol, wenn die Bindung **gebildet** wird.\n\n**Vergleich:** 3 N₂H₄(l) gegenüber 3 N₂ + 6 H₂ (dieselben Atome). Flüssiges Hydrazin ist **energiereicher** und das Gasgemisch **energieärmer**, und zwar um 151,8 kJ.\nBegründung mit Bindungen: Man muss 134,1 kJ zum Verdampfen und 5181 kJ zum Spalten aufwenden. Beim Bilden von 3 N≡N und 6 H–H werden 2835 + 2616 = 5451 kJ frei. Netto sind das 134,1 + 5181 − 5451 ≈ −136 kJ, was ungefähr zu −151,8 kJ passt.\n\n- „Jeder Zerfall, bei dem Stickstoff entsteht, gibt Wärme ab“: Das ist **falsch**. R1 ist exotherm (−335,4), aber R2 ist endotherm (+91,8), obwohl dabei auch N₂ entsteht. Entscheidend ist die Bilanz aller gespaltenen und gebildeten Bindungen, nicht eine einzelne starke Bindung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden, mit 12 von 12 Punkten.** Nach meiner Bewertung ist die Prüfung **„Ein Satellit weicht aus“** damit gemeistert, und das ist gespeichert. Hier die Bewertung Teil für Teil:\n\n**A1 · Formel für X, Vorzeichen, Temperatur (3/3)**\nX = H₂ hast du sauber aus der Atombilanz bestimmt. Die Werte −335,4 kJ/mol (exotherm) und +91,8 kJ/mol (endotherm) stimmen und sind richtig gedeutet. Auch die Abkühlung der heißen Gase hast du richtig begründet. Die H–H-Bindungsenthalpie von 436 kJ/mol aus den 1308 kJ war eine gute Zusatzüberlegung.\n\n**A2 · Zerfallsanteil und Grenzwert (3/3)**\nDein Ansatz mit α ist eleganter als der in der Musterlösung und kommt zum selben Ergebnis, 40 %. Den Grenzwert von 151,8 kJ hast du direkt mit der Gesamtgleichung belegt. Dass das genau die umgekehrte Bildung von 3 mol Hydrazin ist, hast du richtig erkannt.\n\n**A3 · Bindungsbilanzen und Abweichung (3/3)**\nDie Werte −456 und +93 kJ/mol stimmen. Die Erklärung „3 schwache N–N gegen 1 N≡N“ im Vergleich zu „6 starke N–H gegen N≡N + 3 H–H“ ist genau der Kern. Die Verdampfung als Hauptgrund für die Abweichung ist richtig. Die Musterlösung rechnet die Korrektur in die andere Richtung: Sie macht die Abschätzung für flüssiges Hydrazin passend, −456 + 134,1 = −321,9. Du hast stattdessen den Tabellenwert auf gasförmiges Hydrazin umgerechnet, −469,5. Beide Wege sind gleichwertig.\n\n**B · Die stärkste Bindung (3/3)**\nDu hast alle drei Aussagen geprüft und richtig beurteilt. Das Spalten von N≡N kostet Energie, frei wird sie erst beim Bilden. Flüssiges Hydrazin ist energiereicher als das N₂/H₂-Gemisch. Die Musterlösung gibt das pro Mol an (50,6 kJ), du für 3 mol (151,8 kJ), das ist dasselbe. Deine Bindungsbilanz mit Verdampfung (≈ −136 kJ) stützt das zusätzlich. Die Verallgemeinerung hast du mit R1 gegen R2 widerlegt.\n\nEine fehlerfreie Abgabe, gut gemacht!\n\nAls Nächstes steht **„Energieerhaltung und Hess-Satz abrufen“** an, ein Lernkarten-Ziel. Du kannst auch eines der anderen offenen Themen wählen, etwa „Geschwindigkeiten bestimmen“ oder „Gleichgewichtsdynamik nachweisen“. Sollen wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e8bb26f4-b909-51f6-b69d-b5d539fa9540",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e8bb26f4-b909-51f6-b69d-b5d539fa9540",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e8bb26f4-b909-51f6-b69d-b5d539fa9540",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9ca180a2-07f7-559e-bf3a-d638ebbea75d"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 28.3,
+    "learner": 18.2
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energieerhaltung und Hess-Satz abrufen\n\nBei diesem Ziel geht es um Lernkarten: Energieerhaltung in offenen, geschlossenen und isolierten Systemen und den Satz von Hess. Du hast zwei Möglichkeiten:\n\n1. **Karteikarten lernen**: Du übst die fälligen Karten im Cockpit auf skillpilot.com und wiederholst sie dort.\n2. **Mit Lerncoach prüfen**: Ich frage die Karten hier ohne Hilfestellung ab. Wenn du sie sicher beherrschst, ist das Lernziel damit erledigt.\n\nWelche Möglichkeit möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9ca180a2-07f7-559e-bf3a-d638ebbea75d",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/verified-recall.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "9ca180a2-07f7-559e-bf3a-d638ebbea75d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "56bc6377-1291-58bc-b433-5b9f673888e9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca180a2-07f7-559e-bf3a-d638ebbea75d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.7
+   }
+  }
+ ]
+}

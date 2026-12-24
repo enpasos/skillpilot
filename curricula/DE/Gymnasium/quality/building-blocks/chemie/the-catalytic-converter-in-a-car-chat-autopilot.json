@@ -1,0 +1,686 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "dfec38fc-00e1-5324-a57b-3fa569c168b0",
+ "label": "the-catalytic-converter-in-a-car",
+ "title": "Der Katalysator im Auto",
+ "taskId": "b5a83592-face-58c8-8e32-4ad4d95c6915",
+ "contentSha256": "sha256:bfad3c8b03ed020b4a5c2b02d2543414951e4691d477a35bc106c6e695a61031",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendBuild": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36242b58af9267999a0d860c3e4b7d7c7a29894bc8e2169d5b275b12f1616b5e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3459c4dfd52e5732d5382d20725c012d3fa0a69bba60008d5c26ead2de8874a3",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 12,
+  "sequence": [
+   "heat-work-and-internal-energy",
+   "measuring-heat-of-reaction-and-finding-it-by-a-detour",
+   "reaction-enthalpies-from-tables-and-bonds",
+   "how-fast-does-a-reaction-go",
+   "collisions-that-lead-to-a-reaction",
+   "the-catalytic-converter-in-a-car"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 69,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q2-gk/autopilot/walk-autopilot-transcript-69.json",
+   "finalSha256": "sha256:ff04299dc8453f588b646f42d9205e86229c10598c917ed6d0bac0cf14e756a7",
+   "sha256": "sha256:95e7934d62dda84f739d5432b0c11d212e5e6f3b6d8a514b8d9e1954a8aa3c44",
+   "bytes": 252352,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 54,
+   "firstGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+   "chosenBy": "backend",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "00c647e8-0858-5640-b9da-76d85d528820",
+     "completed": true,
+     "turn": 59,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 11,
+   "stoppedAtGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b5a83592-face-58c8-8e32-4ad4d95c6915",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3c11007f266263101b93b6816969bdbbe7e395eb0232064781265c4dfd61cce0",
+    "rubricRevision": "sha256:c1e1d578040ad2ac6f625e7fde4608109a1537a74fd4c88c6799d2e925e7fb64",
+    "fingerprint": "sha256:8dfdadea13e6aebc6a46d6e557395fedfea5dcf7dc78101dc31acc0ac4c0feaa",
+    "passedAt": "2026-12-24T15:38:17.463799Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3c11007f266263101b93b6816969bdbbe7e395eb0232064781265c4dfd61cce0",
+    "rubricRevision": "sha256:c1e1d578040ad2ac6f625e7fde4608109a1537a74fd4c88c6799d2e925e7fb64",
+    "fingerprint": "sha256:8dfdadea13e6aebc6a46d6e557395fedfea5dcf7dc78101dc31acc0ac4c0feaa",
+    "passedAt": "2026-12-24T15:38:17.463799Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
+   "toTitle": "Gleichgewichtsdynamik nachweisen",
+   "to": {
+    "block": "a-standstill-that-goes-both-ways",
+    "unitId": "fde3d058-d308-5ae5-b62a-ff4db1982a58"
+   },
+   "turn": 61,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "00c647e8-0858-5640-b9da-76d85d528820",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "b5a83592-face-58c8-8e32-4ad4d95c6915",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 61,
+   "goalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:35:46.696Z",
+   "endedAt": "2026-12-24T15:36:24.074Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:36:24.878Z",
+   "endedAt": "2026-12-24T15:38:29.807Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "00c647e8-0858-5640-b9da-76d85d528820": "Katalysatoreinsatz in technischen Prozessen ökologisch bewerten",
+  "b5a83592-face-58c8-8e32-4ad4d95c6915": "Ein Gas, das hundert Jahre bleibt",
+  "81373fb7-2a4a-5b2c-acd0-b4e775acaa65": "Gleichgewichtsdynamik nachweisen",
+  "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c": "Wann werden Nüsse ranzig?"
+ },
+ "cost": {
+  "coachUsd": 1.2983,
+  "learnerUsd": 0.2067,
+  "totalUsd": 1.505
+ },
+ "startedAt": "2026-12-24T15:35:46.696Z",
+ "finishedAt": "2026-12-24T15:38:29.807Z",
+ "transcript": [
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Regal in den Wärmeschrank**\n\n**Zerteilung und Sauerstoff**\nProbe 1 und 3 unterscheiden sich in zwei Dingen (Zerteilung und Sauerstoffanteil), deshalb kann man aus ihnen allein keine Wirkung ablesen. Man braucht Probe 2.\n\n- 1 → 2 (nur gemahlen): 36 → 8 Wochen, also 36 : 8 = 4,5-mal so schnell. Gemahlen ist die Oberfläche größer, mehr Fettmoleküle sind für O₂ erreichbar. Dadurch gibt es mehr Stöße und auch mehr wirksame Stöße pro Sekunde.\n- 2 → 3 (nur weniger O₂): 8 → 40 Wochen, also 5-mal so langsam. Bei 4 % statt 21 % sind etwa 5-mal weniger O₂-Moleküle pro Volumen da, also gibt es entsprechend weniger wirksame Stöße.\n\nBeide Wirkungen heben sich fast auf (4,5-mal schneller, 5-mal langsamer), deshalb liegen 36 und 40 Wochen nah beieinander.\n\n**Wärmeschrank**\n- Faktor 2: 48 : 3 = 16 = 2⁴, also vier Schritte: 18 °C + 40 K = **58 °C**.\n- Faktor 3: 3² = 9 und 3³ = 27, und 16 liegt dazwischen. Die Temperatur liegt also **zwischen 38 °C und 48 °C** (dort wären es etwa 5,3 bzw. 1,8 Wochen).\n\n**Röstofen**\n138 − 18 = 120 K, also 12 Schritte, 2¹² = 4096.\n48 Wochen = 48 · 7 · 24 h = 8064 h, und 8064 h : 4096 ≈ **2,0 h**.\n\nDer Probelauf sagt **nichts Verlässliches** über die Haltbarkeit bei 18 °C. Bei 138 °C laufen andere Reaktionen ab (Rösten, Bräunen), die bei 18 °C praktisch keine Rolle spielen, und die Nüsse verändern sich stark. Die RGT-Regel gilt nur in einem begrenzten Bereich für dieselbe Reaktion. Außerdem wurde schon nach 30 min abgebrochen, also vor den vorhergesagten 2 h. \"Noch nicht ranzig\" bestätigt oder widerlegt die Vorhersage daher nicht.\n\n**B · Energieprofile**\n\n**Zweites Profil (Walnüsse):** Die niedrigere Hürde ist durch die Tabelle nicht bewiesen. Walnüsse werden 4-mal so schnell ranzig (2 statt 8 Wochen), aber das kann verschiedene Gründe haben. Ihre Fette sind anders zusammengesetzt, vielleicht gibt es mehr reaktionsfähige Stellen und damit mehr mögliche wirksame Stöße. Auch natürliche Schutzstoffe könnten eine Rolle spielen. Eine kleinere Aktivierungsenergie ist möglich, aber aus einer Zeit bei nur einer Temperatur kann man sie nicht ablesen.\n\n**Drittes Profil (28 °C):** Die niedrigere Hürde ist falsch. Bei gleichem Reaktionsweg ändert Wärme die Aktivierungsenergie nicht. Das Profil verläuft **genauso wie das erste**: gleiche Höhe der Ausgangsstoffe, gleicher Gipfel, gleiche Höhe der Produkte. Schneller wird es, weil bei 28 °C mehr Teilchen mindestens die Aktivierungsenergie haben (und etwas häufiger stoßen), also mehr Stöße wirksam sind.\n\n**C · Eigene Untersuchung: Apfelbräunung**\n\n**Hypothese:** Im Kühlschrank bräunen Apfelscheiben langsamer als in der Küche. Bei tieferer Temperatur bewegen sich die Teilchen langsamer, sie stoßen seltener und weniger Stöße haben genug Energie. Dagegen spräche eine gleiche oder kürzere Zeit in der Kälte.\n\n**Plan**\n- Verändert: Temperatur (Küche 21 °C, Kühlschrank 6 °C)\n- Gleich: derselbe Apfel, Scheiben etwa 1 cm dick, Schnittfläche nach oben, offene weiße Teller\n- Gemessen: Zeit vom Schnitt bis zu einem hellbraunen Ton. Als Vergleich diente ein Foto von einem Probestück, angeschaut immer unter derselben Lampe.\n\n**Rohprotokoll** (Kontrolle etwa alle 3 min)\n\n| Bedingung | Zeiten in min | Mittelwert | Spanne |\n| --- | --- | --- | --- |\n| 21 °C | 18, 24, 21 | 21 | 18 bis 24 |\n| 6 °C | 41, 52, 46 | 46,3 | 41 bis 52 |\n\n**Störungen**\n- Die Scheiben bräunten fleckig, am Kerngehäuse schneller. Ich habe nur das Fruchtfleisch außen davon beurteilt.\n- Zum Vergleichen musste ich die kalten Scheiben kurz aus dem Kühlschrank nehmen.\n- Ein erster Kühlschrankversuch ist misslungen: Die Scheibe lag mit der Schnittfläche halb auf einer anderen. Ich habe ihn nicht gewertet und mit einer neuen Scheibe desselben Apfels wiederholt.\n\n**Auswertung:** In der Kälte dauerte es etwa 2,2-mal so lange. Die Spannen überschneiden sich nicht, die Befunde stützen also die Hypothese. Bei nur drei Werten je Bedingung und einem Apfel gilt das aber nicht allgemein.\n\n**Wichtigste Unsicherheit:** Den Farbton beurteile ich nach Augenmaß, und durch die Kontrolle nur alle 3 min kommen einige Minuten Fehler dazu. Bei etwa 25 min Unterschied ändert das die Richtung des Ergebnisses kaum, aber den Faktor 2,2 schon. Außerdem waren die Scheiben beim Hineinlegen noch warm und wurden beim Kontrollieren wieder etwas wärmer. Der Unterschied zwischen 21 °C und 6 °C wird dadurch vermutlich eher unterschätzt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 20 von 20 Punkten, bestanden 🎉\n\nNach meiner Bewertung hast du die Prüfung **„Wann werden Nüsse ranzig?“** bestanden, und sie ist gespeichert.\n\n**A1 · Zerteilung und Sauerstoff: 4/4**\nDu hast erkannt, dass sich bei Probe 1 und 3 zwei Bedingungen gleichzeitig unterscheiden, und mit Probe 2 beide Einflüsse getrennt: 4,5-mal schneller durch das Mahlen, 5-mal langsamer durch weniger O₂. Beides hast du mit wirksamen Stößen begründet. Die Musterlösung weist noch auf eine Feinheit hin: Bei gleichem Druck sind in beiden Gasen gleich viele Moleküle pro Volumen, aber Stickstoff reagiert nicht mit dem Fett. Deshalb zählt nur die Sauerstoffkonzentration. Dein „5-mal weniger O₂-Moleküle pro Volumen“ trifft genau das.\n\n**A2 · Wärmeschrank: 4/4**\n16 = 2⁴, also 58 °C. Beim Faktor 3 liegt 16 zwischen 9 und 27, also zwischen 38 °C und 48 °C. Mit den Kontrollwerten 5,3 und 1,8 Wochen hast du sogar noch eine Probe gemacht.\n\n**A3 · Röstofen: 4/4**\n2¹² = 4096 und 8064 h : 4096 ≈ 2 h, richtig gerechnet. Deine Begründung deckt beide Punkte der Musterlösung ab: Beim Rösten laufen andere Vorgänge ab, und nach 30 min war erst ein Viertel der vorhergesagten Zeit vorbei. Der Probelauf widerlegt die Rechnung also nicht, liefert aber auch keine verlässliche Haltbarkeit.\n\n**B · Energieprofile: 4/4**\nGenau richtig unterschieden: Bei den Walnüssen ist eine niedrigere Hürde *möglich*, aber durch eine einzige Zeit bei einer Temperatur nicht belegt. Beim Erwärmen bleibt die Hürde gleich, aber ein größerer Anteil der Stöße überwindet sie. Das dritte Profil hast du korrekt beschrieben: gleicher Anfang, gleicher Gipfel, gleiches Ende.\n\n**C · Eigene Untersuchung: 4/4**\nHypothese mit Stößen begründet, nur die Temperatur verändert, ein klares Messkriterium mit Vergleichsfoto, je drei Einzelwerte, Störungen dokumentiert und den misslungenen Versuch ehrlich ersetzt. Auch die Auswertung mit Mittelwerten und Spannen stimmt. Deine Unsicherheitsanalyse ist besonders stark: Du hast nicht nur die Unsicherheit genannt, sondern auch ihre *Richtung* begründet. Weil sich die Scheiben aufwärmen, wird der Unterschied eher unterschätzt. Die Beispieldaten brauchtest du nicht, weil deine eigenen Messungen gelungen sind.\n\n---\n\nAls Nächstes steht **„Katalysatoreinsatz in technischen Prozessen ökologisch bewerten“** an.\n\nMöchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+      "expectedStateVersion": 28,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.9,
+    "learner": 25
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Katalysatoreinsatz in technischen Prozessen ökologisch bewerten\n\nDarum geht es im Abschnitt „Der Katalysator im Auto“: Im Abgaskatalysator eines Benzinautos stecken oft nur wenige Gramm Platin, Palladium und Rhodium, und jahrelang strömt heißes Abgas daran vorbei. Dort reagieren zwei giftige Gase miteinander:\n\n$$\\mathrm{2\\,NO + 2\\,CO \\rightarrow N_2 + 2\\,CO_2}$$\n\nOhne das Metall passiert in der kurzen Zeit kaum etwas. Am Ende sollst du drei Dinge können:\n1. erklären, **wie** der Katalysator wirkt (auf Stoff- und auf Teilchenebene),\n2. begründen, warum er dabei **nicht verbraucht** wird,\n3. seinen Einsatz **ökologisch bewerten**: Nutzen und Belastungen sammeln, einen Maßstab nennen und gewichten.\n\n**Zum Einstieg eine Frage an dich:** Warum wird das Platin bei dieser Reaktion nicht verbraucht, obwohl es jahrelang im Abgasstrom liegt? Und liefert der Katalysator deiner Meinung nach Energie für die Reaktion?\n\nSchreib einfach deine erste Idee, auch wenn du unsicher bist. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81373fb7-2a4a-5b2c-acd0-b4e775acaa65"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "00c647e8-0858-5640-b9da-76d85d528820",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Das Platin macht bei der Reaktion zwar mit, weil sich NO und CO an seiner Oberfläche anlagern, aber nachdem N₂ und CO₂ gebildet sind, lösen sie sich wieder ab und die Oberfläche ist wieder frei. Energie liefert der Katalysator meiner Meinung nach nicht, er senkt nur die Aktivierungsenergie, sodass die Reaktion bei den Abgastemperaturen schnell genug abläuft.",
+   "coach": [
+    "Sehr gute erste Idee. Du hast den Kern getroffen:\n\n- **Teilnehmen statt verbraucht werden:** NO und CO haften an freien Plätzen der Platinoberfläche, reagieren dort, und N₂ und CO₂ lösen sich wieder ab. Danach sind die Plätze wieder frei. Deshalb steht Platin in der Gesamtgleichung weder links noch rechts.\n- **Keine Energie vom Katalysator:** Richtig. Er eröffnet einen anderen Reaktionsweg mit kleinerer Aktivierungsenergie.\n\n**Zwei Punkte, die das Bild vervollständigen:**\n1. **Warum das schneller geht:** Bei gleicher Temperatur haben viel mehr Stöße genug Energie, um die niedrigeren Gipfel zu überwinden. Auf der Stoffebene siehst du das daran, dass in derselben Zeit mehr NO und CO verschwinden.\n2. **Die Reaktionsenthalpie bleibt gleich:** Anfangs- und Endstoffe sind dieselben. Bei gleichem Umsatz werden deshalb auch am Platin rund 747 kJ pro 2 mol NO frei. Der Katalysator ändert nur den Weg, nicht den Höhenunterschied zwischen Start und Ziel.\n\nJetzt kommt der Teil, der noch fehlt: die ökologische Bewertung. Wende alles auf einen neuen Fall an:\n\n---\n\n**Übung: Saures Gas aus der Kupferhütte**\n\nIn unserem Beispiel entstehen in einer Kupferhütte je Tonne Kupfer 2 t Schwefeldioxid. Das Gas reizt die Atemwege und trägt zu saurem Regen bei. Die Hütte leitet das gesamte Gas mit Luft bei etwa 450 °C über einen Katalysator mit Vanadiumoxid, V₂O₅.\n\n$$\\mathrm{2\\,SO_2 + O_2 \\rightarrow 2\\,SO_3}$$\n\nOhne Vanadiumoxid läuft bei dieser Temperatur fast nichts. Ein vereinfachtes Modell beschreibt den ersten Schritt so:\n\n$$\\mathrm{V_2O_5 + SO_2 \\rightarrow 2\\,VO_2 + SO_3}$$\n\n**a)** Erkläre mit der Energie der Stöße, warum die Reaktion am Vanadiumoxid schnell läuft. Ändert das Vanadiumoxid bei gleichem Umsatz, also für dieselbe Menge an umgesetztem Gas, die Reaktionsenthalpie?\n\n**b)** Stell die Gleichung für den zweiten Schritt auf, der den Katalysator zurückbildet. Zeig, dass beide Schritte zusammen die Gesamtgleichung ergeben.\n\n**c)** Im Modell liegen während des Betriebs V₂O₅ und VO₂ nebeneinander vor. Belegt das, dass der Katalysator verbraucht wird? Begründe.\n\n**d)** In mehreren Stufen setzt die Anlage insgesamt 99,7 % des Schwefeldioxids um. Der Rest entweicht. Wie viel ist das je Tonne Kupfer?\n\n**e)** Aus dem Schwefeltrioxid entstehen rund 3050 kg Schwefelsäure für die Industrie. Das giftige Vanadiumoxid muss in dieser Anlage nach einigen Jahren ersetzt und fachgerecht entsorgt werden. Der Kohlenstoffdioxidausstoß der Hütte bleibt im Modell gleich. Bewerte den Einsatz des Katalysators aus ökologischer Sicht. Nenne deinen Maßstab und begründe, was für dich stärker wiegt.\n\n---\n\nDu kannst alles auf einmal beantworten oder Teil für Teil. Bei Fragen helfe ich gern."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke dir! Du hast heute schon gut gezeigt, wie der Katalysator auf der Teilchenebene wirkt. Gespeichert ist das Lernziel noch nicht. Wenn du das nächste Mal weitermachst, geht es mit der Anwendung und der ökologischen Bewertung weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Katalysatoreinsatz in technischen Prozessen ökologisch bewerten\n\nDieses Ziel gehört zur Einheit **„Der Katalysator im Auto“**. Die Leitfrage ist: Im Abgaskatalysator stecken nur wenige Gramm Platin, Palladium und Rhodium, und jahrelang strömt heißes Abgas daran vorbei. **Warum wird das Platin dabei nicht verbraucht?** Und ist der Katalysator unterm Strich gut für die Umwelt?\n\nAm Ende sollst du drei Dinge können:\n1. **Die Wirkung erklären**, auf der Stoffebene (es geht schneller) und auf der Teilchenebene (ein anderer Weg mit kleinerer Aktivierungsenergie).\n2. **Zeigen, dass der Katalysator teilnimmt, aber nicht verbraucht wird.** Außerdem, dass er die Reaktionsenthalpie nicht ändert.\n3. **Den Einsatz ökologisch bewerten:** Nutzen und Belastungen mit Fakten vergleichen, einen Maßstab nennen und begründen, was für dich stärker zählt.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon geschafft hast. Dann knüpfen wir dort an.\n\nSonst fangen wir mit deiner eigenen Idee an. Im Auto reagieren zwei giftige Abgase so miteinander:\n\n$$\\mathrm{2\\,NO + 2\\,CO \\rightarrow N_2 + 2\\,CO_2}$$\n\nOhne Metall passiert in der kurzen Zeit im Auspuff kaum etwas. Mit Platin läuft die Reaktion schnell.\n\n**Was glaubst du: Warum macht das Platin die Reaktion schneller? Und liefert der Katalysator dafür zusätzliche Energie?**\n\nWenn du dir unsicher bist, kann ich es dir auch gern zuerst an der Platinoberfläche erklären."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81373fb7-2a4a-5b2c-acd0-b4e775acaa65"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "00c647e8-0858-5640-b9da-76d85d528820",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die NO- und CO-Moleküle setzen sich auf die Platinoberfläche, dort werden ihre Bindungen gelockert und sie treffen sich leichter, sodass weniger Aktivierungsenergie nötig ist. Zusätzliche Energie liefert der Katalysator glaube ich nicht, er macht nur einen „leichteren Weg“ möglich.",
+   "coach": [
+    "Sehr gut, das ist schon der Kern. Hier ist deine Idee noch etwas genauer:\n\n- **Teilchenebene:** Ein NO-Molekül haftet an einem freien Platz auf dem Platin. Seine Bindung lockert sich und bricht. Ein CO-Molekül auf dem Nachbarplatz nimmt das Sauerstoffatom auf und löst sich als CO₂ ab. Je zwei N-Atome verbinden sich zu N₂ und lösen sich ebenfalls. **Danach sind die Plätze wieder frei.** Dieser Weg hat mehrere *niedrigere* Energiegipfel statt eines hohen. Deshalb haben mehr Stöße genug Energie, um zu reagieren.\n- **Stoffebene:** Das siehst du am Tempo. In derselben Zeit verschwindet mehr NO und CO.\n- **Energie:** Genau, der Katalysator liefert keine Energie. Anfangs- und Endstoffe sind dieselben. Deshalb wird für 2 mol NO mit und ohne Platin gleich viel frei, rund 747 kJ. **Die Reaktionsenthalpie bleibt gleich.**\n- **Nicht verbraucht:** Das Platin nimmt an der Reaktion teil, ist aber nach jedem Durchgang wieder frei. Darum steht es in der Gesamtgleichung weder links noch rechts.\n\nJetzt übertragen wir das auf einen neuen Fall. Bearbeite diese Aufgabe allein:\n\n---\n\n**Saures Gas aus der Kupferhütte**\n\nIn unserem Beispiel entstehen in einer Kupferhütte je Tonne Kupfer 2 t Schwefeldioxid. Das Gas reizt die Atemwege und trägt zu saurem Regen bei. Die Hütte leitet das gesamte Gas mit Luft bei etwa 450 °C über einen Katalysator mit Vanadiumoxid, V₂O₅.\n\n$$\\mathrm{2\\,SO_2+O_2\\rightarrow2\\,SO_3}$$\n\nOhne Vanadiumoxid läuft bei dieser Temperatur fast nichts. Ein vereinfachtes Modell beschreibt den ersten Schritt so:\n\n$$\\mathrm{V_2O_5+SO_2\\rightarrow2\\,VO_2+SO_3}$$\n\n1. Erkläre mit der Energie der Stöße, warum die Reaktion am Vanadiumoxid schnell läuft. Ändert das Vanadiumoxid bei gleichem Umsatz, also für dieselbe Menge an umgesetztem Gas, die Reaktionsenthalpie?\n2. Stell die Gleichung für den zweiten Schritt auf, der den Katalysator zurückbildet. Zeig, dass beide Schritte zusammen die Gesamtgleichung ergeben.\n3. Im Modell liegen während des Betriebs V₂O₅ und VO₂ nebeneinander vor. Belegt das, dass der Katalysator verbraucht wird? Begründe.\n4. In mehreren Stufen setzt die Anlage insgesamt 99,7 % des Schwefeldioxids um. Der Rest entweicht. Wie viel ist das je Tonne Kupfer?\n5. Aus dem Schwefeltrioxid entstehen rund 3050 kg Schwefelsäure für die Industrie. Das giftige Vanadiumoxid muss in dieser Anlage nach einigen Jahren ersetzt und fachgerecht entsorgt werden. Der Kohlenstoffdioxidausstoß der Hütte bleibt im Modell gleich. Bewerte den Einsatz des Katalysators aus ökologischer Sicht. Nenne deinen Maßstab und begründe, was für dich stärker wiegt.\n\n---\n\nNimm dir Zeit. Du kannst die Teile einzeln oder alle zusammen schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stöße und Enthalpie**\nDamit ein Stoß zur Reaktion führt, müssen die Teilchen mindestens die Aktivierungsenergie mitbringen. Ohne V₂O₅ ist diese sehr hoch, und bei 450 °C haben fast keine Stöße genug Energie. Mit V₂O₅ läuft die Reaktion über einen anderen Weg in zwei Schritten, die jeweils eine kleinere Aktivierungsenergie haben. Deshalb haben bei gleicher Temperatur viel mehr Stöße genug Energie, und es wird pro Zeit mehr SO₃ gebildet.\nDie Reaktionsenthalpie ändert sich nicht, weil Anfangs- und Endstoffe dieselben sind. Der Weg dazwischen spielt dafür keine Rolle.\n\n**2. Zweiter Schritt**\nDas VO₂ muss mit Sauerstoff wieder zu V₂O₅ werden:\n4 VO₂ + O₂ → 2 V₂O₅\n\nSchritt 1 liefert nur 2 VO₂, deshalb nehme ich ihn zweimal:\n2 V₂O₅ + 2 SO₂ → 4 VO₂ + 2 SO₃\n4 VO₂ + O₂ → 2 V₂O₅\n\nAddiert: 2 V₂O₅ + 2 SO₂ + 4 VO₂ + O₂ → 4 VO₂ + 2 SO₃ + 2 V₂O₅\nV₂O₅ und VO₂ stehen auf beiden Seiten gleich oft und kürzen sich: **2 SO₂ + O₂ → 2 SO₃** ✓\n\n**3. Verbraucht?**\nNein. Dass beide nebeneinander vorliegen, zeigt nur, dass immer ein Teil des Katalysators gerade „mitten im Kreislauf“ ist: Er hat schon Sauerstoff abgegeben und noch keinen neuen aufgenommen. Das VO₂ wird durch O₂ wieder zu V₂O₅. Verbraucht wäre er, wenn das VO₂ nicht mehr zurückreagieren würde und die Menge an V₂O₅ immer weiter abnähme.\n\n**4. Rest an SO₂**\n100 % − 99,7 % = 0,3 %\n2000 kg · 0,003 = **6 kg SO₂ je Tonne Kupfer**\nProbe: 2000 kg − 6 kg = 1994 kg umgesetzt, und 1994/2000 = 99,7 % ✓\n\n**5. Bewertung**\nMein Maßstab ist, wie viel Schaden für Menschen und Umwelt vermieden wird, verglichen mit den neuen Belastungen.\n- Nutzen: Von 2000 kg SO₂ gelangen nur noch 6 kg in die Luft statt (ohne Umsetzung) fast alles. Das bedeutet viel weniger Atemwegsreizung und sauren Regen. Außerdem entstehen rund 3050 kg nutzbare Schwefelsäure, die nicht extra woanders hergestellt werden muss.\n- Belastungen: Das V₂O₅ ist giftig und muss nach einigen Jahren ersetzt und entsorgt werden. Auch bei seiner Herstellung entstehen vermutlich Belastungen, dazu habe ich aber keine Zahlen. Der CO₂-Ausstoß bleibt gleich, das Klimaproblem löst der Katalysator also nicht.\n\nUrteil: Ich finde den Einsatz ökologisch sinnvoll. Die vermiedenen 1994 kg SO₂ je Tonne Kupfer fallen ständig an und würden direkt in die Umwelt gelangen. Das giftige V₂O₅ fällt nur alle paar Jahre an und lässt sich kontrolliert entsorgen. Das gilt aber nur, wenn die Entsorgung wirklich fachgerecht ist und die Schwefelsäure sicher genutzt wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Super Abgabe! Nach meiner Einschätzung beherrschst du das Lernziel **„Katalysatoreinsatz in technischen Prozessen ökologisch bewerten“**, und es ist jetzt gespeichert. 🎉\n\nWas besonders gut war:\n- **Wirkung:** Du hast klar erklärt, dass der Weg über zwei Schritte mit kleineren Aktivierungsenergien führt und deshalb mehr Stöße erfolgreich sind. Dazu kam die Stoffebene: mehr SO₃ pro Zeit. Dass die Reaktionsenthalpie gleich bleibt, hast du richtig damit begründet, dass Anfangs- und Endstoffe dieselben sind.\n- **Kreislauf:** 4 VO₂ + O₂ → 2 V₂O₅ ist richtig. Du hast Schritt 1 sauber verdoppelt und gekürzt. Bei der Frage „verbraucht oder nicht?“ hast du sogar gesagt, woran man einen echten Verbrauch erkennen würde. Das ist eine starke Begründung.\n- **Rechnung:** 6 kg SO₂ je Tonne Kupfer, mit Probe.\n- **Bewertung:** Du hast einen klaren Maßstab genannt, Nutzen und Belastungen mit Zahlen verglichen und deine Gewichtung begründet. Gut ist auch, dass du die Grenzen ehrlich benannt hast: Entsorgung, Herstellung ohne Zahlen, CO₂ bleibt.\n\nAls Nächstes kommt die Prüfung **„Ein Gas, das hundert Jahre bleibt“**. Sie funktioniert wie ein schriftlicher Test: Du bearbeitest sie allein und gibst sie einmal ab.\n\nMöchtest du direkt weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "00c647e8-0858-5640-b9da-76d85d528820",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b5a83592-face-58c8-8e32-4ad4d95c6915",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5a83592-face-58c8-8e32-4ad4d95c6915",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Gas, das hundert Jahre bleibt\n\nDas ist eine Prüfung. Bearbeite alle Teile allein und schick mir dann deine vollständige Abgabe. Bis dahin prüfe oder kommentiere ich nichts. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nFür manche Düngemittel braucht man Salpetersäure. Bei ihrer Herstellung entsteht nebenbei ein farbloses Gas, Distickstoffmonooxid, $\\mathrm{N_2O}$. In der Luft bleibt es im Mittel über hundert Jahre. Vergleicht man die Klimawirkung über hundert Jahre, zählt $1\\,\\mathrm{t}$ davon wie $273\\,\\mathrm{t}$ Kohlenstoffdioxid. So kannst du beide Gase in derselben Einheit verrechnen. Distickstoffmonooxid kann zerfallen.\n\n$$\\mathrm{2\\,N_2O\\rightarrow2\\,N_2+O_2}$$\n\nBeim Zerfall von $1\\,\\mathrm{mol}$ $\\mathrm{N_2O}$ werden rund $82\\,\\mathrm{kJ}$ frei. Für alle Wärmeangaben vergleichen wir dieselben Anfangs- und Endbedingungen. Eine erfundene Fabrik prüft, wie sie ihr Abgas behandeln soll. Ihr Katalysator besteht aus einem porösen Material mit Eisen-Ionen. Im Modell wirken nur die Plätze an diesen Ionen katalytisch. Nebenreaktionen lassen wir weg. Alle Versuchs- und Betriebsdaten sind Beispielwerte für dieses Modell. In den drei Rohren bleibt das gleiche Abgasgemisch jeweils gleich lange. Die Anteile sind auf ganze Prozent gerundet.\n\n| Rohr | Temperatur | Anteil des $\\mathrm{N_2O}$, der zerfällt |\n| --- | --- | --- |\n| leer | $430\\,\\mathrm{^\\circ C}$ | $0\\,\\%$ |\n| leer | $1100\\,\\mathrm{^\\circ C}$ | $99\\,\\%$ |\n| mit Katalysator | $430\\,\\mathrm{^\\circ C}$ | $95\\,\\%$ |\n\n**A · Drei Rohre.** Erkläre die unterschiedlichen Anteile in der Tabelle mit der Energie der Stöße. Worin unterscheidet sich die Wirkung des Erhitzens von der des Katalysators? In jedes Rohr gelangen $10\\,\\mathrm{mol}$ $\\mathrm{N_2O}$. Berechne mit den Tabellenwerten die frei werdende Wärme im heißeren leeren Rohr und im Rohr mit Katalysator. Begründe, welchen Wert du je Mol ansetzt.\n\nIm Labor strömt $\\mathrm{N_2O}$ bei $250\\,\\mathrm{^\\circ C}$ über eine frische Probe des Katalysators. Zuerst entsteht Stickstoff, aber kein Sauerstoffgas. Nach $0{,}20\\,\\mathrm{mmol}$ $\\mathrm{N_2}$ ist Schluss. Von da an strömt $\\mathrm{N_2O}$ unverändert durch. Ein Millimol ($1\\,\\mathrm{mmol}$) ist ein Tausendstel Mol. Man spült die Gase mit Argon heraus, das hier nicht reagiert. Beim Erhitzen auf $500\\,\\mathrm{^\\circ C}$ gibt die Probe $0{,}10\\,\\mathrm{mmol}$ $\\mathrm{O_2}$ ab und kein anderes Gas. Nach dem Abkühlen lässt sich der Versuch mit derselben Probe wiederholen. Nur der Katalysator kann in diesem Modell Teilchen festhalten.\n\nLeite aus den Beobachtungen einen möglichen Ablauf in Teilschritten ab. Erkläre damit, warum die Reaktion bei $250\\,\\mathrm{^\\circ C}$ so bald aufhört und nach dem Erhitzen wieder möglich ist. Worte oder Teilgleichungen genügen. Für einen freien Platz am Eisen kannst du $\\mathrm{Z}$ schreiben. Prüfe mit den Stoffmengen, ob nach dem Erhitzen noch zusätzlicher Sauerstoff an der Probe bleibt.\n\nOhne Behandlung entweichen aus der Fabrik jährlich $1000\\,\\mathrm{t}$ $\\mathrm{N_2O}$. Die beiden anderen Möglichkeiten sind das leere Rohr bei $1100\\,\\mathrm{^\\circ C}$ und das Rohr mit $30\\,\\mathrm{t}$ Katalysator bei $430\\,\\mathrm{^\\circ C}$. Die Anteile aus der Tabelle gelten auch im Betrieb. Für das heiße leere Rohr entstehen beim Heizen jährlich $40\\,000\\,\\mathrm{t}$ Kohlenstoffdioxid, für das Rohr mit Katalysator $3000\\,\\mathrm{t}$. Nach zehn Jahren kommt der Katalysator auf eine Deponie. Unabhängig vom Verfahren entweichen auf den gedüngten Feldern jährlich weitere $1200\\,\\mathrm{t}$ $\\mathrm{N_2O}$.\n\nSollte die Fabrik den Katalysator einsetzen? Berechne für alle drei Wege, wie vielen Tonnen Kohlenstoffdioxid die jährlichen Emissionen der Fabrik entsprechen. Zähle dazu nur das verbleibende Distickstoffmonooxid aus der Fabrik und das Kohlenstoffdioxid vom Heizen. Begründe dein Umwelturteil mit dem Vergleich. Nenne deinen Maßstab und erkläre, wie du den Abfall gegenüber der Klimawirkung gewichtest. Welche Belastung außerhalb der Fabrik bleibt bestehen?\n\n**B · Genügt ein Zehntel?** In der Fabrik schlägt jemand vor: „Ein Katalysator wird nicht verbraucht. Er nimmt an der Reaktion also gar nicht teil. Deshalb ist es egal, wie viel man davon nimmt. Statt $30\\,\\mathrm{t}$ genügen $3\\,\\mathrm{t}$, das spart Rohstoffe und Abfall.“ Was stimmt daran, was nicht? Nimm gleiches Material, gleiche Lebensdauer, denselben Gasstrom und dieselbe Temperatur an. Was erwartest du bei $3\\,\\mathrm{t}$, und was lässt sich aus der Tabelle nicht sicher schließen? Begründe auf Teilchenebene.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Viel Erfolg! 💪"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b5a83592-face-58c8-8e32-4ad4d95c6915",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Drei Rohre**\n\n**Anteile:** Ein N₂O-Teilchen zerfällt nur, wenn beim Stoß mindestens die Aktivierungsenergie zur Verfügung steht.\n- **Leer, 430 °C:** Die Aktivierungsenergie ist hoch, und in der Verweilzeit hat praktisch kein Stoß genug Energie (0 %).\n- **Leer, 1100 °C:** Die Teilchen sind viel schneller. Viel mehr Stöße erreichen die Aktivierungsenergie (99 %).\n- **Katalysator, 430 °C:** Die Eisen-Plätze ermöglichen einen anderen Weg in Teilschritten mit kleinerer Aktivierungsenergie. Deshalb reichen auch bei 430 °C viele Stöße aus (95 %).\n\n**Unterschied:** Erhitzen ändert die Energie der Teilchen, die Hürde bleibt. Der Katalysator senkt die Hürde durch einen anderen Weg, die Energie der Teilchen bleibt gleich.\n\n**Wärme:** Ich setze in beiden Rohren 82 kJ je mol zerfallenem N₂O an, weil Anfangs- und Endstoffe und die Vergleichsbedingungen gleich sind. Der Weg ändert die Reaktionsenthalpie nicht. Die Heizwärme zählt hier nicht mit.\n- Heißes leeres Rohr: 10 mol · 0,99 = 9,9 mol; 9,9 · 82 kJ = **811,8 kJ ≈ 812 kJ**\n- Katalysator: 10 mol · 0,95 = 9,5 mol; 9,5 · 82 kJ = **779 kJ**\n\n**Laborversuch**\n1. N₂O + Z → N₂ + Z–O (der Sauerstoff bleibt am Eisen hängen)\n2. 2 Z–O → 2 Z + O₂ (läuft erst beim Erhitzen merklich)\n\nBei 250 °C läuft nur Schritt 1. Wenn alle Plätze mit O besetzt sind, kann kein N₂O mehr reagieren und es strömt unverändert durch. Bei 500 °C wird der Sauerstoff als O₂ abgegeben, die Plätze sind wieder frei und der Versuch geht erneut.\n\n**Stoffmengen:** 0,20 mmol N₂ heißt, dass 0,20 mmol O-Atome an der Probe geblieben sind. 0,10 mmol O₂ enthalten 0,10 · 2 = 0,20 mmol O-Atome. Es bleibt also **kein zusätzlicher Sauerstoff** an der Probe.\nZusammen: 2 N₂O → 2 N₂ + O₂ ✓\n\n**Die drei Wege (je Jahr, in CO₂-Äquivalenten)**\n\n| Weg | N₂O-Rest | aus N₂O | Heizen | Summe |\n|---|---|---|---|---|\n| ohne Behandlung | 1000 t | 273 000 t | 0 t | **273 000 t** |\n| leer, 1100 °C | 10 t | 2 730 t | 40 000 t | **42 730 t** |\n| Katalysator, 430 °C | 50 t | 13 650 t | 3 000 t | **16 650 t** |\n\n**Urteil:** Die Fabrik sollte den Katalysator einsetzen. Mein Maßstab ist eine möglichst kleine Klimawirkung, wobei der zusätzliche Abfall in einem vertretbaren Verhältnis bleiben muss. Der Katalysator lässt zwar mehr N₂O durch als das heiße Rohr, braucht aber viel weniger Heizung. Er spart jährlich 256 350 t gegenüber keiner Behandlung und 26 080 t gegenüber dem heißen Rohr.\n\nDem stehen 30 t Deponieabfall in zehn Jahren gegenüber, also im Schnitt 3 t pro Jahr. In zehn Jahren werden dafür 260 800 t CO₂-Äquivalente gegenüber dem heißen Rohr vermieden. Das wiegt für mich klar stärker, solange die Deponie sicher ist und nichts ausgewaschen wird. Zur Herstellung des Katalysators habe ich keine Angaben.\n\n**Außerhalb der Fabrik** bleiben die 1200 t N₂O von den Feldern: 1200 · 273 = **327 600 t CO₂-Äquivalente pro Jahr**. Das ist mehr als die ganze unbehandelte Fabrik, und der Katalysator ändert daran nichts.\n\n**B · Genügt ein Zehntel?**\n\n**Richtig:** Der Katalysator wird im Kreislauf zurückgebildet und in der Gesamtreaktion nicht verbraucht. 3 t würden auch Rohstoffe und Abfall sparen.\n\n**Falsch:** Er nimmt sehr wohl teil, denn an den Eisen-Plätzen wird O gebunden und später wieder als O₂ abgegeben. Deshalb ist die Menge nicht egal. Jeder Platz kann pro Zeit nur begrenzt viele N₂O-Teilchen umsetzen. Mit 3 t gibt es bei gleichem Material nur ein Zehntel der Plätze, und N₂O-Teilchen treffen beim Durchströmen seltener auf einen freien Platz.\n\n**Erwartung:** Bei gleichem Gasstrom und gleicher Temperatur zerfällt weniger als 95 % des N₂O, es entweicht also mehr.\n\n**Nicht sicher:** Wie groß der Anteil dann ist, zeigt die Tabelle nicht, weil nur eine Katalysatormenge gemessen wurde. Man darf nicht einfach auf 9,5 % schließen, denn der Umsatz muss nicht proportional zur Masse sein. Dafür bräuchte man einen Versuch mit einem Zehntel der Menge. Schon jeder Prozentpunkt weniger bedeutet 10 t N₂O mehr, also 2 730 t CO₂-Äquivalente pro Jahr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden, mit 12 von 12 Punkten!** 🎉 Nach meiner Bewertung hast du die Prüfung **„Ein Gas, das hundert Jahre bleibt“** gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung im Einzelnen**\n\n**A1 · Stöße, Erhitzen und Katalysator, Wärme: 3/3**\nDu hast die drei Rohre mit der Aktivierungsenergie erklärt. Den Unterschied hast du sehr klar formuliert: Erhitzen gibt den Teilchen mehr Energie und lässt die Hürde gleich. Der Katalysator senkt die Hürde über einen anderen Weg, und die Energie der Teilchen bleibt gleich. Mit 82 kJ/mol ist die Begründung richtig, auch der Hinweis, dass die Heizwärme nicht mitzählt. Die Ergebnisse 812 kJ und 779 kJ stimmen. Der Unterschied kommt nur von der umgesetzten Menge.\n\n**A2 · Teilschritte aus den Laborbeobachtungen: 3/3**\nZ + N₂O → Z–O + N₂ und 2 Z–O → 2 Z + O₂ ist genau der erwartete Kreislauf. Du hast erklärt, warum die Reaktion stoppt (alle Plätze mit O besetzt) und warum sie nach dem Erhitzen wieder läuft. Die Sauerstoffbilanz stimmt: 0,20 mmol O-Atome entsprechen 0,10 mmol O₂, also bleibt kein zusätzlicher Sauerstoff zurück.\n\n**A3 · Jahresbilanz und Urteil: 3/3**\nAlle drei Summen sind richtig: 273 000 t, 42 730 t und 16 650 t. Dein Maßstab ist klar, und du hast den Abfall ausdrücklich gegen die Klimawirkung gewichtet (3 t pro Jahr gegen über 26 000 t CO₂-Äquivalente Einsparung), unter der Bedingung einer sicheren Deponie. Auch die Felder hast du genannt und mit 327 600 t sogar umgerechnet. Das ist mehr als die unbehandelte Fabrik, ein starker Punkt.\n\n**B · Genügt ein Zehntel?: 3/3**\nDu hast richtig anerkannt, dass weniger Katalysator Rohstoffe und Abfall spart. Die Behauptung „nimmt nicht teil“ hast du mit der vorübergehenden Belegung der Eisen-Plätze widerlegt. Besonders gut: Du schließt nicht einfach auf 9,5 %, sondern sagst, dass die Tabelle nur eine Katalysatormenge zeigt und der Umsatz nicht proportional sein muss. Die Musterlösung ergänzt hier noch eine Überlegung: Die 5 % Restgas bei 30 t beweisen nicht, dass die Plätze schon voll ausgelastet sind. Manche Moleküle könnten auch einfach an den Plätzen vorbeiströmen. Deshalb müsste die Fabrik einen Versuch machen. Genau zu diesem Schluss bist du auch gekommen.\n\nInsgesamt hast du sehr sauber, vollständig und mit guten Proben gearbeitet.\n\nAls Nächstes kommt das Thema **„Gleichgewichtsdynamik nachweisen“**: Warum scheint eine Reaktion stillzustehen, obwohl auf der Teilchenebene noch etwas passiert? Möchtest du weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b5a83592-face-58c8-8e32-4ad4d95c6915",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b5a83592-face-58c8-8e32-4ad4d95c6915",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b5a83592-face-58c8-8e32-4ad4d95c6915",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81373fb7-2a4a-5b2c-acd0-b4e775acaa65",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.4,
+    "learner": 19.4
+   }
+  }
+ ]
+}

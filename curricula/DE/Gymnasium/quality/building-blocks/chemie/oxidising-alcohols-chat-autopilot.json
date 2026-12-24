@@ -1,0 +1,753 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "5e37f908-5ad3-5e0a-bdf3-fc9ffe9150d9",
+ "label": "oxidising-alcohols",
+ "title": "Alkanole oxidieren",
+ "taskId": "31a205a7-e048-5e1d-8911-3f81e17040c0",
+ "contentSha256": "sha256:c4153a7e566cf22b78b900d0f6dd4368aa3d92192d1bc416e0db0d5384944683",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "the-greenhouse-effect-and-climate-action",
+   "carbon-goes-round",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "comparing-fuels-fairly",
+   "fuel-from-the-field"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 286,
+  "conversations": 33,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/autopilot/walk-autopilot-transcript-286.json",
+   "finalSha256": "sha256:f1a2c14b2e248e160387da1be88b2607f7523b7181c457b794bf701558a8c8da",
+   "sha256": "sha256:8afec654ee5dbca3a1f693972f90c9c8b5554a687b851fdee6bb6cb65f68ee7e",
+   "bytes": 1061853,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 87,
+   "firstGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+   "chosenBy": "backend",
+   "startedInTurn": 86
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+     "completed": true,
+     "turn": 89,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+     "completed": true,
+     "turn": 92,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 90,
+   "conversation": 19,
+   "stoppedAtGoalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 91,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "31a205a7-e048-5e1d-8911-3f81e17040c0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:948a090fd5e09ba511ab77b570529c55b584add3da784d781d21d48615e41b29",
+    "rubricRevision": "sha256:65085cede891e889deb52636996c226f85f48a14278b20c9cfc87c2d4bbbfc9a",
+    "fingerprint": "sha256:9d2bb1fbc4561ab058c66980bdf64e8555029ce5ca62b86e01c5fdae474d0f83",
+    "passedAt": "2026-12-24T14:49:15.685629Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 93,
+   "taskCoverage": 1,
+   "handedInTurn": 94,
+   "evaluatedInTurn": 94,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 94,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 94,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:948a090fd5e09ba511ab77b570529c55b584add3da784d781d21d48615e41b29",
+    "rubricRevision": "sha256:65085cede891e889deb52636996c226f85f48a14278b20c9cfc87c2d4bbbfc9a",
+    "fingerprint": "sha256:9d2bb1fbc4561ab058c66980bdf64e8555029ce5ca62b86e01c5fdae474d0f83",
+    "passedAt": "2026-12-24T14:49:15.685629Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "toTitle": "Aldehyd- und Keton-Nachweise durchführen und deuten",
+   "to": {
+    "block": "a-silver-mirror-in-a-test-tube",
+    "unitId": "90f6012a-1358-58ad-93f6-b837465fb59e"
+   },
+   "turn": 94,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 86,
+   "goalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 89,
+   "goalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 92,
+   "goalId": "31a205a7-e048-5e1d-8911-3f81e17040c0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 94,
+   "goalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:46:39.381Z",
+   "endedAt": "2026-12-24T14:47:38.457Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:47:39.198Z",
+   "endedAt": "2026-12-24T14:49:26.355Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2": "Oxidierbarkeit von Alkanolen vergleichen",
+  "5851b53a-162b-5c17-9269-510ee54ad846": "Oxidationsprodukte von Alkanolen erklären",
+  "31a205a7-e048-5e1d-8911-3f81e17040c0": "Das Oxidationsmittel wird zu Wasser",
+  "973c12d9-d863-5292-8c68-9c80cdacf9e2": "Aldehyd- und Keton-Nachweise durchführen und deuten",
+  "b46ebd4b-8829-504d-b46f-4c8fc091da9e": "Wasser im Tank",
+  "a25a19ed-aec3-59cc-ae28-31d98746cb9d": "Ethanolwirkungen im Körper und Alltagsrisiken einordnen"
+ },
+ "cost": {
+  "coachUsd": 1.3161,
+  "learnerUsd": 0.1461,
+  "totalUsd": 1.4622
+ },
+ "startedAt": "2026-12-24T14:46:39.381Z",
+ "finishedAt": "2026-12-24T14:49:26.355Z",
+ "transcript": [
+  {
+   "index": 86,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Umzug im Tank**\n\nEthanol hat zwei Seiten: den unpolaren Rest CH₃–CH₂ und die polare OH-Gruppe.\n- **Im Benzin:** Der unpolare Rest passt zu den Kohlenwasserstoffen, zwischen beiden wirken Van-der-Waals-Kräfte. Die OH-Gruppe findet dort keinen Partner für Wasserstoffbrücken.\n- **Mit Wasser:** Die OH-Gruppe kann mit Wasser viele Wasserstoffbrücken bilden (O–H des einen zum freien Elektronenpaar am O des anderen). Der Rest ist so kurz, dass er kaum stört.\n\nKommt genug Wasser dazu, sind die H-Brücken zum Wasser viel stärker als die Van-der-Waals-Kräfte zum Benzin. Deshalb wandert der größte Teil des Ethanols ins Wasser. Das Benzin ist unpolar, mischt sich nicht mit Wasser und schwimmt wegen der geringeren Dichte oben.\n\n**Siedetemperaturen**\n- **Cyclohexan (84 u):** nur Van-der-Waals-Kräfte, sie gehen vom ganzen Molekül (dem CH₂-Ring) aus.\n- **Butanon (72 u):** Van-der-Waals-Kräfte und dazu Dipol-Dipol-Kräfte von der C=O-Gruppe (O δ⁻, C δ⁺). Keine H-Brücken, weil kein H am O sitzt.\n- **Ethanol (46 u):** Van-der-Waals-Kräfte (vor allem am CH₃–CH₂), Dipol und Wasserstoffbrücken von der OH-Gruppe.\n\nJe leichter das Molekül, desto schwächer sind die Van-der-Waals-Kräfte, aber desto stärker ist hier die zusätzliche Kraft (keine, Dipol, H-Brücke). Das gleicht sich ungefähr aus, deshalb braucht man bei allen dreien ähnlich viel Energie zum Verdampfen: 81, 80 und 78 °C.\n\n**Schüttelprobe**\n- **P (28 mL):** Das Benzin enthält **Ethanol**. Die untere Schicht ist um 8 mL gewachsen, weil das Ethanol durch die H-Brücken ins Wasser geht.\n- **Q (20 mL):** **ETBE oder kein Zusatz**, das kann man so nicht unterscheiden. ETBE hat zwar ein O, das H-Brücken von Wasser annehmen kann, aber kein H am O und große unpolare Teile (Ethylgruppe und drei CH₃-Gruppen). Es bleibt deshalb fast ganz im Benzin.\n\nAnteil bei P: 28 mL − 20 mL = 8 mL, und 8 mL / 100 mL = **8 %** (Volumenprozent).\nAnnahme: Das ganze Ethanol geht ins Wasser, sonst geht nichts in die andere Schicht, und die Volumina addieren sich einfach. Da vielleicht etwas Ethanol oben bleibt, könnten es auch etwas mehr als 8 % sein.\n\n**B · Butan-1-ol**\n\n**Richtig:** Butan-1-ol bildet wegen der OH-Gruppe Wasserstoffbrücken, und es siedet höher als Ethanol.\n\n**Erster Fehler:** Aus dem höheren Siedepunkt folgt nicht, dass die H-Brücken stärker sind. Beide haben eine OH-Gruppe. Der Unterschied kommt vor allem von der längeren Kette, also von stärkeren Van-der-Waals-Kräften.\n\n**Zweiter Fehler:** Der Siedepunkt sagt etwas über die Kräfte zwischen gleichen Molekülen. Beim Lösen geht es darum, wie gut die Moleküle mit Wasser wechselwirken. Die lange unpolare Kette kann keine H-Brücken bilden und stört die H-Brücken im Wasser. Deshalb lösen sich nur rund 80 g pro Liter.\n\n**Schüttelprobe:** Die untere Schicht wächst nur wenig. Grob geschätzt: 80 g/L sind in 20 mL Wasser etwa 1,6 g, also rund 2 mL (bei einer angenommenen Dichte von 0,8 g/mL). Weil das Butan-1-ol auch gern im Benzin bleibt, erwarte ich eher weniger, also etwa 20 bis 22 mL.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nDie Prüfung **„Wasser im Tank“** ist damit gemeistert und gespeichert.\n\n**A1 · Umzug im Tank (3/3)**\nDu hast beide Seiten des Moleküls genutzt. Über den kurzen unpolaren Rest erklärst du, warum das Gemisch vorher klar war (Van-der-Waals-Kräfte zum Benzin). Über die OH-Gruppe erklärst du, warum Ethanol ins Wasser wechselt (viele Partner für Wasserstoffbrücken). Ein Gedanke aus der Musterlösung als Ergänzung: Im Benzin findet die OH-Gruppe nur bei den wenigen anderen Ethanolmolekülen einen H-Brücken-Partner. Durch das Wasser kommen plötzlich sehr viele dazu.\n\n**A2 · Siedetemperaturen (3/3)**\nDie Zuordnung ist richtig: Cyclohexan hat nur Van-der-Waals-Kräfte, Butanon zusätzlich Dipol-Dipol-Kräfte von der C=O-Gruppe, Ethanol zusätzlich H-Brücken von der OH-Gruppe. Deinen Ausgleichsgedanken („leichter, dafür stärkere Zusatzkraft“) formuliert die Musterlösung genauso.\n\n**A3 · Schüttelprobe (3/3)**\nP enthält Ethanol. Bei Q lässt du ETBE und „kein Zusatz“ beide offen und begründest das sauber: ETBE hat zwar ein O mit freien Elektronenpaaren, aber kein H am O und einen großen unpolaren Teil. Die 8 % sind richtig gerechnet, und du nennst die Annahmen (Ethanol geht vollständig über, Volumina addieren sich) samt Richtung der Abweichung. Das ist vorbildlich.\n\n**B · Emils Überlegung (3/3)**\nDu benennst, was stimmt (H-Brücken, höhere Siedetemperatur), und zeigst beide Fehler: Die höhere Siedetemperatur kommt von der längeren Kette, nicht von stärkeren H-Brücken. Und beim Lösen zählen die Kräfte zum Wasser, nicht die zwischen gleichen Molekülen. Deine Abschätzung (höchstens 1,6 g, also rund 2 mL) geht sogar über die Musterlösung hinaus, die nur sagt, dass die Schicht „nur wenig“ wächst.\n\n---\n\nAls Nächstes käme das Lernziel **„Oxidierbarkeit von Alkanolen vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b46ebd4b-8829-504d-b46f-4c8fc091da9e",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.7,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Oxidierbarkeit von Alkanolen vergleichen\n\nEin Experiment zum Einstieg:\n\nEine Lehrkraft glüht drei Kupferbleche aus, bis sie mit schwarzem Kupferoxid (CuO) überzogen sind. Dann taucht sie jedes Blech heiß in ein anderes Alkanol. Alle drei Alkanole haben dieselbe Summenformel, C₄H₁₀O:\n\n| Alkanol | Halbstrukturformel | Blech danach |\n| --- | --- | --- |\n| Butan-1-ol | CH₃–CH₂–CH₂–CH₂–OH | rot |\n| Butan-2-ol | CH₃–CH₂–CH(OH)–CH₃ | rot |\n| 2-Methylpropan-2-ol | CH₃–C(CH₃)(OH)–CH₃ | schwarz |\n\nZwei Bleche werden wieder kupferrot, aber eines bleibt schwarz.\n\n**Was meinst du: Woran liegt das?** Ein Tipp: Schau dir das Kohlenstoffatom an, an dem die OH-Gruppe hängt. Wie viele Wasserstoffatome trägt es in jedem der drei Alkanole?\n\nSchreib einfach deine erste Idee auf. Du kannst auch gleich mit einer Erklärung von mir anfangen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a25a19ed-aec3-59cc-ae28-31d98746cb9d"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Am C-Atom mit der OH-Gruppe hat Butan-1-ol zwei H-Atome, Butan-2-ol eins und 2-Methylpropan-2-ol keins. Ich vermute, dass das CuO beim Oxidieren genau so ein H-Atom (zusammen mit dem H der OH-Gruppe) braucht, deshalb bleibt beim tertiären Alkohol das Blech schwarz.",
+   "coach": [
+    "Genau richtig, das ist der Kern! Ich ergänze noch ein paar Punkte:\n\n**1. Einordnung:** Entscheidend ist, mit wie vielen anderen C-Atomen das C-Atom mit der OH-Gruppe verbunden ist:\n- höchstens eins → **primär** (Butan-1-ol, 2 H-Atome)\n- zwei → **sekundär** (Butan-2-ol, 1 H-Atom)\n- drei → **tertiär** (2-Methylpropan-2-ol, kein H-Atom)\n\n**2. Was passiert:** Beim Oxidieren bekommt dieses C-Atom eine C=O-Doppelbindung. Dafür muss es eine andere Bindung aufgeben, und am leichtesten geht das mit der Bindung zu einem H-Atom. Dieses H und das H der OH-Gruppe bilden mit dem O aus dem CuO Wasser:\n\nCH₃–CH₂–CH(OH)–CH₃ + CuO → CH₃–CH₂–CO–CH₃ + Cu + H₂O\n\nDie Oxidationszahl des C-Atoms steigt von 0 auf +II, die von Kupfer sinkt von +II auf 0. Deshalb wird das Blech rot. Beim tertiären Alkanol müsste stattdessen eine C–C-Bindung brechen, und das schafft CuO nicht.\n\n**3. Primär vs. sekundär:** Primäre Alkanole haben zwei H-Atome an dieser Stelle. Mit genug Oxidationsmittel lassen sie sich deshalb zweimal nacheinander oxidieren, sekundäre nur einmal.\n\n**4. Achte auf die Bedingungen:** „Tertiäre Alkanole lassen sich nicht oxidieren“ gilt nur unter milden Bedingungen. In einer Flamme verbrennen alle drei, denn dort brechen auch C–C-Bindungen:\nC₄H₁₀O + 6 O₂ → 4 CO₂ + 5 H₂O\n\n**5. Vorsicht beim Namen:** Butan-2-ol und 2-Methylpropan-2-ol haben beide eine „2“ im Namen. Das eine ist trotzdem sekundär, das andere tertiär.\n\n---\n\n**Jetzt bist du dran: „Drei Gläser, zwei werden farblos“**\n\nDrei Reagenzgläser enthalten eine saure Lösung mit violetten MnO₄⁻-Ionen. Diese Ionen sind ein Oxidationsmittel. Wenn sie Elektronen aufnehmen, werden sie zu fast farblosen Mn²⁺-Ionen. Bindungen zwischen Kohlenstoffatomen brechen unter diesen Bedingungen nicht. In jedes Glas kommt ein anderes Alkanol: Pentan-1-ol, Pentan-3-ol oder 2-Methylbutan-2-ol. Nach einigen Minuten sind Glas 1 und Glas 3 farblos. Glas 2 ist noch violett.\n\na) Schreib die drei Halbstrukturformeln auf. Welches Alkanol ist primär, welches sekundär, welches tertiär? Bestimme jedes Mal auch die Oxidationszahl des C-Atoms mit der Hydroxygruppe.\n\nb) Welches Alkanol war in Glas 2? Begründe. Was weißt du über Glas 1 und Glas 3, und was verrät der Versuch nicht?\n\nc) Jemand behauptet: „2-Methylbutan-2-ol lässt sich nicht oxidieren.“ Unter welchen Bedingungen stimmt das? Nenne eine Reaktion, bei der es nicht stimmt, und stell ihre Gleichung auf.\n\nLass dir Zeit. Du kannst die Teile auch einzeln schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n| Alkanol | Halbstrukturformel | Typ | Oxidationszahl |\n| --- | --- | --- | --- |\n| Pentan-1-ol | CH₃–CH₂–CH₂–CH₂–CH₂–OH | primär (1 C-Nachbar, 2 H) | −I |\n| Pentan-3-ol | CH₃–CH₂–CH(OH)–CH₂–CH₃ | sekundär (2 C-Nachbarn, 1 H) | 0 |\n| 2-Methylbutan-2-ol | CH₃–C(CH₃)(OH)–CH₂–CH₃ | tertiär (3 C-Nachbarn, kein H) | +I |\n\nRechenweg für das C-Atom mit der OH-Gruppe: Die Bindung zu O zählt +1, jede Bindung zu H −1 und jede Bindung zu C 0.\n- primär: +1 − 2 = −1\n- sekundär: +1 − 1 = 0\n- tertiär: +1\n\n**b)** In Glas 2 war 2-Methylbutan-2-ol. Es hat am C-Atom mit der OH-Gruppe kein H-Atom. Für eine C=O-Bindung müsste eine C–C-Bindung brechen, und das passiert unter diesen Bedingungen nicht. Deshalb werden keine Elektronen an MnO₄⁻ abgegeben, und die Lösung bleibt violett.\n\nIn Glas 1 und 3 waren Pentan-1-ol und Pentan-3-ol, beide wurden oxidiert. Der Versuch verrät aber nicht, welches in welchem Glas war, weil beide die Lösung entfärben. Er zeigt auch nicht, welches Produkt entstanden ist. Beim primären könnte es Pentanal oder Pentansäure sein, beim sekundären wäre es Pentan-3-on.\n\n**c)** Die Aussage stimmt nur unter milden Bedingungen, bei denen keine C–C-Bindungen brechen (z. B. mit CuO oder hier mit der sauren MnO₄⁻-Lösung). Bei der Verbrennung stimmt sie nicht:\n\n2 C₅H₁₂O + 15 O₂ → 10 CO₂ + 12 H₂O\n\nProbe: links und rechts 10 C, 24 H und 32 O.",
+   "coach": [
+    "Sehr gut gelöst! Deine Antwort ist in allen Teilen korrekt:\n\n- **a)** Alle drei Formeln, die Einordnung in primär, sekundär und tertiär und die Oxidationszahlen −I, 0 und +I stimmen. Mit dem Rechenweg über die Bindungspartner hast du die Oxidationszahlen auch sauber begründet.\n- **b)** Du hast Glas 2 mit dem fehlenden H-Atom begründet. Außerdem hast du gesehen, dass der Versuch Glas 1 und Glas 3 nicht unterscheidet und nichts über die Produkte verrät. Genau diese Grenze des Versuchs zu erkennen, ist der anspruchsvolle Teil.\n- **c)** Du hast die Behauptung auf milde Bedingungen eingeschränkt, und die Verbrennungsgleichung ist richtig ausgeglichen, inklusive Probe.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** („Oxidierbarkeit von Alkanolen vergleichen“), und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes steht das Thema **„Oxidationsprodukte von Alkanolen erklären“** an. Es knüpft direkt an das an, was du gerade gezeigt hast. Wollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "858d56e0-ab8f-51a4-b07e-7d9d94cab8e2",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! Dein Fortschritt ist gespeichert. Wenn du wieder weitermachen willst, startest du auf skillpilot.com einfach über „Lernen starten“ eine neue Sitzung. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.4
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Oxidationsprodukte von Alkanolen erklären\n\nDu hast schon mit diesem Ziel angefangen. Falls du aus einer früheren Sitzung etwas gelöst hast: Was war das, kurz gesagt? Ich sehe frühere Gespräche nicht.\n\n**Worum es geht:** Offener Wein wird nach ein paar Wochen sauer, weil aus Ethanol Essigsäure entsteht. Aus Propan-2-ol im Desinfektionsmittel entsteht dagegen nie eine Säure. Das liegt an dem Kohlenstoffatom, das die OH-Gruppe trägt:\n\n- **Primäres Alkanol** (z. B. Ethanol, C-Atom mit 2 H): Zuerst entsteht ein **Aldehyd** (Oxidationszahl −I → +I), dann eine **Carbonsäure** (+I → +III). Danach hängt kein H mehr an diesem C-Atom, und unter milden Bedingungen geht es nicht weiter.\n- **Sekundäres Alkanol** (z. B. Propan-2-ol, C-Atom mit 1 H): Es entsteht nur ein **Keton** (0 → +II). Für eine Säure müsste eine C–C-Bindung brechen, und das passiert unter milden Bedingungen nicht.\n\n**Aufgabe: Eine Säure für haltbares Brot**\n\nPropansäure, CH₃–CH₂–COOH, schützt Brot vor Schimmel. Man kann sie aus Propan-1-ol und Sauerstoff herstellen. Ein Katalysator beschleunigt die Reaktion.\n\n1. Welcher Stoff entsteht dabei unterwegs? Stell für beide Schritte eine Gleichung mit O₂ auf. Gib an, wie sich die Oxidationszahl des Kohlenstoffatoms ändert, das die Hydroxygruppe trägt.\n2. Ein Betrieb möchte nur den Zwischenstoff haben. Er siedet bei 49 °C, Propan-1-ol bei 97 °C und Propansäure bei 141 °C. Wie lässt sich verhindern, dass der Zwischenstoff weiter oxidiert wird?\n3. Menthol ist der kühlende Stoff der Minze. Das Kohlenstoffatom mit seiner Hydroxygruppe trägt ein Wasserstoffatom und ist mit zwei Kohlenstoffatomen verbunden. Oxidiert man Menthol, entsteht Menthon. Zu welcher Stoffklasse gehört Menthon? Warum wird daraus unter milden Bedingungen keine Carbonsäure?\n\nLöse die Aufgabe am besten allein. Wenn dir etwas unklar ist, frag einfach, dann erkläre ich es dir noch einmal genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a25a19ed-aec3-59cc-ae28-31d98746cb9d"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.9
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Unterwegs entsteht **Propanal** (ein Aldehyd).\n\n- Schritt 1: 2 CH₃–CH₂–CH₂–OH + O₂ → 2 CH₃–CH₂–CHO + 2 H₂O\n- Schritt 2: 2 CH₃–CH₂–CHO + O₂ → 2 CH₃–CH₂–COOH\n\nOxidationszahl des C-Atoms mit der OH-Gruppe:\n- Im Propan-1-ol: 2 H (je −1), 1 O (+1), 1 C (0), also **−I**.\n- Im Propanal: 1 H (−1), doppelt gebundenes O (+2), also **+I**.\n- In der Propansäure: =O (+2) und –OH (+1), also **+III**.\n\nKontrolle: Pro Schritt geben 2 Moleküle zusammen 4 Elektronen ab, und O₂ nimmt 4 auf. Die Atome stimmen auf beiden Seiten auch.\n\n**2.** Man destilliert das Propanal direkt während der Reaktion ab. Dazu hält man die Temperatur über 49 °C, aber unter 97 °C. Dann verdampft das Propanal sofort und kommt weg vom Oxidationsmittel und Katalysator, während das Propan-1-ol größtenteils flüssig im Gefäß bleibt. Die Säure kann so kaum entstehen.\n\n**3.** Menthol ist ein **sekundäres Alkanol**, deshalb ist Menthon ein **Keton**. Das C-Atom der C=O-Gruppe hat kein H mehr und ist mit zwei C-Atomen verbunden. Damit daraus eine Carbonsäure wird, müsste eine C–C-Bindung brechen, und das passiert unter milden Bedingungen nicht.",
+   "coach": [
+    "Sehr gut gelöst, alles stimmt:\n\n- **Teil 1:** Du hast Propanal als Zwischenstoff erkannt und beide Gleichungen richtig ausgeglichen. Die Oxidationszahlen −I → +I → +III passen. Deine Elektronenbilanz (pro Schritt 4 e⁻ abgegeben, 4 e⁻ von O₂ aufgenommen) ist eine gute zusätzliche Kontrolle.\n- **Teil 2:** Das Propanal direkt bei einer Temperatur zwischen 49 °C und 97 °C abzudestillieren ist genau die richtige Idee. So kommt der Aldehyd weg vom Oxidationsmittel, bevor er weiter reagieren kann.\n- **Teil 3:** Menthon ist ein Keton. Deine Begründung stimmt: An dem C-Atom hängt kein H mehr, und für eine Säure müsste eine C–C-Bindung brechen.\n\nDamit hast du dieses Lernziel aus meiner Sicht gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes kommt die Prüfung **„Das Oxidationsmittel wird zu Wasser“**. Sie läuft wie eine schriftliche Arbeit: Du löst alle Teile allein und gibst sie zusammen ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5851b53a-162b-5c17-9269-510ee54ad846",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "31a205a7-e048-5e1d-8911-3f81e17040c0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31a205a7-e048-5e1d-8911-3f81e17040c0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Oxidationsmittel wird zu Wasser\n\nEs gibt höchstens **12 Punkte**. Bearbeite alle Teile allein und gib sie zusammen ab. Vor der Abgabe kann ich nichts prüfen oder bestätigen und keine Tipps geben.\n\n---\n\nManche Oxidationsmittel enthalten giftige Schwermetalle, die als Abfall übrig bleiben. Aus Wasserstoffperoxid, H₂O₂, wird dagegen nur Wasser. Es kann Alkanole bei etwa 90 °C oxidieren, wenn ein Katalysator die Reaktion beschleunigt. Bindungen zwischen Kohlenstoffatomen bleiben dabei bestehen. Nebenreaktionen vernachlässigst du. In drei Kolben kommt je ein Alkanol mit der Summenformel C₆H₁₄O, dazu so viel Wasserstoffperoxid, dass am Ende noch etwas übrig ist. Alle drei Moleküle sind verzweigt. In den Formeln steht (CH₂)₂ für zwei CH₂-Gruppen hintereinander.\n\n| Kolben | Alkanol | Halbstrukturformel |\n| --- | --- | --- |\n| 1 | 2-Methylpentan-1-ol | CH₃–(CH₂)₂–CH(CH₃)–CH₂–OH |\n| 2 | 4-Methylpentan-2-ol | CH₃–CH(CH₃)–CH₂–CH(OH)–CH₃ |\n| 3 | 2-Methylpentan-2-ol | CH₃–(CH₂)₂–C(CH₃)(OH)–CH₃ |\n\n**A · Drei Kolben.** Welches Alkanol ist primär, welches sekundär, welches tertiär? In welchen Kolben wird das Alkanol oxidiert? Begründe mit dem Bau an dem Kohlenstoffatom, das die Hydroxygruppe trägt. Jede Kette hat eine Verzweigung. Bei welchem Alkanol kommt es auf sie an, bei welchen nicht? Gilt deine Antwort auch in einer Flamme?\n\nWelcher organische Stoff ist am Ende in jedem Kolben? Stell für jeden Reaktionsschritt eine Gleichung mit H₂O₂ auf und nenne die Stoffklasse, die dabei entsteht. Gib auch an, wie sich die Oxidationszahl des reagierenden Kohlenstoffatoms ändert.\n\nEin viertes Alkanol hat die Summenformel C₅H₁₂O und ein verzweigtes Kohlenstoffgerüst. Auch hier bleibt Wasserstoffperoxid übrig. Jedes Molekül des Alkanols hat genau ein Molekül H₂O₂ verbraucht. Welche Halbstrukturformel hat das Alkanol? Begründe jeden Schritt. Welcher Stoff ist daraus entstanden?\n\n**B · Zwei Gruppen in einem Molekül.** Ein anderer Stoff trägt zwei Hydroxygruppen: HO–CH₂–(CH₂)₅–CH(OH)–CH₃. Mia sagt: „Hydroxygruppe ist Hydroxygruppe. Also reagieren beide, und an beiden Stellen entsteht dasselbe.“ Was stimmt, was nicht? Stell die Halbstrukturformel des Stoffes auf, der mit genug Wasserstoffperoxid entsteht. Wie viele Moleküle H₂O₂ braucht ein Molekül des Ausgangsstoffs dafür?\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "31a205a7-e048-5e1d-8911-3f81e17040c0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Drei Kolben**\n\n**Einteilung** (Nachbarn und H am C-Atom mit der OH-Gruppe):\n- Kolben 1, 2-Methylpentan-1-ol: **primär** (1 C-Nachbar, 2 H), wird oxidiert.\n- Kolben 2, 4-Methylpentan-2-ol: **sekundär** (2 C-Nachbarn, 1 H), wird oxidiert.\n- Kolben 3, 2-Methylpentan-2-ol: **tertiär** (3 C-Nachbarn, kein H), wird nicht oxidiert. Für eine C=O-Doppelbindung müsste an diesem C-Atom ein H weg, oder eine C–C-Bindung müsste brechen.\n\n**Verzweigung:** Es kommt nur bei Kolben 3 auf sie an, weil die Methylgruppe dort direkt am C-Atom mit der OH-Gruppe sitzt und es tertiär macht. In Kolben 1 und 2 sitzt sie an einem anderen C-Atom und ändert nichts daran, ob das Alkanol oxidiert wird.\n\n**Flamme:** Dort gilt das nicht. Bei der Verbrennung brechen auch die C–C-Bindungen, und alle drei Alkanole, auch das tertiäre, verbrennen (bei genug Sauerstoff) zu CO₂ und H₂O.\n\n**Gleichungen**\n\nKolben 1:\n1. CH₃–(CH₂)₂–CH(CH₃)–CH₂OH + H₂O₂ → CH₃–(CH₂)₂–CH(CH₃)–CHO + 2 H₂O\nEs entsteht ein **Aldehyd** (2-Methylpentanal), Oxidationszahl −I → +I.\n2. CH₃–(CH₂)₂–CH(CH₃)–CHO + H₂O₂ → CH₃–(CH₂)₂–CH(CH₃)–COOH + H₂O\nEs entsteht eine **Carbonsäure** (2-Methylpentansäure), +I → +III.\n\nAm Ende liegt die **2-Methylpentansäure** vor, weil H₂O₂ übrig bleibt.\n\nKolben 2:\nCH₃–CH(CH₃)–CH₂–CH(OH)–CH₃ + H₂O₂ → CH₃–CH(CH₃)–CH₂–CO–CH₃ + 2 H₂O\nEs entsteht ein **Keton** (4-Methylpentan-2-on), 0 → +II. Das ist der Endstoff.\n\nKolben 3: keine Reaktion, am Ende liegt noch **2-Methylpentan-2-ol** vor.\n\n**Viertes Alkanol**\n- Es verbraucht H₂O₂, also ist es nicht tertiär (das würde 0 verbrauchen).\n- Es ist nicht primär, denn mit überschüssigem H₂O₂ ginge es bis zur Säure und würde 2 Moleküle verbrauchen.\n- Also ist es **sekundär**.\n- Mit verzweigtem Gerüst und 5 C-Atomen passt dann nur **CH₃–CH(CH₃)–CH(OH)–CH₃** (3-Methylbutan-2-ol).\n\nDaraus entsteht das Keton **CH₃–CH(CH₃)–CO–CH₃** (3-Methylbutan-2-on).\n\n**B · Zwei Gruppen in einem Molekül**\n\nMia hat teilweise recht: **Beide** Gruppen werden oxidiert, weil an beiden C-Atomen H hängt. Falsch ist, dass dasselbe entsteht:\n- Die endständige Gruppe ist primär. Sie wird über den Aldehyd zur **Carboxygruppe** (−I → +III).\n- Die Gruppe am vorletzten C-Atom ist sekundär. Sie wird nur zur **Ketogruppe** (0 → +II).\n\nProdukt: **HOOC–(CH₂)₅–CO–CH₃**\n\nEin Molekül braucht **3 Moleküle H₂O₂** (2 für die primäre, 1 für die sekundäre Gruppe):\n\nHO–CH₂–(CH₂)₅–CH(OH)–CH₃ + 3 H₂O₂ → HOOC–(CH₂)₅–CO–CH₃ + 5 H₂O\n\nKontrolle: H: 18 + 6 = 24 und 14 + 10 = 24. O: 2 + 6 = 8 und 3 + 5 = 8. Die Elektronen passen auch: 4 + 2 = 6 = 3 · 2.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden!** 🎉 Ich habe die Prüfung „Das Oxidationsmittel wird zu Wasser“ als gemeistert gewertet, und das ist gespeichert.\n\n**Die Bewertung im Einzelnen:**\n\n- **A1 · Einteilung und Begründung (3/3):** Du hast primär, sekundär und tertiär richtig über die H-Atome und die C-Nachbarn begründet. Auch richtig: Beim tertiären Alkanol müsste eine C–C-Bindung brechen. Die Verzweigung zählt nur in Kolben 3, und in der Flamme verbrennen alle drei. Alles vollständig.\n- **A2 · Gleichungen und Oxidationszahlen (3/3):** Beide Schritte für Kolben 1 und die Gleichung für Kolben 2 sind korrekt ausgeglichen. Kolben 3 bleibt unverändert. Die Oxidationszahlen −I → +I → +III und 0 → +II stimmen. Dass du die Produkte auch benannt hast (2-Methylpentansäure, 4-Methylpentan-2-on), ist ein schöner Zusatz.\n- **A3 · Rückwärtsfrage (3/3):** Dein Ausschlussverfahren ist sauber: Ein tertiäres Alkanol würde 0 Moleküle H₂O₂ verbrauchen, ein primäres 2, also ist es sekundär. Damit kommst du auf 3-Methylbutan-2-ol und das Keton 3-Methylbutan-2-on. Die Musterlösung begründet das Gerüst noch ausdrücklich: Beide übrigen C-Atome müssen am selben Nachbarn hängen, sonst wäre die Kette unverzweigt. Mit „nur dieses passt“ hast du dasselbe gemeint.\n- **B · Zwei Gruppen (3/3):** Du hast richtig unterschieden, was an Mias Aussage stimmt und was nicht. Das Produkt HOOC–(CH₂)₅–CO–CH₃ und die 3 Moleküle H₂O₂ stimmen. Die vollständige Gleichung mit Atom- und Elektronenkontrolle hat die Aufgabe gar nicht verlangt, sie stimmt aber auch.\n\nSehr präzise und gut begründet gearbeitet.\n\nAls Nächstes geht es um **„Aldehyd- und Keton-Nachweise durchführen und deuten“**, also wie man Aldehyde und Ketone im Labor unterscheidet. Willst du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "31a205a7-e048-5e1d-8911-3f81e17040c0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31a205a7-e048-5e1d-8911-3f81e17040c0",
+      "expectedStateVersion": 52,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31a205a7-e048-5e1d-8911-3f81e17040c0",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "973c12d9-d863-5292-8c68-9c80cdacf9e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.1,
+    "learner": 14.8
+   }
+  }
+ ]
+}

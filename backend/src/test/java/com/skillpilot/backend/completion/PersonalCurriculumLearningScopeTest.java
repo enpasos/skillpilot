@@ -7,9 +7,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.landscape.LearningGoal;
 import java.nio.file.Path;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Deque;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -22,31 +24,39 @@ class PersonalCurriculumLearningScopeTest {
     @Test
     void actualChemistryBronstedTargetIncludesSymbolsAndOrientationWithoutMutatingSources() throws Exception {
         String target = "1c1420c2-a8e2-520f-8015-6df637a973bd";
+        String equations = "11bea4c6-7b8a-47e0-8293-2eb1ce34cf66";
         String symbols = "e7c363d4-e02d-4895-8750-ba62c2eb63fe";
         String orientation = "a9c22adc-b543-5b0c-a2d8-3189facdff08";
-        Set<String> boundedIds = Set.of(target, symbols, orientation);
         ObjectMapper mapper = new ObjectMapper();
         JsonNode document = mapper.readTree(Path.of(
                 "../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json").toFile());
         Map<String, LearningGoal> canonical = new LinkedHashMap<>();
         for (JsonNode node : document.path("goals")) {
-            if (boundedIds.contains(node.path("id").asText())) {
-                LearningGoal goal = mapper.treeToValue(node, LearningGoal.class);
-                canonical.put(goal.getId(), goal);
+            LearningGoal goal = mapper.treeToValue(node, LearningGoal.class);
+            canonical.put(goal.getId(), goal);
+        }
+        Set<String> basis = new LinkedHashSet<>(Set.of(target));
+        Deque<String> open = new ArrayDeque<>(basis);
+        while (!open.isEmpty()) {
+            for (String required : canonical.get(open.remove()).getRequires()) {
+                if (basis.add(required)) {
+                    open.add(required);
+                }
             }
         }
-        assertThat(canonical).containsOnlyKeys(target, symbols, orientation);
-        assertThat(canonical.get(target).getRequires()).containsExactly(symbols, orientation);
-        assertThat(canonical.get(symbols).getRequires()).isEmpty();
+        assertThat(basis).contains(target, equations, symbols, orientation);
+        assertThat(canonical.get(target).getRequires()).contains(equations);
+        assertThat(canonical.get(equations).getRequires()).contains(symbols);
         assertThat(canonical.get(orientation).getRequires()).isEmpty();
         JsonNode before = mapper.valueToTree(canonical);
 
         var scope = PersonalCurriculumLearningScope.compile(canonical, Set.of(target));
 
         assertThat(scope.seedAtomicGoalIds()).containsExactly(target);
-        assertThat(scope.learningAtomicGoalIds()).containsExactlyInAnyOrder(target, symbols, orientation);
-        assertThat(scope.requiredByPaths()).containsEntry(symbols, List.of(target, symbols))
-                .containsEntry(orientation, List.of(target, orientation)).doesNotContainKey(target);
+        assertThat(scope.learningAtomicGoalIds()).containsExactlyInAnyOrderElementsOf(basis);
+        assertThat(scope.requiredByPaths()).containsEntry(symbols, List.of(target, equations, symbols))
+                .containsKey(orientation).doesNotContainKey(target);
+        assertThat(scope.requiredByPaths().get(orientation)).startsWith(target).endsWith(orientation);
         assertThat((JsonNode) mapper.valueToTree(canonical)).isEqualTo(before);
     }
 

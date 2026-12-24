@@ -1,0 +1,953 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "aea37066-6d79-5cfa-a2c2-36ae7edcb204",
+ "label": "from-starting-amounts-to-equilibrium",
+ "title": "Vom Einsatz zum Gleichgewicht",
+ "taskId": "b3e6c628-628d-59aa-bc75-d9df3d6dc03a",
+ "contentSha256": "sha256:1be60e1a9af571a20e3f44dafba260f8c7bd7ef88f37a01f8e44a0f3fbb065c3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-haiku-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-haiku-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendBuild": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:446ff89e36fb1e0e3ec5f9679af35d05777e499c3902d9305121af5bbeb483c8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:a44ddd14e56c3ee67da588c93913104351a111f9086d7a4652db6deb2003e55e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-c40d25ea",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "from-starting-amounts-to-equilibrium"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-c40d25ea/autopilot/walk-autopilot-transcript-13.json",
+   "finalSha256": "sha256:370d101c20fdaede0eb7512700ed3908ec21541cdfd6c9a028fecfb3c657cd3a",
+   "sha256": "sha256:d2f66fbd658c07266584f868a6d71e46120d97b9cef7f8cfa400674cacfa768f",
+   "bytes": 50050,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b3e6c628-628d-59aa-bc75-d9df3d6dc03a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:514fce534068cda9a0317e998be470ef51a8172b1357dae5c3f93eb8ba7ebd82",
+    "rubricRevision": "sha256:96d3802a827d6c3ba072b83845b6e6d588ab071a0aa7fc640a725960d9598de5",
+    "fingerprint": "sha256:5f979e1bf1b46388062a32d7f3a213606aacd9e55ca3263ad912881c33d2d88a",
+    "passedAt": "2026-12-24T15:38:04.271623Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.987,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:514fce534068cda9a0317e998be470ef51a8172b1357dae5c3f93eb8ba7ebd82",
+    "rubricRevision": "sha256:96d3802a827d6c3ba072b83845b6e6d588ab071a0aa7fc640a725960d9598de5",
+    "fingerprint": "sha256:5f979e1bf1b46388062a32d7f3a213606aacd9e55ca3263ad912881c33d2d88a",
+    "passedAt": "2026-12-24T15:38:04.271623Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b406eff8-3cd9-551b-a913-c6dda7223645",
+   "toTitle": "Ammoniak: Erkenntnisse prüfen und Folgen abwägen",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 5,
+   "goalId": "b3e6c628-628d-59aa-bc75-d9df3d6dc03a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "b406eff8-3cd9-551b-a913-c6dda7223645",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:35:26.264Z",
+   "endedAt": "2026-12-24T15:36:10.411Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T15:36:11.596Z",
+   "endedAt": "2026-12-24T15:39:18.161Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c0463225-cba1-5e62-a1fb-e9046d7034b5": "Gleichgewichtskonzentrationen berechnen (LK)",
+  "b3e6c628-628d-59aa-bc75-d9df3d6dc03a": "Aus Ammoniak wird Salpetersäure",
+  "b406eff8-3cd9-551b-a913-c6dda7223645": "Ammoniak: Erkenntnisse prüfen und Folgen abwägen"
+ },
+ "cost": {
+  "coachUsd": 0.1142,
+  "learnerUsd": 0.3843,
+  "totalUsd": 0.4985
+ },
+ "startedAt": "2026-12-24T15:35:26.264Z",
+ "finishedAt": "2026-12-24T15:39:18.161Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel ist **Gleichgewichtskonzentrationen berechnen (LK)**. Dabei geht es darum, aus Anfangskonzentrationen und der Gleichgewichtskonstante die Gleichgewichtskonzentrationen zu berechnen und bei quadratischen Gleichungen die physikalisch mögliche Lösung auszuwählen.\n\nHier ist deine erste Aufgabe:\n\n**Iodwasserstoff hin und zurück**\n\nBei 430 °C reagiert Wasserstoff mit violettem Ioddampf zu farblosem Iodwasserstoff. Alle drei Stoffe sind gasförmig. Rechne in beiden Gefäßen mit festem Volumen.\n\n$$\\mathrm{H_2+I_2\\rightleftharpoons2\\,HI}$$\n\nVerwende den Modellwert $K_c=54{,}3$. Die Konstante hat keine Einheit, deshalb darfst du in mmol/L rechnen. Ein Gefäß enthält am Anfang 10,0 mmol/L H₂ und 20,0 mmol/L I₂, aber kein HI. Berechne alle drei Konzentrationen im Gleichgewicht.\n\nDanach:\n1. Deine quadratische Gleichung hat eine zweite Lösung. Setze sie in das Massenwirkungsgesetz ein. Was kommt heraus, und warum ist sie trotzdem unmöglich?\n2. In ein anderes Gefäß füllt man nur Iodwasserstoff mit der Konzentration c₀. Bei derselben Temperatur zerfällt ein Teil davon, 2 HI ⇌ H₂ + I₂. Welcher Anteil ist im Gleichgewicht zerfallen? Rechne mit c₀ statt mit einer Zahl.\n\nSchreib mir gern deine Schritte auf, auch wenn du nicht bei allem sicher bist. Wenn du bei einem Teil hängst, erkläre ich dir den Ansatz."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Hauptaufgabe**\n\nAnsatz: x mmol/L H₂ reagieren. Dann gilt H₂ = 10,0 − x, I₂ = 20,0 − x und HI = 2x.\n\nK_c = (2x)² / ((10 − x)(20 − x)) = 54,3\n\n4x² = 54,3 · (200 − 30x + x²)\n0 = 50,3x² − 1629x + 10860\n\nDiskriminante: 1629² − 4 · 50,3 · 10860 = 2 653 641 − 2 185 032 = 468 609, Wurzel ≈ 684,55\n\nx₁ = (1629 − 684,55) / 100,6 ≈ 9,39\nx₂ = (1629 + 684,55) / 100,6 ≈ 23,0\n\nx₁ ist sinnvoll, denn es ist kleiner als 10, dem Anfangswert von H₂.\n\nGleichgewicht:\n- c(H₂) ≈ 0,61 mmol/L\n- c(I₂) ≈ 10,61 mmol/L\n- c(HI) ≈ 18,78 mmol/L\n\nProbe: 18,78² / (0,612 · 10,612) = 352,7 / 6,495 ≈ 54,3 ✓\n\n**1. Zweite Lösung**\n\nMit x₂ = 23,0 folgt:\n- H₂ = 10 − 23 = −13,0 mmol/L\n- I₂ = 20 − 23 = −3,0 mmol/L\n- HI = 46,0 mmol/L\n\nMWG: 46,0² / ((−13,0)(−3,0)) = 2116 / 39 ≈ 54,3\n\nDie Gleichung ist also mathematisch erfüllt, weil sie nur die algebraische Form des MWG ist. Physikalisch ist die Lösung unmöglich, weil Konzentrationen nicht negativ sein können. Es würden außerdem 23 mmol/L H₂ reagieren, obwohl nur 10 mmol/L vorhanden sind. Der Minus mal Minus im Nenner täuscht hier nur ein passendes Ergebnis vor.\n\n**2. Zerfall von HI**\n\nDie Reaktion 2 HI ⇌ H₂ + I₂ ist die Rückreaktion, also gilt K' = 1/K_c = 1/54,3.\n\nSei α der zerfallene Anteil. Dann gilt:\n- c(HI) = c₀(1 − α)\n- c(H₂) = c(I₂) = c₀ · α/2\n\nK' = (c₀α/2)² / (c₀(1 − α))² = (α/2)² / (1 − α)² = 1/54,3\n\nDas c₀ kürzt sich heraus. Ich ziehe die Wurzel (nur die positive Lösung ist möglich):\n\n(α/2) / (1 − α) = 1/√54,3 = 0,1357\nα/2 = 0,1357 − 0,1357α\nα · (0,5 + 0,1357) = 0,1357\nα = 0,1357 / 0,6357 ≈ 0,213\n\nEs sind also etwa 21 % des HI zerfallen, unabhängig von c₀. Das liegt daran, dass beide Seiten der Reaktion gleich viele Gasteilchen haben (2 → 2), sodass sich das Volumen bzw. c₀ im MWG herauskürzt.\n\nProbe: α/2 = 0,1067, 1 − α = 0,787, Verhältnis = 0,1357 ✓",
+   "coach": [
+    "Deine Rechnung ist sauber. Die Diskriminante, die beiden Wurzeln, die Probe mit K_c und die Begründung für die negative Lösung stimmen. Bei Teil 2 hast du gut erkannt, dass sich c₀ herauskürzt, und die Wurzel nur mit der positiven Lösung gezogen.\n\nFür das Lernziel fehlt aber noch der Fall, den die Beschreibung als Hauptbeispiel nennt: die Ammoniaksynthese mit dem Verhältnis 1 : 3 : 2. Dort steht im Nenner eine vierte Potenz, und die Gleichung wird erst durch das Ausklammern der 3 handhabbar. Außerdem fehlt die zweite Methode, bei der man alle Faktoren halbiert und die Wurzel aus K_c zieht. In Teil 2 hast du etwas Ähnliches gemacht, aber nicht mit einem Gleichgewicht aus 1 : 3 : 2.\n\nNächste Aufgabe:\n\n**Ammoniak mit anderen Anfangswerten**\n\nBei 400 °C gilt für die Ammoniaksynthese:\n\n$$\\mathrm{N_2+3\\,H_2\\rightleftharpoons2\\,NH_3}$$\n\nEin Gefäß mit festem Volumen enthält am Anfang 0,50 mol/L N₂ und 1,50 mol/L H₂, aber kein NH₃. Verwende $K_c=0{,}50\\,\\mathrm{L^2/mol^2}$.\n\n1. Stelle die Gleichgewichtskonzentrationen mit x auf und setze sie in das Massenwirkungsgesetz ein. Forme so um, dass du eine quadratische Gleichung erhältst.\n2. Löse sie und begründe, welche Lösung physikalisch möglich ist.\n3. Prüfe dein Ergebnis mit der zweiten Methode: Halbiere alle Faktoren der Gleichung, ziehe die Wurzel aus K_c und vergleiche die Gleichgewichtskonzentrationen.\n\nSchick mir deine Rechnung, wenn du sie fertig hast. Ich gebe dir dann Rückmeldung, und erst wenn alle Teile des Lernziels mit deiner eigenen Arbeit belegt sind, speichere ich den Fortschritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, mach eine Pause. Wir haben heute noch keinen Fortschritt gespeichert. Beim nächsten Mal kannst du mit der Aufgabe zum Ammoniak-Gleichgewicht weitermachen. Schreib einfach, dass du weitermachen möchtest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Dein aktives Lernziel ist **Gleichgewichtskonzentrationen berechnen (LK)**.\n\nIch habe hier eine Übungsaufgabe für dich. Bearbeite sie in deinen eigenen Worten und Rechenschritten, dann schauen wir gemeinsam drauf.\n\n**Iodwasserstoff hin und zurück**\n\nBei $430\\,\\mathrm{^\\circ C}$ reagiert Wasserstoff mit violettem Ioddampf zu farblosem Iodwasserstoff. Alle drei Stoffe sind gasförmig. Rechne in beiden Gefäßen mit festem Volumen.\n\n$$\\mathrm{H_2+I_2\\rightleftharpoons2\\,HI}$$\n\nVerwende den Modellwert $K_c=54{,}3$. Diese Konstante hat keine Einheit, deshalb darfst du in $\\mathrm{mmol/L}$ rechnen. Ein Gefäß enthält am Anfang $10{,}0\\,\\mathrm{mmol/L}$ $\\mathrm{H_2}$ und $20{,}0\\,\\mathrm{mmol/L}$ $\\mathrm{I_2}$, aber kein $\\mathrm{HI}$. Berechne alle drei Konzentrationen im Gleichgewicht.\n\nDeine quadratische Gleichung hat noch eine zweite Lösung. Setz auch sie in das Massenwirkungsgesetz ein. Was kommt heraus? Warum ist sie trotzdem unmöglich?\n\nIn ein anderes Gefäß füllt man nur Iodwasserstoff mit der Konzentration $c_0$. Bei derselben Temperatur zerfällt ein Teil davon, $\\mathrm{2\\,HI\\rightleftharpoons H_2+I_2}$. Welcher Anteil ist im Gleichgewicht zerfallen? Rechne mit $c_0$ statt mit einer Zahl.\n\nSchreib mir gern, wie du anfängst. Wenn du bei einem Schritt hängen bleibst, helfe ich dir gezielt weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Anfangsgemisch**\n\nAnsatz: x mmol/L H₂ und I₂ reagieren, dabei entstehen 2x HI.\n\n$$K_c=\\frac{(2x)^2}{(10{,}0-x)(20{,}0-x)}=54{,}3$$\n\nAusmultipliziert:\n4x² = 54,3·(200 − 30x + x²)\n0 = 50,3x² − 1629x + 10860\n\nx = (1629 ± √(1629² − 4·50,3·10860)) / (2·50,3) = (1629 ± √468609)/100,6 = (1629 ± 684,55)/100,6\n\n- x₁ = 9,39 mmol/L\n- x₂ = 23,0 mmol/L\n\nMit x₁ ergibt sich im Gleichgewicht:\n- c(H₂) ≈ 0,61 mmol/L\n- c(I₂) ≈ 10,61 mmol/L\n- c(HI) ≈ 18,78 mmol/L\n\nProbe: 18,78² / (0,612·10,612) = 352,6 / 6,495 ≈ 54,3 ✓\n\n**Zweite Lösung**\n\nMit x₂ = 23,0 ist c(H₂) = 10 − 23 = −13,0 mmol/L, c(I₂) = 20 − 23 = −3,0 mmol/L und c(HI) = 46,0 mmol/L.\nIm MWG: 46,0² / ((−13,0)·(−3,0)) = 2116 / 39 ≈ 54,3.\n\nDie Gleichung stimmt also formal, weil sich die zwei Minuszeichen im Nenner aufheben. Trotzdem ist die Lösung unmöglich: Negative Konzentrationen gibt es nicht. Es könnten höchstens 10 mmol/L H₂ reagieren, also muss x < 10 gelten.\n\n**Teil 2: Zerfall von HI**\n\nAnfangs ist nur HI da (c₀). Ein Anteil α zerfällt:\n- c(HI) = c₀(1 − α)\n- c(H₂) = c(I₂) = α·c₀/2\n\nFür diese Richtung gilt K' = 1/54,3 = 0,01842:\n\n$$K'=\\frac{(\\alpha c_0/2)^2}{(c_0(1-\\alpha))^2}=\\frac{\\alpha^2}{4(1-\\alpha)^2}$$\n\nc₀ kürzt sich heraus, der Anteil hängt also nicht von c₀ ab. Wurzel ziehen:\n\nα / (2(1 − α)) = 1/√54,3 = 0,1357\nα = 0,2714·(1 − α)\nα·1,2714 = 0,2714\nα ≈ 0,213\n\nProbe: H₂ = 0,1067 c₀ und HI = 0,7865 c₀, daher (0,1067/0,7865)² = 0,01841 ✓\n\nIm Gleichgewicht sind also etwa 21 % des HI zerfallen, unabhängig von c₀.",
+   "coach": [
+    "Deine Rechnung ist sauber. Die drei Konzentrationen stimmen, und die Probe mit $K_c$ geht auf. Dass die zweite Lösung formal in das Massenwirkungsgesetz passt, weil sich die beiden Minuszeichen aufheben, und trotzdem ausscheidet, hast du gut begründet. Auch der Zerfall von HI mit $\\alpha \\approx 21\\,\\%$, unabhängig von $c_0$, ist richtig.\n\nFür das Lernziel fehlt aber noch etwas. Es verlangt ausdrücklich das Gleichgewicht mit dem Verhältnis 1:3 wie bei der Ammoniaksynthese, also die vierte Potenz im Nenner und die Auswahl der physikalisch möglichen Lösung. Außerdem gehört der zweite Lösungsweg dazu, bei dem man die Reaktionsgleichung halbiert und die Wurzel aus $K_c$ zieht. Beides hast du noch nicht allein gezeigt. Deshalb speichere ich das Ziel noch nicht.\n\n**Neue Aufgabe: Ammoniaksynthese mit anderen Startwerten**\n\nBei 400 °C gilt für $\\mathrm{N_2+3\\,H_2\\rightleftharpoons2\\,NH_3}$ im Modell $K_c=0{,}50\\,\\mathrm{L^2/mol^2}$. In einem Gefäß liegen am Anfang $2{,}00\\,\\mathrm{mol/L}$ $\\mathrm{N_2}$ und $6{,}00\\,\\mathrm{mol/L}$ $\\mathrm{H_2}$ vor, kein $\\mathrm{NH_3}$.\n\n1. Stelle die Tabelle mit $x$ auf und löse das Massenwirkungsgesetz. Welche der Lösungen ist physikalisch möglich, und warum? Berechne alle drei Gleichgewichtskonzentrationen.\n2. Löse dasselbe Problem über den zweiten Weg: Halbiere die Reaktionsgleichung, ziehe die Wurzel aus $K_c$ und rechne damit. Kommst du auf dasselbe Ergebnis?\n\nSchreib mir deine Rechnung wie vorhin. Wenn du bei einem Schritt nicht weiterkommst, helfe ich dir gezielt weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Tabelle und MWG**\n\nAnsatz: x mol/L N₂ reagieren, in mol/L:\n\n| | N₂ | H₂ | NH₃ |\n|---|---|---|---|\n| Anfang | 2,00 | 6,00 | 0 |\n| Änderung | −x | −3x | +2x |\n| Gleichgewicht | 2 − x | 6 − 3x = 3(2 − x) | 2x |\n\n$$K_c=\\frac{(2x)^2}{(2-x)\\,[3(2-x)]^3}=\\frac{4x^2}{27\\,(2-x)^4}=0{,}50$$\n\nWeil H₂ genau im Verhältnis 1:3 vorliegt, wird der Nenner zu 27(2 − x)⁴. Dann gilt:\n\nx² = 3,375·(2 − x)⁴\n\nBeide Seiten sind Quadrate, also x = ±√3,375·(2 − x)² = ±1,837·(2 − x)².\n\nDas Minuszeichen liefert 1,837x² − 6,349x + 7,349 = 0. Die Diskriminante ist 40,3 − 54,0 < 0, also gibt es keine reelle Lösung.\n\nMit dem Pluszeichen: x = 1,837·(4 − 4x + x²)\n0 = 1,837x² − 8,349x + 7,349\n\nx = (8,349 ± √(69,70 − 54,00)) / 3,674 = (8,349 ± 3,962)/3,674\n\n- x₁ = 1,194 mol/L\n- x₂ = 3,349 mol/L\n\nx₂ ist unmöglich. Dann wäre c(N₂) = 2 − 3,349 = −1,35 mol/L und c(H₂) = −4,05 mol/L, also negativ. Es können höchstens 2,00 mol/L N₂ reagieren, also muss x < 2 gelten. Möglich ist nur x₁.\n\nGleichgewicht:\n- c(N₂) = 2 − 1,194 ≈ 0,806 mol/L\n- c(H₂) = 3·0,806 ≈ 2,42 mol/L\n- c(NH₃) = 2·1,194 ≈ 2,39 mol/L\n\nProbe: 2,388² / (0,806·2,419³) = 5,70 / (0,806·14,15) = 5,70 / 11,41 ≈ 0,50 ✓\n\n**Teil 2: Halbierte Gleichung**\n\n½ N₂ + 3/2 H₂ ⇌ NH₃ mit K' = √K_c = √0,50 = 0,7071 (Einheit L/mol)\n\n$$K'=\\frac{2x}{\\sqrt{2-x}\\,\\,[3(2-x)]^{3/2}}=\\frac{2x}{3^{3/2}(2-x)^2}=0{,}7071$$\n\nx = 0,7071·5,196/2 · (2 − x)² = 1,837·(2 − x)²\n\nDas ist dieselbe Gleichung wie in Teil 1, nur ohne die zweite Potenz auf beiden Seiten. Das Minus-Vorzeichen entfällt hier von Anfang an, weil K' = √K_c positiv ist und NH₃ nicht negativ sein kann. Es bleibt x₁ = 1,194 mol/L und damit dasselbe Ergebnis: 0,806 mol/L N₂, 2,42 mol/L H₂ und 2,39 mol/L NH₃. Der zweite Weg ist kürzer, weil man mit der Wurzel direkt eine quadratische statt einer quartischen Gleichung bekommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark, die Abgabe ist sauber. Du hast die Tabelle korrekt aufgestellt und das 1:3-Verhältnis genutzt, sodass im Nenner die vierte Potenz steht. Du hast das Minuszeichen aus dem Wurzelziehen zu Recht verworfen, weil die Diskriminante negativ ist. Die große Lösung hast du über die Grenze $x < 2$ ausgeschlossen. Der zweite Weg mit der halbierten Gleichung und $\\sqrt{K_c}$ führt zum selben Ergebnis, und deine Probe bestätigt $K_c = 0{,}50$.\n\nDas Lernziel **Gleichgewichtskonzentrationen berechnen (LK)** ist damit gespeichert.\n\nDer nächste Schritt wäre die Prüfung **Aus Ammoniak wird Salpetersäure**. Passt es für dich weiterzugehen, oder möchtest du noch Fragen zu diesem Ziel klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c0463225-cba1-5e62-a1fb-e9046d7034b5",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b3e6c628-628d-59aa-bc75-d9df3d6dc03a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3e6c628-628d-59aa-bc75-d9df3d6dc03a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann starten wir mit der Prüfung. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst am Ende die vollständige Abgabe einmal ab. Vorher gibt es keine Hinweise und keine Korrekturen. Die Höchstpunktzahl beträgt **12 Punkte**.\n\n**Aus Ammoniak wird Salpetersäure**\n\nEine Fabrik stellt Salpetersäure aus Ammoniak her. Betrachte die Herstellung des Ammoniaks und zwei weitere Reaktionen getrennt. Rechne jeweils im Modell mit idealen Gasen bei festem Volumen. Verwende die Konstanten für niedrigen Druck auch im Hochdruckreaktor als Näherung.\n\n**A · Kühler und Reaktor.** Die Anlage kühlt braunes Stickstoffdioxid auf $40\\,\\mathrm{^\\circ C}$ ab. Dabei verbinden sich je zwei Moleküle:\n\n$$\\mathrm{2\\,NO_2\\rightleftharpoons N_2O_4}$$\n\nEs gilt $K_c=58\\,\\mathrm{L/mol}$. Am Anfang enthält jeder Liter $0{,}10\\,\\mathrm{mol}$ $\\mathrm{NO_2}$ und kein $\\mathrm{N_2O_4}$. Stelle eine Tabelle mit Anfang, Änderung und Gleichgewicht auf. Dabei gibt $x$ an, wie viel Mol $\\mathrm{N_2O_4}$ je Liter entstehen. Bilde aus der Tabelle eine Gleichung für $x$ und löse sie. Welche der beiden Lösungen ist möglich, und warum ist es die andere nicht? Gib die Konzentrationen beider Gase im Gleichgewicht an. Welcher Anteil des $\\mathrm{NO_2}$ hat reagiert?\n\nDas Ammoniak kommt aus einem Reaktor, der bei $500\\,\\mathrm{^\\circ C}$ arbeitet. Rechne mit $K_c=0{,}060\\,\\mathrm{L^2/mol^2}$:\n\n$$\\mathrm{N_2+3\\,H_2\\rightleftharpoons2\\,NH_3}$$\n\nAnfangs enthält der Reaktor nur Stickstoff und Wasserstoff im Stoffmengenverhältnis $1:4$. Bis zum Gleichgewicht soll genau ein Fünftel des Stickstoffs reagieren. Berechne die nötigen Anfangskonzentrationen beider Gase. Zeige, wie sich alle Gleichgewichtskonzentrationen durch eine Unbekannte ausdrücken lassen. Wie viel Ammoniak enthält ein Liter danach?\n\n**B · Selins Rechnung.** Zwischen Reaktor und Kühler reagiert Stickstoffmonooxid mit Sauerstoff. Bei $500\\,\\mathrm{^\\circ C}$ ist $K_c=53\\,\\mathrm{L/mol}$:\n\n$$\\mathrm{2\\,NO+O_2\\rightleftharpoons2\\,NO_2}$$\n\nAm Anfang enthält jeder Liter $0{,}040\\,\\mathrm{mol}$ von jedem der beiden Ausgangsstoffe und kein Stickstoffdioxid. Selin rechnet so:\n\n| in mol/L | NO | O₂ | NO₂ |\n|---|---|---|---|\n| Anfang | 0,040 | 0,040 | 0 |\n| Änderung | −x | −x | +x |\n| Gleichgewicht | 0,040 − x | 0,040 − x | x |\n\n$$53=\\frac{x^2}{(0{,}040-x)^2\\cdot(0{,}040-x)}$$\n\nDer Rechner liefert gerundet $x=0{,}0202$. „Es bleiben $0{,}0198\\,\\mathrm{mol/L}$ NO und genauso viel O₂, und es entstehen $0{,}0202\\,\\mathrm{mol/L}$ NO₂. Setze ich das ein, kommt gerundet wieder $53$ heraus. Damit ist bewiesen, dass alles stimmt“, schreibt Selin. Was ist an der Rechnung richtig, was ist falsch? Berichtige die Änderungszeile und stelle damit die Gleichung für $x$ auf. Lösen musst du diese Gleichung nicht. Was zeigt Selins Probe, und was zeigt sie nicht?\n\nSchick mir deine Abgabe, wenn du alle Teile bearbeitet hast. Wenn du nur einen Teil schickst, bestätige ich zunächst nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b3e6c628-628d-59aa-bc75-d9df3d6dc03a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A – Kühler und Reaktor**\n\n**NO₂ ⇌ N₂O₄ (40 °C), Einheiten mol/L**\n\n| | NO₂ | N₂O₄ |\n|---|---|---|\n| Anfang | 0,10 | 0 |\n| Änderung | −2x | +x |\n| Gleichgewicht | 0,10 − 2x | x |\n\n58 = x / (0,10 − 2x)²\n\n58·(0,01 − 0,4x + 4x²) = x\n232x² − 24,2x + 0,58 = 0\n\nDiskriminante: 24,2² − 4·232·0,58 = 585,64 − 538,24 = 47,40, Wurzel 6,884.\nx = (24,2 ± 6,884)/464\n\n- x₁ = 0,0670 mol/L\n- x₂ = 0,0373 mol/L\n\nx₁ ist unmöglich: Dann wäre c(NO₂) = 0,10 − 0,134 = −0,034 mol/L, also negativ. Es können höchstens 0,05 mol/L N₂O₄ entstehen, also muss x < 0,05 gelten. Möglich ist nur x₂.\n\nGleichgewicht:\n- c(N₂O₄) = 0,0373 mol/L\n- c(NO₂) = 0,10 − 0,0746 = 0,0254 mol/L\n\nProbe: 0,0373 / 0,0254² = 0,0373 / 6,43·10⁻⁴ ≈ 58 ✓\n\nReagierter Anteil des NO₂: 0,0746 / 0,10 ≈ 0,75, also etwa 75 %.\n\n**N₂ + 3 H₂ ⇌ 2 NH₃ (500 °C), Kc = 0,060 L²/mol²**\n\nAnfangskonzentrationen: N₂ = a, H₂ = 4a. Ein Fünftel des N₂ reagiert, also x = a/5 und a = 5x.\n\n| | N₂ | H₂ | NH₃ |\n|---|---|---|---|\n| Anfang | 5x | 20x | 0 |\n| Änderung | −x | −3x | +2x |\n| Gleichgewicht | 4x | 17x | 2x |\n\nAlles lässt sich durch die eine Unbekannte x ausdrücken:\n\nKc = (2x)² / (4x·(17x)³) = 4x² / (4·4913·x⁴) = 1/(4913·x²) = 0,060\n\nx² = 1/294,8 = 3,39·10⁻³\nx = 0,0582 mol/L\n\nAnfangskonzentrationen:\n- c₀(N₂) = 5x = 0,291 mol/L\n- c₀(H₂) = 20x = 1,16 mol/L\n\nGleichgewicht:\n- c(N₂) = 4x = 0,233 mol/L\n- c(H₂) = 17x = 0,990 mol/L\n- c(NH₃) = 2x = 0,116 mol/L\n\nProbe: 0,1165² / (0,233·0,990³) = 0,01357 / 0,2261 ≈ 0,060 ✓\n\nEin Liter enthält danach etwa 0,12 mol NH₃.\n\n**Teil B – Selins Rechnung**\n\n**Richtig:**\n- Das Massenwirkungsgesetz ist im Aufbau richtig: Produkt im Zähler, Ausgangsstoffe im Nenner, NO und NO₂ quadriert, O₂ mit der ersten Potenz.\n- Die Anfangswerte sind richtig.\n- Die Rechnung mit ihrer Gleichung stimmt, denn x = 0,0202 erfüllt ihre Gleichung (0,0202² / 0,0198³ ≈ 53).\n\n**Falsch:** Die Änderungszeile ignoriert die Koeffizienten der Reaktionsgleichung. Pro Formelumsatz reagieren 2 NO mit 1 O₂ zu 2 NO₂.\n\nRichtig:\n\n| in mol/L | NO | O₂ | NO₂ |\n|---|---|---|---|\n| Anfang | 0,040 | 0,040 | 0 |\n| Änderung | −2x | −x | +2x |\n| Gleichgewicht | 0,040 − 2x | 0,040 − x | 2x |\n\nGleichung für x:\n\n53 = (2x)² / ((0,040 − 2x)²·(0,040 − x))\n\nDabei muss x < 0,020 gelten, weil sonst NO negativ würde. Selins x = 0,0202 liegt schon über dieser Grenze, und ihre Bilanz stimmt nicht: O₂ verbraucht sie genauso viel wie NO, obwohl nur halb so viel reagiert.\n\n**Was die Probe zeigt und was nicht:**\n- Sie zeigt nur, dass sich richtig gerechnet wurde, also dass x die aufgestellte Gleichung löst.\n- Sie zeigt nicht, dass die Gleichung zur Reaktion passt. Ist der Ansatz falsch, bestätigt die Probe trotzdem das falsche Ergebnis.\n- Die Probe prüft nicht die Stöchiometrie und nicht, ob die Werte physikalisch möglich sind. Das Wort „bewiesen“ ist deshalb nicht gerechtfertigt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Die Prüfung ist bestanden: **12 von 12 Punkten** (Bestehensgrenze 10). Das Lernziel **Aus Ammoniak wird Salpetersäure** ist gespeichert.\n\nDie Bewertung nach den Kriterien:\n\n- **A, Kern und Lösungsauswahl:** Die Tabelle, die Gleichung $58=\\frac{x}{(0{,}10-2x)^2}$ und die Lösung waren vollständig. Du hast die größere Lösung mit dem negativen $\\mathrm{NO_2}$ und der Grenze $x<0{,}05$ ausgeschlossen. Die Gleichgewichtswerte und der Umsatz von etwa 75 % stimmen.\n- **A, Rückwärtsrechnung:** Du hast alle Konzentrationen durch $x$ ausgedrückt, $a\\approx0{,}291\\,\\mathrm{mol/L}$ berechnet und die 0,116 mol Ammoniak richtig angegeben.\n- **B, Ansatzprüfung:** Du hast die Änderungszeile korrigiert und die richtige Gleichung aufgestellt. Außerdem hast du erklärt, dass Selins Probe nur die Zahlen bestätigt und nicht, ob der Ansatz stimmt.\n\nEin Gedanke zur Musterlösung, den du nicht erwähnt hast: Die Sauerstoffatome zeigen den Fehler direkt. Am Anfang sind es $0{,}120\\,\\mathrm{mol}$ je Liter, in Selins Ergebnis nur etwa $0{,}100\\,\\mathrm{mol}$. Eine Atombilanz ist also ein zusätzlicher Test, der den falschen Ansatz verrät, auch wenn die Probe aufgeht.\n\nIm Moment ist kein weiteres Lernziel aktiv oder ausgewählt. Wenn du weitermachen möchtest, sag einfach Bescheid, dann schaue ich nach, was als Nächstes ansteht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b3e6c628-628d-59aa-bc75-d9df3d6dc03a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b3e6c628-628d-59aa-bc75-d9df3d6dc03a",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b3e6c628-628d-59aa-bc75-d9df3d6dc03a",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 22.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, auch für den Hinweis mit der Atombilanz. Den Gedanken, die Sauerstoffatome als zusätzlichen Test zu nutzen, finde ich praktisch. Ich habe heute noch Zeit und möchte gern weiterlernen. Was steht als Nächstes an?",
+   "coach": [
+    "Gern. Im Moment steht kein Lernziel bereit. Es ist kein Lernplan eingerichtet, und in deinem Lernkontext gibt es gerade kein Lernziel, das ich dir direkt vorschlagen kann.\n\nDu kannst aber zwischen diesen Wegen wählen:\n\n**Abschnitte wählen** (dann suche ich dir ein passendes Lernziel aus dem Abschnitt):\n- Vom Einsatz zum Gleichgewicht\n- Halbjahr Q2\n- Sekundarstufe II\n\n**Prüfungen direkt versuchen** (ohne vorherige Lerneinheit, alle Teile auf einmal):\n- ABS-Gehäuse im Recyclinglabor\n- Ammoniaksynthese im Containerlabor\n- Ammoniak: Erkenntnisse prüfen und Folgen abwägen\n- Altes Brot im Tank\n\nEs gibt noch weitere Prüfungen auf den nächsten Seiten der Auswahl. Sag mir einfach, welcher Abschnitt oder welche Prüfung dich interessiert, oder ob ich dir weitere Titel zeigen soll.\n\nFalls du einen Lernplan mit festen Zielen für die Woche möchtest, richtest du den auf skillpilot.com unter „Kurse planen“ ein."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme den Abschnitt **Vom Einsatz zum Gleichgewicht**. Such mir bitte dort ein passendes Lernziel aus, mit dem ich als Nächstes weitermachen kann.",
+   "coach": [
+    "Der Abschnitt **Vom Einsatz zum Gleichgewicht** ist bereits vollständig abgeschlossen. Die beiden Lernziele und die Pflichtprüfung hast du heute schon erledigt. Dort gibt es also kein weiteres Lernziel für dich.\n\nDie einzige Option, die dieser Abschnitt noch anbietet, ist **Zur normalen Lernansicht**. Soll ich dorthin wechseln? Danach können wir sehen, was außerhalb des Abschnitts als Nächstes ansteht, oder du wählst direkt einen anderen Abschnitt wie Halbjahr Q2 oder Sekundarstufe II."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Abschnitt wählen: Vom Einsatz zum Gleichgewicht",
+      "completionChoicePage": 1,
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "chooseCompletionRoute",
+       "guidance": "unavailable",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte wechsle zur normalen Lernansicht. Dann können wir sehen, was außerhalb des Abschnitts als Nächstes ansteht, und ich möchte damit gern weiterlernen.",
+   "coach": [
+    "Du bist wieder in der normalen Lernansicht. Ein Lernziel ist dort gerade nicht aktiv, und es wird mir auch keines zum direkten Weitermachen vorgeschlagen. Der Lernkontext bietet nur diese Wege an:\n\n**Abschnitte wählen:**\n- Halbjahr Q2\n- Sekundarstufe II\n\n**Prüfungen direkt versuchen:**\n- ABS-Gehäuse im Recyclinglabor\n- ASS und Amidwirkstoffe retrosynthetisch erschließen\n- Abendessen auf der Berghütte\n- Acyltransfer aus Strukturen und Vergleichsgrenzen erklären\n- Aldosen im formalen Strukturstammbaum ordnen\n- Altes Brot im Tank\n- Ammoniak: Erkenntnisse prüfen und Folgen abwägen\n- Ammoniaksynthese im Containerlabor\n\nEin Abschnitt ist der Weg zu einem Lernziel. Ich würde **Halbjahr Q2** nehmen, weil es thematisch an Gleichgewichte und Ammoniak anschließt, zum Beispiel über **Ammoniak: Erkenntnisse prüfen und Folgen abwägen** oder **Ammoniaksynthese im Containerlabor**. Dort findest du ein Lernziel, das auf dem aufbaut, was du schon kannst. Eine Prüfung direkt zu versuchen ist ebenfalls möglich, dann ist allerdings keine Lerneinheit davor vorgesehen.\n\nWelchen Weg möchtest du gehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Zur normalen Lernansicht",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme den Abschnitt **Halbjahr Q2**, so wie du es empfiehlst, weil er an Gleichgewichte und Ammoniak anschließt. Such mir dort bitte ein passendes Lernziel aus, mit dem ich als Nächstes weitermachen kann.",
+   "coach": [
+    "Der Abschnitt **Halbjahr Q2** ist geöffnet. Von 81 Lernzielen sind 4 erledigt, und eine Pflichtprüfung ist bestanden. Ein Lernziel ist noch nicht aktiv. Die Auswahl bietet nur diese Wege an:\n\n**Zum Lernfokus hinzufügen** (das Lernen auf dieses Thema ausrichten):\n- Katalysatoreinsatz in technischen Prozessen ökologisch bewerten\n- Entropieänderungen aus Energie- und Teilchenverteilung abschätzen\n- Chemische Handlungsoptionen kriteriengeleitet bewerten\n- Chemische Sachverhalte fachlich diskutieren\n\n**Unterstützung starten** (begleitetes Lernen zu einem Thema):\n- Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten\n- Avogadro-These für Gasvolumina erläutern\n- Chemische Daten nachvollziehbar dokumentieren\n- Luftzusammensetzung für Verbrennungen beschreiben\n\n**Prüfungen direkt versuchen:**\n- Ammoniak: Erkenntnisse prüfen und Folgen abwägen\n- Ammoniaksynthese im Containerlabor\n- Außerdem weitere Prüfungen, die ich dir auf Wunsch zeige\n\nIch habe keine Beschreibungen zu diesen Einträgen, nur die Titel. Am ehesten passen zu Gleichgewichten und Ammoniak die beiden Prüfungen zu Ammoniak. Thematisch näher an Chemie-Konzepten ist außerdem **Entropieänderungen aus Energie- und Teilchenverteilung abschätzen** über den Lernfokus. Den Fokus kannst du allerdings nur selbst wählen, ich kann ihn nicht für dich festlegen.\n\nWelchen Eintrag möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Abschnitt wählen: Halbjahr Q2",
+      "completionChoicePage": 1,
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "chooseCompletionRoute",
+       "guidance": "unavailable",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme die Prüfung **Ammoniak: Erkenntnisse prüfen und Folgen abwägen**, weil du sagst, dass sie am besten zu Gleichgewichten und Ammoniak passt. Die Prüfung zum Containerlabor lasse ich erst einmal offen, da ich nicht weiß, ob sie ohne Labor geht. Zeig mir bitte die Prüfung, dann bearbeite ich alle Teile und gebe sie am Ende vollständig ab.",
+   "coach": [
+    "Die Prüfung **Ammoniak: Erkenntnisse prüfen und Folgen abwägen** ist gestartet. Maximal sind **50 BE** möglich, die Bearbeitungszeit beträgt 90 Minuten. Bearbeite alle Teile allein und gib sie am Ende einmal vollständig ab. Vorher gibt es keine Hinweise und keine Rückmeldungen.\n\n# Ammoniak: Erkenntnisse prüfen und Folgen abwägen\n\nDiese materialgestützte Oberstufenprüfung ist ein lokaler Entwurf für eine Einheit zu Nachhaltigkeit und Bewertung chemischer Verfahren; im bestehenden Phasenraster liegt sie bei Q4. Sie prüft die C12/13-gestützten Pflichten zu wissenschaftlicher Gültigkeit sowie historischen und aktuellen Wirkungen. Die getrennte, kursseitig ungeklärte C11-Pflicht zur Entwicklung chemischen Wissens wird durch diese Aufgabe nicht ersetzt oder freigegeben. Bearbeitungszeit: 90 Minuten.\n\n## Material 1: Historischer und heutiger Kontext\n\nNach der Unternehmenschronik von BASF arbeitete seit 1908 ein Team um Carl Bosch an der industriellen Umsetzung von Habers Laborverfahren; 1913 ging in Oppau eine Ammoniaksyntheseanlage in Betrieb. Die Darstellung ist eine Unternehmensquelle und betont die Verbindung von Forschung, Industrie und Düngemittelproduktion. [BASF, „1913 / First Ammonia Synthesis Plant“](https://www.basf.com/global/en/who-we-are/history/chronology/1902-1924/1913).\n\nDer IEA-Bericht **von 2021** beschreibt Ammoniak als Ausgangsstoff für mineralische Stickstoffdünger. Er betrachtet sowohl den Nutzen für landwirtschaftliche Erträge als auch Energieverbrauch und Emissionen bei Herstellung und Anwendung; bedarfsgerechter Düngereinsatz und veränderte Herstellungsverfahren gehören zu den diskutierten Optionen. Die Angaben sind eine zeitgebundene Berichtsperspektive, keine aktualisierten Zahlen für 2026. [IEA, *Ammonia Technology Roadmap*, 2021](https://www.iea.org/reports/ammonia-technology-roadmap), [Executive Summary](https://www.iea.org/reports/ammonia-technology-roadmap/executive-summary). Die hier verwendete Zusammenfassung ist paraphrasiert; vollständige Quellentexte werden nicht reproduziert.\n\n## Material 2: Konstruierter chemischer Prüffall\n\nDie Reaktion `N₂ + 3 H₂ ⇌ 2 NH₃` ist reversibel; ein Katalysator verändert Reaktionsgeschwindigkeiten. Eine fiktive Forschungsgruppe behauptet: „Der Katalysator erhöht bei unveränderter Temperatur, Druck und Ausgangszusammensetzung den endgültigen Gleichgewichtsanteil von Ammoniak.“ Die folgenden Daten wurden **für die Prüfung konstruiert**, nicht im Schullabor gemessen. Es wird kein Ammoniak-Hochdruckversuch durchgeführt.\n\n| Untersuchung | nach 5 min ohne / mit Katalysator | nach 60 min ohne / mit Katalysator | relevante Angaben |\n|---|---|---|---|\n| Labor A | 4 % / 12 % | nicht gemessen | Bericht nennt nur 5 min und bezeichnet das Ergebnis als Gleichgewicht |\n| Labor B, drei Ansätze | 4–5 % / 11–13 % | jeweils 18–19 % / 18–19 % | gleiche Bedingungen; weitere Werte nach 90 min unverändert; unabhängige Kalibrierung; Unsicherheit etwa 1 Prozentpunkt |\n| Labor C | 3 % / 10 % | 8 % / 20 % | Temperaturlog fehlt; Sensor meldet fehlgeschlagene Kalibrierung; Abbruch eines Ansatzes |\n\nEine zweite Gruppe verwendet die nachvollziehbar beschriebene Methode von B und erhält bei gleicher Randbedingung ebenfalls gleiche Endwerte innerhalb der Unsicherheit. Alle Rohdaten, Gerätebedingungen und Auswerteschritte von B sind zugänglich. Ein Interessenverband verweist dagegen auf eine Umfrage: „80 % unterstützen unseren Katalysator, daher ist die Gleichgewichtsaussage wissenschaftlich gültig.“ Auch diese Angaben sind fiktives Unterrichtsmaterial.\n\n## Material 3: Konstruierte Entscheidungssituation\n\nEine Gemeinde berät mit landwirtschaftlichen Betrieben über drei Optionen für vergleichbare Versorgungsleistungen. Die Modellwerte beziehen sich auf dieselbe nutzbare Jahresmenge und dieselbe **vorgegebene Systemgrenze**, einschließlich Herstellung, Transport und Anwendung. Sie sind illustrative Szenariowerte und kein realer vollständiger Ökobilanzvergleich.\n\n| Option | Treibhausgasindex | Kostenindex | zusätzliche Folgen im Szenario |\n|---|---|---|---|\n| A: bisherige Beschaffung und Anwendung | 100 | 100 | vertraute Versorgung; keine zusätzliche Schulung |\n| B: gleiche Beschaffung, bedarfsgerechte Anwendung mit Beratung | 75 | 105 | Schulung; weniger ungenutzter Stickstoff; Ertrag im Modell gleich |\n| C: neue Herstellungsroute und bedarfsgerechte Anwendung | 45 | 130 | zusätzliche Nachfrage nach geeigneter Energie; Übergangsrisiko für Lieferbarkeit; Ertrag im Modell gleich |\n\nIm Szenario können höhere Kosten kleine Betriebe stärker belasten; Förderung muss finanziert werden. Beteiligte setzen unterschiedliche Prioritäten: Emissionen, bezahlbare Lebensmittel, stabile Einkommen, Wasserschutz und verlässliche Lieferung. Diese Interessen und die Indizes entscheiden das Urteil nicht automatisch.\n\n## Aufgaben\n\n1. Prüfen Sie die Gleichgewichtsaussage aus Material 2 anhand **aller fünf** Kriterien Reproduzierbarkeit, Falsifizierbarkeit, Intersubjektivität, logische Konsistenz und Vorläufigkeit. Arbeiten Sie jeweils konkret mit Materialangaben. Unterscheiden Sie den belastbaren Gegenbefund von B von einem Fehler/Fehlschlag in C. Erklären Sie, welche Aussage die frühen Werte von A tragen. Formulieren Sie einen angemessenen vorläufigen Schluss und einen noch sinnvollen nächsten Prüfauftrag. **(20 BE)**\n\n2. Beschreiben Sie chemisch begründet die gesellschaftliche und ökologische Bedeutung und Auswirkungen der Ammoniaksynthese in ihrem historischen und in einem heutigen Zusammenhang. Beziehen Sie Herstellung **und** Nutzung ein, würdigen Sie die Perspektive der Quellen und benennen Sie eine Grenze der Aussagen. Ein bloßes „früher gut, heute schlecht“ genügt nicht. **(10 BE)**\n\n3. Bewerten Sie A, B und C anhand ökologischer, ökonomischer und sozialer Nachhaltigkeitskriterien. Legen Sie offen, wie Sie Kriterien gewichten, und begründen Sie eine Entscheidung oder eine begründete Kombination. Prüfen Sie, ob eine veränderte Kostenpriorität oder unsichere Energie-/Lieferannahme Ihr Urteil verändern würde. Unterscheiden Sie faktische chemische Befunde von Wertentscheidungen und fordern Sie fehlende Informationen gezielt an. **(15 BE)**\n\n4. Reflektieren Sie mögliche Folgen Ihres eigenen Handelns an einem konkreten Beispiel, etwa Umgang mit Lebensmitteln, Pflanzenpflege oder Mitentscheidung in der Schule. Erklären Sie einen plausiblen Bezug zu Stickstoffbedarf bzw. Stoffeinträgen, eine Grenze Ihrer individuellen Einflussmöglichkeit und eine begründete Handlungsoption. Es ist keine private Verhaltensoffenlegung verlangt; ein selbst gewähltes hypothetisches eigenes Handeln genügt. **(5 BE)**\n\n**50 BE insgesamt.** Alle vier Aufgaben müssen bearbeitet sein. Die Quellen und Modellwerte begründen keine deutschlandweite Lehrplanfreigabe, keine tatsächliche Schülermessung und keine reale Gemeindeentscheidung.\n\nWenn du fertig bist, schick mir die gesamte Abgabe in einem Stück. Schickst du nur einen Teil, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Prüfung direkt versuchen: Ammoniak: Erkenntnisse prüfen und Folgen abwägen",
+      "completionChoicePage": 1,
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "b406eff8-3cd9-551b-a913-c6dda7223645",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b406eff8-3cd9-551b-a913-c6dda7223645",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 5
+   }
+  }
+ ]
+}

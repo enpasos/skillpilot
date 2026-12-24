@@ -1,0 +1,731 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "125d51b7-4adb-5abc-a386-de03313a1eea",
+ "label": "sugars-as-chains-and-rings",
+ "title": "Zucker als Kette und Ring",
+ "taskId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+ "contentSha256": "sha256:8636c27ac6dc7169cca9a4992a3c397168c17151ddeba0277c7b3eda9903f62a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 22: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 23: working note in English before set_skillpilot_mastery: \"All criteria are met. I'm saving the mastery now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:072f7d3181c82357a69b1cb3a75065cc539c270b69f65f43e6a09bf57d701474"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-68975003",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "how-an-ester-forms-step-by-step",
+   "image-and-mirror-image",
+   "sugars-as-chains-and-rings",
+   "testing-for-sugars"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 38,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-68975003/autopilot/walk-autopilot-transcript-38.json",
+   "finalSha256": "sha256:4ed8ded2b9da2343d0759279f0e0b7fbf178e7db3d374967093d42806f9e520b",
+   "sha256": "sha256:4d8b0be4d7f6ce3100e2e32f5a6364fc505d0951f100844a3b9ae8b78b7d7df6",
+   "bytes": 159192,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 22,
+   "firstGoalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+   "chosenBy": "backend",
+   "startedInTurn": 21
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+     "completed": true,
+     "turn": 26,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 5,
+   "stoppedAtGoalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:02727d7d8b9acab4ff1d9e83e271ec8f6a8ec46a2fc496d4a7c678b5ab6f031a",
+    "rubricRevision": "sha256:a262fd019dc76da4c0321edfc3995898d32a41e7ed2fa14232b957c18016083d",
+    "fingerprint": "sha256:91c4c0950c854fb0590f8da95de16166badb4a7076b1a9dd967bb6dcdb972767",
+    "passedAt": "2026-12-24T15:55:08.993434Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 27,
+   "taskCoverage": 1,
+   "handedInTurn": 28,
+   "evaluatedInTurn": 28,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 28,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 28,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:02727d7d8b9acab4ff1d9e83e271ec8f6a8ec46a2fc496d4a7c678b5ab6f031a",
+    "rubricRevision": "sha256:a262fd019dc76da4c0321edfc3995898d32a41e7ed2fa14232b957c18016083d",
+    "fingerprint": "sha256:91c4c0950c854fb0590f8da95de16166badb4a7076b1a9dd967bb6dcdb972767",
+    "passedAt": "2026-12-24T15:55:08.993434Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+   "toTitle": "Reduzierende Kohlenhydrate nachweisen und erklären",
+   "to": {
+    "block": "testing-for-sugars",
+    "unitId": "f241eda2-7b47-55ff-9a9e-c3183434c55e"
+   },
+   "turn": 28,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 21,
+   "goalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 23,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria are met. I'm saving the mastery now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:53:00.247Z",
+   "endedAt": "2026-12-24T15:53:31.407Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:53:32.688Z",
+   "endedAt": "2026-12-24T15:55:16.934Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "684ffe86-3a9f-5514-866a-47d16372f2d4": "Kohlenhydratklassen strukturbezogen unterscheiden",
+  "dfaef897-dcd4-55d4-a1fe-3dd90b818853": "Zuckerkonfigurationen und Anomere darstellen",
+  "bf116022-3f7f-5f63-be4d-c525defb0fe2": "Vom Knopf zum Speiseeis",
+  "1d2e7b80-653d-57b8-a284-8ede5a353b73": "Reduzierende Kohlenhydrate nachweisen und erklären",
+  "2fafccca-5735-5eb8-a4ae-d0012d4bec49": "Zwiebel und Knoblauch"
+ },
+ "cost": {
+  "coachUsd": 0.6969,
+  "learnerUsd": 0.224,
+  "totalUsd": 0.9209
+ },
+ "startedAt": "2026-12-24T15:53:00.247Z",
+ "finishedAt": "2026-12-24T15:55:16.934Z",
+ "transcript": [
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n*Duftstoff und Vorstufe:*\n- Molekül 1 (CH₃–CH₂–CH=C(CH₃)–CHO) hat kein Stereozentrum. Die beiden Kohlenstoffatome der Doppelbindung und das CHO-Kohlenstoffatom haben nur drei Bindungspartner. CH₃ trägt drei H, und die CH₂-Gruppe der Ethylgruppe trägt zwei H.\n- Molekül 2 ist HOCH₂(C1)–CH(CH₃)(C2)–CH(SH)(C3)–CH₂(C4)–CH₃(C5). Stereozentren sind C2 und C3.\n  - C2 trägt H, CH₃, CH₂OH und CH(SH)–CH₂CH₃.\n  - C3 trägt H, SH, CH₂CH₃ und CH(CH₃)–CH₂OH.\n  - Alle anderen Kohlenstoffatome sind keine Stereozentren, weil sie zwei oder drei H tragen (C1, C4, C5 und die CH₃-Gruppe an C2).\n- Höchstens 2² = 4 Stereoisomere.\n\n*Zwiebel-Aminosäure, Modelle 2, 3, 4 gegen Modell 1:*\n- Modell 2: COOH und NH₂ sind vertauscht. Das Stereozentrum ist gespiegelt, die Doppelbindung ist gleich geblieben. Es ist ein anderer Stoff, und zwar das Enantiomer, also Spiegelbild von Modell 1.\n- Modell 3: Von oben gesehen läuft die Reihenfolge COOH → NH₂ → CH₂ in Modell 1 im Uhrzeigersinn. In Modell 3 läuft CH₂ → COOH → NH₂ ebenfalls im Uhrzeigersinn. Es ist dieselbe zyklische Reihenfolge, also nur das ganze Modell gedreht. Die Drehung um die CH₂–S-Bindung ist nur eine Konformation. Es ist derselbe Stoff.\n- Modell 4: Das Stereozentrum ist gleich, aber die Doppelbindung ist anders angeordnet. Es ist ein anderer Stoff, und zwar ein Diastereomer (E/Z-Isomer, cis/trans).\n- E/Z: An einem C der Doppelbindung ist S höherrangig als H, am anderen CH₃ höherrangig als H. Verschiedene Seiten bedeuten E, also sind die Modelle 1, 2 und 3 E. Dieselbe Seite bedeutet Z, also ist Modell 4 Z.\n\n*Knoblauch-Aminosäure:*\n1. C₆H₁₁NO₂S hat 2 Doppelbindungsäquivalente: (2·6+2+1−11)/2 = 2. Eines davon ist die COOH-Gruppe. Da es keinen Ring gibt, muss der Rest am S eine C=C-Doppelbindung haben, denn eine Dreifachbindung würde zwei Äquivalente brauchen.\n2. Der Rest am S ist C₃H₅ und unverzweigt. Möglich sind –CH=CH–CH₃ und –CH₂–CH=CH₂. Die Doppelbindung kann nicht am C-Atom 3 mit S verbunden sein, sonst wäre die Kette verzweigt.\n3. –CH=CH–CH₃ ergäbe zusätzlich E/Z und damit 4 Stereoisomere. Nur –CH₂–CH=CH₂ hat am Kettenende zwei gleiche H und damit kein E/Z. Dann bleibt nur das eine Stereozentrum und es gibt 2 Stereoisomere.\n4. Die Halbstrukturformel ist **HOOC–CH(NH₂)–CH₂–S–CH₂–CH=CH₂**. Gegenüber der Zwiebel-Aminosäure unterscheidet sie sich in der **Konstitution**, denn die Doppelbindung sitzt an einer anderen Stelle.\n\n**Teil B**\n\nRangfolge am Stereozentrum: NH₂ ist Rang 1, weil N die höchste Ordnungszahl hat. CH₂–S trägt (S, H, H) und COOH trägt (O, O, O). S hat die höhere Ordnungszahl als O, und der erste Unterschied entscheidet. Also ist CH₂–S Rang 2, COOH Rang 3 und H Rang 4.\n\nFischer-Projektion: COOH oben, CH₂S unten, NH₂ links, H rechts. Der Weg NH₂ (links) → CH₂S (unten) → COOH (oben) läuft gegen den Uhrzeigersinn. H liegt waagrecht und zeigt zu mir, also kehrt sich die Richtung um. Das Ergebnis ist **R**.\n\nPrüfung von Jonas' Schritten:\n- „Links heißt L“ stimmt, denn NH₂ links ist die L-Form.\n- „S steht für links“ stimmt nicht. S heißt gegen den Uhrzeigersinn bei den Rängen 1 → 2 → 3 und sagt nichts über die Seite von NH₂.\n- „Also ist es S“ ist falsch. Die Zwiebel-Aminosäure ist L, aber R.\n\nBei L-Valin geht die Rechnung auf, weil dort COOH (O, O, O) vor der Seitenkette (C, C, H) steht. Die Ränge sind NH₂, COOH, Seitenkette. Der Weg links → oben → unten läuft im Uhrzeigersinn, durch das H zu mir kehrt er sich um, und das ergibt S. Im Zwiebelmolekül steht wegen des Schwefels die Seitenkette vor COOH. Deshalb ist die Reihenfolge vertauscht und das Ergebnis R. Gleiche Fischer-Projektion, anderes R/S.\n\n**Teil C**\n\nDas Modell mit H zu mir, COOH 12 Uhr, NH₂ 4 Uhr und Seitenkette 8 Uhr lege ich so:\n1. Ich drehe es in der Blattebene um 30° gegen den Uhrzeigersinn, bis NH₂ bei 3 Uhr steht (COOH bei 11, Seitenkette bei 7).\n2. Dann kippe ich es so, dass COOH und Seitenkette nach hinten wegzeigen (COOH oben, Seitenkette unten). H und NH₂ zeigen dann nach vorn und stehen waagrecht.\n3. H steht links und NH₂ rechts.\n\nFischer-Projektion: COOH oben, Seitenkette unten, NH₂ rechts, H links. Das ist die **D-Form**.\n\nPrüfung mit R/S: Mit H zu mir läuft NH₂ (4) → CH₂S (8) → COOH (12) im Uhrzeigersinn. Das H zeigt zu mir, also ist es umgekehrt, und das ergibt S. S entspricht hier D, weil die L-Form R ist (siehe Teil B).\n\nDie andere Form ist die L-Form. Bei ihr steht NH₂ links und H rechts, COOH oben und die Seitenkette unten bleiben gleich.\n\nWarum chiral: Am Kohlenstoffatom hängen vier verschiedene Reste, nämlich COOH, NH₂, H und die Seitenkette. Dreht man D so, dass COOH oben und die Seitenkette unten stehen, steht NH₂ immer rechts. In der L-Form steht es links. Auf die andere Form kommt man nur, wenn man zwei Reste vertauscht, und das geht nur, wenn man Bindungen löst. Die beiden Formen sind Spiegelbilder, die sich nicht zur Deckung bringen lassen, also Enantiomere.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Zwiebel und Knoblauch“ mit **19,5 von 20 Punkten** bestanden. In meiner Einschätzung ist sie damit gemeistert und gespeichert.\n\n**Bewertung nach Teilen:**\n- **A1 (4 von 4):** Du hast beide Stereozentren im Duftstoff mit je vier verschiedenen Resten belegt. Dass das erste Molekül keines hat, hast du richtig begründet, ebenso die höchstens 4 Stereoisomere.\n- **A2 (4 von 4):** Modell 2 ist das Enantiomer, Modell 3 derselbe Stoff in anderer Konformation und Modell 4 ein Diastereomer. Die Modelle 1, 2 und 3 sind E, Modell 4 ist Z.\n- **A3 (4 von 4):** Du bist über die Doppelbindungsäquivalente und die nur zwei Stereoisomere zu HOOC–CH(NH₂)–CH₂–S–CH₂–CH=CH₂ gekommen. Der Unterschied zur Zwiebel-Aminosäure liegt in der Konstitution.\n- **B (4 von 4):** Der Schwefel gibt der Seitenkette Rang 2 vor COOH, deshalb ist die L-Form hier R. Jonas' Schluss von L auf S stimmt also nicht. Bei L-Valin geht er nur auf, weil dort COOH vor der Seitenkette steht.\n- **C (3,5 von 4):** Dein Ergebnis D-Form und deine Begründung der Chiralität sind richtig. Die Gegenprobe mit R/S hat dazu gepasst. Ein halber Punkt Abzug gab es, weil die Drehbeschreibung ungenau war. Der erste Schritt, die Drehung in der Blattebene, war unnötig. Außerdem hast du nicht klar gesagt, wie H nach links kommt. Am einfachsten drehst du das Modell um die senkrechte Achse, bis die Seitenkette genau hinten liegt. Dann steht NH₂ vorn rechts und H vorn links.\n\nAls Nächstes folgt „Kohlenhydratklassen strukturbezogen unterscheiden“. Dabei geht es um Mono-, Di- und Polysaccharide und um die Frage, warum Stärke satt macht und Baumwolle nicht. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2fafccca-5735-5eb8-a4ae-d0012d4bec49",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.8,
+    "learner": 47.1
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kohlenhydratklassen strukturbezogen unterscheiden\n\nEin Teller Nudeln macht satt, ein T-Shirt aus Baumwolle nicht. Stärke und Cellulose bestehen aber beide aus Glucose. Woran liegt das? Die Antwort steckt in der Verknüpfung der Bausteine. Wir üben das an einem Beispiel aus dem Sport.\n\n**Aufgabe: Der Vorrat im Muskel**\n\nWenn du lossprintest, greift dein Muskel auf Glykogen zurück. Es besteht nur aus Glucose. In den Ketten sind die Einheiten α-1,4 verknüpft. An vielen Einheiten beginnt zusätzlich ein Zweig. Er ist α-1,6 verknüpft, hängt also an Platz 6. Das ist das Kohlenstoffatom, das an Platz 5 außerhalb des Rings sitzt.\n\n1. Ist Glykogen ein Monosaccharid, ein Disaccharid oder ein Polysaccharid? Was hat es mit einer unverzweigten Stärkekette gemeinsam, und was ist anders?\n2. Enzyme lösen Glucose nur von Kettenenden ab, an denen Platz 4 frei ist. Eine unverzweigte Kette hat genau ein solches Ende, und jeder Zweig bringt eines dazu. Vergleiche ein Stück Glykogen aus 1000 Einheiten mit 90 Zweigen und eine unverzweigte Stärkekette aus 1000 Einheiten. An wie vielen Enden können Enzyme gleichzeitig arbeiten? Warum passt der Bau von Glykogen zum Sprint?\n3. Viele Erwachsene bilden kaum noch Lactase, das Enzym, das Lactose spaltet. Milch bekommt ihnen nicht, Maltose vertragen sie. Erkläre das mit den Verknüpfungen. Könnte ihnen ein Enzym helfen, das Stärke spaltet?\n\nSchreib mir einfach deine Ideen. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir den Baustein dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einordnung:** Glykogen ist ein Polysaccharid, weil es aus sehr vielen Glucose-Einheiten besteht (hier 1000). Gemeinsam mit einer unverzweigten Stärkekette (Amylose) hat es die α-1,4-Verknüpfung in den Ketten und dass es nur aus Glucose besteht. Anders ist, dass Glykogen zusätzlich α-1,6-Verzweigungen hat, die Stärkekette nicht.\n\n**2. Enden:**\n- Unverzweigte Kette: 1 Ende.\n- Glykogen: 1 + 90 Zweige = 91 Enden.\n\nAlso können bei Glykogen 91 Enzyme gleichzeitig arbeiten, bei der Stärkekette nur eines. Bei einem Sprint braucht der Muskel schnell viel Glucose. Wegen der vielen Enden kann sie gleichzeitig an vielen Stellen abgespalten werden, und das geht viel schneller als an einer einzigen Kette.\n\n**3. Lactose:** Lactose ist ein Disaccharid aus Galactose und Glucose mit einer β-1,4-Verknüpfung. Maltose besteht aus zwei Glucosen mit α-1,4-Verknüpfung. Lactase passt nur zur β-Verknüpfung. Wer sie nicht mehr bildet, kann Lactose nicht spalten, Maltose aber schon, weil dafür ein anderes Enzym zuständig ist (Maltase). Ein Enzym, das Stärke spaltet, würde nicht helfen. Es spaltet α-1,4-Bindungen, aber Lactose hat eine β-Bindung. Enzyme sind sehr spezifisch, deshalb passt das nicht.\n\nEine Frage habe ich noch: Warum können wir dann Cellulose nicht verdauen, obwohl sie auch nur aus Glucose besteht? Liegt das auch an der β-Verknüpfung?",
+   "coach": [
+    "All criteria are met. I'm saving the mastery now.",
+    "Das war stark. Ich schätze das Lernziel „Kohlenhydratklassen strukturbezogen unterscheiden“ als gemeistert ein, und es ist gespeichert.\n\n- **Einordnung:** Du hast Glykogen als Polysaccharid aus α-1,4-verknüpfter Glucose eingeordnet. Den Unterschied zur Stärkekette, die α-1,6-Zweige, hast du richtig genannt.\n- **Enden:** Dein Vergleich stimmt: 91 Enden gegen eines. Daraus hast du richtig geschlossen, dass bei einem Sprint viel Glucose gleichzeitig freigesetzt werden kann.\n- **Lactose:** Du hast mit der β-Verknüpfung begründet, warum Lactase nötig ist, Maltose aber auch ohne sie gespalten wird. Auch warum ein Enzym für Stärke (α-Bindungen) nicht hilft, hast du richtig erklärt.\n\nAuf deine Zusatzfrage zur Cellulose: Ja, das liegt an der β-Verknüpfung. Unser Körper hat keine Enzyme, die β-1,4-Bindungen zwischen Glucose-Einheiten spalten. Die gestreckten Ketten bilden außerdem viele Wasserstoffbrücken und lagern sich zu festen Fasern zusammen. Darum bleibt Cellulose für uns ein Ballaststoff.\n\nAls Nächstes steht „Zuckerkonfigurationen und Anomere darstellen“ an. Dort geht es um Fischer- und Haworth-Projektion, den Ringschluss und α/β am Platz 1. Passt es für dich weiterzumachen, oder möchtest du vorher noch etwas zu Kohlenhydraten fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "684ffe86-3a9f-5514-866a-47d16372f2d4",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Dein Fortschritt ist gespeichert. Wenn du das nächste Mal weitermachst, starte auf skillpilot.com einfach wieder mit „Lernen starten“. Bis dahin, schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zuckerkonfigurationen und Anomere darstellen\n\nTraubenzucker ist reine Glucose. Im einen Buch ist ihr Molekül eine Kette, im anderen ein Ring. Welches Buch hat recht? Dieses Ziel klärt das.\n\nDu kennst schon Kohlenhydratklassen und Stereozentren. Darauf bauen wir auf.\n\n**Kurz zur Idee:**\n- **Kette (Fischer-Projektion):** Die C-Atome stehen untereinander, die Aldehydgruppe steht oben. Über D oder L entscheidet nur das unterste Stereozentrum (bei Glucose Platz 5): OH rechts bedeutet D.\n- **Ringschluss:** Ein freies Elektronenpaar am O von Platz 5 greift das leicht positive C von Platz 1 (C=O) an. Das ist ein intramolekularer nucleophiler Angriff. Ein Elektronenpaar der C=O-Doppelbindung geht zum O von Platz 1, und das Proton der angreifenden OH-Gruppe wandert ebenfalls dorthin. So entsteht der Sechsring.\n- **Anomere:** Platz 1 ist jetzt ein neues Stereozentrum. In der Haworth-Projektion zeigt OH bei α nach unten und bei β nach oben. In Wasser sind etwa 36 % der Moleküle α, 64 % β und weniger als 1 % Kette.\n\n**Deine Aufgabe: „Fünf Ecken im Honig“**\n\nHonig enthält viel D-Fructose. In ihrer Kette sind die Plätze 1 und 6 CH₂OH. An Platz 2 sitzt die Carbonylgruppe C=O. An Platz 3 steht OH in der Fischer-Projektion links, an den Plätzen 4 und 5 rechts. Du kannst zeichnen oder in Worten beschreiben.\n\n1. Stelle die Fischer-Projektion auf. Welche Plätze sind Stereozentren, und welcher entscheidet über D oder L?\n2. Greift die OH-Gruppe von Platz 5 an, entsteht ein Fünfring. Erkläre den Ringschluss. Welches Elektronenpaar bildet welche Bindung? Welche Bindung löst sich dafür? Wohin wandert ein Proton?\n3. Beschreibe den Ring in der Haworth-Projektion. Was zeigt an den Plätzen 3, 4 und 5 nach oben, was nach unten? Worin unterscheiden sich α- und β-Form? Auch hier heißt α, dass OH am neuen Stereozentrum nach unten zeigt.\n4. In Wasser bilden die meisten Fructosemoleküle einen Sechsring. Welche Gruppe greift dann an, und welcher Platz wird zum neuen Stereozentrum?\n\nFang gern mit dem an, was du sicher weißt. Wenn etwas unklar ist, sag Bescheid, dann erkläre ich es genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1d2e7b80-653d-57b8-a284-8ede5a353b73"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Fischer-Projektion (Kette)**\n\n```\n   CH2OH     (1)\n   C=O       (2)\nHO-C-H       (3)\n H-C-OH      (4)\n H-C-OH      (5)\n   CH2OH     (6)\n```\n\nStereozentren sind C3, C4 und C5. C2 ist trigonal planar (C=O), C1 und C6 haben je zwei H. Über D oder L entscheidet C5, das unterste Stereozentrum. Dort steht OH rechts, also ist es D-Fructose.\n\n**Teil 2: Ringschluss zum Fünfring**\n- Ein freies Elektronenpaar am O der OH-Gruppe von C5 greift das leicht positive C2 der C=O-Gruppe an. Dieses Paar bildet die neue C2–O-Bindung. Der Ring besteht aus C2, C3, C4, C5 und dem O, hat also fünf Atome.\n- Dafür löst sich die π-Bindung der C=O-Gruppe. Ihr Elektronenpaar geht zum Sauerstoff an C2.\n- Das Proton der angreifenden OH-Gruppe wandert zu diesem Sauerstoff. Er wird zur OH-Gruppe an C2 (Halbketal).\n\n**Teil 3: Haworth-Projektion (Fünfring)**\n\nRegel: Was in der Fischer-Projektion rechts steht, zeigt in der Haworth-Projektion nach unten, was links steht, nach oben.\n- C3: OH war links, zeigt also nach oben.\n- C4: OH war rechts, zeigt also nach unten.\n- C5: Das ist D-Konfiguration, daher zeigt die CH₂OH-Gruppe (C6) nach oben. Die OH-Gruppe von C5 ist jetzt der Ringsauerstoff.\n- C2 ist das neue Stereozentrum. Es trägt OH und CH₂OH (C1).\n  - α: OH an C2 zeigt nach unten, C1 nach oben.\n  - β: OH an C2 zeigt nach oben, C1 nach unten.\n\nDie beiden Formen unterscheiden sich nur an C2 und sind Anomere.\n\n**Teil 4: Sechsring**\n\nHier greift die OH-Gruppe von C6 an C2 an. Der Ring besteht dann aus C2, C3, C4, C5, C6 und dem O, hat also sechs Atome. Wieder wird C2 zum neuen Stereozentrum (anomeres C-Atom). C1 (CH₂OH) bleibt als Substituent außerhalb des Rings. Auch hier gibt es α und β, je nachdem, ob die OH-Gruppe an C2 nach unten oder oben zeigt.\n\nKontrolle: In Teil 2 und Teil 4 entsteht jeweils ein Halbketal. Die Ringgröße hängt nur davon ab, welche OH-Gruppe (C5 oder C6) angreift.",
+   "coach": [
+    "Das Ziel „Zuckerkonfigurationen und Anomere darstellen“ ist gemeistert und gespeichert.\n\n**Was bei dir gestimmt hat:**\n- **Fischer-Projektion:** Du hast sie richtig aufgestellt. C3, C4 und C5 sind die Stereozentren, und C5 mit OH rechts entscheidet über D.\n- **Ringschluss:** Du hast ihn vollständig erklärt. Das freie Elektronenpaar am O von C5 bildet die Bindung zu C2, die π-Bindung der C=O-Gruppe löst sich, und das Proton wandert zum Sauerstoff an C2. Das Ergebnis, das Halbketal, hast du auch benannt.\n- **Haworth-Projektion:** Die Lagen im Fünfring stimmen: C3 oben, C4 unten, CH₂OH an C5 oben. Auch α und β an C2 hast du richtig unterschieden.\n- **Sechsring:** Du hast erkannt, dass die OH-Gruppe von C6 angreift und C2 das neue Stereozentrum wird.\n\nDie Kontrolle am Ende, dass nur die angreifende OH-Gruppe die Ringgröße bestimmt, war genau der richtige Gedanke.\n\n**Wie es weitergeht:** Als Nächstes steht eine Prüfung an: „Vom Knopf zum Speiseeis“. Es geht um Mannoseketten in Steinnuss, Johannisbrotkernmehl und Guarkernmehl. Sie ist wie eine schriftliche Klausur: Du bekommst alle Teile auf einmal und gibst einmal ab, ohne Hinweise vorher.\n\nMöchtest du direkt damit weitermachen, oder hast du vorher noch Fragen zu Fischer- und Haworth-Projektion oder zu Anomeren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dfaef897-dcd4-55d4-a1fe-3dd90b818853",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 14
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vom Knopf zum Speiseeis\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher kann ich nichts prüfen, bestätigen oder besprechen. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast.\n\n---\n\n**Aufgabe**\n\nAus den Samen der Steinnusspalme schnitzt man Knöpfe. Mehl aus den Samen des Johannisbrotbaums und der Guarpflanze macht Speiseeis cremig. Alle drei bestehen vor allem aus langen Ketten des Zuckers Mannose, C₆H₁₂O₆. Ihr Ring ist wie bei Glucose nummeriert. Das Sauerstoffatom zwischen zwei Ringen sitzt an Platz 1 des einen Rings oben und führt zu Platz 4 des nächsten. An manchen Mannose-Einheiten hängt seitlich eine einzelne Galactose-Einheit.\n\n| Material | seitlich angehängte Galactose | in Wasser |\n| --- | --- | --- |\n| Steinnuss | fast keine | hart, löst sich nicht |\n| Johannisbrotkernmehl | etwa an jeder vierten Mannose | löst sich erst beim Erhitzen ganz |\n| Guarkernmehl | etwa an jeder zweiten Mannose | löst sich schon in kaltem Wasser |\n\nProjektionen und Ringe darfst du zeichnen oder in Worten beschreiben: was oben, unten, links und rechts steht. Reaktionen darfst du in Worten oder mit Teilgleichungen angeben.\n\n**A · Ketten und Ringe**\n\nZu welcher Klasse von Kohlenhydraten gehören die drei Stoffe, und wie bezeichnet man die Verknüpfung in ihren Ketten? In der Steinnuss trägt fast jede Mannose-Einheit drei freie Hydroxygruppen. Trotzdem löst sich die Steinnuss nicht in Wasser, und sie ist sehr hart. Erkläre das aus dem Bau. Erkläre auch, warum die angehängte Galactose das Verhalten in Wasser so stark verändert. Unser Körper kann keine der drei Ketten verdauen. Welche Erklärung liegt nahe?\n\nAus den Ketten der Steinnuss kann man Mannose gewinnen, und zwar als Kristalle, in denen alle Moleküle denselben Ring bilden. In der Haworth-Projektion zeigt OH an den Plätzen 1, 2 und 3 nach oben und an Platz 4 nach unten. An Platz 5 zeigt CH₂OH nach oben. Aus welcher Kette ist dieser Ring entstanden? Stell ihre Fischer-Projektion auf und begründe für jeden Platz. Ist es D-Mannose oder L-Mannose? An welchen Plätzen unterscheidet sich die Kette von der Kette der D-Glucose? Ein Enzym verschiebt in der Mannosekette die Carbonylgruppe von Platz 1 nach Platz 2. Die Plätze 3 bis 6 bleiben, wie sie sind. Stell auch die Fischer-Projektion des neuen Zuckers auf. Wie heißt er?\n\nMan löst die Kristalle in Wasser. Nach einem Tag hat nur noch rund ein Drittel der Moleküle die alte Form. Fast alle übrigen bilden nun einen anderen Sechsring. Wie sieht er aus, und wie ist er aus dem ersten entstanden? Erkläre dabei genau, wie sich ein Ring schließt: Welches Elektronenpaar bildet welche Bindung, welche Bindung löst sich, wohin wandert ein Proton? Welche Atome und Gruppen sitzen an Platz 1 in der Kette, welche im Ring?\n\n**B · Süß und bitter**\n\nEiner der beiden Mannoseringe schmeckt süß, der andere bitter. Nele folgert: „Bild und Spiegelbild passen verschieden gut zu den Rezeptoren auf der Zunge, also den Eiweißen, die Geschmack erkennen. Die beiden Ringe schmecken verschieden. Also sind sie Bild und Spiegelbild, der eine ist D-Mannose, der andere L-Mannose.“ Was stimmt, was nicht? Begründe mit den Stereozentren der Ringe. Beschreibe auch das Spiegelbild des Rings aus den Kristallen.\n\n---\n\nSende mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Lösung**\n\n**Teil A · Ketten und Ringe**\n\n*Klasse und Verknüpfung:* Die drei Stoffe sind Polysaccharide (Galactomannane). Der Sauerstoff sitzt an C1 oben, also β. Er führt zu C4 der nächsten Einheit. Die Verknüpfung ist also **β-1,4-glykosidisch**.\n\n*Steinnuss:*\n- Die Ketten sind fast unverzweigt. Die β-1,4-Bindung macht sie gestreckt.\n- Solche glatten Ketten legen sich dicht und parallel nebeneinander. Die vielen OH-Gruppen (an C2, C3, C6) bilden dabei H-Brücken zwischen den Ketten.\n- Das gibt kristalline, harte Bereiche. Die OH-Gruppen sind schon untereinander abgesättigt, und Wasser kommt nicht dazwischen. Die Hydratation allein gewinnt nicht genug Energie, um die Ketten zu trennen. Deshalb löst sich die Steinnuss nicht.\n\n*Galactose-Seitenketten:*\n- Sie sind Verzweigungen und stören die dichte Packung. Zwischen den Ketten entstehen weniger H-Brücken und Lücken.\n- Wasser dringt ein und bildet H-Brücken zu den OH-Gruppen. Die Kette quillt und löst sich.\n- Guar hat doppelt so viel Galactose wie Johannisbrot und löst sich schon kalt.\n- Beim Johannisbrot gibt es längere glatte Abschnitte ohne Galactose. Sie halten zusammen und brauchen Wärme zum Trennen.\n\n*Verdauung:* Unsere Enzyme sind stereospezifisch. Amylase passt auf α-glykosidische Bindungen. Wir haben keine Enzyme für β-1,4-Bindungen der Mannose, deshalb sind die Ketten Ballaststoffe.\n\n*Ring aus den Kristallen:* OH an C1, C2, C3 oben, OH an C4 unten, CH₂OH an C5 oben. Das ist **β-D-Mannopyranose**.\n\n*Fischer-Projektion der Kette* (oben nach unten, Regel: oben in Haworth = links, unten = rechts):\n- C1: CHO. Das war das anomere C im Ring und ist in der Kette kein Stereozentrum.\n- C2: OH oben, also **links**.\n- C3: OH oben, also **links**.\n- C4: OH unten, also **rechts**.\n- C5: CH₂OH oben bedeutet D-Konfiguration. Die OH-Gruppe von C5 steht **rechts** und wird zum Ringsauerstoff.\n- C6: CH₂OH.\n\n```\n   CHO       (1)\n HO-C-H      (2)\n HO-C-H      (3)\n H-C-OH      (4)\n H-C-OH      (5)\n   CH2OH     (6)\n```\n\nDas ist **D-Mannose**, denn OH an C5 steht rechts. Von D-Glucose (C2 rechts, C3 links, C4 rechts, C5 rechts) unterscheidet sie sich **nur an C2**. Mannose ist das C2-Epimer der Glucose.\n\n*Enzym:* Die Carbonylgruppe wandert von C1 nach C2. C1 wird CH₂OH, C2 wird C=O, C3 bis C6 bleiben:\n\n```\n   CH2OH     (1)\n   C=O       (2)\nHO-C-H       (3)\n H-C-OH      (4)\n H-C-OH      (5)\n   CH2OH     (6)\n```\n\nDas ist **D-Fructose**, eine Ketose.\n\n*Anderer Sechsring in Wasser:* Es ist **α-D-Mannopyranose**. Sie hat dieselbe Konfiguration an C2 bis C5 wie der Kristallring, nur OH an C1 zeigt nach **unten**.\n\n*Entstehung:*\n1. Der β-Ring öffnet sich. Die Bindung C1–O(Ring) löst sich, und die C=O-Doppelbindung bildet sich zurück. Das Proton der OH-Gruppe an C1 wandert zum Ringsauerstoff, der wieder zur OH-Gruppe an C5 wird.\n2. Die Bindung C1–C2 dreht sich.\n3. Die Kette schließt sich von der anderen Seite. Ein freies Elektronenpaar am O von C5 greift das leicht positive C1 an und bildet die neue Bindung C1–O. Ein Elektronenpaar der C=O-π-Bindung geht zum Sauerstoff an C1. Das Proton der angreifenden OH-Gruppe wandert zu diesem Sauerstoff, und es entsteht ein Halbacetal.\n\n*Substituenten an C1:*\n- In der Kette sind es =O (doppelt gebunden), H und C2. C1 ist trigonal planar und kein Stereozentrum.\n- Im Ring sind es OH, H, O(Ring) und C2. Das sind vier verschiedene Gruppen, C1 ist ein neues Stereozentrum. Deshalb gibt es α und β.\n\n**Teil B · Süß und bitter**\n\n*Was stimmt:* Rezeptoren bestehen aus Eiweißen mit chiralen Bausteinen (L-Aminosäuren). Sie können Stereoisomere unterscheiden, auch Bild und Spiegelbild. Verschiedener Geschmack ist deshalb mit Stereoisomerie vereinbar.\n\n*Was nicht stimmt:* Der Schluss „verschieden schmeckend, also Spiegelbilder“ ist falsch.\n- Die beiden Ringe sind α- und β-D-Mannopyranose. Sie unterscheiden sich nur an C1 und sind Anomere, also Diastereomere.\n- C2 bis C5 sind gleich, und C5 ist bei beiden D. Beide sind D-Mannose.\n- Ein Spiegelbild müsste an **allen** Stereozentren (C1 bis C5) umgekehrt sein.\n\n*Spiegelbild des Kristallrings* (β-D-Mannopyranose), gespiegelt an der Ringebene: OH an C1, C2, C3 **unten**, OH an C4 **oben**, CH₂OH an C5 **unten**. Das ist **β-L-Mannopyranose**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: **12 von 12 Punkten** (Bestehensgrenze: 10). Das Ziel „Vom Knopf zum Speiseeis“ ist in meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Ketten und Löslichkeit (3/3):** Du hast die Stoffe als Polysaccharide eingeordnet und die β-1,4-Verknüpfung genannt. Die gestreckten Ketten, die H-Brücken zwischen eng liegenden Ketten und die Galactose als Abstandhalter hast du richtig begründet. Auch den Unterschied zwischen Johannisbrot und Guar hast du erklärt: längere glatte Abschnitte brauchen Wärme zum Trennen. Die Unverdaulichkeit hast du mit fehlenden passenden Enzymen erklärt.\n- **A2, Rückwärtsfrage (3/3):** Die Fischer-Projektion der D-Mannose stimmt, mit OH an C2 bis C5 links, links, rechts, rechts. Auch D über C5 und C2 als einziger Unterschied zur Glucose waren richtig. Die Fructose-Projektion nach der Carbonylverschiebung stimmt ebenfalls.\n- **A3, Ringschluss (3/3):** Du hast den Weg β-Ring, offene Kette, α-Ring beschrieben, mit dem Elektronenpaar von O5, der sich lösenden π-Bindung und dem wandernden Proton. Die Substituenten an C1 in Kette und Ring hast du sauber getrennt. Die OH-Gruppe zeigt im neuen Ring nach unten.\n- **B, Süß und bitter (3/3):** Du hast anerkannt, dass Rezeptoren Stereoisomere unterscheiden können. Dann hast du den Fehlschluss widerlegt: Die Ringe unterscheiden sich nur an C1 und sind Anomere, beide sind D. Das Spiegelbild hast du richtig beschrieben.\n\n**Vergleich mit der Musterlösung:** Sie deckt sich mit deiner Abgabe. Dein Zusatz, dass die Rezeptoren selbst aus chiralen L-Aminosäuren bestehen, ist eine schöne Begründung, warum sie Stereoisomere überhaupt unterscheiden können.\n\n**Wie geht es weiter?** Das nächste Ziel ist „Reduzierende Kohlenhydrate nachweisen und erklären“. Es geht um Fehling- und Benedict-Probe und darum, warum Traubenzucker reagiert und Haushaltszucker nicht. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.2,
+    "learner": 30.7
+   }
+  }
+ ]
+}

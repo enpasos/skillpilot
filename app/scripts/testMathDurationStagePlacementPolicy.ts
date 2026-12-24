@@ -403,11 +403,10 @@ assert.deepEqual(secondLayer.goals[chain.id].previous, firstLayer.goals[chain.id
 assert.deepEqual(secondLayer.goals[moments.id].previous, { title: 'Alt' })
 assert.equal(recordMathGoalEditions(start, secondEdit, secondLayer), undefined)
 const editedGoals = altered(chain.id, { requires: [...chain.requires, variable] })
-const editedChain = editedGoals.find(goal => goal.id === chain.id)
-const replayEdition = (previous: object, before = mathDurationViewSha256(current)) => replayMathCoursePrerequisites({ goals: editedGoals }, {
-  ...finalDelta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256({ goals: editedGoals }),
+const replayEdition = (previous: object, before = mathDurationViewSha256(current), goals = editedGoals, id = chain.id) => replayMathCoursePrerequisites({ goals }, {
+  ...finalDelta, currentCatalogSha256WithoutLearningUnits: mathDurationViewSha256({ goals }),
   goalEditions: {
-    goals: { [chain.id]: { currentSha256: mathDurationViewSha256(editedChain), previous } }, previousCatalogSha256WithoutLearningUnits: before,
+    goals: { [id]: { currentSha256: mathDurationViewSha256(goals.find(goal => goal.id === id)), previous } }, previousCatalogSha256WithoutLearningUnits: before,
   },
 })
 assert.deepEqual(replayEdition({ requires: chain.requires }), earlier)
@@ -416,6 +415,16 @@ for (const previous of [{}, { requires: [...chain.requires, variable] }, { conta
 }
 assert.throws(() => replayEdition({ requires: [] }), /goal editions do not restore/); negatives++
 assert.throws(() => replayEdition({ requires: chain.requires }, 'wrong'), /goal editions do not restore/); negatives++
+// An English text that a picture got later is recorded as absent, and the replay takes it off again.
+const [{ id: pictured, previous: untranslated }] = images
+const translated = altered(pictured, { resourceLinks: [{ ...untranslated, altTextEn: 'Later' }] })
+const translation = recordMathGoalEditions({ goals: translated }, current, undefined)!
+assert.deepEqual(translation.goals[pictured].previous, { picture: { altTextEn: null } })
+assert.deepEqual(replayEdition(translation.goals[pictured].previous, undefined, translated, pictured), earlier)
+assert.equal(recordMathGoalEditions(current, { goals: translated }, translation), undefined)
+for (const picture of [{ titleEn: null }, { url: null }, { altTextEn: 'Later' }]) {
+  assert.throws(() => replayEdition({ picture }, undefined, translated, pictured), /Invalid Mathematics goal edition/); negatives++
+}
 
 // Pinning a changed result cannot bypass the caller's existing strict compiler.
 // This helper only transports authored tree operations; it does not approve goals.

@@ -60,7 +60,7 @@ class NationalCourseViewPairsTest(unittest.TestCase):
 
     def test_only_reviewed_profile_parents_are_equivalent(self):
         self.assertEqual(inspect_pair(*self.pair, 'CrossStage'), [])
-        self.assertEqual(len(inspect_pair(*self.pair)), 67)
+        self.assertEqual(len(inspect_pair(*self.pair)), 68)
         for folder in self.folders():
             folder['id'] = 'same-but-wrong'
         self.assertTrue(any(i['kind'] == 'path' for i in inspect_pair(*self.pair, 'CrossStage')))

@@ -1,0 +1,829 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "6a7ee765-0d68-5970-bbf8-08c7e5f16942",
+ "label": "swapping-an-atom-on-the-ring",
+ "title": "Ein Austausch am Ring",
+ "taskId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+ "contentSha256": "sha256:e481696e96509068b2a045a495b6325e306572e2d5c7efc600635bdfbe52f718",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:52d49b696d844ed69a71e9bb1feada431bd6c07de2bfd083f3a394fdf9666db0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-6fad6579",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "from-haloalkane-to-alcohol",
+   "two-routes-of-substitution",
+   "what-makes-benzene-special",
+   "swapping-an-atom-on-the-ring",
+   "phenol-and-aniline"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 45,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-6fad6579/autopilot/walk-autopilot-transcript-45.json",
+   "finalSha256": "sha256:698eb4c27c73a8e2901d38cff42d2047ac05b8387b503a6435fd85015e5e0490",
+   "sha256": "sha256:333fd6e66e825981314a59833eed58ca790f8f6f339071e67e2cdee0b57ad9ce",
+   "bytes": 189268,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 30,
+   "firstGoalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+   "chosenBy": "backend",
+   "startedInTurn": 29
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+     "completed": true,
+     "turn": 31,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+     "completed": true,
+     "turn": 35,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3dbd84de-51cb-5ff7-801b-077a54520fed",
+     "completed": true,
+     "turn": 37,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 32,
+   "conversation": 7,
+   "stoppedAtGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 33,
+   "newLearningSession": true,
+   "resumedAtGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4224fb958ddaa5102f5c821ab61f13be53a52a1772bc244b1a1335c3f96a9ba7",
+    "rubricRevision": "sha256:88683fc0f1cf7665587e66c71c94c7d9f2c6be539d8b1c42b2a8bfb714ba57cb",
+    "fingerprint": "sha256:70fe39a768cb070fa16575be060a72b07df47402096daf9cc576ef575463e734",
+    "passedAt": "2026-12-24T15:57:21.495128Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 38,
+   "taskCoverage": 1,
+   "handedInTurn": 39,
+   "evaluatedInTurn": 39,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 39,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 39,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4224fb958ddaa5102f5c821ab61f13be53a52a1772bc244b1a1335c3f96a9ba7",
+    "rubricRevision": "sha256:88683fc0f1cf7665587e66c71c94c7d9f2c6be539d8b1c42b2a8bfb714ba57cb",
+    "fingerprint": "sha256:70fe39a768cb070fa16575be060a72b07df47402096daf9cc576ef575463e734",
+    "passedAt": "2026-12-24T15:57:21.495128Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+   "toTitle": "Acidität und Basizität mit induktiven und mesomeren Effekten begründen",
+   "to": {
+    "block": "phenol-and-aniline",
+    "unitId": "2823418c-309a-5cfa-874b-a8d19c0a3e3f"
+   },
+   "turn": 39,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 29,
+   "goalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "3dbd84de-51cb-5ff7-801b-077a54520fed",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:54:25.919Z",
+   "endedAt": "2026-12-24T15:55:00.101Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:55:01.372Z",
+   "endedAt": "2026-12-24T15:57:28.310Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b98f89e2-39f3-595b-9653-83e9412eecd1": "Halogenierung und Nitrierung am Aromaten beschreiben",
+  "17ab1148-7383-5cab-8b91-73aff795f1e4": "Elektrophile Substitution am Aromaten modellieren",
+  "3dbd84de-51cb-5ff7-801b-077a54520fed": "σ-Komplex-Mechanismus",
+  "eabc3064-1719-5855-99d9-faf854d2b8fb": "Rundgang durch drei Anlagen",
+  "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7": "Acidität und Basizität mit induktiven und mesomeren Effekten begründen",
+  "a845ac31-549e-5ecf-bd1b-993030cea197": "Wasserstoff ohne Druckflasche"
+ },
+ "cost": {
+  "coachUsd": 0.8296,
+  "learnerUsd": 0.3214,
+  "totalUsd": 1.151
+ },
+ "startedAt": "2026-12-24T15:54:25.919Z",
+ "finishedAt": "2026-12-24T15:57:28.310Z",
+ "transcript": [
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Wasserstoff ohne Druckflasche**\n\n**A · Drei Flüssigkeiten und ein Feststoff**\n\n*X und Y:*\n- Drei gewöhnliche Doppelbindungen würden 3 · 115 = 345 kJ/mol abgeben.\n- X: 345 − 205 = 140 kJ/mol Ersparnis.\n- Y: 345 − 302 = 43 kJ/mol Ersparnis.\n- In X trägt jedes der sechs Ringatome ein p-Orbital. Der Ring ist flach, die Orbitale stehen parallel und überlappen seitlich im ganzen Ring. Die sechs π-Elektronen sind delokalisiert (4n+2 mit n = 1). Das spart viel Energie.\n- In Y ist die CH₂-Gruppe sp³-hybridisiert und hat vier Partner. Sie hat kein p-Orbital, und die Kette der p-Orbitale ist unterbrochen. Die sechs π-Elektronen sind nur über drei konjugierte Doppelbindungen verteilt, nicht über einen geschlossenen Ring. Das bringt nur eine kleine Ersparnis.\n- Verschieben der Doppelbindungen: In X geht das ohne Ladungen, es gibt zwei Kekulé-Formeln. In Y geht es nicht. Eine Doppelbindung zur CH₂-Gruppe wäre nur mit Ladungen möglich, denn ein C-Atom mit vier Partnern kann keine Doppelbindung bilden.\n\n*Z:*\n- Die Bromprobe zeigt: Z bindet genau ein Br₂, also hat es eine echte, isolierte C=C-Bindung. Der Rest ist aromatisch und addiert kein Brom, genau wie X.\n- Wärmen: Z bindet 4 H₂ und gibt 320 kJ ab. Eine Doppelbindung liefert 115 kJ, und ein Benzolring liefert wie in X etwa 205 kJ. Es gilt 115 + 205 = 320 kJ, das passt.\n- Struktur: Z ist **Styrol (Phenylethen)**, C₆H₅–CH=CH₂. Der Benzolring trägt eine Vinylgruppe.\n- Produkt mit Brom: **1,2-Dibrom-1-phenylethan**, C₆H₅–CHBr–CH₂Br.\n- Warum nicht mehr Brom: Eine Addition am Ring würde die Delokalisierung zerstören und etwa 140 kJ/mol kosten. Das lohnt sich nicht, und im Dunkeln und in der Kälte läuft es nicht.\n\n*Biphenyl:*\n- Jeder Ring hat zwei Kekulé-Formeln, die Ringe sind unabhängig. Das ergibt 2 · 2 = **4 Grenzstrukturen** ohne Ladungen. In allen ist die Bindung zwischen den Ringen einfach.\n- Versuch mit Doppelbindung zwischen den Ringen: Die beiden C-Atome bilden zusammen eine C=C-Bindung. Dann bleiben in jedem Ring fünf C-Atome mit fünf π-Elektronen übrig. Fünf ist ungerade, also bleibt in jedem Ring ein Elektron ungepaart. Es entsteht ein Diradikal, und ohne Ladungen gibt es keine Struktur, in der alle Elektronen Paare bilden.\n- Gut beschreiben die vier Strukturen mit Einfachbindung zwischen den Ringen, denn beide Ringe behalten ihr aromatisches System. Kaum beschreiben die Strukturen mit Doppelbindung zwischen den Ringen, denn sie zerstören die Delokalisierung beider Ringe. Sie liegen energetisch viel höher und tragen kaum bei.\n- Prüfung an den Längen: 149 pm liegt fast bei 150 pm für eine reine Einfachbindung. Die Bindung hat also kaum Doppelbindungsanteil, das passt zu meinem Urteil.\n\n**B · Immer in Bewegung?**\n\n- Falsch ist, dass die Doppelbindungen ständig ihre Plätze tauschen. Es gibt nur ein einziges Molekül mit delokalisierten Elektronen. Die Grenzstrukturen sind Hilfsformeln, die einzeln nicht vorliegen.\n- Falsch ist auch die Begründung der geringen Wärme. Wäre es ein schneller Wechsel zwischen Strukturen mit echten Doppelbindungen, müsste X rund 345 kJ abgeben. Gemessen sind aber nur 205 kJ.\n- Richtig ist: Alle sechs Ringbindungen sind gleich lang (139 pm), zwischen Einfach- und Doppelbindung. Das kommt aber nicht von einem zeitlichen Mittelwert.\n- Die Wärme ist niedrig, weil X energetisch um etwa 140 kJ/mol tiefer liegt (345 − 205). Diese Energie wird beim Hydrieren wieder aufgebracht.\n- Richtig erklärt: Die Grenzstrukturen zeigen, dass die Elektronen im Ring verteilt sind und das reale Molekül zwischen den Formeln liegt. Es ist stabiler als jede einzelne Formel.\n\n**C · Halb beladen**\n\n- Schon der erste Schritt zerstört das aromatische System und kostet die Ersparnis von etwa 140 kJ. Er gibt nur etwa 115 − 140 = −25 kJ ab, ist also praktisch energetisch ungünstig und langsam.\n- Die beiden nächsten Schritte sind normale Doppelbindungen (Cyclohexadien, Cyclohexen). Sie sind reaktiver und geben je etwa 115 kJ ab. Prüfung: −25 + 115 + 115 = 205 kJ, das stimmt mit der Tabelle.\n- Zwischenstufen reagieren also schneller weiter, als sie entstehen. Deshalb findet man nur Toluol und Methylcyclohexan.\n- Speicher: Ich wähle **X (Toluol)**. Beim Abspalten muss man dieselbe Wärme zuführen wie beim Binden frei wurde: bei X 205 kJ, bei Y 302 kJ, also je H₂ etwa 68 kJ gegen 101 kJ. Weil die Aromatizität die Bindungswärme von X senkt, kostet das Abspalten weniger Wärme.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 19 von 20 Punkten.** In meiner Einschätzung ist die Prüfung „Wasserstoff ohne Druckflasche“ bestanden und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A · X gegen Y | 4 von 4 | Du hast mit den p-Orbitalen erklärt, dass sich in X sechs Elektronen über den geschlossenen Ring verteilen. In Y unterbricht die CH₂-Gruppe den Kreis, weil sie vier Partner hat. Dass sich die Doppelbindungen in Y nicht ohne Ladungen verschieben lassen, hast du ebenfalls richtig begründet. |\n| A · Z | 4 von 4 | Die Bromprobe zeigt eine gewöhnliche Doppelbindung. Aus den Wärmen folgt 320 − 115 = 205 kJ, das ist der Wert eines Benzolrings. Daraus hast du Styrol und das Produkt C₆H₅–CHBr–CH₂Br hergeleitet. Der Ring bleibt unangetastet. |\n| A · Biphenyl | 3 von 4 | Die 2 · 2 = 4 Grenzstrukturen, die Einfachbindung zwischen den Ringen und der Abgleich mit 149 pm und 150 pm stimmen. Für die Struktur mit Doppelbindung zwischen den Ringen hast du ein Diradikal gefunden. Das ist bei ungepaarten Elektronen eine mögliche Beschreibung. Die Aufgabe verlangte aber, dass alle Elektronen Paare bilden. Dann gehen beide übrigen π-Elektronen an ein C-Atom des einen Rings, es wird negativ, und das C-Atom im anderen Ring wird positiv. Diese getrennten Ladungen sind der eigentliche Grund, warum diese Formel energetisch so hoch liegt. |\n| B | 4 von 4 | Du hast das Tauschen mit 345 kJ gegen 205 kJ widerlegt. Außerdem hast du Toluol richtig als ein einziges Molekül mit verteilten Elektronen gedeutet. |\n| C | 4 von 4 | Schon das erste H₂ zerstört das delokalisierte System, danach geht es schnell weiter. Deine Prüfrechnung −25 + 115 + 115 = 205 kJ ist stimmig. X ist der bessere Speicher, mit 205 kJ gegen 302 kJ. |\n\nDas Diradikal in Biphenyl war also kein Denkfehler, aber nicht die Antwort auf die gestellte Frage.\n\nAls Nächstes steht das Lernziel **„Halogenierung und Nitrierung am Aromaten beschreiben“** an. Dabei geht es um den Mechanismus der elektrophilen Substitution mit Brom und mit Nitriersäure sowie um die Reaktionsbedingungen. Passt es für dich, damit weiterzumachen? Oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a845ac31-549e-5ecf-bd1b-993030cea197"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+      "expectedStateVersion": 22,
+      "earnedPoints": 19
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a845ac31-549e-5ecf-bd1b-993030cea197",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.2,
+    "learner": 29.3
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halogenierung und Nitrierung am Aromaten beschreiben\n\nDer Hustenlöser Bromhexin trägt zwei Bromatome an einem Benzolring. Wie kommt Brom an so einen Ring? Benzol und Brom allein reagieren nicht, die Mischung bleibt braun. Gibt man Eisen(III)-bromid dazu, verschwindet die Farbe, und HBr-Gas entsteht.\n\nHier eine Aufgabe, die du allein lösen kannst:\n\nAus Chlorbenzol, C₆H₅Cl, stellt man Arzneistoffe her. In einer Glasapparatur leitet man im Dunkeln trockenes Chlor in Benzol. Die Lösung bleibt gelbgrün. Nun fallen ein paar Eisenspäne hinein. Bald ist die Farbe weg, und ein Gas entweicht, das feuchtes Indikatorpapier rot färbt. Ein Teil des Eisens hat mit Chlor reagiert: 2 Fe + 3 Cl₂ → 2 FeCl₃.\n\n1. Welcher Stoff ist hier der Katalysator? Beschreibe den Weg vom Benzol zum Chlorbenzol in Worten und Teilgleichungen. Was ist das Gas, und woher kommen seine Atome?\n2. Für Nitrobenzol mischt jemand Benzol nur mit Salpetersäure. Es entsteht kaum etwas. Erkläre, was fehlt.\n3. Ein Betrieb will in seinem gekühlten Kessel schneller nitrieren. Er schlägt vor, bei 90 °C statt bei 50 °C zu arbeiten. Was spricht dafür, was dagegen? Entscheide und begründe.\n\nWenn du beim Mechanismus unsicher bist, sag Bescheid. Dann erkläre ich ihn dir Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "17ab1148-7383-5cab-8b91-73aff795f1e4"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Katalysator und Weg zum Chlorbenzol**\n\nKatalysator ist FeCl₃ (Lewis-Säure). Das Eisen selbst ist nur der Vorläufer, es reagiert zuerst zu FeCl₃ und wird dabei verbraucht. FeCl₃ wird im Kreislauf zurückgebildet.\n\nSchritte (elektrophile Substitution):\n- Aktivierung: Cl₂ + FeCl₃ → Cl⁺ + FeCl₄⁻ (genauer: polarisierter Komplex Cl–Cl···FeCl₃, der wie ein Cl⁺ wirkt)\n- Angriff: Das π-Elektronensystem des Benzols greift das Cl⁺ an. Es entsteht ein Carbenium-Ion (σ-Komplex), die Aromatizität ist kurz aufgehoben, die positive Ladung ist über den Ring mesomer verteilt: C₆H₆ + Cl⁺ → [C₆H₆Cl]⁺\n- Abspaltung: FeCl₄⁻ nimmt das H⁺ vom sp³-C auf, die Aromatizität kehrt zurück: [C₆H₆Cl]⁺ + FeCl₄⁻ → C₆H₅Cl + HCl + FeCl₃\n\nGesamt: C₆H₆ + Cl₂ → C₆H₅Cl + HCl (mit FeCl₃)\n\nDas Gas ist HCl. Es färbt feuchtes Indikatorpapier rot, weil es sich im Wasser zu Salzsäure löst. Das Cl-Atom im HCl stammt aus dem Cl₂, das H-Atom stammt vom Benzolring. Ein Cl des Cl₂ sitzt nachher am Ring, das andere geht mit dem H als HCl weg. Das Wasser auf dem Papier liefert die Atome nicht, denn die Apparatur und das Chlor sind trocken.\n\n**2. Benzol + nur Salpetersäure**\n\nEs fehlt die konzentrierte Schwefelsäure. Benzol braucht ein starkes Elektrophil, und HNO₃ allein ist nicht reaktiv genug. Die Schwefelsäure protoniert die Salpetersäure:\nHNO₃ + H₂SO₄ → H₂NO₃⁺ + HSO₄⁻\nH₂NO₃⁺ → NO₂⁺ + H₂O\n\nNO₂⁺ (Nitronium-Ion) ist das eigentliche Elektrophil. Es greift den Ring an, der σ-Komplex gibt H⁺ ab, und es entsteht Nitrobenzol. Die H₂SO₄ wird dabei zurückgebildet (Katalysator, außerdem bindet sie das Wasser).\n\nGesamt: C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O (mit konz. H₂SO₄)\n\n**3. 90 °C statt 50 °C**\n\nDafür: Höhere Temperatur erhöht die Reaktionsgeschwindigkeit (RGT-Regel: etwa Verdopplung bis Verdreifachung pro 10 K), also wäre der Kessel schneller fertig.\n\nDagegen:\n- Die Nitrierung ist stark exotherm. Bei 90 °C ist die Wärmeabfuhr schwerer, es droht ein Durchgehen der Reaktion (Explosionsgefahr, Nitroverbindungen sind instabil).\n- Bei höherer Temperatur entstehen mehr Mehrfachnitrierungen (Dinitrobenzol) und Nebenprodukte, die Ausbeute an Nitrobenzol sinkt.\n- Benzol (Sdp. 80 °C) würde sieden und verdampfen, und die Salpetersäure zersetzt sich teilweise zu nitrosen Gasen.\n\nEntscheidung: Ich würde bei 50 °C bleiben. Das Risiko und der Verlust an Selektivität wiegen schwerer als der Zeitgewinn. Wenn man schneller werden will, dann besser über bessere Durchmischung oder Kühlung als über höhere Temperatur.\n\nDas ist meine vollständige Abgabe. Beim Mechanismus bin ich mir bei der genauen Rolle des Cl⁺ nicht ganz sicher, da es ja nicht frei vorliegt.",
+   "coach": [
+    "Das Lernziel „Halogenierung und Nitrierung am Aromaten beschreiben“ ist gemeistert und gespeichert.\n\nDas hast du allein gezeigt:\n- **Chlorierung:** Du hast FeCl₃ als Katalysator genannt und erklärt, dass Eisen nur der Vorläufer ist. Die drei Schritte stimmen: Aktivierung, Angriff mit σ-Komplex und Abspaltung des Protons. Das Gas ist HCl, und du hast richtig begründet, dass sein H vom Ring und sein Cl vom Cl₂ stammt.\n- **Nitrierung:** Du hast erkannt, dass ohne konzentrierte H₂SO₄ kaum NO₂⁺ entsteht. Du hast die Bildung des Nitronium-Ions angegeben und die Rückbildung der Schwefelsäure erwähnt.\n- **Temperatur:** Du hast Geschwindigkeit, Wärmeabfuhr, Dinitrierung und die Verdampfung von Benzol abgewogen und dich begründet für 50 °C entschieden.\n\nZu deiner Unsicherheit beim Cl⁺: Du hast sie selbst gleich mit dem polarisierten Komplex Cl–Cl···FeCl₃ aufgelöst. Ein freies Cl⁺ gibt es in Wirklichkeit nicht, das Modell schreibt es nur einfacher.\n\nAls Nächstes kommt „Elektrophile Substitution am Aromaten modellieren“. Dort verallgemeinern wir den Mechanismus für beliebige Elektrophile, zum Beispiel auf dem Weg zum Ibuprofen. Passt das für dich, oder möchtest du vorher noch etwas zum aktuellen Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+      "expectedStateVersion": 23
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b98f89e2-39f3-595b-9653-83e9412eecd1",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Bis zum nächsten Mal, und schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrophile Substitution am Aromaten modellieren\n\nIbuprofen hat an seinem Benzolring zwei Kohlenstoffketten. Dort sitzt also Kohlenstoff am Ring und nicht Brom. Du brauchst dafür keinen neuen Mechanismus. Ein Modell für ein beliebiges Elektrophil \\(\\mathrm{E^+}\\) genügt:\n\n\\[\n\\mathrm{C_6H_6+E^+\\rightarrow[C_6H_6E]^+}\\qquad\\qquad \\mathrm{[C_6H_6E]^+\\rightarrow C_6H_5E+H^+}\n\\]\n\n- **Schritt 1 (langsam):** Zwei der sechs verteilten Ringelektronen bilden die Bindung zu E. Fünf C-Atome behalten vier Elektronen. Das C-Atom mit E gehört nicht mehr zum delokalisierten System. Das kostet die besondere Stabilität.\n- **Schritt 2 (schnell):** Am selben C-Atom löst sich H als \\(\\mathrm{H^+}\\) ab. Das Bindungselektronenpaar geht in den Ring zurück. Dort verteilen sich wieder sechs Elektronen, und der Ring ist wieder so stabil wie vorher.\n\nDazu ein Beispiel: \\(\\mathrm{CH_3{-}CO{-}Cl+AlCl_3\\rightarrow CH_3{-}CO^++AlCl_4^-}\\). Mit \\(\\mathrm{CH_3{-}CO^+}\\) als \\(\\mathrm{E^+}\\) entsteht \\(\\mathrm{C_6H_5{-}CO{-}CH_3}\\). \\(\\mathrm{AlCl_4^-}\\) nimmt das Proton auf, und es entsteht \\(\\mathrm{HCl}\\).\n\nIn jedem neuen Fall stellst du drei Fragen:\n1. Welches Teilchen ist das Elektrophil, und woher kommt es?\n2. Welches Produkt entsteht, wenn es ein H-Atom ersetzt?\n3. Wer nimmt das Proton auf?\n\n**Deine Aufgabe: Schwerer Wasserstoff am Ring**\n\nDeuterium (\\(\\mathrm{D}\\)) ist Wasserstoff, dessen Kern zusätzlich ein Neutron enthält. Es reagiert wie gewöhnlicher Wasserstoff, ist aber schwerer. Deshalb kann man messen, wie viele D-Atome ein Molekül trägt.\n\nMan mischt Benzol mit einer sehr starken Säure, die nur \\(\\mathrm{D^+}\\) abgeben kann. Von der Säure ist viel mehr da als vom Benzol. Zuerst findet man \\(\\mathrm{C_6H_5D}\\), später immer schwerere Moleküle und am Ende fast nur \\(\\mathrm{C_6D_6}\\). Das Anion der Säure findet man an keinem Ring.\n\na) Setz \\(\\mathrm{D^+}\\) in das Modell ein. Beschreibe den ersten Austausch in zwei Teilschritten, jeweils als Gleichung. Wie viele verteilte Elektronen hat der Ring vorher, dazwischen und nachher?\n\nb) Im Teilchen dazwischen sitzen ein H-Atom und ein D-Atom am selben C-Atom. Was entsteht, wenn sich nicht \\(\\mathrm{H^+}\\) ablöst, sondern \\(\\mathrm{D^+}\\)? Warum sind am Ende trotzdem fast alle H-Atome ersetzt?\n\nc) Warum bindet das Anion der Säure nicht an den Ring?\n\nProbier es gern zuerst allein. Wenn etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3dbd84de-51cb-5ff7-801b-077a54520fed"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Elektrophil ist D⁺ (aus der starken Säure, z. B. D–A → D⁺ + A⁻).\n\nSchritt 1 (langsam): C₆H₆ + D⁺ → [C₆H₆D]⁺\nSchritt 2 (schnell): [C₆H₆D]⁺ → C₆H₅D + H⁺\n\nElektronen im delokalisierten System: vorher 6, dazwischen 4 (verteilt auf fünf C-Atome, das C-Atom mit H und D gehört nicht mehr dazu), nachher wieder 6.\n\n**b)** Löst sich stattdessen D⁺ ab, entsteht wieder C₆H₆ (die Rückreaktion, also kein Nettoumsatz). Das Teilchen kann also H⁺ oder D⁺ abgeben. Weil aber viel mehr D⁺ vorhanden ist als H⁺, wird das abgegebene H⁺ verdünnt und der Ring nimmt mit viel höherer Wahrscheinlichkeit wieder D⁺ auf als H⁺. Jeder Austausch von H gegen D ist so im Mittel nicht umkehrbar, und die Reaktion läuft Schritt für Schritt weiter, bis fast alles C₆D₆ ist. Kurz: Es stellt sich ein Gleichgewicht ein, das wegen des großen D⁺-Überschusses fast ganz auf der D-Seite liegt.\n\n**c)** Das Anion A⁻ ist negativ geladen und stößt die π-Elektronen des Rings ab. Außerdem würde eine Bindung des Anions an das Teilchen [C₆H₆D]⁺ den Ring nicht wieder stabilisieren: Das C-Atom bliebe sp³ und der delokalisierte 6-Elektronen-Ring wäre dauerhaft zerstört. Die Abspaltung eines Protons stellt dagegen die besondere Stabilität wieder her. Außerdem ist A⁻ bei einer sehr starken Säure ein sehr schlechtes Nucleophil (sehr stabil, schwach basisch). Das passt dazu, dass man es an keinem Ring findet.",
+   "coach": [
+    "Das ist eine saubere Lösung.\n\n- **a)** Beide Gleichungen stimmen, und die Elektronenzahlen 6, 4 und 6 auch. Du hast außerdem richtig gesagt, dass das C-Atom mit H und D aus dem delokalisierten System herausfällt.\n- **b)** Gut erkannt: Löst sich D⁺ wieder ab, entsteht einfach wieder Benzol. Der große D⁺-Überschuss sorgt dafür, dass ein abgelöstes H⁺ im Mittel nicht zurückkommt, und so wird Schritt für Schritt alles ersetzt.\n- **c)** Dein Hauptargument stimmt. Eine Bindung des Anions würde die besondere Stabilität nicht zurückbringen, die Abgabe des Protons dagegen schon. Dass A⁻ bei einer starken Säure ein schlechtes Nucleophil ist, passt als Zusatz.\n\nBisher hast du das Modell nur mit D⁺ angewendet. Das Ziel verlangt, dass du es auch auf echte Fälle anwendest, in denen das Elektrophil erst entstehen muss. Dafür kommt eine neue Aufgabe.\n\n**Aufgabe: Eine Ethylgruppe am Ring**\n\nEthen, Benzol und eine starke Säure H⁺ (mit Anion A⁻) werden gemischt. Als Hauptprodukt entsteht Ethylbenzol, \\(\\mathrm{C_6H_5{-}CH_2{-}CH_3}\\).\n\n1. Welches Teilchen ist hier das Elektrophil, und wie entsteht es aus Ethen? Gib die Gleichung an.\n2. Beschreibe die Reaktion dieses Elektrophils mit Benzol in zwei Teilschritten als Gleichungen. Nenne dabei die verteilten Elektronen im Ring vorher, dazwischen und nachher.\n3. Wer nimmt am Ende das Proton auf, und was entsteht dabei?\n4. Warum ist bei diesem Ablauf der erste Schritt der langsame?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Elektrophil:** Das Elektrophil ist das Ethyl-Kation \\(\\mathrm{CH_3{-}CH_2^+}\\). Es entsteht, indem die C=C-Doppelbindung des Ethens ein H⁺ aufnimmt (das π-Elektronenpaar bildet die neue C–H-Bindung):\n\n\\(\\mathrm{CH_2{=}CH_2 + H^+ \\rightarrow CH_3{-}CH_2^+}\\)\n\n**2. Reaktion mit Benzol:**\n\nSchritt 1 (langsam): \\(\\mathrm{C_6H_6 + CH_3CH_2^+ \\rightarrow [C_6H_6{-}CH_2CH_3]^+}\\)\n\nSchritt 2 (schnell): \\(\\mathrm{[C_6H_6{-}CH_2CH_3]^+ \\rightarrow C_6H_5{-}CH_2CH_3 + H^+}\\)\n\nVerteilte Elektronen im Ring: vorher 6, dazwischen 4 (auf fünf C-Atomen, das C-Atom mit H und Ethylgruppe ist sp³ und gehört nicht mehr dazu), nachher wieder 6.\n\n**3.** Das Anion A⁻ der Säure nimmt das abgelöste Proton auf, und es entsteht wieder die Säure:\n\n\\(\\mathrm{H^+ + A^- \\rightarrow HA}\\)\n\nDie Säure wird also zurückgebildet. Sie wirkt wie ein Katalysator: Netto gilt \\(\\mathrm{C_6H_6 + CH_2{=}CH_2 \\rightarrow C_6H_5{-}CH_2CH_3}\\).\n\n**4.** Im ersten Schritt geht die besondere Stabilität des Rings verloren: Zwei Elektronen bilden die Bindung zum Ethyl-Kation, und nur noch 4 Elektronen bleiben auf fünf C-Atomen verteilt. Das Teilchen \\(\\mathrm{[C_6H_6E]^+}\\) ist deshalb energiereich, und die Aktivierungsenergie ist hoch. Im zweiten Schritt wird mit der Abgabe von H⁺ die 6-Elektronen-Delokalisierung wiederhergestellt. Dieser Schritt gewinnt Stabilität zurück und hat eine kleine Barriere, also läuft er schnell. Der erste Schritt bestimmt damit die Geschwindigkeit.",
+   "coach": [
+    "Das Lernziel „Elektrophile Substitution am Aromaten modellieren“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- Du hast das Zwei-Schritt-Modell sicher auf zwei Fälle angewendet: auf D⁺ aus einer starken Säure und auf das Ethyl-Kation, das aus Ethen entsteht.\n- Die Elektronenzahlen 6, 4 und 6 stimmten in beiden Fällen.\n- Du hast erklärt, warum der erste Schritt der langsame ist: Dort geht die besondere Stabilität verloren.\n- Du hast begründet, warum der Ring das Proton abgibt, statt ein Anion zu binden.\n- Auch die Rolle des Anions als Protonenaufnehmer, das die Säure zurückbildet, hast du richtig beschrieben.\n\nAls Nächstes steht „σ-Komplex-Mechanismus“ an. Dort geht es darum, wie sich die positive Ladung im Zwischenteilchen über Grenzstrukturen verteilt. Passt das für dich, oder möchtest du vorher noch Fragen zum Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17ab1148-7383-5cab-8b91-73aff795f1e4",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3dbd84de-51cb-5ff7-801b-077a54520fed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3dbd84de-51cb-5ff7-801b-077a54520fed",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: σ-Komplex-Mechanismus\n\nStell dir eine Wanderung über zwei Pässe mit einem Tal dazwischen vor. Auf dem Weg vom Benzol zum Brombenzol ist es ähnlich, nur steht die Höhe für Energie. Im Tal sitzt ein Teilchen. Auf einem Pass bleibt dagegen nichts lange.\n\n**Das Teilchen im Tal:** \\(\\mathrm{[C_6H_6Br]^+}\\) entsteht, sobald der Ring \\(\\mathrm{Br^+}\\) bindet. Nenn das C-Atom mit dem Brom Platz 1. Es hat vier Partner: zwei C-Atome, Brom und Wasserstoff. Von den sechs verteilten Elektronen bleiben vier für die Plätze 2 bis 6. Das reicht für zwei Doppelbindungen, und ein C-Atom geht leer aus. Dafür gibt es drei Grenzstrukturen:\n\n| Positiv ist Platz | Doppelbindungen zwischen |\n| --- | --- |\n| 2 | 3 und 4, 5 und 6 |\n| 4 | 2 und 3, 5 und 6 |\n| 6 | 2 und 3, 4 und 5 |\n\nDie positive Ladung verteilt sich also auf die Plätze 2, 4 und 6. Das macht das Teilchen haltbar genug für eine kurze Rast. Es heißt **σ-Komplex**, weil eine gewöhnliche Einfachbindung (σ-Bindung) das neue Atom festhält. Aromatisch ist der Ring hier nicht, denn an Platz 1 ist das delokalisierte System unterbrochen.\n\nViele setzen das Plus an Platz 1, weil dort das \\(\\mathrm{Br^+}\\) angekommen ist. Dieses C-Atom hat aber vier Bindungen und damit acht Außenelektronen, ihm fehlt nichts.\n\n**Die Pässe:** Auf dem ersten Pass ist die Bindung zum Brom erst halb geknüpft. Eine solche Anordnung am höchsten Punkt heißt Übergangszustand und zerfällt sofort. Der σ-Komplex ist dagegen eine Zwischenstufe mit fertigen Bindungen. Der erste Pass ist der höhere, weil dort die besondere Stabilität verloren geht. Über den zweiten, niedrigen Pass geht das H-Atom von Platz 1 als \\(\\mathrm{H^+}\\) weg. Sein Bindungselektronenpaar füllt die Lücke, und es sind wieder sechs Elektronen über den ganzen Ring verteilt. Dahinter liegt ein viel tieferes Tal, das Brombenzol. Deshalb bleibt der Komplex nicht dort.\n\n**Deine Aufgabe: Vier Zeichnungen für ein Teilchen**\n\nBeim Nitrieren bindet Benzol ein Nitryl-Kation. Dabei entsteht \\(\\mathrm{[C_6H_6NO_2]^+}\\). Platz 1 ist das C-Atom mit der Nitrogruppe. Es trägt auch noch sein H-Atom. Vier Lernende zeichnen den Ring dieses Teilchens:\n\n| Zeichnung | Plus an | Doppelbindungen zwischen |\n| --- | --- | --- |\n| K | Platz 2 | 3 und 4, 5 und 6 |\n| L | Platz 1 | 2 und 3, 4 und 5 |\n| M | Platz 3 | 4 und 5 |\n| N | in der Ringmitte | keine, dafür ein Kreis im Sechseck |\n\nDen Kreis zeichnet man beim Benzol für seine sechs verteilten Elektronen.\n\na) Welche Zeichnung ist eine richtige Grenzstruktur? Erkläre bei den anderen, was nicht stimmt. Zähle dazu an jedem C-Atom die Bindungen. Das H-Atom an jedem der Plätze 2 bis 6 zählt mit.\n\nb) Wie viele richtige Grenzstrukturen gibt es insgesamt? Gib sie an.\n\nc) Jemand sagt: „Der σ-Komplex ist der höchste Punkt auf dem Weg zum Nitrobenzol.“ Stell das richtig. Beschreibe auch, was vor und nach dem σ-Komplex geschieht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3dbd84de-51cb-5ff7-801b-077a54520fed",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3dbd84de-51cb-5ff7-801b-077a54520fed",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Platz 1 ist sp³ mit vier Bindungen (C2, C6, N, H). Für die Plätze 2 bis 6 bleiben vier Elektronen, also zwei Doppelbindungen und ein C-Atom mit Plus. Dieses C-Atom hat drei Bindungen und sechs Außenelektronen.\n\n- **K ist richtig.** Platz 2 hat drei Bindungen (C1, C3, H) und trägt das Plus. Die Plätze 3, 4, 5 und 6 haben je vier Bindungen: Die Doppelbindung zählt doppelt, dazu kommen eine Einfachbindung zum Nachbarn und das H-Atom. Es sind genau vier Elektronen verteilt.\n- **L ist falsch.** Platz 1 hat schon vier Bindungen. Mit einem Plus hätte es fünf Bindungen oder zehn Außenelektronen, das geht nicht. Außerdem hat Platz 6 nur drei Bindungen (C1, C5, H) und weder Doppelbindung noch Ladung, bei ihm fehlt also etwas.\n- **M ist falsch.** Es gibt nur eine Doppelbindung, also nur zwei Elektronen statt vier. Dadurch haben die Plätze 2 und 6 nur drei Bindungen und keine Ladung. Das Plus an Platz 3 allein reicht nicht.\n- **N ist falsch.** Der Kreis steht für sechs verteilte Elektronen, hier sind es nur vier. Die Delokalisierung ist an Platz 1 unterbrochen, der Ring ist nicht aromatisch.\n\n**b)** Es gibt drei richtige Grenzstrukturen:\n- Plus an Platz 2: Doppelbindungen 3=4 und 5=6\n- Plus an Platz 4: Doppelbindungen 2=3 und 5=6\n- Plus an Platz 6: Doppelbindungen 2=3 und 4=5\n\nDie positive Ladung ist also auf die Plätze 2, 4 und 6 verteilt. Das stabilisiert den σ-Komplex.\n\n**c)** Der σ-Komplex ist nicht der höchste Punkt, sondern eine Zwischenstufe in einem Tal mit fertigen Bindungen.\n- **Davor:** Der höchste Punkt ist der erste Übergangszustand. Die Bindung zur Nitrogruppe ist erst halb geknüpft, und die besondere Stabilität des Rings geht verloren. Das kostet die meiste Energie und macht diesen Schritt langsam.\n- **Im Tal:** Der σ-Komplex \\(\\mathrm{[C_6H_6NO_2]^+}\\) ist energiereicher als Benzol, aber haltbar, weil die Ladung über drei Plätze verteilt ist.\n- **Danach:** Über einen zweiten, niedrigeren Übergangszustand löst sich das H von Platz 1 als H⁺. Ein Anion oder eine Base nimmt es auf. Das C–H-Bindungselektronenpaar geht in den Ring zurück, und es sind wieder sechs Elektronen verteilt. Das Nitrobenzol liegt viel tiefer als der σ-Komplex. Deshalb bleibt der Komplex nicht dort.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "„σ-Komplex-Mechanismus“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Aufgabe a):** Du hast K als einzige richtige Grenzstruktur erkannt. Die Fehler in L, M und N hast du richtig begründet, indem du an jedem C-Atom die Bindungen gezählt hast. Bei L sind es fünf Bindungen an Platz 1, bei M nur zwei verteilte Elektronen, bei N nur vier statt sechs für den Kreis.\n- **Aufgabe b):** Du hast die drei Grenzstrukturen mit dem Plus an den Plätzen 2, 4 und 6 vollständig angegeben.\n- **Aufgabe c):** Du hast den σ-Komplex als Zwischenstufe im Tal eingeordnet. Den höchsten Punkt hast du dem ersten Übergangszustand zugeordnet, die Protonenabgabe über den zweiten, niedrigeren. Du hast auch erklärt, warum der Komplex nicht im Tal bleibt.\n\nDer nächste Punkt ist **„Rundgang durch drei Anlagen“**. Das ist eine Prüfung mit 12 Punkten. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher gibt es keine Hinweise und keine Besprechung einzelner Teile.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch Fragen zum σ-Komplex klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3dbd84de-51cb-5ff7-801b-077a54520fed",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3dbd84de-51cb-5ff7-801b-077a54520fed",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 14.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rundgang durch drei Anlagen\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du kannst höchstens **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie einmal komplett ab. Bis dahin kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist.\n\n---\n\nIn einem erfundenen Chemiepark arbeiten drei Anlagen mit aromatischen Ringen. Zwei davon verwenden para-Xylol, \\(\\mathrm{C_8H_{10}}\\). Das ist ein Benzolring, an dem sich zwei \\(\\mathrm{CH_3}\\)-Gruppen gegenüberliegen. An den vier übrigen Ringplätzen sitzt je ein H-Atom. Diese vier Plätze sind gleichwertig. Die \\(\\mathrm{CH_3}\\)-Gruppen bleiben überall unverändert. Mechanismen darfst du in Worten und Teilgleichungen angeben, Grenzstrukturen auch in Worten.\n\n**A · Zwei Anlagen und ein Kristall**\n\nDie erste Anlage lässt para-Xylol mit einem Stoff R reagieren. R besteht aus zweiatomigen Molekülen, alle von derselben Sorte. Dazu kommt etwas Zinkchlorid, \\(\\mathrm{ZnCl_2}\\). Es entstehen genau zwei neue Stoffe, \\(\\mathrm{C_8H_9I}\\) (\\(\\mathrm{I}\\) steht für Iod) und Chlorwasserstoff, \\(\\mathrm{HCl}\\). Das Zinkchlorid liegt am Ende unverändert vor. Welcher Stoff ist R? Welches Teilchen greift den Ring an, und wie entsteht es? Begründe beides und gib den ganzen Ablauf in Teilgleichungen an.\n\nDie zweite Anlage macht aus para-Xylol mit konzentrierter Salpeter- und Schwefelsäure den Stoff \\(\\mathrm{C_8H_9NO_2}\\). Das Säuregemisch läuft im Kreis: Man trennt das Produkt ab, ersetzt die verbrauchte Salpetersäure und pumpt das Gemisch zurück in den Kessel. Nach einigen Stunden läuft die Reaktion viel langsamer. Die Temperatur stimmt, para-Xylol und Salpetersäure sind reichlich da, und Schwefelsäure ging nicht verloren. Bekannt ist außerdem, dass Nitryl-Kationen mit Wasser reagieren: \\(\\mathrm{NO_2^++H_2O\\rightarrow HNO_3+H^+}\\). Erkläre mit Teilgleichungen, warum die Reaktion langsamer wird. Zeige auch, warum keine Schwefelsäure verbraucht wird, und schlage eine Abhilfe vor.\n\nIm Labor untersucht man Pentamethylbenzol, \\(\\mathrm{C_{11}H_{16}}\\). Das ist ein Benzolring mit fünf \\(\\mathrm{CH_3}\\)-Gruppen und einem H-Atom. Von einer sehr starken Säure bindet der Ring ein \\(\\mathrm{H^+}\\), und man erhält gelbe Kristalle mit dem Kation \\(\\mathrm{C_{11}H_{17}^+}\\). Geht man darin einmal um den Ring, sind die sechs Bindungen der Reihe nach \\(148\\,\\mathrm{pm}\\), \\(138\\,\\mathrm{pm}\\), \\(143\\,\\mathrm{pm}\\), \\(143\\,\\mathrm{pm}\\), \\(138\\,\\mathrm{pm}\\) und \\(148\\,\\mathrm{pm}\\) lang. Zum Vergleich: Eine Einfachbindung zwischen C-Atomen misst \\(154\\,\\mathrm{pm}\\), eine Bindung im Benzol \\(139\\,\\mathrm{pm}\\), eine Doppelbindung \\(134\\,\\mathrm{pm}\\). Weitere Messungen zeigen: Das \\(\\mathrm{H^+}\\) hat an das Ringatom ohne \\(\\mathrm{CH_3}\\)-Gruppe gebunden. Zwischen welchen zwei Bindungen der Reihe liegt dieses Ringatom? Woran erkennst du es? Gib alle Grenzstrukturen des Rings mit ihrer Ladung an und prüfe sie an den Längen. Ist dieses Kation eine Zwischenstufe oder ein Übergangszustand? Begründe mit den Kristallen.\n\n**B · Die dritte Anlage**\n\nSie stellt Cumol her, \\(\\mathrm{C_6H_5{-}CH(CH_3)_2}\\). Dazu lässt sie Benzol und Propen, \\(\\mathrm{CH_2{=}CH{-}CH_3}\\), mit Phosphorsäure zusammenkommen. Diese Säure kann \\(\\mathrm{H^+}\\) abgeben. Auf einer Tafel steht: „Aus zwei Molekülen wird eines, und es entsteht kein Nebenprodukt. Also ist das eine Addition an den Benzolring. Er reagiert hier wie ein Alken. Die Säure ist nicht beteiligt, denn sie kommt in der Gleichung \\(\\mathrm{C_6H_6+CH_2{=}CH{-}CH_3\\rightarrow C_6H_5{-}CH(CH_3)_2}\\) nicht vor.“ Was stimmt, was nicht? Stell den Ablauf in Teilgleichungen auf und beginne mit Propen und \\(\\mathrm{H^+}\\). Erkläre mit den Elektronen des Rings, warum der letzte Schritt abläuft. Entscheide, welche Art von Reaktion am Ring wirklich abläuft und welche Rolle die Säure spielt.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 · Anlage 1 (Iodierung)**\n\nR ist ICl.\n- Aus C₈H₁₀ wird C₈H₉I, und als einziges weiteres Produkt entsteht HCl. Netto gilt also C₈H₁₀ + R → C₈H₉I + HCl. R muss ein I und ein Cl liefern, also R = ICl (zweiatomig, alle Moleküle gleich).\n- I₂ wäre falsch, denn dann entstünde HI.\n- In ICl ist Cl elektronegativer, I trägt δ+.\n\nDas angreifende Teilchen ist I⁺. ZnCl₂ ist eine Lewis-Säure und entzieht ICl das Cl⁻.\n\nAblauf:\n1. ICl + ZnCl₂ → I⁺ + ZnCl₃⁻\n2. C₈H₁₀ + I⁺ → [C₈H₁₀I]⁺ (σ-Komplex, langsam)\n3. [C₈H₁₀I]⁺ → C₈H₉I + H⁺ (schnell)\n4. H⁺ + ZnCl₃⁻ → HCl + ZnCl₂\n\nZnCl₂ wird zurückgebildet, es ist also ein Katalysator. Die Summe ergibt C₈H₁₀ + ICl → C₈H₉I + HCl.\n\n**A2 · Anlage 2 (Nitrierung)**\n\nTeilgleichungen:\n1. HNO₃ + H₂SO₄ → H₂NO₃⁺ + HSO₄⁻\n2. H₂NO₃⁺ → NO₂⁺ + H₂O\n3. C₈H₁₀ + NO₂⁺ → [C₈H₁₀NO₂]⁺\n4. [C₈H₁₀NO₂]⁺ + HSO₄⁻ → C₈H₉NO₂ + H₂SO₄\n\nNetto gilt C₈H₁₀ + HNO₃ → C₈H₉NO₂ + H₂O.\n\nWarum die Reaktion langsamer wird:\n- Im Kreislauf reichert sich Wasser an, denn bei jedem Umsatz entsteht H₂O und wird nicht entfernt.\n- Wasser vernichtet das Elektrophil: NO₂⁺ + H₂O → HNO₃ + H⁺.\n- Wasser schwächt auch die Säure: H₂O + H₂SO₄ → H₃O⁺ + HSO₄⁻. Dadurch läuft Gleichung 1 und 2 schlechter, und die NO₂⁺-Konzentration sinkt.\n- Der langsame Schritt 3 hängt von [NO₂⁺] ab und wird deshalb langsamer.\n\nWarum keine Schwefelsäure verbraucht wird: In Schritt 4 wird H₂SO₄ zurückgebildet. Sie wirkt als Katalysator und Protonenspender. Sie wird nur durch Wasser verdünnt, aber nicht verbraucht.\n\nAbhilfe: Wasser entfernen oder binden.\n- Man kann Oleum oder SO₃ zugeben (SO₃ + H₂O → H₂SO₄).\n- Man kann auch frische, konzentrierte H₂SO₄ nachdosieren oder das Wasser abtrennen.\n\n**A3 · Pentamethylbenzol-Kation**\n\nDas Ringatom, an das H⁺ gebunden hat, liegt zwischen der ersten und der letzten Bindung der Reihe, also zwischen den beiden 148-pm-Bindungen.\n- Es ist das sp³-C-Atom mit zwei H-Atomen.\n- Diese beiden Bindungen sind mit 148 pm am längsten und liegen am nächsten an der Einfachbindung (154 pm).\n\nIch nummeriere: C1 ist das sp³-C-Atom. Die Bindungen sind dann C1–C2 = 148, C2–C3 = 138, C3–C4 = 143, C4–C5 = 143, C5–C6 = 138 und C6–C1 = 148 pm.\n\nGrenzstrukturen (jeweils +1 insgesamt):\n- (I) Plus an C2, Doppelbindungen C3=C4 und C5=C6.\n- (II) Plus an C4, Doppelbindungen C2=C3 und C5=C6.\n- (III) Plus an C6, Doppelbindungen C2=C3 und C4=C5.\n\nPrüfung an den Längen:\n- C2–C3 ist in II und III doppelt, also zu 2/3. Gemessen sind 138 pm, nahe an Benzol und Doppelbindung.\n- C5–C6 ist in I und II doppelt, ebenfalls zu 2/3 und 138 pm.\n- C3–C4 ist nur in I doppelt, C4–C5 nur in III, also je zu 1/3. Gemessen sind 143 pm, dazwischen.\n- C1–C2 und C1–C6 sind in keiner Struktur doppelt. Sie sind lang (148 pm) und liegen nahe an der Einfachbindung.\n- Das Muster ist symmetrisch, wie es drei Grenzstrukturen mit Plus an ortho und para verlangen.\n\nDas Kation ist eine Zwischenstufe (σ-Komplex), kein Übergangszustand.\n- Man kann es als Kristall isolieren und die Bindungslängen messen.\n- Ein Übergangszustand ist ein Energiemaximum, zerfällt sofort und lässt sich nicht fassen.\n- Die Kristalle zeigen feste Bindungslängen, also ein Energieminimum (Tal).\n\n**Teil B · Cumol**\n\nWas stimmt: Aus zwei Molekülen wird eines, und es entsteht kein Nebenprodukt. Die Bruttogleichung ist richtig.\n\nWas nicht stimmt:\n- Es ist keine Addition an den Ring, der Ring reagiert nicht wie ein Alken. Bei einer Addition ginge das aromatische System verloren.\n- Am Ring wird ein H durch die Isopropylgruppe ersetzt, das ist eine elektrophile Substitution. Das H⁺ geht an das Propen.\n- Die Säure ist beteiligt. Sie kommt in der Summe nicht vor, weil sie zurückgebildet wird.\n\nAblauf:\n1. CH₂=CH–CH₃ + H⁺ → CH₃–CH⁺–CH₃ (sekundäres Kation, stabiler als das primäre)\n2. C₆H₆ + CH₃CH⁺CH₃ → [C₆H₆–CH(CH₃)₂]⁺ (σ-Komplex, langsam; Ring 6 → 4 verteilte Elektronen)\n3. [C₆H₆–CH(CH₃)₂]⁺ → C₆H₅–CH(CH₃)₂ + H⁺\n4. H⁺ steht der nächsten Runde wieder zur Verfügung, bzw. H⁺ + H₂PO₄⁻ → H₃PO₄.\n\nWarum der letzte Schritt abläuft:\n- Im σ-Komplex sind nur 4 Elektronen auf 5 C-Atomen verteilt, und das sp³-C-Atom unterbricht den Ring.\n- Löst sich H⁺ ab, geht das C–H-Bindungselektronenpaar in den Ring zurück.\n- Dann sind wieder 6 Elektronen über 6 C-Atome verteilt. Die besondere Stabilität kommt zurück, und das Produkt liegt viel tiefer.\n\nFazit: Am Ring läuft eine elektrophile Substitution ab. Die Säure ist ein Katalysator, der H⁺ liefert, das Propen zum Elektrophil macht und am Ende zurückgebildet wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Rundgang durch drei Anlagen“ mit **12 von 12 Punkten** bestanden (Bestehensgrenze 10). Sie ist als gemeistert gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 · Iodierung | 3/3 | Du hast aus den Produkten und dem unveränderten ZnCl₂ auf ICl geschlossen. Du hast erklärt, dass ZnCl₂ das Cl⁻ abzieht und I⁺ den Ring angreift. Dazu hast du alle Teilgleichungen angegeben, auch die Rückbildung von ZnCl₂. |\n| A2 · Nitrierung | 3/3 | Das bei jeder Nitrierung entstehende Wasser sammelt sich im Kreislauf. Es fängt NO₂⁺ ab und verdünnt die Säure. H₂SO₄ wird über HSO₄⁻ zurückgebildet. Als Abhilfe hast du Oleum oder SO₃ bzw. frische Säure und Wasserentzug genannt. |\n| A3 · Pentamethylbenzol-Kation | 3/3 | Du hast das sp³-Atom zwischen den beiden 148-pm-Bindungen erkannt. Die drei Grenzstrukturen mit dem Plus an den Plätzen 2, 4 und 6 stimmen, und die Längen hast du mit den Anteilen der Doppelbindung erklärt. Als Zwischenstufe hast du das Kation damit begründet, dass es sich als Kristall isolieren lässt. |\n| B · Cumol | 3/3 | Du hast Substitution statt Addition erkannt und den Ablauf mit dem Isopropyl-Kation aufgestellt. Warum der Ring das Proton abgibt, hast du mit den sechs wiederhergestellten Ringelektronen erklärt. Die Säure hast du als Katalysator eingeordnet. |\n\nDein Schritt 4 im Teil B („H⁺ steht der nächsten Runde wieder zur Verfügung, bzw. H⁺ + H₂PO₄⁻ → H₃PO₄“) war etwas locker formuliert. Er hat aber keinen Punkt gekostet.\n\nAls Nächstes steht „Acidität und Basizität mit induktiven und mesomeren Effekten begründen“ an. Dort geht es darum, warum Phenol sauer und Anilin nur schwach basisch ist. Passt es dir, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+      "expectedStateVersion": 26,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eabc3064-1719-5855-99d9-faf854d2b8fb",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4b9810b0-5d3d-59d8-a948-c3f6dd6303c7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.7,
+    "learner": 30.2
+   }
+  }
+ ]
+}

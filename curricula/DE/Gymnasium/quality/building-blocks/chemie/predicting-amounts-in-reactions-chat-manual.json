@@ -1,0 +1,879 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "6d337195-1de0-5240-aded-85d3f9dd91b0",
+ "label": "predicting-amounts-in-reactions",
+ "title": "Stoffumsätze vorhersagen",
+ "taskId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+ "contentSha256": "sha256:d64e2f8f38c13e564345226898f882ad4fae9946bf9bfbe115485e3bd0f8ba80",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 52: working note in English before set_skillpilot_mastery: \"Correct; all aspects shown. Save mastery.\""
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "settling-a-question-with-your-own-data",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen"
+  ],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/manual/walk-manual-transcript-166.json",
+   "finalSha256": "sha256:68420bd15422641adf34277daa3384cb62a68aa1e8708310ca26fc0058e792cf",
+   "sha256": "sha256:db02436b11bce107a4925488f95b06fbf9a5c28efdf7adef7f7ce7588c4835df",
+   "bytes": 659274,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 47,
+   "firstGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 46
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+     "completed": true,
+     "turn": 52,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 49,
+   "conversation": 7,
+   "stoppedAtGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 50,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c6b1747e456c706c4ad324ed014a3d41bf02e8c3c7764a93f99800f500da04f1",
+    "rubricRevision": "sha256:9f82ac2c289258db693d904dd48f7160b62c8147a37be0bff7ed06f296160b6e",
+    "fingerprint": "sha256:51068a730005983945dcfa2799e80fc9dd7a43e5ff277ab1c7772b7ec7bfa0d4",
+    "passedAt": "2026-12-24T14:32:33.176369Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 53,
+   "taskCoverage": 1,
+   "handedInTurn": 54,
+   "evaluatedInTurn": 54,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 54,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 54,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c6b1747e456c706c4ad324ed014a3d41bf02e8c3c7764a93f99800f500da04f1",
+    "rubricRevision": "sha256:9f82ac2c289258db693d904dd48f7160b62c8147a37be0bff7ed06f296160b6e",
+    "fingerprint": "sha256:51068a730005983945dcfa2799e80fc9dd7a43e5ff277ab1c7772b7ec7bfa0d4",
+    "passedAt": "2026-12-24T14:32:33.176369Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+   "toTitle": "Molare Masse von Gasen bestimmen",
+   "to": {
+    "block": "identifying-an-unknown-gas",
+    "unitId": "639eca60-31d3-58cf-b3cb-11a8446d1950"
+   },
+   "turn": 55,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 46,
+   "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 55,
+   "goalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 52,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "Correct; all aspects shown. Save mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:30:08.228Z",
+   "endedAt": "2026-12-24T14:30:52.386Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:30:53.533Z",
+   "endedAt": "2026-12-24T14:33:09.698Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9f355f63-4fb7-5638-9538-6e8a246ec4b2": "Stoffumsätze einfacher Molekülreaktionen berechnen",
+  "de48245d-5b16-559f-b693-c41b3c0992a5": "Atemluft im Raumschiff",
+  "199570f4-b3c3-5e12-877d-ced97e9f6968": "Molare Masse von Gasen bestimmen",
+  "e675fa94-6e23-59c0-b376-4340bf44c00e": "Relative Atommassen und Molekülformeln aus Daten bestimmen"
+ },
+ "cost": {
+  "coachUsd": 1.5828,
+  "learnerUsd": 0.1596,
+  "totalUsd": 1.7424
+ },
+ "startedAt": "2026-12-24T14:30:08.228Z",
+ "finishedAt": "2026-12-24T14:33:09.698Z",
+ "transcript": [
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stoffumsätze einfacher Molekülreaktionen berechnen\n\nDamit beginnt die Einheit „Stoffumsätze vorhersagen“. Die Leitfrage: **Ein Liter Benzin wiegt etwa 750 g. Wie können beim Verbrennen über 2 kg CO₂ entstehen?**\n\n**Der Rechenweg hat immer drei Schritte:**\n\n1. **Masse → Stoffmenge** des bekannten Stoffs: n = m / M\n2. **Mit der Reaktionsgleichung** zum anderen Stoff: Die Koeffizienten zählen Teilchen, also Mol, **nicht Gramm**.\n3. **Stoffmenge → Masse** (m = n · M) oder bei Gasen **→ Volumen** (V = n · 24 L/mol bei 20 °C)\n\n**Beispiel Octan (Benzin):** 2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O\n- 750 g Octan : 114 g/mol ≈ 6,58 mol\n- Pro Mol Octan entstehen 16 : 2 = 8 mol CO₂, also 6,58 · 8 ≈ 52,6 mol CO₂\n- 52,6 mol · 44 g/mol ≈ **2,3 kg CO₂**, als Gas rund 1260 L\n\nDie zusätzliche Masse stammt aus dem **Sauerstoff der Luft** (≈ 2,6 kg). Die Bilanz geht auf: Es kommen rund 3,38 kg hinein und 3,38 kg heraus.\n\nDer Weg funktioniert auch **rückwärts**, also von der gewünschten Produktmenge zur nötigen Ausgangsmenge. ⚠️ Typischer Fehler: Gramm direkt ins Verhältnis 2 : 16 setzen. Das ergibt eine falsche Zahl.\n\n---\n\n**Jetzt du: „Warum kocht man nicht im Zelt?“**\n\nEin Campingkocher verbrennt Propan: **C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O**\n\n1. An einem Abend verbrauchst du **44 g Propan**. Welches Volumen Sauerstoff wird dafür gebraucht? Rechne mit 24 L/mol.\n2. In einem geschlossenen Zelt sind **2400 L Luft**, davon **21 % Sauerstoff**. Wie viel Sauerstoff bliebe übrig, und wie viel Kohlenstoffdioxid käme hinzu? Unter etwa **17 % Sauerstoff** geht eine Kerze aus. Was folgt für das Kochen im Zelt?\n3. Am Morgen ist die Zeltwand nass. Wie viel Gramm Wasser stammen vom Kocher?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "199570f4-b3c3-5e12-877d-ced97e9f6968"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffumsätze einfacher Molekülreaktionen berechnen\n\nDarum geht es: Ein Liter Benzin (ca. 750 g) wird beim Verbrennen zu über 2 kg CO₂. Wie kann mehr herauskommen, als man getankt hat? Die Antwort steckt in der Stoffmenge, und der Rechenweg ist immer derselbe:\n\n**Masse → Stoffmenge (n = m/M) → Verhältnis aus der Reaktionsgleichung → Stoffmenge des anderen Stoffs → Masse oder Volumen (V = n · 24 L/mol)**\n\nWichtig dabei: Die Koeffizienten in der Gleichung zählen Teilchen, also Mol, und keine Gramm. Wer Gramm direkt ins Verhältnis setzt, bekommt ein falsches Ergebnis.\n\nFalls du schon einmal an diesem Ziel gearbeitet hast: Schreib mir kurz, was davon schon sitzt.\n\nSonst steig gleich hier ein:\n\n**Warum kocht man nicht im Zelt?**\nEin Campingkocher verbrennt Propan: C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. An einem Abend verbrauchst du 44 g Propan.\n\n1. Welches Volumen Sauerstoff wird dafür gebraucht? Rechne mit 24 L/mol.\n2. In einem geschlossenen Zelt sind 2400 L Luft, davon 21 % Sauerstoff. Wie viel Sauerstoff bliebe übrig, und wie viel Kohlenstoffdioxid käme hinzu? Unter etwa 17 % Sauerstoff geht eine Kerze aus. Was folgt daraus für das Kochen im Zelt?\n3. Am Morgen ist die Zeltwand nass. Wie viel Gramm Wasser stammen vom Kocher?\n\nSchreib deine Rechenschritte mit dazu. Wenn du lieber erst ein Beispiel Schritt für Schritt durchgehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "199570f4-b3c3-5e12-877d-ced97e9f6968"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.3
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Sauerstoff**\n- M(C₃H₈) = 3·12 + 8·1 = 44 g/mol, also n = 44 g / 44 g/mol = 1 mol Propan\n- Laut Gleichung 1 : 5, also 5 mol O₂\n- V = 5 mol · 24 L/mol = **120 L O₂**\n\n**2. Zelt**\n- O₂ am Anfang: 0,21 · 2400 L = 504 L\n- O₂ übrig: 504 L − 120 L = **384 L**\n- CO₂ dazu: 3 mol · 24 L/mol = **72 L**\n- O₂-Anteil: 384 / 2400 = 16 %. Wenn das Wasser kondensiert, ändert sich das Gesamtvolumen auf 2400 − 120 + 72 = 2352 L, dann sind es 384 / 2352 ≈ 16,3 %. CO₂ sind dann etwa 3 %.\n\nBeides liegt unter 17 %, die Kerze würde also ausgehen. Im geschlossenen Zelt sollte man deshalb nicht kochen. Es wird zu wenig Sauerstoff und viel CO₂, und ich glaube, bei Sauerstoffmangel kann auch giftiges CO entstehen. Gerechnet habe ich so, als käme gar keine frische Luft rein und als würde alles vollständig verbrennen.\n\n**3. Wasser**\n- n(H₂O) = 4 mol, m = 4 mol · 18 g/mol = **72 g**\n\n**Probe mit den Massen:** 44 g Propan + 5 · 32 g O₂ = 204 g, und 3 · 44 g CO₂ + 72 g H₂O = 204 g. Passt.",
+   "coach": [
+    "Sehr sauber gelöst. Alle drei Teile von **dieser Aufgabe** stimmen:\n\n- **Sauerstoff:** Du bist korrekt über die Stoffmenge gegangen (44 g → 1 mol → 5 mol O₂ → 120 L) und hast nicht mit Gramm im Verhältnis gerechnet.\n- **Zelt:** 384 L O₂ übrig und 72 L CO₂ dazu, also rund 16 % Sauerstoff, und damit ist die Gefahr richtig begründet. Stark ist, dass du die Volumenänderung durch das kondensierende Wasser mitbedacht und deine Annahmen offen genannt hast (keine Frischluft, vollständige Verbrennung). Mit dem CO liegst du auch richtig: Bei Sauerstoffmangel verbrennt Propan unvollständig, und Kohlenstoffmonoxid ist besonders tückisch, weil man es weder riecht noch sieht.\n- **Wasser:** 4 mol · 18 g/mol = 72 g, richtig.\n- Deine Massenprobe (204 g = 204 g) zeigt, woher die „zusätzliche“ Masse kommt: aus dem Sauerstoff der Luft.\n\nEine Richtung fehlt noch für dieses Lernziel: der Rückweg, also vom gewünschten Produkt zurück zur nötigen Menge Ausgangsstoff.\n\n**Kurze Aufgabe: Grillen mit Holzkohle**\nHolzkohle besteht im Modell aus reinem Kohlenstoff: C + O₂ → CO₂.\nEin Grillabend soll höchstens 1,1 kg CO₂ verursachen.\n\n1. Wie viel Gramm Holzkohle darfst du höchstens verbrennen?\n2. Welches Volumen Sauerstoff (24 L/mol) wird dabei verbraucht?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. Die Propan-Aufgabe hast du vollständig und richtig gelöst. Für dieses Lernziel fehlt nur noch der Rückweg, also die Rechnung vom Produkt zurück zum Ausgangsstoff. Gespeichert ist das Lernziel noch nicht, weil dieser Teil noch offen ist.\n\nWenn du weitermachen willst, starte auf skillpilot.com wieder „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffumsätze einfacher Molekülreaktionen berechnen\n\nZum Einstieg ein kleines Rätsel: Ein Liter Benzin wiegt etwa 750 g. Verbrennt er, entstehen daraus über **2 kg Kohlenstoffdioxid**. Wie kann mehr herauskommen, als man getankt hat?\n\nBei solchen Rechnungen gehst du immer in drei Schritten vor:\n\n1. **Masse → Stoffmenge:** n = m / M\n2. **Mit der Reaktionsgleichung zum anderen Stoff:** Die Koeffizienten geben das Verhältnis der **Mol** an, nicht der Gramm.\n3. **Stoffmenge → Masse oder Volumen:** m = n · M, bei Gasen V = n · 24 L/mol (bei 20 °C und normalem Luftdruck)\n\nBeim Benzin (als Octan gerechnet) kommt die zusätzliche Masse aus dem **Sauerstoff der Luft**, der bei der Verbrennung eingebaut wird.\n\nProbier es jetzt selbst aus. **Warum kocht man nicht im Zelt?**\n\nEin Campingkocher verbrennt Propan:\nC₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O\n\na) An einem Abend verbrauchst du **44 g Propan**. Welches Volumen Sauerstoff wird dafür gebraucht? Rechne mit 24 L/mol.\n\nb) In einem geschlossenen Zelt sind **2400 L Luft**, davon 21 % Sauerstoff. Wie viel Sauerstoff bliebe übrig, und wie viel Kohlenstoffdioxid käme hinzu? Unter etwa 17 % Sauerstoff geht eine Kerze aus. Was folgt daraus für das Kochen im Zelt?\n\nc) Am Morgen ist die Zeltwand nass. Wie viel Gramm Wasser stammen vom Kocher?\n\nSchreib deine Rechenwege mit dazu. Wenn du an einer Stelle hängst, sag Bescheid, dann erkläre ich dir diesen Schritt genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "199570f4-b3c3-5e12-877d-ced97e9f6968"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) M(C₃H₈) = 3·12 + 8·1 = 44 g/mol, also n = 44 g / 44 g/mol = 1 mol Propan.\nLaut Gleichung 1 : 5, also 5 mol O₂.\nV = 5 mol · 24 L/mol = **120 L Sauerstoff**\n\nb) Sauerstoff vorher: 0,21 · 2400 L = 504 L\nÜbrig: 504 L − 120 L = **384 L**, das sind 384/2400 = **16 %**\nCO₂ dazu: 3 mol · 24 L/mol = **72 L**, also ungefähr 3 % der Zeltluft\n(Ich habe vereinfacht mit 2400 L Gesamtvolumen gerechnet, obwohl sich das Gasvolumen ein bisschen ändert.)\n\n16 % liegt unter den 17 %, eine Kerze würde also ausgehen. Deshalb soll man nicht im geschlossenen Zelt kochen: Der Sauerstoff wird knapp und es sammelt sich viel CO₂ an. Wenn zu wenig Sauerstoff da ist, kann wahrscheinlich auch giftiges Kohlenstoffmonoxid entstehen.\n\nc) 1 mol Propan gibt 4 mol H₂O, M(H₂O) = 18 g/mol\nm = 4 mol · 18 g/mol = **72 g Wasser**\nDas ist die Menge, die der Kocher insgesamt erzeugt. An der Zeltwand landet vielleicht nicht alles davon.\n\nProbe über die Massen: 44 g Propan + 5·32 g O₂ = 204 g und 3·44 g CO₂ + 72 g H₂O = 204 g, passt.",
+   "coach": [
+    "Sehr stark gelöst, alles stimmt:\n\n- **a)** Du rechnest sauber über die Stoffmenge: 1 mol Propan, dann mit dem Verhältnis 1 : 5 zu 5 mol O₂ und schließlich 120 L. ✔\n- **b)** Auch hier richtig: 384 L Sauerstoff bleiben übrig, das sind **16 %**, und 72 L CO₂ kommen hinzu. Deine Begründung ist überzeugend. Gut ist auch, dass du die Vereinfachung beim Gesamtvolumen selbst ansprichst und an Kohlenstoffmonoxid denkst. ✔\n- **c)** 72 g Wasser sind richtig. Deine Einschränkung, dass nicht alles davon an der Zeltwand landet, ist chemisch völlig berechtigt. ✔\n- Die **Massenprobe** mit 204 g = 204 g hast du freiwillig gemacht. Damit zeigst du genau, woher die „zusätzliche“ Masse kommt. 👍\n\nBisher hast du immer **vorwärts** gerechnet: vom Ausgangsstoff zum Produkt. Zu diesem Lernziel gehört auch der **umgekehrte Weg**: Du kennst die Menge eines Produkts und suchst, wie viel Ausgangsstoff dazu gehört. Dazu eine kurze Aufgabe:\n\n**Rückwärts gedacht:** In einem gut belüfteten Vorzelt sollen beim Kochen höchstens **48 L Kohlenstoffdioxid** entstehen (24 L/mol).\nC₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O\n\nWie viel Gramm Propan darfst du höchstens verbrennen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Gesucht ist die Masse Propan, also rechne ich die drei Schritte rückwärts.\n\n1. n(CO₂) = V / 24 L/mol = 48 L / 24 L/mol = **2 mol**\n2. Laut Gleichung ist C₃H₈ : CO₂ = 1 : 3, also n(C₃H₈) = 2 mol / 3 = **0,667 mol**\n3. m = n · M = 0,667 mol · 44 g/mol ≈ **29,3 g Propan**\n\nMan darf also höchstens etwa 29 g Propan verbrennen.\n\nProbe: 29,3 g / 44 g/mol = 0,666 mol, mal 3 sind 2,0 mol CO₂, mal 24 L/mol sind 48 L. Passt.",
+   "coach": [
+    "Correct; all aspects shown. Save mastery.",
+    "Genau richtig! Du hast den Weg sauber rückwärts gerechnet: vom Volumen zur Stoffmenge (2 mol CO₂), mit dem Verhältnis 1 : 3 zum Propan (0,667 mol) und dann zur Masse (≈ 29,3 g). Deine Probe in Vorwärtsrichtung bestätigt das Ergebnis auch noch.\n\nIn beiden Aufgaben hast du alles gezeigt, was zu diesem Lernziel gehört:\n- über die Stoffmenge vorwärts zu Massen und Gasvolumina rechnen\n- eine Massenbilanz aufstellen\n- rückwärts vom Produkt zum Ausgangsstoff rechnen\n\nNach meiner Einschätzung beherrschst du damit **„Stoffumsätze einfacher Molekülreaktionen berechnen“**, und das ist jetzt gespeichert. 🎉\n\nAls Nächstes würde sich die Prüfung **„Atemluft im Raumschiff“** anbieten. Darin berechnest du Stoffumsätze an einem Luftfilter, prüfst sie mit der Gesamtmasse und bestimmst daraus eine Betriebsdauer. Das passt genau zu dem, was du gerade geübt hast.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "de48245d-5b16-559f-b693-c41b3c0992a5"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Atemluft im Raumschiff\n\nDiese Prüfung funktioniert wie eine schriftliche Arbeit. Bearbeite alle Teile allein und gib sie dann gesammelt ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder Tipps geben. Insgesamt kannst du **12 Punkte** erreichen.\n\n---\n\nIm Raumschiff muss das ausgeatmete Kohlenstoffdioxid aus der Luft entfernt werden. Bei Mondflügen strömte die Luft durch Behälter mit Lithiumhydroxid:\n\n2 LiOH + CO₂ → Li₂CO₃ + H₂O\n\nEin Mensch atmet am Tag ungefähr **1,0 kg** Kohlenstoffdioxid aus.\nAtommassen in u: H 1, Li 7, C 12, O 16, Na 23.\n\n**A · Drei Menschen an Bord.**\nWie viel Kilogramm Lithiumhydroxid braucht die Besatzung an einem Tag? Wie viel Wasser und wie viel Lithiumcarbonat entstehen dabei? Prüfe deine Ergebnisse mit der Gesamtmasse.\n\nDurch einen Schaden arbeitet nur noch ein Behälter mit **1,2 kg** Lithiumhydroxid. Wie viele Stunden reicht er für die drei Menschen höchstens? Wie viele Liter Kohlenstoffdioxid bindet er bis dahin? Rechne mit 24 L/mol.\n\n**B · Doppelt so viel Masse?**\nJemand sagt: „Vor LiOH steht eine Zwei. Also braucht man für ein Kilogramm CO₂ zwei Kilogramm Lithiumhydroxid.“ Was bedeutet die Zwei wirklich, und wie viel Lithiumhydroxid ist es?\n\nAuch Natriumhydroxid (NaOH) reagiert im Verhältnis 2 : 1 mit CO₂. Warum nahm man trotzdem Lithiumhydroxid mit?\n\n---\n\nSchick mir deine vollständige Lösung mit Rechenwegen, sobald du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "199570f4-b3c3-5e12-877d-ced97e9f6968"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Drei Menschen an Bord**\n\nMolare Massen: LiOH 7 + 16 + 1 = 24 g/mol, CO₂ 44 g/mol, H₂O 18 g/mol, Li₂CO₃ 2·7 + 12 + 3·16 = 74 g/mol\n\nPro Tag entstehen 3 · 1,0 kg = 3000 g CO₂.\nn(CO₂) = 3000 g / 44 g/mol = 68,18 mol\n\nAus der Gleichung 2 LiOH + CO₂ → Li₂CO₃ + H₂O folgt:\n- n(LiOH) = 2 · 68,18 = 136,36 mol, also m = 136,36 · 24 = 3273 g ≈ **3,27 kg LiOH**\n- n(H₂O) = 68,18 mol, also m = 68,18 · 18 = 1227 g ≈ **1,23 kg Wasser**\n- n(Li₂CO₃) = 68,18 mol, also m = 68,18 · 74 = 5045 g ≈ **5,05 kg Lithiumcarbonat**\n\nMassenprobe: vorher 3,273 + 3,000 = 6,273 kg, nachher 1,227 + 5,045 = 6,272 kg. Das passt bis auf die Rundung.\n\n**Ein Behälter mit 1,2 kg LiOH**\n\nn(LiOH) = 1200 g / 24 g/mol = 50 mol\nn(CO₂) = 50 / 2 = 25 mol, das sind 25 · 44 = 1100 g CO₂\n\nDie drei Menschen geben 3000 g / 24 h = 125 g CO₂ pro Stunde ab.\nt = 1100 g / 125 g/h = **8,8 Stunden** (etwa 8 h 48 min)\n\nV(CO₂) = 25 mol · 24 L/mol = **600 L**\n\nDas ist die Höchstdauer. Dabei nehme ich an, dass das LiOH vollständig reagiert und alle gleichmäßig atmen. In echt wäre es wahrscheinlich etwas weniger.\n\n**B · Doppelt so viel Masse?**\n\nDie Zwei ist ein Verhältnis der Teilchenzahlen bzw. Stoffmengen: Für 1 mol CO₂ braucht man 2 mol LiOH. Sie sagt nichts direkt über die Massen, weil ein Mol LiOH (24 g) weniger wiegt als ein Mol CO₂ (44 g).\n\nFür 1 kg CO₂: n = 1000 / 44 = 22,73 mol, also 45,45 mol LiOH und m = 45,45 · 24 = 1091 g ≈ **1,09 kg LiOH** statt 2 kg.\n\n**Vergleich mit NaOH**\n\nM(NaOH) = 23 + 16 + 1 = 40 g/mol\nFür 1 kg CO₂: 45,45 mol · 40 g/mol = 1818 g ≈ 1,82 kg NaOH\n\nMan braucht gleich viele Mol, aber Lithium ist viel leichter als Natrium. Pro Kilogramm CO₂ spart LiOH etwa 0,73 kg. Bei drei Personen sind es 3,27 kg statt 5,45 kg am Tag, also rund 2,2 kg weniger. In der Raumfahrt zählt jedes Kilogramm, weil es mit viel Treibstoff ins All gebracht werden muss.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Full marks 12/12.",
+    "Du hast die Prüfung **„Atemluft im Raumschiff“** mit **12 von 12 Punkten** bestanden, und das ist gespeichert. 🚀\n\n**Bewertung im Einzelnen:**\n\n- **A1 · Lithiumhydroxid pro Tag (3/3):** Du rechnest mit 3 · 1,0 kg = 3000 g CO₂ für alle drei Personen. Dann gehst du über 68,18 mol und das Verhältnis 2 : 1 auf **3,27 kg LiOH**. Die Musterlösung rundet auf 3,3 kg, das ist gleichwertig.\n- **A2 · Produkte und Massenprobe (3/3):** Deine Werte von **1,23 kg Wasser** und **5,05 kg Li₂CO₃** sind richtig. Die Massenbilanz von 6,273 kg zu 6,272 kg hast du sauber verglichen und die kleine Abweichung richtig auf die Rundung zurückgeführt.\n- **A3 · Notfall-Behälter (3/3):** Die Rechenkette 50 mol LiOH → 25 mol CO₂ (1100 g) → 125 g/h → **8,8 h** stimmt, ebenso die **600 L** CO₂. Gut ist auch, dass du die Annahmen nennst: vollständige Reaktion und gleichmäßiges Atmen.\n- **B · Bedeutung der Zwei und die Wahl von LiOH (3/3):** Du deutest die Zwei richtig als Verhältnis der Stoffmengen und kommst auf **1,09 kg** statt 2 kg. Den Vergleich mit NaOH (1,82 kg) begründest du über die kleinere molare Masse und die Bedeutung der Masse in der Raumfahrt. Die Hochrechnung auf die Besatzung mit rund 2,2 kg Ersparnis pro Tag geht sogar über die Musterlösung hinaus.\n\n**Zum Vergleich mit der Musterlösung:** Sie geht genau denselben Weg wie du, also Masse → Stoffmenge → Verhältnis aus der Gleichung → Masse oder Volumen. Für Teil B nutzt sie eine kurze Massenrechnung: 2 · 24 g = 48 g LiOH auf 44 g CO₂, bei NaOH wären es 80 g. Das ist eine elegante Abkürzung, inhaltlich steckt dasselbe drin wie in deiner Rechnung.\n\nAls nächstes Thema würde sich **„Molare Masse von Gasen bestimmen“** anbieten. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+      "expectedStateVersion": 58,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "199570f4-b3c3-5e12-877d-ced97e9f6968"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.6,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Molare Masse von Gasen bestimmen\n\nWelches Gas zischt aus einem Feuerzeug? Man sieht es nicht. Man kann aber messen, wie viel ein Mol davon wiegt, und das verrät schon viel.\n\n**Die Idee:** Du brauchst zwei Messwerte zur **selben Gasportion**, nämlich Volumen und Masse.\n\n- Aus dem Volumen bekommst du die Stoffmenge: n = V / 24 L/mol (bei Zimmertemperatur und normalem Druck)\n- Daraus folgt die molare Masse: M = m / n, also „Masse pro Mol“\n\n**Beispiel Feuerzeug:** Unter Wasser entweichen 120 mL Gas, und das Feuerzeug wird um 0,29 g leichter.\n- n = 0,120 L / 24 L/mol = 0,0050 mol\n- M = 0,29 g / 0,0050 mol = **58 g/mol**\n\nZum Vergleich: Propan (C₃H₈) hat 44 g/mol, Butan (C₄H₁₀) hat 4 · 12 + 10 · 1 = 58 g/mol. **Butan passt.**\n\nEin Mol Luft wiegt im Mittel etwa 29 g. Das Feuerzeuggas ist also etwa doppelt so schwer wie Luft und sammelt sich deshalb am Boden.\n\n---\n\n**Jetzt du: Was sprudelt in der Brausetablette?**\n\nEine Brausetablette löst sich in einer Flasche auf, die fast randvoll mit Wasser ist, sodass kaum Luft darin bleibt. Das Gas strömt durch einen Schlauch in einen Messzylinder. Der Zylinder ist mit Wasser gefüllt und steht umgekehrt in einer Wanne. Die Flasche wird dabei um **0,22 g** leichter. Im Zylinder sammeln sich **110 mL** Gas bei 20 °C.\n\na) Welche molare Masse ergibt sich mit V_m = 24 L/mol? Vergleiche mit O₂, CO₂ und SO₂. Welches Gas ist es wahrscheinlich?\n\nb) Der Messwert passt nicht genau. Überlege, was im Messzylinder passiert sein könnte. Welches Volumen hättest du bei diesem Gas eigentlich erwartet? Wie könnte man besser messen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e675fa94-6e23-59c0-b376-4340bf44c00e"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.1,
+    "learner": 1.7
+   }
+  }
+ ]
+}

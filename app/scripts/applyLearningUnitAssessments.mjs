@@ -39,8 +39,9 @@ const landscapes = [{
   idNamespace: 'DE-GYM-CANONICAL-MATH',
   framework: 'canonical-gymnasium-math',
   // The four curricular goals of the planar vector ladder raise the reviewed total from 807 to 811,
-  // the second-derivative extremum criterion to 812 and the two complex-number goals to 814.
-  curricularAtomicCount: 814,
+  // the second-derivative extremum criterion to 812, the two complex-number goals to 814 and
+  // the estimate of an unknown proportion from a sample (e712d450) to 815.
+  curricularAtomicCount: 815,
   units: [{
     id: 'math-dot-product-projection',
     revision: '2026-11-13-v2',
@@ -127,7 +128,9 @@ const landscapes = [{
   // S1.06 adds prediction (ec183d9d) and the range of plausible speeds (fb45c7a0).
   // S1.07 adds mean acceleration from two velocity measurements (19872eeb).
   // Weg A adds a measured circuit and a charge balance (14fc5a25 and 6d9cfc4f).
-  curricularAtomicCount: 503,
+  // The open blocks from E1 to Q3 add six goals of the national course: 185bba34, f76f047b, b1cd5ae5,
+  // e5843313, e8a2f235 and 73d52175.
+  curricularAtomicCount: 509,
   // Physics cluster weights are authored workload weights, not counts of atomic descendants,
   // and Physics marks an assessment by its exam data alone; the projection adds the node kind.
   countedClusterWeights: false,

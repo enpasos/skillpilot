@@ -1,0 +1,744 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "639eca60-31d3-58cf-b3cb-11a8446d1950",
+ "label": "identifying-an-unknown-gas",
+ "title": "Ein unbekanntes Gas bestimmen",
+ "taskId": "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c",
+ "contentSha256": "sha256:0c4d9fa9cf51441d581f3dfda9fc51546c25f1c8e138719ddb6f4170fea5e6a1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen",
+   "Eigene Salzwasser-Untersuchung vorstellen",
+   "Prüfung: Präparation, Reinigung und Ausbeute – Isolierung und Synthesereinigung"
+  ],
+  "status": "interrupted",
+  "turns": 176,
+  "conversations": 25,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/autopilot/walk-autopilot-transcript-176.json",
+   "finalSha256": "sha256:1e04cab4d42bad1f04d8352b510b97ac3125c4265b3f64db6161eae45f2f2387",
+   "sha256": "sha256:20303289fb83219f5ea4d645cb6d311093ca07b79e37be6dfce5e275a282b25c",
+   "bytes": 651647,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 54,
+   "firstGoalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+   "chosenBy": "backend",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+     "completed": true,
+     "turn": 55,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+     "completed": true,
+     "turn": 58,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 9,
+   "stoppedAtGoalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:80632a5784122a4b3d98a515e44d7710fd747ce87a7ae273fadd876274cb207b",
+    "rubricRevision": "sha256:458c00d7ecc6792a529f44a495deee1a788a4f2620852249a61e5276a5b5c316",
+    "fingerprint": "sha256:ceb7ebad919f48ed06cd15cfd84d7f8b394cb2430587c7049050e73c5e8cdfc6",
+    "passedAt": "2026-12-24T14:33:48.577347Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 59,
+   "taskCoverage": 1,
+   "handedInTurn": 60,
+   "evaluatedInTurn": 60,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 60,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 60,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:80632a5784122a4b3d98a515e44d7710fd747ce87a7ae273fadd876274cb207b",
+    "rubricRevision": "sha256:458c00d7ecc6792a529f44a495deee1a788a4f2620852249a61e5276a5b5c316",
+    "fingerprint": "sha256:ceb7ebad919f48ed06cd15cfd84d7f8b394cb2430587c7049050e73c5e8cdfc6",
+    "passedAt": "2026-12-24T14:33:48.577347Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+   "toTitle": "Massenbilanzen physikalischer Trennungen prüfen",
+   "to": {
+    "block": "purity-and-yield",
+    "unitId": "cbc1c8b0-159c-58b7-9e08-0fedb9b1d473"
+   },
+   "turn": 60,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 55,
+   "goalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 60,
+   "goalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:31:36.519Z",
+   "endedAt": "2026-12-24T14:32:23.374Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:32:24.496Z",
+   "endedAt": "2026-12-24T14:33:58.305Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "199570f4-b3c3-5e12-877d-ced97e9f6968": "Molare Masse von Gasen bestimmen",
+  "e675fa94-6e23-59c0-b376-4340bf44c00e": "Relative Atommassen und Molekülformeln aus Daten bestimmen",
+  "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c": "Welches Gas kühlt den Impfstoff?",
+  "b732c780-beb8-55f3-8503-edd6b8677a3a": "Massenbilanzen physikalischer Trennungen prüfen",
+  "de48245d-5b16-559f-b693-c41b3c0992a5": "Atemluft im Raumschiff"
+ },
+ "cost": {
+  "coachUsd": 1.2329,
+  "learnerUsd": 0.1185,
+  "totalUsd": 1.3514
+ },
+ "startedAt": "2026-12-24T14:31:36.519Z",
+ "finishedAt": "2026-12-24T14:33:58.305Z",
+ "transcript": [
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Drei Menschen an Bord**\n\nMolare Massen:\n- LiOH: 7 + 16 + 1 = 24 g/mol\n- CO₂: 44 g/mol\n- H₂O: 18 g/mol\n- Li₂CO₃: 2·7 + 12 + 3·16 = 74 g/mol\n\n**Bedarf pro Tag**\n- CO₂: 3 · 1,0 kg = 3000 g, also n = 3000 / 44 ≈ 68,18 mol\n- LiOH (Verhältnis 2 : 1): 136,36 mol · 24 g/mol ≈ 3273 g ≈ **3,27 kg**\n- Wasser (1 : 1 zu CO₂): 68,18 mol · 18 g/mol ≈ 1227 g ≈ **1,23 kg**\n- Li₂CO₃ (1 : 1 zu CO₂): 68,18 mol · 74 g/mol ≈ 5045 g ≈ **5,05 kg**\n\nKontrolle der Gesamtmasse: links 3,273 kg + 3,000 kg = 6,273 kg, rechts 5,045 kg + 1,227 kg = 6,272 kg. Das passt bis auf die Rundung.\n\n**Beschädigtes System mit 1,2 kg LiOH**\n- n(LiOH) = 1200 g / 24 g/mol = 50 mol\n- n(CO₂) = 50 mol / 2 = 25 mol, das sind 25 · 44 = 1100 g\n- Die drei atmen 3000 g in 24 h aus, also 125 g pro Stunde.\n- Zeit: 1100 g / 125 g/h = **8,8 h**\n- Volumen: 25 mol · 24 L/mol = **600 L CO₂**\n\nDie 8,8 h sind eine Obergrenze. Sie gelten nur, wenn das ganze LiOH reagiert und alle gleichmäßig atmen. In echt sollte man früher wechseln.\n\nKontrolle: 1,2 kg / 3,27 kg · 24 h ≈ 8,8 h.\n\n**B · Doppelt so viel Masse?**\n\nDie Zwei gibt ein Verhältnis der **Stoffmengen** an, nicht der Massen: Für 1 mol CO₂ braucht man 2 mol LiOH, also 2 Teilchen LiOH pro Molekül CO₂. In Massen sind das 2 · 24 g = 48 g LiOH für 44 g CO₂.\n\nFür 1 kg CO₂ braucht man also 48/44 · 1 kg ≈ **1,09 kg LiOH**, nicht 2 kg.\n\nBei NaOH (M = 23 + 16 + 1 = 40 g/mol) sind es 2 · 40 g = 80 g für 44 g CO₂, also 80/44 ≈ **1,82 kg pro kg CO₂**.\n\nDas Stoffmengenverhältnis ist gleich, aber Lithium ist viel leichter als Natrium (7 u statt 23 u). Für die drei Personen bräuchte man pro Tag etwa 5,45 kg NaOH statt 3,27 kg LiOH, also rund 2,2 kg mehr. In der Raumfahrt zählt jedes Kilogramm, weil es mit viel Treibstoff gestartet werden muss. Deshalb nahm man LiOH mit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All 12 points. Pass.",
+    "Du hast die Prüfung **„Atemluft im Raumschiff“** mit **12 von 12 Punkten** bestanden. Damit ist sie aus meiner Sicht gemeistert und in SkillPilot gespeichert. 🚀\n\n**Bewertung im Einzelnen:**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · LiOH-Bedarf** | 3 / 3 | Du gehst von 3 Personen, also 3000 g CO₂, aus. Über 68,2 mol und das Verhältnis 2 : 1 kommst du auf 136,4 mol, das sind **3,27 kg LiOH**. |\n| **A · Produkte und Massenbilanz** | 3 / 3 | **1,23 kg Wasser** und **5,05 kg Li₂CO₃**. Deine Bilanz ist 6,273 kg gegen 6,272 kg, das ist sogar genauer als in der Musterlösung (6,3 gegen 6,2 kg). |\n| **A · Rückwärtsfrage** | 3 / 3 | Von 50 mol LiOH kommst du auf 25 mol oder 1100 g CO₂. Bei 125 g pro Stunde ergibt das **8,8 h**, und das Volumen ist **600 L**. |\n| **B · Bedeutung der Zwei** | 3 / 3 | Du deutest die Zwei richtig als Verhältnis der Stoffmengen und kommst auf 48 g zu 44 g, also **≈ 1,09 kg** LiOH pro kg CO₂. Den Vergleich mit NaOH (1,82 kg) hast du über die kleinere molare Masse von Lithium begründet. |\n\nDie Musterlösung geht genau denselben Weg. Du hast an zwei Stellen sogar etwas ergänzt, das sie nicht hat:\n- Du weist darauf hin, dass die 8,8 h eine **Obergrenze** sind, weil in der Praxis nie alles LiOH vollständig reagiert.\n- Du rechnest den Unterschied für die Besatzung konkret aus: rund 2,2 kg mehr Startmasse pro Tag mit NaOH. Damit wird das Argument „jedes Kilogramm zählt“ greifbar.\n\nAls Nächstes ist das Lernziel **„Molare Masse von Gasen bestimmen“** an der Reihe. Da drehst du den Spieß um und bestimmst aus Masse und Volumen, *welches* Gas vorliegt. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+      "expectedStateVersion": 48,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "de48245d-5b16-559f-b693-c41b3c0992a5",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.4,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Molare Masse von Gasen bestimmen\n\nVielleicht hast du an diesem Ziel schon gearbeitet. Wenn ja, sag mir kurz, was du schon gelöst hast, dann machen wir dort weiter.\n\n**Kurz zur Erinnerung:** Wenn du für dieselbe Gasportion die Masse und das Volumen kennst, kommst du auf die molare Masse:\n- Volumen → Stoffmenge: n = V / V_m (bei Zimmertemperatur und Normaldruck ist V_m ≈ 24 L/mol)\n- Masse und Stoffmenge → molare Masse: M = m / n\n- Diesen Wert vergleichst du dann mit den molaren Massen, die sich aus den Formeln möglicher Gase ergeben.\n\n---\n\n**Aufgabe: Was sprudelt in der Brausetablette?**\n\nEine Brausetablette löst sich in einer Flasche, die fast randvoll mit Wasser ist, sodass kaum Luft darin bleibt. Das Gas strömt durch einen Schlauch in einen Messzylinder. Der ist mit Wasser gefüllt und steht umgekehrt in einer Wanne. Die Flasche wird dabei um **0,22 g** leichter. Im Zylinder sammeln sich **110 mL** Gas bei **20 °C**.\n\n1. Welche molare Masse ergibt sich mit V_m = 24 L/mol? Vergleiche mit O₂, CO₂ und SO₂. Welches Gas ist es wahrscheinlich?\n2. Der Messwert passt nicht genau. Überlege, was im Messzylinder passiert sein könnte, und bestimme, welches Volumen du bei diesem Gas eigentlich erwartet hättest.\n3. Wie könnte man besser messen?\n\nRechne in Ruhe und schick mir deine Lösung mit Rechenweg. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e675fa94-6e23-59c0-b376-4340bf44c00e"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Molare Masse**\n\n- n = V / V_m = 0,110 L / 24 L/mol ≈ 0,00458 mol\n- M = m / n = 0,22 g / 0,00458 mol = **48 g/mol**\n\nVergleich: O₂ = 32 g/mol, CO₂ = 12 + 2 · 16 = 44 g/mol, SO₂ = 32 + 2 · 16 = 64 g/mol.\n\n48 g/mol liegt am nächsten bei 44 g/mol, also ist es wahrscheinlich **CO₂**. Das passt auch zur Brausetablette, weil darin Hydrogencarbonat und Säure reagieren.\n\n**2. Abweichung und erwartetes Volumen**\n\n- n = 0,22 g / 44 g/mol = 0,0050 mol\n- V = 0,0050 mol · 24 L/mol = 0,120 L = **120 mL**\n\nEs fehlen also 10 mL (etwa 8 %). Ich vermute, dass sich ein Teil des CO₂ im Wasser gelöst hat, im Zylinder, in der Wanne und auch in der Flasche. Dadurch ist das gemessene Volumen zu klein und M kommt zu groß heraus.\n\nProbe: 0,22 g / (0,120 L / 24 L/mol) = 44 g/mol, das passt.\n\n**3. Besser messen**\n\n- Das Gas in einem Kolbenprober statt über Wasser auffangen.\n- Oder das Wasser vorher mit CO₂ sättigen (z. B. schon eine Tablette darin auflösen), bzw. warmes Wasser oder Salzwasser nehmen, weil sich CO₂ darin schlechter löst. Bei warmem Wasser müsste man aber die Temperatur und damit V_m anpassen.\n- Eine größere Gasmenge nehmen und genauer wiegen, weil bei 0,22 g eine Abweichung von 0,01 g schon etwa 5 % ausmacht.",
+   "coach": [
+    "Sehr stark gelöst!\n\n- **Teil 1:** Du hast sauber von V über n zu M gerechnet (48 g/mol), die Vergleichswerte richtig aus den Formeln bestimmt und CO₂ zugeordnet. Dafür hast du sogar zwei Gründe genannt: den Zahlenwert und die Chemie der Brausetablette.\n- **Teil 2:** Genau richtig: Ein Teil des CO₂ löst sich im Wasser. Dadurch misst du ein zu kleines Volumen, n kommt zu klein heraus und M zu groß. Für das erwartete Volumen hast du richtig rückwärts gerechnet (120 mL), und deine Probe zeigt, dass du M als „Masse pro Mol“ wirklich verstanden hast.\n- **Teil 3:** Kolbenprober oder vorgesättigtes Wasser sind genau die passenden Verbesserungen. Dein Hinweis, dass sich bei warmem Wasser auch V_m ändert, und deine Abschätzung der Waagengenauigkeit (0,01 g von 0,22 g ≈ 5 %) zeigen, dass du gut mitdenkst.\n\nDamit hast du das Lernziel **„Molare Masse von Gasen bestimmen“** aus meiner Sicht gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes käme das Thema **„Relative Atommassen und Molekülformeln aus Daten bestimmen“**. Sollen wir damit weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "199570f4-b3c3-5e12-877d-ced97e9f6968",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss! Das Lernziel „Molare Masse von Gasen bestimmen“ ist gespeichert. Beim nächsten Mal kannst du einfach auf skillpilot.com wieder „Lernen starten“ wählen. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Relative Atommassen und Molekülformeln aus Daten bestimmen\n\nKurz zur Idee:\n\n- **Relative Atommasse aus vielen Gasen:** Du nimmst von mehreren Verbindungen jeweils 1 mol und rechnest aus, wie viel Gramm eines Elements darin stecken (Massenanteil × molare Masse). Bei Sauerstoff kommen nur 16 g, 32 g, 48 g … heraus. Es sind also immer Vielfache von 16 g, weniger kommt nie vor. Die kleinste Portion gehört zu einem Mol Atome, also wiegt ein O-Atom 16 u.\n- **Molekülformel aus Daten:** Aus der Zusammensetzung bekommst du das **Atomverhältnis** (Massen erst in Stoffmengen umrechnen!). Aus der **molaren Masse** bekommst du die **Größe des Moleküls**. Beispiel: Das Verhältnis CH₂ wiegt 14 g/mol, das Gas hat 42 g/mol, also ist es C₃H₆.\n\nHier ist eine Aufgabe dazu: **„Gleiche Zahlen, zwei Stoffe“**\n\n1. Ein Gas, das nach faulen Eiern riecht, hat die molare Masse 34 g/mol. Es besteht zu 94,1 % seiner Masse aus Schwefel und zu 5,9 % aus Wasserstoff. Welche Formel hat es?\n2. Ein Bleichmittel hat dieselbe molare Masse. Es besteht zu 94,1 % aus Sauerstoff und zu 5,9 % aus Wasserstoff. Welche Formel hat dieser Stoff? Warum führen gleiche Zahlen zu verschiedenen Formeln?\n3. Die Atommasse von Sauerstoff ist bekannt. Wie könnte man die Atommasse von Schwefel aus mehreren Schwefelverbindungen bestimmen?\n\nSchreib deinen Rechenweg auf, so weit du kommst. Wenn du lieber erst noch ein Beispiel durchgehen oder etwas fragen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b732c780-beb8-55f3-8503-edd6b8677a3a"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gas mit Faule-Eier-Geruch (M = 34 g/mol)**\n\nIch nehme 1 mol, also 34 g:\n- m(S) = 0,941 · 34 g = 32,0 g\n- m(H) = 0,059 · 34 g = 2,0 g\n- n(S) = 32 g : 32 g/mol = 1 mol\n- n(H) = 2 g : 1 g/mol = 2 mol\n\nDie Formel ist **H₂S**. Probe: 2 · 1 + 32 = 34 g/mol, passt.\n\n**2. Bleichmittel (M = 34 g/mol)**\n\n- m(O) = 32,0 g, also n(O) = 32 g : 16 g/mol = 2 mol\n- m(H) = 2,0 g, also n(H) = 2 mol\n\nDie Formel ist **H₂O₂** (Wasserstoffperoxid). Das Atomverhältnis ist 1:1, aber erst die molare Masse zeigt, dass es nicht HO ist (17 g/mol), sondern H₂O₂. Probe: 2 + 32 = 34 g/mol.\n\nDie Zahlen sind gleich, die Formeln aber verschieden, weil Prozente nur **Massen** angeben und keine Atomanzahlen. Ein S-Atom ist etwa doppelt so schwer wie ein O-Atom. Die 32 g sind deshalb bei Schwefel 1 mol Atome, bei Sauerstoff aber 2 mol.\n\n**3. Atommasse von Schwefel**\n\nMan nimmt mehrere gasförmige Schwefelverbindungen, bestimmt jeweils die molare Masse und den Massenanteil von S und rechnet aus, wie viel Gramm Schwefel in 1 mol stecken. Zum Beispiel:\n- H₂S: 0,941 · 34 g = 32 g\n- SO₂: 0,50 · 64 g = 32 g\n- SO₃: 0,40 · 80 g = 32 g\n- CS₂: 0,842 · 76 g = 64 g\n\nEs kommen nur Vielfache von 32 g vor. Die kleinste Portion ist 1 mol S-Atome, also wiegt ein S-Atom 32 u.\n\nDie bekannte Atommasse von Sauerstoff braucht man dabei, um die molaren Massen der Gase über die Gasdichte im Vergleich zu O₂ (32 g/mol) zu bestimmen. Sicher ist das Ergebnis aber nur, wenn unter den untersuchten Stoffen auch einer mit genau einem S-Atom im Molekül ist. Sonst wäre der gefundene Wert vielleicht zu groß.",
+   "coach": [
+    "Sehr stark gelöst!\n\n**Was du gezeigt hast:**\n- **Formeln aus Daten:** Bei beiden Stoffen hast du sauber von den Massenanteilen über die Stoffmengen zur Formel gerechnet und mit einer Gegenrechnung geprüft. Bei H₂O₂ hast du auch erkannt, dass das Verhältnis 1:1 allein nicht reicht und erst die molare Masse zwischen HO und H₂O₂ entscheidet.\n- **Warum gleiche Zahlen zu verschiedenen Formeln führen:** Prozente geben Massen an, keine Atomzahlen. 32 g sind 1 mol S-Atome (32 u), aber 2 mol O-Atome (16 u). Genau das ist der Kern.\n- **Atommasse aus vielen Verbindungen:** Du hast die Methode der „kleinsten Portion je Mol“ mit vier selbst gewählten Beispielen durchgerechnet (CS₂ mit 64 g ist ein schönes Vielfaches). Dein Hinweis zur Unsicherheit ist richtig: Der Wert ist nur sicher, wenn mindestens eine untersuchte Verbindung genau ein S-Atom pro Molekül hat. Sonst könnte die echte Atommasse ein Teiler davon sein.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**: „Relative Atommassen und Molekülformeln aus Daten bestimmen“. Es ist jetzt gespeichert.\n\nAls Nächstes kommt die **Prüfung „Welches Gas kühlt den Impfstoff?“**. Darin wendest du genau diese Fähigkeiten an. Möchtest du gleich mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e675fa94-6e23-59c0-b376-4340bf44c00e",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welches Gas kühlt den Impfstoff?\n\nDie Prüfung läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst einmal ab. Vorher prüfe ich nichts und gebe keine Hinweise. **Maximal erreichbar: 12 Punkte.**\n\n---\n\nAlle Gasvolumina gelten bei 20 °C und normalem Luftdruck mit V_m = 24 L/mol. Ein C-Atom wiegt 12 u, ein H-Atom 1 u.\n\n**A · Drei Messungen an Kältemitteln**\n\nEin Labor untersucht das Gas aus einem Gerät, das Impfstoffe bei sehr tiefer Temperatur lagert. 250 mL davon wiegen 0,31 g. Es besteht zu 80,0 % seiner Masse aus Kohlenstoff und zu 20,0 % aus Wasserstoff. Welche Formel hat das Gas?\n\nFrühere Kältemittel enthielten Chlor. Die Tabelle zeigt Messwerte für fünf Stoffe, alle als Gas untersucht.\n\n| Stoff | molare Masse | Massenanteil Chlor |\n| --- | --- | --- |\n| Chlorwasserstoff | 36,5 g/mol | 97,3 % |\n| Kältemittel R 22 | 86,5 g/mol | 41,0 % |\n| Kältemittel R 12 | 121 g/mol | 58,7 % |\n| Kältemittel R 11 | 137,5 g/mol | 77,5 % |\n| Chlor | 71 g/mol | 100 % |\n\nLeite aus der Tabelle die Atommasse von Chlor her. Warum kann sie nicht 71 u sein? Welche Formel hat das Gas Chlor?\n\nEine zweite Flasche enthält Flüssiggas für einen Campingkocher, nur Propan C₃H₈ und Butan C₄H₁₀. 480 mL dieses Gemischs wiegen als Gas 0,95 g. Welcher Anteil der Moleküle ist Propan? Prüfe dein Ergebnis mit einer Rechnung in die andere Richtung.\n\n**B · Vier zu eins?**\n\nJonas teilt für das erste Gas 80,0 : 20,0 = 4,0 und schließt: „Auf jedes H-Atom kommen vier C-Atome.“ Was gibt die Zahl 4,0 an? Zeige, wie man von ihr zum richtigen Verhältnis der Atome kommt.\n\n---\n\nSchick mir deine vollständige Lösung mit Rechenwegen, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du bis dahin hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Drei Messungen an Kältemitteln**\n\n**1. Erstes Gas**\n- n = 0,250 L : 24 L/mol = 0,01042 mol\n- M = 0,31 g : 0,01042 mol = 29,8 g/mol, also etwa 30 g/mol\n- In 1 mol: m(C) = 0,800 · 30 g = 24 g, also n(C) = 24 : 12 = 2 mol\n- m(H) = 0,200 · 30 g = 6 g, also n(H) = 6 mol\n\nDie Formel ist **C₂H₆** (Ethan). Probe: 2 · 12 + 6 · 1 = 30 g/mol.\n\n**2. Atommasse von Chlor**\n\nMasse Chlor in 1 mol Stoff (Massenanteil · M):\n\n| Stoff | Rechnung | m(Cl) |\n| --- | --- | --- |\n| Chlorwasserstoff | 0,973 · 36,5 g | 35,5 g |\n| R 22 | 0,410 · 86,5 g | 35,5 g |\n| R 12 | 0,587 · 121 g | 71,0 g |\n| R 11 | 0,775 · 137,5 g | 106,6 g (≈ 106,5 g) |\n| Chlor | 1,00 · 71 g | 71 g |\n\nAlle Werte sind das 1-, 2- oder 3-Fache von 35,5 g. Die kleinste Portion gehört zu 1 mol Cl-Atome, also wiegt ein **Cl-Atom 35,5 u**.\n\nEs können nicht 71 u sein, weil in 1 mol Chlorwasserstoff nur 35,5 g Chlor stecken. Jedes Molekül enthält mindestens ein Cl-Atom, und dann wäre ein halbes Atom darin, was nicht geht.\n\nDas Gas Chlor hat 71 g/mol, und 71 : 35,5 = 2, also ist die Formel **Cl₂**.\n\n**3. Campinggas**\n- n = 0,480 L : 24 L/mol = 0,020 mol\n- mittlere molare Masse: 0,95 g : 0,020 mol = 47,5 g/mol\n- M(C₃H₈) = 44 g/mol, M(C₄H₁₀) = 58 g/mol\n- x = Anteil Propanmoleküle: 44x + 58 · (1 − x) = 47,5\n- 58 − 14x = 47,5, also x = 0,75\n\n**75 % der Moleküle sind Propan**, 25 % Butan.\n\nProbe in die andere Richtung: 0,015 mol Propan · 44 g/mol = 0,66 g und 0,005 mol Butan · 58 g/mol = 0,29 g. Zusammen sind das 0,95 g, und 0,020 mol · 24 L/mol = 480 mL. Passt.\n\n**B · Vier zu eins?**\n\nDie 4,0 ist das **Massenverhältnis** m(C) : m(H). Im Gas steckt viermal so viel Masse Kohlenstoff wie Wasserstoff. Über die Anzahl der Atome sagt das noch nichts, weil ein C-Atom 12-mal so schwer ist wie ein H-Atom.\n\nFür das Atomverhältnis teilt man jede Masse durch die Atommasse:\n\nN(C) : N(H) = (80,0 : 12) : (20,0 : 1) = 6,67 : 20,0 = 1 : 3\n\nKürzer geht es auch so: 4,0 : 12 = 1/3. Auf **ein C-Atom kommen also drei H-Atome**, nicht vier C-Atome auf ein H-Atom. CH₃ hätte 15 g/mol. Das Gas hat 30 g/mol, also das Doppelte, und damit C₂H₆.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, **12 von 12 Punkten**. Du hast die Prüfung „Welches Gas kühlt den Impfstoff?“ bestanden, und das Ergebnis ist gespeichert.\n\n**Bewertung Teil für Teil:**\n\n- **A1 – Kältemittel (3/3):** Du hast die molare Masse aus Volumen und Masse auf etwa 30 g/mol bestimmt. Mit 24 g C und 6 g H pro Mol kommst du auf C₂H₆, und die Probe stimmt auch.\n- **A2 – Atommasse von Chlor (3/3):** Du hast für alle fünf Stoffe ausgerechnet, wie viel Chlor in 1 mol steckt, und sie als 1-, 2- oder 3-Faches von 35,5 g erkannt. Daraus folgen 35,5 u und Cl₂. 71 u hast du richtig mit dem „halben Atom“ im Chlorwasserstoff ausgeschlossen. Dass du 106,6 g auf 106,5 g gerundet hast, ist völlig in Ordnung.\n- **A3 – Campinggas (3/3):** Du kommst auf 47,5 g/mol im Mittel und daraus auf 75 % Propan. Deine Gegenrechnung geht sogar weiter als nötig: Du rechnest bis zur Masse und zum Volumen zurück.\n- **B – Vier zu eins (3/3):** Du hast die 4,0 klar als Massenverhältnis erkannt und mit dem Faktor 12 begründet, warum man umrechnen muss. So kommst du auf 1 : 3 und mit der molaren Masse auf C₂H₆.\n\n**Zur Musterlösung:** Sie geht fast genauso vor wie du. Nur beim Gasgemisch nutzt sie einen kürzeren Weg mit Abständen statt einer Gleichung: 47,5 liegt 3,5 über Propan (44). Das ist ein Viertel des Abstands von 14 zu Butan (58). Also ist ein Viertel der Moleküle Butan und drei Viertel sind Propan. Das ist gleichwertig zu deinem Ansatz mit x, nur schneller im Kopf zu rechnen.\n\nAls Nächstes kommt das Thema **„Massenbilanzen physikalischer Trennungen prüfen“**. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f9ecc645-1f7b-5713-9ddb-3d6ef55f3e3c",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.7,
+    "learner": 12
+   }
+  }
+ ]
+}

@@ -82,7 +82,6 @@ public class GeminiV1McpContractAdapter {
 
     private static final String LANGUAGE_DE = "de";
     private static final String LANGUAGE_EN = "en";
-    private static final int MAX_SCORING_DESCRIPTION_LENGTH = 2000;
     private static final int MAX_IDENTIFIER_LENGTH = 256;
     private static final int MAX_GOAL_IDS = 64;
     private static final int MAX_RECALL_CARDS = 20;
@@ -2054,7 +2053,7 @@ public class GeminiV1McpContractAdapter {
                     || step.points() <= 0.0
                     || step.description() == null
                     || step.description().isBlank()
-                    || step.description().length() > MAX_SCORING_DESCRIPTION_LENGTH) {
+                    || step.description().length() > CoachToolFacade.ExamScoringStep.MAX_DESCRIPTION_LENGTH) {
                 throw new ToolConflictException("The active exam has no valid released evaluation data.");
             }
             assignedPoints = assignedPoints.add(BigDecimal.valueOf(step.points()));
