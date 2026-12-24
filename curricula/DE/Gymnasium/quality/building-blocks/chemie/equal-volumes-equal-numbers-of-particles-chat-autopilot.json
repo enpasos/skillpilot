@@ -1,0 +1,1283 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e3c54925-4ef1-59bd-90f5-07edd10f5710",
+ "label": "equal-volumes-equal-numbers-of-particles",
+ "title": "Gleiche Volumina, gleiche Teilchenzahl",
+ "taskId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+ "contentSha256": "sha256:7a78b88729e4266245ba46ae64dd59ce3442c173c03feda56c08190a03281c24",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen",
+   "Eigene Salzwasser-Untersuchung vorstellen",
+   "Prüfung: Präparation, Reinigung und Ausbeute – Isolierung und Synthesereinigung"
+  ],
+  "status": "interrupted",
+  "turns": 176,
+  "conversations": 25,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/autopilot/walk-autopilot-transcript-176.json",
+   "finalSha256": "sha256:1e04cab4d42bad1f04d8352b510b97ac3125c4265b3f64db6161eae45f2f2387",
+   "sha256": "sha256:20303289fb83219f5ea4d645cb6d311093ca07b79e37be6dfce5e275a282b25c",
+   "bytes": 651647,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 26,
+   "firstGoalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+   "chosenBy": "backend",
+   "startedInTurn": 27
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+     "completed": true,
+     "turn": 31,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+     "completed": true,
+     "turn": 35,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+     "completed": true,
+     "turn": 39,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+     "completed": true,
+     "turn": 42,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 36,
+   "conversation": 5,
+   "stoppedAtGoalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 37,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d77853e925426d52d7ca5cca6047d788d80c41752aa8174d930471265a2d42fb",
+    "rubricRevision": "sha256:ee56dbcb45ec1aa836fc1712f4e1957b9342a374fa342a4a964b3b7be5a7d1ea",
+    "fingerprint": "sha256:43116482077effd8e56fd730782c1a796a1a177ffd3cb9eda826b82ed91b75ad",
+    "passedAt": "2026-12-24T14:24:18.253568Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 44,
+   "taskCoverage": 1,
+   "handedInTurn": 45,
+   "evaluatedInTurn": 45,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 45,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 45,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d77853e925426d52d7ca5cca6047d788d80c41752aa8174d930471265a2d42fb",
+    "rubricRevision": "sha256:ee56dbcb45ec1aa836fc1712f4e1957b9342a374fa342a4a964b3b7be5a7d1ea",
+    "fingerprint": "sha256:43116482077effd8e56fd730782c1a796a1a177ffd3cb9eda826b82ed91b75ad",
+    "passedAt": "2026-12-24T14:24:18.253568Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+   "toTitle": "Stoffumsätze einfacher Molekülreaktionen berechnen",
+   "to": {
+    "block": "predicting-amounts-in-reactions",
+    "unitId": "6d337195-1de0-5240-aded-85d3f9dd91b0"
+   },
+   "turn": 45,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 27,
+   "goalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 35,
+   "goalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 15
+  },
+  {
+   "turn": 45,
+   "goalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:18:05.864Z",
+   "endedAt": "2026-12-24T14:21:35.007Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:21:36.569Z",
+   "endedAt": "2026-12-24T14:24:31.417Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5c4788a7-6760-53dc-894e-e04bca6f8cd9": "Gasverhalten mit dem kinetischen Teilchenmodell deuten",
+  "1e5a4b89-69f1-5379-811e-c8ec76faad2a": "Avogadro-These für Gasvolumina erläutern",
+  "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a": "Zweiatomigkeit gasförmiger Elementmoleküle begründen",
+  "2924f784-5261-54e8-93ee-49ac3b3cd300": "Molares Volumen von Gasen nutzen",
+  "2ff314ae-ce07-5910-a231-b8c3c341490c": "Wasserstoff aus Ammoniak",
+  "9f355f63-4fb7-5638-9538-6e8a246ec4b2": "Stoffumsätze einfacher Molekülreaktionen berechnen",
+  "9746ff9a-c423-5504-9d4d-0fced93fa382": "Antazida im Magensafttest",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 2.4007,
+  "learnerUsd": 0.5767,
+  "totalUsd": 2.9774
+ },
+ "startedAt": "2026-12-24T14:18:05.864Z",
+ "finishedAt": "2026-12-24T14:24:31.417Z",
+ "transcript": [
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Antazida im Magensafttest\n\nDas ist eine Prüfung. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst sie zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder erklären und auch keine Tipps geben. Du kannst insgesamt **48 BE** erreichen.\n\n---\n\n**Kontext:**\nEin Chemiekurs vergleicht zwei Antazida für die Neutralisation von Magensäure.\n\n**Material 1 (Versuchsansatz):**\n- 50.0 mL Salzsäure mit c(HCl) = 0.10 mol/L simulieren Magensaft.\n- Antazidum A enthält 0.30 g Natriumhydrogencarbonat.\n- Antazidum B enthält 0.20 g Calciumcarbonat.\n\n**Material 2 (Titration der Restsäure nach Zugabe von Antazidum A):**\nDie verbleibende Säure wird mit 14.3 mL Natronlauge der Konzentration 0.10 mol/L neutralisiert.\n\n**Material 3 (Beobachtungen):**\n- Bei beiden Antazida entsteht Gas.\n- Antazidum B reagiert langsamer, die pH-Änderung hält aber länger an.\n\n**Aufgaben:**\n1. Erläutern Sie mithilfe des Brønsted-Konzepts, warum bei der Reaktion der Antazida mit Magensäure eine Neutralisation vorliegt. (7 BE)\n2. Berechnen Sie die Stoffmenge der anfangs vorhandenen Salzsäure. (6 BE)\n3. Bestimmen Sie mit Material 2 die Stoffmenge der nach Antazidum A verbleibenden Salzsäure und geben Sie an, welcher Anteil der Ausgangssäure neutralisiert wurde. (9 BE)\n4. Vergleichen Sie für die angegebenen Massen die maximal bindbare Säurestoffmenge sowie die vorgegebene Reaktionsgeschwindigkeit im Modellansatz. Begrenzen Sie Aussagen über eine Anwendung beim Menschen. (8 BE)\n\n**Zusatzmaterial 4 – Modellgrenzen und relative Stärken**\nAlle Fallzahlen und Beobachtungen sind bereitgestellte Papierdaten, keine eigenen Versuche. Die Laboransätze dienen allein als chemisches Modell. Daraus wird keine Arzneimittelwahl oder Anwendung beim Menschen abgeleitet. Konzentration ist c = n/V, also n = c·V. Rechne Volumina dabei in Liter um. Für Vergleiche der maximalen Säurebindung verwende M(NaHCO₃) = 84,01 g/mol und M(CaCO₃) = 100,09 g/mol. Je Hydrogencarbonat-Ion wird netto ein Proton gebunden, je Carbonat-Ion werden netto zwei Protonen gebunden, jeweils mit CO₂- und Wasserbildung. Die langsamere Umsetzung von B ist eine Vorgabe des Modellfalls, keine allgemeine Aussage über Präparate oder deren Wirkdauer.\nFür den qualitativen Vergleich in Aufgabe 7 gilt die vorgegebene relative Säurestärkeordnung: H₃O⁺ > H₂CO₃ > HCO₃⁻ > H₂O. Für korrespondierende Basen gilt die umgekehrte Stärkeordnung. Diese Angabe liefert keine Geschwindigkeitskonstanten oder quantitativen pH- oder Gleichgewichtswerte.\n\n5. Gib je zwei typische anorganische Säuren und Basen mit Namen und Formeln an. Erkläre ihre saure beziehungsweise basische Wirkung in Wasser nach Arrhenius anhand der entstehenden H₃O⁺- bzw. OH⁻-Ionen. (6 BE)\n6. Formuliere die Protonenübertragungen HCl mit Wasser sowie NH₃ mit Wasser. Kennzeichne jeweils Donator/Akzeptor und alle korrespondierenden Paare. Erkläre daran Wasser als Ampholyt. Unterscheide die reagierenden Teilchen von den Stoffgemischen Salzsäure bzw. Ammoniaklösung. (6 BE)\n7. Vervollständige und vergleiche HCO₃⁻ + H₃O⁺ und HCO₃⁻ + OH⁻ als Protonenübertragungen. Begründe jeweils die bevorzugte Richtung im angegebenen relativen Stärkemodell. Benenne die partnerabhängige Rolle von HCO₃⁻ und erläutere zwei Grenzen der qualitativen Vorhersage. Die anschließende mögliche CO₂-Freisetzung ist von der reinen Protonenübertragung zu trennen. (6 BE)\n\n*Hinweis aus der Aufgabe:* Die Auswertung vorgegebener Titrationsvolumina bleibt eine schriftliche Rechnung. Sie weist weder eigenes Herstellen von Lösungen noch Titrationsplanung, Indikatorwahl oder Durchführung nach.\n\n---\n\nSchreib deine Antworten zu allen sieben Aufgaben hier in den Chat. Formeln wie „HCO3- + H3O+ → …“ als Text reichen. Wenn du fertig bist, sag Bescheid, dass das deine vollständige Abgabe ist. Viel Erfolg! 🧪"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9746ff9a-c423-5504-9d4d-0fced93fa382",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c4788a7-6760-53dc-894e-e04bca6f8cd9"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9746ff9a-c423-5504-9d4d-0fced93fa382",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.7
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\nNach Brønsted ist eine Säure ein Protonendonator und eine Base ein Protonenakzeptor. Salzsäure enthält H₃O⁺ und Cl⁻, und H₃O⁺ ist die Säure. Die Basen sind HCO₃⁻ (A) bzw. CO₃²⁻ (B).\n- A: HCO₃⁻ + H₃O⁺ → H₂CO₃ + H₂O, danach H₂CO₃ → H₂O + CO₂\n- B: CO₃²⁻ + 2 H₃O⁺ → H₂CO₃ + 2 H₂O, danach H₂CO₃ → H₂O + CO₂\n\nGesamt:\n- NaHCO₃ + HCl → NaCl + H₂O + CO₂\n- CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂\n\nEs ist eine Neutralisation, weil Protonen von H₃O⁺ auf die Base übertragen werden. Dadurch sinkt c(H₃O⁺) und der pH steigt. Neutralisation heißt hier nicht unbedingt, dass am Ende pH 7 erreicht wird. Das beobachtete Gas ist CO₂.\n\n**Aufgabe 2**\nn(HCl) = c · V = 0,10 mol/L · 0,0500 L = 0,0050 mol = 5,0 mmol\n\n**Aufgabe 3**\nNaOH + HCl → NaCl + H₂O, also 1 : 1\nn(NaOH) = 0,10 mol/L · 0,0143 L = 0,00143 mol\nn(HCl, Rest) = 1,43 mmol\nn(neutralisiert) = 5,00 mmol − 1,43 mmol = 3,57 mmol\nAnteil: 3,57 / 5,00 = 0,714, also ca. 71 %\n\n**Aufgabe 4**\nA: n(NaHCO₃) = 0,30 g / 84,01 g/mol = 3,57 mmol. Das bindet 3,57 mmol H⁺ (71 % der Säure).\nB: n(CaCO₃) = 0,20 g / 100,09 g/mol = 2,00 mmol. Das bindet 4,00 mmol H⁺ (80 % der Säure).\n\nB bindet trotz kleinerer Masse rund 0,43 mmol mehr Säure. Pro Gramm sind es ca. 20,0 mmol (B) gegenüber 11,9 mmol (A). Der berechnete Wert für A passt zur Titration, A hat also praktisch vollständig reagiert. Bei B sind die 4,00 mmol nur das Maximum, eine Titration dazu gibt es nicht.\n\nGeschwindigkeit: Laut Vorgabe reagiert B langsamer als A, die pH-Änderung hält aber länger an. Die maximale Bindungsmenge sagt nichts über die Geschwindigkeit aus.\n\nGrenzen: Das ist nur ein Modell mit reiner Salzsäure. Im Magen gibt es Nachproduktion von Säure, Entleerung, Nahrung, andere Temperatur und Durchmischung. Nebenwirkungen (CO₂, Na⁺- bzw. Ca²⁺-Aufnahme) und Dosierung werden nicht betrachtet. Deshalb folgt daraus keine Empfehlung für ein Arzneimittel.\n\n**Aufgabe 5**\nSäuren:\n- Salzsäure (Chlorwasserstoff), HCl: HCl + H₂O → H₃O⁺ + Cl⁻\n- Salpetersäure, HNO₃: HNO₃ + H₂O → H₃O⁺ + NO₃⁻\n\nBasen:\n- Natriumhydroxid, NaOH: NaOH → Na⁺ + OH⁻ (in Wasser)\n- Calciumhydroxid, Ca(OH)₂: Ca(OH)₂ → Ca²⁺ + 2 OH⁻ (in Wasser)\n\nNach Arrhenius wirken die Säuren sauer, weil sie in Wasser die H₃O⁺-Konzentration erhöhen. Die Basen wirken basisch, weil sie beim Lösen OH⁻-Ionen freisetzen und so die OH⁻-Konzentration erhöhen.\n\n**Aufgabe 6**\n(1) HCl + H₂O → H₃O⁺ + Cl⁻\nHCl ist Donator, H₂O Akzeptor. Paare: HCl/Cl⁻ und H₃O⁺/H₂O.\n\n(2) NH₃ + H₂O ⇌ NH₄⁺ + OH⁻\nH₂O ist Donator, NH₃ Akzeptor. Paare: NH₄⁺/NH₃ und H₂O/OH⁻.\n\nWasser ist ein Ampholyt: Gegenüber HCl nimmt es ein Proton auf (Base), gegenüber NH₃ gibt es eines ab (Säure).\n\nReagierende Teilchen sind HCl- bzw. NH₃-Moleküle. Salzsäure ist dagegen das Gemisch aus H₂O, H₃O⁺ und Cl⁻. Ammoniaklösung ist das Gemisch aus H₂O, überwiegend NH₃ und wenig NH₄⁺ und OH⁻.\n\n**Aufgabe 7**\n(a) HCO₃⁻ + H₃O⁺ ⇌ H₂CO₃ + H₂O\nHCO₃⁻ ist hier Base (Akzeptor). H₃O⁺ ist stärker sauer als H₂CO₃ und HCO₃⁻ stärker basisch als H₂O. Deshalb liegt die bevorzugte Richtung rechts, bei der schwächeren Säure und Base.\n\n(b) HCO₃⁻ + OH⁻ ⇌ CO₃²⁻ + H₂O\nHCO₃⁻ ist hier Säure (Donator). HCO₃⁻ ist stärker sauer als H₂O, also ist OH⁻ stärker basisch als CO₃²⁻. Deshalb liegt auch hier die bevorzugte Richtung rechts.\n\nHCO₃⁻ ist also ein Ampholyt, seine Rolle hängt vom Partner ab.\n\nGrenzen:\n1. Die Ordnung sagt nichts über die Geschwindigkeit aus.\n2. Sie liefert keine Zahlenwerte, also weder Gleichgewichtslage in Prozent noch den pH.\n\nDie CO₂-Freisetzung ist ein eigener, nachfolgender Schritt ohne Protonenübertragung auf einen Reaktionspartner: H₂CO₃ ⇌ CO₂ + H₂O. Wenn CO₂ entweicht, verschiebt das zusätzlich das Gleichgewicht in (a), das folgt aber nicht aus der Stärkeordnung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 48 von 48 BE, bestanden ✅\n\nDie Prüfung **„Antazida im Magensafttest“** ist bestanden und als gemeistert gespeichert. Eine sehr starke Abgabe!\n\n**Bewertung je Aufgabe**\n\n| Aufgabe | BE | Bewertung |\n|---|---|---|\n| 1 Brønsted-Neutralisation | 7/7 | H₃O⁺ ist als Donator benannt, HCO₃⁻ und CO₃²⁻ als Akzeptoren. Die Gleichungen sind ausgeglichen. Gut: Du trennst den CO₂-Zerfall ab und stellst klar, dass „Neutralisation“ nicht pH 7 bedeutet. |\n| 2 Ausgangsstoffmenge | 6/6 | 5,0 mmol, mit korrekter Umrechnung in Liter. |\n| 3 Restsäure und Anteil | 9/9 | Verhältnis 1:1 ist begründet. 1,43 mmol Rest, 3,57 mmol neutralisiert, ≈ 71 % (Musterlösung: 71,4 %, gleichwertig). |\n| 4 Vergleich A/B | 8/8 | 3,57 mmol (A) und 4,00 mmol (B), den Faktor 2 für Carbonat hast du richtig angewendet. Kapazität und Geschwindigkeit trennst du ausdrücklich. Die Grenzen beim Menschen sind gut begründet. Ein eigener Gedanke: Die Titration bestätigt, dass A vollständig reagiert hat. |\n| 5 Arrhenius | 6/6 | Vier korrekte Name/Formel-Paare. Die H₃O⁺- bzw. OH⁻-Wirkung ist erklärt und mit Gleichungen belegt. |\n| 6 Protolysen und Ampholyt | 6/6 | Beide Gleichungen, alle vier korrespondierenden Paare, Wasser als Ampholyt. Die Zusammensetzung beider Lösungen beschreibst du sehr genau. |\n| 7 HCO₃⁻ partnerabhängig | 6/6 | Beide Richtungen sind über Säure- und Basenstärke begründet, die Rolle von HCO₃⁻ ist benannt. Du nennst zwei Grenzen: keine Geschwindigkeit, keine Zahlenwerte. Auch die Trennung der CO₂-Freisetzung stimmt. |\n\n**Ergänzungen zur Musterlösung**\n- In Aufgabe 7 nennt die Musterlösung als weitere mögliche Grenze, dass **Konzentrationen und Lösungsmittelbedingungen** nicht berücksichtigt sind. Deine zwei Grenzen reichen aber voll aus.\n- In Aufgabe 4 hättest du noch anmerken können: Selbst B bindet höchstens 4,00 von 5,00 mmol. In beiden Modellansätzen bleibt also Säure übrig. Das war nicht verlangt, passt aber gut zu deiner Grenzbetrachtung.\n\n---\n\nAls Nächstes käme das Thema **„Gasverhalten mit dem kinetischen Teilchenmodell deuten“**. Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9746ff9a-c423-5504-9d4d-0fced93fa382",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9746ff9a-c423-5504-9d4d-0fced93fa382",
+      "expectedStateVersion": 39,
+      "earnedPoints": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9746ff9a-c423-5504-9d4d-0fced93fa382",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.6,
+    "learner": 16
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gasverhalten mit dem kinetischen Teilchenmodell deuten\n\nDieses Thema gehört zur Einheit **„Gleiche Volumina, gleiche Teilchenzahl“**. Bevor es um Teilchenzahlen geht, brauchst du ein klares Bild davon, was Gasteilchen eigentlich tun. Daraus ergibt sich, warum sich Druck, Temperatur und Volumen gegenseitig beeinflussen.\n\n**Zum Einstieg ein kleines Rätsel:**\nDu legst einen aufgeblasenen, fest zugeknoteten Luftballon für eine Stunde ins Gefrierfach. Danach ist er kleiner und schlaff. In der warmen Küche wird er wieder prall. Entwichen ist nichts, denn der Knoten war zu.\n\n👉 **Was ist deiner Meinung nach im Ballon passiert, auf der Ebene der Teilchen?** Stell dir die Gasteilchen vor und denk daran, was sie mit der Ballonhaut machen.\n\nSchreib einfach deine erste Idee, sie muss nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Dann erkläre ich dir das Teilchenmodell direkt an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, die Gasteilchen bewegen sich in der Kälte langsamer und stoßen deshalb seltener und weniger heftig gegen die Ballonhaut, also sinkt der Druck innen und der Ballon wird kleiner. In der warmen Küche werden sie wieder schneller und drücken die Haut nach außen; die Anzahl der Teilchen bleibt dabei gleich.",
+   "coach": [
+    "Sehr gut, das ist der Kern! Langsamere Teilchen stoßen seltener und schwächer gegen die Haut. Und die Teilchenzahl bleibt gleich, das ist ein wichtiger Punkt.\n\n**Eine Sache fehlt noch:** Warum wird der Ballon kleiner und bleibt dann bei einer bestimmten Größe stehen?\n\n- Von **außen** drückt die Luft genauso stark wie vorher. Wenn innen weniger Stöße ankommen, schiebt die Außenluft die Haut nach innen.\n- Im kleineren Ballon sind die Wege kürzer. Die Teilchen treffen die Haut wieder **häufiger**.\n- Bei einem bestimmten Volumen gleichen sich die Stöße innen und außen wieder aus. Der Druck im Ballon ist dann etwa so groß wie vorher.\n- Kleiner geworden ist nur der **leere Raum** zwischen den Teilchen. Zahl und Größe der Teilchen bleiben gleich.\n\n**Ein Trick für alle Gasaufgaben:** Frag dich zuerst, was festgehalten wird.\n- Beim Ballon ist es ungefähr der **Druck**.\n- Bei einer zugehaltenen Spritze ist es die **Temperatur**.\n- Bei einem Autoreifen ist es fast das **Volumen**.\n\n---\n\n**Übung: Die eingedellte Flasche**\n\nAuf einem hohen Berg trinkst du eine Plastikflasche leer und schraubst sie fest zu. Unten im Tal ist sie eingedellt, obwohl die Temperatur dieselbe ist.\n\n1. Erkläre das mit Teilchen und Stößen.\n2. Zu Hause legst du die geschlossene Flasche in warmes Wasser. Was erwartest du und warum?\n   *(Du kannst das nachstellen: Spül eine weiche, leere Plastikflasche mit warmem Leitungswasser aus, schraub sie sofort fest zu und leg sie eine halbe Stunde in den Kühlschrank. Danach ist sie eingedellt und kommt in warmes Wasser. Nimm kein kochendes Wasser.)*\n3. Eine Freundin meint: „In der Kälte schrumpfen die Teilchen, deshalb wird die Flasche kleiner.“ Was sagt das Teilchenmodell dazu?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Eingedellte Flasche**\nFestgehalten sind hier die Temperatur und die Teilchenzahl in der Flasche, weil sie zugeschraubt ist.\n\nAuf dem Berg ist der Luftdruck niedriger, also sind in der Flasche weniger Teilchen pro Volumen eingeschlossen als in der Talluft. Unten stoßen außen pro Zeit mehr Teilchen gegen die Wand als innen, deshalb wird die Wand nach innen gedrückt. Im kleineren Volumen treffen die inneren Teilchen die Wand häufiger. Das geht so lange, bis der Druck innen etwa so groß ist wie außen (bzw. etwas kleiner, weil die steife Flaschenwand auch mithält). Schneller oder langsamer werden die Teilchen dabei nicht, weil die Temperatur gleich ist.\n\n**2. Warmes Wasser**\nIch erwarte, dass die Delle kleiner wird oder ganz herausploppt. Die Teilchen werden schneller und stoßen häufiger und heftiger gegen die Wand, der Innendruck steigt und das Volumen wird größer.\n\nKurz geschätzt: Von 20 °C auf 45 °C sind das 293 K auf 318 K, also 318/293 ≈ 1,09. Bei gleichem Druck wächst das Gasvolumen nur um etwa 9 %. Eine starke Delle geht also vielleicht nicht ganz weg.\n\n**3. „Die Teilchen schrumpfen“**\nDas stimmt nicht. Die Teilchen bleiben gleich groß und gleich viele. In der Kälte bewegen sie sich nur langsamer, stoßen schwächer und seltener, und der Außendruck schiebt die Wand nach innen. Kleiner werden nur die Abstände zwischen den Teilchen. Beim Berg-Tal-Beispiel ist es übrigens gar nicht kälter, dort liegt es nur am höheren Außendruck.",
+   "coach": [
+    "Sehr stark gelöst! Für **diese Aufgabe** hast du alles gezeigt:\n\n- **Teil 1:** Du nennst zuerst, was festgehalten wird. Dann erklärst du das Eindellen sauber: Außen ist die Luft dichter, also gibt es mehr Stöße. Innen stoßen die Teilchen im kleineren Volumen wieder häufiger, bis sich ein Gleichgewicht einstellt. Auch die Rolle der steifen Flaschenwand hast du bedacht.\n- **Teil 2:** Schnellere Teilchen stoßen häufiger und kräftiger. Deine Abschätzung mit Kelvin (≈ 9 %) geht sogar über das Verlangte hinaus und ist eine sinnvolle Einschätzung.\n- **Teil 3:** Die Fehlvorstellung hast du klar berichtigt: Teilchengröße und Abstände sind zwei verschiedene Dinge. Gut aufgepasst auch, dass es beim Berg-Tal-Beispiel gar nicht kälter ist.\n\nFür das ganze Lernziel fehlen noch zwei Aspekte: der Fall mit **festem Volumen** und die **Grenze des Modells**. Dazu eine letzte Aufgabe:\n\n---\n\n**Aufgabe: Gasflasche im Sommer und im Winter**\n\nEine Stahlflasche mit Propangas zum Grillen steht im Sommer in der prallen Sonne. Auf dem Etikett steht die Warnung: „Vor Erwärmung über 50 °C schützen“.\n\na) Was wird hier festgehalten? Erkläre mit dem Teilchenmodell, warum die Erwärmung gefährlich werden kann.\n\nb) In der Flasche ist das Propan unter Druck zum größten Teil **flüssig**. Nur darüber befindet sich Gas. Welche Annahme des einfachen kinetischen Teilchenmodells passt für die Flüssigkeit nicht mehr? Erkläre, warum das Modell den flüssigen Zustand nicht beschreiben kann."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Was wird festgehalten?**\nDas **Volumen** ist fest, weil die Stahlflasche praktisch nicht nachgibt. Insgesamt bleibt auch die Zahl der Propanteilchen gleich, weil die Flasche zu ist.\n\nIn der Sonne werden die Gasteilchen schneller. Sie stoßen häufiger und heftiger gegen die Wand, und weil sich das Volumen nicht vergrößern kann, steigt der Druck.\n\nKurz abgeschätzt für reines Gas, von 20 °C auf 50 °C: 323 K / 293 K ≈ 1,10, also etwa 10 % mehr Druck.\n\nBei der Propanflasche steigt der Druck aber vermutlich stärker, weil beim Erwärmen zusätzlich Flüssigkeit verdampft. Dann sind **mehr** Teilchen im Gasraum, die gegen die Wand stoßen. Außerdem dehnt sich die Flüssigkeit aus, und der Gasraum wird kleiner. Wird der Druck zu groß, kann das Sicherheitsventil Gas abblasen oder die Flasche im schlimmsten Fall bersten. Das austretende Propan ist brennbar.\n\n**b) Was passt für die Flüssigkeit nicht mehr?**\nDas einfache Modell nimmt an, dass die Teilchen weit voneinander entfernt sind und sich **nicht anziehen**, außer beim Zusammenstoß also unabhängig voneinander fliegen. Auch ihr Eigenvolumen wird vernachlässigt.\n\nIn der Flüssigkeit liegen die Teilchen dicht beieinander, und die Anziehungskräfte zwischen ihnen halten sie zusammen. Ohne Anziehung würden sich die Teilchen im ganzen Raum verteilen. Das Modell könnte also nicht erklären, warum es überhaupt eine Flüssigkeit mit einer Oberfläche gibt. Weil die Teilchen sich fast berühren, ist auch ihr Eigenvolumen nicht mehr vernachlässigbar, und deshalb lässt sich eine Flüssigkeit kaum zusammendrücken.",
+   "coach": [
+    "Ausgezeichnet! Damit ist **dieses Lernziel**, „Gasverhalten mit dem kinetischen Teilchenmodell deuten“, aus meiner Sicht gemeistert und gespeichert. 🎉\n\n**Was du gezeigt hast:**\n- **a) Festes Volumen:** Du erkennst, dass die Stahlflasche nicht nachgibt. Schnellere Teilchen stoßen häufiger und heftiger gegen die Wand, also steigt der Druck. Die Abschätzung von ≈ 10 % stimmt. Sehr stark ist, dass du darüber hinausdenkst: Bei der Propanflasche verdampft zusätzlich Flüssigkeit, dadurch kommen mehr Teilchen in den Gasraum. Genau deshalb steigt der Druck dort viel stärker, als die 10 % vermuten lassen.\n- **b) Grenze des Modells:** Du nennst die richtige Annahme, nämlich dass sich die Teilchen nicht anziehen. Ohne Anziehung gäbe es keine Flüssigkeit mit einer Oberfläche. Auch das Eigenvolumen der Teilchen als zweite vernachlässigte Größe hast du richtig erkannt.\n\nÜber das ganze Lernziel hinweg hast du alle drei Fälle sicher gedeutet, also festen Druck, feste Temperatur und festes Volumen. Außerdem hast du eine Fehlvorstellung berichtigt und die Grenzen des Modells benannt.\n\n---\n\nAls Nächstes käme das Thema **„Avogadro-These für Gasvolumina erläutern“**. Es passt direkt zu dem, was du gerade gelernt hast. Möchtest du weitermachen, oder hast du noch Fragen zum Gasverhalten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5c4788a7-6760-53dc-894e-e04bca6f8cd9",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Avogadro-These für Gasvolumina erläutern\n\nDas ist das Kernthema der Einheit **„Gleiche Volumina, gleiche Teilchenzahl“**. Mit deinem Teilchenmodell aus dem letzten Thema bist du bestens vorbereitet.\n\n**Zum Einstieg:**\nZwei gleich große Ballons hängen nebeneinander, bei gleichem Druck und gleicher Temperatur. Der eine steigt nach oben, der andere sinkt zu Boden. Im ersten ist **Helium (He)**, im zweiten **Kohlenstoffdioxid (CO₂)**.\n\n👉 **In welchem Ballon sind mehr Teilchen, und warum?**\n\nViele haben dabei ein Bauchgefühl, das sie in die Irre führt. Überleg, was du über Gase, leeren Raum und Stöße gegen die Wand weißt. Schreib deine Idee mit Begründung. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, in beiden Ballons sind gleich viele Teilchen, weil bei gleichem Druck, gleicher Temperatur und gleichem Volumen die Stöße auf die Haut insgesamt gleich stark sein müssen, egal ob He oder CO₂. Der CO₂-Ballon sinkt nur, weil jedes CO₂-Teilchen viel schwerer ist als ein He-Atom, die schwereren Teilchen fliegen dafür bei gleicher Temperatur langsamer.",
+   "coach": [
+    "Genau richtig, und gut begründet! Du hast den entscheidenden Gedanken selbst gefunden: Schwere Teilchen sind langsam, leichte sind schnell. Im Mittel wirken beide gleich stark auf die Wand. Gleicher Druck im gleichen Volumen braucht deshalb gleich viele Teilchen. Das ist die **Avogadro-These** (1811): *Gleiche Volumina verschiedener Gase enthalten bei gleichem Druck und gleicher Temperatur gleich viele Teilchen.*\n\n**Noch eine Ergänzung, warum die Größe keine Rolle spielt:**\nViele denken, die winzigen Helium-Atome bräuchten weniger Platz, also müssten mehr hineinpassen. Aber ein Gas ist fast nur leerer Raum. 18 g Wasser füllen flüssig etwa ein Schnapsglas, als Dampf brauchen sie über tausendmal so viel Platz. Das Eigenvolumen der Teilchen fällt also kaum ins Gewicht. Das passt zu dem, was du vorhin über die Grenzen des Modells gesagt hast.\n\n**Und die Masse?** Gleich viele Teilchen heißt nicht gleiche Masse. Ein CO₂-Molekül wiegt 44 u, ein He-Atom 4 u. Der CO₂-Ballon enthält also elfmal so viel Masse. Deshalb sinkt er.\n\n---\n\n**Übung: Zwei Stahlflaschen**\n\nZwei starre Flaschen haben das gleiche Volumen, den gleichen Druck und die gleiche Temperatur. In der einen ist Wasserstoff H₂, in der anderen Kohlenstoffdioxid CO₂.\n\n1. Vergleiche die Zahl der **Moleküle**, die Zahl der **Atome** und die **Masse** der beiden Gase. Begründe jeweils. Ein H-Atom wiegt 1 u, ein C-Atom 12 u und ein O-Atom 16 u.\n2. Nun wird die Wasserstoff-Flasche erwärmt. Was ändert sich in ihr und was nicht?\n3. Danach öffnet man sie kurz, bis der Druck wieder so groß ist wie vorher. Welche der beiden Flaschen enthält jetzt mehr Moleküle?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vergleich der beiden Flaschen**\n\n- **Moleküle:** Es sind gleich viele, weil Volumen, Druck und Temperatur gleich sind (Avogadro). Ich nenne die Zahl N.\n- **Atome:** H₂ hat 2 Atome pro Molekül, also 2N. CO₂ hat 3, also 3N. Das Verhältnis H₂ : CO₂ ist 2 : 3, in der CO₂-Flasche sind 1,5-mal so viele Atome.\n- **Masse:** H₂ wiegt 2 · 1 u = 2 u pro Molekül, CO₂ wiegt 12 u + 2 · 16 u = 44 u. Bei gleich vielen Molekülen ist das Verhältnis 2 : 44 = 1 : 22. Das CO₂ ist also 22-mal so schwer (nur das Gas, ohne die Stahlflasche).\n\n**2. Erwärmen der H₂-Flasche**\n\n- **Es ändert sich:** Die Temperatur steigt, die Moleküle werden im Mittel schneller, stoßen häufiger und heftiger gegen die Wand, und der Druck steigt.\n- **Es bleibt gleich:** die Zahl der Moleküle und Atome, die Masse, das Volumen (starre Flasche) und die Größe der Moleküle. Auch der mittlere Abstand bleibt gleich, weil gleich viele Teilchen im gleichen Raum sind.\n\n**3. Nach dem Öffnen**\n\nDie **CO₂-Flasche** enthält jetzt mehr Moleküle. Ich nehme an, dass die H₂-Flasche noch warm ist, wenn man sie wieder schließt. Dann haben beide gleiches Volumen und gleichen Druck, aber H₂ hat die höhere Temperatur. Die schnelleren Moleküle stoßen stärker, also braucht es weniger davon für denselben Druck. Der Rest ist beim Öffnen entwichen.\n\nAls Beispiel: Bei 50 °C statt 20 °C bleiben 293 K / 323 K ≈ 0,91, also etwa 91 % der H₂-Moleküle.\n\nProbe: Kühlt die H₂-Flasche wieder ab, sinkt ihr Druck unter den der CO₂-Flasche. Das passt dazu, dass jetzt weniger Moleküle drin sind. Die Avogadro-These darf man nach dem Öffnen nicht mehr einfach anwenden, weil die Temperaturen verschieden sind.",
+   "coach": [
+    "Hervorragend, **diese Aufgabe** ist vollständig und fehlerfrei gelöst:\n\n- **Teil 1:** Gleiche Molekülzahl nach Avogadro, und trotzdem 2N gegen 3N Atome und eine 22-mal so große Masse. Alle Rechnungen stimmen, und die Begründungen sind sauber getrennt.\n- **Teil 2:** Was sich ändert und was gleich bleibt, ist vollständig und klar unterschieden.\n- **Teil 3:** Richtige Antwort mit der entscheidenden Bedingung: Nach dem Öffnen sind die **Temperaturen verschieden**, die Avogadro-These gilt dann nicht mehr. Die 91-%-Abschätzung und deine Probe beim Abkühlen sind ein starkes Extra.\n\nFür das ganze Lernziel fehlen noch zwei Dinge: eine **eigene** Begründung, warum die Teilchengröße keine Rolle spielt, und die Anwendung der These auf **Gasreaktionen**. Dazu eine letzte Aufgabe:\n\n---\n\n**Aufgabe: Knallgas im Messzylinder**\n\nMan lässt 20 mL Wasserstoff mit 10 mL Sauerstoff vollständig reagieren. Danach wird alles wieder auf die Ausgangstemperatur gebracht, und zwar so heiß, dass das Wasser **gasförmig** bleibt. Auch der Druck ist wieder der gleiche wie vorher. Man misst 20 mL Wasserdampf.\n\na) Lies aus den Volumina das Verhältnis der Teilchenzahlen ab. Erkläre, warum du das darfst, und prüfe, ob es zur Reaktionsgleichung 2 H₂ + O₂ → 2 H₂O passt.\n\nb) Ein Mitschüler wendet ein: „Ein H₂O-Molekül ist doch viel größer als ein H₂-Molekül. 20 mL Wasserdampf können also unmöglich genauso viele Moleküle enthalten wie 20 mL Wasserstoff.“ Widerlege diesen Einwand mit dem Teilchenmodell."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Verhältnis der Teilchenzahlen**\n\nV(H₂) : V(O₂) : V(H₂O) = 20 mL : 10 mL : 20 mL = 2 : 1 : 2\n\nDas darf ich so ablesen, weil alle Volumina bei gleichem Druck und gleicher Temperatur gemessen wurden. Nach Avogadro enthalten dann gleiche Volumina gleich viele Teilchen, das Volumen ist also proportional zur Teilchenzahl. Also reagieren N(H₂) : N(O₂) = 2 : 1, und es entstehen N(H₂O) = 2 Anteile.\n\nDas passt zu 2 H₂ + O₂ → 2 H₂O.\nAtomprobe: links 4 H und 2 O, rechts 4 H und 2 O.\n\nAus 30 mL Gas werden 20 mL, weil aus 3 Molekülen 2 werden. Die Atome und die Masse bleiben erhalten, die Zahl der Moleküle aber nicht. Wäre das Wasser flüssig, dürfte man das Volumen 20 mL nicht so auswerten, weil Avogadro nur für Gase gilt.\n\n**b) Widerlegung des Einwands**\n\nDas Gasvolumen ist nicht die Summe der Volumina der Moleküle. Die Moleküle sind winzig im Vergleich zu den Abständen dazwischen, das Gas ist fast nur leerer Raum. Wie viel Platz es braucht, hängt davon ab, wie viele Teilchen bei welcher Temperatur gegen die Wand stoßen müssen, damit ein bestimmter Druck entsteht. Bei gleicher Temperatur haben die Teilchen im Mittel die gleiche Bewegungsenergie: H₂O ist schwerer als H₂ und deshalb langsamer, trägt aber im Mittel genauso viel zum Druck bei. Ein etwas größeres Molekül ändert daran praktisch nichts.\n\nKurz geprüft: 1 mol flüssiges Wasser hat etwa 18 mL, als Dampf bei 100 °C und normalem Druck etwa 30 000 mL. Selbst dicht gepackt füllen die Moleküle also nur ungefähr 18 / 30 000 = 0,06 % des Dampfvolumens. Ob ein Molekül etwas größer ist, fällt da kaum ins Gewicht.\n\nDie Einschränkung ist, dass das nur gut gilt, solange die Teilchen weit auseinander sind. Bei sehr hohem Druck oder nahe am Kondensieren spielen Eigenvolumen und Anziehung eine Rolle, dann gibt es Abweichungen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark! Damit ist **dieses Lernziel**, „Avogadro-These für Gasvolumina erläutern“, aus meiner Sicht gemeistert und gespeichert. 🎉\n\n**Was du in der letzten Aufgabe gezeigt hast:**\n- **a)** Du liest das Verhältnis 2 : 1 : 2 ab und begründest, warum das erlaubt ist: gleicher Druck, gleiche Temperatur, also Volumen proportional zur Teilchenzahl. Die Atomprobe stimmt. Gut ist auch die Unterscheidung: Atome und Masse bleiben erhalten, die Zahl der Moleküle nicht. Wichtig war außerdem dein Hinweis, dass man mit flüssigem Wasser so nicht rechnen dürfte.\n- **b)** Den Einwand widerlegst du mit leerem Raum und gleicher mittlerer Bewegungsenergie. Mit 18 mL gegen 30 000 mL rechnest du das sogar nach, und du nennst die Grenze des Modells nahe am Kondensieren.\n\nInsgesamt hast du alles gezeigt: gleiche Teilchenzahl trotz unterschiedlicher Masse und Größe, die Rolle der Bedingungen und die Anwendung auf Gasreaktionen.\n\n---\n\nAls Nächstes käme das Thema **„Zweiatomigkeit gasförmiger Elementmoleküle begründen“**. Es knüpft direkt an deine Knallgas-Rechnung an: Warum schreibt man eigentlich H₂ und O₂? Möchtest du weitermachen, oder hast du noch Fragen zur Avogadro-These?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e5a4b89-69f1-5379-811e-c8ec76faad2a",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! 😊 Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte einfach auf skillpilot.com wieder über „Lernen starten“.\n\nSchöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zweiatomigkeit gasförmiger Elementmoleküle begründen\n\nSchön, dass du weitermachst! Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Dann knüpfen wir dort an, statt etwas zu wiederholen.\n\nDie Leitfrage ist: **Warum schreibt man Sauerstoff in Reaktionsgleichungen als O₂ und nicht als O?** Die Moleküle selbst hat dafür niemand gesehen. Gemessen hat man Gasvolumina.\n\nDie Avogadro-These kennst du schon: Gleiche Volumina von Gasen enthalten bei gleichen Bedingungen gleich viele Teilchen. Hier ein Messergebnis:\n\n> 1 L Wasserstoff + 1 L Chlor → 2 L Chlorwasserstoff (gleiche Bedingungen)\n\n**Was meinst du:** Was folgt aus diesen Volumina für den Aufbau eines Wasserstoff-Teilchens? Könnte es aus einem einzelnen H-Atom bestehen?\n\nSchreib einfach deine erste Idee, auch wenn du unsicher bist. Oder sag Bescheid, dann erkläre ich dir den Gedankengang zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2924f784-5261-54e8-93ee-49ac3b3cd300"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Aus 1 Volumen Wasserstoff entstehen 2 Volumen Chlorwasserstoff, also nach Avogadro aus einem Wasserstoff-Teilchen zwei HCl-Teilchen. Jedes HCl braucht mindestens ein H-Atom, deshalb kann das Wasserstoff-Teilchen kein einzelnes Atom sein, sondern muss sich teilen lassen und aus (mindestens) zwei H-Atomen bestehen, also H₂.",
+   "coach": [
+    "Genau richtig! Dein Gedankengang stimmt:\n\n- Gleiche Volumina bedeuten gleich viele Teilchen. Aus **1** Wasserstoff-Teilchen werden also **2** HCl-Teilchen.\n- Jedes HCl-Teilchen braucht mindestens ein H-Atom, und ein Atom teilt sich bei einer Reaktion nicht.\n- Also muss das Wasserstoff-Teilchen **mindestens zwei** H-Atome enthalten. Das Molekül spaltet sich, die Atome bleiben ganz.\n\nEin kleiner Zusatz: Streng genommen folgt aus den Volumina nur „mindestens zwei“. H₂ ist die **einfachste** Annahme, die passt, und weitere Messungen bestätigen sie. Für Chlor gilt dasselbe, deshalb heißt die Gleichung H₂ + Cl₂ → 2 HCl.\n\nJetzt wendest du das selbst an. Hier ist die Übung **„Aus drei Litern werden zwei“**:\n\n**1. Ozon**\nLeitet man elektrische Funken durch Sauerstoff, entsteht ein stechend riechendes Gas, das Ozon. Es besteht nur aus Sauerstoff-Atomen. Bei gleichem Druck und gleicher Temperatur werden aus 3 L Sauerstoff 2 L Ozon. Welche Formel hat Ozon? Stell die Reaktionsgleichung auf.\n\n**2. Stickstoff**\n1 L Stickstoff und 1 L Sauerstoff ergeben 2 L Stickstoffmonooxid NO. Zeige damit, dass Stickstoff nicht aus einzelnen Atomen bestehen kann.\n\n**3. Fluor und Neon**\nFluor wiegt 1,9-mal so viel wie das gleiche Volumen Neon. Ein F-Atom hat 19 u, ein Ne-Atom 20 u. Eines der beiden Gase besteht aus einzelnen Atomen, das andere aus Paaren. Welches ist welches?\n\nBegründe jeweils kurz. Du kannst alles auf einmal schicken oder Teil für Teil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ozon**\n3 L Sauerstoff → 2 L Ozon, also werden aus 3 O₂-Teilchen 2 Ozon-Teilchen (Avogadro). 3 O₂ sind 6 O-Atome, verteilt auf 2 Teilchen macht das 3 pro Teilchen. Ozon ist also **O₃**.\n**3 O₂ → 2 O₃** (Probe: links 6 O, rechts 6 O)\n\n**2. Stickstoff**\n1 L N + 1 L O → 2 L NO, also entstehen aus n Stickstoff-Teilchen 2n NO-Teilchen. Jedes NO braucht ein N-Atom, ich brauche also 2n N-Atome aus n Teilchen. Wären das einzelne Atome, könnten höchstens n NO entstehen. Also hat jedes Stickstoff-Teilchen mindestens 2 Atome, am einfachsten N₂: **N₂ + O₂ → 2 NO**\n\n**3. Fluor und Neon**\nGleiche Volumina enthalten gleich viele Teilchen, deshalb ist das Massenverhältnis der Volumina auch das Massenverhältnis der einzelnen Teilchen.\nFall F₂ und Ne: 38 u / 20 u = 1,9. Das passt.\nGegenprobe F und Ne₂: 19 u / 40 u ≈ 0,48. Das passt nicht.\nAlso besteht **Fluor aus Paaren (F₂)** und **Neon aus einzelnen Atomen (Ne)**.",
+   "coach": [
+    "Klasse, alle drei Teile sind sauber gelöst und begründet:\n\n- **Ozon:** Mit Avogadro hast du aus den Volumina auf die Teilchenzahlen geschlossen, die O-Atome gezählt und O₃ hergeleitet. Die ausgeglichene Gleichung 3 O₂ → 2 O₃ hast du sogar mit einer Atomprobe kontrolliert.\n- **Stickstoff:** Dein Argument ist allgemein mit n Teilchen formuliert und genau richtig: Einzelne Atome würden höchstens n NO liefern, gebraucht werden aber 2n. Also gilt „mindestens zwei Atome“ und als einfachste Annahme N₂.\n- **Fluor und Neon:** Du hast beide Fälle durchgerechnet und den falschen mit einer Gegenprobe ausgeschlossen. Das ist sehr überzeugend.\n\nDamit hast du das Lernziel **„Zweiatomigkeit gasförmiger Elementmoleküle begründen“** gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes steht **„Molares Volumen von Gasen nutzen“** an. Darin geht es um die Frage, wie viel Raum ein Mol eines Gases einnimmt. Möchtest du gleich weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d629220a-8c1e-58ee-a6e1-b5f4f10e2e7a",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Molares Volumen von Gasen nutzen\n\nZum Einstieg ein Vergleich: Ein Mol Eisen passt in einen Esslöffel, ein Mol Wasser füllt ein Schnapsglas. Ein Mol Sauerstoff braucht bei Zimmertemperatur dagegen rund **24 Liter**, etwa so viel wie zwei große Eimer.\n\nDazu zwei Fragen an dich, die direkt an die Avogadro-These anknüpfen:\n\n1. Wie viel Raum nimmt ein Mol **Helium** unter denselben Bedingungen (20 °C, normaler Luftdruck) ein, verglichen mit einem Mol Sauerstoff? Warum?\n2. Warum klappt dieser Trick bei Gasen, aber nicht bei Eisen oder Wasser, die ja ganz unterschiedlich viel Platz pro Mol brauchen?\n\nSchreib deine Vermutung. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich vermute, ein Mol Helium braucht genauso viel Platz, also auch rund 24 L, denn ein Mol sind immer gleich viele Teilchen, und nach Avogadro nehmen gleich viele Gasteilchen bei gleichen Bedingungen das gleiche Volumen ein.\n2. Bei Gasen sind die Abstände zwischen den Teilchen viel größer als die Teilchen selbst, deshalb spielt deren Größe kaum eine Rolle. Bei Eisen und Wasser liegen die Teilchen dicht aneinander, da bestimmt ihre Größe (und wie sie gepackt sind) das Volumen.",
+   "coach": [
+    "Beide Antworten stimmen, und deine Begründungen treffen den Kern:\n\n1. Ein Mol Helium nimmt ebenfalls **rund 24 L** ein. Gleich viele Teilchen bedeuten bei gleichen Bedingungen gleiches Volumen, egal um welches Gas es geht.\n2. Bei Gasen ist fast der ganze Raum **leer zwischen den Teilchen**, deshalb ist ihre Größe egal. In Feststoffen und Flüssigkeiten liegen die Teilchen dicht an dicht, und dann bestimmen Größe und Packung das Volumen. Die 24 L/mol darfst du also nur für Gase verwenden.\n\n**Zwei Ergänzungen, die du gleich brauchst:**\n\n- Diese Größe heißt **molares Volumen**: V_m = V / n. Daraus folgen n = V / V_m und V = n · V_m.\n- V_m hängt von den **Bedingungen** ab: Bei 20 °C und normalem Luftdruck sind es 24 L/mol, bei 0 °C nur 22,4 L/mol. Kälteres Gas braucht weniger Platz. Eine Zahl für V_m ergibt deshalb nur zusammen mit Temperatur und Druck einen Sinn.\n\nJetzt rechnest du selbst. Hier ist die Übung **„Ein Ballon voll Helium“**:\n\nEin Ballon enthält 6,0 L Helium bei 20 °C und normalem Luftdruck.\n- Welche Stoffmenge und welche Masse hat das Helium?\n- Welche Masse hätten 6,0 L Luft, wenn ein Mol Luft im Mittel 29 g wiegt?\n- Um wie viel Gramm ist das Helium leichter?\n\nDer Ballon wird in einen Raum mit 0 °C gebracht.\n- Welches Volumen erwartest du jetzt?\n- Welche Größen haben sich nicht geändert?\n\nRechne mit 24 L/mol bei 20 °C und 22,4 L/mol bei 0 °C. Ein Mol Helium wiegt 4 g.\n\nSchreib deine Rechenwege mit dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Bei 20 °C**\n\n- Stoffmenge: n = V / V_m = 6,0 L / 24 L/mol = **0,25 mol**\n- Masse Helium: m = n · M = 0,25 mol · 4 g/mol = **1,0 g**\n- 6,0 L Luft sind nach Avogadro auch 0,25 mol: m = 0,25 mol · 29 g/mol = 7,25 g ≈ **7,3 g**\n- Unterschied: 7,25 g − 1,0 g = 6,25 g, also ist das Helium rund **6,3 g** leichter.\n\n**Bei 0 °C**\n\n- Volumen: V = n · V_m = 0,25 mol · 22,4 L/mol = **5,6 L**. Der Ballon schrumpft um 0,4 L.\n- Unverändert bleiben **Stoffmenge, Teilchenzahl und Masse** des Heliums, weil nichts entweicht (vorausgesetzt, der Ballon ist dicht). Auch die molare Masse bleibt gleich. Geändert haben sich V_m, das Volumen und damit auch die Dichte.\n\nKurze Probe: 5,6 / 6,0 ≈ 0,93 und 273 K / 293 K ≈ 0,93, das passt. Dabei nehme ich an, dass der Druck im Ballon gleich dem normalen Luftdruck bleibt.",
+   "coach": [
+    "Alles richtig, und dein Rechenweg ist schön sauber:\n\n- Du hast **n = V / V_m** genutzt und 0,25 mol erhalten. Daraus hast du die Massen für Helium (1,0 g) und für Luft (≈ 7,3 g) über die molare Masse richtig bestimmt.\n- Für 0 °C hast du das **passende molare Volumen** gewählt und mit V = n · V_m auf 5,6 L gerechnet.\n- Du hast klar begründet, dass **Stoffmenge, Teilchenzahl und Masse** gleich bleiben und sich nur Volumen und Dichte ändern. Die Probe mit dem Temperaturverhältnis 273 K / 293 K ist ein starker Bonus, ebenso dein Hinweis auf die Annahme, dass der Druck gleich bleibt.\n\nDamit hast du das Lernziel **„Molares Volumen von Gasen nutzen“** gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Die würden wir zuerst kurz wiederholen. Danach kannst du dir das nächste Thema aussuchen, zum Beispiel die Prüfung **„Wasserstoff aus Ammoniak“** oder **„Stoffumsätze einfacher Molekülreaktionen berechnen“**.\n\nWollen wir weitermachen, oder hast du noch Fragen zum molaren Volumen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2924f784-5261-54e8-93ee-49ac3b3cd300",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2ff314ae-ce07-5910-a231-b8c3c341490c"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit ist **1 Lernkarte** fällig. Du kannst sie jetzt im Kartenfenster üben.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann suchst du dir das nächste Thema aus."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-e1",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 44,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wasserstoff aus Ammoniak\n\nJetzt folgt eine **Prüfung**. Sie funktioniert wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst dann einmal alles zusammen ab. Vorher gebe ich keine Hinweise und prüfe auch keine einzelnen Teile. Du kannst insgesamt **12 Punkte** erreichen.\n\n---\n\n**A · Vom Ammoniak zum Wetterballon.** Wasserstoff lässt sich schlecht verschiffen. Eine Lösung heißt Ammoniak NH₃. Man bringt es über das Meer und zerlegt es am Ziel vollständig in Stickstoff und Wasserstoff. Ein Labor macht das im Kleinen. Aus 48 mL Ammoniak werden 24 mL Stickstoff und 72 mL Wasserstoff, alles bei 20 °C und normalem Luftdruck gemessen. Bestimme die drei Stoffmengen mit V_m = 24 L/mol und stell die Reaktionsgleichung auf. Leite nur aus den Volumina und der Formel NH₃ her, wie viele Atome in einem Teilchen Stickstoff und in einem Teilchen Wasserstoff stecken.\n\nMit Wasserstoff füllt man auch Wetterballons. Ein solcher Ballon ist fest verschlossen und steigt auf 10 km Höhe. Dort ist die Luft viel dünner als am Boden, und es ist −50 °C kalt. Oben hat der Ballon rund das dreifache Volumen. Was bewirkt die dünne Luft, was bewirkt die Kälte? Erkläre beides mit Teilchen und Stößen und sag, welche Wirkung stärker ist. Was hat sich an den Teilchen im Ballon geändert und was nicht?\n\nEin Gas aus Stickstoff und Sauerstoff zerfällt beim Erhitzen vollständig in die Elemente. Nach dem Abkühlen auf die Ausgangstemperatur sind aus 2 L des Gases 2 L Stickstoff und 1 L Sauerstoff geworden. Welche Formel hat das Gas? Prüfe sie mit einer Reaktionsgleichung.\n\n**B · Viele Atome, großer Ballon?** Ein Ballon enthält 4,0 g Methan CH₄, ein zweiter 4,0 g Sauerstoff O₂. Ein CH₄-Molekül wiegt 16 u, ein O₂-Molekül 32 u. Mara rechnet 5 : 2 = 2,5 und sagt: „Der Methan-Ballon ist 2,5-mal so groß, denn seine Moleküle haben mehr Atome und brauchen mehr Platz.“ Was gibt die Zahl 2,5 wirklich an? Welcher Ballon ist größer, und wievielmal so groß ist er? Warum kommt es auf die Größe der Moleküle nicht an? Nenne die Bedingungen, unter denen dein Vergleich gilt.\n\n---\n\nLass dir Zeit und schick mir deine vollständige Lösung, wenn du fertig bist. Viel Erfolg! 🍀"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ff314ae-ce07-5910-a231-b8c3c341490c"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ff314ae-ce07-5910-a231-b8c3c341490c"
+       ],
+       "offered": 15
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f355f63-4fb7-5638-9538-6e8a246ec4b2"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 34.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Ammoniak**\n\n*Stoffmengen* (n = V / V_m, V_m = 24 L/mol):\n- n(NH₃) = 0,048 L / 24 L/mol = 0,002 mol\n- n(Stickstoff) = 0,024 L / 24 L/mol = 0,001 mol\n- n(Wasserstoff) = 0,072 L / 24 L/mol = 0,003 mol\n\nDas Verhältnis ist 2 : 1 : 3.\n\n*Atome pro Teilchen:* Aus 2 NH₃-Teilchen entstehen also 1 Stickstoff-Teilchen und 3 Wasserstoff-Teilchen. 2 NH₃ enthalten 2 N-Atome und 6 H-Atome, und Atome gehen nicht verloren.\n- Stickstoff: 2 N / 1 Teilchen = 2, also N₂\n- Wasserstoff: 6 H / 3 Teilchen = 2, also H₂\n\n**2 NH₃ → N₂ + 3 H₂** (Probe: links und rechts 2 N und 6 H)\n\n*Wetterballon:*\n- **Dünne Luft:** Außen stoßen pro Sekunde viel weniger Luftteilchen auf die Hülle, der Außendruck ist also kleiner. Die Stöße von innen überwiegen, und der Ballon dehnt sich aus. Dabei werden die Stöße innen seltener, bis innen und außen wieder etwa im Gleichgewicht sind.\n- **Kälte:** Die Teilchen im Ballon werden langsamer. Sie stoßen seltener und schwächer gegen die Hülle. Für sich allein würde das den Ballon schrumpfen lassen.\n- **Stärker ist die dünne Luft**, denn insgesamt wird der Ballon rund dreimal so groß. Wenn am Boden etwa 20 °C waren (meine Annahme), bringt die Kälte nur den Faktor 223 K / 293 K ≈ 0,76. Die dünne Luft allein müsste dann etwa den Faktor 3 / 0,76 ≈ 3,9 bewirken.\n- **Geändert** haben sich die mittlere Geschwindigkeit der Teilchen, ihre Abstände und wie oft sie gegen die Hülle stoßen. **Gleich** bleiben Anzahl, Art, Größe und Masse der Teilchen (der Ballon ist dicht).\n\n*Unbekanntes Gas:* 2 L Gas → 2 L N₂ + 1 L O₂, also werden aus 2 Gasteilchen 2 N₂ und 1 O₂. Das sind 4 N-Atome und 2 O-Atome auf 2 Teilchen, pro Teilchen also 2 N und 1 O: **N₂O**.\nProbe: **2 N₂O → 2 N₂ + O₂** (links und rechts 4 N und 2 O, Volumina 2 : 2 : 1 passen)\n\n**B · Methan und Sauerstoff**\n\n- **Die 2,5** gibt nur an, wievielmal so viele Atome ein CH₄-Molekül (5) wie ein O₂-Molekül (2) hat. Über das Volumen sagt sie nichts.\n- n(CH₄) = 4,0 g / 16 g/mol = 0,25 mol\n- n(O₂) = 4,0 g / 32 g/mol = 0,125 mol\n- **Der Methan-Ballon ist größer, und zwar 2-mal so groß**, weil er doppelt so viele Moleküle enthält. Bei 20 °C und normalem Luftdruck sind das 6,0 L und 3,0 L.\n- **Molekülgröße:** Im Gas sind die Abstände zwischen den Molekülen viel größer als die Moleküle selbst. Das Volumen hängt deshalb praktisch nur von der Teilchenzahl ab (bei gleichen Bedingungen).\n- **Bedingungen:** gleiche Temperatur und gleicher Druck in beiden Ballons (die Spannung der Hülle vernachlässigt), beide Stoffe gasförmig und dichte Ballons.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Wasserstoff aus Ammoniak“** mit **12 von 12 Punkten** bestanden, und das Ergebnis ist gespeichert. 🎉\n\n**Bewertung im Einzelnen:**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Ammoniak** | 3 / 3 | Die drei Stoffmengen (0,002 / 0,001 / 0,003 mol) sind korrekt. Die Herleitung über die Atombilanz (2 N auf 1 Teilchen, 6 H auf 3 Teilchen) ist sauber, und die Gleichung 2 NH₃ → N₂ + 3 H₂ hast du mit Probe angegeben. |\n| **A · Wetterballon** | 3 / 3 | Weniger Stöße von außen erklären die Ausdehnung, langsamere und schwächere Stöße die Gegenwirkung der Kälte. Den Schluss, dass die dünne Luft überwiegt, hast du richtig gezogen. Wichtig war außerdem: Teilchenzahl und Teilchengröße bleiben gleich. |\n| **A · Unbekanntes Gas** | 3 / 3 | Aus der Atombilanz folgt N₂O, und mit der ausgeglichenen Gleichung 2 N₂O → 2 N₂ + O₂ hast du es geprüft. |\n| **B · Methan und Sauerstoff** | 3 / 3 | Die 2,5 hast du richtig als Verhältnis der Atomzahlen gedeutet. Der Methan-Ballon ist doppelt so groß. Begründet hast du das mit dem leeren Raum zwischen den Molekülen und die Bedingungen gleicher Druck und gleiche Temperatur genannt. |\n\n**Zur Musterlösung:** Sie geht genau deinen Weg. Zwei Punkte gehen bei dir sogar darüber hinaus:\n- Beim Wetterballon hast du die beiden Wirkungen mit 223 K / 293 K ≈ 0,76 abgeschätzt und deine Annahme zur Bodentemperatur offen benannt.\n- In B nennt die Musterlösung noch eine zweite Begründung, die du dir merken kannst: Bei gleicher Temperatur drücken schnelle leichte und langsame schwere Moleküle im Mittel gleich stark auf die Wand. Gleicher Druck bedeutet deshalb gleich viele Moleküle pro Liter, egal wie groß sie sind.\n\nAls Nächstes steht das Thema **„Stoffumsätze einfacher Molekülreaktionen berechnen“** an. Dabei geht es zum Beispiel darum, wie aus einem Liter Benzin über 2 kg CO₂ werden können. Möchtest du gleich weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+      "expectedStateVersion": 46,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2ff314ae-ce07-5910-a231-b8c3c341490c",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f355f63-4fb7-5638-9538-6e8a246ec4b2",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.5,
+    "learner": 13.5
+   }
+  }
+ ]
+}

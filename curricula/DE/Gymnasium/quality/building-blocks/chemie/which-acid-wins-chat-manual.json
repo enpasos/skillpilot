@@ -1,0 +1,866 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "447f5dcc-7379-5b17-b2cf-009d4359187b",
+ "label": "which-acid-wins",
+ "title": "Welche Säure setzt sich durch?",
+ "taskId": "ff9c9943-8d9e-52e8-8ef4-b6a529120434",
+ "contentSha256": "sha256:e4caad3cc5bdbecfd90bfc95371ca1837cf9aaa71e1180ece2b8791994b20844",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "settling-a-question-with-your-own-data",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen"
+  ],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/manual/walk-manual-transcript-166.json",
+   "finalSha256": "sha256:68420bd15422641adf34277daa3384cb62a68aa1e8708310ca26fc0058e792cf",
+   "sha256": "sha256:db02436b11bce107a4925488f95b06fbf9a5c28efdf7adef7f7ce7588c4835df",
+   "bytes": 659274,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 88,
+   "firstGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 93
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+     "completed": true,
+     "turn": 99,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 95,
+   "conversation": 16,
+   "stoppedAtGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 17,
+   "turn": 96,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ff9c9943-8d9e-52e8-8ef4-b6a529120434",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:77ad52705110704048d814d1005e05b52631cd0dd85531bc6c58086fa0082adc",
+    "rubricRevision": "sha256:7e0c2b6a62d354412466ac884be4d7343a022299d628e8d77a5e22d27adb474f",
+    "fingerprint": "sha256:8cd287746bdb8a005506c439bbd2f7c1fcbb1f99c0889b0f0afc62e143afe025",
+    "passedAt": "2026-12-24T14:50:39.545114Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 100,
+   "taskCoverage": 1,
+   "handedInTurn": 101,
+   "evaluatedInTurn": 101,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 101,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 101,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:77ad52705110704048d814d1005e05b52631cd0dd85531bc6c58086fa0082adc",
+    "rubricRevision": "sha256:7e0c2b6a62d354412466ac884be4d7343a022299d628e8d77a5e22d27adb474f",
+    "fingerprint": "sha256:8cd287746bdb8a005506c439bbd2f7c1fcbb1f99c0889b0f0afc62e143afe025",
+    "passedAt": "2026-12-24T14:50:39.545114Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+   "toTitle": "Oxidationszahlen bestimmen und Redoxgleichungen ausgleichen",
+   "to": {
+    "block": "tracking-electrons-with-oxidation-numbers",
+    "unitId": "420b2766-7675-5c9c-a1da-066814d2eb4c"
+   },
+   "turn": 102,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 93,
+   "goalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 100,
+   "goalId": "ff9c9943-8d9e-52e8-8ef4-b6a529120434",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 102,
+   "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:45:08.124Z",
+   "endedAt": "2026-12-24T14:48:39.922Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 17,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:48:40.667Z",
+   "endedAt": "2026-12-24T14:51:20.769Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b4777001-f4ed-5fe9-9d98-02319abdea09": "Säure-Base-Paare vergleichen",
+  "ff9c9943-8d9e-52e8-8ef4-b6a529120434": "Der Geruch über dem Feld",
+  "4961130b-1ee8-58f2-a319-dff0a864db6a": "Oxidationszahlen bestimmen und Redoxgleichungen ausgleichen",
+  "02634fdd-c8ba-591a-b240-77129b1bebb8": "Konzentrationen durch Säure-Base-Titration bestimmen",
+  "7fece532-d052-5633-b24e-ca5595fd76d0": "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 1.5932,
+  "learnerUsd": 0.2435,
+  "totalUsd": 1.8367
+ },
+ "startedAt": "2026-12-24T14:45:08.124Z",
+ "finishedAt": "2026-12-24T14:51:20.769Z",
+ "transcript": [
+  {
+   "index": 88,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konzentrationen durch Säure-Base-Titration bestimmen\n\nWillkommen zurück! Hier geht es um die Frage: **Stimmt „5 % Säure“ auf der Essigflasche?** Die Essigsäure kannst du nicht herausholen und wiegen. Du kannst aber zählen, wie viele Hydroxid-Ionen nötig sind, um ihr die Protonen abzunehmen:\n\n$$\\mathrm{CH_3COOH + OH^- \\rightarrow CH_3COO^- + H_2O}$$\n\nEin Säuremolekül reagiert mit genau einem OH⁻. Wenn du die eine Stoffmenge kennst, kennst du also auch die andere. Am Ende rechnest du mit $c = \\frac{n}{V}$.\n\nKurze Frage vorweg: **Hast du an diesem Ziel schon gearbeitet, zum Beispiel die Essig-Titration gemacht, sie ausgerechnet oder den Indikator ausgesucht?** Wenn ja, sag mir, was schon fertig ist. Dann stelle ich dir eine neue Aufgabe, die daran anknüpft.\n\nFalls du neu einsteigst, hier die Praxisaufgabe **„Stimmt die Angabe auf der Essigflasche?“** in Kurzform:\n\n- **Probe:** 20 g heller Haushaltsessig (5 % Säure). Titriert wird mit Natron-Lösung, $c = 0{,}50\\,\\mathrm{mol/L}$. Eine Küchenwaage ersetzt die Bürette, 1 g Lösung entspricht etwa 1 mL. Als Indikator dient Rotkohlsaft.\n- **Reaktion:** $\\mathrm{CH_3COOH + HCO_3^- \\rightarrow CH_3COO^- + H_2O + CO_2}$. Die Lösung muss leise sieden, damit das CO₂ entweicht und den Farbumschlag nicht verschiebt.\n- **Wenn du gerade nicht experimentieren kannst, nimm diese Werte:** Verbrauch 38 g im Vorversuch, danach 33 g und 34 g.\n\n**Deine Aufgaben:**\n1. Werte die Durchgänge aus und berechne die Konzentration der Essigsäure. Rechne mit $M = 60\\,\\mathrm{g/mol}$ und vergleiche mit der Angabe auf der Flasche.\n2. Warum ist **Blau** und nicht Violett das richtige Ende?\n3. Wo liegt die größte Unsicherheit?\n\nLeg los. Wenn du lieber erst eine Erklärung möchtest, zum Beispiel zur Wahl des Indikators, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b4777001-f4ed-5fe9-9d98-02319abdea09"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02634fdd-c8ba-591a-b240-77129b1bebb8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.1
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe das erste vorgeschlagene Lernziel genommen. Es knüpft direkt an Essig und Natron an.\n\nDein aktives Lernziel: Säure-Base-Paare vergleichen\n\n**Die Frage dazu:** Tropfst du Essig auf Kalk, zischt es. Gießt du dagegen Sprudel auf Natriumacetat, passiert fast nichts. Warum läuft die Protonenübertragung in die eine Richtung, aber nicht in die andere?\n\n**Die Kernidee: ein Tauziehen um das Proton.**\n\n$$\\mathrm{CH_3COOH + HCO_3^- \\rightleftharpoons CH_3COO^- + H_2CO_3}$$\n\nAuf jeder Seite steht eine Säure, links Essigsäure und rechts Kohlensäure. In der Stärkereihe steht Essigsäure **vor** der Kohlensäure:\n\n$$\\mathrm{H_3O^+ > HSO_4^- > H_3PO_4 > CH_3COOH > H_2CO_3 > H_2PO_4^- > NH_4^+ > HCO_3^- > H_2O}$$\n\n- Eine starke Säure hält ihr Proton schlecht fest. Ihre korrespondierende Base zieht deshalb **schwach** am Proton.\n- Die Basenreihe läuft also genau umgekehrt: $\\mathrm{HCO_3^-}$ zieht stärker als Acetat.\n- Das Proton landet bevorzugt bei der stärkeren Base, und **die schwächere Säure bleibt übrig**. Hier ist das $\\mathrm{H_2CO_3}$, die Reaktion läuft also bevorzugt nach rechts. Die Kohlensäure zerfällt in $\\mathrm{CO_2}$ und Wasser, und es zischt.\n\n**Ampholyt:** Ob $\\mathrm{HCO_3^-}$ als Säure oder Base reagiert, hängt vom Partner ab. Gegenüber Essigsäure nimmt es ein Proton auf, gegenüber $\\mathrm{OH^-}$ gibt es eines ab.\n\n**Grenzen:** Die Reihe sagt nichts darüber, *wie schnell* eine Reaktion läuft oder *wie viel* am Ende übrig bleibt. „Bevorzugt“ heißt nicht „vollständig“. Liegen zwei Säuren dicht beieinander, sind beide Seiten merklich vorhanden. Und wenn ein Produkt ständig entweicht, kann eine Reaktion sogar gegen die Reihe vorankommen.\n\n---\n\n**Übung: Drei Gläser, drei Entscheidungen**\n\nNimm diese Reihe, von der stärksten zur schwächsten Säure:\n$$\\mathrm{H_3O^+ > CH_3COOH > H_2CO_3 > NH_4^+ > HCO_3^- > H_2O}$$\n\n- **Glas 1:** Zu Natriumacetat kommt verdünnte Salzsäure, die $\\mathrm{H_3O^+}$ enthält.\n- **Glas 2:** Zu einer Ammoniumlösung kommt Natriumacetat.\n- **Glas 3:** In eine Lösung von Waschsoda leitest du $\\mathrm{CO_2}$ ein. Waschsoda enthält Carbonat-Ionen $\\mathrm{CO_3^{2-}}$. Aus dem Gas wird im Wasser zum Teil Kohlensäure $\\mathrm{H_2CO_3}$.\n\nGib für jedes Glas die mögliche Protonenübertragung an. Welche Säure steht links, welche rechts? Welche Richtung ist bevorzugt? In welchem Glas könntest du das Ergebnis riechen?\n\n**Zusatz:** Natriumhydrogencarbonat kann mit Salzsäure und mit Natronlauge reagieren. Welche Rolle hat $\\mathrm{HCO_3^-}$ jeweils?\n\nWenn dir etwas an der Erklärung noch unklar ist, frag gern zuerst nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+      "expectedStateVersion": 79,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 31.4,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Regel, die ich benutze:** Die bevorzugte Richtung geht zu der Seite mit der schwächeren Säure.\n\n**Glas 1:** CH₃COO⁻ + H₃O⁺ ⇌ CH₃COOH + H₂O\n- Säure links ist H₃O⁺, rechts CH₃COOH.\n- H₃O⁺ ist stärker, also liegt die Reaktion bevorzugt **rechts**. Es entsteht Essigsäure.\n\n**Glas 2:** NH₄⁺ + CH₃COO⁻ ⇌ NH₃ + CH₃COOH\n- Säure links ist NH₄⁺, rechts CH₃COOH.\n- CH₃COOH ist stärker als NH₄⁺, also liegt die Reaktion bevorzugt **links**. Es passiert fast nichts.\n\n**Glas 3:** H₂CO₃ + CO₃²⁻ ⇌ HCO₃⁻ + HCO₃⁻\n- Säure links ist H₂CO₃, rechts HCO₃⁻.\n- H₂CO₃ ist stärker, also liegt die Reaktion bevorzugt **rechts**. Aus der Waschsoda wird Hydrogencarbonat.\n\n**Riechen:** Das geht in **Glas 1**, dort riecht es nach Essig. In Glas 2 entsteht nur sehr wenig Essigsäure und Ammoniak, und in Glas 3 entsteht nichts, was man riecht.\n\n**Zusatz:**\n- Mit Salzsäure ist HCO₃⁻ eine **Base**: HCO₃⁻ + H₃O⁺ → H₂CO₃ + H₂O. Die Kohlensäure zerfällt dann zu CO₂ und Wasser.\n- Mit Natronlauge ist HCO₃⁻ eine **Säure**: HCO₃⁻ + OH⁻ → CO₃²⁻ + H₂O.\n\nEs ist also ein Ampholyt.\n\n**Kurze Kontrolle:** In jeder Gleichung wandert genau ein H⁺, und die Ladungen stimmen links und rechts überein.",
+   "coach": [
+    "Sehr stark. Deine Regel „die bevorzugte Richtung geht zur schwächeren Säure“ hast du in allen drei Gläsern sauber angewendet:\n\n- **Glas 1:** richtig, die Reaktion läuft nach rechts, und es riecht nach Essig.\n- **Glas 2:** richtig, die Reaktion liegt links. Gut ist auch, dass du nicht „gar nichts“ geschrieben hast, sondern „sehr wenig“.\n- **Glas 3:** richtig, und die Gleichung mit 2 HCO₃⁻ hast du schön aufgestellt.\n- **Zusatz:** Die beiden Rollen von HCO₃⁻ hast du mit dem jeweiligen Partner begründet und Gleichungen dazu aufgestellt. Damit hast du den Ampholyten klar gezeigt. Deine Kontrolle von Ladung und H⁺ ist eine gute Gewohnheit.\n\n**Diese Aufgabe** ist damit gelöst. Zum Lernziel fehlt noch ein Teil, den du selbst zeigen solltest: die **Grenzen** dieser Vorhersage. Dazu eine kurze Aufgabe:\n\n---\n\n**Aufgabe: Backpulver gegen die Reihe**\n\nBackpulver enthält Natriumhydrogencarbonat und als Säuerungsmittel ein Dihydrogenphosphat ($\\mathrm{H_2PO_4^-}$). Benutze die Reihe:\n$$\\mathrm{H_3O^+ > CH_3COOH > H_2CO_3 > H_2PO_4^- > NH_4^+ > HCO_3^- > H_2O}$$\n\n$$\\mathrm{H_2PO_4^- + HCO_3^- \\rightleftharpoons HPO_4^{2-} + H_2CO_3}$$\n\n**a)** Welche Richtung ist laut Reihe bevorzugt?\n\n**b)** Trotzdem geht der Teig im heißen Ofen auf, und es entweicht laufend CO₂. Erkläre, warum die Reaktion hier immer weiter vorankommt, obwohl die Reihe etwas anderes nahelegt.\n\n**c)** $\\mathrm{H_2CO_3}$ und $\\mathrm{H_2PO_4^-}$ stehen in der Reihe direkt nebeneinander. Was bedeutet das für die Mengen auf beiden Seiten, verglichen mit einem Paar, das weit auseinander steht, zum Beispiel $\\mathrm{H_3O^+}$ und $\\mathrm{CH_3COOH}$ in Glas 1?\n\n**d)** Kalt und trocken gelagert reagiert Backpulver kaum, im Teig und in der Wärme viel stärker. Welche Information liefert die Säurereihe dazu **nicht**?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 16,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! Heute hast du das Lernziel zur Titration abgeschlossen und bei den Säure-Base-Paaren schon viel gezeigt. Die Backpulver-Aufgabe zu den Grenzen der Vorhersage ist noch offen. Bis zum nächsten Mal! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 17,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Säure-Base-Paare vergleichen\n\nEin Alltagsrätsel zum Einstieg: Wenn du **Essig auf einen Kalkfleck** tropfst, zischt es. Gießt du dagegen **Sprudel auf Natriumacetat**, passiert fast nichts. Warum läuft die Protonenübertragung in die eine Richtung, aber nicht in die andere?\n\nDer entscheidende Schritt beim Kalk ist:\n\n$$\\mathrm{CH_3COOH + HCO_3^- \\rightleftharpoons CH_3COO^- + H_2CO_3}$$\n\nAuf beiden Seiten steht eine Säure: links Essigsäure, rechts Kohlensäure. In der Stärkereihe (von stark nach schwach) gilt:\n\n$$\\mathrm{H_3O^+ > HSO_4^- > H_3PO_4 > CH_3COOH > H_2CO_3 > H_2PO_4^- > NH_4^+ > HCO_3^- > H_2O}$$\n\n**Deine Einstiegsfrage:** Was meinst du, in welche Richtung läuft die Reaktion oben bevorzugt, und warum? Ein Tipp zum Nachdenken: Wie gut hält eine *starke* Säure ihr Proton fest, und was bedeutet das für ihre korrespondierende Base?\n\nSchreib einfach deine erste Idee. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Und falls du an diesem Ziel schon einmal gearbeitet hast: Was hast du dabei schon geschafft?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.2
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Reaktion läuft bevorzugt nach rechts, weil Essigsäure die stärkere Säure ist und ihr Proton leichter abgibt als Kohlensäure. Die stärkere Säure hat die schwächere korrespondierende Base, also holt sich Acetat das Proton kaum zurück, während HCO₃⁻ es besser festhält.",
+   "coach": [
+    "Genau richtig, das ist die Kernidee. Das Proton landet bevorzugt bei der **stärkeren Base** (hier HCO₃⁻), und übrig bleibt die **schwächere Säure** (H₂CO₃). Die Kohlensäure zerfällt dann in Wasser und CO₂, und deshalb zischt es. Deine Formulierung „Acetat holt sich das Proton kaum zurück“ trifft es gut.\n\nWende das jetzt selbst an. Hier ist eine Aufgabe, die alle Teile des Ziels verbindet:\n\n---\n\n**Drei Gläser, drei Entscheidungen**\n\nBenutze diese Reihe, von der stärksten zur schwächsten Säure:\n\n$$\\mathrm{H_3O^+ > CH_3COOH > H_2CO_3 > NH_4^+ > HCO_3^- > H_2O}$$\n\n- **Glas 1:** Zu Natriumacetat kommt verdünnte Salzsäure, sie enthält $\\mathrm{H_3O^+}$.\n- **Glas 2:** Zu einer Ammoniumlösung kommt Natriumacetat.\n- **Glas 3:** In eine Lösung von Waschsoda leitest du $\\mathrm{CO_2}$ ein. Waschsoda enthält Carbonat-Ionen $\\mathrm{CO_3^{2-}}$, und aus dem Gas wird im Wasser zum Teil Kohlensäure $\\mathrm{H_2CO_3}$.\n\nGib für jedes Glas die mögliche Protonenübertragung an. Welche Säure steht links, welche rechts? Welche Richtung ist bevorzugt? Wo könntest du das Ergebnis riechen?\n\n**Zusatz:** Natriumhydrogencarbonat kann mit Salzsäure und mit Natronlauge reagieren. Welche Rolle hat $\\mathrm{HCO_3^-}$ jeweils?\n\n---\n\nNimm dir Zeit und schreib mir deine Antworten zu allen Teilen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Glas 1:** H₃O⁺ + CH₃COO⁻ ⇌ H₂O + CH₃COOH\nSäure links ist H₃O⁺, Säure rechts CH₃COOH. H₃O⁺ ist stärker, also liegt das Gleichgewicht **rechts**. Hier riecht man etwas, nämlich Essig.\n\n**Glas 2:** NH₄⁺ + CH₃COO⁻ ⇌ NH₃ + CH₃COOH\nSäure links ist NH₄⁺, Säure rechts CH₃COOH. Essigsäure ist stärker als NH₄⁺, also liegt das Gleichgewicht **links**. Es entsteht kaum NH₃ oder Essigsäure, deshalb dürfte man praktisch nichts riechen.\n\n**Glas 3:** H₂CO₃ + CO₃²⁻ ⇌ HCO₃⁻ + HCO₃⁻\nSäure links ist H₂CO₃, Säure rechts HCO₃⁻. H₂CO₃ ist stärker, also liegt das Gleichgewicht **rechts**. Riechen kann man nichts, weil Hydrogencarbonat ein gelöstes Ion ist und CO₂ auch nicht riecht.\n\n**Zusatz:**\n- Mit Salzsäure: HCO₃⁻ + H₃O⁺ ⇌ H₂CO₃ + H₂O. Hier ist HCO₃⁻ die **Base**, es nimmt ein Proton auf. Die Kohlensäure zerfällt zu CO₂ und Wasser, also sprudelt es.\n- Mit Natronlauge: HCO₃⁻ + OH⁻ ⇌ CO₃²⁻ + H₂O. Hier ist HCO₃⁻ die **Säure**, es gibt ein Proton ab. H₂O ist eine schwächere Säure als HCO₃⁻, also liegt das Gleichgewicht rechts.\n\nHCO₃⁻ kann also beides, es ist ein Ampholyt.\n\nKurz geprüft: In jeder Gleichung stimmen Atome und Ladungen, und das Gleichgewicht liegt immer auf der Seite der schwächeren Säure.",
+   "coach": [
+    "Sehr stark! Alle drei Gläser sind richtig aufgestellt, und du begründest die Richtung jedes Mal sauber mit der Säurestärke. Auch beim Ampholyten passt alles: Gegenüber H₃O⁺ ist HCO₃⁻ die Base, gegenüber OH⁻ die Säure. Deine Kontrolle von Atomen und Ladungen ist eine gute Gewohnheit.\n\nEin Punkt fehlt noch, und der gehört ausdrücklich zum Ziel: **die Grenzen dieser Vorhersage.** Bei Glas 2 schreibst du „praktisch nichts riechen“, und das stimmt im Wesentlichen. Aber was genau sagt die Stärkereihe eigentlich aus, und was sagt sie *nicht*?\n\n**Deine letzte Aufgabe:**\n\n1. **Glas 2 genauer:** Erkläre, warum Glas 2 trotzdem nicht völlig geruchlos sein muss. Schau dabei auch darauf, wie weit NH₄⁺ und CH₃COOH in der Reihe auseinanderstehen.\n2. **Gegen die Reihe:** Erwärmt man eine Ammoniumlösung mit Natriumacetat offen in einer Schale, steigt nach einiger Zeit deutlich Ammoniakgeruch auf, obwohl das Gleichgewicht laut Reihe links liegt. Wie ist das möglich?\n3. **Was die Reihe nicht verrät:** Nenne noch eine weitere Aussage über eine Reaktion, die man aus der Stärkereihe allein *nicht* ablesen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Glas 2 genauer:** „Gleichgewicht links“ heißt nicht, dass gar nichts reagiert, sondern nur, dass wenig NH₃ und CH₃COOH neben viel NH₄⁺ und CH₃COO⁻ vorliegen. Unsere Nase kann aber schon kleine Mengen wahrnehmen.\n\nZum Abstand: In der Reihe steht zwischen CH₃COOH und NH₄⁺ nur H₂CO₃, aber die Reihenfolge allein sagt nicht, wie groß der Unterschied ist. Dafür braucht man pKs-Werte. Aus der Schule kenne ich etwa 4,75 für Essigsäure und 9,25 für NH₄⁺:\n\nK = 10^(4,75 − 9,25) = 10^(−4,5) ≈ 3 · 10⁻⁵\n\nBei gleichen Anfangskonzentrationen ist x/(c − x) = √K ≈ 0,0056. Es reagiert also nur etwa 0,6 %. Das ist wenig, aber nicht null (grob gerechnet, ohne die Reaktionen mit Wasser).\n\n**2. Ammoniakgeruch beim Erwärmen:** NH₃ ist flüchtig und löst sich in warmem Wasser schlechter. In der offenen Schale entweicht es und fehlt dann im Gleichgewicht. Nach Le Chatelier wird deshalb neues NH₃ nachgebildet, das wieder entweicht. So kann mit der Zeit viel Ammoniak entstehen, obwohl das Gleichgewicht in jedem Moment links liegt. Die Reihe widerspricht dem nicht, sie beschreibt nur die Lage des Gleichgewichts und nicht, was passiert, wenn ständig ein Stoff entfernt wird.\n\n**3. Was die Reihe nicht verrät:** Man kann nicht ablesen, wie **schnell** eine Reaktion abläuft. Sie sagt auch nicht, ob dabei Wärme frei oder aufgenommen wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Hervorragende Abgabe! Du hast alle drei Grenzen der Vorhersage selbst herausgearbeitet:\n\n- **Bevorzugt heißt nicht vollständig:** Auch bei einem Gleichgewicht weit links liegen kleine Mengen NH₃ vor, und die Nase reagiert empfindlich. Dass du gemerkt hast, dass die bloße Reihenfolge nichts über den *Abstand* aussagt, und dann mit pKs-Werten auf etwa 0,6 % Umsatz kommst, geht sogar über das Ziel hinaus. Die Rechnung stimmt.\n- **Gegen die Reihe:** Entweicht ein Produkt ständig, wird es laufend nachgebildet. Das hast du mit Le Chatelier sauber erklärt, und die Reihe beschreibt trotzdem in jedem Moment die Gleichgewichtslage.\n- **Was die Reihe nicht verrät:** Die Geschwindigkeit, und auch die Wärmetönung, ist eine gute Ergänzung.\n\nZusammen mit den drei Gläsern und den beiden Rollen von HCO₃⁻ hast du alles gezeigt. **„Säure-Base-Paare vergleichen“ ist damit gemeistert und gespeichert.** 🎉\n\nAls Nächstes würde gut passen: **„Der Geruch über dem Feld“**, eine Prüfung genau zu diesem Themenblock (Protonenübertragungen vorhersagen, Ampholyte, eine unbekannte Säure einordnen, eine Vorhersage an ihrer Grenze prüfen). Du kannst aber auch ein anderes Thema wählen, z. B. „Oxidationszahlen bestimmen und Redoxgleichungen ausgleichen“.\n\nSollen wir weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4777001-f4ed-5fe9-9d98-02319abdea09",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Geruch über dem Feld\n\nDas ist eine **Prüfung**. Sie funktioniert wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst einmal komplett ab. Vorher prüfe oder bestätige ich nichts und gebe keine Hinweise. Maximal gibt es **12 Punkte**.\n\n---\n\nDiese Reihe ordnet Säuren von stark nach schwach. Weiter rechts steht die schwächere Säure:\n\n$$\\mathrm{H_3O^+>H_3PO_4>CH_3COOH>H_2CO_3>H_2PO_4^->NH_4^+>HCO_3^->HPO_4^{2-}>H_2O}$$\n\n**A · Dünger und Kalk.** Viele Dünger enthalten Ammonium-Ionen. Landwirtinnen und Landwirte sollen sie nicht zusammen mit gelöschtem Kalk ausbringen, der Hydroxid-Ionen liefert. Sonst riecht es stechend, und Stickstoff geht verloren. Gib die Protonenübertragung an und begründe mit der Reihe, welche Richtung bevorzugt ist. Erkläre damit den Geruch und den Verlust.\n\nIm Boden kommen auch $\\mathrm{H_2PO_4^-}$-Ionen vor. Nenne einen Partner, mit dem sie bevorzugt als Säure reagieren, und einen, mit dem sie bevorzugt als Base reagieren. Schreib beide Gleichungen auf und begründe deine Wahl mit der Reihe. Warum ist es kein Widerspruch, dass ein Teilchen beides kann?\n\nEine Säure $\\mathrm{HX}$ fehlt in der Reihe. Gibt man Essigsäure zu einer Lösung mit $\\mathrm{X^-}$-Ionen, entsteht überwiegend $\\mathrm{HX}$. Leitet man in eine solche Lösung $\\mathrm{CO_2}$ ein, bleiben die $\\mathrm{X^-}$-Ionen überwiegend erhalten. Wo gehört $\\mathrm{HX}$ hin? Sag vorher, was geschieht, wenn man $\\mathrm{HX}$ zu Natriumhydrogencarbonat gibt.\n\n**B · Das unmögliche Backpulver.** Manches Backpulver enthält Natriumhydrogencarbonat und ein Salz mit $\\mathrm{H_2PO_4^-}$-Ionen. Mira sagt: „$\\mathrm{H_2PO_4^-}$ ist eine schwächere Säure als Kohlensäure. Also kann es $\\mathrm{HCO_3^-}$ kein Proton geben, und im Teig entsteht kein $\\mathrm{CO_2}$.“ Trotzdem steigen schon beim Rühren Bläschen auf, lange vor dem Backen. Was stimmt an ihrer Überlegung? Erkläre die Bläschen. Nenne außerdem etwas, das für das Ergebnis wichtig ist und in der Reihe nicht vorkommt.\n\n---\n\nLass dir Zeit und schick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ff9c9943-8d9e-52e8-8ef4-b6a529120434",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ff9c9943-8d9e-52e8-8ef4-b6a529120434",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ff9c9943-8d9e-52e8-8ef4-b6a529120434",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Dünger und Kalk**\n\n**Ammonium und gelöschter Kalk:**\nNH₄⁺ + OH⁻ ⇌ NH₃ + H₂O\n\nDie Säure links ist NH₄⁺, die Säure rechts H₂O. NH₄⁺ ist laut Reihe stärker als H₂O, also liegt das Gleichgewicht **rechts**. Es entsteht NH₃, das stechend riecht. NH₃ ist ein Gas und entweicht auf dem Feld in die Luft. Damit geht der Stickstoff dem Boden verloren, und weil NH₃ ständig entfernt wird, bildet sich immer weiter neues nach.\n\n**H₂PO₄⁻ als Säure**, Partner OH⁻:\nH₂PO₄⁻ + OH⁻ ⇌ HPO₄²⁻ + H₂O\n\nH₂PO₄⁻ ist eine stärkere Säure als H₂O, also liegt das Gleichgewicht rechts.\n\n**H₂PO₄⁻ als Base**, Partner H₃O⁺:\nH₂PO₄⁻ + H₃O⁺ ⇌ H₃PO₄ + H₂O\n\nH₃O⁺ ist eine stärkere Säure als H₃PO₄, also liegt das Gleichgewicht rechts.\n\nDas ist kein Widerspruch, weil H₂PO₄⁻ sowohl ein Proton abgeben als auch eines aufnehmen kann. Welche Rolle es spielt, hängt vom Partner ab. Es ist ein Ampholyt.\n\n**Die unbekannte Säure HX:**\n- CH₃COOH + X⁻ ⇌ CH₃COO⁻ + HX liegt rechts, also ist CH₃COOH stärker als HX.\n- H₂CO₃ + X⁻ ⇌ HCO₃⁻ + HX liegt links, weil X⁻ überwiegend erhalten bleibt. Also ist HX stärker als H₂CO₃.\n\nDamit gilt: **CH₃COOH > HX > H₂CO₃**.\n\nVorhersage: HX + HCO₃⁻ ⇌ X⁻ + H₂CO₃ liegt rechts. H₂CO₃ zerfällt zu H₂O und CO₂, also **sprudelt** es.\n\n**B · Das Backpulver**\n\nH₂PO₄⁻ + HCO₃⁻ ⇌ HPO₄²⁻ + H₂CO₃\n\n**Was an Miras Überlegung stimmt:** H₂PO₄⁻ ist wirklich die schwächere Säure im Vergleich zu H₂CO₃, also liegt dieses Gleichgewicht **links**.\n\n**Was nicht stimmt:** „Links“ heißt nicht, dass gar nichts reagiert. Ein kleiner Teil H₂CO₃ entsteht immer. Er zerfällt zu H₂O und CO₂, und das CO₂ entweicht als Gas, sobald die Lösung damit gesättigt ist. Dadurch fehlt rechts ständig ein Produkt, und es wird nachgebildet (Le Chatelier). So kommt nach und nach viel CO₂ zusammen, schon beim Rühren.\n\n**Was nicht in der Reihe steht:** die Geschwindigkeit der Reaktion und dass H₂CO₃ zerfällt und CO₂ als Gas entweicht. Wichtig ist auch, dass überhaupt Wasser da ist, denn im trockenen Pulver können sich die Salze nicht lösen und reagieren kaum.\n\nKurz geprüft: Atome und Ladungen stimmen in allen Gleichungen, und die Einordnung von HX passt zu beiden Beobachtungen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden!** 🎉 Die Prüfung „Der Geruch über dem Feld“ ist gemeistert und gespeichert.\n\n**Bewertung der einzelnen Teile:**\n\n- **A · Ammonium und Kalk (3/3):** Die Gleichung ist richtig, und du begründest die Richtung sauber mit NH₄⁺ als stärkerer Säure gegenüber H₂O. Geruch und Stickstoffverlust verbindest du mit dem entweichenden NH₃. Dass du auch das Nachbilden durch das ständige Entweichen erwähnst, ist ein Plus.\n- **A · H₂PO₄⁻ als Ampholyt (3/3):** Du hast zwei passende Partner gewählt (OH⁻ und H₃O⁺), das Proton in beiden Gleichungen richtig übertragen und jeweils mit der Reihe begründet. Dass die Rolle vom Partner abhängt, hast du klar gesagt. Als Partner für die Säure-Rolle wären übrigens auch CO₃²⁻ oder NH₃ richtig gewesen, denn HCO₃⁻ und NH₄⁺ stehen in der Reihe hinter H₂PO₄⁻.\n- **A · Unbekannte Säure HX (3/3):** Du ordnest HX aus beiden Beobachtungen logisch zwischen CH₃COOH und H₂CO₃ ein. Die Vorhersage, dass es mit Natriumhydrogencarbonat schäumt, ist korrekt.\n- **B · Backpulver (3/3):** Du bestätigst Miras richtigen Säurevergleich und erklärst die Bläschen genau richtig: Nicht bevorzugt heißt nicht unmöglich, und das entweichende CO₂ treibt die Reaktion Stück für Stück voran. Als Dinge außerhalb der Reihe nennst du die Geschwindigkeit, das entweichende Gas und das nötige Wasser. Das passt alles. Noch eine Ergänzung aus der Musterlösung: Im heißen Ofen zerfällt Natriumhydrogencarbonat zusätzlich von selbst und liefert noch mehr CO₂. Die Bläschen beim Rühren erklärt das aber nicht, und genau deshalb war dein Ansatz der richtige.\n\nDeine Abgabe war durchgehend präzise und gut begründet.\n\nAls Nächstes stehen zum Beispiel „Oxidationszahlen bestimmen und Redoxgleichungen ausgleichen“, „Einfache Redoxreihen aufstellen“ oder die Prüfung „Antazida im Magensafttest“ zur Auswahl. Möchtest du mit einem davon weitermachen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ff9c9943-8d9e-52e8-8ef4-b6a529120434",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ff9c9943-8d9e-52e8-8ef4-b6a529120434",
+      "expectedStateVersion": 82,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ff9c9943-8d9e-52e8-8ef4-b6a529120434",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Oxidationszahlen bestimmen und Redoxgleichungen ausgleichen\n\n(Ich habe das erste Thema aus der Liste genommen. Wenn du lieber ein anderes möchtest, sag einfach Bescheid.)\n\n**Der Einstieg:** Im Hochofen wird aus Eisenoxid Eisen:\n\n$$\\mathrm{Fe_2O_3 + 3\\,CO \\rightarrow 2\\,Fe + 3\\,CO_2}$$\n\nWer gibt hier Elektronen ab, und wer nimmt sie auf? Ladungen stehen nirgends. Trotzdem kann man die Elektronen mit einer Art **Buchführung** verfolgen: den **Oxidationszahlen**.\n\n**Die Idee:** Man tut so, als gehörten die Elektronen jeder Bindung ganz dem Atom, das stärker an ihnen zieht. Die Ladung, die ein Atom dann hätte, ist seine Oxidationszahl (römisch geschrieben). Die wichtigsten Regeln:\n\n- Elemente haben **0**, einfache Ionen ihre **Ladung**.\n- Sauerstoff hat fast immer **−II**, Wasserstoff neben Nichtmetallen **+I**.\n- Alle Oxidationszahlen zusammen ergeben die **Ladung des Teilchens**.\n\nSteigt die Oxidationszahl, gibt das Atom Elektronen ab und wird **oxidiert**. Sinkt sie, wird es **reduziert**.\n\n**Deine Einstiegsfrage:** Bestimme mit diesen Regeln die Oxidationszahlen von Eisen und Kohlenstoff vor und nach der Hochofenreaktion. Welches Element wird oxidiert, welches reduziert?\n\nProbier es einfach. Wenn du lieber erst ein ausführliches Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4961130b-1ee8-58f2-a319-dff0a864db6a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.7,
+    "learner": 2.5
+   }
+  }
+ ]
+}

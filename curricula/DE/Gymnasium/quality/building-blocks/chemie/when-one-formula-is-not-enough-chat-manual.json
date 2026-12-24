@@ -1,0 +1,958 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d982b028-50e8-55cb-ac4f-7ca2e664b277",
+ "label": "when-one-formula-is-not-enough",
+ "title": "Wenn eine Formel nicht reicht",
+ "taskId": "6124f643-5fd7-564b-ad06-0645076ff075",
+ "contentSha256": "sha256:4adb8e453eaf74e684ecfa3df768c3b1258d2acab89c12c1bc519525744e2c14",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2ae85b00a1d4374424ddf76181fdfefba20c6476d0fb3d16ec7292d41b39f8c8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 15,
+  "sequence": [
+   "when-one-formula-is-not-enough",
+   "bromine-at-the-double-bond",
+   "why-the-carboxy-group-is-acidic",
+   "forming-and-splitting-esters",
+   "recognising-types-of-reaction"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 95,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q1-gk/manual/walk-manual-transcript-95.json",
+   "finalSha256": "sha256:969f7248d176cc18d53699c3be8ce97c13ef60cfaac7ca20e65739b391cc9c0d",
+   "sha256": "sha256:75d936b1f657f8ad0bcbbaba1b2a12425832357fbba2475e4d4d350540746eb3",
+   "bytes": 407920,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 50,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6124f643-5fd7-564b-ad06-0645076ff075",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:15d8a0a4e35e99a14ea21447bcbb890e6ac3902b5935f879c7100fc7f654a966",
+    "rubricRevision": "sha256:8973265d76eed909029f597a2f9b21744c73221d945887e5ce070c3925d37202",
+    "fingerprint": "sha256:73ed1098759561eaa25eeba76b647d49c0641fdd4fc1c988c48a8f94b832da16",
+    "passedAt": "2026-12-24T15:08:42.291317Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:15d8a0a4e35e99a14ea21447bcbb890e6ac3902b5935f879c7100fc7f654a966",
+    "rubricRevision": "sha256:8973265d76eed909029f597a2f9b21744c73221d945887e5ce070c3925d37202",
+    "fingerprint": "sha256:73ed1098759561eaa25eeba76b647d49c0641fdd4fc1c988c48a8f94b832da16",
+    "passedAt": "2026-12-24T15:08:42.291317Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+   "toTitle": "Radikalische Substitution mechanistisch darstellen",
+   "to": {
+    "block": "radicals-in-chain-reactions",
+    "unitId": "c219686a-d0c5-5cf8-91e2-184a522e6b4b"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:05:00.030Z",
+   "endedAt": "2026-12-24T15:06:27.847Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:06:28.526Z",
+   "endedAt": "2026-12-24T15:09:19.359Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9ec85782-e8b4-5fd2-8352-588064ecd0ed": "Mesomere Grenzstrukturen aufstellen und deuten",
+  "6124f643-5fd7-564b-ad06-0645076ff075": "Farbstoff, Dünger, Pökelsalz",
+  "e5aefd51-2de4-590c-903f-286d043a8c30": "Radikalische Substitution mechanistisch darstellen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "3be2d0b7-c22f-57d4-886a-10fc04a629f5": "Radikalische Substitution nachvollziehen"
+ },
+ "cost": {
+  "coachUsd": 1.7481,
+  "learnerUsd": 0.1896,
+  "totalUsd": 1.9377
+ },
+ "startedAt": "2026-12-24T15:05:00.030Z",
+ "finishedAt": "2026-12-24T15:09:19.359Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Hallo! Gerade ist kein Lernziel aktiv. Hier sind die Themen, mit denen du in Chemie jetzt weitermachen kannst:\n\n**Bindung & Struktur**\n1. Mesomere Grenzstrukturen aufstellen und deuten\n\n**Reaktionen der Kohlenwasserstoffe**\n2. Radikalische Substitution mechanistisch darstellen\n3. Radikalische Substitution nachvollziehen\n4. Elektrophile Addition mechanistisch darstellen\n5. Halogenreaktionen von Kohlenwasserstoffen vergleichen\n6. Halogenkohlenwasserstoffe quellenkritisch bewerten\n\n**Carbonsäuren, Ester & Aminosäuren**\n7. Carbonsäurestrukturen und homologe Reihen darstellen\n8. Estereigenschaften erklären und Verwendungen begründen\n9. Aminosäuren über Säure-Base-Verhalten erklären\n\n**Kunststoffe**\n10. Kunststoffe einteilen\n11. Polykondensation verstehen\n12. Kunststoffrohstoffe nachhaltig bewerten\n\nWelches Thema nimmst du? Nenn mir einfach die Nummer oder den Titel. Wenn du dir bei einem Thema schon sicher bist, kannst du auch direkt eine Prüfung versuchen. Sag mir einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ec85782-e8b4-5fd2-8352-588064ecd0ed"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ec85782-e8b4-5fd2-8352-588064ecd0ed"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mesomere Grenzstrukturen aufstellen und deuten\n\nDas Thema gehört zur Einheit **„Wenn eine Formel nicht reicht“**. Genau darum geht es: Manche Teilchen lassen sich mit einer einzigen Valenzstrichformel nicht richtig beschreiben.\n\n**Das Rätsel:** In Eierschalen, Marmor und Kalkflecken stecken Carbonat-Ionen, CO₃²⁻. Ihre Valenzstrichformel hat eine Doppelbindung und zwei Einfachbindungen. Gemessen werden aber **drei gleich lange** Bindungen. Ist die Formel falsch?\n\n**So löst man es auf:**\n- **Valenzelektronen zählen:** 4 + 3·6 + 2 (Ladung) = 24, also 12 Paare. Damit jedes Atom acht Elektronen hat, muss ein O doppelt und zwei O einfach gebunden sein.\n- **Ladungen bestimmen:** Ein einfach gebundenes O hat 3 freie Paare + 1 Bindungselektron = 7. Das ist eins mehr als seine 6 Valenzelektronen, also trägt es −1. Das doppelt gebundene O kommt auf 4 + 2 = 6 und ist neutral.\n- **Jedes der drei O kann das doppelt gebundene sein.** So entstehen drei Formeln, verbunden mit dem Mesomeriepfeil ↔:\n\n  O=C(O⁻)–O⁻ ↔ ⁻O–C(=O)–O⁻ ↔ ⁻O–C(O⁻)=O\n\nDas sind **mesomere Grenzstrukturen**. Nur die Elektronenpaare liegen anders. Die **Atome bleiben am selben Platz**, und Elektronenzahl, Gesamtladung und Oktett ändern sich nicht. Der Pfeil ↔ steht nicht für eine Reaktion.\n\n**Die Deutung:** Keine der Formeln allein beschreibt das echte Ion, erst alle zusammen. Die Elektronen sind über das ganze Ion **delokalisiert**. Deshalb sind alle drei Bindungen gleich lang, nämlich 129 pm. Das liegt zwischen C=O mit 120 pm und C–O mit 143 pm. Auch die Ladung verteilt sich: Im Mittel trägt jedes O **−⅔**. Das Ion springt *nicht* zwischen den Formeln hin und her. Ein Maultier ist ja auch nicht abwechselnd Pferd und Esel. Die Grenzstrukturen sind auch keine Isomere, denn die Atome sind immer gleich verknüpft.\n\n---\n\n**Jetzt du: Drei Sauerstoffatome hoch über dir**\n\nHoch in der Luft hält Ozon, O₃, einen Teil der UV-Strahlung der Sonne ab. Im Molekül sitzt ein Sauerstoffatom in der Mitte. Von dort sind es zu beiden äußeren Atomen 128 pm. Die äußeren Atome sind 218 pm voneinander entfernt. Zum Vergleich: Zwischen zwei Sauerstoffatomen ist eine einfache Bindung 147 pm lang, eine doppelte 121 pm.\n\n1. Stell die Grenzstrukturen des Ozons auf. Du kannst sie auch in Worten angeben, Atom für Atom: Bindungen, freie Elektronenpaare, Ladung.\n2. Erkläre mit ihnen, warum beide Bindungen gleich lang sind. Welche Ladung trägt jedes Atom im Mittel? Gibt es im Ozon verschiedene Sorten von Molekülen?\n3. Jemand zeichnet noch eine Formel: einen Ring, in dem jedes Sauerstoffatom mit den beiden anderen einfach verbunden ist. Prüfe Elektronenzahl und Ladungen. Entscheide dann mit den Abständen: Ist der Ring eine weitere Grenzstruktur des Ozons?\n\nWenn etwas unklar ist, frag einfach nach, bevor du loslegst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5aefd51-2de4-590c-903f-286d043a8c30"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 30.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grenzstrukturen**\n\nValenzelektronen: 3 · 6 = 18, also 9 Paare. Ich nenne die Atome O(links), O(Mitte) und O(rechts).\n\n**Struktur A:**\n- O(links): Doppelbindung zur Mitte, 2 freie Paare. 4 + 2 = 6 Elektronen, also Ladung 0.\n- O(Mitte): eine Doppelbindung, eine Einfachbindung, 1 freies Paar. 2 + 3 = 5, also Ladung +1.\n- O(rechts): Einfachbindung, 3 freie Paare. 6 + 1 = 7, also Ladung −1.\n\n**Struktur B:** das Spiegelbild, also links einfach gebunden (−1), Mitte +1, rechts doppelt gebunden (0).\n\nO=O⁺–O⁻ ↔ ⁻O–O⁺=O\n\nKontrolle: 3 Bindungspaare + 6 freie Paare = 9 Paare. Alle Atome haben ein Oktett, die Gesamtladung ist 0.\n\n**2. Gleiche Bindungslängen**\n\nKeine der beiden Formeln beschreibt das Molekül allein. Ein Elektronenpaar der Doppelbindung und die Ladung sind über alle drei Atome delokalisiert. Deshalb ist jede Bindung sozusagen eine „anderthalbfache“. Dazu passen die 128 pm, die zwischen 121 pm (doppelt) und 147 pm (einfach) liegen.\n\nLadungen im Mittel: außen je (0 + (−1)) : 2 = −½, in der Mitte +1. Summe: −½ + 1 − ½ = 0.\n\nEs gibt nur **eine** Sorte von Ozonmolekülen. A und B sind keine echten Teilchen, zwischen denen es hin und her springt.\n\n**3. Der Ring**\n\n3 Bindungen und je 2 freie Paare ergeben 3 + 6 = 9 Paare, also 18 Elektronen. Jedes O hat 4 + 2 = 6, ist also neutral und hat ein Oktett. Von den Elektronen her wäre die Formel also erlaubt.\n\nIm Ring wären aber auch die beiden äußeren Atome aneinander gebunden. Dann müssten sie etwa 147 pm voneinander entfernt sein, gemessen sind jedoch 218 pm. Die Atome müssten also ihren Platz wechseln, und das darf bei Grenzstrukturen nicht passieren. Der Ring ist deshalb **keine** Grenzstruktur des Ozons. Er wäre ein anderes Molekül mit anderer Form, also ein Isomer.",
+   "coach": [
+    "Sehr stark gelöst! Alles stimmt, und du hast überall sauber begründet:\n\n- **Grenzstrukturen:** 18 Valenzelektronen, Oktett an jedem Atom, und die Formalladungen hast du richtig hergeleitet (+1 in der Mitte, −1 am einfach gebundenen Außenatom). Die Kontrolle über die Zahl der Paare ist eine gute Gewohnheit.\n- **Deutung:** Eine einzige Sorte Moleküle, „anderthalbfache“ Bindungen, und die 128 pm liegen passend zwischen 121 und 147 pm. Die mittleren Ladungen (−½, +1, −½) mit Summenprobe sind korrekt.\n- **Ring:** Hier hast du genau den entscheidenden Punkt erkannt. Die Elektronenbilanz wäre erlaubt, aber die Verknüpfung ist eine andere. Die 218 pm schließen eine Bindung zwischen den Außenatomen aus. Der Ring ist also keine Grenzstruktur.\n\n**Diese Aufgabe ist damit abgeschlossen.** Für das ganze Lernziel fehlt noch ein Fall: Es geht um Moleküle *und* Molekül-Ionen. Ozon war ein neutrales Molekül, das Carbonat-Ion habe ich dir vorgerechnet. Zeig mir das deshalb noch einmal selbst an einem Ion:\n\n---\n\n**Ameisensäure ohne Proton**\n\nAmeisen spritzen zur Verteidigung Ameisensäure, HCOOH. Gibt sie ihr Proton ab, entsteht das **Formiat-Ion**, HCOO⁻. Darin ist das C-Atom mit einem H-Atom und zwei O-Atomen verbunden. Gemessen sind zwei gleich lange C–O-Bindungen von rund 126 pm. Zum Vergleich: C=O 120 pm, C–O 143 pm.\n\n1. Stell die Grenzstrukturen des Formiat-Ions auf, mit Valenzelektronenzahl, freien Paaren und Ladungen (gerne wieder in Worten, Atom für Atom).\n2. Begründe damit die gemessenen Bindungslängen und gib die mittlere Ladung jedes O-Atoms an.\n3. Jemand schlägt diese Formel vor: H–O–C(=O)⁻, also das H am Sauerstoff und die negative Ladung am Kohlenstoff mit einem freien Elektronenpaar. Ist das eine weitere Grenzstruktur des Formiat-Ions? Begründe kurz."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.1,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Pause! Die Ozon-Aufgabe hast du wirklich stark gelöst. Das Lernziel „Mesomere Grenzstrukturen aufstellen und deuten“ bleibt aktiv, und beim nächsten Mal kannst du genau dort weitermachen. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mesomere Grenzstrukturen aufstellen und deuten\n\nDarum geht es: In Eierschalen, Marmor und Kalkflecken steckt das Carbonat-Ion, CO₃²⁻. Seine Valenzstrichformel zeigt eine Doppelbindung und zwei Einfachbindungen. Doppelbindungen sind kürzer, gemessen werden aber **drei gleich lange** Bindungen (je 129 pm). Ist die Formel also falsch? Die Antwort darauf heißt **Mesomerie**.\n\nWenn du an diesem Ziel schon gearbeitet hast: Was hast du schon gelöst? Dann baue ich darauf auf.\n\nAnsonsten such dir aus, wie du einsteigen willst:\n\n1. **Erst eine Idee von dir:** Wie würdest du erklären, dass alle drei Bindungen im Carbonat-Ion gleich lang sind, obwohl die Formel eine Doppelbindung zeigt?\n2. **Erklärung zuerst:** Ich zeige dir Schritt für Schritt am Carbonat-Ion, wie man Grenzstrukturen aufstellt und was sie bedeuten.\n3. **Direkt zur Übungsaufgabe:** Wir legen gleich mit einem neuen Beispiel los, dem Ozon (O₃).\n\nWas passt für dich?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5aefd51-2de4-590c-903f-286d043a8c30"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Die Doppelbindung sitzt vielleicht nicht fest an einem Sauerstoff, sondern ihre Elektronen verteilen sich gleichmäßig auf alle drei C–O-Bindungen, sodass jede etwas zwischen Einfach- und Doppelbindung ist. Deshalb wären alle drei gleich lang.",
+   "coach": [
+    "Genau richtig, das ist der Kern! Diese Verteilung nennt man **Delokalisierung**, das Phänomen heißt **Mesomerie**. Jetzt fehlt noch, wie man das mit Formeln darstellt:\n\n**1. Grenzstrukturen aufstellen**\nCO₃²⁻ hat 4 + 3·6 + 2 = 24 Valenzelektronen, also 12 Paare. C sitzt in der Mitte. Acht Elektronen um jedes Atom gibt es nur, wenn ein O doppelt und zwei O einfach gebunden sind. Da jedes der drei O das doppelt gebundene sein kann, gibt es drei Formeln:\n\nO=C(O⁻)–O⁻ ↔ ⁻O–C(=O)–O⁻ ↔ ⁻O–C(O⁻)=O\n\nVon einer zur nächsten Formel verschieben sich **nur Elektronenpaare**: Ein freies Paar wird zur Bindung, ein Bindungspaar wird zum freien Paar. Die Atome bleiben, wo sie sind. Elektronenzahl, Gesamtladung und die Oktetts bleiben gleich.\n\n**2. Ladungen bestimmen**\nAn einem Atom zählst du alle Elektronen seiner freien Paare und von jeder Bindung eines.\n- Einfach gebundenes O: 3 freie Paare + 1 = 7, also eines mehr als 6 → **−1**\n- Doppelt gebundenes O: 2 freie Paare + 2 = 6 → **neutral**\n\n**3. Richtig deuten**\n- Das Ion wird erst durch **alle Formeln zusammen** beschrieben. Jede Bindung liegt zwischen einfach (143 pm) und doppelt (120 pm), nämlich bei 129 pm, genau wie du vermutet hast. Die Ladung −2 verteilt sich: im Mittel **−⅔ pro O**.\n- Der Doppelpfeil ↔ bedeutet **kein Hin- und Herspringen**. Sonst wäre immer eine Bindung kürzer. Ein Maultier ist auch nicht abwechselnd Pferd und Esel.\n- Die Formeln zeigen **keine Isomere**. Isomere wären verschiedene Stoffe mit anders verknüpften Atomen. Hier ist die Verknüpfung immer dieselbe.\n\n---\n\n**Jetzt du: Drei Sauerstoffatome hoch über dir**\n\nHoch in der Luft hält Ozon, O₃, einen Teil der UV-Strahlung der Sonne ab. Im Molekül sitzt ein Sauerstoffatom in der Mitte. Von dort sind es zu beiden äußeren Atomen 128 pm. Die äußeren Atome sind 218 pm voneinander entfernt. Zum Vergleich: Zwischen zwei Sauerstoffatomen ist eine einfache Bindung 147 pm lang, eine doppelte 121 pm.\n\n1. Stell die Grenzstrukturen des Ozons auf. Du kannst sie auch in Worten angeben, Atom für Atom: Bindungen, freie Elektronenpaare, Ladung.\n2. Erkläre mit ihnen, warum beide Bindungen gleich lang sind. Welche Ladung trägt jedes Atom im Mittel? Gibt es im Ozon verschiedene Sorten von Molekülen?\n3. Jemand zeichnet noch eine Formel, einen Ring, in dem jedes Sauerstoffatom mit den beiden anderen einfach verbunden ist. Prüfe Elektronenzahl und Ladungen. Entscheide dann mit den Abständen: Ist der Ring eine weitere Grenzstruktur des Ozons?\n\nLass dir Zeit, und frag gern nach, wenn du irgendwo hängst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grenzstrukturen**\n\nOzon hat 3 · 6 = 18 Valenzelektronen, also 9 Paare. Ich nenne die Atome O(a), O(Mitte) und O(b).\n\n| | Bindungen | O(a) | O(Mitte) | O(b) |\n|---|---|---|---|---|\n| Formel I | O(a)=O(Mitte), O(Mitte)–O(b) | 2 freie Paare, Ladung 0 | 1 freies Paar, +1 | 3 freie Paare, −1 |\n| Formel II | O(a)–O(Mitte), O(Mitte)=O(b) | 3 freie Paare, −1 | 1 freies Paar, +1 | 2 freie Paare, 0 |\n\nKurz: O=O⁺–O⁻ ↔ ⁻O–O⁺=O\n\nProbe: 3 Bindungspaare + 6 freie Paare = 9 Paare. Alle Atome haben ein Oktett, die Gesamtladung ist 0. Die Ladung am mittleren O: Es zählt 2 + 3 = 5 Elektronen, also eines weniger als 6, deshalb +1.\n\n**2. Gleiche Bindungslängen**\n\nBeide Formeln sind gleichwertig und beschreiben das Molekül nur zusammen. Die Elektronen der Doppelbindung sind über beide Bindungen delokalisiert, jede liegt also zwischen einfach und doppelt. Das passt, weil 128 pm zwischen 121 pm und 147 pm liegt.\n\nMittlere Ladungen: außen je (0 + (−1)) / 2 = −½, in der Mitte +1. Die Summe ist 0.\n\nEs gibt nur eine Sorte Ozonmoleküle. Die beiden Formeln sind keine verschiedenen Stoffe, und die Moleküle springen auch nicht zwischen ihnen hin und her.\n\n**3. Ring**\n\nElektronen: 3 Bindungen + 3 · 2 freie Paare = 9 Paare, also 18 Elektronen. Jedes O zählt 4 + 2 = 6, ist also neutral. Die Oktetts sind auch erfüllt.\n\nTrotzdem ist der Ring keine Grenzstruktur des Ozons. Im Ring sind die beiden „äußeren“ Atome direkt aneinander gebunden, also müssten sie etwa 147 pm voneinander entfernt sein, und alle drei Abstände wären gleich. Gemessen sind aber 218 pm, da besteht keine Bindung. Bei Grenzstrukturen dürfen sich nur Elektronen verschieben, die Atome müssen an ihrem Platz bleiben. Ein Ringmolekül wäre deshalb ein anderes Molekül mit anderer Anordnung, also ein Isomer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark, [name], die Abgabe ist vollständig und durchgehend richtig:\n\n- **Grenzstrukturen:** Beide Formeln haben 18 Valenzelektronen und überall ein Oktett. Die Ladungen hast du richtig abgezählt (+1 in der Mitte, −1 am einfach gebundenen Außenatom), und deine Probe mit den 9 Elektronenpaaren ist sauber.\n- **Deutung:** Du hast 128 pm richtig zwischen Einfach- und Doppelbindung eingeordnet und die mittleren Ladungen korrekt berechnet (außen je −½, Mitte +1). Außerdem hast du klar gesagt, dass es nur eine Sorte Moleküle gibt, die nicht zwischen den Formeln hin- und herspringt.\n- **Ring:** Hier hast du genau richtig argumentiert. Der Ring hat zwar die richtige Elektronenzahl und keine Ladungen, ist aber anders verknüpft. Die 218 pm zeigen, dass zwischen den äußeren Atomen keine Bindung besteht. Deshalb ist der Ring keine Grenzstruktur.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel** „Mesomere Grenzstrukturen aufstellen und deuten“ jetzt, und es ist gespeichert. 🎉\n\nAls Nächstes ist **1 Lernkarte** fällig. Danach käme die Prüfung **„Farbstoff, Dünger, Pökelsalz“**, in der du Mesomerie an neuen Beispielen anwendest.\n\nSollen wir mit der Karte weitermachen, oder hast du erst noch Fragen zum Ozon?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ec85782-e8b4-5fd2-8352-588064ecd0ed",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6124f643-5fd7-564b-ad06-0645076ff075"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte aus „Halbjahr Q1“ ist jetzt im Kartenfenster für dich geöffnet. Bearbeite sie dort und bewerte dich selbst.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit der Prüfung „Farbstoff, Dünger, Pökelsalz“ oder einem anderen offenen Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-q1",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Farbstoff, Dünger, Pökelsalz\n\nDas ist eine **Prüfung**. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst einmal komplett ab. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab. Wenn du feststeckst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Es gibt **maximal 12 Punkte**.\n\n---\n\nHier geht es um drei Teilchen: ein Farbstoff-Ion, einen Dünger und ein Ion aus Pökelsalz. In den Formeln stehen die Wasserstoffatome direkt neben dem Atom, an dem sie hängen. Freie Elektronenpaare sind weggelassen. Du darfst deine Formeln genauso in eine Zeile schreiben. Sag dann in Worten dazu, wo freie Elektronenpaare und Ladungen sitzen.\n\nSo lang sind einfache und doppelte Bindungen gewöhnlich:\n\n| Bindung zwischen | einfach | doppelt |\n| --- | --- | --- |\n| C und C | 154 pm | 134 pm |\n| C und N | 147 pm | 128 pm |\n| C und O | 143 pm | 120 pm |\n| N und O | 145 pm | 121 pm |\n\n**A · Farbstoff und Dünger.** Mit Cyanin-Farbstoffen macht man Teile von Zellen unter dem Mikroskop sichtbar. Ein einfaches Modell für ihre farbigen Ionen hat eine Kette aus fünf Atomen:\n\n[H₂N–CH=CH–CH=NH₂]⁺\n\nWelches Stickstoffatom hat in dieser Formel ein freies Elektronenpaar, welches trägt die Ladung? Zeig es durch Zählen. Stell eine zweite Grenzstruktur auf, in der wieder nur ein einziges Atom geladen ist und jedes Kohlenstoff- und Stickstoffatom acht Elektronen um sich hat. Sag auch bei ihr, wo das freie Elektronenpaar und die Ladung sitzen. Prüfe sie: Stimmen die Zahl der Valenzelektronen, die Gesamtladung und die Elektronen um jedes Kohlenstoff- und Stickstoffatom?\n\nWie lang wären die vier Bindungen der Kette von links nach rechts, wenn die gezeigte Formel allein das Ion beschriebe? Was erwartest du bei einer Messung wirklich? Sag, welche Bindungen gleich lang sind und zwischen welchen Werten sie liegen. Welche Ladung trägt jedes Stickstoffatom im Mittel?\n\nHarnstoff ist einer der wichtigsten Dünger. Meist schreibt man ihn H₂N–CO–NH₂, mit einer Doppelbindung zwischen Kohlenstoff und Sauerstoff. Im Kristall misst man 126 pm zwischen Kohlenstoff und Sauerstoff und zweimal 134 pm zwischen Kohlenstoff und Stickstoff. Passt das zu der üblichen Formel? Schließe aus den drei Längen, welche Grenzstrukturen du insgesamt brauchst. Gib bei jeder an, welches Atom welche Ladung trägt. Wo ist das Molekül demnach im Mittel negativ, wo positiv? Begründe, warum keine der Formeln fehlen darf.\n\n**B · Pökelsalz.** Pökelsalz hält Wurst rot. Es enthält Nitrit-Ionen, NO₂⁻. Beide Bindungen im Ion sind 124 pm lang. Emil kennt zwei Formeln für das Ion, O=N–O⁻ und ⁻O–N=O. Er sagt: „Beide haben gleich viele Elektronen und dieselbe Ladung. Es gibt also zwei Sorten Nitrit-Ionen, zwei Isomere. Sie verwandeln sich ständig ineinander, viel schneller, als man messen kann. Darum misst man an jeder Bindung den Mittelwert aus einer einfachen und einer doppelten.“ Was stimmt daran, was nicht? Prüfe Emils Mittelwert mit der Tabelle. Erkläre dann richtig, was die beiden Formeln zusammen über das Ion sagen.\n\n---\n\nViel Erfolg! Schick mir alles zusammen, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6124f643-5fd7-564b-ad06-0645076ff075"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5aefd51-2de4-590c-903f-286d043a8c30"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung „Farbstoff, Dünger, Pökelsalz“**\n\n## A · Farbstoff\n\n**Gezeigte Formel:** [H₂N–CH=CH–CH=NH₂]⁺\n- Linkes N: 3 Bindungen (2 H, 1 C) und 1 freies Paar. Es zählt 2 + 3 = 5 Elektronen, ist also neutral.\n- Rechtes N: 4 Bindungen (2 H, Doppelbindung zum C) und kein freies Paar. Es zählt 4 statt 5, trägt also **+1**.\n\n**Zweite Grenzstruktur:** [H₂N=CH–CH=CH–NH₂]⁺\nHier hat das linke N kein freies Paar und die Ladung +1. Das rechte N hat ein freies Paar und ist neutral.\n\n**Prüfung:**\n- Valenzelektronen: 3 · 4 (C) + 2 · 5 (N) + 7 · 1 (H) − 1 = 28, also 14 Paare.\n- In der Formel: 4 N–H, 3 C–H, 4 Bindungen in der Kette, 2 zweite Bindungen der Doppelbindungen und 1 freies Paar = 14 Paare.\n- Gesamtladung +1.\n- Jedes C hat 4 Bindungen und jedes N entweder 4 Bindungen oder 3 Bindungen und 1 freies Paar, also überall 8 Elektronen.\n\n**Längen, wenn nur die erste Formel gelten würde:** 147 pm (C–N), 134 pm (C=C), 154 pm (C–C), 128 pm (C=N).\n\n**Erwartung bei der Messung:** Beide Grenzstrukturen sind gleichwertig, die Kette ist also symmetrisch.\n- Die beiden äußeren C–N-Bindungen sind gleich lang und liegen zwischen 128 und 147 pm.\n- Die beiden inneren C–C-Bindungen sind gleich lang und liegen zwischen 134 und 154 pm.\n- Jedes N trägt im Mittel **+½**.\n\n## A · Harnstoff\n\n**Passt die übliche Formel?** Nein, nicht allein. Nach ihr müsste C=O etwa 120 pm lang sein und C–N etwa 147 pm. Gemessen sind aber 126 pm (zwischen 120 und 143) und 134 pm (zwischen 128 und 147). C–O hat also nur teilweise Doppelbindungscharakter, und beide C–N-Bindungen haben auch etwas davon.\n\n**Grenzstrukturen** (24 Valenzelektronen, 12 Paare):\n\n| | Formel | freie Paare | Ladungen |\n|---|---|---|---|\n| I | H₂N–C(=O)–NH₂ | O: 2, jedes N: 1 | keine |\n| II | H₂N=C(–O)–NH₂ | O: 3, linkes N: 0, rechtes N: 1 | linkes N +1, O −1 |\n| III | H₂N–C(–O)=NH₂ | O: 3, linkes N: 1, rechtes N: 0 | rechtes N +1, O −1 |\n\n**Ladung im Mittel:** O ist negativ, beide N sind positiv (gleich stark), C ist in allen drei Formeln formal neutral. Genaue Bruchteile kann ich nicht angeben, weil Formel I nicht gleichwertig zu II und III ist und sie deshalb nicht gleich viel beitragen müssen.\n\n**Warum keine fehlen darf:**\n- Ohne I wäre in keiner übrigen Formel C=O doppelt. Die Bindung müsste dann etwa 143 pm lang sein, gemessen sind 126 pm.\n- Ohne II wäre die linke C–N-Bindung nie doppelt. Sie müsste etwa 147 pm lang sein, gemessen sind 134 pm.\n- Ohne III gilt dasselbe für die rechte C–N-Bindung. Außerdem wären die beiden C–N-Bindungen dann nicht gleich lang.\n\n## B · Nitrit\n\n**Was an Emils Aussage stimmt:** Beide Formeln haben gleich viele Elektronen (5 + 2 · 6 + 1 = 18) und die Ladung −1.\n\n**Was nicht stimmt:**\n- Es sind keine Isomere. Die Atome sind in beiden gleich verknüpft (O–N–O), nur die Elektronen sind anders verteilt.\n- Es gibt nur eine Sorte Nitrit-Ionen, und nichts wandelt sich ineinander um, auch nicht sehr schnell.\n- Sein Mittelwert passt nicht: (145 + 121) / 2 = 133 pm, gemessen sind aber 124 pm. Die Bindungen sind also deutlich kürzer und näher an der Doppelbindung. „Zwischen einfach und doppelt“ heißt nicht automatisch „genau in der Mitte“.\n\n**Richtige Deutung:** O=N–O⁻ ↔ ⁻O–N=O sind zwei Grenzstrukturen, die nur **zusammen** das eine Ion beschreiben. In beiden hat N ein freies Paar. Ein Elektronenpaar der Doppelbindung ist über beide N–O-Bindungen delokalisiert. Deshalb sind beide gleich lang (124 pm, zwischen 121 und 145 pm), und jedes O trägt im Mittel **−½**, das N ist formal neutral.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nNach meiner Einschätzung hast du die Prüfung „Farbstoff, Dünger, Pökelsalz“ bestanden, und sie ist gespeichert.\n\n**A · Farbstoff, Grenzstrukturen: 3/3**\nDu hast das freie Paar (links) und die Ladung +1 (rechts) durch Zählen richtig zugeordnet. Die zweite Grenzstruktur [H₂N=CH–CH=CH–NH₂]⁺ stimmt, ebenso die Zuordnung in ihr. Deine Probe ist vollständig: 28 Valenzelektronen, 14 Paare, die richtig aufgeschlüsselt sind (13 Bindungen + 1 freies Paar), Gesamtladung +1 und überall ein Oktett.\n\n**A · Farbstoff, Bindungslängen: 3/3**\nDie vier Werte 147 / 134 / 154 / 128 pm hast du richtig abgelesen. Du hast erkannt, dass beide C–N-Bindungen gleich lang sind (zwischen 128 und 147 pm) und beide C–C-Bindungen auch (zwischen 134 und 154 pm). Die mittlere Ladung von +½ je N stimmt ebenfalls.\n\n**A · Harnstoff: 3/3**\nDu hast sauber rückwärts geschlossen: C–O ist zu lang für eine Doppelbindung, C–N zu kurz für eine Einfachbindung. Daraus hast du die drei richtigen Grenzstrukturen mit O⁻ und N⁺ abgeleitet, ohne ein Atom zu verschieben. Deine Begründung, warum keine Formel fehlen darf, ist für jede der drei Formeln schlüssig. Besonders gut: Du hast bewusst keine genauen Bruchteile angegeben, weil Formel I nicht gleichwertig zu II und III ist. Das ist fachlich genau richtig.\n\n**B · Nitrit: 3/3**\nDu hast zuerst festgehalten, was an Emils Aussage stimmt (gleiche Elektronenzahl und Ladung). Dann hast du die Isomere und das „Hin- und Herverwandeln“ begründet zurückgewiesen, mit dem Argument der gleichen Verknüpfung und der einen Sorte Ionen. Emils Mittelwert hast du mit 133 pm berechnet und mit den gemessenen 124 pm verglichen. Dein Zusatz „zwischen heißt nicht automatisch genau in der Mitte“ ist eine schöne Beobachtung.\n\n**Vergleich mit der Musterlösung:** Sie argumentiert in allen Teilen genauso wie du. Ein Gedanke darin lässt sich gut merken: Beim Cyanin-Ion entsteht die zweite Formel, indem das freie Paar links zur Bindung wird, jedes Bindungspaar eine Stelle nach rechts „rückt“ und am rechten Ende ein Bindungspaar zum freien Paar wird. So findest du bei längeren Ketten schnell alle Grenzstrukturen.\n\n---\n\nAls nächstes Thema steht **„Radikalische Substitution mechanistisch darstellen“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6124f643-5fd7-564b-ad06-0645076ff075",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e5aefd51-2de4-590c-903f-286d043a8c30"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 27.2,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Radikalische Substitution mechanistisch darstellen\n\nDurch die Rohre unter deiner Straße strömt Erdgas, oft seit Jahrzehnten, ohne sie anzugreifen. Es besteht vor allem aus Methan, CH₄, und das reagiert mit fast nichts. Mischt man Methan im Dunkeln mit Chlor, passiert auch nichts. Fällt aber helles Licht darauf, verschwindet die gelbgrüne Farbe des Chlors, und es entstehen Chlormethan und Chlorwasserstoff:\n\nCH₄ + Cl₂ → CH₃Cl + HCl\n\nEin Chloratom ersetzt ein Wasserstoffatom. So einen Tausch nennt man **Substitution**.\n\n**Die Frage dabei ist: Was tut das Licht?**\n\nWie möchtest du einsteigen?\n\n1. **Erst eine Idee von dir:** Was könnte das Licht mit dem Chlormolekül Cl–Cl machen, damit die Reaktion in Gang kommt?\n2. **Erklärung zuerst:** Ich zeige dir Schritt für Schritt, wie die Kettenreaktion abläuft.\n3. **Direkt zur Übungsaufgabe**, wenn du das Thema schon kennst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3be2d0b7-c22f-57d4-886a-10fc04a629f5"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5aefd51-2de4-590c-903f-286d043a8c30",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 1.9
+   }
+  }
+ ]
+}

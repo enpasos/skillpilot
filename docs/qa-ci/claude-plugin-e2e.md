@@ -253,6 +253,9 @@ hosted Claude.
 Learning sessions, the transport token, permanent IDs, capabilities and
 e-mail addresses are replaced before the report is written. Learners are
 synthetic and exist only in the test schema.
+Claude Code tells the coach model the e-mail address of the account it is
+signed in to, and the coach now and then calls the learner by the first name
+in it. The names in that address are replaced by `[name]`.
 
 ## Cost and duration
 
@@ -347,7 +350,17 @@ Every evidence file states that layer and
   The learner leaves such a task open when it needs a supervised laboratory
   (`personaAddition` of the course) or was in progress for more than
   `stallTurns` turns of the walk (`leaveText`). The evidence names these
-  tasks under `leftOpen`. The learner pauses once in every block, while its
+  tasks under `leftOpen`. A task that says itself that the performance stays
+  open and asks for planning, prediction or evaluation is worked on in full.
+  An experiment with food is done at home and
+  reported with its readings. `--model` and `--learner-model` choose the
+  models of a walk. A host may answer single messages with another model than
+  the one named, as Sonnet 5.6 did for learners in Chemistry. Such a turn is no
+  evidence and ends the walk with an error. Chemistry therefore walks with
+  Sonnet 5.5 for the learner. A walk that stays outside its focus for more
+  than `stallTurns` turns ends, and the blocks left over are walked with
+  `--blocks`. An exam on a goal of these blocks belongs to the focus wherever
+  it stands in the view. The learner pauses once in every block, while its
   middle goal is in progress. In a block with one goal the pause follows a real
   answer. If the coach stored that goal earlier, the pause falls at the closing
   task and the evidence lists it as a finding.
@@ -356,6 +369,11 @@ Every evidence file states that layer and
   text, never a tool result, solution, rubric or catalog. In a block it picks
   the option the coach recommends, otherwise the first. In a whole walk it
   replies "weiter" to an offer.
+  Some goals of a school course ask for sources the learner finds. The course
+  names them under `researchGoalIds`, and only while one of them is in progress
+  the learner can search and read the public web. The pages of this project,
+  which carry the solutions, are blocked (`research.blockedDomains`). The
+  evidence lists each look-up of a turn under `learnerResearch`.
   The program rates the cards the coach opens in the same turn, including
   the last turn before a pause or the end of a conversation. A ready batch
   needs one stored rating per card (up to 20). An empty box needs none.

@@ -1,0 +1,804 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "d94f105d-0b61-57da-afe1-4b5bcb2aee7c",
+ "label": "tailor-made-plastics",
+ "title": "Kunststoffe nach Maß",
+ "taskId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+ "contentSha256": "sha256:8ee0d9ddc9cd44ddb895c6e3629dde889fccc34004a0605835e8b1d5e229c2f5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback tailor-made-plastics: 11.5 of 12 points",
+  "connector: turn 13: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:78519252181e9ffdbf687532ea3b659244633c677b309a1c2f251890a28f294d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ea9d7e52",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "why-an-egg-sets-when-boiled",
+   "tailor-made-plastics"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 38,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-ea9d7e52/autopilot/walk-autopilot-transcript-38.json",
+   "finalSha256": "sha256:8d5b0583378dd6399339b23af751a832ae04cfc92bca969673db7ed688cacec2",
+   "sha256": "sha256:532b75b08c67be42dd7765c876a7d808eade5454c5754d2ffc23bd25219970ec",
+   "bytes": 142937,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 9,
+   "firstGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+   "chosenBy": "backend",
+   "startedInTurn": 8
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+     "completed": true,
+     "turn": 11,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+     "completed": true,
+     "turn": 14,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 12,
+   "conversation": 3,
+   "stoppedAtGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 13,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:75d99b49c8dfe790ec30f511e1fa2ec9ec53e12e3392713012ac61de252132c4",
+    "rubricRevision": "sha256:4dff55d5edd55aa61126b4f05f3ecd035492a31fec3785c8ee9c3f3fa5f98f9f",
+    "fingerprint": "sha256:d22628be223601f00052b1ad1eb0345f00acd76abfb8e667d4979f98c7423b1c",
+    "passedAt": "2026-12-24T15:48:56.636320Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 15,
+   "taskCoverage": 0.991,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:75d99b49c8dfe790ec30f511e1fa2ec9ec53e12e3392713012ac61de252132c4",
+    "rubricRevision": "sha256:4dff55d5edd55aa61126b4f05f3ecd035492a31fec3785c8ee9c3f3fa5f98f9f",
+    "fingerprint": "sha256:d22628be223601f00052b1ad1eb0345f00acd76abfb8e667d4979f98c7423b1c",
+    "passedAt": "2026-12-24T15:48:56.636320Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+   "toTitle": "Polymerhydrolyse aus Bindungen und Produkten erklären",
+   "to": {
+    "block": "plastics-in-the-loop",
+    "unitId": "a0b760a0-ff02-5885-8e25-32b8f1d8d759"
+   },
+   "turn": 16,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 8,
+   "goalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:46:32.050Z",
+   "endedAt": "2026-12-24T15:47:23.518Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:47:24.417Z",
+   "endedAt": "2026-12-24T15:49:03.245Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3aef6d91-04ff-5ec7-b92e-ccf330d9816a": "Thermisches Verhalten von Kunststoffen erklären",
+  "2652caef-b557-58b9-9b28-70db62625ce5": "Eigenschaftsprofile von Polymeren",
+  "2c49c88d-bd09-540c-bbe2-3299dabc13d1": "Drei Teile einer Drohne",
+  "69f2ecbb-ac0a-5d3a-8084-2142706e1161": "Polymerhydrolyse aus Bindungen und Produkten erklären",
+  "c5aa6f14-b004-5afd-a8da-9d243785d674": "Ein Enzym auf Reisen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 0.726,
+  "learnerUsd": 0.1972,
+  "totalUsd": 0.9232
+ },
+ "startedAt": "2026-12-24T15:46:32.050Z",
+ "finishedAt": "2026-12-24T15:49:03.245Z",
+ "transcript": [
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Weg der Lipase**\n\n**Säure am Paar –COO⁻ / –NH₃⁺:**\n1. Bei pH 2 gibt es viele H₃O⁺-Ionen. Die Carboxylatgruppe nimmt ein H⁺ auf: –COO⁻ + H₃O⁺ → –COOH + H₂O.\n2. Die Gruppe –COOH ist ungeladen. Die Anziehung zur –NH₃⁺-Gruppe (Ionenbindung/Salzbrücke) fällt weg. Die Aminogruppe bleibt bei pH 2 protoniert.\n3. Das passiert an vielen Stellen, und die Faltung verliert ihren Halt. Die Kette entfaltet sich (Denaturierung).\n4. Damit ändert sich auch die Form des aktiven Zentrums. Das Fett passt nicht mehr hinein, die Lipase spaltet es nicht mehr.\n5. Die Peptidbindungen bleiben ganz, nur die Gestalt geht verloren.\n\n**Die drei Personen:**\n- **Ben:** Das Apfelmus hat pH 3,5, das ist unter 5,5. Der Überzug bleibt ganz und schützt die Lipase im Magen (pH 1–3). Erst im Dünndarm (pH 6–8) löst er sich auf und setzt die Lipase frei. Bei Ben kommt wirksame Lipase an.\n- **Cem:** Der Pudding hat pH 6,6, das ist über 5,5. Der Überzug löst sich schon im Pudding auf. Die freie Lipase ist dann eine Stunde lang ungeschützt und gelangt in den Magen. Dort denaturiert die Säure sie. Bei Cem kommt keine wirksame Lipase an.\n- **Dana:** Beim Zerkauen wird der Überzug mechanisch zerstört, obwohl das Apfelmus sauer ist. Die Lipase liegt frei vor und wird im Magen denaturiert. Bei Dana kommt keine wirksame Lipase an.\n\nNur bei Ben kommt wirksame Lipase an.\n\n**Die Röhrchen:**\n- **Röhrchen 3 = 4 °C.** Es ist klar und hat 98 % Wirkung. Kälte verändert die Gestalt nicht, die Lipase bleibt intakt.\n- **Röhrchen 4 = 85 °C.** Es hat Flocken und nur 1 % Wirkung. Hitze entfaltet die Lipase, die unpolaren Teile lagern sich zwischen den Ketten zusammen, und die Proteine flocken aus. Das ist irreversibel.\n- **Röhrchen 2 = Natriumsulfat.** Es hat Flocken, aber 95 % Wirkung. Das Salz bindet viel Wasser, die Proteine verlieren ihre Hydrathülle und flocken aus. Die Gestalt bleibt aber erhalten. Nach dem Entfernen des Salzes lösen sie sich wieder und wirken wieder (reversibel).\n- **Röhrchen 1 = Salzsäure pH 2.** Es ist klar und hat nur 3 % Wirkung. Die Lipase ist denaturiert.\n\n**Warum bei pH 2 keine Flocken entstehen:** Die Lipase gleicht ihre Ladungen bei pH 5,0 im Mittel aus. Dort wäre sie am schlechtesten löslich. Bei pH 2 sind die –COO⁻-Gruppen protoniert, die –NH₃⁺-Gruppen bleiben. Alle Ketten tragen deshalb überwiegend positive Ladung. Gleiche Ladungen stoßen sich ab, und die Ketten umgeben sich mit Wasser. Sie bleiben gelöst und flocken nicht aus, obwohl die Gestalt zerstört ist.\n\n**B · Von selbst zurück?**\n\n**Was stimmt:** Salzsäure ändert die Reihenfolge der Aminosäuren nicht, weil sie die Peptidbindungen nicht spaltet. Die Primärstruktur bleibt erhalten. Auch der pH-Wert im Dünndarm passt für Lipase wieder.\n\n**Was nicht stimmt:** Röhrchen 1 wurde auf pH 7 und 37 °C zurückgebracht und wirkt trotzdem nur zu 3 %. Die Lipase faltet sich also nicht von selbst richtig zurück. Die entfalteten Ketten finden nicht in ihre alte Gestalt zurück. Sie verknäueln sich anders oder lagern sich aneinander, und die Salzbrücken bilden sich nicht an den richtigen Stellen. Das aktive Zentrum entsteht nicht neu. Der Überzug ist deshalb nicht überflüssig, sondern schützt die Lipase vor der Säure.\n\n**Pepsin:** Pepsin spaltet Peptidbindungen. Die entfaltete Lipase ist dafür gut zugänglich. Im Magen würde die Kette in kurze Stücke zerlegt, und dann ändert sich die Reihenfolge der Aminosäuren doch. Tims erster Satz gilt nur für die Säure allein, im Magen aber nicht mehr. Aus kurzen Stücken kann sich die Lipase nie wieder zusammenfalten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist die Prüfung „Ein Enzym auf Reisen“ damit bestanden und gespeichert.\n\n**Teil A, Weg der Lipase (3 von 3):** Du hast den Weg von –COO⁻ + H₃O⁺ → –COOH + H₂O bis zum Verlust der Tasche für das Fett richtig beschrieben. Auch die Gleichung stimmt. Zu den Personen hast du richtig begründet, dass nur bei Ben wirksame Lipase im Dünndarm ankommt. Bei Cem löst sich der Überzug schon im Pudding auf. Bei Dana zerbricht er beim Kauen.\n\n**Röhrchen (3 von 3):** Du hast alle vier Zuordnungen richtig begründet: 1 Salzsäure, 2 Natriumsulfat, 3 Kälte, 4 Hitze. Dass Röhrchen 1 trotz verlorener Gestalt klar bleibt, hast du mit der gleichen positiven Ladung der Ketten bei pH 2 erklärt, die sich abstoßen. Das ist genau die Musterlösung.\n\n**Teil B, Tims Schluss (3 von 3):** Du hast ihn mit den 3 % aus Röhrchen 1 widerlegt, obwohl dort wieder pH 7 herrschte. Du hast richtig gesagt, dass sein erster Satz für die Säure allein stimmt. Außerdem hast du erkannt, dass Pepsin die Kette zerschneidet.\n\n**Ein Hinweis zur Vertiefung:** Die Musterlösung nennt einen weiteren möglichen Grund dafür, dass die Lipase nach der Säure nicht zurückfaltet. Beim Neutralisieren von pH 2 auf pH 7 durchläuft die Lösung pH 5,0, wo sich die Ladungen ausgleichen. Dann fällt die Abstoßung weg, und freiliegende unpolare Teile verschiedener Ketten lagern sich zusammen. Das ist dieselbe Idee wie bei der Hitze.\n\n**Wie geht es weiter?** Es sind 1 Lernkarte zu dieser Einheit fällig. Ich schlage vor, sie zuerst zu machen. Danach wäre das nächste Thema **„Thermisches Verhalten von Kunststoffen erklären“** (Glasübergang und Schmelzbereich).\n\nPasst das für dich, oder möchtest du noch bei der Lipase bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 21.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Heute ist in deinen Lernkarten zu „Halbjahr Q1“ 1 Karte fällig. Du kannst sie jetzt in der Karten-Komponente üben. Sag mir danach Bescheid, dann machen wir mit deinem aktiven Lernziel weiter: „Thermisches Verhalten von Kunststoffen erklären“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2652caef-b557-58b9-9b28-70db62625ce5"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-q1",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Karte geübt und bewertet. Lass uns mit dem Lernziel „Thermisches Verhalten von Kunststoffen erklären“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Thermisches Verhalten von Kunststoffen erklären\n\n**Ausgangsfrage:** Eine Polypropylen-Dose aus dem Gefrierfach (−18 °C) zerspringt, wenn sie herunterfällt. Dieselbe Dose bleibt bei Zimmertemperatur ganz. In der Spülmaschine behält sie bei 70 °C ihre Form. Warum verhält sich derselbe Kunststoff so verschieden?\n\nDas Lernziel hat drei Bausteine:\n- Glasübergang: Hier werden Kettenabschnitte beweglich.\n- Schmelzbereich: Hier gleiten ganze Ketten aneinander vorbei.\n- Der Einfluss von Bau und Vernetzung der Ketten.\n\nHast du dazu schon eine Idee? Wenn du mit dem Thema neu bist oder unsicher bist, erkläre ich es dir gern an einem Beispiel.\n\nWenn du gleich starten möchtest, bearbeite diese Aufgabe: **Heißer Tee und flüssiger Stickstoff**\n\n1. Jemand gießt Tee von 90 °C in eine leere PET-Flasche. Die Flasche wird weich und verzieht sich, schmilzt aber nicht. PET hat seinen Glasübergang bei etwa 75 °C und seinen Schmelzbereich um 255 °C. Erkläre, was mit den Ketten geschieht.\n2. Zwei Folien bestehen aus Polyethylen, dessen Ketten nur Kohlenstoff und Wasserstoff enthalten. In der einen sind die Ketten fast unverzweigt, in der anderen tragen sie viele Seitenäste. Eine Folie schmilzt um 110 °C, die andere um 130 °C. Welche ist welche? Begründe.\n3. Eine Lehrkraft kühlt zwei Stücke eines Gummischlauchs in flüssigem Stickstoff auf −196 °C. Das erste zerspringt unter dem Hammer wie Glas. Das zweite wird langsam wieder warm und ist danach so elastisch wie vorher. Der Glasübergang des Gummis liegt bei etwa −70 °C. Erkläre beides. Könnte man die Splitter durch Erhitzen wieder zu einem Schlauch verschmelzen?\n\nSchreib mir deine Überlegungen in eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2652caef-b557-58b9-9b28-70db62625ce5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1 (PET-Flasche):**\nDer Tee hat 90 °C und liegt damit über dem Glasübergang (75 °C). Dadurch werden Kettenabschnitte beweglich, und die Flasche wird weich und verzieht sich. 90 °C liegen aber weit unter dem Schmelzbereich (255 °C). Deshalb gleiten die ganzen Ketten noch nicht aneinander vorbei, denn sie werden durch Nebenvalenzkräfte, Verschlaufungen und vermutlich kristalline Bereiche zusammengehalten. Der Kunststoff wird also zäh-weich, aber nicht flüssig.\n\n**Zu 2 (Polyethylen-Folien):**\n- Die Folie mit den fast unverzweigten Ketten schmilzt bei 130 °C.\n- Die Folie mit vielen Seitenästen schmilzt bei 110 °C.\n\nBegründung: Unverzweigte Ketten können sich dicht und parallel packen. Sie sind sich dann auf langer Strecke nah, und die van-der-Waals-Kräfte (zwischen unpolaren C-H-Ketten) addieren sich. Man braucht mehr Energie, also eine höhere Temperatur, damit die Ketten aneinander vorbeigleiten. Seitenäste halten die Ketten auf Abstand. Die Packung ist lockerer, die Wechselwirkungen sind schwächer, und der Schmelzbereich liegt niedriger.\n\n**Zu 3 (Gummischlauch in flüssigem Stickstoff):**\n- Bei −196 °C liegt der Gummi weit unter dem Glasübergang (−70 °C). Die Kettenabschnitte sind eingefroren und können einem Schlag nicht mehr ausweichen. Der Schlauch ist hart und spröde und zerspringt wie Glas.\n- Das zweite Stück wurde nicht geschlagen und wird wieder warm. Oberhalb von −70 °C werden die Kettenabschnitte wieder beweglich, und der Gummi ist wieder elastisch. Es ist nichts kaputtgegangen. Die Ketten sind weitmaschig vernetzt, und die Vernetzung stellt die Form nach einer Dehnung wieder her.\n- Die Splitter lassen sich vermutlich nicht durch Erhitzen verschmelzen. Die Ketten sind durch Atombindungen fest miteinander verbunden, deshalb können sie nicht aneinander vorbeigleiten, und es gibt keinen Schmelzbereich. Bei zu starkem Erhitzen würde der Gummi eher verbrennen oder sich zersetzen. Das Verschmelzen würde nur bei Thermoplasten gehen, die nicht vernetzt sind.\n\nIst das so richtig? Bei Aufgabe 1 bin ich nicht sicher, ob die Kristallinität wirklich dazugehört oder ob die Verschlaufungen als Erklärung genügen.",
+   "coach": [
+    "Deine Antworten sind richtig. Nach meiner Einschätzung ist das Lernziel „Thermisches Verhalten von Kunststoffen erklären“ damit gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **PET-Flasche:** Du hast sauber getrennt. Über dem Glasübergang (75 °C) werden Kettenabschnitte beweglich, deshalb wird die Flasche weich. Weit unter dem Schmelzbereich (255 °C) gleiten die ganzen Ketten nicht aneinander vorbei, deshalb fließt sie nicht.\n- **Polyethylen-Folien:** Du hast die richtige Zuordnung gewählt. Die Folie mit unverzweigten Ketten schmilzt bei 130 °C. Deine Begründung stimmt: Die Ketten packen sich dichter und ordnen sich besser, und die van-der-Waals-Kräfte addieren sich.\n- **Gummischlauch:** Unter dem Glasübergang sind die Kettenabschnitte eingefroren, deshalb zerspringt er. Beim Erwärmen ist er wieder elastisch. Die Splitter lassen sich nicht verschmelzen, weil die Ketten vernetzt sind und nicht aneinander vorbeigleiten können.\n\n**Zu deiner Frage:** Kristalline Bereiche gehören bei PET dazu. PET ist teilkristallin, und diese geordneten Bereiche halten die Flasche über dem Glasübergang zusammen. Sie lösen sich erst im Schmelzbereich auf. Dass du „vermutlich“ geschrieben hast, war also eine gute Vorsicht, und die Vermutung stimmt. Die Verschlaufungen tragen zusätzlich bei, aber die Kristallinität ist hier die zentrale Erklärung.\n\nAls Nächstes wäre das Lernziel „Eigenschaftsprofile von Polymeren“ dran. Dabei geht es darum, wie Monomere, ihre Verknüpfung und Zusätze wie Weichmacher einem Kunststoff seine Eigenschaften geben. Passt das für dich, oder möchtest du zuerst noch beim Glasübergang und Schmelzbereich bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 14
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen. Das Ziel „Thermisches Verhalten von Kunststoffen erklären“ ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaftsprofile von Polymeren\n\nEin Fensterrahmen ist hart, die Hülle eines Kabels lässt sich biegen. Beide können aus PVC sein. Nach vielen Jahren wird aber auch die Kabelhülle hart und bekommt Risse. Warum?\n\n**Die Kette.** PVC entsteht aus dem Monomer Chlorethen, CH₂=CHCl. Beim Verknüpfen liefert ein Elektronenpaar der Doppelbindung die Bindungen zu den Nachbarn:\n\n−CH₂−CHCl−CH₂−CHCl−CH₂−CHCl−\n\nChlor zieht die Bindungselektronen zu sich. Dadurch trägt es δ⁻ und die Nachbar-Kohlenstoffatome tragen δ⁺. Zwischen den Ketten wirken deshalb Dipolkräfte. Sie halten die Ketten fest, und der Glasübergang liegt bei etwa 80 °C. Bei Zimmertemperatur ist PVC also hart. Das passt für ein Fenster.\n\n**Der Weichmacher.** Für das Kabel mischt man kleine Moleküle zwischen die Ketten. Sie halten die Ketten auf Abstand. Die Ketten ziehen sich schwächer an, und der Glasübergang sinkt unter 0 °C. Schon im Zimmer sind die Kettenabschnitte beweglich, und das Kabel lässt sich biegen.\n\nDer Weichmacher wird aber nicht Teil der Kette. Ihn halten nur Kräfte zwischen den Molekülen. Mit den Jahren wandert er an die Oberfläche und verdunstet. Die Ketten rücken wieder zusammen, der Glasübergang steigt, und die Hülle wird spröde. Manche Weichmacher schaden außerdem der Gesundheit. In Spielzeug sind einige verboten.\n\n**Zusätze im Überblick.** Frag zuerst, was das Teil aushalten muss. Such dann eine Kette, die das von sich aus kann. Was noch fehlt, liefert ein Zusatz, und jeder hat seinen Preis:\n\n| Zusatz | Nutzen | Nachteil |\n| --- | --- | --- |\n| Farbpigment | färbt, hält Licht ab | dunkle Teile werden in der Sonne heiß |\n| Füllstoff (z. B. Glasfasern) | macht steif | macht schwer |\n| Flammschutzmittel | bremst das Brennen | manche sind giftig |\n| Antistatikum | leitet Ladung ab | wirkt in trockener Luft schlecht |\n\n**Deine Aufgabe: Eine Rutsche für den Spielplatz**\n\nEine Rutsche steht das ganze Jahr im Freien. Sie soll bei −15 °C einen Stoß aushalten und in der Sommersonne bei 60 °C ihre Form behalten. Sie soll nicht ausbleichen und Kindern keine elektrischen Schläge versetzen. Zwei Kunststoffe stehen zur Wahl. Die Werte sind Modellangaben.\n\n| Kunststoff | Monomer | Glasübergang | Schmelzbereich |\n| --- | --- | --- | --- |\n| 1 | CH₂=CH₂ | unter −70 °C | um 130 °C |\n| 2 | CH₂=CH−CH₃ | etwa −10 °C | um 160 °C |\n\n1. Schreib von jeder Kette einen Ausschnitt aus drei Monomeren auf. Welcher Kunststoff passt besser? Begründe mit den Werten. Erkläre mit dem Bau der Ketten, warum sich die Glasübergänge unterscheiden.\n2. Vier Zusätze liegen bereit: ein Farbpigment, ein Weichmacher, Glasfasern und ein Antistatikum. Welche nimmst du, und welche lässt du weg? Nenn für jeden gewählten Zusatz Nutzen und Nachteil.\n3. Das Antistatikum sammelt sich an der Oberfläche und zieht dort Feuchtigkeit aus der Luft an. Über diesen feuchten Film fließt die Ladung ab. Nach drei Jahren im Regen knistert es auf der Rutsche wieder. Erkläre das und vergleiche es mit der spröden Hülle eines alten Kabels aus weichem PVC. Was könnte man bei der nächsten Rutsche anders machen?\n\nNimm dir Zeit. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "69f2ecbb-ac0a-5d3a-8084-2142706e1161"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+      "expectedStateVersion": "15"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ketten und Wahl**\n\nKunststoff 1 (aus Ethen), Ausschnitt aus drei Monomeren:\n−CH₂−CH₂−CH₂−CH₂−CH₂−CH₂−\n\nKunststoff 2 (aus Propen), Ausschnitt aus drei Monomeren:\n−CH₂−CH(CH₃)−CH₂−CH(CH₃)−CH₂−CH(CH₃)−\n\nAnforderungen: Bei −15 °C darf die Rutsche nicht spröde sein, also muss der Glasübergang deutlich unter −15 °C liegen. Bei 60 °C soll die Form halten, also muss der Schmelzbereich deutlich über 60 °C liegen.\n\n- Kunststoff 1: Tg unter −70 °C, also bei −15 °C weit darüber, die Ketten sind beweglich, der Stoß wird ausgehalten. Schmelzbereich um 130 °C, also bei 60 °C noch fest. Beides passt.\n- Kunststoff 2: Tg etwa −10 °C. Bei −15 °C liegt man darunter, also im glasartigen, spröden Bereich. Das passt nicht. Der Schmelzbereich wäre mit 160 °C zwar gut.\n\nIch nehme Kunststoff 1.\n\nUnterschied der Glasübergänge: Kunststoff 2 hat an jedem zweiten Kohlenstoffatom eine CH₃-Gruppe als Seitengruppe. Sie behindert die Drehung um die Bindungen in der Kette und die Ketten können sich schlechter aneinander vorbeibewegen. Es braucht mehr Wärme, bis die Abschnitte beweglich sind, deshalb ist Tg höher. Kunststoff 1 hat keine Seitengruppen, die Kette ist glatt und beweglich, Tg ist sehr niedrig. (Beides sind unpolare Ketten, es liegt also nicht an Dipolkräften wie beim PVC, sondern an der Sperrigkeit.)\n\n**2. Zusätze**\n\n- Farbpigment: nehmen. Nutzen: färbt und hält Licht ab, die Rutsche bleicht nicht aus. Nachteil: dunkle Teile werden in der Sonne heiß. Also eine helle Farbe wählen, sonst verbrennen sich Kinder oder das Material kommt dem Schmelzbereich näher.\n- Antistatikum: nehmen. Nutzen: leitet Ladung ab, keine Schläge. Nachteil: wirkt in trockener Luft schlecht (und siehe Aufgabe 3).\n- Glasfasern: eher weglassen. Sie machen steif, aber Kunststoff 1 hält den Stoß bei Kälte schon von selbst aus, und sie machen schwerer. Wenn die Rutsche formstabiler sein müsste, könnte man wenig davon nehmen.\n- Weichmacher: weglassen. Kunststoff 1 ist schon beweglich genug, und der Weichmacher würde mit der Zeit wandern und verdunsten. Außerdem können manche gesundheitsschädlich sein, und das ist bei Kindern ein Problem.\n\n**3. Das Knistern nach drei Jahren**\n\nDas Antistatikum liegt als Film an der Oberfläche. Regen spült es nach und nach ab, und die Sonne und das Benutzen tragen es auch ab. Ohne den feuchten Film kann die Ladung nicht mehr abfließen, und es knistert wieder. Der Zusatz ist nicht in die Kette eingebaut, sondern wird nur durch Kräfte zwischen den Molekülen gehalten.\n\nVergleich mit dem Kabel: Auch dort ist der Weichmacher nicht Teil der Kette. Er wandert heraus und verdunstet, und die Hülle wird spröde. In beiden Fällen geht ein Zusatz verloren, der nur lose in oder auf dem Kunststoff sitzt, und die Eigenschaft verschwindet mit ihm. Der Unterschied: Beim Kabel verändert sich der Glasübergang (er steigt), bei der Rutsche geht die Oberflächeneigenschaft verloren, die Kette selbst bleibt gleich.\n\nWas man anders machen könnte: Das Antistatikum nicht nur außen anlagern lassen, sondern fest einbauen, zum Beispiel leitfähige Teilchen (etwa Ruß, der aber schwarz macht und heiß wird) gleichmäßig im ganzen Kunststoff verteilen, oder Moleküle verwenden, die an die Kette gebunden sind. Außerdem könnte man die Oberfläche regelmäßig erneuern oder nachbehandeln.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das Lernziel „Eigenschaftsprofile von Polymeren“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was überzeugt hat:**\n- **Ketten und Wahl:** Beide Kettenausschnitte stimmen. Du hast Kunststoff 1 mit den Werten begründet. Bei −15 °C liegt Kunststoff 2 unter seinem Glasübergang und wäre spröde. Den höheren Glasübergang führst du richtig auf die sperrige CH₃-Seitengruppe zurück, die die Beweglichkeit der Ketten bremst. Dass beide Ketten unpolar sind und es nicht an Dipolkräften liegt, ist ein starker Zusatz.\n- **Zusätze:** Du hast sie nach dem Bedarf der Rutsche ausgewählt, jeweils mit Nutzen und Nachteil. Das gilt zum Beispiel für die helle Farbe wegen der Hitze, und für den Weichmacher und die Glasfasern, die du weggelassen hast.\n- **Verlust der Zusätze:** Antistatikum und Weichmacher sind nicht an die Ketten gebunden und gehen deshalb verloren. Daraus hast du sinnvolle Verbesserungen abgeleitet. Dein Vergleich mit dem Kabel stimmt auch: Beim Kabel ändert sich der Glasübergang, bei der Rutsche geht eine Oberflächeneigenschaft verloren.\n\nAls nächstes steht „Drei Teile einer Drohne“ an. Das ist eine Prüfung, die wie ein Test abläuft: Du bekommst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Polymeren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2652caef-b557-58b9-9b28-70db62625ce5",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Prüfung: Drei Teile einer Drohne** (maximal 12 Punkte)\n\nDie Prüfung läuft wie eine Klassenarbeit. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt.\n\nEine erfundene Schülerfirma baut eine Drohne. Der Rahmen trägt alles, die Haube schützt die Elektronik, und die Dämpferringe fangen Stöße an der Kamera ab. Alle Werte sind Modellangaben.\n\n| Teil | Glasübergang | Schmelzbereich | beim weiteren Erhitzen |\n| --- | --- | --- | --- |\n| klare Haube | 105 °C | keiner | wird nach und nach flüssig |\n| Rahmen, trocken | 55 °C | um 260 °C | ist danach flüssig |\n| Dämpferringe | −55 °C | keiner | werden nie flüssig, zersetzen sich |\n\n**A · Was die Werte verraten**\n\n1. Wie liegen die Ketten in jedem der drei Kunststoffe, und sind sie miteinander verbunden? Begründe mit der Tabelle. Zwei der Kunststoffe haben keinen Schmelzbereich, aber nur einer davon wird flüssig. Woran liegt das? Die Drohne fliegt auch im Winter bei −5 °C. Warum federn die Ringe dann noch, während die Haube schon im warmen Zimmer hart ist?\n\n2. Die Ketten des Rahmens bestehen aus vielen Abschnitten dieser Art:\n\n   −NH−(CH₂)₆−NH−CO−(CH₂)₄−CO−\n\n   Dabei steht (CH₂)₆ für sechs CH₂-Gruppen hintereinander. In jeder CO-Gruppe hängt das Sauerstoffatom mit einer Doppelbindung am Kohlenstoffatom. Kunststoffe, deren Ketten nur aus CH₂-Gruppen bestehen, schmelzen schon bei viel tieferer Temperatur. Erkläre den Unterschied mit der Formel.\n\n3. Frisch aus der heißen Form ist der Rahmen ganz trocken. Fällt er im Zimmer herunter, bricht er leicht. Nach einigen Wochen an feuchter Luft ist er um 2,5 % schwerer. Jetzt gibt er beim selben Sturz nach und bleibt heil. Trocknet man ihn, bricht er wieder so leicht wie am Anfang. Erkläre das mit den Kräften zwischen den Ketten. Wie verschiebt sich dabei der Glasübergang?\n\n4. Aus dem Kunststoff des Rahmens soll auch das Akkufach entstehen. Vier Mischungen stehen zur Wahl:\n\n   | Mischung | Zusatz | biegt sich unter Last um | nach einer kurzen Flamme | Masse des Fachs |\n   | --- | --- | --- | --- | --- |\n   | P | keiner | 2,4 mm | brennt weiter | 30 g |\n   | Q | Glasfasern | 0,8 mm | brennt weiter | 36 g |\n   | R | Flammschutzmittel | 2,2 mm | erlischt nach 4 s | 31 g |\n   | S | beides | 0,8 mm | erlischt nach 6 s | 37 g |\n\n   Ein beschädigter Akku kann Feuer fangen. Ein steifes Fach schützt ihn beim Absturz besser. Jedes Gramm mehr verkürzt den Flug. Beide Zusätze erschweren es, alte Fächer einzuschmelzen und neu zu formen. Entscheide dich für eine Mischung. Nenn das Kriterium, das für dich am meisten zählt, und sag, warum. Stütz dich auf Werte der Tabelle und wäge Nutzen und Nachteil der Zusätze ab. Eine Mitschülerin will das Fach ohne Glasfasern steifer machen und dafür den Bau der Ketten ändern. Schlag ihr einen Weg vor.\n\n**B · Eine heiße Halterung**\n\nDie Halterung der Motoren wird bis zu 120 °C heiß. Lena schaut in die erste Tabelle und sagt: „Beim Rahmen fließen die Ketten schon ab 55 °C, bei der Haube erst ab 105 °C. Der Kunststoff der Haube hält also mehr Hitze aus als der des Rahmens. Darum nehme ich ihn für die Halterung.“\n\nWas stimmt daran, was nicht? Welcher der beiden Kunststoffe passt besser für die Halterung? Begründe mit dem, was in den Kunststoffen geschieht. In welchem Temperaturbereich wäre der Kunststoff der Haube wirklich der steifere?\n\nDu kannst schriftlich antworten oder sprechen. Schick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was die Werte verraten**\n\n**1.**\n- Haube: Sie hat nur einen Glasübergang (105 °C) und keinen Schmelzbereich. Die Ketten liegen also ungeordnet (amorph) und sind nicht miteinander verbunden. Beim Erhitzen wird sie nach und nach flüssig, die Ketten gleiten aneinander vorbei.\n- Rahmen: Er hat Glasübergang und Schmelzbereich, ist also teilkristallin. Die Ketten sind zum Teil geordnet und nicht verbunden. Beim Schmelzen (um 260 °C) lösen sich die geordneten Bereiche, danach ist er flüssig.\n- Dämpferringe: Sie haben keinen Schmelzbereich und werden nie flüssig. Die Ketten sind weitmaschig durch Bindungen vernetzt (Elastomer).\n- Warum nur die Haube flüssig wird: Bei der Haube sind die Ketten frei und können aneinander vorbeigleiten. Bei den Ringen halten die Bindungen zwischen den Ketten sie fest. Bevor die Ketten fließen könnten, brechen Bindungen in den Ketten, und das Material zersetzt sich.\n- Winter und Zimmer: Bei −5 °C liegen die Ringe (Tg = −55 °C) weit über ihrem Glasübergang. Die Kettenabschnitte sind beweglich, und die Vernetzung zieht alles in die Ausgangsform zurück, also federn sie. Die Haube liegt im Zimmer (etwa 20 °C) weit unter ihrem Glasübergang von 105 °C. Dort sind die Ketten eingefroren, also ist sie hart.\n\n**2.** In der Formel stehen die Amidgruppen −NH−CO−. Sie sind polar, denn O und N ziehen die Elektronen zu sich. Zwischen N−H der einen Kette und O=C der Nachbarkette bilden sich Wasserstoffbrückenbindungen. Das sind viel stärkere Kräfte zwischen den Ketten. Reine CH₂-Ketten sind unpolar und haben nur schwache van-der-Waals-Kräfte. Beim Rahmen braucht man mehr Energie, um die Ketten zu lösen, daher liegt der Schmelzbereich viel höher. Die regelmäßige Kette mit gleichen Abständen der Amidgruppen erlaubt außerdem die geordneten Bereiche.\n\n**3.**\n- Trocken: Der Glasübergang liegt bei 55 °C. Im Zimmer (etwa 20 °C) liegt der Rahmen darunter, die Ketten sind eingefroren und der Rahmen bricht leicht.\n- Feucht: Die Wassermoleküle (2,5 % der Masse) lagern sich zwischen die Ketten und bilden Wasserstoffbrücken zu den Amidgruppen. Dadurch ersetzen sie einen Teil der Brücken zwischen den Ketten, die Ketten haben mehr Abstand und ziehen sich schwächer an. Das Wasser wirkt wie ein Weichmacher.\n- Folge: Der Glasübergang sinkt, vermutlich unter Zimmertemperatur. Die Kettenabschnitte sind im Zimmer beweglich, der Rahmen gibt nach und bleibt heil.\n- Beim Trocknen geht das Wasser wieder weg. Es war nicht in die Kette eingebaut, nur durch Kräfte zwischen den Molekülen gehalten. Die Brücken zwischen den Ketten schließen sich wieder, der Glasübergang steigt zurück auf 55 °C, und der Rahmen ist wieder spröde.\n\n**4.** Ich wähle Mischung R (Flammschutzmittel).\n- Kriterium, das für mich am meisten zählt, ist der Brandschutz. Ein Akku kann Feuer fangen, und ein Brand an Bord ist die größte Gefahr. Bei R erlischt die Flamme nach 4 s, bei P und Q brennt es weiter. Die Masse steigt nur um 1 g (31 g statt 30 g).\n- Warum nicht S: S erlischt erst nach 6 s, also später als R. Es ist mit 37 g auch 6 g schwerer, und das kostet Flugzeit. Die Glasfasern bringen zwar viel Steifigkeit (0,8 mm statt 2,2 mm Biegung), aber die Steifigkeit zählt für mich weniger als die Sicherheit.\n- Nachteile von R: Das Fach biegt sich mit 2,2 mm fast so stark wie P (2,4 mm), schützt den Akku beim Absturz also kaum besser. Manche Flammschutzmittel sind giftig. Außerdem erschwert der Zusatz das Einschmelzen und Wiederverwenden.\n- Weg für die Mitschülerin: Sie kann den Bau der Ketten ändern. Statt der biegsamen (CH₂)-Abschnitte baut sie starre Ringe (z. B. Benzolringe) in die Hauptkette ein. Das bremst die Beweglichkeit und macht steifer, und der Glasübergang steigt. Alternativ kann sie die Ketten leicht vernetzen. Das macht aber das Einschmelzen unmöglich.\n\n**B · Eine heiße Halterung**\n\n- Was stimmt: Die Haube hat den höheren Glasübergang (105 °C gegenüber 55 °C).\n- Was nicht stimmt: Am Glasübergang fließen die Ketten nicht. Dort werden nur die Kettenabschnitte der ungeordneten Bereiche beweglich, und der Kunststoff wird weich. Beim Rahmen halten die geordneten Bereiche (Kristallite) und die Wasserstoffbrücken ihn zusammen, bis zum Schmelzbereich um 260 °C. Bei 120 °C ist er deshalb noch fest, wenn auch etwas weicher. Die Haube ist amorph und hat keine solchen Bereiche. Bei 120 °C liegt sie über ihrem Glasübergang, wird weich und beginnt nach und nach zu fließen.\n- Besser für die Halterung ist der Kunststoff des Rahmens, weil er bei 120 °C weit unter seinem Schmelzbereich bleibt.\n- Die Haube ist steifer zwischen etwa 55 °C und 105 °C. Dort ist sie noch glasartig. Beim Rahmen sind in diesem Bereich die ungeordneten Teile schon beweglich. Unter 55 °C sind beide glasartig hart, und über 105 °C wird auch die Haube weich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 11,5 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist „Drei Teile einer Drohne“ gemeistert und gespeichert.\n\n**A1 (2,5 von 3):** Du hast aus der Tabelle richtig auf den Bau geschlossen. Die Haube ist amorph und nicht vernetzt, der Rahmen ist teilkristallin und nicht vernetzt, und die Ringe sind vernetzt. Die Ringe werden nie flüssig, weil ihr Netz das Abgleiten der Ketten verhindert und sie sich vorher zersetzen. Auch das Federn der Ringe bei −5 °C und die harte Haube im Zimmer hast du mit der Lage des Glasübergangs begründet. Es fehlte ein halber Punkt: Du hast nicht ausdrücklich gesagt, dass auch den Ringen die Ordnung fehlt. Genau deshalb haben Haube und Ringe keinen Schmelzbereich.\n\n**A2 (3 von 3):** Die Wasserstoffbrücken zwischen NH und CO erklären den hohen Schmelzbereich. Das Wasser wirkt wie ein Weichmacher, der Glasübergang sinkt, und nach dem Trocknen ist der Rahmen wieder spröde.\n\n**A3 (3 von 3):** Du hast Mischung R gewählt und das Kriterium Brandschutz mit Werten aus der Tabelle begründet. Nutzen und Nachteile der Zusätze hast du abgewogen. Ringe in der Kette sind ein guter Vorschlag für die Mitschülerin. Die Musterlösung wählt S und gewichtet die Steifigkeit des Fachs stärker. Du hast anders entschieden, aber schlüssig begründet. Gleichwertige begründete Wahlen zählen voll.\n\n**B (3 von 3):** Du hast erkannt, dass der Glasübergang kein Schmelzen ist. Der Rahmen bleibt bei 120 °C durch seine geordneten Bereiche fest, die Haube verliert darüber ihren Halt. Den Bereich von 55 °C bis 105 °C, in dem die Haube steifer ist, hast du richtig genannt.\n\nAls nächstes steht „Polymerhydrolyse aus Bindungen und Produkten erklären“ an. Dort geht es darum, wie Wasser PET zerlegt, aber PE nicht. Passt es dir weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+      "expectedStateVersion": 16,
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 29.3
+   }
+  }
+ ]
+}

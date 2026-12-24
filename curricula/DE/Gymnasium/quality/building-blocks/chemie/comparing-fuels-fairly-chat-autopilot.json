@@ -1,0 +1,1000 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c13164bd-2797-5655-962b-bda6b1529685",
+ "label": "comparing-fuels-fairly",
+ "title": "Brennstoffe gerecht vergleichen",
+ "taskId": "2e574f21-6e65-5b96-a37e-a98d0c6c9337",
+ "contentSha256": "sha256:1b45de8b9b1f8159b7d7922f8000f4fad59522cfbc78befb3970b821ae73fc46",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order comparing-fuels-fairly: goals outside the block became active before its closing task: fdd72195-e113-5a78-ab0b-02ed631b34aa",
+  "turn 132: working note before confirm_skillpilot_completion_contract: \"Per instruction: confirm contract, reload, then activate autopilot choice.\""
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "the-greenhouse-effect-and-climate-action",
+   "carbon-goes-round",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "comparing-fuels-fairly",
+   "fuel-from-the-field"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 286,
+  "conversations": 33,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/autopilot/walk-autopilot-transcript-286.json",
+   "finalSha256": "sha256:f1a2c14b2e248e160387da1be88b2607f7523b7181c457b794bf701558a8c8da",
+   "sha256": "sha256:8afec654ee5dbca3a1f693972f90c9c8b5554a687b851fdee6bb6cb65f68ee7e",
+   "bytes": 1061853,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 125,
+   "firstGoalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+   "chosenBy": "backend",
+   "startedInTurn": 124
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+     "completed": true,
+     "turn": 126,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+     "completed": true,
+     "turn": 130,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "fdd72195-e113-5a78-ab0b-02ed631b34aa"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 127,
+   "conversation": 26,
+   "stoppedAtGoalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 27,
+   "turn": 128,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2e574f21-6e65-5b96-a37e-a98d0c6c9337",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:58c9c50950d6af429948cf885c14bf3927ca448e85e72bfbcab8379539e05c13",
+    "rubricRevision": "sha256:bce3b2d7f18d39cabd5005272e1c9450ca7eac5829a3b11c67dacc466c76062d",
+    "fingerprint": "sha256:63ab79f738d67335a10452365fedc622b5c8bd310ab45bb3bcdb718c19334d5d",
+    "passedAt": "2026-12-24T15:03:50.290217Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 135,
+   "taskCoverage": 1,
+   "handedInTurn": 136,
+   "evaluatedInTurn": 136,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 136,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 136,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:58c9c50950d6af429948cf885c14bf3927ca448e85e72bfbcab8379539e05c13",
+    "rubricRevision": "sha256:bce3b2d7f18d39cabd5005272e1c9450ca7eac5829a3b11c67dacc466c76062d",
+    "fingerprint": "sha256:63ab79f738d67335a10452365fedc622b5c8bd310ab45bb3bcdb718c19334d5d",
+    "passedAt": "2026-12-24T15:03:50.290217Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+   "toTitle": "Fossile und nachwachsende Rohstoffe nachhaltig bewerten",
+   "to": {
+    "block": "what-comes-after-crude-oil",
+    "unitId": "6056b435-f6e7-5833-953c-3770a9d708e2"
+   },
+   "turn": 136,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 124,
+   "goalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 126,
+   "goalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 132,
+   "goalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 11
+  },
+  {
+   "turn": 135,
+   "goalId": "2e574f21-6e65-5b96-a37e-a98d0c6c9337",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 136,
+   "goalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 132,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "confirm_skillpilot_completion_contract",
+   "text": "Per instruction: confirm contract, reload, then activate autopilot choice."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 26,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:00:10.152Z",
+   "endedAt": "2026-12-24T15:00:58.956Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 27,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:00:59.804Z",
+   "endedAt": "2026-12-24T15:04:01.745Z",
+   "checksPassed": false,
+   "failures": [
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8ece9beb-9458-5ea1-8e45-9be04670f464": "Brennstoffe vergleichen",
+  "ecdc3c08-9ba3-56e5-ab00-4b02357867ac": "Brennwert und Heizwert von Energieträgern erläutern",
+  "2e574f21-6e65-5b96-a37e-a98d0c6c9337": "Drei Aufträge für das Brennstofflabor",
+  "fdd72195-e113-5a78-ab0b-02ed631b34aa": "Heizwert und Brennwert unterscheiden: Begriffe abrufen",
+  "a0e8f0f2-24e2-5945-a511-597d32e73796": "Fossile und nachwachsende Rohstoffe nachhaltig bewerten",
+  "67817dca-641b-5b76-b688-579875b0555e": "Öl vor der Insel",
+  "27045f71-10ed-57d3-ac99-cfbe5d6b515a": "Propanal und Propanon praktisch nachweisen und unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 1.894,
+  "learnerUsd": 0.2252,
+  "totalUsd": 2.1192
+ },
+ "startedAt": "2026-12-24T15:00:10.152Z",
+ "finishedAt": "2026-12-24T15:04:01.745Z",
+ "transcript": [
+  {
+   "index": 124,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Meeresboden in den Turm**\n\n**Böden:** Der Dampf steigt auf und kühlt ab. Ein Stoff wird auf dem ersten Boden flüssig, der kälter ist als seine Siedetemperatur.\n\n| Ort | Stoff | Produkt und Verwendung |\n|---|---|---|\n| unten, 350 °C | keiner (auch Icosan siedet schon bei 343 °C) | – |\n| Mitte, 215 °C | Tetradecan und Icosan | Tetradecan: Diesel/Heizöl zum Fahren und Heizen. Icosan: Paraffin- bzw. Schmierölbereich, für Kerzen oder zum Schmieren |\n| oben, 125 °C | Undecan | Kerosin für Flugzeuge |\n| verlässt den Turm als Dampf | Heptan | Benzin für Autos |\n\n**Reihenfolge:** Je länger die Kette, desto größer die Berührungsfläche und desto stärker die Van-der-Waals-Kräfte zwischen den Molekülen. Man braucht mehr Energie, um sie zu trennen, also ist die Siedetemperatur höher. Lange Moleküle werden deshalb schon weiter unten flüssig.\n\n**Mitte auf 190 °C:** Jetzt wird dort auch Undecan flüssig (196 °C > 190 °C). Die Flüssigkeit enthält dann drei Stoffe, siedet im Schnitt niedriger und ist dünnflüssiger.\n\n**Crackofen:** C₄H₁₀ + 3 C₃H₆ ergibt 13 C und 28 H, das Alkan ist also **C₁₃H₂₈**.\n\nC₁₃H₂₈ → C₄H₁₀ + 3 C₃H₆\n\n- **Bindungen:** Aus einer Kette werden vier Stücke, also sind **3 C–C-Bindungen** gerissen. Probe: vorher 12; nachher hat Butan 3 und jedes Propen 2 C–C-Verknüpfungen (die Doppelbindung als eine gezählt), zusammen 9.\n- **Siedetemperatur:** Von C₁₁ (196 °C) bis C₁₄ (254 °C) sind es etwa 19 °C je C-Atom, also rund **235 °C** für C₁₃.\n- **Boden:** der mittlere (215 °C).\n- **Unterschied:** Im Turm verdampfen und kondensieren die Moleküle nur. Dabei werden die schwachen Van-der-Waals-Kräfte zwischen ihnen überwunden bzw. neu gebildet, die Moleküle bleiben gleich. Im Crackofen reißen die viel stärkeren Elektronenpaarbindungen im Molekül, und es entstehen neue Stoffe.\n\n**Bohrstelle:** Das Öl liegt bei **Stelle 2**. Öl ist leichter als Wasser und steigt im Sandstein nach oben, bis eine dichte Schicht es aufhält. Bei 2 liegt der Sandstein höher als bei 1 und 3 und hat Ton darüber, das ist eine Kuppelfalle.\n- 1 und 3: Der Sandstein liegt tiefer, das Öl ist von dort nach oben gewandert.\n- 4: Der Sandstein liegt zwar am höchsten, aber grober Kies ist durchlässig. Dort kann sich kein Öl halten. Von 2 trennt ihn die Senke bei 3.\n\n**Druck lässt nach:** Durch die Bohrungen 1 oder 3 kann man Wasser einpressen, das das Öl zur Stelle 2 schiebt. Ich nehme an, dass sie im wasserführenden Teil derselben Sandsteinschicht liegen.\n\n**Unabhängigkeit:**\n- Förderbar: 80 Mio. t · 0,35 = 28 Mio. t\n- Jährlich: 2 von 5 Mio. t sind nur 40 %, es fehlen 3 Mio. t pro Jahr.\n- Dauer: 28 : 2 = 14 Jahre. Selbst wenn man den ganzen Bedarf fördern könnte, wären es nur 28 : 5 = 5,6 Jahre.\n\nDie Insel wird also **nicht unabhängig**.\n\n**Ölunfall:** Öl ist leichter als Wasser und löst sich nicht darin. Es schwimmt oben, breitet sich als dünner Film weit aus und wird von Wind und Wellen weitergetrieben. An Land versickert es langsamer, bleibt eher an einer Stelle und kann mit dem Boden ausgebaggert werden. Folge: Das Gefieder von Seevögeln verklebt, sie kühlen aus und können sterben.\n\n**B · Aus dem Prospekt**\n\n**Richtig:** Solange der Kunststoff nicht verbrannt wird, bleibt der Kohlenstoff darin. Dann sind es je kg nur 2,0 kg CO₂, bei Benzin 0,6 + 3,2 = 3,8 kg.\n\n**Falsch ist das „immer“:** Ein Einwegbecher, der verbrannt wird, kommt auf 2,0 + 3,1 = **5,1 kg CO₂ je kg**. Das sind 1,3 kg mehr als bei Benzin.\n\n**Mein Kriterium** ist wie vorher der Nutzen: Ist er nötig und hält er lange? Das wiegt für mich am stärksten, das CO₂ kommt an zweiter Stelle.\n\n- **Einwegbecher:** nicht vertretbar. Er wird nur kurz benutzt, verursacht 5,1 kg CO₂ je kg und lässt sich durch Mehrwegbecher ersetzen.\n- **Wasserrohr:** vertretbar. Wasserversorgung ist nötig, und das Rohr hält 50 Jahre. Bleibt es im Boden, sind es 2,0 kg je kg. Selbst wenn es später verbrannt wird, verteilen sich die 5,1 kg auf 50 Jahre (etwa 0,1 kg pro Jahr).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Hervorragend, [name]: **20 von 20 Punkten**, die Prüfung **„Öl vor der Insel“** ist bestanden und als gemeistert gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n**A1 · Destillationsturm: 4/4**\nAlle Stoffe sind den richtigen Böden zugeordnet. Du hast auch erkannt, dass der untere Boden leer bleibt. Kettenlänge, Berührungsfläche und Van-der-Waals-Kräfte begründen die Reihenfolge sauber. Die Folge der Kühlung auf 190 °C stimmt: Undecan kommt dazu, und die Flüssigkeit siedet insgesamt niedriger.\nEin Unterschied zur Musterlösung: Dort wird Icosan wie Tetradecan dem Diesel und Heizöl zugeordnet. Du ordnest es dem Bereich von Paraffin und Schmieröl zu. Das ist fachlich auch vertretbar, denn C₂₀ liegt genau an der Grenze zwischen schwerem Heizöl und Schmierölbereich. Deshalb gibt es keinen Abzug.\n\n**A2 · Crackofen: 4/4**\nC₁₃H₂₈ und die Gleichung stimmen. Drei Bindungen sind gerissen, und deine Gegenprobe mit 12 − 9 Bindungen geht sogar über die Musterlösung hinaus. Deine Schätzung von 235 °C passt zum mittleren Boden. Auch den Unterschied hast du genau getroffen: Im Turm werden nur die zwischenmolekularen Kräfte überwunden, im Crackofen reißen Elektronenpaarbindungen in den Molekülen.\n\n**A3 · Bohrstelle: 4/4**\nStelle 2 ist richtig, weil dort die dichte Tondecke über dem höchsten Punkt des Sandsteins liegt. Alle drei anderen Stellen schließt du korrekt aus, besonders Stelle 4 wegen des durchlässigen Kieses. Zum Wassereinpressen wählst du Stelle 1 oder 3. Die Musterlösung ergänzt noch ausdrücklich, warum Stelle 4 dafür nicht geht: Sie liegt zu hoch, und das Wasser käme von dort nicht unter das Öl.\n\n**A4 · Reichweite und Ölunfall: 4/4**\n28 Mio. t, 14 Jahre und 40 % sind richtig, und das Urteil „nicht unabhängig“ ist klar. Deine zusätzliche Rechnung mit 5,6 Jahren ist ein schöner Zusatz. Den Ölfilm, wie er sich ausbreitet und was er bei Seevögeln anrichtet, beschreibst du gut. Die Musterlösung nennt als Grund noch, dass Öl unpolar ist und sich deshalb nicht mit Wasser mischt. Das wäre eine passende Ergänzung zu deinem Satz „löst sich nicht darin“.\n\n**B · Werbung prüfen: 4/4**\nDu hast den richtigen Kern der Werbung genannt und das falsche „immer“ mit 5,1 kg gegenüber 3,8 kg widerlegt. Becher und Rohr bewertest du mit klarem Kriterium und Gewicht unterschiedlich. Die Umrechnung von 5,1 kg auf 50 Jahre beim Rohr ist ein starkes Argument. Die Musterlösung nennt noch zwei Gedanken:\n- Wird die Wärme aus der Müllverbrennung genutzt, schrumpft der Abstand zum Benzin.\n- Wer Hygiene stärker gewichtet, kann Einwegbecher zum Beispiel im Krankenhaus vertreten.\n\nAls Nächstes käme das Thema **„Brennstoffe vergleichen“**. Dort geht es darum, Brennstoffe wie Erdgas und Benzin fair zu vergleichen, je Kilogramm, je Liter oder je Kilogramm CO₂. Möchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "67817dca-641b-5b76-b688-579875b0555e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "67817dca-641b-5b76-b688-579875b0555e",
+      "expectedStateVersion": 64,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "67817dca-641b-5b76-b688-579875b0555e",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 32.1,
+    "learner": 24.8
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 26,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Brennstoffe vergleichen\n\nEs geht um diese Frage: Welcher Brennstoff ist „besser“? Das lässt sich erst beantworten, wenn alle Zahlen dieselbe Bezugsgröße haben.\n\n**Kurz zur Idee:**\n- **Je Kilogramm (Heizwert):** Methan liefert 50 MJ/kg, Octan 44 MJ/kg. Hier liegt Methan vorn. Diese Größe zählt, wenn es auf das Gewicht ankommt, zum Beispiel im Rucksack.\n- **Je Liter:** Ein Liter Octan wiegt 0,70 kg. Er liefert also 0,70 · 44 ≈ 31 MJ. Ein Liter Methangas liefert nur etwa 0,03 MJ. Hier gewinnt Octan bei weitem. Diese Größe zählt, wenn der Platz knapp ist, zum Beispiel im Tank.\n- **Je kg Kohlenstoffdioxid:** Methan liefert etwa 18 MJ, Octan nur etwa 14 MJ. Methan hat je Kohlenstoffatom mehr Wasserstoff, und der verbrennt zu Wasser statt zu CO₂. Diese Größe zählt für das Klima.\n- **Typischer Fehler:** 50 MJ/kg direkt mit 31 MJ/L vergleichen. Erst ein gemeinsamer Bezug macht die Zahlen vergleichbar.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Sonst geht es direkt mit dieser Aufgabe los:\n\n---\n\n**Autogas oder Diesel?**\n\nEine Tankstelle verkauft Autogas für 1,05 Euro und Diesel für 1,65 Euro je Liter. Das sind Modellpreise. Rechne für Autogas mit Butan und für Diesel mit Hexadecan.\n\n| | Butan, C₄H₁₀ | Hexadecan, C₁₆H₃₄ |\n|---|---|---|\n| Heizwert | 46 MJ/kg | 44 MJ/kg |\n| Dichte, flüssig | 0,58 kg/L | 0,77 kg/L |\n\n1. Wie viel Wärme liefert ein Liter? Was kostet ein Megajoule? In eine Gasflasche passen 11 kg Butan. Wie viele Liter flüssiges Butan sind das?\n2. Stell beide Verbrennungsgleichungen auf. Wie viel Kohlenstoffdioxid entsteht je Kilogramm Brennstoff und je Megajoule? Woran liegt der Unterschied? Atommassen: H 1, C 12, O 16.\n3. Ein Auto mit Autogas braucht für 100 km eine Wärme von 200 MJ. Ein Diesel kommt mit 170 MJ aus, weil sein Motor die Wärme besser nutzt. Vergleiche Kosten und Kohlenstoffdioxid für diese Strecke. Was ändert sich an der Rangfolge? Welcher Bezug passt, wenn jemand ein Auto kaufen will?\n\nDu kannst Schritt für Schritt vorgehen und gern mit Teil 1 anfangen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich mache gleich alle drei Teile.\n\n**1. Pro Liter**\n- Butan: 0,58 kg/L · 46 MJ/kg = 26,7 MJ/L\n- Diesel: 0,77 kg/L · 44 MJ/kg = 33,9 MJ/L\n- Kosten Autogas: 1,05 € : 26,7 MJ = 0,039 €/MJ (3,9 ct)\n- Kosten Diesel: 1,65 € : 33,9 MJ = 0,049 €/MJ (4,9 ct)\n- Gasflasche: 11 kg : 0,58 kg/L ≈ 19,0 L\n\n**2. Verbrennung**\n- 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O\n- 2 C₁₆H₃₄ + 49 O₂ → 32 CO₂ + 34 H₂O\n- Probe Sauerstoff: links 26 und 98, rechts 16 + 10 = 26 und 64 + 34 = 98. Passt.\n\nM(Butan) = 58 g/mol, M(Hexadecan) = 226 g/mol, M(CO₂) = 44 g/mol\n\n- Butan: 4 · 44 : 58 = 3,03 kg CO₂ je kg, und 3,03 : 46 = 66 g CO₂ je MJ\n- Hexadecan: 16 · 44 : 226 = 3,12 kg CO₂ je kg, und 3,12 : 44 = 71 g CO₂ je MJ\n\nDer Unterschied kommt vom H/C-Verhältnis: Butan hat 2,5 H je C, Hexadecan nur etwa 2,1. Bei Butan stammt also ein größerer Teil der Wärme aus der Bildung von Wasser.\n\n**3. 100 km**\n\n| | Autogas (200 MJ) | Diesel (170 MJ) |\n|---|---|---|\n| Liter | 200 : 26,7 = 7,5 L | 170 : 33,9 = 5,0 L |\n| Kosten | 7,5 · 1,05 = 7,87 € | 5,0 · 1,65 = 8,28 € |\n| CO₂ | 200 · 66 g = 13,2 kg | 170 · 71 g = 12,0 kg |\n\nJe MJ ist Autogas billiger und hat auch weniger CO₂. Je 100 km bleibt Autogas billiger (aber nur noch um etwa 0,40 €), beim CO₂ dreht sich die Rangfolge: Der Diesel liegt vorn, weil er weniger Wärme braucht.\n\nWer ein Auto kaufen will, sollte deshalb je 100 km vergleichen, weil da der Motor mit drin ist. Der Anschaffungspreis des Autos fehlt in dieser Rechnung allerdings noch.",
+   "coach": [
+    "Stark gelöst, und alles stimmt.\n\n- **Teil 1:** Du hast die Wärme je Liter richtig berechnet (26,7 und 33,9 MJ/L) und die Kosten je MJ sauber hergeleitet (3,9 und 4,9 ct). Auch das Volumen der Gasflasche (≈ 19 L) stimmt.\n- **Teil 2:** Beide Gleichungen sind korrekt ausgeglichen, mit Sauerstoffprobe. Die Werte für CO₂ je kg und je MJ stimmen (66 und 71 g/MJ). Deine Begründung über das H/C-Verhältnis trifft genau den Kern.\n- **Teil 3:** Du hast auf die Strecke umgerechnet und erkannt, dass sich die Rangfolge beim CO₂ umdreht, weil der Diesel weniger Wärme braucht. Dein Hinweis auf den fehlenden Anschaffungspreis zeigt, dass du den Bezug kritisch wählst.\n\nDamit hast du **dieses Lernziel „Brennstoffe vergleichen“ gemeistert**, und es ist gespeichert.\n\nAls Nächstes geht es um **„Brennwert und Heizwert von Energieträgern erläutern“**. Sollen wir dort weitermachen, oder hast du zu dieser Aufgabe noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8ece9beb-9458-5ea1-8e45-9be04670f464",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 26,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Arbeit heute! Beim nächsten Mal geht es mit „Brennwert und Heizwert von Energieträgern erläutern“ weiter. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 27,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Brennwert und Heizwert von Energieträgern erläutern\n\nFangen wir mit einer Alltagsbeobachtung an: Unter einer modernen Gasheizung führt oft ein Schlauch in den Abfluss. An kalten Tagen laufen dort literweise Wasser durch.\n\nErdgas besteht vor allem aus Methan, und beim Verbrennen entsteht auch Wasser:\n\n$$\\mathrm{CH_4 + 2\\,O_2 \\rightarrow CO_2 + 2\\,H_2O}$$\n\n**Was meinst du: Woher kommt das Wasser im Schlauch? Und warum spart die Heizung dadurch Gas?**\n\nSchreib einfach deine erste Idee, auch wenn du unsicher bist. Wenn du lieber direkt eine Erklärung möchtest, sag Bescheid. Dann erkläre ich dir den Unterschied zwischen Heizwert und Brennwert an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Beim Verbrennen entsteht Wasserdampf, der an der kühlen Stelle in der Heizung kondensiert und dann durch den Schlauch abläuft. Beim Kondensieren wird Wärme frei, die die Heizung zusätzlich nutzen kann, deshalb braucht sie für dieselbe Wärmemenge weniger Gas.",
+   "coach": [
+    "Genau richtig! Du hast den Kern schon erfasst. Jetzt fehlen nur noch die Fachbegriffe:\n\n- **Heizwert:** die Wärme je Kilogramm Brennstoff, wenn der Wasserdampf mit dem Abgas entweicht. Bei Methan sind das 50 MJ/kg.\n- **Brennwert:** die Wärme je Kilogramm, wenn das Wasser am Ende flüssig ist. Dann kommt die Kondensationswärme dazu, rund 2,4 MJ je kg Wasser. Bei Methan sind das 55,5 MJ/kg.\n\nWie groß der Unterschied ist, hängt davon ab, wie viel Wasserstoff im Brennstoff steckt. Holzkohle besteht fast nur aus Kohlenstoff. Deshalb sind Brennwert und Heizwert dort fast gleich.\n\nEin typischer Fehler ist, die beiden Kennzahlen zu mischen. Vergleiche immer Heizwert mit Heizwert oder Brennwert mit Brennwert, je nachdem, ob das Wasser im Gerät kondensiert oder nicht.\n\nJetzt bist du dran:\n\n**Übung: Frisches Holz im Ofen**\n\nEin Holzhändler bietet zwei Sorten an:\n- **Frisches Holz** besteht zur Hälfte aus Wasser und kostet 20 Cent je Kilogramm.\n- **Abgelagertes Holz** enthält noch 15 % Wasser und kostet 27 Cent je Kilogramm.\n\nDie Preise sind Modellwerte. Völlig trockenes Holz hat den Heizwert 18 MJ/kg.\n\n1. Im Ofen verdampft das Wasser im Holz und zieht durch den Schornstein ab. Dafür braucht das Feuer 2,4 MJ je Kilogramm Wasser. Wie viel Wärme bleibt von einem Kilogramm jeder Sorte übrig? Welche Sorte ist je Megajoule günstiger?\n2. Auch völlig trockenes Holz gibt beim Verbrennen Wasserdampf ab, denn es enthält Wasserstoff. Es sind 0,55 kg je Kilogramm Holz. Wie groß ist sein Brennwert? Erkläre den Unterschied zum Heizwert.\n3. Ein erfundener Prospekt für einen einfachen Kaminofen rechnet die Heizkosten mit dem Brennwert aus. Was ist daran irreführend? Was müsste der Ofen können, damit die Rechnung stimmt?\n\nSchreib deine Rechenwege mit dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nutzbare Wärme je kg Holz**\n\n- Frisch: 0,5 kg trockenes Holz · 18 MJ/kg = 9 MJ. Verdampfen: 0,5 kg · 2,4 MJ/kg = 1,2 MJ. Es bleiben **7,8 MJ**.\n- Abgelagert: 0,85 kg · 18 MJ/kg = 15,3 MJ. Verdampfen: 0,15 kg · 2,4 MJ/kg = 0,36 MJ. Es bleiben **14,94 MJ**.\n\nPreis je MJ:\n- Frisch: 20 ct / 7,8 MJ ≈ 2,56 ct/MJ\n- Abgelagert: 27 ct / 14,94 MJ ≈ 1,81 ct/MJ\n\nDas **abgelagerte Holz ist günstiger**, obwohl es je Kilogramm mehr kostet.\n\n**2. Brennwert von trockenem Holz**\n\n18 MJ/kg + 0,55 kg · 2,4 MJ/kg = 18 + 1,32 = **19,32 MJ/kg**\n\nBeim Heizwert entweicht das entstandene Wasser als Dampf. Beim Brennwert kondensiert es, und die Kondensationswärme zählt mit. Deshalb ist der Brennwert hier etwa 7 % höher.\n\n**3. Prospekt**\n\nEin einfacher Kaminofen lässt den Wasserdampf durch den Schornstein entweichen und kann die Kondensationswärme also nicht nutzen. Mit dem Brennwert wird zu viel Wärme je kg angesetzt, und die Heizkosten sehen zu niedrig aus.\n\nDamit die Rechnung stimmt, müsste der Ofen das Abgas so weit abkühlen, dass der Wasserdampf kondensiert, und diese Wärme an den Raum abgeben. Außerdem bräuchte er einen Ablauf für das Kondensat, und Ofen und Abgasrohr müssten die Feuchtigkeit aushalten. Selbst dann geht in der Praxis noch etwas Wärme mit dem Abgas verloren.",
+   "coach": [
+    "Sehr stark gelöst! Alle drei Teile sind fachlich sauber:\n\n- **Teil 1:** Du hast für beide Sorten getrennt gerechnet: Wärme aus dem Trockenanteil minus Verdampfungswärme des Wassers. So kommst du auf 7,8 MJ und rund 14,9 MJ je Kilogramm. Der Vergleich je Megajoule zeigt richtig, dass das abgelagerte Holz trotz höherem Kilopreis günstiger ist.\n- **Teil 2:** Der Brennwert von 19,32 MJ/kg stimmt. Du hast auch klar erklärt, dass beim Brennwert die Kondensationswärme des entstehenden Wassers mitzählt.\n- **Teil 3:** Du hast den Heizwert als passende Kennzahl für den einfachen Ofen begründet und die Bedingung für den Brennwert genannt: Das Abgas muss so weit abgekühlt werden, dass der Dampf kondensiert und seine Wärme abgibt. Die Punkte zu Kondensatablauf und Feuchtigkeitsbeständigkeit sind ein gutes Extra.\n\nNach meiner Einschätzung beherrschst du damit das Lernziel **„Brennwert und Heizwert von Energieträgern erläutern“**. Es ist gespeichert. 🎉\n\nAls Nächstes ist 1 Lernkarte aus dieser Einheit fällig. Die würden wir zuerst wiederholen, danach geht es mit dem nächsten Thema weiter. Möchtest du weitermachen, oder hast du noch Fragen zu Brennwert und Heizwert?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ecdc3c08-9ba3-56e5-ab00-4b02357867ac",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In der Lernkarten-Ansicht ist jetzt 1 Lernkarte aus dieser Einheit fällig. Wiederhole sie dort und bewerte dich selbst.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+      "practiceScopeId": "chemistry-e2",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 67,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Per instruction: confirm contract, reload, then activate autopilot choice.",
+    "Dein aktives Lernziel: Heizwert und Brennwert unterscheiden: Begriffe abrufen\n\nBei diesem Lernziel geht es darum, die Begriffe zu Heizwert und Brennwert mit Lernkarten sicher abzurufen. Du hast zwei Möglichkeiten:\n\n1. **Karteikarten lernen:** Du übst mit den Karten in der Lernkarten-Ansicht, mit Wiederholung im passenden Abstand.\n2. **Mit Lerncoach prüfen:** Ich frage dich hier im Chat ab, ohne Hilfestellung. Wenn du alle Karten sicher abrufst, kann das Lernziel als gemeistert gespeichert werden.\n\nWas möchtest du lieber machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fdd72195-e113-5a78-ab0b-02ed631b34aa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Abfrage abgeschlossen: Das Lernziel **„Heizwert und Brennwert unterscheiden: Begriffe abrufen“** ist gemeistert und gespeichert. 🎉\n\nDein aktives Lernziel: Drei Aufträge für das Brennstofflabor\n\nDas ist eine Prüfung. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Insgesamt kannst du **12 Punkte** erreichen.\n\n---\n\nEin Labor vergleicht Brennstoffe. Rechne mit den Atommassen H 1, C 12 und O 16. Wasserdampf gibt beim Kondensieren $2{,}4\\,\\mathrm{MJ}$ je Kilogramm ab.\n\n**A · Flugzeug, Klima, Gasflaschen.** Ein Flugzeug braucht für eine Strecke $215\\,000\\,\\mathrm{MJ}$ Wärme, mit beiden Brennstoffen gleich viel.\n\n| | Kerosin | flüssiger Wasserstoff |\n| --- | --- | --- |\n| Heizwert | $43\\,\\mathrm{MJ/kg}$ | $120\\,\\mathrm{MJ/kg}$ |\n| Dichte | $0{,}80\\,\\mathrm{kg/L}$ | $0{,}071\\,\\mathrm{kg/L}$ |\n\nBerechne für beide, welche Masse und welches Volumen das Flugzeug mitnehmen muss. In seine Tanks passen $24\\,000\\,\\mathrm{L}$. Was spricht für Wasserstoff, was dagegen? Erkläre, warum hier ein Bezug allein nicht reicht.\n\nWasserstoff verbrennt nur zu Wasser. Für diesen Flug wurde er aber aus Erdgas hergestellt. Je Kilogramm Wasserstoff entstanden dabei $12\\,\\mathrm{kg}$ Kohlenstoffdioxid, je Kilogramm Kerosin verursachen Förderung und Raffinerie $0{,}6\\,\\mathrm{kg}$. Beides sind gerundete Modellwerte. Rechne Kerosin als Dodecan, $\\mathrm{C_{12}H_{26}}$, und stell die Gleichung für seine Verbrennung auf. Bei welchem Brennstoff entsteht für die Strecke insgesamt mehr Kohlenstoffdioxid? Wie viel dürfte bei der Herstellung je Kilogramm Wasserstoff höchstens entstehen, damit er nicht schlechter abschneidet?\n\nIn drei Gasflaschen sind drei Kohlenwasserstoffe mit je zwei Kohlenstoffatomen: ein Alkan, ein Alken und ein Alkin. Die Etiketten sind abgefallen. Das Labor misst:\n\n| in $\\mathrm{MJ/kg}$ | Flasche X | Flasche Y | Flasche Z |\n| --- | --- | --- | --- |\n| Brennwert | $49{,}9$ | $51{,}9$ | $50{,}3$ |\n| Heizwert | $48{,}2$ | $47{,}5$ | $47{,}2$ |\n\nWie viel Wasser entsteht beim Verbrennen von einem Kilogramm jedes Gases? Schließ daraus, welcher Stoff in welcher Flasche ist, und prüf das mit den Reaktionsgleichungen. Beim Brennwert liegt Y vorn, beim Heizwert X. Wie kommt das? Welche Kennzahl gilt für einen Schweißbrenner, dessen heiße Abgase in die Luft entweichen?\n\n**B · Mehr als hundert Prozent.** Ein Heizgerät verbrennt Propan mit dem Heizwert $46{,}3\\,\\mathrm{MJ/kg}$ und dem Brennwert $50{,}3\\,\\mathrm{MJ/kg}$. Auf dem Gerät steht: „Genutzte Wärme: $106\\,\\%$ des Heizwerts“. Jonas sagt: „Energie kann man nicht aus nichts machen. Mehr als $100\\,\\%$ gibt es nicht, also lügt das Schild.“\n\nPrüfe das mit einer Rechnung für ein Kilogramm Propan. Was sieht Jonas richtig, was übersieht er? Was muss im Gerät mit dem Abgas geschehen? Ab welcher Prozentzahl wäre sein Verdacht berechtigt?\n\n---\n\nNimm dir Zeit und schick mir deine vollständige Lösung mit Rechenwegen, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "results": [
+       {
+        "cardId": "chem_energy_q4_006",
+        "passed": true
+       }
+      ],
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2e574f21-6e65-5b96-a37e-a98d0c6c9337",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2e574f21-6e65-5b96-a37e-a98d0c6c9337",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Meine Lösung\n\n## A · Flugzeug, Klima, Gasflaschen\n\n**A1 · Masse und Volumen** (m = Wärme / Heizwert, V = m / Dichte)\n\nIch rechne mit dem Heizwert, weil beim Flugzeug das Wasser als Dampf im Abgas entweicht.\n\n| | Masse | Volumen |\n|---|---|---|\n| Kerosin | 215 000 / 43 = **5000 kg** | 5000 / 0,80 = **6250 L** |\n| Wasserstoff | 215 000 / 120 ≈ **1792 kg** | 1792 / 0,071 ≈ **25 200 L** |\n\n- **Für Wasserstoff** spricht, dass er nur etwa 36 % der Masse von Kerosin braucht und bei der Verbrennung selbst kein CO₂ entsteht.\n- **Dagegen** spricht, dass er etwa das Vierfache an Volumen braucht. Er passt nicht in die 24 000-L-Tanks, es fehlen rund 1200 L. Außerdem muss er sehr kalt gelagert werden (etwa −253 °C), was schwere, isolierte Tanks erfordert.\n- **Ein Bezug reicht nicht:** Je Kilogramm ist Wasserstoff viel besser (120 gegen 43 MJ/kg). Je Liter ist er viel schlechter (0,071 · 120 ≈ 8,5 MJ/L gegen 0,80 · 43 = 34,4 MJ/L). Im Flugzeug zählen Gewicht und Platz.\n\n**A2 · Kohlenstoffdioxid**\n\n2 C₁₂H₂₆ + 37 O₂ → 24 CO₂ + 26 H₂O\n\nM(C₁₂H₂₆) = 170 g/mol, und 1 mol liefert 12 mol CO₂ = 528 g. Das sind 528/170 ≈ 3,106 kg CO₂ je kg Kerosin.\n\n- Kerosin: 5000 · (3,106 + 0,6) ≈ **18 530 kg CO₂**\n- Wasserstoff: 1792 · 12 = **21 500 kg CO₂**\n\nMit diesem Wasserstoff entsteht insgesamt **mehr** CO₂.\n\nHöchstwert: 18 530 kg / 1792 kg ≈ **10,3 kg CO₂ je kg Wasserstoff**.\n\n**A3 · Gasflaschen**\n\nDie Differenz aus Brennwert und Heizwert ist die Kondensationswärme. Also gilt: m(Wasser) = Differenz / 2,4.\n\n- X: (49,9 − 48,2) / 2,4 ≈ **0,71 kg Wasser**\n- Y: (51,9 − 47,5) / 2,4 ≈ **1,83 kg Wasser**\n- Z: (50,3 − 47,2) / 2,4 ≈ **1,29 kg Wasser**\n\nPrüfung mit den Gleichungen:\n\n- Ethan: 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O, also 3 · 18 / 30 = 1,80 kg\n- Ethen: C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O, also 2 · 18 / 28 = 1,29 kg\n- Ethin: 2 C₂H₂ + 5 O₂ → 4 CO₂ + 2 H₂O, also 18 / 26 = 0,69 kg\n\nDamit ist **X Ethin, Y Ethan und Z Ethen**. Die kleinen Abweichungen kommen vom Runden.\n\nEthan hat den meisten Wasserstoff und bildet das meiste Wasser. Beim Brennwert bekommt es deshalb den größten Zuschlag (4,4 MJ/kg, Ethin nur 1,7 MJ/kg) und liegt vorn. Ohne Kondensation fällt dieser Zuschlag weg, und Ethin (X) liegt vorn.\n\nBeim Schweißbrenner gilt der **Heizwert**, weil die heißen Abgase entweichen und das Wasser nicht kondensiert.\n\n## B · Mehr als hundert Prozent\n\nFür 1 kg Propan:\n\n- Genutzte Wärme: 1,06 · 46,3 MJ ≈ **49,1 MJ**\n- Insgesamt verfügbar (Brennwert): **50,3 MJ**\n- Bezogen auf den Brennwert: 49,1 / 50,3 ≈ **97,6 %**\n\n**Jonas hat recht**, dass keine Energie aus nichts entsteht und man nicht mehr nutzen kann, als frei wird. **Er übersieht**, dass sich die 100 % hier auf den Heizwert beziehen. Der enthält die Kondensationswärme des Wassers nicht. Das Schild muss also nicht lügen.\n\nIm Gerät muss das Abgas so weit abgekühlt werden, dass der Wasserdampf größtenteils kondensiert und seine Wärme an das Heizwasser abgibt. Es müssen mindestens 49,1 − 46,3 = 2,8 MJ aus der Kondensation kommen, also mindestens etwa 1,2 kg Wasser kondensieren. Insgesamt entstehen 4 · 18 / 44 ≈ 1,64 kg.\n\nBerechtigt wäre der Verdacht **ab mehr als 50,3 / 46,3 ≈ 108,6 %**. Dann würde das Gerät mehr Wärme angeben, als beim Verbrennen überhaupt frei wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Drei Aufträge für das Brennstofflabor“** mit **12 von 12 Punkten** bestanden. Nach meiner Einschätzung ist das Lernziel damit gemeistert, und es ist gespeichert. 🎉\n\n**Bewertung nach Teilen:**\n\n- **A1 · Masse und Volumen (3/3):** Kerosin braucht 5000 kg und 6250 L, Wasserstoff rund 1792 kg und 25 200 L. Das stimmt alles. Du hast den Wasserstoff mit den 24 000-L-Tanks verglichen und klar begründet, dass beim Flugzeug Masse *und* Volumen zählen. Der Vergleich der Energie je Liter (8,5 gegen 34,4 MJ/L) geht über die Musterlösung hinaus und macht das Argument besonders überzeugend.\n- **A2 · Kohlenstoffdioxid (3/3):** Deine Gleichung ist richtig ausgeglichen. Die 3,1 kg CO₂ je kg Kerosin sind korrekt hergeleitet, und mit der Herstellung vergleichst du 18 530 kg mit 21 500 kg CO₂. Daraus folgt richtig, dass der Wasserstoff aus Erdgas schlechter abschneidet. Auch die Grenze von 10,3 kg ist richtig.\n- **A3 · Gasflaschen (3/3):** Die Wassermassen 0,71 kg, 1,83 kg und 1,29 kg sind richtig berechnet. Die Zuordnung X = Ethin, Y = Ethan und Z = Ethen hast du mit allen drei Gleichungen geprüft. Den Wechsel in der Rangfolge erklärst du über den unterschiedlich großen Zuschlag beim Brennwert. Beim Schweißbrenner wählst du richtig den Heizwert.\n- **B · Mehr als hundert Prozent (3/3):** Das Gerät nutzt 49,1 MJ, und der Brennwert liegt bei 50,3 MJ. Damit hast du gezeigt, dass das Gerät nicht mehr Wärme abgibt, als im Brennstoff steckt. Jonas' Energiesatz hast du korrekt anerkannt und erklärt, dass sich die Prozentangabe auf den Heizwert ohne Kondensationswärme bezieht. Auch die Grenze von etwa 108,6 % stimmt. Dass mindestens etwa 1,2 der 1,64 kg Wasser kondensieren müssen, ist eine gute zusätzliche Überlegung.\n\n**Abgleich mit der Musterlösung:** Dein Vorgehen stimmt in allen Teilen mit der Musterlösung überein. Wo du anders rundest (1792 statt 1790 kg, 108,6 statt 109 %), ist das gleichwertig.\n\nAls Nächstes käme das Thema **„Fossile und nachwachsende Rohstoffe nachhaltig bewerten“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2e574f21-6e65-5b96-a37e-a98d0c6c9337",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2e574f21-6e65-5b96-a37e-a98d0c6c9337",
+      "expectedStateVersion": 70,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2e574f21-6e65-5b96-a37e-a98d0c6c9337",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a0e8f0f2-24e2-5945-a511-597d32e73796",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.5,
+    "learner": 18.5
+   }
+  }
+ ]
+}

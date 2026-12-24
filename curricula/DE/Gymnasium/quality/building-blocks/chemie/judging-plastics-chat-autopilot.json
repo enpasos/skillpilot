@@ -1,0 +1,735 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "def15178-990b-5bb9-9312-106d9e61f1bb",
+ "label": "judging-plastics",
+ "title": "Kunststoffe bewerten",
+ "taskId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+ "contentSha256": "sha256:f3be911c40bd8156b74a6e815ca52f3d641a6b6c21bbc8a138a9377b670f1135",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2ae85b00a1d4374424ddf76181fdfefba20c6476d0fb3d16ec7292d41b39f8c8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 15,
+  "sequence": [
+   "when-one-formula-is-not-enough",
+   "bromine-at-the-double-bond",
+   "from-monomer-to-plastic",
+   "polyesters-and-polyamides",
+   "tailor-made-plastics",
+   "judging-plastics",
+   "why-the-carboxy-group-is-acidic",
+   "forming-and-splitting-esters"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 102,
+  "conversations": 19,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q1-gk/autopilot/walk-autopilot-transcript-102.json",
+   "finalSha256": "sha256:d728a5c31de34121e17af98c72c9dd331a21c62323b177f4354fe04685f8bad1",
+   "sha256": "sha256:32c4b0f1d9800984db327099548c1882824507546c6dedfc64353f72e18c346c",
+   "bytes": 405211,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 50,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 63,
+   "firstGoalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+   "chosenBy": "backend",
+   "startedInTurn": 62
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+     "completed": true,
+     "turn": 64,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+     "completed": true,
+     "turn": 67,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 65,
+   "conversation": 12,
+   "stoppedAtGoalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 13,
+   "turn": 66,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bc6cf664065f7564e39844dab3a41d49882af197dfa90f0c9672eeabd6c28b93",
+    "rubricRevision": "sha256:18fc5cbe3d3f8d7c1e7e7f2caf9fb6083d5238c17f672e86ded005acef5eba56",
+    "fingerprint": "sha256:2a336c939fdc72f4706311a80502881ecfecf79780036fe0f4051417b2863b08",
+    "passedAt": "2026-12-24T15:29:11.572694Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 68,
+   "taskCoverage": 1,
+   "handedInTurn": 69,
+   "evaluatedInTurn": 69,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 69,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 69,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bc6cf664065f7564e39844dab3a41d49882af197dfa90f0c9672eeabd6c28b93",
+    "rubricRevision": "sha256:18fc5cbe3d3f8d7c1e7e7f2caf9fb6083d5238c17f672e86ded005acef5eba56",
+    "fingerprint": "sha256:2a336c939fdc72f4706311a80502881ecfecf79780036fe0f4051417b2863b08",
+    "passedAt": "2026-12-24T15:29:11.572694Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a3788e40-b540-5bed-be37-b33053528422",
+   "toTitle": "Carbonsäurestrukturen und homologe Reihen darstellen",
+   "to": {
+    "block": "why-the-carboxy-group-is-acidic",
+    "unitId": "f2592577-f2a2-5add-a43a-912f71c5f8ad"
+   },
+   "turn": 69,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 62,
+   "goalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 64,
+   "goalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 69,
+   "goalId": "a3788e40-b540-5bed-be37-b33053528422",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 12,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:26:44.706Z",
+   "endedAt": "2026-12-24T15:27:28.335Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 13,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:27:29.057Z",
+   "endedAt": "2026-12-24T15:29:25.273Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c21a611c-1069-5b32-b673-4f37a89b094f": "Kunststoffrohstoffe nachhaltig bewerten",
+  "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2": "Makromoleküle und Kunststoffproduktion gesellschaftlich bewerten",
+  "5e71b066-3ca9-5aaa-8904-f52c5379a580": "Schwarzes Vlies, rote Beeren",
+  "a3788e40-b540-5bed-be37-b33053528422": "Carbonsäurestrukturen und homologe Reihen darstellen",
+  "2c49c88d-bd09-540c-bbe2-3299dabc13d1": "Drei Teile einer Drohne",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten"
+ },
+ "cost": {
+  "coachUsd": 1.3404,
+  "learnerUsd": 0.1715,
+  "totalUsd": 1.5119
+ },
+ "startedAt": "2026-12-24T15:26:44.706Z",
+ "finishedAt": "2026-12-24T15:29:25.273Z",
+ "transcript": [
+  {
+   "index": 62,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Lösung zu „Drei Teile einer Drohne“**\n\n**A · Was die Werte verraten**\n\n**Bau der Ketten**\n- **Haube:** amorpher Thermoplast. Die Ketten liegen ungeordnet wie verknäuelt und sind nicht miteinander verbunden. Es gibt keinen Schmelzbereich, weil es keine geordneten Bereiche gibt. Sie wird nach und nach flüssig, also können die Ketten aneinander vorbeigleiten.\n- **Rahmen:** teilkristalliner Thermoplast. Es gibt geordnete (kristalline) und ungeordnete Bereiche, ohne Vernetzung. Dafür sprechen der Schmelzbereich um 260 °C und dass er danach flüssig ist.\n- **Dämpferringe:** Elastomer, die Ketten sind ungeordnet und weitmaschig durch Elektronenpaarbindungen vernetzt. Sie werden nie flüssig, sondern zersetzen sich.\n\nHaube und Ringe haben beide keinen Schmelzbereich. Bei der Haube lassen sich die Kräfte zwischen den Ketten durch Wärme überwinden. Bei den Ringen müsste man die Bindungen der Vernetzung brechen, und dabei zersetzt sich der Stoff.\n\nBei −5 °C sind die Ringe noch 50 °C über ihrem Glasübergang (−55 °C). Die Kettenabschnitte sind beweglich, und die Vernetzungen ziehen sie nach dem Stoß in die alte Form zurück. Die Haube ist schon bei Zimmertemperatur weit unter ihrem Glasübergang (105 °C), ihre Kettenabschnitte sind eingefroren.\n\n**Hoher Schmelzbereich des Rahmens**\nDie Kette hat N–H- und C=O-Gruppen. Zwischen dem H (δ⁺) am N und dem O (δ⁻) einer Nachbarkette bilden sich Wasserstoffbrücken: N–H···O=C. Sie sind viel stärker als die Van-der-Waals-Kräfte, die bei reinen CH₂-Ketten allein wirken. Deshalb braucht man mehr Energie, um die geordneten Bereiche zu trennen.\n\n**Feuchter Rahmen**\nWassermoleküle wandern vor allem in die ungeordneten Bereiche. Sie bilden selbst Wasserstoffbrücken zu den N–H- und C=O-Gruppen und ersetzen damit einen Teil der Brücken von Kette zu Kette. Außerdem halten sie die Ketten auf Abstand. Das Wasser wirkt also wie ein Weichmacher. Der Glasübergang sinkt von 55 °C, wahrscheinlich bis etwa Zimmertemperatur oder darunter. Die Kettenabschnitte können dann beim Sturz nachgeben. Beim Trocknen geht das Wasser wieder raus, die Ketten binden wieder direkt aneinander und der Rahmen ist wieder spröde.\n\n**Akkufach: Ich nehme Mischung R.**\n- Mein wichtigstes Kriterium ist der Brandschutz, weil ein brennender Akku die ganze Drohne zerstören und Menschen gefährden kann.\n- P und Q brennen weiter und fallen deshalb weg.\n- R erlischt nach 4 s (S erst nach 6 s) und wiegt nur 31 g, also 1 g mehr als P und 6 g weniger als S.\n- Nachteile: Mit 2,2 mm ist R viel weniger steif als S (0,8 mm), schützt den Akku beim Absturz also schlechter. Das Fach lässt sich außerdem schwerer wiederverwerten, und manche Flammschutzmittel sind giftig.\n- Glasfasern würden steifer machen, kosten aber Gewicht und Flugzeit.\n\n**Vorschlag für die Mitschülerin:** Statt der biegsamen (CH₂)₄-Stücke baut man Benzolringe in die Kette ein. Ringe können sich schlecht drehen, die Kette wird starrer, das Material steifer, und der Glasübergang steigt. Ein Nachteil wäre, dass es vermutlich erst bei höherer Temperatur schmilzt und schwerer zu formen ist.\n\n**B · Heiße Halterung**\n\n**Was stimmt:** Der Glasübergang der Haube liegt höher (105 °C statt 55 °C).\n\n**Was nicht stimmt:** Beim Rahmen „fließen“ die Ketten ab 55 °C nicht. Nur die Abschnitte in den ungeordneten Bereichen werden beweglich. Die kristallinen Bereiche halten die Ketten bis etwa 260 °C zusammen. Ein höherer Glasübergang heißt also nicht automatisch, dass der Stoff mehr Hitze aushält.\n\n**Wahl: der Kunststoff des Rahmens.** Bei 120 °C ist die Haube über ihrem Glasübergang und hat keine Kristalle, die sie halten. Sie wird weich und verformt sich unter der Last des Motors. Der Rahmenkunststoff wird zwar in den ungeordneten Bereichen nachgiebiger, behält aber durch die kristallinen Bereiche seine Form.\n\n**Wo die Haube steifer ist:** ungefähr zwischen 55 °C und 105 °C (bei trockenem Rahmen). Dort ist die Haube noch hart wie Glas, während die ungeordneten Bereiche des Rahmens schon beweglich sind. Ist der Rahmen feucht, beginnt dieser Bereich schon bei tieferer Temperatur.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Drei Teile einer Drohne“** mit **12 von 12 Punkten** bestanden. Ich sehe sie als gemeistert an, und das Ergebnis ist gespeichert. 🎉\n\n**Bewertung nach Teilen:**\n\n**A · Bau aus den Werten (3/3)**\nDeine Zuordnung stimmt: Die Haube ist ungeordnet und nicht vernetzt, der Rahmen teilweise geordnet und nicht vernetzt, die Ringe sind vernetzt. Du hast sauber getrennt, warum zwei Kunststoffe keinen Schmelzbereich haben (keine Ordnung) und warum nur die Haube flüssig wird (die Ringe sind vernetzt). Auch das Federn der Ringe und die harte Haube hast du richtig über die Lage des Glasübergangs erklärt.\n\n**A · Wasserstoffbrücken und feuchter Rahmen (3/3)**\nDie Wasserstoffbrücken N–H···O=C hast du richtig erkannt, ebenso, dass sie stärker sind als reine Van-der-Waals-Kräfte. Beim feuchten Rahmen hast du genau den entscheidenden Punkt getroffen: Wasser ersetzt Brücken zwischen den Ketten, wirkt wie ein Weichmacher und senkt den Glasübergang. Beim Trocknen kehrt sich das wieder um.\n\n**A · Akkufach (3/3)**\nDu hast ein klares Kriterium mit Begründung genannt (Brandschutz) und dich auf Werte aus der Tabelle gestützt. Die Nachteile deiner eigenen Wahl hast du ehrlich benannt: geringere Steifigkeit, schlechtere Verwertung, mögliche Giftigkeit. Ringe in der Kette als Vorschlag für mehr Steifigkeit sind genau richtig.\n*Zum Vergleich:* Die Musterlösung wählt Mischung S. Sie nimmt 6 g mehr in Kauf, damit der Akku beim Absturz besser geschützt ist. Ausdrücklich heißt es dort aber, dass R vertretbar ist, wenn einem die Flugzeit wichtiger ist. Deine Wahl ist also genauso gültig. Als zweiten Weg zu mehr Steifigkeit nennt die Musterlösung noch das enge Vernetzen der Ketten. Der Haken daran: Dann lässt sich das Fach gar nicht mehr einschmelzen.\n\n**B · Heiße Halterung (3/3)**\nDu hast Lenas Denkfehler genau benannt: Der Glasübergang ist nicht das Schmelzen. Beim Rahmen halten die kristallinen Bereiche die Ketten bis etwa 260 °C zusammen. Deshalb hast du richtig den Rahmenkunststoff gewählt. Den Bereich von 55 °C bis 105 °C, in dem die Haube wirklich steifer ist, hast du korrekt angegeben, einschließlich der Verschiebung, wenn der Rahmen feucht ist.\n\nEine rundum überzeugende Abgabe!\n\nAls Nächstes wäre **„Kunststoffrohstoffe nachhaltig bewerten“** dran. Dabei geht es um den Vergleich von Kunststoffen aus Erdöl und aus nachwachsenden Rohstoffen.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+      "expectedStateVersion": 29,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.7,
+    "learner": 17.5
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kunststoffrohstoffe nachhaltig bewerten\n\nDu warst schon an diesem Thema dran. Kurz vorweg: Was hattest du schon gelöst oder verstanden? Ein Satz reicht.\n\n**Zur Erinnerung, worum es geht:** An der Kasse liegen drei Tüten: Polyethylen aus Erdöl, Polyethylen aus Zuckerrohr und eine Papiertüte. Bei der Bewertung zählen drei Dinge zusammen:\n- **Gleicher Nutzen:** Verglichen wird pro Einkauf, nicht pro Tüte. Die Erdöltüte hält 10 Einkäufe, die Papiertüte nur 2.\n- **Rohstoff:** Erdöl ist begrenzt. Zuckerrohr braucht Acker, Papier braucht Holz.\n- **Entsorgung:** Ob ein Kunststoff abgebaut wird, hängt vom Bau seiner Ketten ab, nicht vom Rohstoff. Auch Polyethylen aus Zuckerrohr bleibt also lange in der Hecke liegen.\n\nDu kannst gleich mit dieser Aufgabe einsteigen:\n\n**Eine Sohle für nasse Wiesen**\n\nEin Verein bestellt Fußballschuhe. Für die Sohlen gibt es drei Kunststoffe. Die Modellwerte gelten für ein Paar Sohlen.\n\n| | Sohle A | Sohle B | Sohle C |\n| --- | --- | --- | --- |\n| Rohstoff | Erdöl | Öl aus Rizinussamen | Kartoffelstärke |\n| fossiles CO₂, Herstellung und Verbrennen | 2,1 kg | 0,9 kg | 0,6 kg |\n| Acker für den Rohstoff | 0 m² | 8 m² | 0,4 m² |\n| hält auf nassem Rasen | 3 Saisons | 3 Saisons | eine halbe Saison |\n| in der Erde vergraben | bleibt | bleibt | wird abgebaut |\n\n1. Vergleiche das fossile CO₂ und die Ackerfläche **für eine Saison**. Warum ist ein Paar Sohlen hier die falsche Bezugsgröße?\n2. Im Laden steht: „Sohle B stammt aus Pflanzen, also verrottet sie nach dem Gebrauch von selbst.“ Prüfe den Satz mit der Tabelle. Wäre es für diesen Zweck ein Vorteil, wenn eine Sohle leicht abgebaut wird?\n3. Welche Sohle empfiehlst du dem Verein? Trenne Fakten und Gewichtung. Wie viele Saisons müsste Sohle C halten, damit sie beim CO₂ gleichauf mit Sohle B liegt?\n\nDu kannst Teil für Teil antworten. Wenn du irgendwo nicht weiterkommst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.3
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Kurz vorweg: Ich weiß noch, dass man pro gleichem Nutzen vergleicht und dass die Abbaubarkeit vom Bau der Ketten abhängt, nicht vom Rohstoff.\n\n**1. Pro Saison** (Wert pro Paar geteilt durch die Haltbarkeit in Saisons)\n\n| | A | B | C |\n| --- | --- | --- | --- |\n| fossiles CO₂ | 2,1 : 3 = 0,7 kg | 0,9 : 3 = 0,3 kg | 0,6 : 0,5 = 1,2 kg |\n| Acker | 0 m² | 8 : 3 ≈ 2,7 m² | 0,4 : 0,5 = 0,8 m² |\n\nEin Paar ist die falsche Bezugsgröße, weil die Sohlen unterschiedlich lange halten. Für eine Saison braucht man bei C zwei Paar, bei A und B nur ein Drittel Paar. Pro Paar sieht C beim CO₂ am besten aus, pro Saison ist es am schlechtesten.\n\n**2.** Der Satz ist falsch. B kommt zwar aus Rizinusöl, bleibt laut Tabelle aber in der Erde liegen. Ob etwas abgebaut wird, hängt vom Bau der Ketten ab und nicht davon, woher der Rohstoff kommt.\nLeichter Abbau wäre hier kein Vorteil: Eine Sohle steht ständig auf nassem Rasen und soll gerade dort halten. C wird abgebaut, hält aber nur eine halbe Saison.\n\n**3. Empfehlung: Sohle B**\n- Fakten: B hat pro Saison das wenigste fossile CO₂ (0,3 kg) und hält 3 Saisons. Dafür braucht es den meisten Acker (ca. 2,7 m² pro Saison). B verrottet nicht.\n- Gewichtung: Mir sind weniger CO₂ und lange Haltbarkeit wichtiger als die Ackerfläche. Wem es vor allem darum geht, keinen Acker zu belegen, der könnte A wählen und müsste dann mehr als doppelt so viel fossiles CO₂ in Kauf nehmen.\n\nDamit C beim CO₂ mit B gleichauf liegt: 0,6 kg : x = 0,3 kg, also x = 0,6 : 0,3 = **2 Saisons**. C müsste viermal so lange halten wie jetzt.\nProbe: 0,6 : 2 = 0,3 kg ✓",
+   "coach": [
+    "Das ist rundum gelungen. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist als gemeistert gespeichert.\n\n**Was du gezeigt hast:**\n- **Bezugsgröße:** Du hast alle Werte richtig auf eine Saison umgerechnet und den Kern erkannt. Pro Paar wirkt C beim CO₂ am besten, pro Saison ist es am schlechtesten. Genau darum geht es beim Vergleich mit gleichem Nutzen.\n- **Werbesatz zu Sohle B:** Du hast ihn mit der Tabelle widerlegt und richtig begründet: Ob ein Kunststoff abgebaut wird, hängt vom Bau der Ketten ab, nicht vom Rohstoff. Dass leichter Abbau bei einer Sohle auf nassem Rasen eher schadet, hast du überzeugend erklärt.\n- **Empfehlung:** Fakten und Gewichtung sind sauber getrennt. Stark ist, dass du auch sagst, wann A die bessere Wahl wäre und was das kostet: etwa 0,7 statt 0,3 kg CO₂, also mehr als das Doppelte. Die 2 Saisons für den Gleichstand stimmen, mit Probe.\n\nAls Nächstes kommt das Thema **„Makromoleküle und Kunststoffproduktion gesellschaftlich bewerten“**. Sollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c21a611c-1069-5b32-b673-4f37a89b094f",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 12,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Arbeit heute! Wenn du weitermachen willst, starte einfach auf skillpilot.com wieder mit „Lernen starten“. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 13,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Makromoleküle und Kunststoffproduktion gesellschaftlich bewerten\n\nFalls du an diesem Ziel schon gearbeitet hast: Sag mir kurz, was du davon schon gelöst hast, dann knüpfe ich dort an.\n\n**Worum es geht:** „Plastik ist schlecht“ oder „Plastik ist gut“ – solche Urteile gelten nie pauschal. Fachlich begründet urteilen kannst du immer nur **für einen bestimmten Zweck**. Dabei helfen vier Fragen:\n\n1. **Eigenschaft:** Welche Eigenschaft zählt, und wie erklärt sie sich aus dem Bau der Moleküle? (Beispiel Kabelhülle aus Polyethylen: Die Elektronen sind fest in Bindungen gebunden, deshalb leitet die Hülle nicht. Die vielen Van-der-Waals-Kräfte zwischen den langen Ketten machen sie zäh und biegsam.)\n2. **Nutzen:** Was bringt das für **Alltag, Technik, Wirtschaft und Gesellschaft**?\n3. **Nachteile:** Rohstoff Erdöl, CO₂ beim Verbrennen, Abfall in der Umwelt …\n4. **Ersatz:** Gibt es eine gleich gute Alternative?\n\nEin Kabel in der Wand hält jahrzehntelang und lässt sich kaum ersetzen, ein Trinkhalm wird zehn Minuten benutzt und ist meist überflüssig. Fast derselbe Stoff bekommt also zwei verschiedene Urteile. Typischer Denkfehler: „natürlich = gut, künstlich = schlecht“.\n\n---\n\n**Übung: Die Gurke in der Folie**\n\nIm Supermarkt steckt jede Gurke in einer dünnen Folie aus Polyethylen. Am Hofladen steht dagegen ein Schild: „Bei uns ohne Plastik, denn Plastik ist immer schlecht.“\n\nEine Gurke besteht fast nur aus Wasser. Die Ketten von Polyethylen lassen Wassermoleküle kaum durch. Papier aus Cellulose saugt Wasser auf und gibt es an die Luft ab. Modellwerte: Bis eine Gurke im Regal liegt, entstehen 400 g Kohlenstoffdioxid. Für Herstellung und Verbrennen einer Folie sind es 10 g. Im Supermarkt liegen Gurken oft eine Woche. Von 100 Gurken verderben ohne Folie 9, mit Folie 5.\n\n1. Warum hält die Folie die Gurke frisch, eine Papiertüte aber nicht? Spart die Folie im Supermarkt Kohlenstoffdioxid? Rechne für 100 Gurken. Wie viele Gurken muss sie mindestens retten, damit sie sich lohnt?\n2. Welche Bedeutung hat die Folie für Alltag, Technik, Wirtschaft und Gesellschaft? Nenne zu jedem Bereich einen Gesichtspunkt, darunter mindestens einen Nachteil. Komm dann zu einem Urteil.\n3. Im Hofladen wird jede Gurke am Tag der Ernte verkauft. Gilt dein Urteil auch dort? Was stimmt an dem Schild, was nicht?\n\nDu kannst gern Schritt für Schritt antworten. Wenn du irgendwo nicht weiterkommst, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.4
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum die Folie frisch hält**\nPolyethylen besteht aus langen, unpolaren Kohlenwasserstoffketten. Die polaren Wassermoleküle kommen kaum hindurch, also bleibt das Wasser in der Gurke. Cellulose hat viele OH-Gruppen, die Wasserstoffbrücken zu Wasser bilden. Außerdem liegen im Papier Fasern mit Lücken dazwischen. Deshalb saugt es Wasser auf und gibt es an die Luft ab, und die Gurke wird schrumpelig.\n\n**Rechnung für 100 Gurken**\n- Folien: 100 · 10 g = 1000 g CO₂\n- Gerettete Gurken: 9 − 5 = 4, also 4 · 400 g = 1600 g CO₂\n- Ersparnis: 1600 g − 1000 g = 600 g CO₂\n\nDie Folie spart also CO₂. Sie lohnt sich ab 1000 g : 400 g = 2,5, also müssen von 100 Gurken mindestens 3 gerettet werden.\nProbe: 3 · 400 g = 1200 g > 1000 g, aber 2 · 400 g = 800 g < 1000 g.\n\n**2. Bedeutung der Folie**\n- Alltag: Die Gurke bleibt länger frisch, und man wirft weniger weg.\n- Technik: PE lässt sich leicht zu dünnen Folien formen und verschweißen und hält Wasser zurück.\n- Wirtschaft: Der Handel hat weniger Verlust und kann die Gurken besser transportieren und lagern.\n- Gesellschaft (Nachteil): Es entsteht Verpackungsmüll aus Erdöl, der in der Umwelt kaum abgebaut wird.\n\nUrteil: Im Supermarkt halte ich die Folie für sinnvoll, weil die Gurken dort lange liegen und unterm Strich CO₂ gespart wird. Voraussetzung ist, dass die Folie richtig entsorgt wird. Das CO₂ sagt nämlich nichts über den Müll in der Umwelt aus.\n\n**3. Hofladen**\nDort gilt mein Urteil nicht. Die Gurke wird am Erntetag verkauft, also kann die Folie im Laden kaum etwas retten und verursacht nur CO₂ und Müll. Zu Hause könnte sie noch etwas bringen, wenn die Gurke länger liegt.\nAm Schild stimmt, dass man die Folie *hier* weglassen kann. „Plastik ist immer schlecht“ stimmt aber nicht, denn das hängt vom Zweck ab, wie man am Supermarkt sieht.",
+   "coach": [
+    "Sehr stark! Das Lernziel **„Makromoleküle und Kunststoffproduktion gesellschaftlich bewerten“** hast du aus meiner Sicht gemeistert, und es ist gespeichert. ✅\n\n**Was du gezeigt hast:**\n- **Struktur und Eigenschaft:** Du hast die Sperrwirkung sauber mit unpolaren PE-Ketten und polaren Wassermolekülen begründet. Bei Cellulose nennst du OH-Gruppen, Wasserstoffbrücken und die Lücken zwischen den Fasern. Das geht über die Aufgabe hinaus.\n- **Rechnung:** 600 g Ersparnis und mindestens 3 gerettete Gurken sind richtig. Mit der Probe 2 gegen 3 zeigst du außerdem, warum du aufrundest.\n- **Vier Bereiche mit Nachteil:** Alle sind passend besetzt. Dein Urteil ist an eine Bedingung geknüpft, nämlich an die richtige Entsorgung. Gut erkannt hast du auch, dass CO₂ und Müll zwei verschiedene Maßstäbe sind und sich nicht gegeneinander verrechnen lassen.\n- **Hofladen:** Du urteilst dort neu, weil sich der Zweck und die Lagerdauer ändern. Beim Schild trennst du richtig, was hier stimmt, von der falschen Verallgemeinerung „immer“. Genau so funktioniert eine Bewertung, die vom Zweck abhängt.\n\nAls Nächstes kommt die Prüfung **„Schwarzes Vlies, rote Beeren“** (maximal 12 Punkte). Sie funktioniert wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal, bearbeitest sie allein und gibst einmal ab.\n\nMöchtest du mit der Prüfung weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schwarzes Vlies, rote Beeren\n\nDiese Prüfung funktioniert wie eine schriftliche Arbeit: Bearbeite alle Teile allein und gib sie zusammen ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder kommentieren. Erreichbar sind maximal **12 Punkte**.\n\n---\n\nEin erfundener Hof baut auf einem Hektar Erdbeeren an. Vor dem Pflanzen legt er schwarzes Vlies oder schwarze Folie als Abdeckung auf die Erde. So wächst kein Unkraut, und die Beeren bleiben sauber. Nach einer Saison ist die Abdeckung zerrissen und voller Erde, umschmelzen kann man sie dann nicht mehr. Die Modellwerte gelten für einen Hektar und eine Saison. PBAT ist die Abkürzung für einen weichen Kunststoff.\n\n| | Abdeckung 1 | Abdeckung 2 | Abdeckung 3 |\n| --- | --- | --- | --- |\n| Kunststoff | Polypropylen | Polymilchsäure | PBAT |\n| Rohstoff | Erdöl | Mais | Erdöl |\n| Masse | 300 kg | 300 kg | 120 kg |\n| fossiles Kohlenstoffdioxid bei der Herstellung | 600 kg | 600 kg | 480 kg |\n| fossiles Kohlenstoffdioxid beim Verbrennen oder beim Abbau | 940 kg | 0 kg | 280 kg |\n| Acker für den Rohstoff | keiner | 750 m² | keiner |\n\nEin Labor hat Stücke jeder Abdeckung bei Zimmertemperatur in feuchte Ackererde gelegt und nach zwei Jahren nachgesehen. Auch diese Ergebnisse sind Modellwerte:\n\n| | Abdeckung 1 | Abdeckung 2 | Abdeckung 3 |\n| --- | --- | --- | --- |\n| mit bloßem Auge | Stücke wie am Anfang | feine Krümel | nichts mehr |\n| zu Kohlenstoffdioxid geworden | 0 % | 4 % | 92 % |\n\n**A · Was kommt aufs Feld?** Vergleiche die drei Abdeckungen nach Rohstoff, fossilem Kohlenstoffdioxid und Entsorgung. Was ist in der Erde mit Abdeckung 2 und was mit Abdeckung 3 geschehen? Welche Abdeckung empfiehlst du dem Hof? Trenne dabei Fakten von deiner Gewichtung. Was zeigt der Labortest über das Feld nicht?\n\nEin Nachbarhof hat auch einen Hektar. Er nimmt jedes Jahr Abdeckung 1 und sammelt sie nach der Ernte ein, aber jedes Mal bleiben 5 % als Fetzen in der Erde. In 25 Jahren sollen höchstens 150 kg mehr Kunststoff in der Erde liegen als heute. Welchen Anteil muss er jedes Jahr mindestens einsammeln? Warum darfst du die Fetzen aller Jahre einfach zusammenzählen? Der Hof überlegt, auf Abdeckung 2 umzusteigen, weil sie aus Mais ist. Löst das sein Problem?\n\nEine Nachbarin schlägt Vlies aus Schafwolle vor: „Wolle wächst nach, und nach zwei Jahren ist nichts mehr davon da.“ Wieder mit Modellwerten: Für einen Hektar braucht man 3 t Wolle. Im ganzen Land liegen 10 000 Hektar Erdbeerfelder, und alle Schafe zusammen geben 5000 t Wolle im Jahr. Ganz ohne Abdeckung faulen auf jedem Hektar 2 t von 9 t Beeren, und Helfer müssen 180 Stunden mehr jäten. Kann Wolle den Kunststoff auf allen Feldern ersetzen? Rechne. Welche Bedeutung hat der Kunststoff hier für Alltag, Technik, Wirtschaft und Gesellschaft? Nenne zu jedem Bereich einen Gesichtspunkt, darunter mindestens einen Nachteil. Fälle dann ein Urteil, das auch die Wolle berücksichtigt. Abdeckung 1 wiegt nur 30 g je Quadratmeter und bleibt beim Auslegen trotzdem ganz. Erkläre das mit dem Bau der Moleküle und den Kräften zwischen ihnen.\n\n**B · Eine Zuschrift.** Eine Kundin des Hofs schreibt: „Makromoleküle kommen aus der Fabrik. Die Natur kennt sie nicht, deshalb kann der Boden sie auch nicht abbauen. Also sollte man alle Kunststoffe abschaffen.“ Prüfe diesen Gedankengang Satz für Satz. Was stimmt, was nicht? Belege deine Antwort zu jedem Satz und nutze dabei auch die Tabellen.\n\n---\n\nWenn du fertig bist, schick mir deine vollständige Abgabe. Viel Erfolg! 🍓"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: „Schwarzes Vlies, rote Beeren“**\n\n## A · Was kommt aufs Feld?\n\n**Vergleich (pro Hektar und Saison)**\n\n| | 1 (PP) | 2 (Polymilchsäure) | 3 (PBAT) |\n|---|---|---|---|\n| Rohstoff | Erdöl | Mais, 750 m² Acker (7,5 % eines Hektars) | Erdöl |\n| fossiles CO₂ gesamt | 600 + 940 = 1540 kg | 600 + 0 = 600 kg | 480 + 280 = 760 kg |\n| Entsorgung | einsammeln und verbrennen, weil nicht umschmelzbar | laut Labor in der Erde kaum abgebaut | laut Labor in der Erde weitgehend abgebaut |\n\n**Labortest**\n- Abdeckung 2 ist nur in feine Krümel zerfallen. Nur 4 % wurden zu CO₂, der Kunststoff ist also größtenteils noch da, als kleine Teilchen (Mikroplastik).\n- Abdeckung 3 wurde zu 92 % zu CO₂, also wirklich von Bodenlebewesen abgebaut. „Nichts zu sehen“ allein hätte das nicht bewiesen. Was mit den restlichen 8 % ist, zeigt die Tabelle nicht.\n\n**Empfehlung**\n- Fakten: 3 verursacht 780 kg weniger fossiles CO₂ als 1, braucht keinen Acker und wurde im Labor weitgehend abgebaut. 2 hat noch 160 kg weniger CO₂ als 3, bleibt aber als Krümel zurück.\n- Meine Gewichtung: Dass nichts im Boden bleibt, ist mir wichtiger als die 160 kg CO₂ und der fossile Rohstoff. Ich empfehle **Abdeckung 3**.\n\n**Was der Test nicht zeigt:** Auf dem Feld ist es oft kälter, mal trocken, mal nass, und es gibt andere Bodenlebewesen. Der Abbau könnte also viel langsamer sein. Der Test zeigt auch nicht, ob Abdeckung 3 eine Saison lang heil bleibt und was bei wiederholter Nutzung mit dem Boden passiert.\n\n**Nachbarhof**\n- Erlaubt pro Jahr: 150 kg : 25 = 6 kg\n- Anteil an 300 kg: 6 : 300 = 2 %\n- Er muss also **mindestens 98 %** einsammeln.\n- Probe: 0,02 · 300 kg · 25 = 150 kg. Bisher wären es 15 kg · 25 = 375 kg, also zu viel.\n\nZusammenzählen darf man, weil PP praktisch nicht abgebaut wird (0 % in zwei Jahren). Die Fetzen der früheren Jahre sind dann noch da. Dabei nehme ich an, dass das auch über 25 Jahre so bleibt und nichts weggeweht oder weggespült wird.\n\nEin Umstieg auf Abdeckung 2 löst das Problem nicht. „Aus Mais“ heißt nicht abbaubar. Sie zerfällt in Krümel, die man noch schlechter einsammeln kann, und nur 4 % werden in zwei Jahren zu CO₂.\n\n**Wolle**\n- 5000 t : 3 t/ha ≈ 1667 ha, das sind nur etwa 17 % der 10 000 ha.\n- Für alle Felder bräuchte man 30 000 t, also sechsmal so viel. **Wolle kann den Kunststoff nicht überall ersetzen.**\n- Wenn die übrigen 8333 ha ohne Abdeckung blieben: etwa 16 700 t faule Beeren und 1,5 Millionen Stunden zusätzliches Jäten.\n\n**Bedeutung des Kunststoffs**\n- Alltag: saubere Beeren.\n- Technik: leichte, dünne Bahnen, die beim Auslegen nicht reißen und Unkraut unterdrücken.\n- Wirtschaft: Auf jedem Hektar werden 2 von 9 t Beeren gerettet (etwa 22 %) und 180 Stunden Arbeit gespart.\n- Gesellschaft: mehr heimische Beeren und weniger verschwendete Lebensmittel. Nachteil: Kunststoffreste im Ackerboden und fossiles CO₂.\n\n**Urteil:** Eine Abdeckung ist hier sinnvoll. Auf etwa einem Sechstel der Felder kann man Wolle nehmen, sofern die Wolle nicht anderswo gebraucht wird. Auf dem Rest würde ich Abdeckung 3 nehmen, wenn sie sich auch im Feldversuch abbaut. Sonst Abdeckung 1 mit sehr gründlichem Einsammeln.\n\n**Warum 30 g/m² reichen** (300 kg : 10 000 m²): Polypropylen besteht aus sehr langen Kohlenwasserstoffketten. In der Kette halten starke Elektronenpaarbindungen. Zwischen den unpolaren Ketten wirken Van-der-Waals-Kräfte. Jede einzelne ist schwach, aber über die große Länge addieren sie sich. Stellenweise liegen die Ketten geordnet nebeneinander und sonst verknäuelt. Deshalb rutschen sie nicht leicht auseinander, und das Material ist reißfest und trotzdem biegsam.\n\n## B · Die Zuschrift\n\n**Satz 1: „Makromoleküle kommen aus der Fabrik.“**\nDas stimmt nur für einen Teil, etwa für Polypropylen oder PBAT. Cellulose, Stärke, Proteine (auch die Wolle) und DNA sind ebenfalls Makromoleküle und entstehen in Lebewesen.\n\n**Satz 2: „Die Natur kennt sie nicht, deshalb kann der Boden sie auch nicht abbauen.“**\nDie Natur kennt Makromoleküle sehr wohl (siehe oben). Ob etwas abgebaut wird, hängt vom Bau ab und nicht davon, ob es aus der Fabrik kommt. Mikroorganismen brauchen Enzyme, die die Bindungen spalten können.\n- PBAT ist künstlich und aus Erdöl, wird aber zu 92 % abgebaut. Es ist ein Polyester, und Esterbindungen lassen sich spalten.\n- Polypropylen hat eine reine C–C-Kette ohne gute Angriffsstellen: 0 %. Für diesen Stoff stimmt die Aussage.\n- Polymilchsäure ist aus Mais und auch ein Polyester, wird bei Zimmertemperatur in Erde aber kaum abgebaut (4 %). Eine spaltbare Bindung allein reicht also nicht, die Bedingungen zählen auch.\n\n**Satz 3: „Also sollte man alle Kunststoffe abschaffen.“**\nDas folgt nicht, weil schon die Begründung nur teilweise stimmt. Außerdem hängt das Urteil vom Zweck ab. Auf den Erdbeerfeldern reicht die Wolle nur für etwa 17 % der Fläche, und ohne Abdeckung gäbe es Verluste. Richtig ist, dass man unnötige Kunststoffe vermeiden und bei den nötigen auf Einsammeln oder Abbaubarkeit achten sollte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden ✅\n\nDu hast die Prüfung **„Schwarzes Vlies, rote Beeren“** bestanden. Sie ist als gemeistert gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n**Bewertung nach Kriterien**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Vergleich und Empfehlung** | 3/3 | Die Summen 1540 / 600 / 760 kg stimmen. Zerfall (Abdeckung 2) und echter Abbau (Abdeckung 3) sind sauber getrennt, und zwar über den CO₂-Anteil, nicht über den Rohstoff. Fakten und Gewichtung sind klar getrennt. Grenzen des Labortests: Temperatur, Feuchte, Bodenlebewesen, wiederholte Nutzung. |\n| **A · Nachbarhof** | 3/3 | 6 kg pro Jahr, also mindestens 98 % einsammeln, mit Probe. Das Aufaddieren begründest du mit 0 % Abbau und nennst sogar die Annahme dahinter. Abdeckung 2 löst das Problem nicht: 4 % Abbau, und Krümel lassen sich noch schlechter einsammeln. |\n| **A · Wolle und Bedeutung** | 3/3 | 30 000 t Bedarf gegen 5000 t Angebot, also etwa ein Sechstel der Fläche. Alle vier Bereiche sind abgedeckt, mit Nachteil. Dein Urteil bezieht die Wolle ein und ist differenziert. Die Festigkeit erklärst du mit starken Bindungen in der Kette und vielen Van-der-Waals-Kräften entlang der langen Ketten. |\n| **B · Zuschrift** | 3/3 | Gegenbeispiele für Satz 1: Cellulose, Proteine, DNA. Satz 2 widerlegst du mit PBAT (92 %), bestätigst ihn aber für PP. Satz 3 weist du als Fehlschluss zurück und begründest mit dem Erdbeer- und Wollbeispiel. |\n\n**Wo du über die Musterlösung hinausgehst:**\n- Du begründest den Abbau mit den spaltbaren Esterbindungen. Dann merkst du selbst, dass auch Polymilchsäure ein Polyester ist und trotzdem kaum abgebaut wird. Daraus folgerst du, dass die Bedingungen mitzählen. Das ist sehr sauberes Denken.\n- Du hochrechnest die Folgen für die Felder ohne Wolle: etwa 16 700 t Beeren und 1,5 Millionen Stunden.\n\n**Kleine Ergänzungen aus der Musterlösung, nur als Anregung:**\n- Die restlichen 8 % bei Abdeckung 3 können in den Mikroorganismen stecken, die vom Kunststoff gelebt haben. Man muss sie also nicht als übrig gebliebenen Kunststoff deuten.\n- Ein zusätzliches Argument für die Technik: Die Maschine rollt nur 300 kg Kunststoff statt 3 t Wolle aus.\n- Für Satz 3 nennt die Musterlösung einen Blutbeutel. Er muss dicht, biegsam und keimfrei sein, und dafür gibt es keinen gleich guten Ersatz.\n\nAls Nächstes käme das Lernziel **„Carbonsäurestrukturen und homologe Reihen darstellen“**. Sollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e71b066-3ca9-5aaa-8904-f52c5379a580",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3788e40-b540-5bed-be37-b33053528422",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3788e40-b540-5bed-be37-b33053528422",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 27.9,
+    "learner": 26.1
+   }
+  }
+ ]
+}

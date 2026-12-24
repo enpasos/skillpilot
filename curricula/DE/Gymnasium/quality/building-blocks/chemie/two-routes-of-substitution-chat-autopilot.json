@@ -1,0 +1,748 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "dd270fc5-5d08-54c8-bcbd-0510b33add2d",
+ "label": "two-routes-of-substitution",
+ "title": "Zwei Wege der Substitution",
+ "taskId": "42759657-eb9d-53af-bf96-5db3c37491fe",
+ "contentSha256": "sha256:401d96b705c44d50be746e68ac69bd979e9e07426bebc0c209b46f1d3f6a72db",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 13: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 13: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll call it again with the correct one.\"",
+  "turn 14: working note in English before set_skillpilot_mastery: \"All criteria are met, so I'm saving mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:52d49b696d844ed69a71e9bb1feada431bd6c07de2bfd083f3a394fdf9666db0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-6fad6579",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "from-haloalkane-to-alcohol",
+   "two-routes-of-substitution",
+   "what-makes-benzene-special",
+   "swapping-an-atom-on-the-ring",
+   "phenol-and-aniline"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 45,
+  "conversations": 10,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-6fad6579/autopilot/walk-autopilot-transcript-45.json",
+   "finalSha256": "sha256:698eb4c27c73a8e2901d38cff42d2047ac05b8387b503a6435fd85015e5e0490",
+   "sha256": "sha256:333fd6e66e825981314a59833eed58ca790f8f6f339071e67e2cdee0b57ad9ce",
+   "bytes": 189268,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+   "chosenBy": "backend",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+     "completed": true,
+     "turn": 11,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+     "completed": true,
+     "turn": 14,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 12,
+   "conversation": 3,
+   "stoppedAtGoalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 13,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "42759657-eb9d-53af-bf96-5db3c37491fe",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a0a8fb612afc9e1a69a75f2222f8eeaf728ec1308ae50ded82470e2513adb829",
+    "rubricRevision": "sha256:3698c283fe1e2736c7401b0c6d2c38ad53751ca4ea46314d555b01208010c06f",
+    "fingerprint": "sha256:2a81bbfefffd1bc8d21752916635aea1786d6381653c9e2a6693754c15009880",
+    "passedAt": "2026-12-24T15:50:18.231951Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 15,
+   "taskCoverage": 0.935,
+   "handedInTurn": 16,
+   "evaluatedInTurn": 16,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 16,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 16,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a0a8fb612afc9e1a69a75f2222f8eeaf728ec1308ae50ded82470e2513adb829",
+    "rubricRevision": "sha256:3698c283fe1e2736c7401b0c6d2c38ad53751ca4ea46314d555b01208010c06f",
+    "fingerprint": "sha256:2a81bbfefffd1bc8d21752916635aea1786d6381653c9e2a6693754c15009880",
+    "passedAt": "2026-12-24T15:50:18.231951Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+   "toTitle": "Benzolstruktur deuten",
+   "to": {
+    "block": "what-makes-benzene-special",
+    "unitId": "caa8a3a0-1aff-55cd-8ca6-b5b81c14b4b1"
+   },
+   "turn": 16,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "42759657-eb9d-53af-bf96-5db3c37491fe",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 13,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll call it again with the correct one."
+  },
+  {
+   "turn": 14,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria are met, so I'm saving mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:48:10.627Z",
+   "endedAt": "2026-12-24T15:48:45.388Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:48:48.214Z",
+   "endedAt": "2026-12-24T15:50:25.612Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a4bac92b-d685-5cb6-94c8-c9b8b878d125": "Substitutionsmechanismen differenzieren (LK)",
+  "cdd4ee76-5b37-54ee-b238-63db71205af0": "SN1 und SN2 begründet unterscheiden",
+  "42759657-eb9d-53af-bf96-5db3c37491fe": "Zwei Düfte, zwei Kessel",
+  "4bdbdf32-3021-5a0a-b412-b611166b2d21": "Benzolstruktur deuten",
+  "d4c36e4a-5961-5d8a-ad13-76491e529a08": "Vom Kakao zum Koffein"
+ },
+ "cost": {
+  "coachUsd": 0.6903,
+  "learnerUsd": 0.1927,
+  "totalUsd": 0.883
+ },
+ "startedAt": "2026-12-24T15:48:10.627Z",
+ "finishedAt": "2026-12-24T15:50:25.612Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**A1 Von Theobromin zu Koffein**\nGleichung: R₂N⁻ + CH₃–I → R₂N–CH₃ + I⁻\nAtome und Ladung stimmen: links −1, rechts −1.\n\n- Nukleophil: R₂N⁻. Das N-Atom trägt eine negative Ladung und freie Elektronenpaare.\n- Elektrophiles Kohlenstoffatom: das C-Atom von CH₃–I. Es ist durch die polare C–I-Bindung positiv polarisiert.\n- Abgangsgruppe: I⁻.\n\nElektronenpaar der N–H-Bindung:\n- Nach Zugabe der Lauge nimmt OH⁻ das H⁺ weg, und das Paar bleibt am N als freies Paar: R₂N–H + OH⁻ → R₂N⁻ + H₂O.\n- Am Schluss bildet dieses Paar die neue N–C-Bindung im Koffein.\n\nElektronenpaar der C–I-Bindung:\n- Nach der Lauge ist es noch unverändert in CH₃–I.\n- Bei der Reaktion wandert es ganz zum Iod, das Iodid-Ion I⁻ geht ab. Am Schluss ist es ein freies Paar im I⁻.\n\nOhne Natronlauge ist das neutrale R₂N–H ein viel schwächeres Nukleophil. Es hat keine negative Ladung, und sein Elektronenpaar ist im Ring delokalisiert. Erst das Anion greift schnell am C-Atom an.\n\n**A2 Kette mit OH-Gruppe**\nSchritt 1: R₂N⁻ + Br–CH₂–CH₂–CH₂–CH₂–Br → R₂N–CH₂–CH₂–CH₂–CH₂–Br + Br⁻\nSchritt 2: R₂N–CH₂–CH₂–CH₂–CH₂–Br + OH⁻ → R₂N–CH₂–CH₂–CH₂–CH₂–OH + Br⁻\nLadung jeweils −1 auf beiden Seiten.\n\nNebenprodukt: Das Zwischenprodukt hat noch ein Br-Atom am anderen Kettenende. Dort kann ein zweites R₂N⁻ angreifen:\nR₂N–CH₂–CH₂–CH₂–CH₂–Br + R₂N⁻ → R₂N–CH₂–CH₂–CH₂–CH₂–NR₂ + Br⁻\nDas passiert, wenn R₂N⁻ gegenüber dem Dibrombutan im Überschuss vorliegt oder das Zwischenprodukt schon vorhanden ist. Dann gibt es zwei R₂N-Gruppen an einer C₄-Kette.\n\n**A3 Unbekanntes Halogenalkan**\nDas Halogen ist Chlor. Der Niederschlag ist weiß, also AgCl. AgBr wäre cremefarben und AgI gelb.\n\nDer Platz in der unverzweigten C₅-Kette:\n- 1-Chlorpentan (und 5-Chlorpentan, das dasselbe Molekül ist): Eliminierung liefert nur Pent-1-en. Es entsteht kein Pent-2-en, also scheidet dieser Platz aus.\n- 2-Chlorpentan (und 4-Chlorpentan, dasselbe Molekül): Eliminierung liefert Pent-1-en (H von C1) und Pent-2-en (H von C3). Es entstünde ein zweites Alken, also scheidet dieser Platz aus.\n- 3-Chlorpentan: Die H-Atome von C2 und von C4 führen beide zu Pent-2-en, und andere Alkene sind nicht möglich. Das passt.\n\nHalbstrukturformel: CH₃–CH₂–CH(Cl)–CH₂–CH₃\n\nGleichung für den Alkohol:\nCH₃–CH₂–CH(Cl)–CH₂–CH₃ + OH⁻ → CH₃–CH₂–CH(OH)–CH₂–CH₃ + Cl⁻\nBeidseitig 5 C, 12 H, 1 O, 1 Cl, Ladung −1. Es entsteht Pentan-3-ol.\n\n**Teil B**\n\nWas stimmt:\n- Der gelbe Niederschlag ist AgI: Ag⁺ + I⁻ → AgI.\n- Die Probe ohne Iodmethan bleibt klar. Die Iodid-Ionen stammen also aus dem Iodmethan, und dort wurden C–I-Bindungen gespalten.\n\nWas nicht stimmt: Dass Koffein entstanden ist, ist damit nicht bewiesen. Iodmethan kann auch direkt mit der Natronlauge reagieren:\nCH₃–I + OH⁻ → CH₃–OH + I⁻\nDas liefert ebenfalls I⁻ und damit denselben gelben Niederschlag, aber nur Methanol und kein Koffein. Der Niederschlag belegt nur, dass I⁻ frei wurde, nicht woraus der Rest wurde.\n\nAlken: Nein. Iodmethan hat nur ein C-Atom und kein Nachbar-C-Atom, das ein H⁺ abgeben könnte. Eine Eliminierung zu einem Alken ist hier nicht möglich. Die Iodid-Ionen stammen aus Substitution, entweder mit R₂N⁻ (Koffein) oder mit OH⁻ (Methanol).\n\nFehlende Vergleichsprobe:\n- Inhalt: Iodmethan und Natronlauge, aber ohne Theobromin.\n- Behandlung: gleich lange und gleich warm wie Leas Ansatz, danach genauso mit Salpetersäure angesäuert, filtriert und mit Silbernitratlösung versetzt.\n- Erwartung: Auch hier fällt ein gelber Niederschlag aus, weil die Hydroxid-Ionen das Iodmethan zu Methanol umsetzen. Dann liefert Leas Niederschlag keinen Beleg für Koffein.\n\nDen Beleg für Koffein müsste das Produkt selbst liefern, zum Beispiel durch Isolieren und Vergleich von Schmelzpunkt oder Chromatogramm mit echtem Koffein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Vom Kakao zum Koffein“ mit **12 von 12 Punkten** bestanden (Bestehensgrenze: 10). Nach meiner Einschätzung ist das Lernziel gemeistert, und das Ergebnis ist gespeichert.\n\n**A1 – Von Theobromin zu Koffein (3/3):**\n- Du hast die richtige Gleichung R₂N⁻ + CH₃–I → R₂N–CH₃ + I⁻ aufgestellt und die Rollen richtig zugeordnet: Nukleophil ist R₂N⁻, elektrophil ist das C-Atom im Iodmethan, Abgangsgruppe ist I⁻.\n- Beide Elektronenpaare hast du richtig verfolgt. Das N–H-Paar bleibt am N und bildet die neue N–C-Bindung. Das C–I-Paar geht mit dem Iod weg.\n- Auch deine Begründung stimmt: Ohne Lauge ist Theobromin ungeladen und ein schwächerer Donator.\n\n**A2 – Längere Kette (3/3):**\n- Beide Gleichungen mit 1,4-Dibrombutan und mit OH⁻ sind richtig.\n- Das Nebenprodukt R₂N–(CH₂)₄–NR₂ hast du über das zweite elektrophile Ende erklärt und mit einer Gleichung belegt.\n\n**A3 – Unbekanntes Halogenalkan (3/3):**\n- Du hast über den weißen AgCl-Niederschlag auf Chlor geschlossen.\n- Beim Platz hast du alle Positionen geprüft: Position 1 und 2 liefern Pent-1-en, nur Position 3 führt ausschließlich zu Pent-2-en.\n- Das Ergebnis 3-Chlorpentan und die Gleichung zu Pentan-3-ol stimmen.\n\n**B – Leas gelber Niederschlag (3/3):**\n- Du hast richtig unterschieden: Die C–I-Spaltung ist belegt, Koffein ist es nicht. CH₃–I + OH⁻ → CH₃–OH + I⁻ liefert ebenfalls Iodid.\n- Eine Eliminierung hast du richtig ausgeschlossen, weil Iodmethan nur ein C-Atom hat.\n- Die fehlende Vergleichsprobe hast du vollständig beschrieben: Iodmethan mit Natronlauge ohne Theobromin, gleich behandelt, ebenfalls gelb.\n\nDein Zusatz, dass erst das isolierte Produkt Koffein belegt, passt genau zur Musterlösung.\n\nAls Nächstes ist das Lernziel „Substitutionsmechanismen differenzieren (LK)“ dran. Dabei geht es um den Unterschied zwischen SN1 und SN2 und um sterische und induktive Effekte. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen zur Lösung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4c36e4a-5961-5d8a-ad13-76491e529a08",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 26.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Substitutionsmechanismen differenzieren (LK)\n\nDu kannst hier SN1 und SN2 gegenüberstellen und begründen, warum ein Stoff den einen oder den anderen Weg nimmt. Zur Einstimmung hilft das Bild vom vollen Parkhaus. Dort bestimmt nur die Ausfahrt das Tempo. Bei SN1 gilt das Gleiche: Wie viele Hydroxid-Ionen warten, ist egal.\n\n**Aufgabe: „Wer kommt von hinten heran?“**\n\nDrei Chloralkane sollen mit Hydroxid-Ionen je einen Alkohol bilden. Nebenreaktionen lässt du weg.\n\n| Stoff | Halbstrukturformel |\n| --- | --- |\n| P | CH₃–(CH₂)₆–CH₂–Cl |\n| Q | (CH₃–CH₂)₃C–Cl |\n| R | (CH₃)₃C–CH₂–Cl |\n\nIn P stehen sechs CH₂-Gruppen hintereinander. Mit der letzten, die das Chloratom trägt, sind es sieben. In Q hängen drei Ethylgruppen am selben Kohlenstoffatom, in R drei Methylgruppen.\n\n1. Welchen Weg nimmt P, welchen Q? Beschreibe beide Wege Schritt für Schritt. Worte und Teilgleichungen genügen. Welcher Schritt ist bei Q der langsamste, und welche Teilchen sind an ihm beteiligt?\n2. Begründe die beiden Wege mit dem sterischen und dem induktiven Effekt.\n3. R sieht an der reagierenden Stelle aus wie P, denn das Chloratom sitzt an einer CH₂-Gruppe. Trotzdem reagiert R viele tausendmal langsamer als P. Warum kommt R auf beiden Wegen kaum voran?\n\nLeg einfach los. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich dir das Stück mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4bdbdf32-3021-5a0a-b412-b611166b2d21"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wege von P und Q**\n\n**P (primäres Halogenalkan) → SN2:** Das Hydroxid-Ion greift das C-Atom mit dem Cl von hinten an, also auf der Seite, die dem Chloratom gegenüberliegt. Es gibt nur einen Schritt mit einem Übergangszustand, in dem HO···C···Cl gleichzeitig vorliegt. Das Cl⁻ verlässt das Molekül, während das OH⁻ bindet. Dabei klappt die Konfiguration um (Walden-Umkehr).\nTeilgleichung: HO⁻ + R–CH₂–Cl → [HO···CH₂(R)···Cl]⁻ → R–CH₂–OH + Cl⁻\nDie Geschwindigkeit hängt von beiden Teilchen ab: v = k · c(RCl) · c(OH⁻).\n\n**Q (tertiäres Halogenalkan) → SN1:**\nSchritt 1 (langsam): Die C–Cl-Bindung bricht heterolytisch.\n(C₂H₅)₃C–Cl → (C₂H₅)₃C⁺ + Cl⁻\nSchritt 2 (schnell): Das OH⁻ lagert sich an das planare Carbenium-Ion an.\n(C₂H₅)₃C⁺ + OH⁻ → (C₂H₅)₃C–OH\n\nDer langsamste Schritt ist Schritt 1. Daran sind nur das Chloralkan Q und das abgehende Chlorid-Ion beteiligt. Das OH⁻ ist nicht beteiligt, daher gilt v = k · c(Q).\n\n**2. Begründung**\n\n- **Sterischer Effekt:** Bei P sitzen am reagierenden C-Atom nur zwei H-Atome und eine lange Kette. Der Rückseitenangriff ist frei, deshalb ist SN2 möglich. Bei Q schirmen drei Ethylgruppen das C-Atom ab. Das OH⁻ kommt von hinten nicht heran, ein SN2-Übergangszustand mit fünf Bindungspartnern wäre zu gedrängt.\n- **Induktiver Effekt:** Alkylgruppen geben Elektronendichte ab (+I-Effekt). Bei Q stabilisieren drei Alkylgruppen die positive Ladung im Carbenium-Ion. Das Kation entsteht deshalb leicht, und SN1 läuft. Bei P gäbe es nur ein primäres Carbenium-Ion mit einer Alkylgruppe, das kaum stabilisiert wäre. Deshalb ist SN1 bei P unwahrscheinlich.\n\n**3. Warum R langsam ist**\n\nR ist zwar primär, aber das benachbarte C-Atom ist quartär und trägt drei Methylgruppen (Neopentyl-Struktur).\n\n- **SN2:** Die drei Methylgruppen sitzen direkt neben dem reagierenden C-Atom und blockieren den Rückseitenangriff sterisch. Das OH⁻ kommt kaum heran, obwohl das C-Atom selbst nur eine CH₂-Gruppe ist.\n- **SN1:** Es würde ein primäres Carbenium-Ion entstehen, das nur durch eine Alkylgruppe stabilisiert wird (+I-Effekt zu schwach). Diese Stufe liegt energetisch sehr hoch, deshalb bildet es sich kaum.\n\nBeide Wege sind also gehemmt: SN2 aus sterischen Gründen, SN1 aus elektronischen Gründen.\n\nKurzer Check: Bei P und R ist die Reaktion bimolekular, bei Q monomolekular im geschwindigkeitsbestimmenden Schritt. Das passt zum Parkhaus-Bild: Bei Q zählt nur die Ausfahrt, also die Abspaltung des Chlorids.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das war eine saubere und vollständige Bearbeitung. „Substitutionsmechanismen differenzieren (LK)“ ist damit gemeistert und gespeichert.\n\n- **Wege:** Du hast P richtig als SN2 (ein Schritt, Rückseitenangriff, v = k·c(RCl)·c(OH⁻)) und Q als SN1 (zwei Schritte) eingeordnet.\n- **Begründung:** Den sterischen Effekt (freie bzw. versperrte Rückseite) und den induktiven Effekt (Stabilisierung des Carbenium-Ions durch drei Alkylgruppen) hast du richtig verwendet.\n- **R (Neopentyl):** Dass beide Wege gehemmt sind, hast du sauber begründet. SN2 scheitert sterisch an der Nachbargruppe, SN1 am instabilen primären Kation.\n\nEine kleine Präzisierung: Am langsamsten Schritt von Q ist nur Q selbst beteiligt. Das Chlorid-Ion ist dort ein Produkt und kein Reaktionspartner. Deine Geschwindigkeitsgleichung v = k·c(Q) war aber richtig.\n\nAls Nächstes steht „SN1 und SN2 begründet unterscheiden“ an. Dort geht es um Messwerte (Kinetik), Substrat und Lösemittel. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a4bac92b-d685-5cb6-94c8-c9b8b878d125",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. „Substitutionsmechanismen differenzieren (LK)“ ist gespeichert. Beim nächsten Mal machst du mit „SN1 und SN2 begründet unterscheiden“ weiter. Bis bald und schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll call it again with the correct one.",
+    "Dein aktives Lernziel: SN1 und SN2 begründet unterscheiden\n\nDu hast schon die Grundlagen zu den Substitutionsmechanismen. Jetzt geht es darum, den Weg zu **begründen**, und zwar mit Messwerten, Bau des Moleküls und Lösemittel.\n\n**Die Kernidee:** In einer Pizzeria backt ein Ofen, danach packt jemand die Pizzen ein. Wenn doppelt so viele Öfen doppelt so viele Pizzen bringen, ist der Ofen der Engpass. Bei Reaktionen ist es genauso: Du verdoppelst die Konzentration eines Stoffs und schaust, ob sich das Tempo ändert.\n- Das Tempo steigt mit Bromalkan **und** Nukleophil. Dann sind beide am langsamsten Schritt beteiligt, also S<sub>N</sub>2.\n- Das Tempo steigt nur mit dem Bromalkan. Dann ist es S<sub>N</sub>1. Das Nukleophil reagiert trotzdem mit, aber erst nach dem langsamsten Schritt.\n\n**Jetzt bist du dran, mit diesem Modellfall:**\n\n1-Brom-1-phenylethan, C₆H₅–CH(Br)–CH₃, reagiert in zwei Rezepten. Der Phenylring verteilt die Ladung eines benachbarten positiven Kohlenstoffatoms auf mehrere Atome. So stabilisiert er ein Carbenium-Ion noch besser als eine Methylgruppe.\n\n- **Rezept 1:** Iodid-Ionen greifen an, das Lösemittel ist Propanon.\n- **Rezept 2:** Hydroxid-Ionen greifen an, es ist nur wenig NaOH in einer Wasser-Ethanol-Mischung gelöst.\n\nDas Tempo der Messung 1 ist in jedem Rezept gleich 1 gesetzt (Modelldaten):\n\n| Messung | Bromverbindung | Nukleophil | Tempo Rezept 1 | Tempo Rezept 2 |\n| --- | --- | --- | --- | --- |\n| 1 | einfach | einfach | 1 | 1 |\n| 2 | einfach | doppelt | 2 | 1 |\n| 3 | halb | einfach | 0,5 | 0,5 |\n\n**Aufgaben:**\n1. Welchen Weg nimmt die Bromverbindung in Rezept 1, welchen in Rezept 2? Begründe mit den Messwerten.\n2. Warum kann derselbe Stoff zwei Wege gehen? Erkläre es mit seinem Bau und mit den beiden Lösemitteln.\n3. Welches Tempo erwartest du in beiden Rezepten, wenn die Konzentration der Bromverbindung doppelt und die des Nukleophils dreimal so hoch ist wie in Messung 1? Nele will Rezept 2 beschleunigen und löst dafür etwas mehr NaOH darin. Hilft das? Was rätst du, wenn die Temperatur gleich bleiben soll?\n\nSchreib einfach auf, was du dir überlegst. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "4bdbdf32-3021-5a0a-b412-b611166b2d21"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+      "expectedStateVersion": "15"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg bestimmen**\nRezept 1: Verdopple ich das Nukleophil (Messung 2), verdoppelt sich das Tempo (1 → 2). Halbiere ich die Bromverbindung (Messung 3), halbiert sich das Tempo (1 → 0,5). Das Tempo hängt also von beiden ab: v = k·[RBr]·[Nu⁻]. Das ist SN2.\nRezept 2: Beim doppelten Nukleophil bleibt das Tempo bei 1, bei halber Bromverbindung sinkt es auf 0,5. Es hängt nur von der Bromverbindung ab: v = k·[RBr]. Das ist SN1.\n\n**2. Warum zwei Wege?**\nDer Stoff ist ein sekundäres Bromalkan. Der Phenylring stabilisiert das Carbenium-Ion durch Verteilung der positiven Ladung (Mesomerie), SN1 ist also möglich. Gleichzeitig ist das C-Atom nur mäßig abgeschirmt (H, CH₃, Phenyl), sodass ein Rückseitenangriff auch möglich ist.\nRezept 1: Propanon ist aprotisch polar. Es solvatisiert Kationen, aber das Iodid bleibt kaum umhüllt und ist ein starkes, \"freies\" Nukleophil. Das begünstigt den Rückseitenangriff, also SN2.\nRezept 2: Wasser-Ethanol ist protisch polar. Es stabilisiert das Carbenium-Ion und das Br⁻ durch Solvatation und Wasserstoffbrücken. Außerdem wird das Nukleophil OH⁻ durch H-Brücken umhüllt und schwächer. Das begünstigt SN1.\n\n**3. Tempo berechnen**\nRezept 1 (SN2): v = 2 · 3 = 6 (Faktor 6 gegenüber Messung 1).\nRezept 2 (SN1): v = 2 · 1 = 2 (nur die Bromverbindung zählt, Faktor 2).\n\nNele: Mehr NaOH hilft in Rezept 2 nicht, weil das Nukleophil nicht im geschwindigkeitsbestimmenden Schritt vorkommt. Das Tempo bleibt gleich. Mehr OH⁻ könnte höchstens das Produktverhältnis ändern, etwa mehr Konkurrenz durch Eliminierung.\nMein Rat bei gleicher Temperatur: Die Konzentration der Bromverbindung erhöhen, denn die bestimmt das Tempo. Alternativ ein polareres, protischeres Lösemittel nehmen (z. B. mehr Wasseranteil), das das Carbenium-Ion besser stabilisiert. Ich bin mir beim Lösemitteltipp aber nicht ganz sicher, ob das hier der beste Weg ist.",
+   "coach": [
+    "All criteria are met, so I'm saving mastery.",
+    "Sehr gut gemacht. Meiner Einschätzung nach ist das Lernziel **„SN1 und SN2 begründet unterscheiden“** damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Messwerte lesen:** Rezept 1 ist S<sub>N</sub>2, weil das Tempo mit Bromverbindung und Nukleophil steigt. Rezept 2 ist S<sub>N</sub>1, weil nur die Bromverbindung zählt. Du hast die Geschwindigkeitsgleichungen dazu richtig aufgestellt.\n- **Begründung mit Bau und Lösemittel:** Das sekundäre C-Atom lässt beide Wege zu. Der Phenylring stabilisiert das Carbenium-Ion, und die Rückseite ist noch erreichbar. Propanon lässt das Iodid „frei“, Wasser-Ethanol stabilisiert die Ionen und umhüllt das Hydroxid.\n- **Vorhersage:** Die Werte 6 und 2 stimmen.\n- **Empfehlung für Nele:** Mehr NaOH bringt in S<sub>N</sub>1 nichts. Du rätst zu mehr Bromverbindung.\n\nDein Lösemitteltipp war übrigens richtig. Ein höherer Wasseranteil stabilisiert das Carbenium-Ion und beschleunigt den geschwindigkeitsbestimmenden Schritt. Dein Hinweis auf die Eliminierung als Konkurrenz war ein schöner Zusatz.\n\nAls Nächstes steht die Abschlussaufgabe **„Zwei Düfte, zwei Kessel“** an. Sie ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab, und vorher gibt es keine Hinweise. Möchtest du damit weitermachen, oder willst du lieber noch bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cdd4ee76-5b37-54ee-b238-63db71205af0",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42759657-eb9d-53af-bf96-5db3c37491fe",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42759657-eb9d-53af-bf96-5db3c37491fe",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los. Das ist eine Prüfung, du arbeitest also allein und gibst alles auf einmal ab. Bis zur kompletten Abgabe gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Du kannst höchstens **12 Punkte** erreichen. Antworten kannst du schreiben oder sprechen.\n\n---\n\n## Zwei Düfte, zwei Kessel\n\nCitronellol riecht nach Rosen, Dihydromyrcenol frisch wie Zitrone und Lavendel. Beide Alkohole stecken in Parfüms und Waschmitteln, und beide haben die Summenformel C₁₀H₂₀O. Ein erfundener Betrieb stellt sie aus zwei Bromverbindungen und Natronlauge her, jeden in einem eigenen Kessel. Damit sich die Bromverbindungen lösen, ist dem Wasser etwas Propanon beigemischt. Die Doppelbindungen reagieren nicht, und Nebenreaktionen lässt du weg.\n\n| Duftstoff | Bromverbindung, aus der er entsteht |\n| --- | --- |\n| Citronellol | (CH₃)₂C=CH–CH₂–CH₂–CH(CH₃)–CH₂–CH₂–Br |\n| Dihydromyrcenol | CH₂=CH–CH(CH₃)–CH₂–CH₂–CH₂–C(CH₃)₂–Br |\n\nIm Protokoll steht nicht, welcher Duftstoff in welchem Kessel entsteht. Es nennt nur, wie schnell am Anfang Alkohol entsteht. Das Tempo der Messung 1 ist für jeden Kessel gleich 1 gesetzt. Die Spalten zwei und drei geben die Konzentration an. Es sind Modelldaten.\n\n| Messung | Bromverbindung | Hydroxid-Ionen | Tempo in Kessel 1 | Tempo in Kessel 2 |\n| --- | --- | --- | --- | --- |\n| 1 | einfach | einfach | 1 | 1 |\n| 2 | doppelt | fünffach | 2 | 10 |\n| 3 | ? | ? | 3 | 1,5 |\n\n### A · Das Protokoll lesen\n\nIn Messung 2 wurden beide Konzentrationen zugleich erhöht. Trotzdem verrät sie, welche Teilchen am langsamsten Schritt beteiligt sind.\n\n1. Welche Teilchen sind es in Kessel 1, welche in Kessel 2? Begründe mit den Messwerten.\n2. Wie heißt der Weg in jedem Kessel, und was zählt die Ziffer im Namen?\n3. In Messung 3 fehlen die Konzentrationen. Wie hoch waren sie, verglichen mit Messung 1? Begründe auch das.\n4. Welcher Duftstoff entsteht in Kessel 1, welcher in Kessel 2? Begründe mit dem Bau der Bromverbindungen und mit dem sterischen Effekt.\n5. Beschreibe für jeden Kessel, was nacheinander geschieht und welches Elektronenpaar wohin geht. Worte und Teilgleichungen genügen. Den Teil des Moleküls, der sich nicht ändert, darfst du mit R abkürzen.\n6. In einem dritten Kessel reagiert Natronlauge mit einem Bromalkan der Summenformel C₅H₁₁Br. Verdoppelt man dort beide Konzentrationen, verdoppelt sich das Tempo, mehr nicht. Kein anderes Bromalkan mit dieser Summenformel reagiert auf diesem Weg so schnell. Welche Halbstrukturformel hat es? Begründe jeden Schritt, auch mit dem induktiven Effekt. Welcher Alkohol entsteht?\n\n### B · Ein Vorschlag\n\nKessel 1 arbeitet dem Betrieb zu langsam. Jonas schlägt vor: „Wir ersetzen einen Teil des Wassers durch Propanon. Darin sind die Hydroxid-Ionen beweglicher und greifen leichter an. Also wird Kessel 1 schneller fertig.“\n\n1. Was stimmt, was nicht?\n2. Wie ändert sich das Tempo in Kessel 1 wirklich, und warum?\n3. In welchem Kessel würde der Vorschlag helfen?\n4. Gib einen Rat, der Kessel 1 bei gleicher Temperatur schneller macht.\n\n---\n\nSchick mir deine Bearbeitung, wenn du fertig bist. Wenn du sie in mehreren Nachrichten schickst, sag mir bitte, wann alles dabei ist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Punktzahl verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42759657-eb9d-53af-bf96-5db3c37491fe",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Zwei Düfte, zwei Kessel\n\n## A · Das Protokoll lesen\n\n**1. Beteiligte Teilchen**\nMessung 2 hat die Bromverbindung verdoppelt und das Hydroxid verfünffacht.\n- Kessel 1: Das Tempo geht von 1 auf 2. Das ist genau der Faktor der Bromverbindung (2). Das Hydroxid (Faktor 5) hat keinen Einfluss. Am langsamsten Schritt ist nur die Bromverbindung beteiligt, also v = k·[RBr].\n- Kessel 2: Das Tempo geht von 1 auf 10, und 2 · 5 = 10. Beide Konzentrationen gehen ein, also sind Bromverbindung und Hydroxid beteiligt. Es gilt v = k·[RBr]·[OH⁻].\n\n**2. Wege und Ziffer**\n- Kessel 1 ist S<sub>N</sub>1.\n- Kessel 2 ist S<sub>N</sub>2.\n- Die Ziffer zählt die Teilchen, die am geschwindigkeitsbestimmenden Schritt beteiligt sind (Molekularität). Bei S<sub>N</sub>1 ist es ein Teilchen (unimolekular), bei S<sub>N</sub>2 sind es zwei (bimolekular).\n\n**3. Messung 3**\nDie Konzentrationen in einer Zeile gelten für beide Kessel.\n- Kessel 1 hängt nur von [RBr] ab. Das Tempo 3 heißt also: Bromverbindung dreifach.\n- Kessel 2: v = [RBr]·[OH⁻] = 3 · [OH⁻] = 1,5, also [OH⁻] = 0,5. Das Hydroxid war halb so hoch wie in Messung 1.\n- Ergebnis: Bromverbindung dreifach, Hydroxid halb.\n- Probe: Kessel 1 ergibt 3, Kessel 2 ergibt 3 · 0,5 = 1,5. Beide Werte stimmen.\n\n**4. Zuordnung**\n- Kessel 1 (S<sub>N</sub>1) liefert Dihydromyrcenol. Die Bromverbindung ist tertiär, das C-Atom mit Br trägt drei Alkylgruppen. Diese schieben Elektronen (+I-Effekt) und stabilisieren das tertiäre Carbenium-Ion. Die Rückseite ist durch die drei Gruppen sterisch abgeschirmt, ein S<sub>N</sub>2-Angriff ist praktisch blockiert.\n- Kessel 2 (S<sub>N</sub>2) liefert Citronellol. Die Bromverbindung ist primär (–CH₂–Br). Das C-Atom trägt nur eine Alkylgruppe und zwei H, die Rückseite ist gut zugänglich. Ein primäres Carbenium-Ion wäre sehr instabil, S<sub>N</sub>1 scheidet also aus.\n\n**5. Ablauf**\n- Kessel 2 (S<sub>N</sub>2) läuft in einem Schritt ab:\n  - Ein freies Elektronenpaar des OH⁻ (am O) greift das δ⁺-C-Atom von der Rückseite an und bildet die neue C–O-Bindung.\n  - Gleichzeitig wandert das bindende Elektronenpaar der C–Br-Bindung zum Brom, und Br⁻ verlässt das Molekül.\n  - Der Übergangszustand ist [HO···C···Br]⁻, das C-Atom wird dabei umgeklappt (Walden-Umkehr).\n  - Gleichung: R–CH₂–Br + OH⁻ → R–CH₂–OH + Br⁻\n- Kessel 1 (S<sub>N</sub>1) läuft in zwei Schritten ab:\n  1. Langsam: Das Bindungselektronenpaar der C–Br-Bindung geht ganz zum Br. Es entstehen Br⁻ und das planare Carbenium-Ion: R₃C–Br → R₃C⁺ + Br⁻.\n  2. Schnell: Ein freies Elektronenpaar des OH⁻ geht an das C⁺ und bildet die C–O-Bindung: R₃C⁺ + OH⁻ → R₃C–OH.\n\n**6. Dritter Kessel**\n- Verdopple ich beide Konzentrationen und das Tempo verdoppelt sich nur, hängt es nur von [RBr] ab. Das ist S<sub>N</sub>1.\n- Für S<sub>N</sub>1 ist das Bromalkan am schnellsten, das das stabilste Carbenium-Ion bildet. Das ist das tertiäre, denn drei Alkylgruppen stabilisieren die positive Ladung durch den +I-Effekt.\n- Von den C₅H₁₁Br-Isomeren ist nur eines tertiär: **(CH₃)₂CBr–CH₂–CH₃** (2-Brom-2-methylbutan). Die primären und sekundären Isomere bilden instabilere Carbenium-Ionen und reagieren auf diesem Weg langsamer.\n- Es entsteht **2-Methylbutan-2-ol**, (CH₃)₂C(OH)–CH₂–CH₃.\n\n## B · Ein Vorschlag\n\n**1. Was stimmt, was nicht?**\n- Richtig ist: In Propanon (polar-aprotisch) wird OH⁻ nicht durch Wasserstoffbrücken umhüllt. Es ist dort ein stärkeres, \"freieres\" Nukleophil.\n- Falsch ist die Folgerung für Kessel 1. Dort ist S<sub>N</sub>1 der Weg, und das Nukleophil ist nicht am langsamsten Schritt beteiligt. Ein stärkeres Nukleophil beschleunigt nichts.\n\n**2. Wirkung in Kessel 1**\nDas Tempo wird eher kleiner. Der langsame Schritt ist die Ionisierung R₃C–Br → R₃C⁺ + Br⁻. Wasser stabilisiert die Ionen und den Übergangszustand durch Solvatation und Wasserstoffbrücken besonders gut. Mit weniger Wasser und mehr Propanon werden die Ionen schlechter stabilisiert, die Aktivierungsenergie steigt, und der langsame Schritt wird langsamer.\n\n**3. Wo hilft der Vorschlag?**\nIn Kessel 2 (S<sub>N</sub>2). Dort ist das Hydroxid am langsamen Schritt beteiligt, und ein weniger umhülltes Nukleophil greift schneller an.\n\n**4. Rat für Kessel 1**\n- Die Konzentration der Bromverbindung erhöhen. Das Tempo ist proportional zu [RBr], doppelt so viel Bromverbindung bringt also doppeltes Tempo.\n- Alternativ den Wasseranteil erhöhen, falls sich die Bromverbindung noch löst. Das stabilisiert das Carbenium-Ion besser.\n- Mehr NaOH bringt nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Zwei Düfte, zwei Kessel“ ist damit bestanden und gespeichert.\n\n**Bewertung der Teile:**\n- **A1 (3/3):** Du hast aus Messung 2 richtig geschlossen, dass in Kessel 1 nur die Bromverbindung beteiligt ist (S<sub>N</sub>1) und in Kessel 2 beide Teilchen (S<sub>N</sub>2). 2·5 = 10 passt. Die Ziffer hast du richtig als Zahl der beteiligten Teilchen gedeutet. Auch Messung 3 stimmt: Bromverbindung dreifach, Hydroxid halb so hoch.\n- **A2 (3/3):** Dihydromyrcenol gehört zu Kessel 1 und Citronellol zu Kessel 2. Du hast es mit der versperrten und der freien Rückseite begründet. Beide Mechanismen hast du mit den richtigen Elektronenpaaren beschrieben.\n- **A3 (3/3):** Das nur verdoppelte Tempo führt auf S<sub>N</sub>1. Das tertiäre Bromalkan ist 2-Brom-2-methylbutan, und du hast mit dem +I-Effekt begründet. Der Alkohol 2-Methylbutan-2-ol stimmt ebenfalls.\n- **B (3/3):** Du hast gesehen, dass Jonas mit der Beweglichkeit der Hydroxid-Ionen recht hat, aber die falsche Folgerung zieht. In Kessel 1 wird es mit mehr Propanon langsamer. Der Vorschlag hilft in Kessel 2. Für Kessel 1 rätst du zu mehr Wasser oder mehr Bromverbindung.\n\nDie Musterlösung deckt sich mit deiner Abgabe, es gibt nichts zu korrigieren. Besonders gut finde ich, dass du jeden Schritt begründet und deine Ergebnisse durch Proben geprüft hast.\n\nAls Nächstes warten zwei Dinge:\n1. Eine Lernkarte der Einheit „Atombau und Bindung“ ist fällig. Sie wäre der erste Schritt.\n2. Danach käme das Lernziel **„Benzolstruktur deuten“**. Dabei geht es darum, warum Benzol kein Brom entfärbt, obwohl es „Doppelbindungen“ hat.\n\nIst das für dich in Ordnung, oder möchtest du zur Prüfung noch etwas besprechen oder eine Pause machen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "42759657-eb9d-53af-bf96-5db3c37491fe",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42759657-eb9d-53af-bf96-5db3c37491fe",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42759657-eb9d-53af-bf96-5db3c37491fe",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bdbdf32-3021-5a0a-b412-b611166b2d21",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 28.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,920 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f9d20f7d-4d57-55ee-b0be-6a9f46bb086c",
+ "label": "from-mass-to-amount-of-substance",
+ "title": "Von der Masse zur Stoffmenge",
+ "taskId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+ "contentSha256": "sha256:0a362f6a7747972c4008224b53ec90221b3af6b784de0c83c8397a00024674e3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 22: working note in English before set_skillpilot_mastery: \"All aspects shown. Write mastery.\""
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen",
+   "Eigene Salzwasser-Untersuchung vorstellen",
+   "Prüfung: Präparation, Reinigung und Ausbeute – Isolierung und Synthesereinigung"
+  ],
+  "status": "interrupted",
+  "turns": 176,
+  "conversations": 25,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/autopilot/walk-autopilot-transcript-176.json",
+   "finalSha256": "sha256:1e04cab4d42bad1f04d8352b510b97ac3125c4265b3f64db6161eae45f2f2387",
+   "sha256": "sha256:20303289fb83219f5ea4d645cb6d311093ca07b79e37be6dfce5e275a282b25c",
+   "bytes": 651647,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 16,
+   "firstGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+   "chosenBy": "backend",
+   "startedInTurn": 15
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+     "completed": true,
+     "turn": 22,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 18,
+   "conversation": 3,
+   "stoppedAtGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 19,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b65cca63c1977cea26e55de4da85345e56d2cac5704726fe704466c69930933d",
+    "rubricRevision": "sha256:35ded4cedd892a2ef6bffb8920e27d9a3fe30ff2d50efcd82762350627bbb263",
+    "fingerprint": "sha256:d7a8687b8d645de32623599bf23f6befc37aa4eac634438b6847ba758f34c0e3",
+    "passedAt": "2026-12-24T14:17:55.152956Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 24,
+   "taskCoverage": 1,
+   "handedInTurn": 25,
+   "evaluatedInTurn": 25,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 25,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 25,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b65cca63c1977cea26e55de4da85345e56d2cac5704726fe704466c69930933d",
+    "rubricRevision": "sha256:35ded4cedd892a2ef6bffb8920e27d9a3fe30ff2d50efcd82762350627bbb263",
+    "fingerprint": "sha256:d7a8687b8d645de32623599bf23f6befc37aa4eac634438b6847ba758f34c0e3",
+    "passedAt": "2026-12-24T14:17:55.152956Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9746ff9a-c423-5504-9d4d-0fced93fa382",
+   "toTitle": "Antazida im Magensafttest",
+   "to": {
+    "outside": true
+   },
+   "turn": 25,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 15,
+   "goalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 17
+  },
+  {
+   "turn": 25,
+   "goalId": "9746ff9a-c423-5504-9d4d-0fced93fa382",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 22,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All aspects shown. Write mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:15:05.479Z",
+   "endedAt": "2026-12-24T14:15:46.541Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:15:47.248Z",
+   "endedAt": "2026-12-24T14:18:05.091Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8a2ad724-df5e-5986-8de9-560ba43caac2": "Molare Masse bestimmen und verwenden",
+  "ef6269e8-85c0-56cf-be2f-260e9531a9ee": "Stickstoff für den Weizen",
+  "9746ff9a-c423-5504-9d4d-0fced93fa382": "Antazida im Magensafttest",
+  "4c86aa9c-cdd6-5fba-86d4-fda8765a5406": "Ein Glas aus dem Ozean",
+  "5c4788a7-6760-53dc-894e-e04bca6f8cd9": "Gasverhalten mit dem kinetischen Teilchenmodell deuten",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen"
+ },
+ "cost": {
+  "coachUsd": 1.6155,
+  "learnerUsd": 0.1693,
+  "totalUsd": 1.7848
+ },
+ "startedAt": "2026-12-24T14:15:05.479Z",
+ "finishedAt": "2026-12-24T14:18:05.091Z",
+ "transcript": [
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Zucker im Meer**\n\n*Gelöste Stoffmenge:*\nEin Molekül C₆H₁₂O₆ wiegt 6·12 u + 12·1 u + 6·16 u = 180 u, also wiegt 1 mol 180 g.\nn = 18 g / 180 g/mol = **0,10 mol**\nN = 6,022·10²³ mol⁻¹ · 0,10 mol = 6,0·10²² Moleküle\n\n*Im Glas:*\nBei gleichmäßiger Verteilung entspricht der Anteil der Moleküle im Glas dem Anteil der Masse:\n200 g / 1,4·10²⁴ g ≈ 1,43·10⁻²²\nN_Glas = 6,022·10²² · 1,43·10⁻²² ≈ **8,6 Moleküle**\n\nJa, im Glas sind also sehr wahrscheinlich Moleküle von meinem Zucker, im Mittel knapp 9. Nicht jedes Glas enthält genau gleich viele. Moleküle gibt es nur ganz, 8,6 ist also ein Mittelwert. Auch bei gleichmäßiger Verteilung sind sie zufällig verteilt, sodass ein Glas z. B. 7, ein anderes 11 enthält.\n\n*Probe:* Im Ozean sind 6,0·10²² / 1,4·10²⁴ ≈ 0,043 Moleküle pro Gramm, mal 200 g ≈ 8,6 ✓\n\n*Gas im Kolben:*\nMasse eines Moleküls: 2,2 g / 3,0·10²² ≈ 7,33·10⁻²³ g\nIn u (1 g = 6,022·10²³ u): 7,33·10⁻²³ · 6,022·10²³ u ≈ **44 u**\n\nCO₂ wiegt 12 u + 2·16 u = 44 u, **das passt also. Bewiesen ist es aber nicht**, weil auch andere Moleküle 44 u wiegen. Distickstoffmonoxid N₂O hat 2·14 u + 16 u = 44 u. Aus der Masse allein kann man die beiden nicht unterscheiden, dafür bräuchte man eine weitere Untersuchung.\n\n**B · Zwei Antworten zur Flasche**\n\n- Lena hat mit 71 g : 35,5 g/mol die **Cl-Atome** gezählt: **2 mol Cl-Atome**.\n- Emre hat die **Cl₂-Moleküle** gezählt. Ein Molekül wiegt 2 · 35,5 u = 71 u, also 71 g : 71 g/mol: **1 mol Cl₂-Moleküle**.\n\nBeide Zahlen können stimmen, wenn man dazuschreibt, welche Teilchen gemeint sind. „2 mol Chlor“ ist missverständlich.\n\nMoleküle in der Flasche: N = 6,022·10²³ mol⁻¹ · 1 mol = **6,022·10²³ Cl₂-Moleküle** (darin stecken 1,2·10²⁴ Cl-Atome).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden! 🎉\n\n**A1 · Zuckermenge (3/3):** 180 u pro Molekül aus der Formel, daraus **0,10 mol** Traubenzucker mit 6,0·10²² Molekülen. Die Stoffmenge hast du richtig auf die Zuckermoleküle bezogen.\n\n**A2 · Moleküle im Glas (3/3):** ≈ 8,6 Moleküle pro Glas. Die Musterlösung rundet auf „rund 9“, das ist gleichwertig. Ihr Weg ist etwas anders: Sie zählt zuerst die Gläser im Ozean (7,0·10²¹) und teilt dann die Moleküle darauf auf. Dein Weg über den Massenanteil ist genauso richtig, und deine Probe über „Moleküle pro Gramm“ bestätigt ihn. Auch die Deutung als Mittelwert mit zufälligen Abweichungen von Glas zu Glas ist genau das, was gefragt war. Die Musterlösung zieht daraus noch einen schönen Schluss: Ein Glas Zucker enthält mehr Moleküle, als es Gläser voll Wasser im Meer gibt.\n\n**A3 · Gas im Kolben (3/3):** **44 u** pro Molekül. Du hast erkannt, dass CO₂ passt, es aber nicht beweist, und mit **N₂O** (ebenfalls 44 u) das passende Gegenbeispiel genannt.\n\n**B · Chlor-Flasche (3/3):** Lena hat **2 mol Cl-Atome** gezählt, Emre **1 mol Cl₂-Moleküle**. Beide beschreiben dieselbe Flasche, sobald man die Teilchensorte dazuschreibt. Dazu ≈ 6,0·10²³ Moleküle, und als Bonus auch noch die Zahl der Atome.\n\nNach meiner Einschätzung hast du die Prüfung **„Ein Glas aus dem Ozean“** gemeistert, und sie ist gespeichert. Eine fehlerfreie Abgabe, stark!\n\nAls Nächstes geht es mit **„Molare Masse bestimmen und verwenden“** weiter. Wollen wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c86aa9c-cdd6-5fba-86d4-fda8765a5406",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Molare Masse bestimmen und verwenden\n\nDu hast an diesem Ziel schon gearbeitet. Damit wir da weitermachen, wo du warst: **Was hast du bei der molaren Masse schon selbst gerechnet, zum Beispiel aus einer Formel, oder schon zwischen Masse und Stoffmenge umgerechnet?**\n\nFalls du gleich einsteigen willst, hier eine Aufgabe, die alles zusammenbringt:\n\n**Zwei Eisentabletten**\n\nEine Tablette gegen Eisenmangel enthält 152 mg Eisen(II)-sulfat FeSO₄. Welche Stoffmenge ist das? Wie viel Milligramm Eisen nimmt man damit auf, und wie viel Prozent der Masse des Salzes sind das?\n\nEin anderes Präparat enthält Eisen(II)-gluconat C₁₂H₂₂FeO₁₄. Wie viel Milligramm davon müssen in einer Tablette sein, damit sie gleich viel Eisen liefert? Erkläre ohne neue Rechnung, warum diese Tablette schwerer ist.\n\n*Atommassen in u: H 1, C 12, O 16, S 32, Fe 56.*\n\nKurz zur Erinnerung: M = m/n in g/mol. Die molare Masse bekommst du, indem du die Atommassen aus der Formel zusammenzählst. Achte auf die Einheiten (mg und mmol passen gut zusammen).\n\nSchreib mir deinen Rechenweg. Wenn du irgendwo hängst, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c4788a7-6760-53dc-894e-e04bca6f8cd9"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mit Formeln habe ich die molare Masse schon mal zusammengezählt, also steige ich direkt bei der Aufgabe ein.\n\n**1. Stoffmenge FeSO₄**\nM = 56 + 32 + 4 · 16 = 152 g/mol (also 152 mg/mmol)\nn = m/M = 152 mg : 152 mg/mmol = **1,00 mmol**\n\n**2. Eisen in der Tablette**\nIn jeder Formeleinheit steckt ein Fe, also ist n(Fe) = 1,00 mmol.\nm(Fe) = 1,00 mmol · 56 mg/mmol = **56 mg**\nAnteil: 56 : 152 = 0,368, also **ca. 36,8 %**\n\n**3. Eisen(II)-gluconat**\nM = 12 · 12 + 22 · 1 + 56 + 14 · 16 = 144 + 22 + 56 + 224 = 446 g/mol\nFür gleich viel Eisen braucht man wieder 1,00 mmol Salz:\nm = 1,00 mmol · 446 mg/mmol = **446 mg**\n\n**Warum ist die Tablette schwerer?**\nBeide Salze enthalten pro Formeleinheit genau ein Eisen. Beim Gluconat hängt an diesem Eisen aber ein viel größerer Rest (C₁₂H₂₂O₁₄ statt SO₄). Für die gleiche Anzahl Eisenteilchen schleppt man also mehr \"Beiwerk\" mit, und der Massenanteil von Eisen ist kleiner.\n\nKurze Probe: 56 : 446 ≈ 12,6 %, und 12,6 % von 446 mg sind wieder etwa 56 mg. Passt.",
+   "coach": [
+    "Sehr sauber gerechnet. Alles stimmt:\n\n- **Molare Massen:** FeSO₄ = 152 g/mol und C₁₂H₂₂FeO₁₄ = 446 g/mol, beide richtig aus der Formel zusammengezählt. Der Wechsel zu mg/mmol ist ein eleganter Trick.\n- **Masse → Stoffmenge → Masse:** von 152 mg über 1,00 mmol auf 56 mg Eisen. Der Anteil von 36,8 % ist korrekt (gerundet 37 %).\n- **Gleiche Stoffmenge, andere Masse:** 446 mg richtig hergeleitet. Deine Begründung mit dem schwereren Rest am Eisen trifft genau den Punkt. Die Probe mit 12,6 % ist ein schöner Bonus.\n\nDamit ist **diese Aufgabe** gelöst. Zu diesem Lernziel gehören aber noch zwei Fälle bei Formeln, die bisher nicht vorkamen, und ein Gedanke zur molaren Masse selbst. Dafür eine kurze Abschlussrunde:\n\n**a)** Bestimme die molare Masse von Aluminiumsulfat **Al₂(SO₄)₃**.\n\n**b)** Kupfersulfat kristallisiert blau als **CuSO₄ · 5 H₂O**. Bestimme die molare Masse dieses Kristalls. Wie viel Gramm Wasser stecken in 0,1 mol davon?\n\n**c)** Jemand teilt 49,9 g Kupfersulfat-Kristall in zwei gleiche Hälften und sagt: „Jetzt hat jede Hälfte nur noch die halbe molare Masse.“ Hat er recht? Begründe kurz.\n\n*Atommassen in u: O 16, H 1, Al 27, S 32, Cu 63,5.*"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die Tablettenaufgabe hast du stark gelöst. Wenn du wiederkommst, warten die drei kurzen Teile a) bis c) auf dich: Klammern in der Formel, Kristallwasser und ob sich die molare Masse beim Teilen ändert. Dieses Lernziel ist noch nicht abgeschlossen.\n\nSchöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Molare Masse bestimmen und verwenden\n\nSchön, dass du weitermachst! Du kannst schon mit Stoffmenge und Mol umgehen. Jetzt geht es darum, von der **Waage zur Teilchenzahl** zu kommen.\n\n**Zum Einstieg ein kleines Rätsel:**\nVor dir stehen ein Schnapsglas mit Wasser und ein Klötzchen Blei. Beide sind etwa gleich groß, rund 18 cm³. In beiden steckt **genau 1 mol Teilchen**. Trotzdem zeigt die Waage beim Wasser **18 g** und beim Blei **207 g**.\n\n👉 Woran könnte das liegen, wenn die Anzahl der Teilchen doch gleich ist?\n\nSchreib mir einfach deine erste Idee, auch wenn du unsicher bist. Wenn du lieber erst eine kurze Erklärung möchtest, sag Bescheid. Dann erkläre ich dir die molare Masse an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c4788a7-6760-53dc-894e-e04bca6f8cd9"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass ein einzelnes Bleiteilchen viel schwerer ist als ein Wassermolekül. Die Anzahl ist zwar gleich, aber jedes Teilchen bringt eine andere Masse mit, deshalb zeigt die Waage bei Blei 207 g und bei Wasser nur 18 g.",
+   "coach": [
+    "Genau richtig! Die Anzahl ist gleich, aber jedes einzelne Teilchen hat seine eigene Masse.\n\n**Der fehlende Baustein:**\n- Die Masse einzelner Teilchen gibt man in der atomaren Masseneinheit **u** an. Ein Wassermolekül hat 18 u, ein Blei-Atom 207 u.\n- Das Mol ist so festgelegt, dass der Zahlenwert gleich bleibt: Wiegt ein Teilchen **18 u**, dann wiegt **1 mol** davon **18 g**.\n- Die Masse von einem Mol heißt **molare Masse**: **M = m / n**, Einheit **g/mol**.\n\n**So bestimmst du M aus der Formel:** Du zählst die Atommassen zusammen.\n- Traubenzucker C₆H₁₂O₆: M = (6·12 + 12·1 + 6·16) g/mol = **180 g/mol**\n- Klammern beachten: Ca(OH)₂ → M = (40 + 2·(16+1)) g/mol = **74 g/mol**\n- Bei Salzen zählst du die Formeleinheit. Kristallwasser zählt mit: CaSO₄·2 H₂O → (136 + 2·18) g/mol = **172 g/mol**\n\n**Umrechnen:** n = m / M und m = n · M\nBeispiel: 9 g Traubenzucker → n = 9 g / 180 g/mol = **0,05 mol**\n\n---\n\n**Jetzt bist du dran: Zwei Eisentabletten**\n\nEine Tablette gegen Eisenmangel enthält **152 mg** Eisen(II)-sulfat **FeSO₄**.\n1. Welche Stoffmenge ist das?\n2. Wie viel Milligramm Eisen nimmt man damit auf, und wie viel Prozent der Masse des Salzes sind das?\n\nEin anderes Präparat enthält Eisen(II)-gluconat **C₁₂H₂₂FeO₁₄**.\n3. Wie viel Milligramm davon müssen in einer Tablette sein, damit sie gleich viel Eisen liefert?\n4. Erkläre ohne neue Rechnung, warum diese Tablette schwerer ist.\n\n*Atommassen in u: H 1, C 12, O 16, S 32, Fe 56*\n\nSchreib deine Rechenwege mit dazu. Viel Erfolg! 💪"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stoffmenge FeSO₄**\nM = (56 + 32 + 4·16) g/mol = 152 g/mol\n152 mg = 0,152 g\nn = m / M = 0,152 g / 152 g/mol = **0,001 mol** (= 1 mmol)\n\n**2. Eisenmasse und Anteil**\nIn einer Formeleinheit FeSO₄ steckt 1 Fe-Atom, also ist n(Fe) = 0,001 mol.\nm(Fe) = 0,001 mol · 56 g/mol = 0,056 g = **56 mg**\nAnteil: 56 mg / 152 mg ≈ 0,368 = **36,8 %**\n\n**3. Eisen(II)-gluconat**\nM = (12·12 + 22·1 + 56 + 14·16) g/mol = (144 + 22 + 56 + 224) g/mol = 446 g/mol\nFür gleich viel Eisen braucht man wieder n = 0,001 mol, weil auch hier nur 1 Fe pro Formeleinheit drin ist.\nm = 0,001 mol · 446 g/mol = 0,446 g = **446 mg**\nProbe: 56 / 446 ≈ 12,6 % Eisen, und 12,6 % von 446 mg sind wieder ca. 56 mg.\n\n**4. Warum ist die Tablette schwerer?**\nBeide Tabletten müssen gleich viele Formeleinheiten enthalten, weil jede genau ein Eisen-Ion liefert. Eine Formeleinheit Gluconat ist aber viel schwerer als eine von FeSO₄, weil an dem Eisen viel mehr andere Atome (C, H, O) hängen. Man schleppt also mehr „Ballast“ pro Eisen-Ion mit, und der Eisenanteil ist kleiner.",
+   "coach": [
+    "Sehr stark gelöst! Alle Rechnungen in **dieser Aufgabe** stimmen:\n\n- ✅ Beide molaren Massen hast du richtig aus den Formeln bestimmt: **152 g/mol** und **446 g/mol**.\n- ✅ Den Weg von der Masse über die Stoffmenge zum Eisen hast du sauber begründet: **1 mmol → 56 mg Fe → ≈ 37 %**. Dass pro Formeleinheit genau ein Fe steckt, hast du ausdrücklich genannt. Das ist der entscheidende Gedanke.\n- ✅ Die **446 mg** hast du aus der gleichen Stoffmenge hergeleitet und sogar mit einer Probe kontrolliert.\n- ✅ Deine Erklärung mit dem „Ballast“ pro Eisen-Ion ist fachlich genau richtig.\n\nFür das ganze Lernziel fehlen noch zwei Dinge, die in den Eisentabletten nicht vorkamen: **Formeln mit Klammern und Kristallwasser** und die Frage, ob die molare Masse vom **Stoff oder von der Portion** abhängt. Dazu eine kurze Aufgabe:\n\n---\n\n**Magnesiumnitrat-Hexahydrat: Mg(NO₃)₂ · 6 H₂O**\n\n1. Bestimme die molare Masse.\n2. Welche Masse haben **0,25 mol** dieses Salzes?\n3. Du teilst diese Portion in zwei gleiche Hälften. Was passiert mit **m**, **n** und **M** einer Hälfte? Begründe kurz.\n\n*Atommassen in u: H 1, N 14, O 16, Mg 24*"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Molare Masse**\nDie Klammer (NO₃)₂ zählt doppelt, und die 6 Wasser kommen dazu:\n- Mg: 24\n- (NO₃)₂: 2 · (14 + 3·16) = 2 · 62 = 124\n- 6 H₂O: 6 · 18 = 108\n\nM = (24 + 124 + 108) g/mol = **256 g/mol**\n\n**2. Masse von 0,25 mol**\nm = n · M = 0,25 mol · 256 g/mol = **64 g**\n\n**3. Zwei gleiche Hälften**\n- **m** halbiert sich auf **32 g**.\n- **n** halbiert sich auf **0,125 mol**, weil in jeder Hälfte nur halb so viele Formeleinheiten sind.\n- **M** bleibt **256 g/mol**.\n\nM hängt nur vom Stoff ab, also davon, wie eine Formeleinheit zusammengesetzt ist, und nicht davon, wie groß die Portion ist. Weil m und n sich im gleichen Verhältnis ändern, bleibt M = m / n gleich.\nProbe: 32 g / 0,125 mol = 256 g/mol ✔",
+   "coach": [
+    "All aspects shown. Write mastery.",
+    "Perfekt! Alles richtig und sauber begründet:\n\n- ✅ **Klammern und Kristallwasser** hast du korrekt aufgelöst: 24 + 124 + 108 = **256 g/mol**.\n- ✅ **m = n · M** hast du richtig angewendet: **64 g**.\n- ✅ Du hast erkannt, dass **M zum Stoff gehört und nicht zur Portion**: m und n halbieren sich, M bleibt gleich. Die Probe mit 32 g / 0,125 mol zeigt das sehr schön.\n\nZusammen mit den Eisentabletten hast du alle Teile gezeigt. **„Molare Masse bestimmen und verwenden“** ist damit nach meiner Einschätzung gemeistert und gespeichert. 🎉\n\n**Wie geht es weiter?** Zuerst ist **1 Lernkarte** aus deiner Einheit zum Wiederholen fällig. Danach würde gut die Prüfungsaufgabe **„Stickstoff für den Weizen“** passen. Dort vergleichst du zwei Dünger über ihre molaren Massen, also genau das, was du gerade geübt hast.\n\nSollen wir weitermachen, oder hast du erst noch Fragen zur molaren Masse?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8a2ad724-df5e-5986-8de9-560ba43caac2",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ef6269e8-85c0-56cf-be2f-260e9531a9ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Prima! Zuerst ist **1 Lernkarte** aus deiner Einheit fällig. Du findest sie im Lernkarten-Fenster. Bearbeite und bewerte sie dort.\n\nSag mir hier einfach Bescheid, wenn du fertig bist. Dann geht es weiter mit dem nächsten Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-e1",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 36,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, die Lernkarte habe ich geübt und bewertet.",
+   "coach": [
+    "Dein aktives Lernziel: Stickstoff für den Weizen\n\nDas ist eine **Prüfung**. Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst dann alles auf einmal ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung abbrechen. **Maximal 12 Punkte.**\n\n---\n\n*Atommassen in u: H 1, C 12, N 14, O 16, S 32, Cu 63,5*\n\n**A · Dünger und Kristalle**\n\nEin Weizenfeld braucht **140 kg Stickstoff**. Zur Wahl stehen Harnstoff **CO(NH₂)₂** und Ammoniumnitrat **NH₄NO₃**. Wie viel Kilogramm muss man von jedem Dünger ausbringen?\n\nIn der Scheune liegt noch ein Sack mit einem der beiden Dünger. Der Name ist nicht mehr lesbar, nur „**35 % Stickstoff**“ ist geblieben. Welcher Dünger ist darin, und welche Zahl stünde auf dem anderen?\n\nBeide Formeln enthalten zwei N-Atome. Warum sind die Anteile trotzdem verschieden?\n\nBlaue Kristalle von Kupfersulfat enthalten Wasser. Ihre Formel ist **CuSO₄ · x H₂O**. Eine Portion von **0,0200 mol** wiegt **4,99 g**. Welche Zahl steht für **x**? Prüfe deine Antwort mit einer Rechnung in die andere Richtung.\n\n**B · Vier Mol Kalk?**\n\nTim soll die Stoffmenge von **25 g** Kalk **CaCO₃** mit **M = 100 g/mol** bestimmen. Er rechnet **100 : 25 = 4** und schreibt **n = 4 mol**.\n\nWoran erkennt man ohne neue Rechnung, dass das nicht stimmen kann? Die Zahl Vier hat trotzdem eine Bedeutung für diese Portion. Welche? Gib auch die richtige Stoffmenge an.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Lösung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ef6269e8-85c0-56cf-be2f-260e9531a9ee"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ef6269e8-85c0-56cf-be2f-260e9531a9ee"
+       ],
+       "offered": 17
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c4788a7-6760-53dc-894e-e04bca6f8cd9"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Dünger und Kristalle**\n\n**Molare Massen**\n- Harnstoff CO(NH₂)₂: 12 + 16 + 2·(14 + 2·1) = **60 g/mol**\n- Ammoniumnitrat NH₄NO₃: 2·14 + 4·1 + 3·16 = **80 g/mol**\n\n**Stickstoffanteile** (je 2 N = 28 g pro Mol)\n- Harnstoff: 28/60 = 0,4667 ≈ **46,7 %**\n- Ammoniumnitrat: 28/80 = 0,35 = **35 %**\n\n**Benötigte Düngermenge für 140 kg N**\n- Harnstoff: 140 kg · 60/28 = **300 kg**\n- Ammoniumnitrat: 140 kg · 80/28 = **400 kg**\n\nProbe: 300 kg · 0,4667 ≈ 140 kg und 400 kg · 0,35 = 140 kg ✔\n\n**Sack in der Scheune:** Bei 35 % ist es **Ammoniumnitrat**. Auf dem anderen Sack (Harnstoff) stünde etwa **46,7 %**.\n\n**Warum verschiedene Anteile trotz je 2 N?** Die Stickstoffmasse pro Mol ist bei beiden gleich (28 g), aber sie verteilt sich auf eine unterschiedliche Gesamtmasse (60 g bzw. 80 g). Ammoniumnitrat bringt mehr andere Atome mit, vor allem mehr Sauerstoff, deshalb ist der N-Anteil kleiner.\n\n**Kupfersulfat CuSO₄ · x H₂O**\n- M(Hydrat) = m/n = 4,99 g / 0,0200 mol = 249,5 g/mol\n- M(CuSO₄) = 63,5 + 32 + 4·16 = 159,5 g/mol\n- Wasseranteil: 249,5 − 159,5 = 90 g/mol\n- x = 90/18 = **5**, also CuSO₄ · 5 H₂O\n\nProbe in die andere Richtung: M = 159,5 + 5·18 = 249,5 g/mol, und m = 0,0200 mol · 249,5 g/mol = 4,99 g ✔\n\n**B · Vier Mol Kalk?**\n\n**Warum 4 mol nicht stimmen kann:** 1 mol CaCO₃ wiegt schon 100 g. Tim hat nur 25 g, also weniger als ein Mol. Die Stoffmenge muss deshalb kleiner als 1 mol sein. Er hat den Bruch vertauscht (M/m statt m/M). Das sieht man auch an der Einheit: (g/mol) / g = 1/mol und nicht mol.\n\n**Bedeutung der Vier:** Die Masse von 1 mol ist viermal so groß wie Tims Portion. Man braucht also 4 solche Portionen, um 1 mol zusammenzubekommen.\n\n**Richtige Stoffmenge:** n = m/M = 25 g / 100 g/mol = **0,25 mol**\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten – bestanden! 🎉\n\nNach meiner Einschätzung ist die Prüfung **„Stickstoff für den Weizen“** damit gemeistert und gespeichert.\n\n**Bewertung im Einzelnen:**\n\n**A1 · Düngermengen (3/3)**\nBeide molaren Massen hast du richtig bestimmt: 60 g/mol und 80 g/mol. Die Klammer in CO(NH₂)₂ hast du korrekt auf N und H bezogen. Die **300 kg** Harnstoff und **400 kg** Ammoniumnitrat stimmen, und deine Probe bestätigt sie.\n\n**A2 · Stickstoffanteile (3/3)**\nMit 46,7 % und 35 % hast du den Sack richtig als **Ammoniumnitrat** erkannt. Deine Begründung trifft genau den Kern: Dieselben 28 g Stickstoff verteilen sich auf eine größere Gesamtmasse, weil der Rest der Formeleinheit schwerer ist.\n\n**A3 · Kupfersulfat (3/3)**\nDu hast aus m/n die 249,5 g/mol bestimmt, den Wasseranteil abgezogen und kommst auf **x = 5**. Die Rückrechnung auf 4,99 g ist sauber.\n\n**B · Tims Fehler (3/3)**\nDeine Begründung ohne Rechnung ist richtig: 25 g sind weniger als die 100 g eines Mols, also muss n < 1 mol sein. Die Vier hast du richtig gedeutet: Vier solche Portionen ergeben zusammen 1 mol. Die richtige Stoffmenge ist **0,25 mol**. Den Hinweis auf die Einheit 1/mol hat die Aufgabe nicht verlangt. Er ist aber eine sehr gute zusätzliche Kontrolle.\n\n**Zur Musterlösung:** Sie rechnet bei A1 etwas kürzer. 140 kg sind das 5-Fache von 28, also braucht man 5 · 60 kg und 5 · 80 kg. Dein Weg über den Faktor M/28 ist gleichwertig.\n\n---\n\n**Wie geht es weiter?** Als Nächstes steht die Prüfung **„Antazida im Magensafttest“** an. Darin geht es um Säure-Base-Konzepte nach Arrhenius und Brønsted und um Rechnungen mit Titrationsdaten.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ef6269e8-85c0-56cf-be2f-260e9531a9ee",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9746ff9a-c423-5504-9d4d-0fced93fa382",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9746ff9a-c423-5504-9d4d-0fced93fa382",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 9.5
+   }
+  }
+ ]
+}

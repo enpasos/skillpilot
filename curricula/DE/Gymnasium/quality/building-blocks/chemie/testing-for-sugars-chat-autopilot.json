@@ -1,0 +1,913 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f241eda2-7b47-55ff-9a9e-c3183434c55e",
+ "label": "testing-for-sugars",
+ "title": "Zucker nachweisen",
+ "taskId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+ "contentSha256": "sha256:e184970a47ec8e2de5dcfff4ae0a7bf18587b2757f25bb16964cc46b6a533895",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 29: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 29: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll retry with the registered one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:072f7d3181c82357a69b1cb3a75065cc539c270b69f65f43e6a09bf57d701474"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-68975003",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "how-an-ester-forms-step-by-step",
+   "image-and-mirror-image",
+   "sugars-as-chains-and-rings",
+   "testing-for-sugars"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 38,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-68975003/autopilot/walk-autopilot-transcript-38.json",
+   "finalSha256": "sha256:4ed8ded2b9da2343d0759279f0e0b7fbf178e7db3d374967093d42806f9e520b",
+   "sha256": "sha256:4d8b0be4d7f6ce3100e2e32f5a6364fc505d0951f100844a3b9ae8b78b7d7df6",
+   "bytes": 159192,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 29,
+   "firstGoalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+   "chosenBy": "backend",
+   "startedInTurn": 28
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+     "completed": true,
+     "turn": 30,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+     "completed": true,
+     "turn": 34,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 31,
+   "conversation": 7,
+   "stoppedAtGoalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 32,
+   "newLearningSession": true,
+   "resumedAtGoalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:629172fbf7804ea4cc6f02a293c9f620303ac3613e2d43cfc1378b7ab9b67e3e",
+    "rubricRevision": "sha256:da71ae66293a07f73d0b52063bb9ef4a2dd4cc630f614d2e79368b4b95cbe195",
+    "fingerprint": "sha256:7eca3653bd1b46129e6c6a5432baec3697381630bd9ca992c47515eb978cef2b",
+    "passedAt": "2026-12-24T15:58:27.847416Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 36,
+   "taskCoverage": 1,
+   "handedInTurn": 37,
+   "evaluatedInTurn": 37,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 37,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 37,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:629172fbf7804ea4cc6f02a293c9f620303ac3613e2d43cfc1378b7ab9b67e3e",
+    "rubricRevision": "sha256:da71ae66293a07f73d0b52063bb9ef4a2dd4cc630f614d2e79368b4b95cbe195",
+    "fingerprint": "sha256:7eca3653bd1b46129e6c6a5432baec3697381630bd9ca992c47515eb978cef2b",
+    "passedAt": "2026-12-24T15:58:27.847416Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "994068b1-d8f2-5c18-ae36-808f3fa4f52f",
+   "toTitle": "Reduzierende Zucker und Glucose betreut nachweisen",
+   "to": {
+    "outside": true
+   },
+   "turn": 37,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 28,
+   "goalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 30,
+   "goalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 36,
+   "goalId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 37,
+   "goalId": "994068b1-d8f2-5c18-ae36-808f3fa4f52f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 29,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll retry with the registered one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:55:18.202Z",
+   "endedAt": "2026-12-24T15:56:04.904Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "interrupted",
+   "startedAt": "2026-12-24T15:56:06.190Z",
+   "endedAt": "2026-12-24T15:58:37.239Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1d2e7b80-653d-57b8-a284-8ede5a353b73": "Reduzierende Kohlenhydrate nachweisen und erklären",
+  "96d33fb6-ed14-50ab-b5c7-5ce0559d518a": "Reduzierende Kohlenhydrate und Glucose nachweisen",
+  "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024": "Womit die Heuschrecke fliegt",
+  "994068b1-d8f2-5c18-ae36-808f3fa4f52f": "Reduzierende Zucker und Glucose betreut nachweisen",
+  "bf116022-3f7f-5f63-be4d-c525defb0fe2": "Vom Knopf zum Speiseeis",
+  "68292f39-04e7-5924-b6a5-731c7f7f82ee": "Zucker strukturbezogen vergleichen",
+  "7b477c2b-0919-5d70-810b-188a88c55ffc": "Glykosidische Bindungen",
+  "31148286-b8db-57a7-8da2-2e0479240a2c": "Lernkarten - Naturstoffe"
+ },
+ "cost": {
+  "coachUsd": 0.867,
+  "learnerUsd": 0.2549,
+  "totalUsd": 1.1219
+ },
+ "startedAt": "2026-12-24T15:55:18.202Z",
+ "finishedAt": "2026-12-24T15:58:37.239Z",
+ "transcript": [
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Lösung**\n\n**Teil A · Ketten und Ringe**\n\n*Klasse und Verknüpfung:* Die drei Stoffe sind Polysaccharide (Galactomannane). Der Sauerstoff sitzt an C1 oben, also β. Er führt zu C4 der nächsten Einheit. Die Verknüpfung ist also **β-1,4-glykosidisch**.\n\n*Steinnuss:*\n- Die Ketten sind fast unverzweigt. Die β-1,4-Bindung macht sie gestreckt.\n- Solche glatten Ketten legen sich dicht und parallel nebeneinander. Die vielen OH-Gruppen (an C2, C3, C6) bilden dabei H-Brücken zwischen den Ketten.\n- Das gibt kristalline, harte Bereiche. Die OH-Gruppen sind schon untereinander abgesättigt, und Wasser kommt nicht dazwischen. Die Hydratation allein gewinnt nicht genug Energie, um die Ketten zu trennen. Deshalb löst sich die Steinnuss nicht.\n\n*Galactose-Seitenketten:*\n- Sie sind Verzweigungen und stören die dichte Packung. Zwischen den Ketten entstehen weniger H-Brücken und Lücken.\n- Wasser dringt ein und bildet H-Brücken zu den OH-Gruppen. Die Kette quillt und löst sich.\n- Guar hat doppelt so viel Galactose wie Johannisbrot und löst sich schon kalt.\n- Beim Johannisbrot gibt es längere glatte Abschnitte ohne Galactose. Sie halten zusammen und brauchen Wärme zum Trennen.\n\n*Verdauung:* Unsere Enzyme sind stereospezifisch. Amylase passt auf α-glykosidische Bindungen. Wir haben keine Enzyme für β-1,4-Bindungen der Mannose, deshalb sind die Ketten Ballaststoffe.\n\n*Ring aus den Kristallen:* OH an C1, C2, C3 oben, OH an C4 unten, CH₂OH an C5 oben. Das ist **β-D-Mannopyranose**.\n\n*Fischer-Projektion der Kette* (oben nach unten, Regel: oben in Haworth = links, unten = rechts):\n- C1: CHO. Das war das anomere C im Ring und ist in der Kette kein Stereozentrum.\n- C2: OH oben, also **links**.\n- C3: OH oben, also **links**.\n- C4: OH unten, also **rechts**.\n- C5: CH₂OH oben bedeutet D-Konfiguration. Die OH-Gruppe von C5 steht **rechts** und wird zum Ringsauerstoff.\n- C6: CH₂OH.\n\n```\n   CHO       (1)\n HO-C-H      (2)\n HO-C-H      (3)\n H-C-OH      (4)\n H-C-OH      (5)\n   CH2OH     (6)\n```\n\nDas ist **D-Mannose**, denn OH an C5 steht rechts. Von D-Glucose (C2 rechts, C3 links, C4 rechts, C5 rechts) unterscheidet sie sich **nur an C2**. Mannose ist das C2-Epimer der Glucose.\n\n*Enzym:* Die Carbonylgruppe wandert von C1 nach C2. C1 wird CH₂OH, C2 wird C=O, C3 bis C6 bleiben:\n\n```\n   CH2OH     (1)\n   C=O       (2)\nHO-C-H       (3)\n H-C-OH      (4)\n H-C-OH      (5)\n   CH2OH     (6)\n```\n\nDas ist **D-Fructose**, eine Ketose.\n\n*Anderer Sechsring in Wasser:* Es ist **α-D-Mannopyranose**. Sie hat dieselbe Konfiguration an C2 bis C5 wie der Kristallring, nur OH an C1 zeigt nach **unten**.\n\n*Entstehung:*\n1. Der β-Ring öffnet sich. Die Bindung C1–O(Ring) löst sich, und die C=O-Doppelbindung bildet sich zurück. Das Proton der OH-Gruppe an C1 wandert zum Ringsauerstoff, der wieder zur OH-Gruppe an C5 wird.\n2. Die Bindung C1–C2 dreht sich.\n3. Die Kette schließt sich von der anderen Seite. Ein freies Elektronenpaar am O von C5 greift das leicht positive C1 an und bildet die neue Bindung C1–O. Ein Elektronenpaar der C=O-π-Bindung geht zum Sauerstoff an C1. Das Proton der angreifenden OH-Gruppe wandert zu diesem Sauerstoff, und es entsteht ein Halbacetal.\n\n*Substituenten an C1:*\n- In der Kette sind es =O (doppelt gebunden), H und C2. C1 ist trigonal planar und kein Stereozentrum.\n- Im Ring sind es OH, H, O(Ring) und C2. Das sind vier verschiedene Gruppen, C1 ist ein neues Stereozentrum. Deshalb gibt es α und β.\n\n**Teil B · Süß und bitter**\n\n*Was stimmt:* Rezeptoren bestehen aus Eiweißen mit chiralen Bausteinen (L-Aminosäuren). Sie können Stereoisomere unterscheiden, auch Bild und Spiegelbild. Verschiedener Geschmack ist deshalb mit Stereoisomerie vereinbar.\n\n*Was nicht stimmt:* Der Schluss „verschieden schmeckend, also Spiegelbilder“ ist falsch.\n- Die beiden Ringe sind α- und β-D-Mannopyranose. Sie unterscheiden sich nur an C1 und sind Anomere, also Diastereomere.\n- C2 bis C5 sind gleich, und C5 ist bei beiden D. Beide sind D-Mannose.\n- Ein Spiegelbild müsste an **allen** Stereozentren (C1 bis C5) umgekehrt sein.\n\n*Spiegelbild des Kristallrings* (β-D-Mannopyranose), gespiegelt an der Ringebene: OH an C1, C2, C3 **unten**, OH an C4 **oben**, CH₂OH an C5 **unten**. Das ist **β-L-Mannopyranose**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: **12 von 12 Punkten** (Bestehensgrenze: 10). Das Ziel „Vom Knopf zum Speiseeis“ ist in meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Ketten und Löslichkeit (3/3):** Du hast die Stoffe als Polysaccharide eingeordnet und die β-1,4-Verknüpfung genannt. Die gestreckten Ketten, die H-Brücken zwischen eng liegenden Ketten und die Galactose als Abstandhalter hast du richtig begründet. Auch den Unterschied zwischen Johannisbrot und Guar hast du erklärt: längere glatte Abschnitte brauchen Wärme zum Trennen. Die Unverdaulichkeit hast du mit fehlenden passenden Enzymen erklärt.\n- **A2, Rückwärtsfrage (3/3):** Die Fischer-Projektion der D-Mannose stimmt, mit OH an C2 bis C5 links, links, rechts, rechts. Auch D über C5 und C2 als einziger Unterschied zur Glucose waren richtig. Die Fructose-Projektion nach der Carbonylverschiebung stimmt ebenfalls.\n- **A3, Ringschluss (3/3):** Du hast den Weg β-Ring, offene Kette, α-Ring beschrieben, mit dem Elektronenpaar von O5, der sich lösenden π-Bindung und dem wandernden Proton. Die Substituenten an C1 in Kette und Ring hast du sauber getrennt. Die OH-Gruppe zeigt im neuen Ring nach unten.\n- **B, Süß und bitter (3/3):** Du hast anerkannt, dass Rezeptoren Stereoisomere unterscheiden können. Dann hast du den Fehlschluss widerlegt: Die Ringe unterscheiden sich nur an C1 und sind Anomere, beide sind D. Das Spiegelbild hast du richtig beschrieben.\n\n**Vergleich mit der Musterlösung:** Sie deckt sich mit deiner Abgabe. Dein Zusatz, dass die Rezeptoren selbst aus chiralen L-Aminosäuren bestehen, ist eine schöne Begründung, warum sie Stereoisomere überhaupt unterscheiden können.\n\n**Wie geht es weiter?** Das nächste Ziel ist „Reduzierende Kohlenhydrate nachweisen und erklären“. Es geht um Fehling- und Benedict-Probe und darum, warum Traubenzucker reagiert und Haushaltszucker nicht. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bf116022-3f7f-5f63-be4d-c525defb0fe2",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.2,
+    "learner": 30.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll retry with the registered one.",
+    "Dein aktives Lernziel: Reduzierende Kohlenhydrate nachweisen und erklären\n\nTraubenzucker und Haushaltszucker sehen gleich aus: weiß und süß. Mit Fehling-Lösung erwärmt, wird nur der Traubenzucker rotbraun. Beim Haushaltszucker bleibt das Glas blau, so wie die Blindprobe mit Wasser. Warum ist das so?\n\nDer Unterschied liegt im Bau der Moleküle:\n\n- **Glucose:** In Wasser liegt sie fast immer als Ring vor. Am anomeren Zentrum (C1) sitzt eine freie OH-Gruppe. Deshalb kann sich der Ring öffnen, und die Aldehydgruppe (C=O) ist wieder da. Sie reduziert Cu²⁺ zu rotbraunem Cu₂O. Ist ein Molekül umgesetzt, öffnet sich das nächste.\n- **Saccharose:** Eine Sauerstoffbrücke verbindet C1 der Glucose mit C2 der Fructose. Beide anomeren Zentren sind belegt, also kann sich kein Ring öffnen. Das Glas bleibt blau.\n- **Maltose:** Zwei Glucosebausteine sind von C1 nach C4 verknüpft. Ein anomeres Zentrum ist frei, deshalb reagiert Maltose. Es kommt also nicht auf die Zahl der Bausteine an, sondern auf ein freies anomeres Zentrum.\n\n**Deine Aufgabe (Vorhersage, falls du keine Fehling-Probe machen kannst):**\n\n1. Welche Farbe erwartest du bei der Fehling-Probe für Wasser, Traubenzucker und Haushaltszucker? Begründe jeweils mit dem Bau der Moleküle.\n2. Das Eiklar enthält von Natur aus etwa 0,4 % Glucose. Was heißt das für den Fleck ohne Zusatz, und wozu brauchst du ihn?\n3. Stärke ist vereinfacht eine Kette aus tausend Glucosebausteinen, jeweils verknüpft von C1 nach C4. Welche Farbe erwartest du in der Fehling-Probe? Gib an, wie viele freie anomere Zentren die Kette hat, und vergleiche mit tausend einzelnen Glucosemolekülen.\n4. Stärke kocht man vorher in Wasser auf. Könnte das Kochen den Nachweis stören? Plane eine Positivprobe, die das klärt: Was kommt hinein, und was machst du damit, bevor du prüfst?\n\nHast du die Fehling- oder Benedict-Probe schon selbst durchgeführt oder die Eiklar-Flecken im Ofen gemacht? Dann erzähl kurz, was du beobachtet hast. Sonst bleibt die eigene Durchführung offen, und wir arbeiten mit den Vorhersagen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "68292f39-04e7-5924-b6a5-731c7f7f82ee"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+      "expectedStateVersion": "27"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Fehling-Probe nicht selbst gemacht, die Durchführung bleibt offen. Das sind meine Vorhersagen:\n\n**1. Farben**\n- **Wasser:** Blau. Es enthält keinen Zucker, also nichts, das Cu²⁺ reduziert. Es ist die Blindprobe.\n- **Traubenzucker:** Rotbraun, durch Cu₂O. Die Glucose liegt als Ring vor, aber das anomere C1 hat eine freie OH-Gruppe. Der Ring öffnet sich, die Aldehydgruppe ist da und reduziert Cu²⁺.\n- **Haushaltszucker:** Blau. In der Saccharose sind C1 der Glucose und C2 der Fructose über die Sauerstoffbrücke verknüpft. Beide anomeren Zentren sind belegt, kein Ring kann sich öffnen, es entsteht keine Aldehydgruppe.\n\n**2. Eiklar ohne Zusatz**\nWegen der etwa 0,4 % Glucose erwarte ich schon im Fleck ohne Zusatz eine schwache Reaktion, vielleicht grünlich bis gelblich. Ich brauche ihn als Nullprobe. Nur was über diese Eigenreaktion hinausgeht, kann ich dem Zusatz zuschreiben. Ohne ihn könnte ich den Glucosegehalt des Eiklars fälschlich dem Zusatz zuordnen.\n\n**3. Stärke**\nIn der Kette sind alle Bausteine über C1 → C4 verknüpft. Frei ist nur das anomere Zentrum am einen Kettenende, also **1 freies anomeres Zentrum** pro Kette. Tausend einzelne Glucosemoleküle haben dagegen **1000**. Bei gleicher Stoffmenge an Bausteinen gibt es also 1000-mal weniger reduzierende Gruppen. Ich erwarte praktisch blau, höchstens eine ganz schwache Reaktion.\n\n**4. Stört das Kochen?**\nIch plane eine Positivprobe mit Glucose:\n- Ich löse Glucose in Wasser und koche sie genauso lange und bei gleicher Temperatur wie die Stärke.\n- Danach gebe ich Fehling-Lösung dazu, erwärme und vergleiche mit einer frischen, ungekochten Glucoselösung.\n- Wird die gekochte Probe genauso rotbraun, stört das Kochen den Nachweis nicht. Dann ist eine blaue Stärkeprobe wirklich auf die fehlenden freien anomeren Zentren zurückzuführen.\n- Bleibt die gekochte Glucose heller, zerstört das Kochen etwas, und ich dürfte das blaue Ergebnis der Stärke nicht so deuten.",
+   "coach": [
+    "Das Lernziel „Reduzierende Kohlenhydrate nachweisen und erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Farbvorhersagen:** Wasser blau, Traubenzucker rotbraun, Haushaltszucker blau. Du hast jede Farbe mit dem Bau der Moleküle begründet, also mit dem freien anomeren C1 der Glucose und den beiden belegten Zentren in der Saccharose.\n- **Blindprobe:** Du hast erkannt, dass du den Fleck ohne Zusatz als Nullprobe brauchst, um die Eigenreaktion vom Zusatz zu trennen.\n- **Positivprobe:** Dein Plan ist stimmig. Glucose wird genauso gekocht wie die Stärke und mit frischer Glucoselösung verglichen. Du hast auch beide möglichen Ausgänge gedeutet.\n- **Stärke:** Du hast ein freies anomeres Zentrum pro Kette gegen 1000 bei einzelnen Glucosemolekülen gestellt und daraus praktisch blau vorhergesagt.\n\nEin Hinweis: Beim Eiklar-Fleck im Ofen entsteht Bräunung durch die Reaktion der C=O-Gruppe mit den Eiweißstoffen. Das ist keine Kupferreduktion. Die Rolle als Nullprobe hast du aber richtig beschrieben.\n\nDie eigene Durchführung der Fehling-Probe bleibt offen. Du kannst sie jederzeit mit deiner Lehrkraft nachholen.\n\nAls Nächstes steht „Reduzierende Kohlenhydrate und Glucose nachweisen“ an. Dort geht es darum, warum ein Teststreifen mit Enzymen etwas anderes erkennt als die Fehling-Probe. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei der Fehling-Probe bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+      "expectedStateVersion": 27
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1d2e7b80-653d-57b8-a284-8ede5a353b73",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 15.5
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen! Dein Fortschritt ist gespeichert. Beim nächsten Mal machen wir mit dem Glucose-Teststreifen weiter. Bis bald und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reduzierende Kohlenhydrate und Glucose nachweisen\n\nFrüher hat man Zucker im Urin mit einer blauen Kupferlösung (Fehling-Probe) gesucht. Wurde sie rotbraun, galt das als Hinweis auf Zucker. Heute nimmt man Teststreifen. Beide Methoden prüfen Verschiedenes, und das schauen wir uns an.\n\n**Kurzer Einstieg:** Bei Fructose im Urin wird die Fehling-Lösung rotbraun, der Glucose-Teststreifen bleibt aber hell. Bei Saccharose ist die Fehling-Lösung blau und der Streifen hell. Bei Maltose wird die Fehling-Lösung rotbraun und der Streifen bleibt hell, obwohl in Maltose zwei Glucosebausteine stecken.\n\n**Erste Frage:** Was vermutest du? Warum reagiert der Streifen auf Glucose, aber nicht auf Maltose, obwohl Maltose aus Glucose besteht? Warum wird die Fehling-Lösung bei Maltose und Fructose rotbraun, bei Saccharose aber nicht?\n\nSchreib einfach deine Idee, auch wenn du dir unsicher bist. Wenn dir ein Teil neu ist, erkläre ich ihn dir gern Schritt für Schritt.\n\nDanach folgt eine Praxisaufgabe mit fünf Gläsern und fünf Streifen. Das passende Material zeige ich dir dann."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b477c2b-0919-5d70-810b-188a88c55ffc"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Teststreifen ist enzymatisch und erkennt nur freie Glucose, deshalb reagiert er auf Maltose nicht, weil die Glucosen dort gebunden sind. Die Fehling-Lösung zeigt wohl, ob ein Zucker eine freie Aldehydgruppe oder eine Gruppe hat, die sich in offenkettiger Form oxidieren lässt: Bei Maltose und Fructose geht das, bei Saccharose wohl nicht, weil beide Halbacetal-Enden miteinander verknüpft sind. Stimmt das ungefähr?",
+   "coach": [
+    "Ja, das stimmt im Kern. Drei Punkte würde ich noch präzisieren:\n\n- **Streifen:** Die Glucoseoxidase hat eine Tasche, in die nur ein einzelnes Glucosemolekül passt. In Maltose hängt jeder Baustein am anderen, deshalb passt keiner hinein.\n- **Maltose:** Nur eines der beiden anomeren Zentren ist verknüpft. Das andere ist frei und kann in die offene Kette mit Aldehydgruppe übergehen. Daher wird die Fehling-Lösung rotbraun.\n- **Fructose:** Sie hat in der offenen Kette keine Aldehydgruppe, sondern eine Ketogruppe an Platz 2. In alkalischer Lösung wandern aber Wasserstoffatome zwischen Platz 1 und Platz 2. So entstehen Glucose und ein ähnlicher Zucker, beide mit Aldehydgruppe. Deshalb wird die Lösung auch bei Fructose rotbraun.\n- **Saccharose:** Hier sind beide anomeren Zentren miteinander verknüpft, wie du es gesagt hast. Es gibt keine frei werdende Aldehydgruppe, die Lösung bleibt blau.\n\n**Aufgabe: Fünf Gläser, fünf Streifen**\n\nDu prüfst nur Lebensmittel, mit Glucose-Teststreifen aus der Apotheke (Urinstreifen, keine Blutzuckerstreifen). Du liest die Farbfelder mit dem Auge ab.\n\n1. Stell fünf Gläser bereit: Wasser, Traubenzucker (1 TL auf 100 mL Wasser), Haushaltszucker (1 TL auf 100 mL Wasser), Milch und laktosefreie Milch. Nimm für jedes Glas einen sauberen Löffel.\n2. Schreib zuerst auf, was du erwartest. Tauch dann in jedes Glas einen neuen Streifen und streif ihn am Rand ab. Lies ihn nach der Zeit ab, die auf der Packung steht. Führ dein eigenes Protokoll mit Erwartung, Ablesezeit und Farbe. Die Streifen kommen in den Restmüll, die Proben in den Ausguss. Trink nichts, worin ein Streifen war.\n3. Zum Deuten: Milchzucker heißt Lactose. Darin hängt ein Baustein Galactose, ein Zucker ähnlich wie Glucose, mit seinem anomeren Zentrum an Platz 4 eines Glucosebausteins. Für laktosefreie Milch gibt man das Enzym Lactase in die Milch. Es spaltet Lactose mit Wasser in ihre beiden Bausteine.\n\n**Fragen:**\n- a) Welche Proben enthalten freie Glucose? Erkläre die Befunde bei Haushaltszucker und bei beiden Milchsorten mit dem Bau der Moleküle und der Wirkung der Enzyme.\n- b) Welche der fünf Proben würden in der Fehling-Probe rotbraun? Könntest du damit die beiden Milchsorten unterscheiden?\n- c) Ein Saft enthält wenig Glucose und sehr viel Vitamin C. Der Streifen bleibt hell. Mit welchem zusätzlichen Versuch findest du heraus, ob der Saft den Nachweis stört?\n\nWenn du keine Streifen bekommst, nimm diese Beispieldaten. Bei Wasser, Haushaltszucker und Milch bleibt das Feld hell. Bei Traubenzucker und laktosefreier Milch zeigt es die kräftigste Farbe. Deine eigene Durchführung bleibt dann offen.\n\nSchick mir deine Antworten, wenn du so weit bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Protokoll (Streifen aus der Apotheke, Ablesezeit laut Packung 30 s, Lebensmittelproben, jeweils neuer Löffel und neuer Streifen)**\n\n| Probe | Erwartung | Farbe nach 30 s |\n|---|---|---|\n| Wasser | hell | hell (unverändert) |\n| Traubenzucker | kräftige Farbe | deutlich dunkel (zweitstärkste Stufe der Skala) |\n| Haushaltszucker | hell | hell |\n| Milch | hell | hell |\n| laktosefreie Milch | Farbe | kräftig, fast wie Traubenzucker |\n\nWas schiefging: Beim ersten Streifen in der Milch blieb ein Milchfilm auf dem Feld und ich wusste nicht, ob das eine Farbe ist. Ich habe einen neuen Streifen genommen, besser am Rand abgestreift und erst nach 30 s abgelesen. Danach war das Feld eindeutig hell. Beim Haushaltszucker habe ich zuerst nach etwa 10 s geguckt und dachte, es sei leicht grünlich. Nach 30 s war das nicht mehr zu sehen. Ich vermute, dass das nur der Übergang oder der Lichteindruck war. Ablesen mit dem Auge ist also ungenau, und die Zeit muss man einhalten.\n\n**a)** Freie Glucose enthalten Traubenzucker und die laktosefreie Milch.\n- Haushaltszucker ist Saccharose. Glucose und Fructose sind dort über beide anomeren Zentren verknüpft. Es gibt keine freie Glucose, und die Glucoseoxidase erkennt nur einzelne Glucosemoleküle. Der Streifen bleibt hell.\n- Normale Milch enthält Lactose. Die Glucose ist darin mit Galactose verknüpft (an Platz 4), also gebunden. Der Streifen bleibt hell.\n- In der laktosefreien Milch hat Lactase die Lactose mit Wasser in Glucose und Galactose gespalten. Die Glucose ist jetzt frei und färbt den Streifen. Galactose reagiert nicht, weil das Enzym spezifisch für Glucose ist.\n\n**b)** In der Fehling-Probe würden rotbraun werden:\n- Traubenzucker, weil die offene Kette eine Aldehydgruppe hat.\n- Milch, weil in Lactose das anomere Zentrum der Glucose frei ist und in die offene Kette übergehen kann.\n- laktosefreie Milch, weil sie freie Glucose und Galactose (ebenfalls ein Aldehydzucker) enthält.\n\nBlau bleiben Wasser und Haushaltszucker.\n\nDie beiden Milchsorten kann man mit Fehling nicht unterscheiden, denn beide enthalten reduzierende Zucker. Dafür eignet sich der Glucosestreifen.\n\n**c)** Ich würde einen Aufstockungsversuch machen. Dazu gebe ich in eine Portion Saft eine bekannte Menge Traubenzucker (zum Beispiel 1 TL auf 100 mL) und teste mit einem Streifen. Als Vergleich nehme ich eine gleich starke Traubenzuckerlösung in Wasser.\n- Wird der Streifen im Wasser dunkel, im Saft mit Zusatz aber nicht oder viel schwächer, stört der Saft den Nachweis. Vitamin C ist ein Reduktionsmittel und kann das Zwischenprodukt Wasserstoffperoxid im Streifen abfangen.\n- Färbt sich der Streifen im Saft mit Zusatz wie im Vergleich, stört der Saft nicht, und der Saft enthält dann wirklich kaum Glucose.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Dein Protokoll und deine Antworten decken alle Teile des Ziels ab. Ich habe das Ziel „Reduzierende Kohlenhydrate und Glucose nachweisen“ als gemeistert gespeichert.\n\n- **Durchführung:** Du hast Erwartung, Ablesezeit und Farbe festgehalten. Du hast auch aufgeschrieben, was schiefging: den Milchfilm auf dem Feld und das Ablesen nach 10 s statt nach 30 s. Das zeigt, dass du die Ablesezeit ernst nimmst.\n- **Erklärung der Streifen:** Du hast richtig begründet, warum nur Traubenzucker und laktosefreie Milch den Streifen färben. Bei Saccharose und Lactose ist die Glucose gebunden. Lactase setzt sie frei, und die Glucoseoxidase erkennt nur einzelne Glucosemoleküle.\n- **Fehling-Probe:** Beide Milchsorten werden rotbraun, also trennt Fehling sie nicht. Der Streifen unterscheidet sie.\n- **Störung durch Vitamin C:** Dein Aufstockungsversuch mit Traubenzucker in Wasser und in Saft ist die richtige Kontrolle.\n\nAls Nächstes sind **1 Lernkarte** dieser Einheit fällig. Ich schlage vor, dass du sie zuerst durchgehst. Danach geht es mit dem nächsten Thema weiter. Passt das für dich, oder möchtest du vorher noch etwas zum Nachweis fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "96d33fb6-ed14-50ab-b5c7-5ce0559d518a",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 18.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist 1 Lernkarte zu „Zucker nachweisen“ fällig. Du kannst sie jetzt im Kartenfenster durchgehen.\n\nSag mir danach einfach Bescheid. Dann machen wir mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "31148286-b8db-57a7-8da2-2e0479240a2c",
+      "practiceScopeId": "f241eda2-7b47-55ff-9a9e-c3183434c55e",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte durchgesehen und bewertet. Dann können wir mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Womit die Heuschrecke fliegt\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst maximal **20 Punkte** erreichen.\n\n**Die Aufgabe**\n\nWanderheuschrecken fliegen stundenlang. In der ersten Zeit verbrennen ihre Muskeln vor allem einen Zucker aus dem Blut. Er ist dort rund zehnmal so hoch konzentriert wie Glucose in deinem Blut. Wir nennen ihn H. Ein Labor hat H rein gewonnen. Die Formel ist C₁₂H₂₂O₁₁.\n\nDas Labor löst H in Wasser. Einen Teil der Lösung kocht es mehrere Stunden mit verdünnter Säure und neutralisiert danach. Beide Lösungen prüft es auf zwei Arten: mit Fehling-Lösung und mit einem Gerät, das wie ein Teststreifen mit Glucoseoxidase arbeitet und die Glucosemoleküle zählt.\n\n| Lösung | Glucosetest | Fehling-Probe |\n| --- | --- | --- |\n| H | keine Glucose | blau |\n| H nach dem Kochen | 200 Moleküle Glucose aus je 100 Molekülen H | rotbraun |\n\n**A · Der Zucker der Heuschrecke.**\nZur Fehling-Probe mit dem gekochten H gehören eine Blindprobe und eine Positivprobe.\n- Plane beide: Was kommt in jedes Glas, und was geschieht damit, bevor die Fehling-Lösung dazukommt? Vor welchem falschen Schluss schützt jede?\n- Nimm dann an, das Labor hat reichlich Säure benutzt und an diesem Tag gar nichts neutralisiert. Welche Farbe hat dann das Glas mit dem gekochten H, und warum? An welcher Kontrolle fällt der Fehler auf?\n- Aus welchen Bausteinen besteht H, und welche Kohlenstoffatome verbindet die Brücke? Geh Schritt für Schritt vor und nenn zu jedem Schluss den Befund, auf den du dich stützt. Stell die Gleichung für die Spaltung auf.\n- Hätte auch einer der beiden Nachweise gereicht, wieder vor und nach dem Kochen? Sag, was das Labor über H nicht wüsste, wenn es nur den Glucosetest benutzt hätte, und was, wenn es nur die Fehling-Probe benutzt hätte. Begründe es damit, was der Nachweis erkennt. Nenn jeweils einen anderen Zucker, der genau dieselben Befunde geliefert hätte.\n\n**B · Eins und zwei.**\nIn den Schoten des Schnurbaums, der in vielen Parks steht, hat man den Zucker Sophorose entdeckt. Er besteht aus zwei Glucosebausteinen. Die Brücke führt von Platz 1 des ersten zu Platz 2 des zweiten. Jule sagt: „Im Haushaltszucker führt die Brücke auch von Platz 1 zu Platz 2. Es ist also dieselbe Verknüpfung. Deshalb bleibt Sophorose in der Fehling-Probe blau und reagiert erst, wenn man sie mit Säure kocht und neutralisiert.“\n- Was stimmt an Jules Überlegung, und wo geht sie in die Irre? Erklär es mit dem Bau der Moleküle.\n- Welche Befunde erwartest du für Sophorose ohne Kochen, in der Fehling-Probe und im Glucosetest?\n\n**C · Dein eigener Nachweis.**\nLeg das Protokoll eines Nachweises vor, den du selbst durchgeführt hast. Das kann die Fehling-Probe oder die Benedict-Probe aus dem Fachraum sein, der Glucosetest mit Streifen oder der Vergleich im Backofen. Streifen und Backofen ersetzen die Fehling-Probe nicht, aber auch mit ihnen zeigst du, dass du mit Kontrollen arbeiten kannst.\n- Im Protokoll stehen vier gleich behandelte Proben: eine ohne Zucker, eine mit Traubenzucker, eine mit Haushaltszucker und eine, die du selbst ausgesucht hast und die in den Übungen nicht vorkam. Fehlt dir diese noch, dann prüf sie jetzt, zusammen mit den Kontrollen. Beispieldaten ersetzen dein Protokoll nicht.\n- Was hast du gemacht, und was hast du gesehen? Erklär den Befund beim Haushaltszucker mit seinem Bau. Was weißt du jetzt über deine eigene Probe, und was kann dein Nachweis über sie nicht sagen?\n- War es weder die Fehling- noch die Benedict-Probe, dann sag für jede deiner vier Proben voraus, welche Farbe die Fehling-Probe mit demselben Stoff in Wasser hätte, und begründe es. Die eigene Durchführung dieser Probe bleibt dann offen. Das sagt dir auch der Coach.\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7b477c2b-0919-5d70-810b-188a88c55ffc"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Prüfung „Womit die Heuschrecke fliegt“**\n\n## A · Der Zucker der Heuschrecke\n\n**Blindprobe:** Sie enthält Wasser statt H. Dieses Wasser wird genauso mit Säure gekocht, neutralisiert und dann mit Fehling-Lösung versetzt.\n- Sie schützt vor dem falschen Schluss, dass die Rotfärbung vom Kochen, der Säure, dem Neutralisationsmittel oder der Fehling-Lösung selbst kommt und nicht vom Zucker. Sie muss blau bleiben.\n\n**Positivprobe:** Sie enthält eine Traubenzuckerlösung. Diese wird gleich behandelt (mit Säure kochen, neutralisieren) und dann mit Fehling-Lösung versetzt.\n- Sie schützt vor dem falschen Schluss „H ist nicht reduzierend“, wenn die Lösung blau bleibt, obwohl in Wahrheit das Reagenz oder das Verfahren nicht funktioniert hat. Sie muss rotbraun werden.\n\n**Nichts neutralisiert, Säure im Überschuss:**\n- Das Glas mit dem gekochten H bleibt blau. Die Fehling-Lösung ist alkalisch, und überschüssige Säure verbraucht die Lauge. Im Sauren gibt es keine Reduktion von Cu²⁺ zu Cu₂O, auch wenn Glucose vorliegt. Das Ergebnis wäre falsch negativ.\n- Der Fehler fällt an der Positivprobe auf. Auch dort bleibt die Traubenzuckerlösung blau, obwohl sie rotbraun werden müsste. Die Blindprobe bleibt blau und verrät nichts.\n\n**Bausteine von H (Schritt für Schritt):**\n1. Vor dem Kochen zeigt der Glucosetest keine Glucose. Also liegt keine freie Glucose vor, und wenn Glucose enthalten ist, dann gebunden.\n2. Nach dem Kochen gibt es 200 Glucose pro 100 H, also 2 Glucose je H. Das passt zur Formel: 2 · C₆H₁₂O₆ = C₁₂H₂₄O₁₂, minus H₂O ergibt C₁₂H₂₂O₁₁. H besteht also aus zwei Glucosebausteinen.\n3. Vor dem Kochen ist die Fehling-Probe blau. Also ist kein anomeres Zentrum frei, beide sind an der Brücke beteiligt. Bei Glucose ist das anomere Zentrum C1. Die Brücke verbindet daher C1 mit C1 (1,1-glykosidisch). Das ist Trehalose.\n4. Nach dem Kochen ist die Fehling-Probe rotbraun. Die Brücke ist gespalten, die freie Glucose hat ein anomeres Zentrum, das in die Aldehydform übergehen kann.\n\nGleichung: C₁₂H₂₂O₁₁ + H₂O → (H⁺, Wärme) 2 C₆H₁₂O₆\n\n**Hätte ein Nachweis gereicht?**\n- **Nur Glucosetest:** Er erkennt nur einzelne Glucosemoleküle. Das Labor wüsste, dass H zwei Glucosen enthält, die gebunden sind. Es wüsste nicht, ob ein anomeres Zentrum frei ist, also ob H reduzierend ist und wo die Brücke sitzt. Maltose hätte dieselben Befunde geliefert (keine Glucose, nach dem Kochen 200 pro 100).\n- **Nur Fehling-Probe:** Sie erkennt reduzierende Zucker mit freiem anomerem Zentrum oder offenkettiger Aldehydform. Das Labor wüsste, dass H nicht reduzierend ist und nach dem Kochen reduzierende Spaltprodukte entstehen. Es wüsste nicht, um welche Bausteine es sich handelt und wie viele Glucosen es sind. Saccharose hätte dieselben Befunde geliefert (blau, nach dem Kochen rotbraun, weil Glucose und Fructose entstehen).\n\n## B · Eins und zwei\n\n**Was stimmt an Jules Überlegung:** Die Brücke führt in beiden Fällen von Platz 1 zu Platz 2. Sophorose ist ebenfalls aus zwei Glucosen aufgebaut, und beim Kochen mit Säure wird die Brücke gespalten.\n\n**Wo sie in die Irre geht:**\n- In Saccharose ist Platz 2 der Fructose ein anomeres Zentrum (das Halbketal-Zentrum). Beide anomeren Zentren sind verknüpft, also ist nichts frei.\n- In Sophorose ist Platz 2 der Glucose kein anomeres Zentrum, denn das ist dort Platz 1. Das C1 des zweiten Bausteins ist frei als Halbacetal. Es kann in die offene Kette mit Aldehydgruppe übergehen und Cu²⁺ reduzieren.\n\n**Erwartete Befunde für Sophorose ohne Kochen:**\n- Fehling-Probe: rotbraun (reduzierend).\n- Glucosetest: keine Glucose, der Streifen bleibt hell, weil die Glucose gebunden ist. Erst nach dem Kochen und Neutralisieren zeigt er 2 Glucose je Molekül.\n\n## C · Mein eigener Nachweis\n\n**Protokoll:** Glucose-Teststreifen aus der Apotheke (Urinstreifen). Ablesen nach 30 s mit dem Auge. Jeder Ansatz hatte einen eigenen Löffel und einen neuen Streifen, Proben je 1 TL auf 100 mL Wasser. Die Streifen kamen in den Restmüll und die Proben in den Ausguss. Probiert habe ich nichts.\n\n| Probe | Erwartung | Farbe nach 30 s |\n|---|---|---|\n| Wasser (Blindprobe) | hell | hell |\n| Traubenzucker (Positivprobe) | kräftige Farbe | dunkel (zweitstärkste Stufe) |\n| Haushaltszucker | hell | hell |\n| Honig (meine Wahl) | mittlere Farbe | mittlere Farbe, etwa eine Stufe schwächer als Traubenzucker |\n\n**Was schiefging:** Der Honig war zuerst nicht ganz gelöst und die Lösung trüb. Die Farbe war schlecht abzulesen. Ich habe länger gerührt, einen neuen Streifen genommen und nach 30 s abgelesen. Die Ablesung mit dem Auge bleibt ungenau.\n\n**Haushaltszucker:** Er ist Saccharose. Beide anomeren Zentren (C1 der Glucose und C2 der Fructose) sind miteinander verknüpft. Es gibt keine einzelne freie Glucose, und die Glucoseoxidase passt nur auf einzelne Glucosemoleküle. Der Streifen bleibt hell.\n\n**Honig:** Ich weiß jetzt, dass er freie Glucose enthält, und grob, dass es deutlich weniger ist als in der Traubenzuckerlösung. Das gilt nur, wenn nichts den Streifen stört, etwa Vitamin C. Die Wasserprobe bleibt hell, und die Traubenzuckerlösung zeigt, dass die Streifen funktionieren. Der Streifen kann nichts sagen über Fructose, Saccharose oder andere Zucker, über genaue Mengen oder über gebundene Glucose.\n\n**Vorhersage für die Fehling-Probe** (meine eigene Durchführung dieser Probe bleibt offen, weil ich sie nicht gemacht habe):\n- Wasser: blau, denn es ist kein reduzierender Stoff enthalten.\n- Traubenzucker: rotbraun, denn die offene Kette hat eine Aldehydgruppe.\n- Haushaltszucker: blau, denn beide anomeren Zentren sind verknüpft.\n- Honig: rotbraun, denn er enthält freie Glucose und Fructose. Fructose lagert sich in alkalischer Lösung zu Aldehydzuckern um.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Womit die Heuschrecke fliegt“ mit **20 von 20 Punkten** bestanden (Bestehensgrenze: 17). Ich habe sie als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Blind- und Positivprobe | 4/4 | Beide Proben sind gleich behandelt und mit dem jeweils richtigen Fehlschluss verknüpft. Ohne Neutralisieren bleibt das Glas blau, weil die Säure die Lauge der Fehling-Lösung verbraucht. Der Fehler fällt an der blauen Positivprobe auf. |\n| A2 Rückwärtsschluss | 4/4 | Aus 200 Glucose je 100 H folgen zwei Bausteine, und die Formel passt dazu. Aus der blauen Fehling-Probe folgt, dass beide anomeren Zentren belegt sind. Die Brücke führt also von C1 zu C1. Die Gleichung stimmt. |\n| A3 Ein Nachweis allein | 4/4 | Du hast für jeden Nachweis begründet, was offen bliebe, und passende Zucker genannt: Maltose beim Glucosetest, Saccharose bei der Fehling-Probe. |\n| B Sophorose | 4/4 | In Sophorose bleibt C1 des zweiten Glucosebausteins frei. Deshalb erwartest du schon ohne Kochen eine rotbraune Fehling-Probe und im Glucosetest keine Glucose. |\n| C Eigener Nachweis | 4/4 | Dein Protokoll hat vier gleich behandelte Proben, darunter Honig als eigene Wahl. Du hast den Befund bei Saccharose mit ihrem Bau erklärt, die Grenzen des Streifens genannt und die Fehling-Vorhersage begründet. |\n\n**Zur Musterlösung**\n\nSie deckt sich mit deiner Lösung. Ein paar Unterschiede:\n- **A1:** Die Musterlösung nennt als Schutz der Blindprobe, dass Säure, Lauge oder Fehling-Lösung selbst keine Rotfärbung vortäuschen. Du hast das gleichwertig formuliert.\n- **B:** In der Musterlösung heißt es, bei Jule stimme die Platznummer 1→2. Der Fehler liegt darin, dass Platz 2 nur bei Fructose ein anomeres Zentrum ist. Du hast denselben Kern über C1 als anomeres Zentrum der Glucose erreicht.\n- **C:** Bei Honig kann der Streifen weder Fructose noch Saccharose nachweisen. Das hast du als Geltungsgrenze genannt, und genau das verlangt die Aufgabe.\n\nDie nächste Prüfung wäre **„Reduzierende Zucker und Glucose betreut nachweisen“**. Das ist die Abschlussaufgabe zu diesem Thema mit 18 Punkten, bei der alle wesentlichen Aspekte gezeigt werden müssen. Teil der Aufgabe ist ein betreuter Versuch im Schullabor. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+      "expectedStateVersion": 31,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c73e46d-0bbe-5e21-a3e3-ddb28b03e024",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "994068b1-d8f2-5c18-ae36-808f3fa4f52f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "994068b1-d8f2-5c18-ae36-808f3fa4f52f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.3,
+    "learner": 36
+   }
+  }
+ ]
+}

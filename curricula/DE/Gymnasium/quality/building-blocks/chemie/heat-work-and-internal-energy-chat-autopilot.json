@@ -1,0 +1,812 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "4bed713c-b993-5486-9100-1392625ee245",
+ "label": "heat-work-and-internal-energy",
+ "title": "Wärme, Arbeit und innere Energie",
+ "taskId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+ "contentSha256": "sha256:847b808b1246c51a966e7710691ae203d8fdfa63a322b04699aa6646e455b774",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendBuild": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36242b58af9267999a0d860c3e4b7d7c7a29894bc8e2169d5b275b12f1616b5e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3459c4dfd52e5732d5382d20725c012d3fa0a69bba60008d5c26ead2de8874a3",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 12,
+  "sequence": [
+   "heat-work-and-internal-energy",
+   "measuring-heat-of-reaction-and-finding-it-by-a-detour",
+   "reaction-enthalpies-from-tables-and-bonds",
+   "how-fast-does-a-reaction-go",
+   "collisions-that-lead-to-a-reaction",
+   "the-catalytic-converter-in-a-car"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 69,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q2-gk/autopilot/walk-autopilot-transcript-69.json",
+   "finalSha256": "sha256:ff04299dc8453f588b646f42d9205e86229c10598c917ed6d0bac0cf14e756a7",
+   "sha256": "sha256:95e7934d62dda84f739d5432b0c11d212e5e6f3b6d8a514b8d9e1954a8aa3c44",
+   "bytes": 252352,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6199043d314a5e38f2cb1b31ec295da4a7c641f43d285c0be9dc36e4512aa74e",
+    "rubricRevision": "sha256:f926dbb8cb83f383ee11c3b674ca94389414c5070a342fc9d1e8bee94c9ff7d5",
+    "fingerprint": "sha256:7816fdea08bd5d0f1bea6e3575815941fdda3430cf541bbf8fab848c94849ed1",
+    "passedAt": "2026-12-24T15:21:32.715475Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6199043d314a5e38f2cb1b31ec295da4a7c641f43d285c0be9dc36e4512aa74e",
+    "rubricRevision": "sha256:f926dbb8cb83f383ee11c3b674ca94389414c5070a342fc9d1e8bee94c9ff7d5",
+    "fingerprint": "sha256:7816fdea08bd5d0f1bea6e3575815941fdda3430cf541bbf8fab848c94849ed1",
+    "passedAt": "2026-12-24T15:21:32.715475Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+   "toTitle": "Enthalpien berechnen",
+   "to": {
+    "block": "measuring-heat-of-reaction-and-finding-it-by-a-detour",
+    "unitId": "90cf221f-f72e-50f5-9577-eaee26d8443f"
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:18:23.341Z",
+   "endedAt": "2026-12-24T15:19:16.497Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:19:17.273Z",
+   "endedAt": "2026-12-24T15:21:45.274Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "801790f9-be3a-51fe-9b0f-3452c1bba887": "1. Hauptsatz anwenden",
+  "4928d5d1-e790-5883-9349-3b03a1c63b99": "Innere Energie und Enthalpie in Reaktionssystemen abgrenzen",
+  "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3": "Hirschhornsalz im Zylinder",
+  "4a08f31f-204c-5339-9d9f-5d2af28d5d5c": "Enthalpien berechnen",
+  "56bc6377-1291-58bc-b433-5b9f673888e9": "Geschwindigkeiten bestimmen",
+  "9ca180a2-07f7-559e-bf3a-d638ebbea75d": "Energieerhaltung und Hess-Satz abrufen"
+ },
+ "cost": {
+  "coachUsd": 1.3819,
+  "learnerUsd": 0.1796,
+  "totalUsd": 1.5615
+ },
+ "startedAt": "2026-12-24T15:18:23.341Z",
+ "finishedAt": "2026-12-24T15:21:45.274Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: 1. Hauptsatz anwenden\n\nStell dir vor: Du nimmst einen Topf heiße Suppe vom Herd. Eine Stunde später ist sie kalt. **Ist ihre Energie verschwunden?**\n\nUm das zu klären, ziehst du in Gedanken eine **Systemgrenze**. Der Topfinhalt ist das System, alles andere ist die Umgebung. Dann fragst du dich zwei Dinge: Kommen **Stoffe** über die Grenze? Kommt **Energie** über die Grenze?\n\n| System | Stoffe | Energie | Beispiel |\n| --- | --- | --- | --- |\n| offen | ja | ja | Suppe im Topf ohne Deckel, Dampf zieht ab |\n| geschlossen | nein | ja | Inhalt eines zugeschraubten Glases |\n| isoliert | nein | nein | Inhalt einer idealen Thermoskanne |\n\nBeim geschlossenen System kommt also trotzdem Energie hinaus. Auch im zugeschraubten Glas wird die Suppe kalt. Dabei sinkt ihre **innere Energie U**. Energie gelangt auf zwei Wegen über die Grenze: als Wärme Q und als Arbeit W. Was ins System hineingeht, zählt positiv, was hinausgeht, negativ:\n\n**ΔU = Q + W**\n\nEin Beispiel: Das heiße Glas steht in einer Schüssel mit kaltem Wasser und gibt 60 kJ Wärme ab. Für den Glasinhalt gilt dann Q = −60 kJ und W = 0, also ΔU = −60 kJ. Das Wasser nimmt genau diese 60 kJ auf, seine innere Energie steigt also um 60 kJ. Das ist der **1. Hauptsatz**: Energie entsteht nicht und verschwindet nicht. Sie wird nur übertragen oder umgewandelt.\n\nNoch ein Hinweis: Eine echte Thermoskanne ist nicht ganz isoliert, denn der Tee darin wird langsam kalt. Ein vollständig isoliertes System ist ein Modell.\n\n---\n\n**Deine Einstiegsfrage:** Wie würdest du jetzt die Frage vom Anfang beantworten? Ist die Energie der Suppe verschwunden? Und wenn nicht, wo ist sie geblieben? Denk dabei an den offenen Topf, aus dem Dampf aufsteigt.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du schon gelöst hast. Dann gebe ich dir gleich eine passende neue Aufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "56bc6377-1291-58bc-b433-5b9f673888e9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, die Energie ist nicht verschwunden. Die heiße Suppe hat sie als Wärme an die kühlere Umgebung (Topf, Luft, Herdplatte) abgegeben, und beim offenen Topf geht auch Energie mit dem Dampf weg. Die innere Energie der Suppe sinkt also, die der Umgebung steigt um denselben Betrag.",
+   "coach": [
+    "Genau richtig! Die Energie ist nicht weg. Ein Teil geht als Wärme in die Umgebung, ein anderer Teil steckt im Dampf, der aus dem offenen Topf entweicht. Damit sinkt die innere Energie der Suppe, und die der Umgebung steigt um genau diesen Betrag. Das ist der 1. Hauptsatz.\n\nJetzt sollst du beides selbst anwenden: Systeme einordnen und mit ΔU rechnen.\n\n---\n\n**Aufgabe: Zwei Beutel im Vergleich**\n\nEin Trockenbeutel enthält Körnchen, die Wasserdampf aus der Luft binden. Solange die dichte Schutzfolie darum sitzt, lässt sie nur Wärme durch. Ohne Folie wird der Beutel in feuchter Luft schwerer. Beim Binden des Wassers wird Wärme frei.\n\nEine Kältekompresse ist ein dichter Beutel. Darin liegen Wasser und ein Salz getrennt voneinander. Drückst du kräftig darauf, löst sich das Salz, und der Beutel wird sehr kalt. Du legst ihn mit einer warmen Flasche Saft in eine Kühlbox mit gut gedämmten Wänden und dichtem, gedämmtem Deckel.\n\n**a)** Ordne vier Systeme ein:\n- den Trockenbeutel mit Folie\n- den Trockenbeutel ohne Folie\n- die Kältekompresse\n- die Kühlbox mit ihrem ganzen Inhalt\n\nWelches ist offen, welches geschlossen, welches beinahe isoliert? Woran erkennst du es?\n\n**b)** In unserem Rechenbeispiel nimmt die Kompresse in der Box 25 kJ Wärme auf. Die Flasche gibt aber nur 21 kJ ab. Vernachlässige Arbeit und Änderungen der inneren Energie von Luft, Wänden und Deckel. Wie passt das zum ersten Hauptsatz? Gib ΔU für die Kompresse, für die Flasche und für die ganze Box an.\n\n**c)** Abends hat der Trockenbeutel wieder Zimmertemperatur. Tom sagt: „Die frei gewordene Energie ist jetzt weg.“ Was antwortest du ihm?\n\nLass dir ruhig Zeit und schreib mir deine Antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Einordnung**\n- **Trockenbeutel mit Folie: geschlossen.** Die Folie lässt keinen Wasserdampf durch, also keine Stoffe, aber Wärme kommt durch.\n- **Trockenbeutel ohne Folie: offen.** Er nimmt Wasserdampf auf (er wird schwerer) und gibt Wärme ab.\n- **Kältekompresse: geschlossen.** Der Beutel ist dicht, kann aber Wärme aus der Umgebung aufnehmen, deshalb fühlt er sich kalt an.\n- **Kühlbox mit Inhalt: beinahe isoliert.** Der Deckel ist dicht, also gehen keine Stoffe durch, und durch die Dämmung kommt nur sehr wenig Wärme.\n\n**b) Rechnung** (W = 0, also ΔU = Q)\n- Kompresse: ΔU = +25 kJ\n- Flasche: ΔU = −21 kJ\n- Ganze Box: ΔU = +25 kJ + (−21 kJ) = **+4 kJ**\n\nDie Kompresse bekommt 4 kJ mehr, als die Flasche abgibt. Diese Energie kann nicht neu entstanden sein. Weil Luft, Wände und Deckel ihre innere Energie nicht ändern sollen, müssen die 4 kJ als Wärme von außen in die Box gekommen sein. Die Box ist also nur beinahe isoliert. Probe: 21 kJ + 4 kJ = 25 kJ.\n\nKomisch fand ich erst, dass ΔU bei der Kompresse positiv ist, obwohl sie kalt wird. Aber sie nimmt ja Wärme auf.\n\n**c) Antwort an Tom**\nDie Energie ist nicht weg. Der Beutel hat sie als Wärme an die Umgebung abgegeben, zum Beispiel an die Luft im Zimmer. Seine innere Energie ist dabei gesunken und die der Umgebung um denselben Betrag gestiegen. Man merkt es nur kaum, weil sich die Wärme auf viel Luft und die Gegenstände im Raum verteilt.",
+   "coach": [
+    "Ausgezeichnet, das ist alles richtig:\n\n- **a)** Alle vier Systeme sind korrekt eingeordnet. Du hast jedes Mal begründet, ob Stoffe und Wärme über die Grenze kommen. Besonders gut: Beim Trockenbeutel ohne Folie hast du das Schwererwerden als Zeichen für den Stoffaustausch erkannt.\n- **b)** Die Vorzeichen stimmen (+25 kJ, −21 kJ, +4 kJ). Deine Folgerung ist schlüssig: Die fehlenden 4 kJ sind als Wärme von außen hereingekommen, also ist die Box nur beinahe isoliert. Auch deine Beobachtung zur Kompresse trifft es genau. Sie fühlt sich kalt an, weil sie Wärme aus ihrer Umgebung aufnimmt. Deshalb ist ihr ΔU positiv.\n- **c)** Toms Satz hast du richtig berichtigt. Die Energie steckt jetzt in der Umgebung, nur fein verteilt.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel „1. Hauptsatz anwenden“**, und es ist gespeichert. 🎉\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach geht es mit dem nächsten Thema weiter: „Innere Energie und Enthalpie in Reaktionssystemen abgrenzen“.\n\nSollen wir mit den Karten weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "801790f9-be3a-51fe-9b0f-3452c1bba887",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem! Dein Fortschritt beim 1. Hauptsatz ist gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder „Lernen starten“. Dann geht es mit den Karten und dem nächsten Thema weiter. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Schön, dass du weitermachst! In dieser Einheit sind gerade **2 Lernkarten** fällig. Du kannst sie jetzt im Karten-Fenster üben.\n\nGib mir kurz Bescheid, wenn du fertig bist. Danach geht's mit deinem aktiven Lernziel weiter: **Innere Energie und Enthalpie in Reaktionssystemen abgrenzen**."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "56bc6377-1291-58bc-b433-5b9f673888e9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9ca180a2-07f7-559e-bf3a-d638ebbea75d",
+      "practiceScopeId": "chemistry-q2",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die 2 Lernkarten geübt und bewertet, wir können mit dem Lernziel zur inneren Energie und Enthalpie weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Innere Energie und Enthalpie in Reaktionssystemen abgrenzen\n\n**Die Ausgangsfrage:** Stell dir einen dichten Zylinder vor, in dem wie bei einer Luftpumpe ein leichter Kolben gleitet. Darin reagiert Zink mit verdünnter Salzsäure:\n\n$$\\mathrm{Zn + 2\\,HCl \\rightarrow ZnCl_2 + H_2}$$\n\nDie Mischung wird warm, und der Kolben steigt gegen den konstanten Luftdruck. **Woher kommt die Energie, mit der der Kolben die Luft wegschiebt?**\n\nDafür sind drei Ideen wichtig:\n\n1. **Systemarten:** Ein *offenes* System tauscht Stoffe und Energie mit der Umgebung aus. Ein *geschlossenes* System tauscht nur Energie aus (als Wärme und Arbeit), aber keine Stoffe. Ein *isoliertes* System tauscht gar nichts aus. Der dichte Zylinder mit Kolben ist ein geschlossenes System.\n2. **Der 1. Hauptsatz** (kennst du schon): $\\Delta U = Q + W$. Was das System abgibt, zählt negativ.\n3. **Zwei Gefäße, zwei Größen:**\n   - **Starres Gefäß** (Volumen bleibt gleich): Es wird keine Arbeit verrichtet ($W = 0$), also geht die gesamte Änderung der inneren Energie als Wärme hinaus. Diese Wärme je Formelumsatz ist die **Reaktionsenergie $\\Delta_\\mathrm{r}U$**.\n   - **Gefäß mit Kolben** (Druck bleibt gleich): Ein Teil der Energie wird als Volumenarbeit abgegeben, der Rest als Wärme. Diese Wärme je Formelumsatz ist die **Reaktionsenthalpie $\\Delta_\\mathrm{r}H$**.\n\n**Ein kurzes Beispiel mit Zahlen:** Entsteht 1 mol Gas, kostet es bei 25 °C etwa 2,5 kJ, die Luft wegzuschieben (Luftdruck × Volumenänderung). Unter dem Kolben gibt das System hier 153,9 kJ Wärme ab und verrichtet 2,5 kJ Arbeit:\n\n$$\\Delta U = -153{,}9\\,\\mathrm{kJ} - 2{,}5\\,\\mathrm{kJ} = -156{,}4\\,\\mathrm{kJ}$$\n\nDie Energie für den Kolben stammt also aus der **inneren Energie der Stoffe**. Im starren Gefäß sinkt $U$ genauso stark, aber dort gehen alle 156,4 kJ als Wärme hinaus. Es gilt also $\\Delta_\\mathrm{r}U = -156{,}4\\,\\mathrm{kJ/mol}$ und $\\Delta_\\mathrm{r}H = -153{,}9\\,\\mathrm{kJ/mol}$.\n\n---\n\n**Deine Einstiegsfrage:** Was glaubst du passiert, wenn bei einer Reaktion Gas *verschwindet*, statt zu entstehen? In welche Richtung bewegt sich dann der Kolben, und welches Vorzeichen hat $W$?\n\nHast du an diesem Ziel schon einmal gearbeitet? Dann sag mir kurz, was du schon gelöst hast. Wenn dir noch etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "56bc6377-1291-58bc-b433-5b9f673888e9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wenn Gas verschwindet, wird das Volumen kleiner, also drückt die Luft den Kolben nach unten. Dabei verrichtet die Umgebung Arbeit am System, deshalb müsste $W$ positiv sein.",
+   "coach": [
+    "Genau richtig! Wenn Gas verschwindet, schiebt die Luft den Kolben hinein. Die Umgebung verrichtet dabei Arbeit **am** System, also ist $W > 0$. Diese Energie kommt zusätzlich zur inneren Energie im System an.\n\nJetzt wendest du das alles an einem Beispiel an:\n\n---\n\n**Zwei Gase werden zu Rauch**\n\nAmmoniak und Chlorwasserstoff sind Gase. Treffen sie aufeinander, entsteht weißer Rauch aus festem Ammoniumchlorid:\n\n$$\\mathrm{NH_3 + HCl \\rightarrow NH_4Cl}$$\n\nBeide Gase ätzen, deshalb bleibt es hier beim Gedankenversuch. Je $1\\,\\mathrm{mol}$ reagiert in einem dichten Zylinder mit einem leicht beweglichen Kolben. Außen drückt die Luft. Anfang und Ende liegen bei $25\\,\\mathrm{^\\circ C}$. Es werden $176{,}2\\,\\mathrm{kJ}$ Wärme frei. Zu jedem Mol Gas, das entsteht oder verschwindet, gehören $2{,}5\\,\\mathrm{kJ}$ Arbeit.\n\n1. Wohin bewegt sich der Kolben? Gib $Q$, $W$ und $\\Delta U$ mit Vorzeichen an. Wie viel Wärme würde in einem starren Gefäß frei? Nenne $\\Delta_\\mathrm{r}H$ und $\\Delta_\\mathrm{r}U$. Wie viel Arbeit verrichtet die Luft bei halben Ausgangsmengen?\n\n2. In einem der beiden Gefäße wird mehr Wärme frei als im anderen. Ist dort Energie entstanden? Erkläre, woher der Unterschied kommt und wie er sich bei halben Ausgangsmengen ändert.\n\n3. Vergleiche nun drei weitere Reaktionen. Anfangs und nach dem Abkühlen beträgt die Temperatur jeweils $25\\,\\mathrm{^\\circ C}$. Bei welchen sind $\\Delta_\\mathrm{r}U$ und $\\Delta_\\mathrm{r}H$ praktisch gleich? Was macht der Kolben bei der übrigen?\n   - $\\mathrm{H_2 + Cl_2 \\rightarrow 2\\,HCl}$, alle drei Stoffe sind Gase.\n   - $\\mathrm{2\\,Ag_2O \\rightarrow 4\\,Ag + O_2}$, nur Sauerstoff, $\\mathrm{O_2}$, ist ein Gas.\n   - $\\mathrm{Cu + 2\\,AgNO_3 \\rightarrow Cu(NO_3)_2 + 2\\,Ag}$, kein Gas, nur gelöste Stoffe und feste Metalle.\n\n---\n\nTipp zum Start: Zähle zuerst, wie viel Mol Gas links und rechts vom Pfeil stehen. Du kannst die Teile alle auf einmal oder nacheinander beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Gas links: 1 mol NH₃ + 1 mol HCl = 2 mol, rechts 0 mol, also Δn = −2 mol. Der Kolben bewegt sich nach innen, weil die Luft ihn hineindrückt.\n\n- Q = −176,2 kJ (wird abgegeben)\n- W = +2 · 2,5 kJ = +5,0 kJ\n- ΔU = Q + W = −176,2 kJ + 5,0 kJ = −171,2 kJ\n\nIm starren Gefäß ist W = 0, also Q = ΔU. Es werden 171,2 kJ Wärme frei.\nΔ_rH = −176,2 kJ/mol und Δ_rU = −171,2 kJ/mol.\nBei halben Mengen verschwindet nur 1 mol Gas, die Luft verrichtet also 2,5 kJ Arbeit.\n\n**2.** Unter dem Kolben wird mehr Wärme frei (176,2 statt 171,2 kJ). Dabei ist keine Energie entstanden: Die Luft verrichtet 5,0 kJ Arbeit am System, und diese Energie geht zusätzlich als Wärme hinaus. Die innere Energie sinkt in beiden Gefäßen gleich stark, weil Anfangs- und Endzustand der Stoffe praktisch gleich sind.\nBei halben Mengen sind es 88,1 kJ mit Kolben und 85,6 kJ im starren Gefäß, der Unterschied halbiert sich also auf 2,5 kJ. Probe: 88,1 − 85,6 = 2,5.\n\n**3.**\n- H₂ + Cl₂ → 2 HCl: 2 mol Gas → 2 mol Gas, Δn = 0. Δ_rU und Δ_rH sind praktisch gleich.\n- 2 Ag₂O → 4 Ag + O₂: 0 mol → 1 mol Gas, Δn = +1. Hier sind sie nicht gleich. Der Kolben wird nach außen geschoben, W = −2,5 kJ, also Δ_rU = Δ_rH − 2,5 kJ/mol.\n- Cu + 2 AgNO₃ → Cu(NO₃)₂ + 2 Ag: kein Gas, Δn = 0. Das Volumen ändert sich kaum, also sind beide praktisch gleich.",
+   "coach": [
+    "Sehr stark, die Aufgabe hast du vollständig richtig gelöst:\n\n- **Teil 1:** Δn = −2 mol, die Luft schiebt den Kolben hinein. $Q = -176{,}2$ kJ, $W = +5{,}0$ kJ und $\\Delta U = -171{,}2$ kJ sind korrekt. Du hast $\\Delta_\\mathrm{r}H$ richtig dem Kolben und $\\Delta_\\mathrm{r}U$ richtig dem starren Gefäß zugeordnet, und bei halben Mengen verrichtet die Luft 2,5 kJ.\n- **Teil 2:** Gut begründet. Es entsteht keine Energie. Die Arbeit, die die Luft verrichtet, geht zusätzlich als Wärme hinaus. Mit 88,1 kJ gegenüber 85,6 kJ hast du außerdem sauber gezeigt, dass sich der Unterschied bei halben Mengen halbiert.\n- **Teil 3:** Alles richtig. Du hast sogar den Zusammenhang $\\Delta_\\mathrm{r}U = \\Delta_\\mathrm{r}H - 2{,}5$ kJ/mol beim Ag₂O-Zerfall richtig hergeleitet.\n\nDamit ist **diese Aufgabe** abgeschlossen. Für das Lernziel fehlt nur noch ein Baustein, den du bisher nicht selbst gezeigt hast: Reaktionssysteme danach unterscheiden, **was sie mit der Umgebung austauschen** (Stoffe, Wärme, Arbeit).\n\n**Kurze Abschlussfrage:** Ordne die drei Situationen jeweils als offenes, geschlossenes oder isoliertes System ein (näherungsweise). Begründe jeweils kurz, ob Stoffe, Wärme und Arbeit mit der Umgebung ausgetauscht werden können.\n\na) Zink reagiert mit Salzsäure in einem **offenen Becherglas** auf dem Labortisch.\nb) Dieselbe Reaktion in einem **dichten Zylinder mit beweglichem Kolben**.\nc) Dieselbe Reaktion in einem **starren, dichten und perfekt wärmegedämmten Gefäß**.\n\nÜberlege bei a) besonders, was mit dem Wasserstoff passiert."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Offenes Becherglas: offenes System.**\n- Stoffe: ja. Der Wasserstoff entweicht als Gas in die Luft, außerdem kann etwas Wasser verdunsten.\n- Wärme: ja. Die warme Lösung gibt Wärme über das Glas und die Oberfläche an die Umgebung ab.\n- Arbeit: ja. Das entstehende H₂ muss die Luft wegschieben, das System verrichtet also Volumenarbeit, auch ohne Kolben.\n\n**b) Dichter Zylinder mit beweglichem Kolben: geschlossenes System.**\n- Stoffe: nein, weil er dicht ist. Der Wasserstoff bleibt drin.\n- Wärme: ja, durch die Wand.\n- Arbeit: ja, der Kolben wird nach außen geschoben (W < 0).\n\n**c) Starres, dichtes, perfekt gedämmtes Gefäß: isoliertes System.**\n- Stoffe: nein, weil es dicht ist.\n- Wärme: nein, wegen der Dämmung.\n- Arbeit: nein, weil sich das Volumen nicht ändern kann.\n\nDamit ist Q = 0 und W = 0, also ΔU = 0. Die Mischung wird trotzdem warm, weil ein Teil der chemisch gespeicherten Energie in thermische Energie umgewandelt wird. Die gesamte innere Energie bleibt dabei gleich.",
+   "coach": [
+    "Ausgezeichnet, alle drei Einordnungen stimmen, und du hast sie sauber begründet:\n\n- **a)** Offenes System: Du hast erkannt, dass der Wasserstoff entweicht und das System auch ohne Kolben Volumenarbeit gegen die Luft verrichtet. Das übersehen viele.\n- **b)** Geschlossenes System: Stoffe bleiben drin, Wärme und Arbeit werden ausgetauscht.\n- **c)** Isoliertes System: Es gibt keinen Austausch, also gilt $\\Delta U = 0$. Dass die Mischung trotzdem warm wird, weil chemische Energie in thermische Energie umgewandelt wird, ist genau der richtige Gedanke.\n\nZusammen mit der Rauch-Aufgabe hast du jetzt alle Teile gezeigt: Systemarten unterscheiden, Wärme und Arbeit mit Vorzeichen bilanzieren und $\\Delta_\\mathrm{r}U$ von $\\Delta_\\mathrm{r}H$ abgrenzen. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert. 🎉\n\nAls Nächstes käme die Prüfung **„Hirschhornsalz im Zylinder“**. Sie fragt genau das ab, was du gerade gelernt hast, und du bearbeitest sie allein wie eine schriftliche Klausur.\n\nMöchtest du direkt mit der Prüfung weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4928d5d1-e790-5883-9349-3b03a1c63b99",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Viel Erfolg! Hier ist die Prüfung. Bearbeite alle Teile allein und gib sie dann **gesammelt in einer Nachricht** ab. Bis dahin prüfe oder kommentiere ich nichts. Es gibt maximal **12 Punkte**.\n\n---\n\n# Hirschhornsalz im Zylinder\n\nHirschhornsalz lockert Lebkuchen. Es besteht vor allem aus Ammoniumhydrogencarbonat. Mischt man diesen reinen Stoff mit verdünnter Essigsäure, sprudelt es, und das Gemisch wird kälter:\n\n$$\\mathrm{NH_4HCO_3 + CH_3COOH \\rightarrow CH_3COONH_4 + H_2O + CO_2}$$\n\nNur Kohlenstoffdioxid, $\\mathrm{CO_2}$, ist ein Gas. Im Gedankenversuch reagieren jeweils $0{,}25\\,\\mathrm{mol}$ von jedem Ausgangsstoff vollständig. Wir vernachlässigen gelöstes Gas, Verdunstung und die Energieaufnahme der Gefäßwände. Alle Stoffe starten bei $20\\,\\mathrm{^\\circ C}$. Bei dieser Temperatur und normalem Luftdruck beträgt die Volumenarbeit je Mol zusätzlichem Gas rund $2{,}44\\,\\mathrm{kJ}$. Die folgenden Werte sind Beispieldaten.\n\n1. Das Gemisch steht in einem Becherglas ohne Deckel.\n2. Das Gemisch ist in einem starren, dickwandigen, fest verschraubten Gefäß. Es steht in einem Wasserbad mit $20\\,\\mathrm{^\\circ C}$. Nach der Reaktion erreicht das Gemisch wieder seine Anfangstemperatur. Wärme tauscht es nur mit dem großen Bad aus.\n3. Das Gemisch ist in einem Zylinder mit dichtem, leicht beweglichem Kolben. Er steht in einem Wasserbad wie in Anordnung 2. Es gelten dieselben Bedingungen. Auf den Kolben drückt die Außenluft.\n4. Gefäß und Wasserbad aus Anordnung 2 stecken zusammen in einer gedachten Hülle. Sie ist dicht und starr und lässt keine Wärme durch.\n\n## A · Vier Anordnungen, eine Reaktion\n\nIn den Anordnungen 1 bis 3 ist das System der Inhalt des Gefäßes, in Anordnung 4 alles, was in der Hülle steckt. Ist das System jeweils offen, geschlossen oder isoliert? Begründe damit, was über seine Grenze kommt. In Anordnung 4 kühlt das Bad leicht ab und verliert innere Energie. Wo ist sie geblieben, und wie ändert sich die innere Energie in der ganzen Hülle?\n\nIn Anordnung 3 steigt der Kolben. Bis alles wieder $20\\,\\mathrm{^\\circ C}$ hat, haben Gemisch und Wasserbad $9{,}30\\,\\mathrm{kJ}$ Wärme ausgetauscht. Woher kommt in der Gesamtbilanz die Energie, die den Kolben hebt? Wie viel Wärme tauschen Gemisch und Wasserbad in Anordnung 2 aus? Leite den Wert her. Gib dann $\\Delta_\\mathrm{r}U$ und $\\Delta_\\mathrm{r}H$ der Reaktion mit Vorzeichen an.\n\nFür ein Modell einer Notrutsche soll die Gasmenge im Inneren zunehmen. Alle Stoffe bleiben darin. Die Tabelle zeigt für drei mögliche Reaktionen die frei werdende Wärme je Formelumsatz. Anfangs- und Endtemperatur liegen bei $20\\,\\mathrm{^\\circ C}$. Unter dem Kolben gilt derselbe Luftdruck wie zuvor.\n\n| Reaktion | im starren Gefäß | unter dem Kolben |\n| --- | --- | --- |\n| X | $564{,}3\\,\\mathrm{kJ}$ | $571{,}6\\,\\mathrm{kJ}$ |\n| Y | $50{,}7\\,\\mathrm{kJ}$ | $43{,}4\\,\\mathrm{kJ}$ |\n| Z | $393{,}5\\,\\mathrm{kJ}$ | $393{,}5\\,\\mathrm{kJ}$ |\n\nWelche Reaktion erfüllt diese Bedingung? Begründe mit den Wärmeangaben. Um wie viel Mol ändert sich die Gasmenge bei jeder Reaktion insgesamt je Formelumsatz? Runde auf ganze Mol.\n\n## B · Dicht und gedämmt\n\nMira betrachtet in einem Gedankenversuch verdichtete Luft in einem dichten Zylinder. Die Dämmung lässt keine Wärme durch. Die Luft drückt den Kolben gegen den Außendruck nach oben, bis er wieder ruht. Mira sagt über den Inhalt: „Es kann kein Stoff hinaus, und Wärme kommt auch nicht durch. Also ist die Luft jetzt ein isoliertes System, und ihre innere Energie ist am Ende so groß wie am Anfang.“\n\nWas stimmt daran, was nicht? Wie ändert sich die innere Energie wirklich, und warum? Was müsste Mira umbauen, damit ihr Schluss stimmt?\n\n---\n\nWenn du fertig bist, schick mir deine vollständige Abgabe. Falls du irgendwo nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung abbrechen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe: Hirschhornsalz im Zylinder**\n\n## A · Vier Anordnungen\n\n**Systemarten**\n1. **Offenes System:** CO₂ entweicht (Stoffaustausch). Durch das Glas und die Oberfläche kann Wärme hinein, und das Gas verrichtet beim Wegschieben der Luft Arbeit.\n2. **Geschlossenes System:** Es ist verschraubt, also kommt kein Stoff hinaus. Wärme geht durch die Wand (vom Bad ins Gemisch). Arbeit gibt es nicht, weil das Volumen starr ist.\n3. **Geschlossenes System:** Kein Stoffaustausch, aber Wärme geht durch die Wand, und über den Kolben wird Arbeit verrichtet.\n4. **Isoliertes System:** Die Hülle ist dicht (kein Stoff), wärmedicht (keine Wärme) und starr (keine Arbeit).\n\n**Anordnung 4:** Die Energie, die das Bad verliert, steckt jetzt im Gemisch, genauer in der inneren Energie der Produkte. Die Reaktion ist endotherm. Die innere Energie der ganzen Hülle bleibt gleich: Q = 0 und W = 0, also ΔU = 0.\n\n**Anordnung 3:** Das Gemisch wird kälter, deshalb fließt Wärme vom Bad ins Gemisch: Q = +9,30 kJ.\nIn der Gesamtbilanz stammt die Energie für den Kolben aus der inneren Energie des Wasserbads. Von den 9,30 kJ, die es als Wärme abgibt, geht ein Teil in die Arbeit am Kolben, der Rest erhöht die innere Energie des Gemischs.\n\n- Gasmenge: 0,25 mol CO₂\n- W = −0,25 · 2,44 kJ = −0,61 kJ\n- ΔU = Q + W = 9,30 kJ − 0,61 kJ = +8,69 kJ\n\n**Anordnung 2:** Anfangs- und Endzustand der Stoffe sind praktisch dieselben wie in Anordnung 3, also ist ΔU gleich. Weil W = 0 ist, gilt Q = ΔU = **+8,69 kJ**. Diese Wärme nimmt das Gemisch aus dem Bad auf.\n\n**Reaktionsgrößen** (0,25 mol Umsatz, also mal 4):\n- Δ_rU = 4 · 8,69 = **+34,8 kJ/mol**\n- Δ_rH = 4 · 9,30 = **+37,2 kJ/mol**\n\nProbe: 37,2 − 34,8 = 2,4 kJ/mol, das passt zu 1 mol Gas.\n\n**Notrutsche:** Gesucht ist die Reaktion **Y**. Nimmt die Gasmenge zu, muss das System unter dem Kolben Arbeit gegen die Luft verrichten. Dann wird dort weniger Wärme frei als im starren Gefäß (43,4 statt 50,7 kJ).\n\n- X: Unter dem Kolben wird 7,3 kJ mehr frei, die Luft verrichtet also Arbeit am System. 7,3 / 2,44 ≈ 3, also **Δn = −3 mol**.\n- Y: Unter dem Kolben wird 7,3 kJ weniger frei. 7,3 / 2,44 ≈ 3, also **Δn = +3 mol**.\n- Z: Kein Unterschied, also **Δn = 0 mol**.\n\n## B · Dicht und gedämmt\n\n**Richtig** ist, dass kein Stoff hinauskommt und keine Wärme durchgeht (Q = 0).\n\n**Falsch** ist, dass das System isoliert ist. Der Kolben bewegt sich, also wird Arbeit über die Grenze übertragen. Die Luft ist ein geschlossenes (wärmegedämmtes) System.\n\n**Innere Energie:** ΔU = Q + W = W < 0. Die Luft verrichtet Arbeit, indem sie den Kolben gegen den Außendruck hebt. Weil keine Wärme nachfließen kann, stammt diese Energie aus ihrer inneren Energie. Diese nimmt ab, und die Luft kühlt sich ab.\n\n**Umbau:** Mira müsste den Kolben fest arretieren bzw. ein starres Gefäß verwenden, zusätzlich zur Dämmung und Dichtung. Dann ist W = 0 und Q = 0, das System ist isoliert und ΔU = 0. Die Luft bleibt dann allerdings verdichtet und hebt nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden! 🎉\n\nNach meiner Bewertung hast du die Prüfung **„Hirschhornsalz im Zylinder“** bestanden, und sie ist als gemeistert gespeichert.\n\n**A1 · Systemarten (3/3)**\nAlle vier Einordnungen stimmen: offen, geschlossen, geschlossen, isoliert. Du hast jede davon damit begründet, was über die Grenze kommt. Wichtig war, dass du den Zylinder trotz des beweglichen Kolbens richtig als *geschlossen* eingeordnet hast. Für Anordnung 4 hast du außerdem richtig erklärt, dass das Gemisch gewinnt, was das Bad verliert, und dass $\\Delta U$ in der ganzen Hülle null bleibt.\n\n**A2 · Bilanz und Reaktionsgrößen (3/3)**\n$Q = +9{,}30$ kJ, $W = -0{,}61$ kJ und $\\Delta U = +8{,}69$ kJ sind richtig. Daraus hast du sauber hergeleitet, dass im starren Gefäß 8,69 kJ Wärme übergehen. $\\Delta_\\mathrm{r}U \\approx +34{,}8$ kJ/mol und $\\Delta_\\mathrm{r}H = +37{,}2$ kJ/mol stimmen ebenfalls; in der Musterlösung steht 34,76, deine Rundung ist gleichwertig. Gut fand ich auch deine Probe mit der Differenz von etwa 2,4 kJ/mol. Das Wasserbad hast du richtig als eigentliche Energiequelle für den Kolben benannt.\n\n**A3 · Notrutsche (3/3)**\nDu hast Y gewählt und richtig begründet: Unter dem Kolben wird weniger Wärme frei, weil das System Arbeit verrichtet. Die Gasmengen stimmen: Y +3 mol, X −3 mol, Z 0 mol.\n\n**B · Miras Behauptung (3/3)**\nDu hast klar getrennt, was an Miras Aussage stimmt und was nicht. Die Luft verrichtet Arbeit ohne Wärmenachschub, also gilt $\\Delta U = W < 0$. Mit dem festgeklemmten Kolben hast du auch den richtigen Umbau genannt. Dein Zusatz, dass die Luft dann eben auch nichts mehr hebt, passt genau.\n\nEine kleine Ergänzung aus der Musterlösung: Bei Anordnung 3 kann das abgekühlte Gemisch den Kolben kurzfristig auch selbst antreiben. Über den ganzen Vorgang gesehen liefert aber das Bad die Energie, und genau so hast du es beschrieben.\n\n---\n\nAls Nächstes käme das Lernziel **„Enthalpien berechnen“**. Darin geht es um Kalorimetrie und den Satz von Hess.\n\nMöchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "84ee8edd-c0bf-5232-8fa1-44e858a2a8e3",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4a08f31f-204c-5339-9d9f-5d2af28d5d5c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.7,
+    "learner": 14.4
+   }
+  }
+ ]
+}

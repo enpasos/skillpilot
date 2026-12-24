@@ -1,0 +1,914 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "04309e39-77c5-50b3-8f1f-e5ee8cfbcf3b",
+ "label": "amino-acids-are-acid-and-base-at-once",
+ "title": "Aminosäuren sind Säure und Base zugleich",
+ "taskId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+ "contentSha256": "sha256:e46226216b48fcbf99f2f6bc5a7b691811ffd77a4fcf7c0171f04320d23e4163",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 42 the backend offered e9d34f34-2a43-5cc7-bcca-1d08e057531d with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "turn 46: working note before get_skillpilot_coach_context: \"Karten ändern die stateVersion; erst Kontext neu laden.\"",
+  "turn 46: working note before render_skillpilot_goal_visualization: \"Neues Paar (goalId, stateVersion 24) → rendern.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e2c93679be7f79aac76c2310890c2c7343d69fcba359459351fae94cf53e3c68"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e86f7384",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "recognising-types-of-reaction",
+   "five-bottles-without-labels",
+   "amino-acids-are-acid-and-base-at-once"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 52,
+  "conversations": 7,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e86f7384/autopilot/walk-autopilot-transcript-52.json",
+   "finalSha256": "sha256:f3a0c6c3c2f71006938c11d5361731204accd6fdbf9ab60dc533f7d0fbaf66c3",
+   "sha256": "sha256:a5eb849a63841c62e6e015b60ef8700b1af4177d7c75933fc98db820501696d0",
+   "bytes": 200358,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 53,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 37,
+   "firstGoalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 42
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+     "completed": true,
+     "turn": 43,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+     "completed": true,
+     "turn": 47,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+     "completed": true,
+     "turn": 49,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 6,
+   "stoppedAtGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 7,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:04bad98f292bf03cb71d6e654e78b659082085f73f8241cacbc4231efa381c6b",
+    "rubricRevision": "sha256:95b32437c0b759532807b69a87d1a3ddc5bebc49d11e6b2b7e9adfb32ca4b9a4",
+    "fingerprint": "sha256:c69115b67349fecc36480a9ffc6c53508c44efb3ae0069c01b22a2db93663668",
+    "passedAt": "2026-12-24T15:58:52.349816Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 50,
+   "taskCoverage": 1,
+   "handedInTurn": 51,
+   "evaluatedInTurn": 51,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 51,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 51,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:04bad98f292bf03cb71d6e654e78b659082085f73f8241cacbc4231efa381c6b",
+    "rubricRevision": "sha256:95b32437c0b759532807b69a87d1a3ddc5bebc49d11e6b2b7e9adfb32ca4b9a4",
+    "fingerprint": "sha256:c69115b67349fecc36480a9ffc6c53508c44efb3ae0069c01b22a2db93663668",
+    "passedAt": "2026-12-24T15:58:52.349816Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
+   "toTitle": "Peptidbindungen erklären",
+   "to": {
+    "block": "from-amino-acid-to-protein",
+    "unitId": "3f1fd93b-9f4a-5792-9c69-4a890ad7ae07"
+   },
+   "turn": 51,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 42,
+   "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 47,
+   "goalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 51,
+   "goalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 46,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Karten ändern die stateVersion; erst Kontext neu laden."
+  },
+  {
+   "turn": 46,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "Neues Paar (goalId, stateVersion 24) → rendern."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 6,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:55:25.857Z",
+   "endedAt": "2026-12-24T15:56:59.189Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 7,
+   "reason": "resumption",
+   "endReason": "interrupted",
+   "startedAt": "2026-12-24T15:57:00.005Z",
+   "endedAt": "2026-12-24T15:58:58.926Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e9d34f34-2a43-5cc7-bcca-1d08e057531d": "Aminosäuren über Säure-Base-Verhalten erklären",
+  "ffec1761-c954-5b5d-a0cf-4c8367f91705": "2-Aminocarbonsäuren systematisch benennen",
+  "b47d542d-c2d7-5554-95dc-10b47ab622ab": "Aminocarbonsäuren nach Restfunktionalität klassifizieren",
+  "515fcd16-1988-5e2c-9c96-0a44135aa243": "Fracht aus dem All",
+  "197bc2c5-835e-59e7-9263-5684e89799cc": "Peptidbindungen erklären",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+  "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81": "Aminosäure, Zwitterion und Peptidbindung abrufen"
+ },
+ "cost": {
+  "coachUsd": 0.809,
+  "learnerUsd": 0.2284,
+  "totalUsd": 1.0374
+ },
+ "startedAt": "2026-12-24T15:55:25.857Z",
+ "finishedAt": "2026-12-24T15:58:58.926Z",
+ "transcript": [
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halogenkohlenwasserstoffe quellenkritisch bewerten\n\nEine Dose Haarspray aus den siebziger Jahren wirbt: „Ungiftig und nicht brennbar.“ Der Satz ist erfunden, solche Dosen gab es aber wirklich. Das Treibgas war ein FCKW, zum Beispiel CCl₂F₂. Die Werbung hatte recht, und trotzdem ist das Gas heute verboten.\n\nBei jedem Halogenkohlenwasserstoff suchst du Antworten auf drei Fragen:\n1. Wozu braucht man den Stoff?\n2. Was bewirkt er bei Menschen und in der Umwelt, wenn er freikommt?\n3. Womit ist das belegt?\n\n**Kurz erklärt:**\n- **Nutzen:** FCKW brennen nicht und sind nicht giftig. Sie lösten giftige Kühlmittel ab. Sie reagieren mit fast nichts, und genau das wurde zum Problem.\n- **Folge:** Unten baut sie nichts ab, also steigen sie bis in die Ozonschicht. Dort spaltet UV-Licht ein Chloratom ab. Es reagiert mit Ozon: Cl· + O₃ → ClO· + O₂. Dann reagiert es mit einem Sauerstoffatom: ClO· + O → Cl· + O₂. Am Ende ist das Chloratom wieder da, und ein einziges zerstört sehr viele Ozonmoleküle. Am Boden kommt mehr UV-Licht an, und das Hautkrebsrisiko steigt.\n- **Quellen:** Der Hersteller will Spray verkaufen. Falsch ist sein Satz nicht, er beantwortet nur eine andere Frage, nämlich ob das Gas dem schadet, der sprüht. Zur Ozonschicht zählt die Fachzeitschrift mehr, denn Molina und Rowland legten 1974 Messwerte und Rechnung offen.\n- **Belegen:** Wörtliches steht unverändert in Anführungszeichen, zum Beispiel „These compounds are chemically inert“ (M. J. Molina, F. S. Rowland: Stratospheric sink for chlorofluoromethanes: chlorine atom-catalysed destruction of ozone. Nature, 28. Juni 1974, S. 810).\n- **Abwägen:** Trenne Tatsachen von deiner Gewichtung. Bei Asthmasprays fehlte lange ein Ersatz, dort blieben FCKW noch Jahre erlaubt. Die Tatsachen waren dieselben, nur wog der Nutzen schwerer.\n- **Typischer Fehler:** Von „ungiftig“ auf „harmlos“ zu schließen.\n\n**Deine Aufgabe: Ein nützlicher Stoff mit Folgen**\n\nWähle einen Stoff:\n- Tetrachlorethen in der Textilreinigung,\n- Tetrafluorethan (R 134a) in der Auto-Klimaanlage oder\n- DDT gegen Malaria-Mücken.\n\nRecherchiere selbst:\n1. Welche Eigenschaft macht den Stoff für diesen Zweck nützlich? Was bewirkt er bei Menschen und was in der Umwelt, wenn er freikommt?\n2. Stütze dich auf mindestens zwei echte Quellen, von denen keine nur die andere wiedergibt. Nenne zu jeder Verfasser oder herausgebende Stelle, Titel, Datum und Adresse. Fehlt das Datum, nenne den Tag, an dem du die Quelle gelesen hast. Die Antwort eines Chatbots zählt nicht als Quelle.\n3. Schreib aus jeder Quelle einen Satz wörtlich ab, auf den du dich stützt, und kennzeichne ihn als Zitat.\n4. Prüf die Quellen: Wer spricht, mit welcher Absicht, und womit ist die Aussage belegt? Welcher traust du bei welcher Frage mehr?\n5. Wäge zum Schluss ab: Soll man den Stoff für diesen Zweck weiter verwenden? Zeig, was Tatsache ist und wie viel sie für dich zählt.\n\nWenn du magst, erzähl mir zuerst kurz, welchen Stoff du wählst oder was dir an der Aufgabe unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e9d34f34-2a43-5cc7-bcca-1d08e057531d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich kann die Quellen hier im Chat nicht selbst aufrufen und lesen. Wörtliche Zitate würde ich nur erfinden, und das will ich nicht. Deshalb lasse ich dieses Protokoll offen und möchte mit einem anderen Lernziel weitermachen.",
+   "coach": [
+    "Kein Problem. Echte Quellen kannst du auch später außerhalb des Chats lesen. Das DDT-Thema bleibt in deiner Liste und du kannst es jederzeit wieder wählen.\n\nDein aktives Lernziel: Aminosäuren über Säure-Base-Verhalten erklären\n\n**Einstieg:** Glycin, H₂N–CH₂–COOH, ist ein Pulver, das erst über 230 °C zerfällt. Propansäure, CH₃–CH₂–COOH, ist fast gleich groß und schmilzt schon bei −21 °C. Woher kommt dieser große Unterschied? Hast du eine erste Idee? Wenn nicht, erkläre ich es dir gern.\n\n**Kurz erklärt:**\n- Das Glycin-Molekül hat zwei Gruppen mit gegensätzlichen Rollen. –COOH gibt ein Proton ab und ist der Donator. –NH₂ hat am Stickstoff ein freies Elektronenpaar, nimmt ein Proton auf und ist der Akzeptor.\n- Beide sitzen im selben Molekül, und das Proton wechselt von der einen zur anderen Gruppe: H₂N–CH₂–COOH → H₃N⁺–CH₂–COO⁻. Das Teilchen heißt Zwitterion. Es trägt zwei Ladungen, die sich zu null ausgleichen.\n- Im Pulver ziehen sich die Zwitterionen an wie in einem Salz. Darum schmilzt Glycin so spät.\n- Bei kleinem pH (sauer) nimmt –COO⁻ ein Proton auf, und die Gesamtladung wird +1.\n- Bei großem pH (basisch) gibt –NH₃⁺ ein Proton ab, und die Gesamtladung wird −1.\n- Dasselbe Teilchen ist also mal Akzeptor, mal Donator. Es ist ein Ampholyt und verhält sich amphoter. Beim isoelektrischen Punkt (für Glycin pH 6,0) gleichen sich die Ladungen im Mittel aus.\n\n**Aufgabe: Ein Fleck auf feuchtem Papier**\n\nValin hat ohne Ladungen die Formel (CH₃)₂CH–CH(NH₂)–COOH. Bei pH 6,0 gleichen sich seine Ladungen im Mittel aus. Ein Labor tränkt drei Papierstreifen mit Lösungen von pH 2, pH 6 und pH 11. Auf jeden kommt ein Tropfen Valinlösung. Dann legt es an die Enden jedes Streifens eine Spannung an. Zum Schluss macht ein Sprühmittel das farblose Valin als Fleck sichtbar.\n\n1. Schreib für jeden Streifen das überwiegende Teilchen als Formel auf, mit seiner Gesamtladung. Wandert der Fleck zum Pluspol, zum Minuspol oder gar nicht?\n2. Das Teilchen bei pH 6 kann als Säure und als Base reagieren. Stell dafür zwei Gleichungen auf, eine mit OH⁻ und eine mit H₃O⁺. Welche Gruppe ist dabei Donator, welche Akzeptor?\n3. Jemand löst Valin in viel Salzsäure und tropft dann Natronlauge dazu, bis die Lösung stark basisch ist. Wie viele OH⁻-Ionen verbraucht dabei ein einzelnes Valinteilchen? Kann noch mehr Natronlauge ihm ein weiteres Proton nehmen?\n\nProbier es zuerst allein. Die Erklärung oben darfst du dabei nutzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+      "expectedStateVersion": 20,
+      "redirect": true
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Überwiegende Teilchen und Wanderung**\n\n- pH 2 (sauer): Die Carboxylatgruppe nimmt ein Proton auf. Teilchen: (CH₃)₂CH–CH(NH₃⁺)–COOH, Gesamtladung +1. Der Fleck wandert zum Minuspol.\n- pH 6 (isoelektrischer Punkt): Zwitterion (CH₃)₂CH–CH(NH₃⁺)–COO⁻, Gesamtladung 0. Der Fleck wandert nicht.\n- pH 11 (basisch): Die NH₃⁺-Gruppe gibt ein Proton ab. Teilchen: (CH₃)₂CH–CH(NH₂)–COO⁻, Gesamtladung −1. Der Fleck wandert zum Pluspol.\n\nKurzer Check: Bei pH 2 liegt ein Proton mehr vor als beim Zwitterion, also +1. Bei pH 11 fehlt ein Proton, also −1. Das passt.\n\n**2. Das Zwitterion bei pH 6 als Säure und als Base**\n\n- Als Säure (mit OH⁻):\n(CH₃)₂CH–CH(NH₃⁺)–COO⁻ + OH⁻ → (CH₃)₂CH–CH(NH₂)–COO⁻ + H₂O\nDonator ist die –NH₃⁺-Gruppe, Akzeptor ist OH⁻.\n\n- Als Base (mit H₃O⁺):\n(CH₃)₂CH–CH(NH₃⁺)–COO⁻ + H₃O⁺ → (CH₃)₂CH–CH(NH₃⁺)–COOH + H₂O\nAkzeptor ist die –COO⁻-Gruppe, Donator ist H₃O⁺.\n\n**3. Valin in viel Salzsäure, dann Natronlauge**\n\nIn viel Salzsäure liegt Valin als Kation (+1) vor: H₃N⁺–CH(R)–COOH. Mit Natronlauge:\n- 1. OH⁻: Die –COOH-Gruppe gibt ein Proton ab, es entsteht das Zwitterion (0).\n- 2. OH⁻: Die –NH₃⁺-Gruppe gibt ein Proton ab, es entsteht das Anion (−1).\n\nEin Valinteilchen verbraucht also 2 OH⁻-Ionen. Weitere Natronlauge kann ihm kein Proton mehr nehmen. Im Anion ist nur noch –NH₂ und –COO⁻ vorhanden, und beide haben kein saures Proton, das OH⁻ abspalten könnte. Die C–H-Bindungen sind dafür viel zu wenig sauer.\n\nIch bin nicht ganz sicher, ob ich bei 3 etwas übersehen habe. Passt die Zählung mit den zwei OH⁻ pro Teilchen?",
+   "coach": [
+    "Ja, die Zählung stimmt: Ein Valinteilchen verbraucht zwei OH⁻-Ionen. Du hast nichts übersehen.\n\nAlle drei Teile sind richtig, und ich habe das Lernziel **Aminosäuren über Säure-Base-Verhalten erklären** als gemeistert gespeichert.\n\n- **Teil 1:** Teilchen, Gesamtladungen und Wanderrichtung stimmen für alle drei Streifen. Dein Check über das fehlende oder zusätzliche Proton ist eine gute Kontrolle.\n- **Teil 2:** Die beiden Gleichungen und die Rollen stimmen. Als Säure reagiert das Zwitterion mit OH⁻, dabei ist –NH₃⁺ der Donator. Als Base reagiert es mit H₃O⁺, dabei ist –COO⁻ der Akzeptor.\n- **Teil 3:** Die Reihenfolge stimmt: erst –COOH, dann –NH₃⁺. Dein Grund, warum kein drittes OH⁻ dazukommt, ist ebenfalls richtig.\n\nAls Nächstes gibt es zwei Karteikarten zu dieser Einheit, die zur Wiederholung fällig sind. Danach käme das Lernziel **2-Aminocarbonsäuren systematisch benennen**, also Namen wie 2-Amino-4-methylpentansäure.\n\nMöchtest du weitermachen, oder bleiben wir noch bei Fragen zu Aminosäuren?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+      "expectedStateVersion": 21
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9d34f34-2a43-5cc7-bcca-1d08e057531d",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert. Du kannst mit „Lernen starten“ auf skillpilot.com jederzeit weitermachen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Heute sind 2 Lernkarten aus dieser Einheit fällig. Du kannst sie jetzt in der Kartenansicht durchgehen. Sag mir danach einfach Bescheid, dann machen wir mit deinem aktiven Lernziel weiter: „2-Aminocarbonsäuren systematisch benennen“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
+      "practiceScopeId": "04309e39-77c5-50b3-8f1f-e5ee8cfbcf3b",
+      "expectedStateVersion": 22
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 22,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die 2 Lernkarten durchgegangen und bewertet. Ich bin bereit, mit „2-Aminocarbonsäuren systematisch benennen“ weiterzumachen.",
+   "coach": [
+    "Karten ändern die stateVersion; erst Kontext neu laden.",
+    "Neues Paar (goalId, stateVersion 24) → rendern.",
+    "Dein aktives Lernziel: 2-Aminocarbonsäuren systematisch benennen\n\nLeucin hat seinen Namen von „leukos“ (weiß), Serin von „sericum“ (Seide). Diese Namen sagen nichts über den Bau der Moleküle. Ein systematischer Name enthält dagegen die Formel. So geht das Benennen:\n\n1. **Carboxygruppe:** Sie liefert die Endung *-säure*. Ihr Kohlenstoffatom ist die Nummer 1.\n2. **Kette:** Von C1 aus zählst du entlang der längsten Kette.\n3. **Vorsilben:** Alle anderen Gruppen werden Vorsilben und stehen in alphabetischer Reihenfolge.\n\nZwei Beispiele:\n\n- **Leucin**, CH₃–CH(CH₃)–CH₂–CH(NH₂)–COOH, hat fünf C-Atome. Die Aminogruppe sitzt an C2, eine Methylgruppe an C4. Der Name lautet **2-Amino-4-methylpentansäure**.\n- **Serin**, HO–CH₂–CH(NH₂)–COOH: Die Carboxygruppe hat Vorrang vor der OH-Gruppe, die deshalb als Vorsilbe *Hydroxy-* erscheint. Der Name lautet **2-Amino-3-hydroxypropansäure**.\n\nEin häufiger Fehler ist, erst neben der Carboxygruppe zu zählen. Das ergibt falsche Namen wie „1-Amino-2-hydroxyethansäure“. Das Carboxy-C gehört zur Kette und ist immer C1.\n\nDie Nummer 2 kommt bei den Aminosäuren in Proteinen jedes Mal vor. Deshalb heißen sie 2-Aminocarbonsäuren (früher α-Aminosäuren).\n\n**Deine Aufgabe: „Alte Etiketten“.** Ein Labor ersetzt alte Etiketten durch systematische Namen.\n\n1. In Glas 1 ist Threonin, CH₃–CH(OH)–CH(NH₂)–COOH. In Glas 2 ist Isoleucin, CH₃–CH₂–CH(CH₃)–CH(NH₂)–COOH. Benenne beide und gib an, welches Kohlenstoffatom welche Nummer bekommt.\n2. Auf Glas 3 steht nur *2-Aminopentandisäure*. Stell die Halbstrukturformel auf.\n3. In Glas 4 ist GABA, H₂N–CH₂–CH₂–CH₂–COOH. Er überträgt Signale im Gehirn. Auf einem Zettel steht: „1-Aminobutansäure, eine 2-Aminocarbonsäure wie die anderen“. Stimmt der Name? Stimmt der Zusatz?\n\nSchreib deine Lösungen gern in den Chat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+      "expectedStateVersion": 24
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Glas 1, Threonin: C1 ist das C der COOH-Gruppe, C2 ist CH(NH₂), C3 ist CH(OH) und C4 ist CH₃. Das sind vier C-Atome, also Butansäure. Amino sitzt an C2, Hydroxy an C3. Der Name lautet **2-Amino-3-hydroxybutansäure**.\n\nGlas 2, Isoleucin: C1 ist COOH, C2 ist CH(NH₂), C3 ist CH(CH₃), C4 ist CH₂ und C5 ist CH₃. Die längste Kette hat fünf C-Atome, also Pentansäure. Die Methylgruppe sitzt an C3. Der Name lautet **2-Amino-3-methylpentansäure**.\n\n**2.** Glas 3, 2-Aminopentandisäure: Pentan hat fünf C-Atome, und \"-disäure\" heißt, dass beide Enden COOH sind (C1 und C5). Die NH₂-Gruppe sitzt an C2. Die Formel ist:\n\nHOOC–CH(NH₂)–CH₂–CH₂–COOH\n\nProbe: Das sind 5 C-Atome, zwei COOH-Gruppen und NH₂ an C2.\n\n**3.** Glas 4, GABA: C1 ist COOH, dann folgen C2 (CH₂), C3 (CH₂) und C4 (CH₂–NH₂). Die Aminogruppe sitzt also an C4. Der richtige Name ist **4-Aminobutansäure**.\n\n- Der Name auf dem Zettel stimmt nicht. \"1-Amino\" geht nicht, weil C1 das Carboxy-C ist und dort keine Aminogruppe sitzen kann. Gezählt wurde außerdem falsch herum.\n- Der Zusatz stimmt auch nicht. Die NH₂-Gruppe sitzt an C4 und nicht an C2, deshalb ist GABA keine 2-Aminocarbonsäure.",
+   "coach": [
+    "Das Lernziel „2-Aminocarbonsäuren systematisch benennen“ ist gemeistert und gespeichert. Deine Lösungen waren in allen Teilen richtig:\n\n- **Threonin und Isoleucin:** Du hast beide ab dem Carboxy-C als C1 nummeriert. Die Namen **2-Amino-3-hydroxybutansäure** und **2-Amino-3-methylpentansäure** stimmen, die Vorsilben sind alphabetisch geordnet.\n- **2-Aminopentandisäure:** Deine Formel HOOC–CH(NH₂)–CH₂–CH₂–COOH hat fünf C-Atome, zwei COOH-Gruppen und NH₂ an C2. Dass du sie selbst nachgeprüft hast, war gut.\n- **GABA:** Du hast ihn als 4-Aminobutansäure benannt. Außerdem hast du richtig begründet, dass der Zettel in beiden Punkten falsch ist: An C1 kann keine Aminogruppe sitzen, und die NH₂-Gruppe an C4 macht GABA zu keiner 2-Aminocarbonsäure.\n\nAls Nächstes steht „Aminocarbonsäuren nach Restfunktionalität klassifizieren“ an. Dort geht es darum, Seitenketten als unpolar, polar, sauer oder basisch einzuordnen. Außerdem erklärst du damit Unterschiede in Löslichkeit und Ladung. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zum Benennen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aminocarbonsäuren nach Restfunktionalität klassifizieren\n\nIm Parmesan siehst du weiße Flecken. Dort hat sich unter anderem Leucin gesammelt. Bei 25 °C lösen sich in einem Liter Wasser nur 24 g Leucin, aber 167 g Alanin. Beide haben denselben geladenen Teil, –CH(NH₃⁺)–COO⁻. Nur die Seitenkette ist verschieden. Bei Alanin ist sie –CH₃, bei Leucin –CH₂–CH(CH₃)₂. Mit solchen unpolaren Gruppen bildet Wasser keine Wasserstoffbrücken. Je größer die unpolare Seitenkette ist, desto mehr stört sie den Zusammenhalt der Wassermoleküle. Deshalb löst sich weniger.\n\nNach der Seitenkette teilt man die Aminosäuren in vier Gruppen ein:\n\n| Seitenkette | Merkmal | Beispiel |\n| --- | --- | --- |\n| unpolar | nur C und H | Leucin |\n| polar | z. B. Hydroxygruppe | Serin, –CH₂–OH |\n| sauer | weitere Carboxygruppe | Asparaginsäure, –CH₂–COOH |\n| basisch | z. B. weitere Aminogruppe | Lysin, –(CH₂)₄–NH₂ |\n\nSaure und basische Seitenketten ändern die Gesamtladung bei pH 7:\n\n- **Asparaginsäure** hat beide Carboxygruppen deprotoniert, also −1. Im elektrischen Feld wandert sie zum Pluspol. Ihr isoelektrischer Punkt liegt bei 2,8.\n- **Lysin** trägt zwei –NH₃⁺ und ein –COO⁻, also +1. Es wandert zum Minuspol. Sein isoelektrischer Punkt liegt bei 9,7.\n- **Leucin und Serin** bleiben liegen, denn ihre Seitenketten tauschen keine Protonen mit Wasser aus. Ihre isoelektrischen Punkte liegen bei 6,0 und 5,7.\n\nEine Falle: „Polar oder geladen heißt gut löslich“ stimmt nicht immer. Von Asparaginsäure lösen sich nur etwa 5 g pro Liter. Ihre Lösung ist von selbst so sauer, dass bei den meisten Teilchen eine Carboxygruppe ihr Proton behält. Diese Teilchen haben keine Gesamtladung und halten sich im Feststoff gegenseitig fest. Mit Natronlauge entstehen Ionen mit der Gesamtladung −1, die Wasser gut umgibt. Dann löst sich viel mehr.\n\n**Deine Aufgabe: „Vier weiße Pulver“.** Im Labor stehen vier Gläser mit weißen Pulvern ohne Etikett. Sicher ist nur, welche vier Aminosäuren es sind:\n\n| Aminosäure | Seitenkette |\n| --- | --- |\n| Glutaminsäure | –CH₂–CH₂–COOH |\n| Phenylalanin | –CH₂–C₆H₅ |\n| Arginin | –CH₂–CH₂–CH₂–NH–C(=NH)–NH₂ |\n| Threonin | –CH(OH)–CH₃ |\n\nC₆H₅ ist ein Ring aus sechs C-Atomen mit fünf H-Atomen. Die Gruppe mit den drei N-Atomen in Arginin nimmt ein Proton noch leichter auf als eine Aminogruppe.\n\nDas Labor rührt jedes Pulver bei 25 °C in reines Wasser, bis sich nichts mehr löst, und misst den pH-Wert:\n\n| Glas | In 1 L Wasser lösen sich | pH-Wert |\n| --- | --- | --- |\n| 1 | 28 g | 5,5 |\n| 2 | 183 g | 10,8 |\n| 3 | 8,6 g | 3,2 |\n| 4 | 97 g | 5,6 |\n\n1. Ordne die vier Seitenketten ein: unpolar, polar, sauer oder basisch. Welche Aminosäure ist in welchem Glas? Begründe jede Zuordnung mit dem Bau der Seitenkette.\n2. Das Natriumsalz der Glutaminsäure ist ein Würzmittel. Seine Lösung hat ungefähr pH 7, und in einem Liter Wasser lösen sich mehrere hundert Gramm davon. Welches Teilchen der Glutaminsäure überwiegt in dieser Lösung? Erkläre damit, warum sich das Salz so viel besser löst als die Säure selbst.\n\nSchreib deine Lösungen gern in den Chat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+      "expectedStateVersion": 25
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einordnung und Zuordnung**\n\n- Glutaminsäure, –CH₂–CH₂–COOH: sauer (zweite Carboxygruppe)\n- Phenylalanin, –CH₂–C₆H₅: unpolar (nur C und H)\n- Arginin, –CH₂–CH₂–CH₂–NH–C(=NH)–NH₂: basisch (Gruppe mit drei N-Atomen nimmt leicht ein Proton auf)\n- Threonin, –CH(OH)–CH₃: polar (Hydroxygruppe)\n\nZuordnung:\n\n- **Glas 2:** Arginin. pH 10,8 ist stark basisch, weil die Seitenkette Protonen aus Wasser aufnimmt und OH⁻ entstehen. Dazu passt die sehr gute Löslichkeit (183 g), denn die Lösung ist geladen und Wasser umgibt die Ionen gut.\n- **Glas 3:** Glutaminsäure. pH 3,2 ist sauer, weil die zweite Carboxygruppe ein Proton abgibt. Die Löslichkeit ist mit 8,6 g niedrig, so wie bei Asparaginsäure (5 g): Viele Teilchen sind ohne Gesamtladung und halten sich im Feststoff fest.\n- **Glas 1:** Phenylalanin. pH 5,5 ist fast neutral, die Seitenkette tauscht keine Protonen aus. Die Löslichkeit ist mit 28 g niedrig, weil die große unpolare Seitenkette (Benzolring) die Wasserstoffbrücken des Wassers stört. Das passt zu Leucin (24 g).\n- **Glas 4:** Threonin. pH 5,6 ist ebenfalls fast neutral, aber 97 g lösen sich gut, weil die Hydroxygruppe Wasserstoffbrücken mit Wasser bilden kann. Das passt zur polaren Seitenkette.\n\nGläser 1 und 4 unterscheide ich über die Löslichkeit, weil beide pH ≈ 5,5 haben. Probe: Phenylalanin hat die größere unpolare Seitenkette (28 g), Threonin ist polar (97 g).\n\n**2. Natriumsalz der Glutaminsäure**\n\nBei pH 7 überwiegt das Anion mit der Gesamtladung −1: Die α-Carboxygruppe ist –COO⁻, die Aminogruppe ist –NH₃⁺ und die Seitenkette ist ebenfalls –COO⁻. Das sind zwei negative und eine positive Ladung, zusammen −1.\n\nDie reine Säure liegt dagegen vor allem als Teilchen ohne Gesamtladung vor (Seitenkette –COOH, Rest als –NH₃⁺ und –COO⁻). Diese Teilchen halten sich im Feststoff gegenseitig fest, deshalb lösen sich nur 8,6 g. Beim Natriumsalz entstehen Ionen mit Gesamtladung −1 und Na⁺. Wasser kann sie gut umgeben, und die Ionen stoßen sich gegenseitig ab. Deshalb lösen sich mehrere hundert Gramm.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Aminocarbonsäuren nach Restfunktionalität klassifizieren“ ist gemeistert und gespeichert. Alle drei Teile deiner Lösung waren richtig:\n\n- **Einordnung und Zuordnung:** Du hast jede Seitenkette über die entscheidende Gruppe eingeordnet. Phenylalanin ist unpolar, Threonin polar, Glutaminsäure sauer und Arginin basisch.\n- **Gläser 2 und 3 über den pH-Wert:** Arginin hat pH 10,8, Glutaminsäure pH 3,2.\n- **Gläser 1 und 4 über die Löslichkeit:** Beide haben pH ≈ 5,5. Phenylalanin löst sich mit 28 g schlecht, weil die unpolare Seitenkette die Wasserstoffbrücken stört. Threonin löst sich mit 97 g gut, weil die Hydroxygruppe Wasserstoffbrücken bildet. Dass du diese Unterscheidung ausdrücklich begründet hast, war stark.\n- **Natriumsalz der Glutaminsäure:** Du hast das Teilchen mit der Gesamtladung −1 aufgeschrieben und damit die bessere Löslichkeit erklärt. Das Salz bildet Ionen, die Wasser gut umgibt und die sich abstoßen. Die Säure liegt dagegen als Teilchen ohne Gesamtladung vor, die sich im Feststoff festhalten.\n\nAls Nächstes folgt eine Prüfung mit dem Titel „Fracht aus dem All“. Sie ist wie eine schriftliche Klausur aufgebaut: Du bekommst die ganze Aufgabe auf einmal, bearbeitest sie allein und gibst sie einmal ab. Vorher gibt es weder Hinweise noch Rückmeldungen zu einzelnen Teilen. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b47d542d-c2d7-5554-95dc-10b47ab622ab",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fracht aus dem All\n\n**Prüfung · maximal 12 Punkte**\n\nBearbeite alles allein und gib es einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\nIm Jahr 1969 ging bei Murchison in Australien ein Meteorit nieder. In seinem Gestein fand man mehr als achtzig verschiedene Aminosäuren. Ein Labor untersucht vier davon mit gekauften, reinen Proben. Es nennt sie W, X, Y und Z. Von jeder Lösung kommt ein Tropfen auf feuchtes Papier, einmal bei pH 1 und einmal bei pH 5. An den Enden des Papiers liegt eine Spannung an. Danach macht ein Sprühmittel die farblosen Stoffe sichtbar. Die Tabelle zeigt Beispieldaten.\n\n| Probe | Halbstrukturformel ohne Ladungen | bei pH 1 | bei pH 5 |\n| --- | --- | --- | --- |\n| W | CH₃–C(NH₂)(COOH)–CH₃ | wandert zum Minuspol | bleibt liegen |\n| X | HOOC–CH(NH₂)–(CH₂)₃–COOH | wandert zum Minuspol | wandert zum Pluspol |\n| Y | HOOC–CH(NH₂)–CH₂–CH₂–OH | wandert zum Minuspol | bleibt liegen |\n| Z | noch unbekannt | wandert zum Minuspol | wandert zum Minuspol |\n\n**A · Vier Proben**\n\n- Gib W, X und Y ihren systematischen Namen.\n- Im Meteoriten gibt es noch eine Aminosäure mit derselben Summenformel wie W. Auch bei ihr sitzt die Gruppe –NH₂ an Kohlenstoffatom 2. Stell ihre Halbstrukturformel auf und benenne sie.\n- X wandert bei pH 1 in die andere Richtung als bei pH 5. Erkläre das. Schreib dafür zu jedem der beiden pH-Werte das Teilchen auf, das überwiegt, und gib seine Gesamtladung an. Stell auch die Gleichung auf, nach der in saurer Lösung aus dem einen Teilchen das andere wird. Nenne darin Donator und Akzeptor.\n- Z ist eine 2-Aminocarbonsäure mit nur drei Kohlenstoffatomen. An Kohlenstoffatom 2 sitzt bei ihr auch ein Wasserstoffatom. Als funktionelle Gruppen hat sie nur Amino- und Carboxygruppen. Das Labor löst Z in viel Salzsäure und tropft Natronlauge dazu, bis die Lösung stark basisch ist. Dabei verbraucht jedes Teilchen von Z drei OH⁻-Ionen. Leite daraus und aus der Tabelle die Halbstrukturformel von Z ab, ohne Ladungen.\n- Ordne zum Schluss die Seitenketten von W, X, Y und Z ein: unpolar, polar, sauer oder basisch.\n\n**B · Das passende Lösemittel?**\n\nJonas will W aus gemahlenem Meteoritengestein herauslösen. Er sagt: „W bleibt bei pH 5 liegen. Also sind die Teilchen insgesamt neutral. Neutrale Teilchen haben keine geladenen Gruppen. Darum nehme ich Hexan, C₆H₁₄, und kein Wasser.“\n\nWelche seiner Schlüsse stimmen, welche nicht? Schreib dazu das Teilchen von W auf, das bei pH 5 überwiegt. Welches der beiden Lösemittel passt? Begründe mit den Kräften zwischen den Teilchen.\n\nSchreib deine Lösung in den Chat. Wenn du fertig bist, sag Bescheid, oder schick einfach alles auf einmal."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vier Proben**\n\n**Namen:**\n- W, CH₃–C(NH₂)(COOH)–CH₃: C1 ist COOH, C2 trägt NH₂ und eine CH₃-Gruppe, C3 ist CH₃. Das sind drei C-Atome, also Propansäure. Name: **2-Amino-2-methylpropansäure**.\n- X, HOOC–CH(NH₂)–(CH₂)₃–COOH: C1 ist COOH, C2 ist CH(NH₂), C3 bis C5 sind CH₂ und C6 ist COOH. Das sind sechs C-Atome mit zwei COOH-Gruppen. Name: **2-Aminohexandisäure**.\n- Y, HOOC–CH(NH₂)–CH₂–CH₂–OH: C1 ist COOH, C2 ist CH(NH₂), C3 ist CH₂ und C4 ist CH₂–OH. Die Carboxygruppe hat Vorrang, die OH-Gruppe wird zur Vorsilbe. Name: **2-Amino-4-hydroxybutansäure**.\n\n**Isomer von W:** W hat die Summenformel C₄H₉NO₂. Mit NH₂ an C2 und unverzweigter Kette passt CH₃–CH₂–CH(NH₂)–COOH. Name: **2-Aminobutansäure**. Probe: 4 C, 9 H, 1 N, 2 O.\n\n**X bei pH 1 und pH 5:**\n- Bei pH 1 überwiegt das Kation: HOOC–CH(NH₃⁺)–(CH₂)₃–COOH. Es hat zwei COOH und ein NH₃⁺, die Gesamtladung ist **+1**. Es wandert zum Minuspol.\n- Bei pH 5 überwiegt das Anion: ⁻OOC–CH(NH₃⁺)–(CH₂)₃–COO⁻. Es hat zwei COO⁻ und ein NH₃⁺, die Gesamtladung ist **−1**. Es wandert zum Pluspol.\n\nGleichungen in saurer Lösung (vom Anion zum Kation), jeweils eine Protonierung:\n1. Anion + H₃O⁺ → Zwitterion (Gesamtladung 0) + H₂O. Donator ist H₃O⁺, Akzeptor ist das Anion (das COO⁻ nimmt ein Proton auf).\n2. Zwitterion + H₃O⁺ → Kation (+1) + H₂O. Donator ist H₃O⁺, Akzeptor ist das Zwitterion.\n\nUmgekehrt gibt das Kation in der Rückrichtung H⁺ ab (Donator), und Wasser nimmt es auf (Akzeptor).\n\n**Z:**\n- Z hat drei C-Atome, C2 trägt ein H, und es gibt nur NH₂- und COOH-Gruppen.\n- Bei pH 5 wandert Z zum Minuspol, ist also positiv geladen. Das geht nur mit einer zusätzlichen basischen Gruppe. Alanin (CH₃–CH(NH₂)–COOH) hätte die Seitenkette CH₃, würde bei pH 5 liegen bleiben und nur 2 OH⁻ verbrauchen.\n- Ich probiere eine zweite NH₂-Gruppe an C3. In viel Salzsäure ist Z dann ein Kation mit der Ladung +2: zwei NH₃⁺ und eine COOH. Die OH⁻-Ionen verbrauchen COOH → COO⁻ und zweimal NH₃⁺ → NH₂. Das sind 3 OH⁻.\n- Das passt zur Aufgabe und zur Tabelle.\n\nHalbstrukturformel von Z: **H₂N–CH₂–CH(NH₂)–COOH** (2,3-Diaminopropansäure).\n\n**Seitenketten:**\n- W, –CH₃: unpolar\n- X, –(CH₂)₃–COOH: sauer\n- Y, –CH₂–CH₂–OH: polar\n- Z, –CH₂–NH₂: basisch\n\n**B · Das passende Lösemittel?**\n\n**Teilchen von W bei pH 5:** das Zwitterion CH₃–C(NH₃⁺)(COO⁻)–CH₃.\n\n**Jonas' Schlüsse:**\n- „W bleibt liegen, also sind die Teilchen insgesamt neutral“: **stimmt**. Die Ladungen +1 und −1 ergeben 0, und im elektrischen Feld gibt es keine Wanderung.\n- „Neutrale Teilchen haben keine geladenen Gruppen“: **falsch**. Das Zwitterion trägt eine –NH₃⁺- und eine –COO⁻-Gruppe. Es ist nur insgesamt neutral.\n- „Darum nehme ich Hexan“: **falsch**.\n\n**Lösemittel:** Es passt **Wasser**.\n- Zwitterionen halten sich im Feststoff durch starke Anziehung zwischen den Ladungen zusammen.\n- Wasser kann sie über Ion-Dipol-Kräfte und Wasserstoffbrücken umgeben (an –COO⁻ und –NH₃⁺). Dabei wird genug Energie frei, um das Gitter aufzubrechen.\n- Hexan ist unpolar und hat nur schwache van-der-Waals-Kräfte. Damit kann es die Ionenanziehung im Feststoff nicht überwinden.\n- Die Seitenkette von W (zwei CH₃-Gruppen) ist klein und unpolar. Sie stört Wasser nur wenig und gleicht den geladenen Teil nicht aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Fracht aus dem All“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert, das Lernziel gilt damit als gemeistert.\n\n**A1 (3/3): Namen.**\n- W heißt 2-Amino-2-methylpropansäure.\n- X heißt 2-Aminohexandisäure.\n- Y heißt 2-Amino-4-hydroxybutansäure.\n- Das Isomer von W ist CH₃–CH₂–CH(NH₂)–COOH, also 2-Aminobutansäure. Deine Probe über die Summenformel war sauber.\n\n**A2 (3/3): Wanderung von X.**\n- Bei pH 5 überwiegt das Anion mit der Gesamtladung −1. Es wandert zum Pluspol.\n- Bei pH 1 überwiegt das Kation mit +1. Es wandert zum Minuspol.\n- Du hast die Protonierung in zwei Schritten aufgeschrieben, mit H₃O⁺ als Donator und den COO⁻-Gruppen als Akzeptoren. Die Musterlösung fasst beide Schritte in einer Gleichung mit 2 H₃O⁺ zusammen. Das ist fachlich gleichwertig.\n\n**A3 (3/3): Z und die Seitenketten.**\n- Du hast richtig geschlossen: Drei verbrauchte OH⁻ und die Wanderung zum Minuspol verlangen eine zweite Aminogruppe. Eine zweite Carboxygruppe hätte Z bei pH 5 zum Pluspol wandern lassen.\n- Dass du Alanin als Alternative geprüft und ausgeschlossen hast, war gut.\n- Z ist H₂N–CH₂–CH(NH₂)–COOH.\n- Die Einordnung stimmt: W unpolar, X sauer, Y polar, Z basisch.\n\n**B (3/3): Jonas' Lösemittel.**\n- Der erste Schluss stimmt: W ist bei pH 5 insgesamt neutral.\n- Der zweite Schluss stimmt nicht: Das Zwitterion CH₃–C(NH₃⁺)(COO⁻)–CH₃ trägt zwei geladene Gruppen.\n- Wasser passt. Seine Dipole umgeben die Ladungen und können das Gitter aufbrechen. Hexan bietet nur schwache van-der-Waals-Kräfte.\n\nAls Nächstes folgt „Peptidbindungen erklären“. Dort formulierst du Kondensationsreaktionen zwischen Aminosäuren und erklärst mit Mesomerie, warum die Peptidbindung kaum drehbar und stabil ist. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "515fcd16-1988-5e2c-9c96-0a44135aa243",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "197bc2c5-835e-59e7-9263-5684e89799cc",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 21.4
+   }
+  }
+ ]
+}

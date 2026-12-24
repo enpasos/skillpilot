@@ -1,0 +1,813 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c639c31e-730e-596b-9ce2-818f036a9e02",
+ "label": "sorting-substances-by-their-particles",
+ "title": "Stoffe nach ihren Teilchen ordnen",
+ "taskId": "781bc331-07a4-5fad-ad08-90179cfcb606",
+ "contentSha256": "sha256:3824c0c692f12a39f3beb37c487641f65acfd892e24dfc3b0f0b65738532f2b5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "the-greenhouse-effect-and-climate-action",
+   "carbon-goes-round",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "comparing-fuels-fairly",
+   "fuel-from-the-field"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 286,
+  "conversations": 33,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/autopilot/walk-autopilot-transcript-286.json",
+   "finalSha256": "sha256:f1a2c14b2e248e160387da1be88b2607f7523b7181c457b794bf701558a8c8da",
+   "sha256": "sha256:8afec654ee5dbca3a1f693972f90c9c8b5554a687b851fdee6bb6cb65f68ee7e",
+   "bytes": 1061853,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 27,
+   "firstGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+   "chosenBy": "backend",
+   "startedInTurn": 26
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+     "completed": true,
+     "turn": 30,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+     "completed": true,
+     "turn": 34,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 31,
+   "conversation": 7,
+   "stoppedAtGoalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 32,
+   "newLearningSession": true,
+   "resumedAtGoalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "781bc331-07a4-5fad-ad08-90179cfcb606",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:343dee48050d7551ee35266f8ae435be2f28868eea2e51685a2696c8f3571cc1",
+    "rubricRevision": "sha256:ab5ade0c638bab188b0ba61b690225f17afbf025db1bbbe29e4d3e41f1de9bae",
+    "fingerprint": "sha256:8d8611b4c860451da0d0a342f81f9dece5a0d8341ece28939489b7acc3610e50",
+    "passedAt": "2026-12-24T14:23:49.022572Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 35,
+   "taskCoverage": 1,
+   "handedInTurn": 36,
+   "evaluatedInTurn": 36,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 36,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 36,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:343dee48050d7551ee35266f8ae435be2f28868eea2e51685a2696c8f3571cc1",
+    "rubricRevision": "sha256:ab5ade0c638bab188b0ba61b690225f17afbf025db1bbbe29e4d3e41f1de9bae",
+    "fingerprint": "sha256:8d8611b4c860451da0d0a342f81f9dece5a0d8341ece28939489b7acc3610e50",
+    "passedAt": "2026-12-24T14:23:49.022572Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ed0eadfa-cad8-5989-9ad9-e5173f3cbe16",
+   "toTitle": "Stoffkarten mit Teilchenmodellen begründet ordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 36,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 26,
+   "goalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 30,
+   "goalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "781bc331-07a4-5fad-ad08-90179cfcb606",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 36,
+   "goalId": "ed0eadfa-cad8-5989-9ad9-e5173f3cbe16",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:20:45.747Z",
+   "endedAt": "2026-12-24T14:21:59.388Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:22:00.082Z",
+   "endedAt": "2026-12-24T14:24:00.279Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6": "Stoffklasseneigenschaften bindungsbezogen vergleichen",
+  "02dc29ae-4046-556a-b048-d64a0feb8f16": "Stoffe nach Struktur und Eigenschaften ordnen",
+  "781bc331-07a4-5fad-ad08-90179cfcb606": "Stromtest beim Erhitzen",
+  "ed0eadfa-cad8-5989-9ad9-e5173f3cbe16": "Stoffkarten mit Teilchenmodellen begründet ordnen",
+  "1fff432d-2f63-539b-888c-8fd682cc51fb": "Zwei klare Flüssigkeiten",
+  "31cce65a-480a-5111-ab3c-da2feb3d4065": "Treibhauseffekt über die Strahlungsbilanz erklären"
+ },
+ "cost": {
+  "coachUsd": 1.4336,
+  "learnerUsd": 0.211,
+  "totalUsd": 1.6446
+ },
+ "startedAt": "2026-12-24T14:20:45.747Z",
+ "finishedAt": "2026-12-24T14:24:00.279Z",
+ "transcript": [
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Bau zu den Eigenschaften**\n\n**Gleiche Siedetemperatur:**\n- Elektronen: Heptan 7·6 + 16 = 58, Propan-1-ol 3·6 + 8 + 8 = 34.\n- Heptan hat nur Van-der-Waals-Kräfte. Die sind aber ziemlich stark, weil das Molekül lang und gestreckt ist und viele Elektronen hat.\n- Propan-1-ol ist kleiner und hat schwächere Van-der-Waals-Kräfte, dafür zusätzlich Wasserstoffbrücken durch die OH-Gruppe.\n- Zusammen sind die Anziehungen bei beiden etwa gleich stark, deshalb 98 °C und 97 °C.\n\n**Beim Sieden** werden nur die Kräfte *zwischen* den Molekülen überwunden. Die Elektronenpaarbindungen *im* Molekül bleiben erhalten, im Dampf sind es also immer noch Heptan- bzw. Propanolmoleküle.\n\n**Wasser:** Propan-1-ol kann mit seiner OH-Gruppe Wasserstoffbrücken zu Wasser bilden, und der C/H-Teil ist kurz. Heptan kann das nicht. Es müsste Wasserstoffbrücken zwischen Wassermolekülen trennen, ohne etwas Gleichwertiges zurückzugeben, deshalb mischt es sich nicht.\n\n**Stoff X** (C₇H₁₆, verzweigt):\n- Er siedet **tiefer** als beide Stoffe der Tabelle. Er hat dieselbe Formel wie Heptan, ist aber fast kugelig. Dadurch ist die Berührfläche kleiner und die Van-der-Waals-Kräfte sind schwächer. Da Heptan und Propanol fast gleich sieden, liegt X auch unter Propanol.\n- Er mischt sich **nicht** mit Wasser, weil er ein reiner Kohlenwasserstoff ist.\n\n**Stoff Y** (Heptan-1-ol):\n- Er siedet **höher** als beide. Er hat einen so langen C/H-Teil wie Heptan und zusätzlich Wasserstoffbrücken. Gegenüber Propanol hat er bei gleicher OH-Gruppe stärkere Van-der-Waals-Kräfte.\n- Er mischt sich **nicht** (höchstens ganz wenig) mit Wasser, weil der lange C/H-Teil gegenüber der einen OH-Gruppe überwiegt.\n\n**Stoff Z:** **HO–CH₂–CH₂–OH** (C₂H₆O₂, Ethan-1,2-diol)\n- Bedingungen: 2 C, nur Einfachbindungen, je C höchstens ein O.\n- Er hat 34 Elektronen, genauso viele wie Propan-1-ol. Die Van-der-Waals-Kräfte sind also ähnlich. Trotzdem siedet er 100 K höher (197 statt 97 °C). Das passt zu **zwei** OH-Gruppen, also mehr Wasserstoffbrücken pro Molekül.\n- Ethanol (nur eine OH-Gruppe) wäre kleiner und müsste tiefer sieden als Propanol, passt also nicht.\n- Er mischt sich mit Wasser: zwei OH-Gruppen bei kurzem C/H-Teil.\n- Schmelzpunkt: Mit zwei OH-Gruppen kann jedes Molekül mit mehreren Nachbarn verbunden sein, sodass ein Netz entsteht. Um das feste Gitter aufzubrechen, braucht man mehr Energie, deshalb −13 °C statt −126 °C.\n\n**B · Kettenöl**\n\n**Bens Aussage:**\n- Richtig ist, dass Propan-1-ol sich mit Wasser mischt und Heptan nicht.\n- Falsch ist der Schluss, dass es deshalb das „stärkere“ Lösemittel ist. Es gibt kein allgemein stärkeres. Es kommt darauf an, ob die Kräfte zum gelösten Stoff passen.\n\n**Empfehlung: Heptan.** Die Ölmoleküle und Heptan halten beide durch Van-der-Waals-Kräfte zusammen. Zwischen Öl und Heptan entstehen also ähnlich starke Anziehungen wie vorher. Propan-1-ol ist untereinander durch Wasserstoffbrücken verbunden, und das unpolare Öl kann dafür keinen Ersatz bieten. Es würde das Öl vermutlich schlechter lösen (wegen seines C/H-Teils aber nicht gar nicht).\n\n**Propan-1-ol ist eindeutig besser bei Stoff Z.** Z hat zwei OH-Gruppen und fast keinen unpolaren Anteil. Propan-1-ol kann mit Z Wasserstoffbrücken bilden, Heptan nur schwache Van-der-Waals-Kräfte, die die Wasserstoffbrücken zwischen den Z-Molekülen nicht ersetzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die **Prüfung „Zwei klare Flüssigkeiten“ mit 12 von 12 Punkten bestanden**. Nach meiner Bewertung ist dieses Lernziel gemeistert und gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n- **A · Gleiche Siedetemperatur, Sieden, Wasser (3/3):** Du hast erklärt, dass die beiden Stoffe auf verschiedenen Wegen gleich stark zusammenhalten: Heptan durch großflächige Van-der-Waals-Kräfte, Propan-1-ol durch schwächere Van-der-Waals-Kräfte plus Wasserstoffbrücken. Du hast klar gesagt, dass beim Sieden nur die Kräfte zwischen den Molekülen überwunden werden und die Bindungen erhalten bleiben. Auch das Detail, warum Heptan sich nicht mit Wasser mischt, war da: Es würde Wasserstoffbrücken trennen, ohne etwas Gleichwertiges zu bieten.\n- **A · Vorhersagen für X und Y (3/3):** X siedet tiefer, weil das Molekül kugelig ist und die Berührfläche kleiner. Y siedet höher, weil es eine lange Kette und Wasserstoffbrücken hat. Beide mischen sich kaum mit Wasser, bei Y trotz OH-Gruppe, weil die lange Kette überwiegt. Den fehlenden Wasserstoffbrücken-Partner bei X hattest du schon beim Heptan begründet, das zählt. Zum Vergleich die Messwerte: X siedet bei 81 °C, Y etwa 80 °C höher als die beiden Tabellenstoffe.\n- **A · Stoff Z (3/3):** Du hast HO–CH₂–CH₂–OH richtig abgeleitet. Besonders gut war der Weg über den Ausschluss: Mit nur einer OH-Gruppe (Ethanol) müsste Z tiefer sieden als Propan-1-ol. Erst die zweite OH-Gruppe erklärt die 100 K Unterschied. Der Elektronenvergleich (34 zu 34) war eine schöne Zusatzbegründung. Den höheren Schmelzpunkt hast du über mehr Wasserstoffbrücken, also ein dichteres Netz im Feststoff, richtig erklärt.\n- **B · Kettenöl (3/3):** Du hast das Richtige an Bens Aussage erkannt und seinen Fehlschluss widerlegt: Es gibt kein „an sich starkes“ Lösemittel, entscheidend ist, ob die Kräfte zusammenpassen. Deine Wahl fiel begründet auf Heptan. Auch Z als Gegenbeispiel, bei dem Propan-1-ol besser passt, war richtig. Die Musterlösung ergänzt nur noch, dass Y mit langer Kette und OH-Gruppe sich in beiden Flüssigkeiten löst.\n\nInsgesamt war das eine sehr saubere, gut begründete Arbeit.\n\nAls nächstes Thema steht **„Stoffklasseneigenschaften bindungsbezogen vergleichen“** an. Möchtest du weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1fff432d-2f63-539b-888c-8fd682cc51fb",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.8,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffklasseneigenschaften bindungsbezogen vergleichen\n\nEs geht um eine Frage: Warum verhalten sich Metalle, Salze und molekulare Stoffe so unterschiedlich? Die Antwort steckt immer in den Teilchen und in den Kräften, die sie zusammenhalten.\n\n**Der Kern in einem Beispiel**\n\n| Stoff | schmilzt bei | leitet fest | leitet geschmolzen |\n| --- | --- | --- | --- |\n| Zinn (Metall) | 232 °C | ja | ja |\n| Kaliumchlorid (Salz) | 770 °C | nein | ja |\n| Traubenzucker (molekular) | 146 °C | nein | nein |\n\nDamit Strom fließt, braucht es **geladene Teilchen, die sich bewegen können**:\n- **Metall:** Positive Atomrümpfe bilden ein Gitter, dazwischen bewegen sich die Elektronen frei. Deshalb leitet es fest und geschmolzen.\n- **Salz:** Die K⁺- und Cl⁻-Ionen gibt es schon im Kristall, dort sitzen sie aber fest. Erst in der Schmelze oder in Lösung werden sie beweglich. Die starke Anziehung zwischen entgegengesetzt geladenen Ionen erklärt die hohe Schmelztemperatur.\n- **Molekulare Stoffe** (z. B. Zucker, auch Nichtmetalle wie O₂ und N₂): Die Moleküle sind ungeladen, deshalb fließt kein Strom. Zwischen den Molekülen wirken nur schwache Kräfte, darum liegt die Schmelz- bzw. Siedetemperatur niedrig.\n\nFalls du mit diesem Thema schon angefangen hast: Was hast du bereits gelöst? Ansonsten hier gleich die erste Aufgabe:\n\n**Ein Schlag mit dem Hammer**\n\nAuf einem Amboss liegen ein Stück Aluminium, ein Kristall Flussspat (CaF₂) und ein Stück Kandiszucker. Nach einem kräftigen Schlag ist das Aluminium platt, aber noch ganz. Der Flussspat ist in Stücke mit glatten Flächen zersprungen. Der Kandis ist zerbröselt.\n\n👉 Erkläre die drei Ergebnisse mit den Teilchen und den Kräften zwischen ihnen.\n\nTipp: Überleg dir, was passiert, wenn sich die Teilchenschichten durch den Schlag gegeneinander verschieben."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02dc29ae-4046-556a-b048-d64a0feb8f16"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Erklärung:\n\n- **Aluminium:** Im Metallgitter sitzen Al³⁺-Atomrümpfe, umgeben von frei beweglichen Elektronen. Beim Schlag rutschen die Schichten gegeneinander. Die Elektronen halten die Rümpfe aber weiter zusammen, egal wie sie verschoben sind. Deshalb verformt sich das Stück nur und bleibt ganz.\n- **Flussspat:** Das ist ein Ionengitter aus Ca²⁺ und F⁻ im Verhältnis 1:2. Verschiebt der Schlag eine Schicht, kommen gleich geladene Ionen nebeneinander (vor allem F⁻ neben F⁻). Die stoßen sich ab, und der Kristall springt entlang einer Ebene auseinander, deshalb die glatten Flächen.\n- **Kandis:** Er besteht aus ungeladenen Zuckermolekülen, die nur durch schwache zwischenmolekulare Kräfte zusammenhalten (vor allem Wasserstoffbrücken, wegen der vielen OH-Gruppen). Der Schlag überwindet diese leicht, und der Kristall zerbröselt. Die Moleküle selbst bleiben ganz, weil die Atombindungen in ihnen viel stärker sind.\n\nKurz geprüft: Verformbar ist nur das Metall, weil dort die Bindung nicht von festen Nachbarn abhängt. Die beiden anderen sind spröde.",
+   "coach": [
+    "Sehr gut, das stimmt fachlich in allen drei Fällen. Besonders gut:\n- Beim Aluminium hast du richtig erkannt, dass die Bindung durch das Elektronengas **nicht an bestimmte Nachbarn gebunden** ist. Deshalb geht beim Verschieben nichts kaputt.\n- Beim Flussspat hast du die Abstoßung gleich geladener Ionen nach dem Verschieben genannt. Das erklärt Sprödigkeit **und** die glatten Bruchflächen.\n- Beim Kandis hast du sauber getrennt: Die schwachen Kräfte *zwischen* den Molekülen geben nach, die starken Atombindungen *in* den Molekülen halten.\n\nJetzt kommen der Wechsel der Stoffklasse durch eine Reaktion und die Frage, was eine Bindung stärker macht:\n\n**Teil 2:** Magnesium ist ein biegsames Metall, leitet Strom und schmilzt bei 650 °C. Es verbrennt mit grellem Licht:\n\n$$\\mathrm{2\\,Mg + O_2 \\rightarrow 2\\,MgO}$$\n\nDas weiße Magnesiumoxid ist spröde, leitet als Feststoff keinen Strom und schmilzt erst bei rund 2800 °C.\n👉 Welche Teilchen entstehen bei der Reaktion aus den Atomen? Erkläre damit, warum das Produkt so anders ist als Magnesium.\n\n**Teil 3:** Auch Kaliumchlorid ist ein Salz, schmilzt aber schon bei 770 °C.\n👉 Woran kann der große Unterschied zu Magnesiumoxid liegen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 2:**\nBei der Reaktion gibt jedes Mg-Atom seine zwei Außenelektronen ab, und jedes O-Atom nimmt zwei auf:\n- Mg → Mg²⁺ + 2 e⁻ (Oxidation)\n- O₂ + 4 e⁻ → 2 O²⁻ (Reduktion)\n\nKurz geprüft: 2 Mg geben 4 e⁻ ab, und 1 O₂ nimmt 4 e⁻ auf. Das passt.\n\nAus dem Metall wird also ein Ionengitter aus Mg²⁺ und O²⁻:\n- **Leitfähigkeit:** Im Mg gibt es frei bewegliche Elektronen. Im MgO sitzen diese Elektronen jetzt fest bei den O²⁻-Ionen, und die Ionen haben feste Gitterplätze. Deshalb leitet der Feststoff nicht.\n- **Sprödigkeit:** Beim Verschieben der Schichten treffen gleich geladene Ionen aufeinander und stoßen sich ab, wie beim Flussspat.\n- **Schmelztemperatur:** Die zweifach positiven und zweifach negativen Ionen ziehen sich sehr stark an. Um das Gitter aufzubrechen, braucht man deshalb viel mehr Energie.\n\n**Teil 3:**\nIch denke, es liegt an der Coulomb-Kraft, F ~ (q₁ · q₂) / r².\n- **Ladung:** Bei MgO ist es 2 · 2 = 4, bei KCl (K⁺, Cl⁻) nur 1 · 1 = 1.\n- **Abstand:** Mg²⁺ und O²⁻ sind kleiner als K⁺ und Cl⁻, weil sie weniger besetzte Schalen haben. Die Ladungsschwerpunkte liegen also näher beieinander.\n\nBeides wirkt in dieselbe Richtung: Die Anziehung in MgO ist viel stärker, deshalb schmilzt es bei rund 2800 °C und KCl schon bei 770 °C.",
+   "coach": [
+    "Diese Aufgabe hast du vollständig und richtig gelöst. Zu Teil 2: Die Teilgleichungen und die Elektronenbilanz stimmen. Du hast Leitfähigkeit, Sprödigkeit und Schmelztemperatur alle auf den Wechsel vom Metallgitter zum Ionengitter zurückgeführt. Zu Teil 3: Du hast mit Ladung **und** Ionenradius argumentiert, und das geht über die erwartete Antwort hinaus. Stark.\n\nVon den vier Stoffklassen im Lernziel fehlt noch eine: die **Nichtmetalle**. Dazu kommt die Frage, wie man zwei nichtleitende Feststoffe auseinanderhält. Dafür eine letzte Aufgabe:\n\n**Zwei Nichtmetalle und eine unbekannte Probe**\n\n1. Iod (I₂) bildet grauschwarze Kristalle, leitet keinen Strom und geht beim leichten Erwärmen schon bei etwa 114 °C in violetten Dampf über bzw. schmilzt. Diamant besteht ebenfalls nur aus einem Nichtmetall (Kohlenstoff), leitet auch keinen Strom, ist aber extrem hart und schmilzt erst über 3500 °C.\n   👉 Erkläre beide Eigenschaftsprofile mit den Teilchen und den Bindungen bzw. Wechselwirkungen. Warum leiten beide nicht?\n\n2. Du bekommst ein weißes, kristallines Pulver ohne Etikett. Als Feststoff leitet es keinen Strom.\n   👉 Was kannst du daraus noch **nicht** schließen? Beschreibe, welche weiteren Versuche du machen würdest und was die möglichen Ergebnisse jeweils über die Teilchen verraten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Iod und Diamant**\n\n- **Iod:** Im Kristall liegen I₂-Moleküle. Innerhalb eines Moleküls hält eine Elektronenpaarbindung die zwei I-Atome stark zusammen. Zwischen den Molekülen wirken nur schwache Van-der-Waals-Kräfte. Beim Erwärmen muss man nur diese überwinden, deshalb schmilzt oder verdampft Iod schon bei niedriger Temperatur. Der violette Dampf besteht weiterhin aus I₂-Molekülen.\n- **Diamant:** Er besteht nicht aus einzelnen Molekülen, sondern aus einem riesigen Atomgitter. Jedes C-Atom ist mit vier Nachbarn durch Elektronenpaarbindungen verbunden (tetraedrisch). Zum Schmelzen oder Ritzen muss man diese starken Bindungen aufbrechen, deshalb ist er so hart und schmilzt so hoch.\n- **Keine Leitfähigkeit:** Beide haben keine Ionen und keine frei beweglichen Elektronen. Die Außenelektronen sitzen in Bindungen oder als freie Elektronenpaare fest an ihren Atomen.\n\n**2. Unbekanntes weißes Pulver**\n\nDass der Feststoff nicht leitet, schließt nur ein Metall aus. Es kann noch ein Salz, ein molekularer Stoff oder ein Atomgitter (z. B. Quarz) sein. Auch ein Salz leitet ja fest nicht.\n\n- **Versuch 1, in destilliertem Wasser lösen und Leitfähigkeit messen:**\n  - Löst sich und leitet gut: bewegliche Ionen, also wahrscheinlich ein Salz.\n  - Löst sich und leitet nicht (über die Werte von reinem Wasser hinaus): ungeladene Moleküle, z. B. Zucker.\n  - Löst sich nicht: noch keine Entscheidung, weil es auch schwer lösliche Salze gibt, z. B. CaF₂.\n- **Versuch 2, vorsichtig erhitzen (kleine Menge, Abzug, Schutzbrille):**\n  - Schmilzt oder zersetzt sich schon bei niedriger Temperatur (etwa unter 300 °C): spricht für einen molekularen Stoff.\n  - Schmilzt erst sehr hoch oder im Brenner gar nicht: Salz oder Atomgitter.\n- **Versuch 3, Leitfähigkeit der Schmelze (falls sie erreichbar ist):**\n  - Leitet: Ionen, die erst jetzt beweglich sind, also ein Salz.\n  - Leitet nicht: Moleküle oder Atomgitter.\n\nKurz geprüft: Ein Versuch allein reicht nicht immer. Manche molekularen Stoffe, etwa Zitronensäure, bilden erst beim Lösen in Wasser Ionen und leiten dann etwas. Deshalb würde ich die Lösung zusammen mit dem Schmelzverhalten beurteilen.",
+   "coach": [
+    "Ausgezeichnet, das war eine sehr gründliche Lösung.\n\n**Was du gezeigt hast:**\n- **Iod und Diamant:** Du hast klar zwischen einem Molekülgitter (starke Bindung im I₂, schwache Van-der-Waals-Kräfte zwischen den Molekülen) und einem Atomgitter (überall starke Elektronenpaarbindungen) unterschieden. Dass der Dampf weiterhin aus I₂ besteht, zeigt: Beim Verdampfen bleiben die Moleküle selbst erhalten, nur die Kräfte zwischen ihnen werden überwunden.\n- **Unbekanntes Pulver:** Du hast richtig erkannt, dass ein nichtleitender Feststoff nur ein Metall ausschließt. Dein Versuchsplan aus Lösen, Erhitzen und Schmelze testen ist schlüssig. Die Grenzfälle (schwer lösliche Salze, Zitronensäure, die beim Lösen Ionen bildet) hast du gleich mitbedacht. Genau so geht man vor: Mehrere Befunde zusammen entscheiden.\n\nInsgesamt hast du alle vier Stoffklassen, also Metalle, Salze, molekulare Stoffe und Nichtmetalle, über ihre Teilchen und Bindungen erklärt. Dazu kommen Verformbarkeit, Leitfähigkeit und Schmelztemperatur. **Dieses Lernziel ist aus meiner Sicht gemeistert und gespeichert.** 🎉\n\nAls Nächstes käme das Thema **„Stoffe nach Struktur und Eigenschaften ordnen“**. Sollen wir damit weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0b6a6a15-b355-5be8-abc9-4ef8df11bcb6",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, du hast heute sehr gut gearbeitet. Dein Fortschritt ist gespeichert. Wenn du weitermachen willst, starte einfach auf skillpilot.com wieder über „Lernen starten“. Bis zum nächsten Mal und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffe nach Struktur und Eigenschaften ordnen\n\n**Worum es geht:** In Zahnpasta stecken zwei weiße Feststoffe: Natriumfluorid und Menthol. Riechen kannst du nur das Menthol. Es schmilzt schon bei etwa 42 °C, Natriumfluorid erst bei 993 °C. Nach der Farbe würdest du beide gleich einordnen. Mehr verrät die **Art der Teilchen**, und die erkennst du meist schon an der Formel:\n\n- **Nur ein Metall** → positive Atomrümpfe mit frei beweglichen Elektronen (Metall)\n- **Metall + Nichtmetall** → Salz aus positiven und negativen Ionen\n- **Nur Nichtmetalle** → meistens Moleküle\n\nWichtig ist, die **Stoffebene** (weiß, riecht, schmilzt bei 42 °C) und die **Teilchenebene** (geladen, besteht aus zwei Atomen) auseinanderzuhalten. Ein einzelnes Ion ist nicht weiß und kann nicht schmelzen.\n\nFalls du hier schon einmal angefangen hast: Sag mir kurz, was du schon geschafft hast. Dann knüpfe ich daran an. Sonst geht's direkt los mit einer Aufgabe:\n\n---\n\n**Kochsalz aus zwei gefährlichen Stoffen**\n\nNatrium ist ein weiches Metall, das heftig mit Wasser reagiert. Es schmilzt bei 98 °C. Chlor ist ein giftiges Gas und schmilzt schon bei −101 °C. Zusammen reagieren sie zu Kochsalz, das erst bei 801 °C schmilzt:\n\n$$\\mathrm{2\\,Na + Cl_2 \\rightarrow 2\\,NaCl}$$\n\n1. In einem erfundenen Forum steht: *„Kochsalz besteht zur Hälfte aus giftigem Chlor. Also ist es auch giftig, nur verdünnt.“* Prüfe den Satz. Trenne dabei, was für den Stoff gilt und was für die Teilchen.\n\n2. Lithium schmilzt bei 181 °C, Fluor bei −220 °C. Auch diese beiden reagieren miteinander. Sag vorher: Welche Formel hat das Produkt, zu welcher Gruppe gehört es, schmilzt es hoch oder niedrig, und wann leitet es Strom?\n\n3. Eine Mitschülerin nimmt einfach die Mitte zwischen den beiden Schmelztemperaturen, also ungefähr −20 °C. Warum kann das nicht klappen?\n\nAntworte ruhig in deinen eigenen Worten. Wenn du an einer Stelle hängst, frag einfach nach, dann erkläre ich dir das Stück genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "31cce65a-480a-5111-ab3c-da2feb3d4065"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Der Forumssatz stimmt nicht.** „Giftig“ ist eine Eigenschaft des Stoffes Chlor, also von Cl₂-Molekülen. Im Kochsalz gibt es keine Cl₂-Moleküle mehr, sondern Chlorid-Ionen Cl⁻ und Natrium-Ionen Na⁺ in einem Ionengitter. Bei der Reaktion entsteht ein neuer Stoff mit neuen Eigenschaften, deshalb ist Kochsalz nicht „verdünnt giftig“. Sehr viel Salz ist zwar ungesund, aber nicht wegen des Chlorgases.\n\n2. **Vorhersage:**\n - Reaktion: 2 Li + F₂ → 2 LiF. Li gibt 1 Elektron ab (Li⁺), F nimmt 1 auf (F⁻), die Ladungen gleichen sich 1 : 1 aus, also ist die Formel **LiF**.\n - Gruppe: Metall + Nichtmetall, also ein **Salz**.\n - Es schmilzt **hoch**, vermutlich ähnlich wie NaCl oder noch höher, weil sich die Ionen stark anziehen und im ganzen Gitter zusammenhalten.\n - Es **leitet Strom nur als Schmelze oder in Wasser gelöst**, weil die Ionen dann beweglich sind. Als Feststoff sitzen sie fest.\n\n3. **Der Mittelwert klappt nicht**, weil LiF keine Mischung aus Lithium und Fluor ist, sondern ein neuer Stoff. Seine Schmelztemperatur hängt davon ab, wie stark sich die neuen Teilchen (Li⁺ und F⁻) anziehen, und nicht von den Werten der Ausgangsstoffe. Beim Kochsalz sieht man das auch: Die Mitte aus 98 °C und −101 °C wäre etwa −2 °C, tatsächlich sind es aber 801 °C.",
+   "coach": [
+    "**Starke Arbeit bei dieser Aufgabe!** Alle drei Teile sitzen:\n\n- **Stoff vs. Teilchen:** Du hast „giftig“ richtig dem Stoff Chlor aus Cl₂-Molekülen zugeordnet und erkannt, dass im Kochsalz ganz andere Teilchen stecken, nämlich Na⁺ und Cl⁻ im Gitter. Dein Zusatz zur Salzmenge ist ebenfalls fachlich sauber.\n- **LiF-Vorhersage:** Formel über die Ionenladungen hergeleitet, als Salz eingeordnet, hoher Schmelzpunkt, Leitfähigkeit nur geschmolzen oder gelöst, jeweils mit Begründung. Dein Gefühl „eher noch höher als NaCl“ stimmt übrigens: LiF schmilzt bei etwa 845 °C.\n- **Mittelwert:** Neuer Stoff, neue Teilchen, neue Kräfte. Das Gegenbeispiel mit Kochsalz (rechnerisch etwa −2 °C, tatsächlich 801 °C) ist besonders überzeugend.\n\nFür das ganze Lernziel fehlen noch ein paar Bausteine. Bisher hast du nur Salze vorhergesagt. Offen sind noch **Metalle** und **Molekülstoffe**, die **Begründung**, warum man überhaupt nach Teilchen ordnet, und der Fall, dass die **Faustregel versagt**. Dazu eine kurze Aufgabe:\n\n---\n\n**a)** Sag für **Magnesium (Mg)** und **Kerzenwachs (Paraffin, etwa C₂₅H₅₂)** jeweils vorher: Aus welchen Teilchen besteht der Stoff? Schmilzt er hoch oder niedrig? Leitet er als Feststoff Strom? Begründe jeweils kurz mit den Teilchen.\n\n**b)** Erkläre in zwei bis drei Sätzen, warum das Ordnen nach der Art der Teilchen ein besseres Ordnungsprinzip ist als das Ordnen nach Aussehen, zum Beispiel nach der Farbe.\n\n**c)** Quarz (SiO₂) besteht nur aus Nichtmetallen. Er schmilzt aber erst bei etwa 1710 °C und leitet keinen Strom. Was folgt daraus für deine Einordnung, und wie gehst du mit so einem Fall um?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Magnesium und Kerzenwachs**\n\n**Magnesium** ist ein Metall, weil es nur aus einem Metall besteht.\n- Teilchen: positive Atomrümpfe Mg²⁺ im Gitter, dazwischen frei bewegliche Elektronen (2 pro Atom).\n- Schmelztemperatur: eher hoch, weil sich Rümpfe und Elektronen stark anziehen.\n- Strom: leitet auch als Feststoff, weil die Elektronen beweglich sind.\n\n**Paraffin (C₂₅H₅₂)** ist ein Molekülstoff, weil es nur aus Nichtmetallen besteht.\n- Teilchen: einzelne, ungeladene C₂₅H₅₂-Moleküle.\n- Schmelztemperatur: niedrig (Kerzenwachs wird ja schon an der Flamme flüssig). Zwischen den Molekülen wirken nur schwache Kräfte (Van-der-Waals-Kräfte). Beim Schmelzen trennen sich die Moleküle voneinander, die Bindungen in den Molekülen bleiben ganz.\n- Strom: leitet nicht, weil es weder freie Elektronen noch Ionen gibt.\n\n**b) Warum nach Teilchen ordnen?**\nDie Farbe sagt fast nichts über das Verhalten eines Stoffes: Natriumfluorid und Menthol sind beide weiß, schmelzen aber bei 993 °C und 42 °C. Die Art der Teilchen und die Kräfte zwischen ihnen bestimmen dagegen Eigenschaften wie Schmelztemperatur und Leitfähigkeit. Deshalb kann man damit auch für unbekannte Stoffe etwas vorhersagen.\n\n**c) Quarz**\nDie Faustregel „nur Nichtmetalle → Moleküle“ gilt nur meistens und versagt hier. Mit kleinen SiO₂-Molekülen und schwachen Kräften dazwischen passt die hohe Schmelztemperatur nicht. Quarz muss ein riesiges Gitter sein, in dem alle Si- und O-Atome durch feste Elektronenpaarbindungen verbunden sind (Atomgitter). Beim Schmelzen müssen diese Bindungen aufgebrochen werden. Er leitet nicht, weil es keine beweglichen Ladungen gibt. SiO₂ gibt also nur das Zahlenverhältnis 1 : 2 an und steht nicht für ein Molekül.\n\nIch gehe so damit um: Die Formel liefert nur eine erste Vermutung. Die prüfe ich an den Eigenschaften, und wenn sie nicht passen, ändere ich die Einordnung.",
+   "coach": [
+    "**Hervorragend, das war vollständig und präzise!**\n\n- **a)** Magnesium hast du richtig als Metall eingeordnet: Atomrümpfe, freie Elektronen, Leitfähigkeit im festen Zustand. Paraffin ist ein Molekülstoff mit schwachen Van-der-Waals-Kräften. Besonders gut ist dein Hinweis, dass beim Schmelzen nur die Moleküle voneinander getrennt werden und die Bindungen *in* den Molekülen erhalten bleiben. Genau diese Unterscheidung ist entscheidend.\n- **b)** Deine Begründung trifft den Kern: Ein gutes Ordnungsprinzip erlaubt **Vorhersagen**, auch für unbekannte Stoffe. Die Farbe kann das nicht.\n- **c)** Bei Quarz hast du die Grenze der Faustregel erkannt, die Messung über die Regel gestellt und mit dem Atomgitter erklärt. Dazu kommt die richtige Deutung von SiO₂ als Verhältnisformel. Damit hast du genau die Haltung gezeigt, um die es in diesem Lernziel geht.\n\nZusammen mit der ersten Aufgabe hast du alle Bausteine gezeigt: Stoff- und Teilchenebene trennen, Salze, Metalle und Molekülstoffe vorhersagen, das Ordnungsprinzip begründen und mit Ausnahmen umgehen. **Das Lernziel „Stoffe nach Struktur und Eigenschaften ordnen“ ist nach meiner Einschätzung gemeistert und gespeichert.** 🎉\n\nAls Nächstes steht die Prüfung **„Stromtest beim Erhitzen“** an. Sie funktioniert wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal und gibst einmal ab.\n\nMöchtest du gleich weitermachen, oder hast du vorher noch Fragen zum gerade abgeschlossenen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "02dc29ae-4046-556a-b048-d64a0feb8f16",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "781bc331-07a4-5fad-ad08-90179cfcb606",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "781bc331-07a4-5fad-ad08-90179cfcb606",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stromtest beim Erhitzen\n\nDas ist eine **Prüfung**. Bearbeite alle Teile selbstständig und gib sie dann gesammelt ab. Vorher prüfe oder bestätige ich nichts. Insgesamt gibt es **maximal 12 Punkte**.\n\n---\n\nEin Labor untersucht vier unbekannte Feststoffe. In jeder Probe stecken zwei Kontakte, die an eine Batterie mit Messgerät angeschlossen sind und einander nicht berühren. Die Proben werden ohne Luft langsam erhitzt. Das Gerät zeigt nur, ob Strom fließt:\n\n| Probe | 20 °C | 150 °C | 500 °C | 800 °C |\n| --- | --- | --- | --- | --- |\n| 1, weiße Kristalle | kein Strom | kein Strom | kein Strom | Strom |\n| 2, graues, glänzendes Blech | Strom | Strom | Strom | Strom |\n| 3, gelbe Kristalle | kein Strom | kein Strom | verdampft | verdampft |\n| 4, weiße Schuppen | kein Strom | kein Strom | verdampft | verdampft |\n\nDie Proben 2 und 3 bestehen aus je einem Element, die Proben 1 und 4 aus je zwei. Bei 150 °C sind die Proben 3 und 4 schon flüssig.\n\n**A · Was der Strom verrät.** Ordne jede Probe einer Gruppe zu: Metall, Salz, Nichtmetall oder molekulare Verbindung. Begründe mit den Teilchen und dem, was sie zusammenhält. Zwischen welchen beiden Messungen schmilzt Probe 1? Probe 2 schmilzt bei 327 °C, doch am Messgerät sieht man davon nichts. Warum nicht?\n\nIn einer Stoffsammlung stehen alle Chloride in einem Fach, auch Magnesiumchlorid, MgCl₂, und Phosphortrichlorid, PCl₃. Sag für beide vorher, ob sie hoch oder niedrig schmelzen und ob ihre Schmelze Strom leitet. Begründe. Nach welchem Prinzip würdest du die Sammlung ordnen? Was verrät es, was der Name nicht verrät?\n\nEin Feuermelder im Flugzeugtriebwerk ist ein dünnes Metallrohr mit einem Draht in der Mitte. Dazwischen steckt ein Feststoff, durch den normalerweise kein Strom fließt. Erst wenn eine Stelle heißer wird als etwa 300 °C, fließt dort Strom vom Draht zum Rohr und löst Alarm aus. Nach dem Löschen ist der Melder von selbst wieder bereit. Aus welcher der vier Gruppen stammt die Füllung, und welche Eigenschaft muss sie genau haben? Schließ die anderen Gruppen aus und erkläre, warum sich der Melder erholt.\n\n**B · Eine fünfte Probe.** Probe 5 ist dunkelgrau, glänzt und besteht aus einem einzigen Element. Sie leitet schon bei 20 °C, ist sogar bei 3000 °C noch fest und hinterlässt auf Papier einen grauen Strich. Kim sagt: „Probe 5 leitet als Feststoff, genau wie Probe 2. Also gehören beide in dieselbe Gruppe.“\n\nDer Aufbau ist bekannt. Jedes Atom hat vier Außenelektronen und ist in seiner Schicht mit drei Nachbarn durch Elektronenpaarbindungen verbunden. Zwischen den Schichten wirken nur Van-der-Waals-Kräfte.\n\nWas stimmt an Kims Schluss, was nicht? Erkläre mit dem Aufbau, warum die Probe leitet, so große Hitze aushält und trotzdem abfärbt. Was verrät ein Leitfähigkeitstest also über die Teilchen eines Stoffes, und was nicht?\n\n---\n\nLass dir Zeit. Wenn du fertig bist, schick mir deine vollständige Abgabe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "781bc331-07a4-5fad-ad08-90179cfcb606",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe „Stromtest beim Erhitzen“**\n\n**A · Was der Strom verrät**\n\n**Zuordnung** (Strom fließt nur, wenn es bewegliche geladene Teilchen gibt):\n\n- **Probe 1: Salz.** Sie besteht aus positiven und negativen Ionen, die sich im Ionengitter stark anziehen. Fest sitzen die Ionen fest (kein Strom), in der Schmelze sind sie beweglich (Strom).\n- **Probe 2: Metall.** Positive Atomrümpfe werden durch frei bewegliche Elektronen zusammengehalten (Metallbindung). Deshalb leitet sie immer.\n- **Probe 3: Nichtmetall.** Ein einzelnes Element aus ungeladenen Molekülen mit schwachen Van-der-Waals-Kräften dazwischen. Darum schmilzt und verdampft sie früh und leitet nie.\n- **Probe 4: molekulare Verbindung.** Ungeladene Moleküle aus zwei Elementen, zwischen den Molekülen nur schwache Kräfte. Auch flüssig leitet sie nicht.\n\n**Schmelzen von Probe 1:** zwischen der Messung bei 500 °C und der bei 800 °C, weil erst dann Strom fließt.\n\n**Probe 2 bei 327 °C:** Die freien Elektronen sind fest und flüssig beweglich. Beim Schmelzen ändert sich nur die Ordnung der Atomrümpfe, deshalb fließt vorher und nachher Strom. Das Gerät zeigt nur „ja“ oder „nein“.\n\n**Die Chloride**\n\n- **MgCl₂:** Metall + Nichtmetall, also ein Salz aus Mg²⁺ und Cl⁻ im Verhältnis 1 : 2. Es schmilzt hoch (starke Anziehung der Ionen), und die Schmelze leitet (bewegliche Ionen).\n- **PCl₃:** nur Nichtmetalle, also Moleküle. Es schmilzt niedrig (schwache Kräfte zwischen den Molekülen), und die Schmelze leitet nicht (keine Ladungsträger).\n\nIch würde nach der **Art der Teilchen und ihrem Zusammenhalt** ordnen. Der Name „Chlorid“ sagt nur, dass Chlor enthalten ist. Er verrät nicht, ob Ionen oder Moleküle vorliegen, und damit auch nichts über Schmelztemperatur und Leitfähigkeit.\n\n**Feuermelder**\n\nDie Füllung ist ein **Salz** mit einer **Schmelztemperatur von etwa 300 °C**. Außerdem darf es sich dabei nicht zersetzen.\n\n- Fest leitet es nicht, weil die Ionen an ihren Plätzen sitzen. An der heißen Stelle schmilzt es, die Ionen werden beweglich und Strom fließt zum Rohr.\n- Ein Metall würde immer leiten, also gäbe es dauernd Alarm.\n- Nichtmetalle und molekulare Verbindungen leiten auch geschmolzen nicht, also gäbe es nie Alarm.\n- Erholung: Nach dem Löschen kühlt das Salz ab und erstarrt. Die Ionen sitzen wieder im Gitter fest und der Strom hört auf. Schmelzen ist umkehrbar, es entsteht kein neuer Stoff.\n\n**B · Probe 5**\n\n**Kims Schluss:** Richtig ist, dass beide als Feststoff leiten und deshalb beide bewegliche Ladungsträger (Elektronen) haben. Falsch ist, dass sie deshalb in dieselbe Gruppe gehören. Probe 5 ist ein Element mit vier Außenelektronen und Elektronenpaarbindungen in Schichten, also Kohlenstoff als **Graphit**. Das ist ein Nichtmetall mit Atomgitter (Schichtgitter) und kein Metall.\n\n- **Leitet:** Von den vier Außenelektronen stecken drei in den Bindungen zu den drei Nachbarn. Das vierte ist in der Schicht frei beweglich.\n- **Hitzefest:** Zum Schmelzen müsste man die starken Elektronenpaarbindungen in den Schichten aufbrechen. Dafür braucht man sehr viel Energie.\n- **Färbt ab:** Zwischen den Schichten wirken nur schwache Van-der-Waals-Kräfte. Beim Reiben gleiten Schichten ab und bleiben auf dem Papier.\n\n**Was der Leitfähigkeitstest verrät:** Leitet ein Stoff, gibt es bewegliche geladene Teilchen. Er sagt aber nicht allein, ob das Elektronen oder Ionen sind, und auch nicht, zu welcher Gruppe der Stoff gehört. Leitet er nicht, heißt das nur, dass nichts Geladenes beweglich ist. Es können trotzdem Ionen da sein, wie im festen Salz. Für die Einordnung braucht man also weitere Hinweise, z. B. das Verhalten beim Erhitzen, die Schmelztemperatur und die Zusammensetzung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Stromtest beim Erhitzen“** mit **12 von 12 Punkten** bestanden. Sie ist als gemeistert gespeichert. 🎉\n\n**Bewertung nach Teilaufgaben**\n\n**A1 · Vier Proben einordnen (3/3)**\nAlle vier Zuordnungen stimmen: Salz, Metall, Nichtmetall, molekulare Verbindung. Du begründest jede mit den Teilchen und dem, was sie zusammenhält. Wichtig ist: Bei dir sind die Ionen in Probe 1 schon im Feststoff da und werden beim Schmelzen nur beweglich, sie entstehen nicht erst dabei. Den Schmelzbereich zwischen 500 °C und 800 °C hast du richtig abgelesen. Bei Probe 2 hast du erklärt, warum das Schmelzen am Gerät nicht zu sehen ist: Die Elektronen sind fest und flüssig beweglich.\n\n**A2 · Chloride (3/3)**\nMgCl₂ hast du richtig als Salz mit hoher Schmelztemperatur und leitender Schmelze vorhergesagt, PCl₃ als Molekülstoff mit niedriger Schmelztemperatur und nichtleitender Schmelze. Zum Vergleich die Messwerte: 714 °C und −94 °C. Deine Begründung für die Ordnung nach Teilchen statt nach dem Namen trifft den Punkt: Der Name verrät nicht, ob Chlor als Ion oder im Molekül vorliegt.\n\n**A3 · Feuermelder (3/3)**\nDu hast auf ein Salz geschlossen, das bei etwa 300 °C schmilzt, und Metalle (Daueralarm) sowie Molekülstoffe (nie Alarm) sauber ausgeschlossen. Auch die Erholung durch das Erstarren ist richtig erklärt. Dein Zusatz, dass sich der Stoff nicht zersetzen darf, ist ein guter eigener Gedanke. In echten Meldern nimmt man übrigens oft Salzgemische, weil man deren Schmelztemperatur gezielt einstellen kann.\n\n**B · Probe 5 (3/3)**\nDu hast Graphit erkannt und die Leitfähigkeit über das vierte, bewegliche Außenelektron erklärt. Die Zuordnung zu den Metallen hast du wegen der Elektronenpaarbindungen richtig abgelehnt. Hitzebeständigkeit und Abfärben hast du sauber auf die starken Bindungen in den Schichten und die schwachen Kräfte zwischen ihnen zurückgeführt. Dein Fazit zum Leitfähigkeitstest geht sogar über die Musterlösung hinaus: Du hast auch bedacht, was ein *negatives* Ergebnis bedeutet, nämlich dass trotzdem Ionen da sein können, wie im festen Salz.\n\n---\n\nAls Nächstes steht die Abschlussprüfung **„Stoffkarten mit Teilchenmodellen begründet ordnen“** an. Möchtest du direkt weitermachen, oder hast du vorher noch Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "781bc331-07a4-5fad-ad08-90179cfcb606",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "781bc331-07a4-5fad-ad08-90179cfcb606",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "781bc331-07a4-5fad-ad08-90179cfcb606",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ed0eadfa-cad8-5989-9ad9-e5173f3cbe16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ed0eadfa-cad8-5989-9ad9-e5173f3cbe16",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.4,
+    "learner": 14.3
+   }
+  }
+ ]
+}
