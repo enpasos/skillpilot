@@ -1,6 +1,6 @@
 # Canonical Gymnasium Chemistry Evidence Watch Delta
 
-Snapshot: `2026-12-24T12:41:51Z`
+Snapshot: `2026-12-24T14:15:26Z`
 
 This file is generated from:
 
@@ -10,7 +10,7 @@ This file is generated from:
 
 ## Headline
 
-- Baseline snapshot: `2026-12-24T12:28:01Z`
+- Baseline snapshot: `2026-12-24T14:15:25Z`
 - Current watched files: `242`
 - Unchanged watched files: `242`
 - Changed watched files: `0`
