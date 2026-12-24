@@ -20,6 +20,7 @@ import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path
 import { createInterface } from 'node:readline'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseSubjectExportSourceReferences } from './subjectExportSourceReferences'
+import { GOAL_VISUALIZATION_ENGLISH_FIELDS, type GoalVisualizationEnglishTexts } from './subjectExportVisualizationMetadata'
 
 type JsonValue =
   | null
@@ -77,7 +78,7 @@ type GoalVisualizationAsset = {
   lang: string
   license: string
   reviewStatus: string
-}
+} & GoalVisualizationEnglishTexts
 
 type SemanticCounts = {
   files: number
@@ -674,8 +675,8 @@ const shouldWriteStrictCurricularPart = (
 const compactJsonLiteral = (value: JsonValue | undefined) => value === undefined ? null : JSON.stringify(value)
 
 /** What the reified LP reference of a goal visualization carries. A link with further fields keeps its complete JSON. */
-const REIFIED_GOAL_VISUALIZATION_FIELDS = new Set(['type', 'resourceType', 'role', 'skillpilotId', 'title', 'url', 'provider',
-  'description', 'altText', 'lang', 'license', 'reviewStatus'])
+const REIFIED_GOAL_VISUALIZATION_FIELDS = new Set<string>(['type', 'resourceType', 'role', 'skillpilotId', 'title', 'url',
+  'provider', 'description', 'altText', 'lang', 'license', 'reviewStatus', ...GOAL_VISUALIZATION_ENGLISH_FIELDS])
 
 const compactResourceLinksForRdf = (value: JsonValue | undefined): JsonValue | undefined => {
   if (!Array.isArray(value)) {
@@ -1590,6 +1591,8 @@ const readGoalVisualizationAssets = (archiveRoot: string, entries: ZipEntryRecor
       lang: requiredManifestString(data, 'lang', context),
       license: requiredManifestString(data, 'license', context),
       reviewStatus: requiredManifestString(data, 'reviewStatus', context),
+      ...Object.fromEntries(GOAL_VISUALIZATION_ENGLISH_FIELDS.filter((field) => data[field] !== undefined)
+        .map((field) => [field, requiredManifestString(data, field, context)])),
     }
   })
   const indexedPaths = new Set(assets.map((asset) => `${archiveRoot}/${asset.packagePath}`))
@@ -1668,6 +1671,10 @@ const writeGoalVisualizationSemantics = (
     write(tripleLine(image, `${SCHEMA}inLanguage`, literal(asset.lang)))
     write(tripleLine(image, `${DCTERMS}title`, langLiteral(asset.title, asset.lang)))
     write(tripleLine(image, `${DCTERMS}description`, langLiteral(asset.description, asset.lang)))
+    // The same three texts in English stand beside them, each with its own language tag.
+    writeStringField(write, image, `${SCHEMA}accessibilitySummary`, asset.altTextEn, 'en')
+    writeStringField(write, image, `${DCTERMS}title`, asset.titleEn, 'en')
+    writeStringField(write, image, `${DCTERMS}description`, asset.descriptionEn, 'en')
   })
 }
 

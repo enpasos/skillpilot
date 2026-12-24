@@ -16,7 +16,7 @@ import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } 
 import { fileURLToPath } from 'node:url'
 import { crc32 } from 'node:zlib'
 import { getReviewedGoalVisualizationEditionSha256 } from '../../scripts/reviewed_goal_visualization_edition.mjs'
-import { parseSubjectExportVisualizationMetadata } from './subjectExportVisualizationMetadata'
+import { parseSubjectExportVisualizationMetadata, type GoalVisualizationEnglishTexts } from './subjectExportVisualizationMetadata'
 import { parseSubjectExportSourceReferences } from './subjectExportSourceReferences'
 import {
   defaultMemoryCardReviewConfigDir,
@@ -82,7 +82,7 @@ type GoalVisualizationAssetRecord = {
   lang: string
   license: string
   reviewStatus: string
-}
+} & GoalVisualizationEnglishTexts
 
 type GoalVisualizationAsset = {
   record: GoalVisualizationAssetRecord
@@ -565,6 +565,9 @@ const GOAL_VISUALIZATION_INDEX_SCHEMA = {
           provider: { type: 'string', minLength: 1 },
           description: { type: 'string', minLength: 1 },
           altText: { type: 'string', minLength: 1 },
+          titleEn: { type: 'string', minLength: 1 },
+          descriptionEn: { type: 'string', minLength: 1 },
+          altTextEn: { type: 'string', minLength: 1 },
           lang: {
             type: 'string',
             pattern: '^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$',
