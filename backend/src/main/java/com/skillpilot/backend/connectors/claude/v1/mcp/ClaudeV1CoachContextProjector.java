@@ -81,6 +81,13 @@ public class ClaudeV1CoachContextProjector {
                     + "Voice. If this fresh context's goalVisualization and "
                     + "presentationInstruction require rendering, the renderer remains the next SkillPilot tool. "
                     + "Host discovery is not a SkillPilot tool call.";
+    /** Without AutoPilot the learner chooses. The coach proposes the goal that carries on the current unit. */
+    private static final String SUGGESTED_GOAL_INSTRUCTION =
+            "The learner chooses the next goal. The frontier entry with suggested=true is the backend's proposal: it "
+                    + "completes the current unit, its closing task included, before another unit begins. When you name "
+                    + "goals to go on with, name this entry first, after a card step that cardStep publishes. A plain "
+                    + "request to continue, such as 'weiter', chooses it without a list. If the learner names another "
+                    + "goal listed in frontier, select that one instead.";
     private static final String GOAL_VISUALIZATION_ASSET_PREFIX =
             "/assets/goal-visualizations/";
 
@@ -203,6 +210,10 @@ public class ClaudeV1CoachContextProjector {
         boolean autopilotChoice = offer.backendChoice() != null && activeGoal == null && !masteryFeedback
                 && !Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"));
         if (autopilotChoice) dailyPlan = withAutopilotChoice(dailyPlan);
+        // Without AutoPilot and without a followed plan the learner chooses, and the backend names the step to propose.
+        String suggestedGoalId = activeGoal != null || offer.frontierGoals().isEmpty() ? null
+                : coachToolFacade.suggestedCoachGoalId(skillpilotId, offer.frontierGoals());
+        if (suggestedGoalId != null) dailyPlan = withSuggestedGoal(dailyPlan);
         context.put("learningPlanToday", dailyPlan);
         boolean guidedPlan = Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"));
         context.put("curriculum", projectCurriculum(projectedState.curriculum()));
@@ -301,7 +312,7 @@ public class ClaudeV1CoachContextProjector {
             context.put("frontier", offer.route() == CoachGoalOffer.Route.PLAN
                     ? offer.planChoices().stream().map(this::formatPlanChoice).toList()
                     : offer.frontierGoals().stream().map(goal -> formatFrontierGoal(goal,
-                            autopilotChoice && goal == offer.backendChoice())).toList());
+                            autopilotChoice && goal == offer.backendChoice(), goal.id().equals(suggestedGoalId))).toList());
         }
 
         LearnerGoals goals = projectedState.goals();
@@ -337,11 +348,15 @@ public class ClaudeV1CoachContextProjector {
         return goalOffers.of(skillpilotId, projectedState, activeGoal, completionRoute, language, true);
     }
 
-    /** An offered frontier goal; the backend's AutoPilot choice carries {@code autopilotChoice=true}. */
-    private Map<String, Object> formatFrontierGoal(FrontierGoal goal, boolean autopilotChoice) {
+    /**
+     * An offered frontier goal. The backend's AutoPilot choice carries {@code autopilotChoice=true}, the goal to propose
+     * while the learner chooses {@code suggested=true}.
+     */
+    private Map<String, Object> formatFrontierGoal(FrontierGoal goal, boolean autopilotChoice, boolean suggested) {
         Map<String, Object> formatted = formatGoal(goal);
         formatted.put("description", CoachGoalOffer.choiceDescription(goal.description()));
         if (autopilotChoice) formatted.put("autopilotChoice", true);
+        if (suggested) formatted.put("suggested", true);
         return formatted;
     }
 
@@ -353,6 +368,15 @@ public class ClaudeV1CoachContextProjector {
     private Map<String, Object> withAutopilotChoice(Map<String, Object> dailyPlan) {
         Map<String, Object> projected = new LinkedHashMap<>(dailyPlan);
         projected.put("guidance", dailyPlanGuidance("autopilotChoice"));
+        return Map.copyOf(projected);
+    }
+
+    /** The guidance of the state stays; it also says how the coach proposes the suggested goal. */
+    private Map<String, Object> withSuggestedGoal(Map<String, Object> dailyPlan) {
+        Map<String, Object> projected = new LinkedHashMap<>(dailyPlan);
+        Map<String, Object> guidance = new LinkedHashMap<>((Map<String, Object>) dailyPlan.get("guidance"));
+        guidance.computeIfPresent("instruction", (key, instruction) -> instruction + " " + SUGGESTED_GOAL_INSTRUCTION);
+        projected.put("guidance", guidance);
         return Map.copyOf(projected);
     }
 
