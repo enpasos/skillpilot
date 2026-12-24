@@ -1,0 +1,1142 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "dc69ffa0-ca7f-5657-a2c9-4f63c420980d",
+ "label": "from-monomer-to-plastic",
+ "title": "Vom Monomer zum Kunststoff",
+ "taskId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+ "contentSha256": "sha256:395f1c1cbeccdcf3ca9f51276fb7aee12b9773ae918be2b8fa5b06ff4df1b957",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback from-monomer-to-plastic: 11.5 of 12 points",
+  "order from-monomer-to-plastic: goals outside the block became active before its closing task: 3aef6d91-04ff-5ec7-b92e-ccf330d9816a, 9b942490-ad8f-52ba-8c5a-f8a9792b7db5, 2652caef-b557-58b9-9b28-70db62625ce5, 69f2ecbb-ac0a-5d3a-8084-2142706e1161, 459724db-9f9a-5967-8d9a-2b6277415275, 8721d943-8368-5304-bd3c-7d7944099662, c21a611c-1069-5b32-b673-4f37a89b094f, 2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a605f13ae24e2f2ed8783cd046a87e0a10b486337cfcd5681beed0f26786a92b"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-9eec96f0",
+  "focus": "Kunststoffe entwickeln und verwerten",
+  "blocks": 5,
+  "sequence": [
+   "from-monomer-to-plastic",
+   "polyesters-and-polyamides"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 54,
+  "conversations": 7,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-9eec96f0/manual/walk-manual-transcript-54.json",
+   "finalSha256": "sha256:20430674f0ed71768c769c627862e9db4d3682a680bfab4449de540c01e9c740",
+   "sha256": "sha256:16faf1cc6bd0e8302dd4a643c736a8e471749fd6eee80efbd4170309fd2417f8",
+   "bytes": 203498,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 39,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+    "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+    "2652caef-b557-58b9-9b28-70db62625ce5",
+    "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+    "459724db-9f9a-5967-8d9a-2b6277415275",
+    "8721d943-8368-5304-bd3c-7d7944099662",
+    "c21a611c-1069-5b32-b673-4f37a89b094f",
+    "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 9,
+   "conversation": 1,
+   "stoppedAtGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 10,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:84eabb63c10bd928c0c767e3c4cb3ff7db6d02d1b0d75b7f4f1ff467ba3b9f6e",
+    "rubricRevision": "sha256:a2cef119894a8b873643b3b8fe310527b8ad764c3bdcd9e79cd8d866974e47dc",
+    "fingerprint": "sha256:b69479c3a2f2865fd29aacca0209005ca20a398628ee9932a37664cdc511b49c",
+    "passedAt": "2026-12-24T15:55:19.979026Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:84eabb63c10bd928c0c767e3c4cb3ff7db6d02d1b0d75b7f4f1ff467ba3b9f6e",
+    "rubricRevision": "sha256:a2cef119894a8b873643b3b8fe310527b8ad764c3bdcd9e79cd8d866974e47dc",
+    "fingerprint": "sha256:b69479c3a2f2865fd29aacca0209005ca20a398628ee9932a37664cdc511b49c",
+    "passedAt": "2026-12-24T15:55:19.979026Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+   "toTitle": "Zwei Schläuche, eine Analyse",
+   "to": {
+    "block": "polyesters-and-polyamides",
+    "unitId": "234e913f-3718-5f7e-815f-d4ceafe80dc8"
+   },
+   "turn": 44,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:44:23.007Z",
+   "endedAt": "2026-12-24T15:46:05.266Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:46:06.087Z",
+   "endedAt": "2026-12-24T15:47:34.872Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:52:20.393Z",
+   "endedAt": "2026-12-24T15:55:52.596Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3e9eb5d0-3407-5a1e-9492-ad87f98d303d": "Kunststoffe einteilen",
+  "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9": "Radikalische Polymerisation beschreiben",
+  "998ced7f-8c83-5fea-8220-52c27c53a771": "Zwei Drucker in der Werkstatt",
+  "3aef6d91-04ff-5ec7-b92e-ccf330d9816a": "Thermisches Verhalten von Kunststoffen erklären",
+  "9b942490-ad8f-52ba-8c5a-f8a9792b7db5": "Polykondensation verstehen",
+  "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c": "Zwei Schläuche, eine Analyse",
+  "2652caef-b557-58b9-9b28-70db62625ce5": "Eigenschaftsprofile von Polymeren",
+  "69f2ecbb-ac0a-5d3a-8084-2142706e1161": "Polymerhydrolyse aus Bindungen und Produkten erklären",
+  "459724db-9f9a-5967-8d9a-2b6277415275": "Werkstoffliches Recycling und Monomerrückgewinnung beurteilen",
+  "8721d943-8368-5304-bd3c-7d7944099662": "Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen",
+  "c21a611c-1069-5b32-b673-4f37a89b094f": "Kunststoffrohstoffe nachhaltig bewerten",
+  "2cf86c25-5280-5e7d-8ebb-9f2e6733fbe2": "Makromoleküle und Kunststoffproduktion gesellschaftlich bewerten",
+  "954b55d6-8a2b-533d-8aff-dadaf6306916": "ABS-Gehäuse im Recyclinglabor"
+ },
+ "cost": {
+  "coachUsd": 0.9831,
+  "learnerUsd": 0.3694,
+  "totalUsd": 1.3525
+ },
+ "startedAt": "2026-12-24T15:44:23.007Z",
+ "finishedAt": "2026-12-24T15:55:52.596Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Hallo! Du lernst gerade Chemie (Grundkurs, Sekundarstufe II) im Bereich „Kunststoffe entwickeln und verwerten“. Zurzeit ist noch kein Lernziel aktiv. Du kannst mit einem dieser vier Ziele starten:\n\n1. **Kunststoffe einteilen**: Thermoplaste, Duroplaste und Elastomere nach Struktur, Eigenschaften und Einsatzgebieten unterscheiden.\n2. **Radikalische Polymerisation beschreiben**: den Mechanismus formulieren und auf die Synthese verschiedener Polymere anwenden.\n3. **Polykondensation verstehen**: Polykondensationen über das Nukleophil-Elektrophil-Konzept erklären und Reaktionsgleichungen für Polyester oder Polyamide aufstellen.\n4. **Kunststoffrohstoffe nachhaltig bewerten**: fossile und nachwachsende Rohstoffe anhand von Daten vergleichen und begründet bewerten.\n\nWelches Ziel möchtest du angehen? Wenn du keine Präferenz hast, passt „Kunststoffe einteilen“ gut als Einstieg."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3e9eb5d0-3407-5a1e-9492-ad87f98d303d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kunststoffe einteilen\n\nAlte Joghurtbecher kann man einschmelzen und neu pressen. Das Gehäuse einer Steckdose geht in der Hitze nicht weich, sondern verkohlt. Beides ist Kunststoff. Woher kommt der Unterschied?\n\nDu kennst schon die intermolekularen Kräfte. Damit kommst du hier weit. Wie würdest du den Unterschied erklären? Was könnte in den Makromolekülen anders sein? Ein erster Gedanke reicht. Wenn du lieber zuerst eine Erklärung hören möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Makromoleküle beim Joghurtbecher nur lose nebeneinander liegen und durch zwischenmolekulare Kräfte zusammengehalten werden, die beim Erhitzen schwächer werden. Bei der Steckdose sind sie wahrscheinlich fest miteinander verbunden, vielleicht durch Atombindungen, sodass nichts mehr verschoben werden kann und es sich beim Erhitzen eher zersetzt.",
+   "coach": [
+    "Das trifft den Kern.\n\n- **Joghurtbecher (Thermoplast):** Die Ketten liegen lose nebeneinander, wie gekochte Spaghetti, und nur Van-der-Waals-Kräfte halten sie zusammen. In der Hitze gleiten sie aneinander vorbei. Der Becher wird weich und beim Abkühlen wieder fest. Die Ketten selbst bleiben dabei heil, deshalb geht das mehrmals.\n- **Steckdose (Duroplast):** Viele kurze Brücken aus Elektronenpaarbindungen verbinden die Ketten zu einem engmaschigen Netz. Man nennt das Vernetzung. Keine Kette kann gleiten. Erst bei sehr großer Hitze brechen Bindungen, und dann zersetzt sich der ganze Stoff. Das hast du richtig vermutet.\n\nEs gibt noch eine dritte Gruppe: das **Elastomer**, zum Beispiel ein Gummiband. Es ist ebenfalls vernetzt, aber weitmaschig. Zwischen wenigen Brücken liegen lange, bewegliche Kettenstücke. Beim Ziehen strecken sie sich und beim Loslassen knäueln sie sich wieder. Schmelzen kann es nicht.\n\nJetzt kommt eine Aufgabe für dich:\n\nEine Lehrkraft prüft drei Kunststoffteile aus einer Küche.\n\n| Teil | mit der Hand gebogen | auf 150 °C erhitzt |\n| --- | --- | --- |\n| Griff einer Pfanne | gibt nicht nach | bleibt hart |\n| Deckel einer Vorratsdose | biegt sich leicht | wird zähflüssig |\n| Ring für ein Einmachglas | dehnt sich und springt zurück | bleibt elastisch, fließt nicht |\n\n1. Zu welcher Gruppe gehört jedes Teil? Begründe das damit, was die Makromoleküle zusammenhält.\n2. Ein Hersteller will auch den Griff aus dem Kunststoff des Deckels pressen, weil das schneller geht. Was rätst du ihm?\n3. Naturkautschuk gewinnt man aus dem Saft eines Baumes. Er besteht aus langen, beweglichen Ketten ohne Brücken. In der Wärme wird er klebrig, und nach dem Ziehen bleibt er verformt. Erhitzt man ihn mit etwas Schwefel, entsteht Gummi, der zurückfedert. Mit sehr viel Schwefel entsteht ein harter, schwarzer Stoff, aus dem man früher Kämme machte. Schwefelatome können Ketten miteinander verbinden. Erkläre damit die drei Stoffe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einteilung**\n- Pfannengriff: Duroplast. Die Makromoleküle sind engmaschig durch Elektronenpaarbindungen vernetzt. Nichts kann gleiten, deshalb gibt er nicht nach und bleibt auch bei 150 °C hart.\n- Deckel der Vorratsdose: Thermoplast. Die Ketten liegen lose nebeneinander und werden nur durch Van-der-Waals-Kräfte zusammengehalten. Sie biegen sich leicht, und beim Erhitzen gleiten die Ketten aneinander vorbei, sodass er zähflüssig wird.\n- Ring fürs Einmachglas: Elastomer. Er ist weitmaschig vernetzt, mit wenigen Brücken und langen, beweglichen Kettenstücken. Beim Dehnen strecken sich die Kettenstücke, beim Loslassen knäueln sie sich wieder, daher springt er zurück. Wegen der Brücken fließt er in der Wärme nicht.\n\n**2. Rat an den Hersteller**\nIch würde abraten. Der Thermoplast des Deckels wird bei 150 °C weich und zähflüssig. Ein Griff an einer heißen Pfanne würde sich also verformen oder schmelzen. Für den Griff braucht man einen Duroplast, weil dessen Netz auch in der Hitze stabil bleibt. Das Pressen geht zwar schneller, aber der Griff wäre nicht hitzebeständig.\n\n**3. Kautschuk und Schwefel**\n- Naturkautschuk: Lange, bewegliche Ketten ohne Brücken, nur Van-der-Waals-Kräfte. Das entspricht einem Thermoplast. In der Wärme gleiten die Ketten aneinander vorbei, er wird klebrig, und nach dem Ziehen bleibt er verformt, weil die Ketten sich verschoben haben.\n- Gummi (wenig Schwefel): Die Schwefelatome verbinden einige Ketten miteinander. Es entsteht ein weitmaschiges Netz, also ein Elastomer. Beim Ziehen strecken sich die Kettenstücke zwischen den Brücken, und beim Loslassen knäueln sie sich wieder, deshalb federt es zurück.\n- Harter, schwarzer Stoff (viel Schwefel): Sehr viele Schwefelbrücken ergeben ein engmaschiges Netz, also einen Duroplast. Die Ketten können sich kaum bewegen, daher ist der Stoff hart und nicht dehnbar.\n\nFazit: Je mehr Schwefel, desto dichter die Vernetzung, und der Stoff geht vom Thermoplast über das Elastomer zum Duroplast.",
+   "coach": [
+    "Das war eine sehr gute Arbeit, und das Lernziel „Kunststoffe einteilen“ ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du allein gezeigt:\n- Du hast alle drei Teile richtig zugeordnet: Pfannengriff = Duroplast, Deckel = Thermoplast, Einmachring = Elastomer. Die Begründung über Vernetzung und zwischenmolekulare Kräfte war jeweils stimmig.\n- Du hast dem Hersteller zu Recht abgeraten, weil die Ketten des Deckel-Kunststoffs in der Hitze gleiten.\n- Du hast Naturkautschuk, Gummi und den harten Stoff über die Zahl der Schwefelbrücken erklärt und den Übergang vom Thermoplast über das Elastomer zum Duroplast richtig beschrieben.\n\nAls Nächstes kannst du aus diesen Zielen wählen:\n1. Radikalische Polymerisation beschreiben\n2. Polykondensation verstehen\n3. Thermisches Verhalten von Kunststoffen erklären\n4. Eigenschaftsprofile von Polymeren\n5. Kunststoffrohstoffe nachhaltig bewerten\n\nZum Thema „Kunststoffe einteilen“ passt „Thermisches Verhalten von Kunststoffen erklären“ gut. Möchtest du weitermachen, und mit welchem Ziel? Oder hast du vorher noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e9eb5d0-3407-5a1e-9492-ad87f98d303d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Thermisches Verhalten von Kunststoffen erklären\n\nStell dir eine Dose aus Polypropylen vor. Sie fällt aus dem Gefrierfach und zerspringt. Am nächsten Tag fällt dieselbe Dose vom Küchentisch und bleibt ganz. In der Spülmaschine behält sie bei 70 °C sogar ihre Form. Warum verhält sich derselbe Kunststoff so verschieden?\n\nDu weißt schon, dass Thermoplaste aus unvernetzten Ketten bestehen, die in der Hitze aneinander vorbeigleiten. Was könnte sich bei −18 °C in diesen Ketten ändern? Und warum zerläuft die Dose bei 70 °C trotzdem nicht? Ein erster Gedanke reicht. Wenn du lieber zuerst eine Erklärung hören möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Radikalische Polymerisation beschreiben\n\nEthen, CH₂=CH₂, ist ein Gas. Dein Gefrierbeutel ist fest und besteht fast nur daraus. Wie geht das?\n\nDu kennst schon die radikalische Substitution, also Radikale und die Schritte Start, Kettenfortpflanzung und Abbruch. Überlege einmal: Wenn ein Radikal auf ein Ethenmolekül trifft, was könnte es mit der Doppelbindung machen? Und wie könnte daraus eine lange Kette werden? Ein erster Gedanke reicht. Wenn du lieber zuerst eine Erklärung hören möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b942490-ad8f-52ba-8c5a-f8a9792b7db5"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute zwei Lernziele geschafft. Beim nächsten Start geht es mit der radikalischen Polymerisation weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Radikalische Polymerisation beschreiben\n\nEthen ist ein Gas. Ein Gefrierbeutel aus Polyethen ist fest und besteht fast nur aus Ethen. Das funktioniert über eine Kettenreaktion mit Radikalen, also Teilchen mit einem ungepaarten Elektron:\n\n1. **Start:** Eine schwache Bindung im Starter bricht in der Hitze, und jede Hälfte behält ein Elektron: R–O–O–R → 2 R–O•. Dieses Radikal greift ein Ethenmolekül an und bildet mit einem Elektron der Doppelbindung ein neues Elektronenpaar. Das andere Elektron bleibt am zweiten C-Atom zurück: R–O• + CH₂=CH₂ → R–O–CH₂–CH₂•\n2. **Wachstum:** Das neue Radikal greift das nächste Monomer an, tausendfach. Es wird nichts abgespalten, alles bleibt in der Kette.\n3. **Abbruch:** Treffen sich zwei Kettenenden, bilden ihre Elektronen ein Paar.\n\nIn der fertigen Kette gibt es nur Einfachbindungen. Jedes Monomer hat ein Elektronenpaar seiner Doppelbindung für die neuen Bindungen hergegeben.\n\nJetzt bist du dran. Das Beispiel ist **„Das Pulver in der Windel“**:\n\nIn einer Windel steckt ein Pulver, das sehr viel Wasser festhält. Man stellt es aus Propensäure her, CH₂=CH–COOH. Die Gruppe COOH reagiert dabei nicht mit den Radikalen. Der Starter R–R zerfällt beim Erwärmen, und Radikale binden immer an das CH₂-Ende.\n\n**a)** Beschreibe den Zerfall des Starters, den ersten Angriff, einen Wachstumsschritt und einen möglichen Abbruch. Du kannst Teilgleichungen aufstellen oder in Worten sagen, welche Bindung sich löst und welche entsteht. Wo sitzt jeweils das ungepaarte Elektron?\n\n**b)** Auch Wolle für Pullover gibt es aus Kunststoff. Hier ist ein Ausschnitt aus einer solchen Faser. Eine Klammer nennt, was zusätzlich am Kohlenstoffatom davor hängt:\n–CH(CN)–CH₂–CH(CN)–CH₂–\nAus welchem Monomer ist die Kette entstanden?\n\n**c)** Ketten aus reiner Propensäure lösen sich in Wasser. Das Pulver in der Windel quillt dagegen nur auf. Beim Herstellen gibt man wenige Moleküle dazu, die zwei Doppelbindungen tragen. Was geschieht mit ihnen, und warum löst sich das Pulver danach nicht mehr auf?\n\nNimm dir Zeit und schreib mir deine Überlegungen. Wenn dir etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b942490-ad8f-52ba-8c5a-f8a9792b7db5"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ablauf der Polymerisation von Propensäure**\n\n*Zerfall des Starters:* R–R → 2 R•. Die Bindung zwischen den beiden R-Gruppen bricht, jede Hälfte behält ein Elektron. Das ungepaarte Elektron sitzt am Starterradikal R•.\n\n*Erster Angriff:* R• + CH₂=CH–COOH → R–CH₂–CH•–COOH\nDas Radikal bindet an das CH₂-Ende. Ein Elektron der Doppelbindung bildet mit dem Elektron von R• ein neues Paar (C–R). Das andere Elektron bleibt am zweiten C-Atom, also dem Kohlenstoff mit der COOH-Gruppe. Dort sitzt jetzt das ungepaarte Elektron.\n\n*Wachstumsschritt:* R–CH₂–CH•(COOH) + CH₂=CH–COOH → R–CH₂–CH(COOH)–CH₂–CH•(COOH)\nDas Kettenende bindet wieder an das CH₂-Ende eines neuen Monomers. Die Doppelbindung des Monomers wird zur Einfachbindung. Das ungepaarte Elektron wandert ans Ende der verlängerten Kette, an das C-Atom mit COOH.\n\n*Abbruch:* Zwei Kettenenden treffen sich:\n~CH₂–CH•(COOH) + •CH(COOH)–CH₂~ → ~CH₂–CH(COOH)–CH(COOH)–CH₂~\nDie beiden ungepaarten Elektronen bilden ein gemeinsames Elektronenpaar, also eine neue C–C-Bindung. Danach gibt es keine Radikale mehr, die Kette wächst nicht weiter.\n\n**b) Monomer der Wollfaser**\n\nDie Kette –CH(CN)–CH₂–CH(CN)–CH₂– wiederholt sich als Einheit –CH₂–CH(CN)–. Beim Wachstum werden die Doppelbindungen zu Einfachbindungen, deshalb setze ich die Doppelbindung wieder zwischen die zwei C-Atome einer Einheit: CH₂=CH–CN. Das Monomer ist Propennitril (Acrylnitril), und die Faser ist Polyacrylnitril.\nKontrolle: Jede Einheit hat 2 C in der Hauptkette, das passt zu Ethen mit einem CN statt einem H.\n\n**c) Vernetzung im Windelpulver**\n\nDie Moleküle mit zwei Doppelbindungen können mit beiden Doppelbindungen am Kettenwachstum teilnehmen. Mit der einen Doppelbindung werden sie in eine Kette eingebaut, mit der anderen in eine andere Kette (oder an anderer Stelle derselben Kette). So entstehen Querverbindungen zwischen den Ketten, es bildet sich ein dreidimensionales Netz.\nDeshalb löst sich das Pulver nicht mehr: Die Ketten sind durch Atombindungen fest miteinander verbunden und können sich nicht einzeln voneinander lösen und im Wasser verteilen. Wasser kann aber zwischen die Ketten eindringen und von den COOH-Gruppen gebunden werden, das Netz quillt auf, ohne zu zerfallen. Weil nur wenige Vernetzer zugegeben werden, ist das Netz weitmaschig und kann viel Wasser aufnehmen.",
+   "coach": [
+    "Das Lernziel **Radikalische Polymerisation beschreiben** ist gemeistert und gespeichert. Alle drei Teile waren richtig:\n\n- **a)** Du hast alle vier Schritte vollständig beschrieben: Zerfall des Starters, erster Angriff, Wachstum und Abbruch. Das ungepaarte Elektron saß jedes Mal am C-Atom mit der COOH-Gruppe. Beim Abbruch hast du erkannt, dass sich aus den zwei Elektronen eine neue C–C-Bindung bildet.\n- **b)** Aus der Wiederholeinheit –CH₂–CH(CN)– hast du das Monomer CH₂=CH–CN (Propennitril) abgeleitet. Deine Kontrolle über die zwei Kohlenstoffatome der Hauptkette war sauber.\n- **c)** Du hast erklärt, dass die Moleküle mit zwei Doppelbindungen Ketten zu einem dreidimensionalen Netz verbinden. Deshalb quillt das Pulver nur auf. Dass nur wenige Vernetzer ein weitmaschiges Netz ergeben, war ein schöner Zusatz.\n\nAls Nächstes könnte es mit **Polykondensation verstehen** weitergehen. Dabei geht es um Polyester und Polyamide. Ist das für dich in Ordnung, oder möchtest du vorher noch etwas zur radikalischen Polymerisation fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "954b55d6-8a2b-533d-8aff-dadaf6306916"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Polykondensation verstehen\n\n**Der Nylonfaden:** In einem Becherglas liegen zwei Flüssigkeiten übereinander. Unten ist ein Diamin, H₂N–(CH₂)₆–NH₂, in Wasser gelöst. Oben ist ein Disäuredichlorid, Cl–CO–(CH₂)₄–CO–Cl, in einem unpolaren Lösemittel. An der Grenzfläche bildet sich eine Haut, aus der man meterlang einen Nylonfaden ziehen kann.\n\n- **Nukleophil und Elektrophil:** Das Stickstoffatom der NH₂-Gruppe hat ein freies Elektronenpaar. Das Kohlenstoffatom der Gruppe –CO–Cl trägt eine positive Teilladung δ⁺, weil Sauerstoff und Chlor Elektronen wegziehen. Das Elektronenpaar des Stickstoffs greift dieses C-Atom an. Es ist das Nukleophil, das C-Atom das Elektrophil.\n- **Abspaltung:** Cl verlässt das Molekül mit seinem Bindungselektronenpaar, und der Stickstoff gibt ein H⁺ ab. Zusammen entsteht HCl, ein kleines Molekül. Es bleibt eine Amidgruppe –CO–NH– zurück.\n- **Weiterwachsen:** Am Ende des neuen Moleküls sitzen weiterhin reaktive Gruppen, nämlich NH₂ und COCl. Deshalb geht die Reaktion weiter. Das nennt man Polykondensation. Jede Verknüpfung spaltet ein kleines Molekül ab. Aus je 100 Molekülen beider Sorten, zusammen 200, wird nach 199 Verknüpfungen eine einzige Kette.\n- **Polyester:** Mit einem Alkohol als Nukleophil und einer Säure bei Hitze entsteht die Estergruppe –CO–O– und Wasser. Das Produkt ist ein Polyester.\n- **Typischer Fehler:** Eine reaktive Gruppe pro Molekül genügt nicht. Dann endet die Kette an dieser Stelle.\n\nJetzt bist du dran, am Beispiel **„Eine Jacke aus Polyester“**:\n\nFleecejacken bestehen meist aus dem Polyester PET. Seine Bausteine sind Ethan-1,2-diol, HO–CH₂–CH₂–OH, und Terephthalsäure, HOOC–C₆H₄–COOH. C₆H₄ ist ein Ring aus sechs Kohlenstoffatomen, an dem sich die beiden Carboxygruppen gegenüberliegen. Beim Erhitzen bilden sich Ketten, und Wasser wird abgespalten.\n\n**a)** Ein Molekül Ethan-1,2-diol verbindet sich mit einem Molekül Terephthalsäure. Erkläre mit den Begriffen Nukleophil und Elektrophil, welches Atom welches angreift und aus welchen Teilen das Wassermolekül entsteht. Stell die Gleichung für diesen ersten Schritt auf.\n\n**b)** Stell die Gleichung für *n* Moleküle jeder Sorte auf. Wie viele Wassermoleküle werden frei, wenn aus je 150 Molekülen eine einzige Kette entsteht?\n\n**c)** In einem verwandten Polyester steckt statt Ethan-1,2-diol das Propan-1,3-diol, HO–(CH₂)₃–OH. Drei Moleküle davon und zwei Moleküle Terephthalsäure verbinden sich zu einer kurzen Kette. Gib ihre Formel an. Danach ist im Gemisch keine Säure mehr übrig. Nimm an, dass Hydroxygruppen nur mit Carboxygruppen reagieren. Warum wächst die Kette nicht weiter, obwohl jeder Baustein zwei reaktive Gruppen hatte? Was müsste man zugeben?\n\nSchreib mir deine Überlegungen. Wenn etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "954b55d6-8a2b-533d-8aff-dadaf6306916"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b942490-ad8f-52ba-8c5a-f8a9792b7db5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Möglichkeit 2: Das aktuelle Ziel bleibt offen, und ich wechsle zu einer Prüfung. Ich nehme „Zwei Drucker in der Werkstatt“, weil das nach Vergleichen und Auswerten klingt und ich dafür kein Labor brauche.",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Drucker in der Werkstatt\n\nDas ist eine Prüfung (maximal 12 Punkte). Du bearbeitest sie allein und gibst sie einmal komplett ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder Tipps geben. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Das Ziel „Kunststoffkreisläufe …“ bleibt offen.\n\n**Aufgabe**\n\nIn einer Schulwerkstatt stehen zwei 3D-Drucker. Drucker 1 schiebt einen Kunststofffaden durch eine heiße Düse und legt ihn Schicht für Schicht ab. Drucker 2 härtet flüssiges Kunstharz mit UV-Licht aus. Hier ist ein vereinfachtes Modell für dieses Harz:\n\n| Stoff | Formel | Hinweis |\n| --- | --- | --- |\n| M | CH₂=CHX | X reagiert nicht. Radikale binden immer an das CH₂-Ende. |\n| Starter | Z–Z | UV-Licht trennt die Bindung zwischen den beiden Z. |\n| Q | CH₂=CH–R–CH=CH₂ | R ist ein Stück Kette, das nicht reagiert. |\n\nDie Werkstatt hat drei Harze aus M und dem Starter. Sie enthalten verschieden viel Q. Auch die Gruppe X ist jedes Mal eine andere, aber für deine Antworten zählt nur die Menge von Q.\n\n| | Harz 1 | Harz 2 | Harz 3 |\n| --- | --- | --- | --- |\n| Moleküle Q auf 100 Moleküle M | 0 | 1 | 30 |\n\n**A · Vom Harz zum Werkstück**\n\nHarz 1 wird kurz belichtet. Danach findet man darin neben langen Ketten auch dieses kleine Molekül:\n\nZ–CH₂–CHX–CH₂–CHX–CHX–CH₂–Z\n\n- Wie ist es entstanden? Gib alle Schritte vom Belichten bis zu diesem Molekül an, als Teilgleichungen oder genau in Worten.\n- Welche Bindung wurde zuletzt geknüpft? Nenn zwei Merkmale der Formel, an denen du das erkennst.\n- Was ändert Q am Bau des fertigen Kunststoffs? Erkläre es mit der Formel von Q.\n- Die Werkstatt braucht drei Teile: einen Dichtring, der nach dem Zusammendrücken zurückfedert, einen Halter, der neben dem heißen Lötkolben steif bleibt, und ein Namensschild, das man später in heißem Wasser neu biegen kann. Wähle für jedes Teil ein Harz, nenn die Kunststoffgruppe, zu der es gehört, und begründe mit dem Bau.\n- Unter dem Harz liegt im Tank von Drucker 2 eine klare Folie. Sie ist durch radikalische Polymerisation aus zwei verschiedenen Monomeren entstanden. Hier ist ein Ausschnitt aus einer Kette. Eine Klammer nennt, was zusätzlich am Kohlenstoffatom davor hängt:\n\n–CF₂–CF₂–CF₂–CF₂–CF₂–CF(CF₃)–CF₂–CF₂–\n\n  Welche Formeln haben die beiden Monomere? Zeig, wie du den Ausschnitt zerlegst. Das Harz härtet direkt auf der Folie aus. Warum binden seine Radikale trotzdem nicht an die Ketten der Folie?\n\n**B · Alles einschmelzen?**\n\nEmil hat Fehldrucke aus Drucker 1 eingeschmolzen und daraus einen neuen Faden gezogen. Jetzt will er misslungene Teile aus allen drei Harzen genauso verwerten. Er sagt: „Beim Aushärten sind aus kleinen Molekülen lange Ketten geworden. Die sind ineinander verschlungen wie im Faden. Ich muss also nur stark genug erhitzen. Dann fließt jedes Teil, und ich habe wieder flüssiges Harz für den Tank.“\n\n- Prüfe den Gedankengang für jedes der drei Harze. Was stimmt, was nicht? Begründe mit dem Bau.\n- Bekommt Emil durch Einschmelzen aus einem der drei wieder flüssiges Harz, das man drucken kann?\n\nSchick mir deine Antworten, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punkte verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+      "expectedStateVersion": 29,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "954b55d6-8a2b-533d-8aff-dadaf6306916"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Harz zum Werkstück**\n\n**Entstehung des kleinen Moleküls (Harz 1):**\n1. Start: Z–Z → 2 Z• (UV-Licht trennt die Bindung, jedes Z behält ein Elektron).\n2. Z• + CH₂=CHX → Z–CH₂–CH•X (das Radikal bindet am CH₂-Ende, die Doppelbindung wird zur Einfachbindung, das Radikal sitzt am CHX).\n3. Wachstum: Z–CH₂–CH•X + CH₂=CHX → Z–CH₂–CHX–CH₂–CH•X\n4. Ein zweites Z• bildet nach Schritt 2 das Radikal Z–CH₂–CH•X. Es wächst nicht weiter.\n5. Abbruch durch Rekombination: Z–CH₂–CHX–CH₂–CH•X + •CHX–CH₂–Z → Z–CH₂–CHX–CH₂–CHX–CHX–CH₂–Z\n\nProbe: 2 Z und 3 M sind verbaut (2 + 1 Einheiten), das passt zur Formel.\n\n**Zuletzt geknüpfte Bindung:** Es ist die C–C-Bindung zwischen den beiden benachbarten CHX-Gruppen. Das erkennt man an zwei Merkmalen:\n- Zwei CHX stehen direkt nebeneinander (Kopf-an-Kopf). Beim Wachstum wechseln sich CH₂ und CHX sonst immer ab.\n- Beide Enden tragen Z und sind gleich aufgebaut (Z–CH₂–…). Kein Ende hat noch ein Radikal, also haben sich zwei Radikale vereinigt.\n\n**Was Q ändert:** Q hat zwei C=C-Doppelbindungen. Eine wird in eine Kette eingebaut, die andere in eine zweite Kette. Dazwischen liegt das Stück R als Brücke. Die Ketten sind dann durch Atombindungen verknüpft und bilden ein Netz (Vernetzung). Je mehr Q, desto engmaschiger ist das Netz.\n\n**Die drei Teile:**\n- Dichtring, der zurückfedert: Harz 2 (1 Q auf 100 M). Er ist weitmaschig vernetzt und gehört zu den Elastomeren. Die Kettenstücke zwischen den Brücken sind beweglich und lassen sich dehnen. Die Brücken ziehen alles zurück in die Ausgangslage.\n- Halter neben dem Lötkolben: Harz 3 (30 Q auf 100 M). Er ist engmaschig vernetzt und gehört zu den Duroplasten. Die Ketten sind durch viele Brücken fixiert, also steif, und sie erweichen auch bei Hitze nicht.\n- Namensschild, später neu biegbar: Harz 1 (kein Q). Es ist unvernetzt und gehört zu den Thermoplasten. Die Ketten halten nur durch schwache Kräfte zusammen. In heißem Wasser können sie aneinander gleiten, und beim Abkühlen wird das Schild wieder fest.\n\n**Folie:** Ich zerlege den Ausschnitt in Paare aus je zwei C-Atomen:\n(–CF₂–CF₂–)(–CF₂–CF₂–)(–CF₂–CF(CF₃)–)(–CF₂–CF₂–)\n\nDaraus ergeben sich zwei Monomere:\n- Tetrafluorethen CF₂=CF₂\n- Hexafluorpropen CF₂=CF–CF₃ (die Einheit –CF₂–CF(CF₃)– hat das CF₂-Ende zuerst, passend zum CH₂-Ende-Prinzip)\n\n**Warum die Radikale nicht an die Folie binden:** Die Ketten der Folie sind gesättigt und haben nur C–C- und C–F-Einfachbindungen, also keine C=C-Doppelbindung, an die ein Radikal addieren könnte. Es gibt auch keine C–H-Bindung, aus der ein Radikal ein H abspalten könnte. Die C–F-Bindungen sind sehr stabil, und die F-Atome schirmen das Kohlenstoffgerüst ab. Die Radikale finden also keinen Angriffspunkt.\n\n**B · Alles einschmelzen?**\n\n**Emils Gedankengang:**\n- Harz 1: Das stimmt. Die Ketten sind nur verschlungen und durch schwache Kräfte gehalten. Beim Erhitzen gleiten sie aneinander vorbei, und das Teil schmilzt. Das geht wie beim Faden.\n- Harz 2: Das stimmt nur teilweise. Die Ketten sind nicht nur verschlungen, sondern auch durch Atombindungen (Brücken aus Q) verknüpft. Sie können nicht frei gleiten. Das Teil wird weich und quillt, aber es fließt nicht. Bei sehr starker Hitze brechen eher Bindungen, und das Material zersetzt sich.\n- Harz 3: Das stimmt nicht. Das engmaschige Netz ist ein einziges Riesenmolekül. Es schmilzt nicht und zersetzt sich bei Hitze.\n\n**Wieder druckbares Harz?** Nein, bei keinem der drei. Harz 1 lässt sich zwar schmelzen, aber die Schmelze besteht weiter aus sehr langen Ketten und ist zäh. Ein Harz für Drucker 2 braucht dagegen kleine, flüssige Moleküle M und Starter. Die Polymerisation lässt sich nicht einfach durch Erhitzen rückgängig machen, weil das Rückgrat aus festen C–C-Bindungen besteht. Aus Harz 1 bekommt Emil einen neuen Faden für Drucker 1, aber kein Harz. Harz 2 und 3 kann er überhaupt nicht einschmelzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **11,5 von 12 Punkten** erreicht und die Prüfung bestanden. Nach meiner Einschätzung ist das Lernziel „Zwei Drucker in der Werkstatt“ gemeistert und gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A · Entstehung des Moleküls (3 von 3):** Du hast Start, Anlagerung am CH₂-Ende, Wachstum und Rekombination der beiden Ketten richtig beschrieben. Als zuletzt geknüpfte Bindung hast du die zwischen den beiden CHX-Gruppen erkannt. Deine zwei Merkmale waren die Kopf-an-Kopf-Stelle CHX–CHX und die beiden Z, die an CH₂-Gruppen hängen. Dein Schritt 4 war etwas knapp formuliert, das Ergebnis stimmt aber.\n- **A · Q und die drei Teile (3 von 3):** Du hast erklärt, dass Q mit seinen zwei Doppelbindungen zwei Ketten verbrückt. Die Zuordnung war richtig:\n  - Dichtring: Harz 2, Elastomer.\n  - Halter: Harz 3, Duroplast.\n  - Namensschild: Harz 1, Thermoplast.\n- **A · Folie (3 von 3):** Du hast die Kette in Paare zerlegt und CF₃ als Seitengruppe behandelt. So kamst du auf CF₂=CF₂ und CF₂=CF–CF₃. Dass die Radikale an der Folie keine Doppelbindung finden, hast du richtig begründet.\n- **B · Emil (2,5 von 3):**\n  - Bei Harz 1 hast du Emil zugestimmt.\n  - Bei den Harzen 2 und 3 hast du ihn widerlegt. Die Ketten sind durch Atombindungen verbunden, deshalb zersetzen sich die Teile, statt zu fließen.\n  - Du hast auch erkannt, dass kein druckbares Harz zurückkommt.\n\n  Einen halben Punkt gab es nicht, weil du die Begründung nicht ganz genau gemacht hast. Die Musterlösung sagt: Flüssiges Harz besteht aus kleinen Molekülen mit Doppelbindungen, und diese sind beim Aushärten verbraucht. Die Schmelze aus Harz 1 besteht aus langen Ketten ohne Doppelbindungen und würde unter UV-Licht nicht mehr aushärten. Du hast gesagt, dass kleine Moleküle fehlen und die Polymerisation nicht einfach rückgängig geht. Das geht in dieselbe Richtung, nennt aber die verbrauchten Doppelbindungen nicht.\n\nDas Ziel „Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen“ ist weiter offen. Dein Teil 1 dort bleibt als gute Grundlage, und du kannst später mit echten Quellen weitermachen.\n\nSoll es mit dem nächsten Thema weitergehen, oder möchtest du noch Fragen zu dieser Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+      "expectedStateVersion": 30,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "998ced7f-8c83-5fea-8220-52c27c53a771",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "954b55d6-8a2b-533d-8aff-dadaf6306916"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.1,
+    "learner": 30.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Diese Ziele stehen jetzt zur Auswahl:\n\n**Prüfungen:**\n- Zwei Schläuche, eine Analyse (Polyamide: Bildung, Gleichung, Bausteine und Kettenlänge)\n- Drei Teile einer Drohne (thermische Daten, Kräfte zwischen den Ketten, Mischungen mit Zusätzen)\n- Schwarzes Vlies, rote Beeren (Abdeckungen bewerten, Sammelanteil zurückrechnen, Aussage über Makromoleküle prüfen)\n- ABS-Gehäuse im Recyclinglabor\n- Biokunststoff aus Milchsäure\n\n**Zum Lernen mit Coaching:**\n- Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen (dein offenes Ziel). Das brauchst du nur anzugehen, wenn du echte Quellen öffnen kannst.\n\nDie Prüfung „Zwei Schläuche, eine Analyse“ passt thematisch gut an das an, was du gerade gezeigt hast, denn sie fragt nach Aufbau und Bausteinen von Polymeren. „Schwarzes Vlies, rote Beeren“ knüpft dagegen an deine Gurkenaufgabe an und braucht ebenfalls keine Webseiten.\n\nWelches Ziel möchtest du angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Schläuche, eine Analyse\n\nDas ist wieder eine Prüfung (maximal 12 Punkte). Du bearbeitest sie allein und gibst sie einmal komplett ab. Vor der Abgabe kann ich nichts prüfen oder bestätigen und gebe keine Tipps. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt.\n\n**Aufgabe**\n\nBiegsame Schläuche für Druckluft bestehen oft aus Polyamiden. So heißen Kunststoffe, deren Bausteine durch Amidgruppen, –CO–NH–, verbunden sind. Ein Labor soll zwei solche Schläuche unterscheiden.\n\n**A · Zwei Schläuche**\n\nSchlauch 1 entsteht aus einem einzigen Baustein, der 11-Aminoundecansäure, H₂N–(CH₂)₁₀–COOH. Man gewinnt sie aus Rizinusöl. In der heißen Masse stoßen die Moleküle ständig zusammen. Treffen zwei Aminogruppen aufeinander, geschieht nichts. Trifft eine Aminogruppe auf eine Carboxygruppe, kann eine Amidgruppe entstehen, und ein Wassermolekül wird frei.\n\n- Erkläre diesen Unterschied mit den Begriffen Nukleophil und Elektrophil. Beschreib dabei, welches Elektronenpaar wo angreift und warum gerade dort, welche Bindung entsteht, welche sich löst und woher die Teile des Wassermoleküls kommen. Du darfst in Worten und mit Teilgleichungen antworten.\n- Stell die Gleichung auf, nach der n Moleküle 11-Aminoundecansäure eine einzige Kette bilden. Wie viele Wassermoleküle werden frei, wenn es 500 Moleküle sind? Begründe die Zahl.\n\nAuch Schlauch 2 ist beim Erhitzen unter Abspaltung von Wasser entstanden. Bekannt ist nur ein Ausschnitt seiner Kette. Er beginnt und endet mitten in einem Baustein:\n\n…–(CH₂)₇–CO–NH–(CH₂)₁₀–NH–CO–(CH₂)₁₀–CO–NH–(CH₂)₅–…\n\n- Aus welchen Bausteinen ist diese Kette entstanden? Gib ihre Formeln an und begründe.\n- Eine Analyse misst nur, in welchem Verhältnis Kohlenstoff, Wasserstoff, Stickstoff und Sauerstoff vorkommen. Sie liefert für beide Schläuche dasselbe. Zeig das an je zwei Bausteinen, die in der Kette aufeinanderfolgen.\n- Lies dann beide Ketten von links nach rechts: Worin unterscheiden sie sich trotzdem?\n\n**B · Ein wenig Ethansäure**\n\nEin Betrieb gibt vor dem Erhitzen etwas Ethansäure, CH₃–COOH, zur 11-Aminoundecansäure. Jonas erklärt: „Ethansäure hat auch eine Carboxygruppe. Sie bildet mit einer Aminogruppe eine Amidgruppe und wird so zum Teil der Kette. Mehr Bausteine ergeben längere Ketten.“\n\n- Was stimmt daran, was nicht? Begründe mit der Formel des Moleküls, das aus einem Molekül Ethansäure und einem Molekül 11-Aminoundecansäure entsteht.\n- Auf 1000 Moleküle 11-Aminoundecansäure kommen 4 Moleküle Ethansäure. Am Ende haben alle Aminogruppen und alle Moleküle Ethansäure reagiert. Ringe bilden sich nicht. Wie viele Ketten gibt es dann, und wie viele Bausteine 11-Aminoundecansäure enthält eine Kette im Mittel? Begründe.\n\nSchick mir deine Antworten, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punkte verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "954b55d6-8a2b-533d-8aff-dadaf6306916"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.9
+   }
+  }
+ ]
+}

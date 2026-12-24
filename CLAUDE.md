@@ -105,7 +105,7 @@ already holds such a goal keeps it (`former-preparations-20261217.json`). A clus
 or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. All 247 blocks
 are built since 24 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with
 the prerequisites of every goal read and completed, new goal images where the old ones were wrong and seven card decks
-in both languages. The walk in chat is open. It goes half-year by half-year, starting with E1, E2 and Q1. The Land
+in both languages. The walk in chat is under way. The first 47 blocks have M9, and the report names them. The Land
 views and their official rows follow after it.
 
 **M8 for the map, M9 for the learning (Product Owner, 17 December 2026).**

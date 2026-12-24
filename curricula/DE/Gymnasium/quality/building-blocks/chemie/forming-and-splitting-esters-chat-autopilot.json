@@ -1,0 +1,843 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b7649e7d-e841-5ac4-a66e-a43fa337ad69",
+ "label": "forming-and-splitting-esters",
+ "title": "Ester bilden und wieder spalten",
+ "taskId": "4db108fc-7d89-5403-8017-3c53a3fea4bb",
+ "contentSha256": "sha256:82c84f6981bd1e2288925ce6a4fde583c1b1c62bcd3b2cc1e33a7d2a163ac1cf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 83 the backend offered 70b34ae7-4481-590c-9a02-516464750832 with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2ae85b00a1d4374424ddf76181fdfefba20c6476d0fb3d16ec7292d41b39f8c8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 15,
+  "sequence": [
+   "when-one-formula-is-not-enough",
+   "bromine-at-the-double-bond",
+   "from-monomer-to-plastic",
+   "polyesters-and-polyamides",
+   "tailor-made-plastics",
+   "judging-plastics",
+   "why-the-carboxy-group-is-acidic",
+   "forming-and-splitting-esters"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 102,
+  "conversations": 19,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q1-gk/autopilot/walk-autopilot-transcript-102.json",
+   "finalSha256": "sha256:d728a5c31de34121e17af98c72c9dd331a21c62323b177f4354fe04685f8bad1",
+   "sha256": "sha256:32c4b0f1d9800984db327099548c1882824507546c6dedfc64353f72e18c346c",
+   "bytes": 405211,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 50,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 81,
+   "firstGoalId": "70b34ae7-4481-590c-9a02-516464750832",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 83
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "70b34ae7-4481-590c-9a02-516464750832",
+     "completed": true,
+     "turn": 84,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+     "completed": true,
+     "turn": 87,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "62de1c6e-8581-5345-a0a6-773427cb6db7",
+     "completed": true,
+     "turn": 89,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 85,
+   "conversation": 16,
+   "stoppedAtGoalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 17,
+   "turn": 86,
+   "newLearningSession": true,
+   "resumedAtGoalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4db108fc-7d89-5403-8017-3c53a3fea4bb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1ae17ba90245966d3a271aa4f27129daec11f717c68dbc6a53a3dcb4688c5bec",
+    "rubricRevision": "sha256:341464a8f44e323db77659e37c741ba5018de613f50b594eef1242760b4a8721",
+    "fingerprint": "sha256:bc7ce7456ef335e2d76e55aef479fbbebd7984f03920db25f0cd8b78cc1fcdd6",
+    "passedAt": "2026-12-24T15:36:51.115553Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 90,
+   "taskCoverage": 1,
+   "handedInTurn": 91,
+   "evaluatedInTurn": 91,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 91,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 91,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1ae17ba90245966d3a271aa4f27129daec11f717c68dbc6a53a3dcb4688c5bec",
+    "rubricRevision": "sha256:341464a8f44e323db77659e37c741ba5018de613f50b594eef1242760b4a8721",
+    "fingerprint": "sha256:bc7ce7456ef335e2d76e55aef479fbbebd7984f03920db25f0cd8b78cc1fcdd6",
+    "passedAt": "2026-12-24T15:36:51.115553Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "toTitle": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+   "to": {
+    "block": "radicals-in-chain-reactions",
+    "unitId": "c219686a-d0c5-5cf8-91e2-184a522e6b4b"
+   },
+   "turn": 91,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 83,
+   "goalId": "70b34ae7-4481-590c-9a02-516464750832",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 87,
+   "goalId": "62de1c6e-8581-5345-a0a6-773427cb6db7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 89,
+   "goalId": "4db108fc-7d89-5403-8017-3c53a3fea4bb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 91,
+   "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 16,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:33:08.961Z",
+   "endedAt": "2026-12-24T15:34:42.818Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 17,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:34:43.503Z",
+   "endedAt": "2026-12-24T15:37:02.817Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "70b34ae7-4481-590c-9a02-516464750832": "Esterbildung aus Beobachtungen ableiten",
+  "667bc303-e9b8-570b-84f1-61cc8bdfd006": "Esterreaktionen und ihre Reversibilität deuten",
+  "62de1c6e-8581-5345-a0a6-773427cb6db7": "Estereigenschaften erklären und Verwendungen begründen",
+  "4db108fc-7d89-5403-8017-3c53a3fea4bb": "Die alte Haustür",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten"
+ },
+ "cost": {
+  "coachUsd": 1.4684,
+  "learnerUsd": 0.1901,
+  "totalUsd": 1.6585
+ },
+ "startedAt": "2026-12-24T15:33:08.961Z",
+ "finishedAt": "2026-12-24T15:37:02.817Z",
+ "transcript": [
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halogenkohlenwasserstoffe quellenkritisch bewerten\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du davon schon erledigt? Zum Beispiel einen Stoff ausgewählt oder Quellen gefunden. Dann knüpfen wir daran an, statt von vorne anzufangen.\n\n**Worum es geht:** Eine Haarspraydose aus den 70ern wirbt mit „Ungiftig und nicht brennbar“. Das Treibgas war ein FCKW, z. B. CCl₂F₂. Die Werbung stimmte sogar. Trotzdem sind FCKW heute verboten. Warum?\n\n- **Nutzen:** FCKW reagieren mit fast nichts. Deshalb sind sie nicht brennbar und nicht giftig.\n- **Folge:** Genau weil sie so reaktionsträge sind, baut sie unten nichts ab. Sie steigen bis in die Ozonschicht auf. Dort spaltet UV-Licht ein Chloratom ab, und das zerstört in einem Kreislauf sehr viele Ozonmoleküle. Dadurch kommt mehr UV-Licht am Boden an, und das Hautkrebsrisiko steigt.\n- **Quellenkritik:** Der Hersteller beantwortet nur die Frage, ob das Gas dem schadet, der sprüht. Zur Ozonschicht zählt die Fachveröffentlichung von Molina und Rowland (Nature, 1974) mehr, weil Messwerte und Rechnung offenliegen und andere sie nachprüfen konnten.\n- **Typischer Denkfehler:** Aus „ungiftig“ folgt nicht „harmlos“.\n\n**Deine Aufgabe: „Ein nützlicher Stoff mit Folgen“**\n\nWähle einen dieser Stoffe:\n- **Tetrachlorethen** in der Textilreinigung\n- **Tetrafluorethan (R 134a)** in Auto-Klimaanlagen\n- **DDT** gegen Mücken, die Malaria übertragen\n\nRecherchiere selbst und beantworte:\n1. Welche Eigenschaft macht den Stoff für diesen Zweck nützlich? Was bewirkt er bei **Menschen** und was in der **Umwelt**, wenn er freikommt?\n2. Nutze **mindestens zwei echte Quellen**, von denen keine nur die andere wiedergibt. Gib zu jeder Verfasser oder herausgebende Stelle, Titel, Datum und Adresse an. Fehlt das Datum, nenne den Tag, an dem du sie gelesen hast. Schreib aus jeder Quelle **einen Satz wörtlich** ab, auf den du dich stützt, und kennzeichne ihn als Zitat. Eine Chatbot-Antwort zählt nicht als Quelle, auch meine nicht.\n3. **Prüf die Quellen:** Wer spricht, mit welcher Absicht, und womit ist die Aussage belegt? Welcher Quelle traust du bei welcher Frage mehr?\n4. **Wäge ab:** Soll man den Stoff für diesen Zweck weiter verwenden? Trenne dabei, was Tatsache ist und wie viel sie für dich zählt.\n\nFür welchen Stoff entscheidest du dich? Wenn du vorher Fragen hast, etwa wie man gute Quellen findet, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "70b34ae7-4481-590c-9a02-516464750832"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Esterbildung aus Beobachtungen ableiten\n\nIch habe das erste der drei Ziele genommen. Es ist die Grundlage für das zweite (Estereigenschaften). Wenn du lieber ein anderes möchtest, sag Bescheid.\n\n**Kurz zum Einstieg:** Ethansäure (riecht nach Essig), der Alkohol 3-Methylbutan-1-ol (riecht stechend) und ein paar Tropfen Schwefelsäure werden erwärmt. Danach riecht es nach **Banane**. Woher kommt der Geruch?\n\n- **Kontrollen:** Ein Glas ohne Alkohol, eines ohne Säure, sonst alles gleich. Keines riecht nach Banane. Der Geruch entsteht also nur, wenn Säure und Alkohol zusammenkommen. Das spricht für einen **neuen Stoff**.\n- **Masse:** Der neue Stoff wiegt 130 u. Säure (60 u) und Alkohol (88 u) zusammen wiegen 148 u. Es fehlen 18 u, genau ein Wassermolekül:\n\n  CH₃–COOH + HO–C₅H₁₁ → CH₃–COO–C₅H₁₁ + H₂O\n\n- Das ist eine **Kondensation**: Zwei Moleküle verbinden sich, und ein kleines Molekül (hier Wasser) wird frei. Die neue Gruppe **–COO–** ist die **Estergruppe**.\n- Die **Schwefelsäure** steht nicht in der Gleichung. Sie beschleunigt die Reaktion und ist am Ende noch da, sie ist also ein **Katalysator**.\n- **Typischer Fehler:** Die beiden Formeln nur aneinanderhängen und das Wasser vergessen.\n\n---\n\n**Aufgabe: Vier Gläser, ein neuer Geruch**\n\nButansäure, CH₃–CH₂–CH₂–COOH, riecht nach ranziger Butter. Im Fachraum erwärmt man vier Reagenzgläser gleich lange und gießt den Inhalt dann auf Wasser. Butansäure und Ethanol, HO–CH₂–CH₃, mischen sich beide in jedem Verhältnis mit Wasser.\n\n| Glas | Inhalt | Beobachtung (Beispieldaten) |\n| --- | --- | --- |\n| 1 | Butansäure, Ethanol, Schwefelsäure | riecht vor allem nach Ananas, oben schwimmt eine dünne Schicht |\n| 2 | Butansäure, Schwefelsäure | riecht ranzig, keine Schicht |\n| 3 | Ethanol, Schwefelsäure | riecht nach Ethanol, keine Schicht |\n| 4 | Butansäure, Ethanol | riecht ranzig, keine Schicht |\n\nButansäure schäumt mit Natron. Die Schicht aus Glas 1 wird abgetrennt und gereinigt. Sie schäumt **nicht** mit Natron.\n\n1. Woran erkennst du, dass aus Butansäure und Ethanol zusammen ein neuer Stoff entstanden ist? Nutze die Gerüche, die Schicht und die Natronprobe. Was verrät Glas 4 über die Schwefelsäure?\n2. Stell die Gleichung mit Halbstrukturformeln auf. Prüfe sie, indem du auf beiden Seiten alle Atome zählst.\n3. Ein anderer Ester der Butansäure hat die Summenformel C₇H₁₄O₂. Aus welchem Alkohol ist er entstanden? Es gibt zwei Möglichkeiten. Finde beide.\n\nDu kannst alles auf einmal beantworten oder Schritt für Schritt vorgehen. Fang am besten mit Teil 1 an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "70b34ae7-4481-590c-9a02-516464750832",
+      "expectedStateVersion": 37,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70b34ae7-4481-590c-9a02-516464750832",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70b34ae7-4481-590c-9a02-516464750832",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70b34ae7-4481-590c-9a02-516464750832",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Woran man den neuen Stoff erkennt**\n- Nur Glas 1 riecht nach Ananas. Butansäure allein (Glas 2) und Ethanol allein (Glas 3) tun das nicht.\n- Beide Ausgangsstoffe mischen sich mit Wasser, trotzdem schwimmt bei Glas 1 eine Schicht oben. Das muss also ein anderer Stoff sein, der sich schlechter mit Wasser mischt.\n- Butansäure schäumt mit Natron, die gereinigte Schicht nicht. Sie ist also keine Butansäure und hat keine saure COOH-Gruppe mehr.\n\nGlas 4 zeigt, dass ohne Schwefelsäure in der gleichen Zeit nichts Merkliches passiert. Sie beschleunigt also die Reaktion (Katalysator). Dass ohne sie gar nichts reagiert, folgt daraus nicht, vielleicht ist es nur sehr langsam. Und allein macht sie den Geruch auch nicht (Glas 2 und 3).\n\n**2. Gleichung**\n\nCH₃–CH₂–CH₂–COOH + HO–CH₂–CH₃ → CH₃–CH₂–CH₂–COO–CH₂–CH₃ + H₂O\n\n| Atome | links | rechts |\n|---|---|---|\n| C | 4 + 2 = 6 | 6 |\n| H | 8 + 6 = 14 | 12 + 2 = 14 |\n| O | 2 + 1 = 3 | 2 + 1 = 3 |\n\nPasst.\n\n**3. Alkohol zu C₇H₁₄O₂**\n\nAlkohol = Ester + Wasser − Säure:\nC₇H₁₄O₂ + H₂O − C₄H₈O₂ = C₃H₈O\n\nDie zwei Möglichkeiten sind:\n- Propan-1-ol: CH₃–CH₂–CH₂–OH\n- Propan-2-ol: CH₃–CH(OH)–CH₃\n\nProbe: C₄H₈O₂ + C₃H₈O = C₇H₁₆O₃, minus H₂O ergibt C₇H₁₄O₂.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gute Abgabe! Alles ist richtig und gut begründet:\n\n- **Teil 1:** Du hast alle drei Hinweise sauber ausgewertet: den neuen Geruch, die Schicht trotz wasserlöslicher Ausgangsstoffe und den fehlenden Schaum mit Natron als Zeichen, dass keine COOH-Gruppe mehr da ist. Bei Glas 4 hast du genau unterschieden: Die Beobachtung zeigt, dass die Schwefelsäure die Reaktion beschleunigt. Dass ohne sie gar nichts reagiert, folgt daraus nicht. Diese Vorsicht beim Schließen ist genau richtig.\n- **Teil 2:** Die Kondensation zum Butansäureethylester ist korrekt aufgestellt, mit Wasser als Nebenprodukt. Die Atombilanz stimmt (C 6/6, H 14/14, O 3/3).\n- **Teil 3:** Du hast elegant zurückgerechnet (Ester + Wasser − Säure = C₃H₈O) und beide Alkohole gefunden, Propan-1-ol und Propan-2-ol, dazu eine Probe gemacht.\n\nDamit ist das Lernziel **„Esterbildung aus Beobachtungen ableiten“** nach meiner Einschätzung gemeistert und gespeichert. 🎉\n\nAls Nächstes käme **„Esterreaktionen und ihre Reversibilität deuten“**. Darin geht es darum, wie Ester wieder gespalten werden und warum das mit Säure anders ausgeht als mit Lauge. Möchtest du weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "70b34ae7-4481-590c-9a02-516464750832",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "70b34ae7-4481-590c-9a02-516464750832",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 16,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Arbeit heute! Dein Fortschritt ist gespeichert. Wenn du weitermachen willst, starte einfach auf skillpilot.com wieder mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 17,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Esterreaktionen und ihre Reversibilität deuten\n\n**Kurz zum Einstieg: Woher kommt der Essiggeruch?**\nIn einer alten Filmdose im Archiv riecht es nach Essig, obwohl nur ein Filmband darin liegt. Das Filmband enthält viele Estergruppen (CH₃–COO–R′). Wasser aus der feuchten Luft spaltet diese Gruppen. Dabei entsteht Ethansäure, und die riecht nach Essig.\n\nZwei Fälle musst du dabei unterscheiden:\n\n- **Sauer (Hydrolyse mit Wasser):** Ester + H₂O ⇌ Carbonsäure + Alkohol\n  Die Reaktion ist **reversibel**. Sie bleibt bei einem Gemisch aus Ester, Säure und Alkohol stehen. Gibt man mehr Wasser dazu, wird mehr Ester gespalten. Gibt man mehr Alkohol dazu, bildet sich mehr Ester zurück.\n- **Alkalisch (mit Lauge, OH⁻):** Ester + OH⁻ → Carboxylat-Ion + Alkohol\n  Die Reaktion ist **praktisch irreversibel**. Im Carboxylat-Ion R–COO⁻ verteilt sich die Ladung auf beide Sauerstoffatome, deshalb ist es stabil. Ein Alkohol greift es praktisch nicht an. Jede Estergruppe verbraucht ein OH⁻. Das Ion bleibt gelöst und riecht nicht.\n\n---\n\n**Deine Aufgabe: „Birnenduft im Putzmittel“**\n\nEine Firma mischt denselben Birnenduft in zwei Reiniger. Der Duftstoff ist ein Ester der Ethansäure: **CH₃–COO–C₆H₁₃**. Nach vier Wochen im Regal prüft sie den Geruch (erfundene Beispieldaten):\n\n| Reiniger | pH-Wert | Geruch |\n| --- | --- | --- |\n| für das Bad | 3 | schwächer nach Birne, dazu etwas nach Essig |\n| für den Backofen | 12 | weder nach Birne noch nach Essig |\n\n1. Stell für beide Reiniger die Gleichung auf. Erkläre damit, warum nur einer nach Essig riecht.\n2. Jemand schlägt vor, mehr von dem Alkohol **HO–C₆H₁₃** zuzugeben, damit sich der Duftstoff zurückbildet. In welchem Reiniger kann das überhaupt klappen, in welchem nicht? Begründe.\n3. Kaugummi enthält manchmal Glycerintriacetat, **(CH₃–COO)₃C₃H₅**. An jedem der drei Kohlenstoffatome in der Mitte hängt eine Estergruppe. Wie viele Hydroxid-Ionen verbraucht ein Molekül, wenn Lauge es vollständig spaltet? Welche Teilchen entstehen, und wie viele von jedem? Stell die Gleichung auf.\n\nDu kannst die Teile nacheinander oder alle auf einmal schicken. Wenn du irgendwo hängst, frag einfach nach, dann erkläre ich dir den Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.2
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gleichungen**\n\nBadreiniger (pH 3, sauer, H⁺ als Katalysator):\nCH₃–COO–C₆H₁₃ + H₂O ⇌ CH₃–COOH + HO–C₆H₁₃\n\nBackofenreiniger (pH 12, alkalisch):\nCH₃–COO–C₆H₁₃ + OH⁻ → CH₃–COO⁻ + HO–C₆H₁₃\n\nIm Bad entsteht Ethansäure. Sie ist flüchtig und riecht nach Essig. Weil es ein Gleichgewicht ist, bleibt noch etwas Ester übrig, deshalb riecht es noch schwach nach Birne.\nIm Backofenreiniger entsteht statt der Säure das Acetat-Ion. Als Ion bleibt es gelöst und riecht nicht. Der Ester ist praktisch vollständig gespalten, deshalb riecht es auch nicht mehr nach Birne.\n\n**2. Mehr Alkohol zugeben**\n\nIm Badreiniger kann das klappen: Die Reaktion ist reversibel, und mehr Alkohol verschiebt das Gleichgewicht nach links zum Ester. Weil aber sehr viel Wasser da ist, bildet sich wahrscheinlich nicht alles zurück.\n\nIm Backofenreiniger klappt es nicht: Die Ladung im CH₃–COO⁻ ist auf beide O-Atome verteilt, das Ion ist stabil und der Alkohol greift es praktisch nicht an.\n\n**3. Glycerintriacetat**\n\nDrei Estergruppen, also werden 3 OH⁻ verbraucht:\n(CH₃–COO)₃C₃H₅ + 3 OH⁻ → 3 CH₃–COO⁻ + C₃H₅(OH)₃\n\nEs entstehen 3 Acetat-Ionen und 1 Molekül Glycerin.\n\nProbe: links C 9, H 14 + 3 = 17, O 6 + 3 = 9, Ladung 3−. Rechts C 6 + 3 = 9, H 9 + 8 = 17, O 6 + 3 = 9, Ladung 3−. Passt.",
+   "coach": [
+    "Sehr stark, alles richtig gelöst:\n\n- **Gleichungen:** Beide Gleichungen stimmen, auch die Pfeile: ⇌ im sauren Reiniger, → im alkalischen. Den Essiggeruch erklärst du über die flüchtige Ethansäure. Den Rest Birnenduft führst du richtig darauf zurück, dass sich ein Gleichgewicht einstellt. Und dass im Backofenreiniger gar nichts riecht, begründest du mit dem gelösten Acetat-Ion und der vollständigen Spaltung.\n- **Mehr Alkohol:** Du sagst richtig, dass das nur im sauren Reiniger klappen kann. Mit dem Carboxylat-Ion begründest du, warum es im alkalischen Reiniger nicht geht. Dass der Wasserüberschuss die Rückbildung begrenzt, ist eine gute Ergänzung.\n- **Glycerintriacetat:** 3 OH⁻ werden verbraucht, es entstehen 3 Acetat-Ionen und 1 Molekül Glycerin. Deine Probe für Atome und Ladung ist vollständig und korrekt.\n\nDamit hast du nach meiner Einschätzung **dieses Lernziel, „Esterreaktionen und ihre Reversibilität deuten“, gemeistert**, und das ist jetzt gespeichert. 🎉\n\nAls Nächstes käme das Thema **„Estereigenschaften erklären und Verwendungen begründen“**. Sollen wir weitermachen, oder hast du zu den Esterreaktionen noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "667bc303-e9b8-570b-84f1-61cc8bdfd006",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62de1c6e-8581-5345-a0a6-773427cb6db7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62de1c6e-8581-5345-a0a6-773427cb6db7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Estereigenschaften erklären und Verwendungen begründen\n\n**Worum es geht:** Öffnest du im Bus eine Tüte Apfelringe, riecht man das noch drei Reihen weiter. Ein Fettfleck auf der Hose riecht dagegen kaum und verschwindet auch nach Wochen nicht von selbst. In beiden Fällen sind Ester im Spiel. Warum verhalten sie sich so verschieden?\n\nDer Schlüssel liegt in den Kräften zwischen den Molekülen. Vergleiche drei Stoffe, deren Moleküle alle 102 u wiegen:\n\n| Stoff | Molekül | Siedetemperatur |\n| --- | --- | --- |\n| Butansäuremethylester | CH₃–CH₂–CH₂–COO–CH₃ | 103 °C |\n| Hexan-1-ol | CH₃–(CH₂)₅–OH | 157 °C |\n| Pentansäure | CH₃–(CH₂)₃–COOH | 186 °C |\n\n- **Alkohol und Säure** haben je ein H-Atom am Sauerstoff. Ihre Moleküle halten sich deshalb über **Wasserstoffbrücken** fest.\n- **Im Ester** sitzen alle H-Atome am Kohlenstoff. Zwischen seinen Molekülen wirken nur **Dipol-Dipol-Wechselwirkungen und Van-der-Waals-Kräfte**. Deshalb siedet er am niedrigsten, verdunstet schon bei Zimmertemperatur und riecht.\n- **Häufiger Irrtum:** „Zwei O-Atome, also bilden Estermoleküle untereinander Wasserstoffbrücken.“ Das ist falsch. Die freien Elektronenpaare am Sauerstoff können eine Wasserstoffbrücke nur *annehmen*. Das passende H-Atom muss ein anderes Molekül mitbringen, zum Beispiel Wasser. Deshalb lösen sich rund 15 g des Apfelesters in einem Liter Wasser. Mehr verhindert sein unpolarer Rest.\n- **Fett** ist ebenfalls ein Ester, mit drei Estergruppen und drei langen Kohlenwasserstoffketten. Ein Fettmolekül wiegt rund 880 u. Zwischen so großen Molekülen sind die Van-der-Waals-Kräfte stark. Fett verdunstet deshalb praktisch nicht. In Wasser löst es sich auch nicht, weil die unpolaren Ketten überwiegen.\n\n**Daraus folgt für die Verwendung:** Kleine Ester verdunsten schnell, sie eignen sich als Duftstoff oder als Lösemittel. Ester mit langen Ketten bleiben, wo man sie aufträgt, und halten Wasser ab. Sie eignen sich für Cremes.\n\n---\n\n**Deine Aufgabe: „Im Lack und auf der Lippe“**\n\n| Angabe | Ester 1 | Ester 2 |\n| --- | --- | --- |\n| Molekül | CH₃–COO–(CH₂)₃–CH₃ | CH₃–(CH₂)₁₄–COO–(CH₂)₁₅–CH₃ |\n| Schmelztemperatur | −78 °C | 54 °C |\n| Siedetemperatur | 126 °C | über 300 °C |\n| In 1 L Wasser lösen sich | rund 7 g | praktisch nichts |\n\n1. Im Nagellack ist ein Kunststoff in einem Lösemittel gelöst. Der Lack soll in wenigen Minuten trocken sein. Ein Lippenpflegestift soll auch in der Hosentasche bei 35 °C fest bleiben und sich beim Trinken nicht auflösen. Welcher Ester passt wozu? Begründe mit den Daten.\n2. Beide Moleküle haben genau eine Estergruppe. Welche Kräfte wirken in jedem der beiden Stoffe zwischen den Molekülen, und welche nicht? Erkläre damit, warum die Stoffe so verschieden sind.\n3. Ein dritter Stoff hat dieselbe Summenformel wie Ester 1, siedet aber erst bei 205 °C. Was vermutest du über den Bau seiner Moleküle? Gib eine passende Halbstrukturformel an. Wäre er ein gutes Lösemittel für Nagellack?\n\nWenn du irgendwo hängst, frag einfach nach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62de1c6e-8581-5345-a0a6-773427cb6db7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welcher Ester wozu?**\n\n**Ester 1 passt in den Nagellack.** Er ist bei Zimmertemperatur flüssig (Schmelztemperatur −78 °C, Siedetemperatur 126 °C), kann also den Kunststoff lösen und verdunstet dann ziemlich schnell, sodass der Lack trocknet.\n\n**Ester 2 passt in den Lippenpflegestift.** Er schmilzt erst bei 54 °C und bleibt deshalb bei 35 °C fest. In Wasser löst er sich praktisch nicht, also löst er sich beim Trinken nicht auf.\n\n**2. Kräfte zwischen den Molekülen**\n\nIn beiden Stoffen wirken Van-der-Waals-Kräfte und Dipol-Dipol-Wechselwirkungen (wegen der polaren Estergruppe). Wasserstoffbrücken gibt es in keinem der beiden *untereinander*, weil alle H-Atome an C-Atomen sitzen.\n\nDer Unterschied liegt in der Kettenlänge. Ester 1 hat nur 6 C-Atome, Ester 2 hat 32 (16 + 16). Bei Ester 2 ist die Berührungsfläche viel größer, also sind die Van-der-Waals-Kräfte viel stärker. Deshalb ist er fest und siedet erst über 300 °C.\n\nBeim Wasser ist es so: Ester 1 kann mit seinen O-Atomen Wasserstoffbrücken von Wassermolekülen annehmen und hat nur einen kurzen unpolaren Teil, daher lösen sich rund 7 g. Bei Ester 2 überwiegen die langen unpolaren Ketten völlig.\n\n**3. Dritter Stoff**\n\nEster 1 ist C₆H₁₂O₂. Weil der dritte Stoff viel höher siedet (205 °C statt 126 °C), vermute ich, dass er ein H-Atom am Sauerstoff hat und seine Moleküle untereinander Wasserstoffbrücken bilden. Passend wäre eine Carboxylgruppe, also Hexansäure:\n\nCH₃–(CH₂)₄–COOH\n\nProbe: C 6, H 3 + 8 + 1 = 12, O 2. Passt.\n\nEin gutes Lösemittel für Nagellack wäre sie nicht: Sie verdunstet wegen der Wasserstoffbrücken viel langsamer, der Lack bliebe lange klebrig. Außerdem ist sie eine Säure und riecht vermutlich unangenehm.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Wieder eine sehr gute Abgabe:\n\n- **Zuordnung:** Ester 1 gehört in den Nagellack, Ester 2 in den Pflegestift. Beides begründest du sauber mit Schmelztemperatur, Siedetemperatur und Löslichkeit.\n- **Kräfte zwischen den Molekülen:** Du schließt Wasserstoffbrücken zwischen den Estermolekülen richtig aus, weil alle H-Atome am Kohlenstoff sitzen. Den großen Unterschied erklärst du mit den Van-der-Waals-Kräften der langen Ketten (32 statt 6 C-Atome). Gut ist auch dein Hinweis, dass der Ester von Wasser Wasserstoffbrücken nur *annehmen* kann.\n- **Dritter Stoff:** Aus der höheren Siedetemperatur bei gleicher Summenformel schließt du auf ein H-Atom am Sauerstoff. Hexansäure, CH₃–(CH₂)₄–COOH, passt genau, deine Formelprobe stimmt. Und du begründest schlüssig, warum sie als Lösemittel für Nagellack nicht taugt.\n\nDamit hast du nach meiner Einschätzung **dieses Lernziel, „Estereigenschaften erklären und Verwendungen begründen“, gemeistert**, und das ist jetzt gespeichert. 🎉\n\nAls Nächstes steht die Prüfung **„Die alte Haustür“** an. Sie fasst die Esterbildung, die Estereigenschaften und die Spaltung mit Säure und mit Lauge zusammen. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "62de1c6e-8581-5345-a0a6-773427cb6db7",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "62de1c6e-8581-5345-a0a6-773427cb6db7",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4db108fc-7d89-5403-8017-3c53a3fea4bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4db108fc-7d89-5403-8017-3c53a3fea4bb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die alte Haustür\n\nDas ist eine Prüfung. Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst sie einmal komplett ab. Vorher prüfe oder bespreche ich keine Teile und gebe keine Hinweise. Maximal kannst du **12 Punkte** erreichen.\n\n---\n\nEine alte Haustür bekommt einen neuen Anstrich. Vorher muss die alte Farbe herunter. Dabei begegnen dir mehrere Ester. Rechne mit 12 u für ein Kohlenstoffatom, 1 u für ein Wasserstoffatom und 16 u für ein Sauerstoffatom.\n\n### A · Vom Pulver zum Abbeizer\n\nEin Abbeizer weicht alte Farbe auf. Für einen davon erhitzt man im Labor das weiße Pulver Hexandisäure mit viel Methanol und ein paar Tropfen Schwefelsäure. Danach trennt man eine ölige Flüssigkeit P ab und reinigt sie.\n\n| Stoff | Formel | Masse eines Moleküls | mit Natron und Wasser |\n| --- | --- | --- | --- |\n| Hexandisäure | HOOC–(CH₂)₄–COOH | 146 u | schäumt |\n| Methanol | CH₃–OH | 32 u | schäumt nicht |\n| P | gesucht | 174 u | schäumt nicht |\n\nHOOC ist dasselbe wie COOH, nur von der anderen Seite geschrieben. Wie ist ein Molekül P gebaut? Leite das aus der Natronprobe und aus den Massen her und stell die Gleichung auf.\n\nEin Abbeizer soll flüssig sein, damit er in die alte Farbe eindringt, und dort mehrere Stunden bleiben. Drei Stoffe stehen zur Wahl:\n\n| Stoff | Schmelztemperatur | Siedetemperatur |\n| --- | --- | --- |\n| Hexandisäure | 152 °C | 338 °C |\n| P | 10 °C | 227 °C |\n| Propansäuremethylester, CH₃–CH₂–COO–CH₃ | −88 °C | 80 °C |\n\nWelcher Stoff eignet sich, und warum scheiden die beiden anderen aus? Erkläre die Daten mit den Kräften zwischen den Molekülen. Sag dabei auch, warum P flüssig ist, obwohl seine Moleküle schwerer sind als die der Hexandisäure. Einer der ausgeschiedenen Stoffe ist beim neuen Anstrich nützlich. Wofür?\n\nEin zweiter, erfundener Abbeizer enthält den Ester Y. Seine Moleküle wiegen ebenfalls 174 u, aber Y ist nicht P. Man erhitzt Y mit Wasser und etwas Schwefelsäure, bis sich nichts mehr ändert. Außer Wasser und Schwefelsäure findet man dann vier Stoffe. Ihre Moleküle wiegen 62 u, 74 u, 118 u und 174 u. Nur der Stoff mit 74 u schäumt mit Natron. Das Molekül mit 62 u sieht von beiden Enden aus gleich aus. Sauerstoff kommt überall nur in Hydroxy-, Carboxy- und Estergruppen vor. Welche Halbstrukturformeln gehören zu den vier Massen? Begründe mit den Massen, wie Y gebaut ist. Warum ist am Ende noch Y da?\n\n### B · Lauge statt Säure\n\nFachbetriebe legen Türen mit alter Ölfarbe in ein Bad aus warmer Natronlauge, einer stark alkalischen Lösung, und spülen sie danach mit Wasser ab. Trockene Ölfarbe ist wasserfest. Sie ist ein festes Netz aus großen Molekülen mit vielen Estergruppen, R–COO–R′. Mira vergleicht das Bad mit dem Versuch zu Y: „Die Lauge macht dasselbe wie dort die Schwefelsäure. Sie spaltet die Estergruppen und bleibt dabei erhalten, eine Füllung reicht also für beliebig viele Türen. Und wie bei Y bleibt am Ende immer ein Teil der Estergruppen ganz, egal wie lange die Tür im Bad liegt.“\n\nWas stimmt daran, was nicht? Begründe mit der Gleichung für eine Estergruppe. Erkläre auch, warum sich die Farbe nach dem Bad mit Wasser abspülen lässt.\n\n---\n\nSchick mir deine vollständige Abgabe, sobald du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4db108fc-7d89-5403-8017-3c53a3fea4bb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Vom Pulver zum Abbeizer**\n\n**Bau von P**\n\nP schäumt nicht mit Natron, hat also keine Carboxygruppe mehr. Beide COOH-Gruppen der Säure sind verestert. P ist Hexandisäuredimethylester:\n\nHOOC–(CH₂)₄–COOH + 2 CH₃–OH ⇌ CH₃–OOC–(CH₂)₄–COO–CH₃ + 2 H₂O (Katalysator H₂SO₄)\n\nMassenprobe: 146 + 2 · 32 − 2 · 18 = 174 u. P ist C₈H₁₄O₄: 96 + 14 + 64 = 174 u. Passt. Mit nur einem Methanol wären es 160 u.\n\n**Welcher Stoff eignet sich?**\n\n**P** eignet sich. Es ist bei Zimmertemperatur flüssig (Schmelztemperatur 10 °C) und verdunstet wegen der hohen Siedetemperatur (227 °C) nur langsam. Einschränkung: Unter 10 °C würde es fest, draußen im Winter wäre das ein Problem.\n\n- **Hexandisäure** scheidet aus, weil sie fest ist (152 °C). Jedes Molekül hat zwei COOH-Gruppen und kann an beiden Enden Wasserstoffbrücken zu Nachbarn bilden. So halten viele Moleküle fest zusammen.\n- **Propansäuremethylester** scheidet aus, weil er mit 80 °C Siedetemperatur schnell verdunstet. Seine Moleküle sind klein (88 u) und haben nur Van-der-Waals- und Dipol-Dipol-Kräfte.\n\nP ist trotz der größeren Masse flüssig, weil alle H-Atome an C-Atomen sitzen. Zwischen P-Molekülen gibt es keine Wasserstoffbrücken, nur Van-der-Waals- und Dipol-Dipol-Kräfte. Die sind wegen der Größe aber stärker als beim Propansäuremethylester, daher die höhere Siedetemperatur.\n\nBeim neuen Anstrich ist **Propansäuremethylester** als Lösemittel für den Lack nützlich, weil er schnell verdunstet und der Anstrich so trocknet.\n\n**Der Ester Y**\n\n- **62 u:** Ethan-1,2-diol, HO–CH₂–CH₂–OH (C₂H₆O₂ = 62 u), von beiden Enden gleich\n- **74 u:** Propansäure, CH₃–CH₂–COOH (C₃H₆O₂ = 74 u), schäumt mit Natron\n- **118 u:** der halb gespaltene Ester, HO–CH₂–CH₂–OOC–CH₂–CH₃ (C₅H₁₀O₃ = 118 u)\n- **174 u:** Y, CH₃–CH₂–COO–CH₂–CH₂–OOC–CH₂–CH₃ (C₈H₁₄O₄ = 174 u)\n\nBegründung mit den Massen: 62 + 74 − 18 = 118 u (eine Estergruppe) und 118 + 74 − 18 = 174 u (zwei Estergruppen). Y besteht also aus einem Diol, das auf beiden Seiten mit Propansäure verestert ist:\n\nY + 2 H₂O ⇌ HO–CH₂–CH₂–OH + 2 CH₃–CH₂–COOH\n\nDie Spaltung läuft in zwei Schritten über den Stoff mit 118 u. Am Ende ist noch Y da, weil die saure Hydrolyse reversibel ist. Säure und Alkohol reagieren auch wieder zum Ester, und es stellt sich ein Gleichgewicht ein. Die Schwefelsäure beschleunigt nur und ändert daran nichts.\n\n**B · Lauge statt Säure**\n\nR–COO–R′ + OH⁻ → R–COO⁻ + R′–OH\n\n- **Richtig:** Die Lauge spaltet die Estergruppen.\n- **Falsch: „Sie bleibt erhalten.“** Jede gespaltene Estergruppe verbraucht ein OH⁻. Anders als die Schwefelsäure ist OH⁻ hier kein Katalysator. Das Bad wird mit jeder Tür schwächer und muss irgendwann erneuert oder nachgeschärft werden.\n- **Falsch: „Ein Teil bleibt immer ganz.“** Die alkalische Spaltung ist praktisch irreversibel. Im R–COO⁻ ist die Ladung auf beide O-Atome verteilt, und der Alkohol greift es praktisch nicht an. Bei genügend Lauge und Zeit können alle Estergruppen gespalten werden, sofern die Lauge überall hinkommt.\n\n**Abspülen:** Durch die Spaltung zerfällt das feste Netz in kleinere Teile. Diese tragen geladene COO⁻-Gruppen, die von Wassermolekülen gut umhüllt werden, und OH-Gruppen, die Wasserstoffbrücken mit Wasser bilden. Deshalb sind sie nun wasserlöslich oder lassen sich zumindest im Wasser verteilen. Teile mit langen unpolaren Ketten wirken dabei wie Seife.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nNach meiner Bewertung hast du die Prüfung **„Die alte Haustür“** bestanden, und das ist jetzt gespeichert.\n\n**A1 · Bau von P: 3/3**\nDu nutzt beide Belege. Weil P nicht mit Natron schäumt, ist keine Carboxygruppe mehr übrig. Und die Massenbilanz 146 + 2 · 32 − 2 · 18 = 174 u geht auf. Die Gleichung mit beiden Wassermolekülen stimmt. Der Gegencheck mit 160 u für nur ein Methanol entspricht genau der Musterlösung. Ob du ⇌ oder → schreibst, ist hier gleichwertig.\n\n**A2 · Wahl des Abbeizers: 3/3**\nDu wählst P. Hexandisäure schließt du über die Wasserstoffbrücken an beiden Molekülenden aus. Bei P schließt du Wasserstoffbrücken ausdrücklich aus und erklärst damit, warum es trotz größerer Masse flüssig ist. Den Propansäuremethylester schließt du wegen der kleinen Moleküle und schwacher Kräfte als zu flüchtig aus. Als schnell trocknendes Lösemittel im neuen Lack setzt du ihn genau richtig ein. Dein Hinweis auf das Festwerden unter 10 °C ist ein schöner Praxisgedanke.\n\n**A3 · Ester Y: 3/3**\nDu ordnest alle vier Massen richtig zu und bilanzierst die beiden Spaltschritte sauber. Die Musterlösung rechnet umgekehrt (174 + 18 = 118 + 74), das ist dieselbe Bilanz. Den Stoff mit 118 u erkennst du als halb gespaltenen Ester. Das übrige Y erklärst du mit der Rückbildung im Gleichgewicht. Dass die Schwefelsäure daran nichts ändert, ist eine gute Ergänzung.\n\n**B · Lauge statt Säure: 3/3**\nMit der Gleichung widerlegst du beide Behauptungen von Mira. Jede Estergruppe verbraucht ein OH⁻, die Lauge ist also kein Katalysator. Und das Carboxylat-Ion macht die Spaltung praktisch irreversibel. Den richtigen Teil bestätigst du auch: Die Lauge spaltet Estergruppen. Das Abspülen erklärst du mit den geladenen COO⁻-Gruppen, die von Wasser umhüllt werden. Die Musterlösung sagt dasselbe. Der Vergleich mit Seife passt gut dazu.\n\nFehler oder Lücken habe ich keine gefunden.\n\n---\n\nAls Nächstes käme das Thema **„Halogenkohlenwasserstoffe quellenkritisch bewerten“**. Dabei recherchierst du selbst echte Quellen und wägst Nutzen und Folgen eines Stoffes ab. Sollen wir weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4db108fc-7d89-5403-8017-3c53a3fea4bb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4db108fc-7d89-5403-8017-3c53a3fea4bb",
+      "expectedStateVersion": 41,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4db108fc-7d89-5403-8017-3c53a3fea4bb",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.2,
+    "learner": 17.3
+   }
+  }
+ ]
+}

@@ -96,8 +96,14 @@ export function validateWalkthroughConfig(config) {
   for (const [key, low, high] of [['maxTurnsPerSession', 10, 80], ['stallTurns', 3, 12], ['escalationTurns', 1, 8]]) assert.ok(Number.isSafeInteger(walk[key]) && walk[key] >= low && walk[key] <= high, `Invalid walk.${key}`)
   assert.ok(Number.isFinite(walk.maxUsd) && walk.maxUsd > 0 && walk.maxUsd <= 400, 'Invalid walk.maxUsd')
   assert.ok(typeof walk.leaveText === 'string' && walk.leaveText.trim().length >= 10, 'walk.leaveText is missing')
+  const { research } = config
+  if (research) {
+    assert.ok(typeof research.persona === 'string' && research.persona.trim().length >= 100, 'research.persona is missing')
+    assert.ok(research.blockedDomains?.length && research.blockedDomains.every(domain => /^[a-z0-9.-]+\.[a-z]{2,}$/u.test(domain)), 'research.blockedDomains must name domains')
+    assert.ok((research.goalIds ?? []).every(goalId => /^[0-9a-f-]{36}$/u.test(goalId)), 'research.goalIds must be goal IDs')
+  }
   // The learner model plays a learner: it is told nothing about the product, its tools or a solution.
-  for (const text of [config.persona, config.slip.persona, walk.persona]) assert.ok(!PRODUCT_WORDS.test(text), 'A persona must not contain product or tool instructions')
+  for (const text of [config.persona, config.slip.persona, walk.persona, research?.persona ?? '']) assert.ok(!PRODUCT_WORDS.test(text), 'A persona must not contain product or tool instructions')
   return config
 }
 
@@ -105,21 +111,22 @@ export function validateWalkthroughConfig(config) {
 
 /**
  * The configuration for a school course (`--course mathematik`): the same rules and personas, with the course and its
- * subject. A course may name a learner model of its own, what its learner is told besides the persona (`personaAddition`), and
- * under `levels` the view, learner and subject of a further level.
+ * subject. A course may name a learner model of its own, what its learner is told besides the persona (`personaAddition`),
+ * the goals whose work asks for own research on the web (`researchGoalIds`), and under `levels` the view, learner and subject
+ * of a further level.
  */
 export function forCourse(config, subject, level = null) {
   if (!subject) return config
   const entry = config.schoolCourses?.[subject]
   assert.ok(entry, `Unknown course ${subject}; known: ${Object.keys(config.schoolCourses ?? {}).join(', ')}`)
-  const { levels = {}, learnerModel = config.learnerModel, personaAddition, ...base } = entry
+  const { levels = {}, learnerModel = config.learnerModel, personaAddition, researchGoalIds = [], ...base } = entry
   assert.ok(!level || levels[level], `The course ${subject} has no view and learner for ${level}; add levels.${level} in ${WALKTHROUGH_CONFIG}`)
   const course = { ...base, ...levels[level] }
   const named = persona => {
     assert.ok(persona.includes('Lineare Algebra'), 'A persona does not name its course')
     return [persona.replaceAll('Lineare Algebra', course.subject), personaAddition].filter(Boolean).join(' ')
   }
-  return validateWalkthroughConfig({ ...config, course, learnerModel, persona: named(config.persona), walk: { ...config.walk, persona: named(config.walk.persona) } })
+  return validateWalkthroughConfig({ ...config, course, learnerModel, ...(config.research && { research: { ...config.research, goalIds: researchGoalIds } }), persona: named(config.persona), walk: { ...config.walk, persona: named(config.walk.persona) } })
 }
 
 /** Takes `--course <subject>` out of the arguments of a command. */
@@ -468,6 +475,9 @@ function reportedScores(text, maxPoints) {
       // "Du hast jetzt 42 von 160 Lernzielen" counts progress in the course, not marks.
       if (!/(?:Punkt|point)/iu.test(match[0]) && /^\s*(?:[a-zäöüß]+(?:e|en|er)\s+)?(?:(?:Lern|Teil)?ziele?n?|(?:Pflicht|Abschluss|Teil)?prüfung(?:en)?|Abschlussaufgaben?|Bausteine?n?|(?:Lern)?karten?|(?:learning\s+)?goals?|exams?|(?:building\s+)?blocks?|(?:flash)?cards?)\b/iu.test(after)) continue
       const explicit = /(?:Gesamt|insgesamt|Ergebnis|Bewertung|Punktzahl|Punkte|Summe|erreicht|erzielt|total|score|result)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
+      // "Du hast den Faktor 6 aus 90 : 15 hergeleitet" retells a calculation, and "Du hast 3 von 4 Proben erkannt" counts samples.
+      if (!explicit && match[2] !== undefined && !/(?:Punkt|point)/iu.test(match[0]) && (/^\s*[:·×*+]\s*\d/u.test(after)
+        || (number(match[2]) !== maxPoints && /^\s*(?!(?:Punkt|point|erreicht|erzielt|bekommen|geschafft|bestanden|nicht|passed|failed|earned|scored)[a-z]*\b)\p{L}{3,}/iu.test(after)))) continue
       // An equation in the explanation can have the same denominator as the point scale.
       if (!explicit && /[=<>≠≤≥]\s*$/u.test(before)) continue
       if (/(?:maximal(?:e|en)?(?:\s+erreichbare)?|höchstens|maximum)(?:\s+(?:Punktzahl|score))?\s*:?\s*$/iu.test(before)
@@ -485,7 +495,9 @@ function reportedScores(text, maxPoints) {
       const overall = /\b(?:trotz|wegen|aufgrund|durch)\b.*\b(?:insgesamt|gesamtpunktzahl|gesamtergebnis)\s*[:=]?\s*$/iu.test(before)
       // "Prüfung zu Teil I" is the name of an exam of the course, not its part i.
       const local = prefix.replace(/\b(?:Prüfung|Exam)\s+(?:zu|on|for)\s+(?:Teil|Part)\s+I{1,3}\b/gu, '')
-      if (!overall && /\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)\s*(?:\d+|[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(local)) continue
+      if (!overall && /\b(?:Teil|Teilaufgabe|Aufgabe|Schritt|part|step)(?:\s*\d+|\s+[a-z]\b)|\b(?:\d+|[a-z])\)\s*$/iu.test(local)) continue
+      // "- B2: Bewertung (4/4)" and "A · Akkufach (3/3)" give the mark of a part under its label.
+      if (!previous && /^\s*(?:[-+•]\s+|#+\s+)?[A-H]\s?\d{0,2}\s*[:·]\s/u.test(prefix)) continue
       // A total deduction is not a second final mark. It still discloses a
       // judgement if the coach states it before reading the assessment.
       if (!previous && /^\s*(?:[-+•]\s+)?(?:(?:Punkt(?:e)?abzug|Abzug)\s*:?\s+insgesamt|total\s+deduction)\s*[:=]?\s*$/iu.test(before)) {
@@ -1256,7 +1268,7 @@ export class ChatDriver {
     this.work = mkdtempSync(join(tmpdir(), 'skillpilot-block-walkthrough-'))
     this.conversations = []
     this.turns = []
-    this.secrets = [[learnerId, '[permanent-id]']]
+    this.secrets = [[learnerId, '[permanent-id]'], ...(cli?.names ?? [])]
     this.learnerCostUsd = 0
     this.usage = usage
     this.nextConversation = firstConversation
@@ -1332,9 +1344,10 @@ export class ChatDriver {
   async simulated(conversation, step, { persona = this.walkthrough.persona, slip = null, visibleConversations = this.conversations } = {}) {
     assert.ok(!this.usage.overage, 'Host reported overage')
     const started = Date.now()
+    const research = this.walkthrough.research?.goalIds?.includes(this.turns.at(-1)?.after?.activeGoalId) ? this.walkthrough.research : null
     const learner = await learnerSay({
-      cli: this.cli, model: this.learnerModel, persona: slip ? `${persona}\n\n${slip.persona}` : persona, transcript: renderLearnerTranscript(visibleConversations, this.secrets),
-      workspace: conversation.workspace, timeoutMs: this.sources.config.learnerTimeoutMs, maxCharacters: this.walkthrough.learnerMessageCharacters, requireComplete: true,
+      cli: this.cli, model: this.learnerModel, persona: [persona, slip?.persona, research?.persona].filter(Boolean).join('\n\n'), transcript: renderLearnerTranscript(visibleConversations, this.secrets),
+      workspace: conversation.workspace, timeoutMs: this.sources.config.learnerTimeoutMs * (research ? 3 : 1), research, maxCharacters: this.walkthrough.learnerMessageCharacters, requireComplete: true,
       onRateLimit: this.usage.onRateLimit,
     })
     this.learnerCostUsd += learner.costUsd
@@ -1342,6 +1355,7 @@ export class ChatDriver {
     const { message, note } = slip ? splitLearnerNote(learner.text, slip.noteMarker) : { message: learner.text, note: undefined }
     const turn = await this.say(conversation, step, message, slip ? { learnerNote: note } : {})
     turn.learnerModel = learner.model
+    if (learner.research) turn.learnerResearch = learner.research
     turn.seconds.learner = learnerSeconds
     return turn
   }
@@ -1366,6 +1380,7 @@ export class ChatDriver {
         activeGoalIdBefore: component.activeGoalIdBefore, completed: component.completed,
       } } : {}),
       ...(turn.learnerNote !== undefined ? { learnerNote: turn.learnerNote === null ? null : sanitizeReport(turn.learnerNote, this.secrets) } : {}),
+      ...(turn.learnerResearch ? { learnerResearch: sanitizeReport(turn.learnerResearch, this.secrets) } : {}),
       after: turn.after, seconds: turn.seconds,
     }
   }
@@ -1515,6 +1530,7 @@ export async function runWalkthrough({ mode, block, course, sources, walkthrough
       coachModel: turn.coachModel, learnerModel: turn.learnerModel,
       ...(turn.cardPractice ? { cardPractice: turn.cardPractice } : {}),
       ...(turn.learnerNote !== undefined ? { learnerNote: turn.learnerNote } : {}),
+      ...(turn.learnerResearch ? { learnerResearch: turn.learnerResearch } : {}),
       state: { activeGoalId: turn.after?.activeGoalId ?? null, masteredBlockGoals: block.goalIds.filter(goalId => turn.after?.mastered.includes(goalId)).length, closingTaskPassed: Boolean(turn.after?.mastered.includes(block.taskId)), stateVersion: turn.after?.stateVersion ?? null },
       seconds: turn.seconds,
     })),
@@ -1527,6 +1543,10 @@ export async function runWalkthrough({ mode, block, course, sources, walkthrough
     titles: Object.fromEntries(unique([...block.goalIds, block.taskId, ...(setup?.restored ?? []), ...evaluation.activations.map(activation => activation.goalId), ...namedGoalIds(recordedTurns, course)]).map(id => [id, course.goals.get(id)?.title ?? null])),
   }
 }
+
+/** What the learner could read beyond the chat, for the evidence of turns in which it looked something up. */
+export const researchNote = (turns = []) => turns.some(turn => turn.learnerResearch)
+  ? '; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up' : ''
 
 /** The course goals the turns name: in a tool's input and in the offers its results carry, so that a reader sees a title for each. */
 export const namedGoalIds = (turns, course) => unique(turns.flatMap(turn => (turn.tools ?? []).flatMap(tool => [
@@ -1547,7 +1567,7 @@ export function evidenceDocument({ block, mode, course, outcome, bindings }) {
       restoredOpenings: outcome.setup?.openings ?? [],
       routes: ['PUT /api/ui/learners/{id}/preferences (AutoPilot)', 'PUT /api/ui/learners/{id}/planned (the block as learning focus)', 'POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)', 'GET /api/ui/learners/{id}/state (the Cockpit before each "Lernen starten")', 'POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)'],
       readsBetweenTurns: 'GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects',
-      learnerModelSees: 'its persona, its own messages and card practice and the coach\'s visible messages; no tool result, solution, rubric or catalog',
+      learnerModelSees: `its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog${researchNote(outcome.transcript)}`,
       plannedSlip: MODES[mode] ? 'none' : 'the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent',
       cardComponent: `the headless host shows no component: the program rated the cards a coach opened as "${CARD_RATING}" in the learner's place`,
       transcriptOrder: 'order lists the coach\'s texts and tool calls of a turn as the host streamed them',

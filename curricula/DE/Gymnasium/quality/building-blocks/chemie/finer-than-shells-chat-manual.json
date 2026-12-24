@@ -1,0 +1,863 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "47fadc3d-2206-5041-8d5c-a7ce1badbc9b",
+ "label": "finer-than-shells",
+ "title": "Feiner als Schalen",
+ "taskId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+ "contentSha256": "sha256:6f8f4e79bfdb4e9b1c5d0d78feea8e742e809d620ac51f7ba9166897fe1cabe9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "settling-a-question-with-your-own-data",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen"
+  ],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/manual/walk-manual-transcript-166.json",
+   "finalSha256": "sha256:68420bd15422641adf34277daa3384cb62a68aa1e8708310ca26fc0058e792cf",
+   "sha256": "sha256:db02436b11bce107a4925488f95b06fbf9a5c28efdf7adef7f7ce7588c4835df",
+   "bytes": 659274,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 134,
+   "firstGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 137
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+     "completed": true,
+     "turn": 143,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 139,
+   "conversation": 24,
+   "stoppedAtGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 25,
+   "turn": 140,
+   "newLearningSession": true,
+   "resumedAtGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d27311d9baf41fe31e8c537d88ce5f778b44fbdd6473b11ce9cd0f3d8037cca8",
+    "rubricRevision": "sha256:d30cecbcd41cd15ec5ebc6c9fc439180f10f4a3edb5c34b16124700b4c60c46c",
+    "fingerprint": "sha256:9871757b03eda4e2ab33ffbc41e3a32c4429312535c41c27914b2dd40bfef9bb",
+    "passedAt": "2026-12-24T15:08:03.756354Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 144,
+   "taskCoverage": 0.986,
+   "handedInTurn": 145,
+   "evaluatedInTurn": 145,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 145,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 145,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d27311d9baf41fe31e8c537d88ce5f778b44fbdd6473b11ce9cd0f3d8037cca8",
+    "rubricRevision": "sha256:d30cecbcd41cd15ec5ebc6c9fc439180f10f4a3edb5c34b16124700b4c60c46c",
+    "fingerprint": "sha256:9871757b03eda4e2ab33ffbc41e3a32c4429312535c41c27914b2dd40bfef9bb",
+    "passedAt": "2026-12-24T15:08:03.756354Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+   "toTitle": "Chemische Informationen aus Quellen erschließen",
+   "to": {
+    "outside": true
+   },
+   "turn": 146,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 137,
+   "goalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 144,
+   "goalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 146,
+   "goalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 24,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:03:54.482Z",
+   "endedAt": "2026-12-24T15:05:55.552Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 25,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:05:56.293Z",
+   "endedAt": "2026-12-24T15:08:47.134Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "49235cbe-6658-5e7e-8bd4-398416bcebdc": "Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten",
+  "6b9f8bc7-51a6-5217-a9d5-55f081b75e43": "Farben aus dem Inneren einer Schale",
+  "5b1bb5d9-07b1-5ba9-b320-cc97be917c60": "Chemische Informationen aus Quellen erschließen",
+  "7fece532-d052-5633-b24e-ca5595fd76d0": "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten"
+ },
+ "cost": {
+  "coachUsd": 1.6073,
+  "learnerUsd": 0.2301,
+  "totalUsd": 1.8374
+ },
+ "startedAt": "2026-12-24T15:03:54.482Z",
+ "finishedAt": "2026-12-24T15:08:47.134Z",
+ "transcript": [
+  {
+   "index": 134,
+   "conversation": 24,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigene saure Proben qualitativ und quantitativ untersuchen\n\nDas ist eine **praktische Prüfung**. Sie läuft wie ein schriftlicher Test ab: Du bearbeitest alles allein und gibst einmal vollständig ab. Vor der Abgabe kann ich keine Teile prüfen, bestätigen oder Tipps geben. Wichtig: Für diese Prüfung musst du die Versuche **wirklich im betreuten Schullabor** durchführen. Mein Angebot hier im Chat ersetzt keine Laborfreigabe.\n\n---\n\n# Eigene qualitative und quantitative Untersuchung saurer Proben\n\nDiese praktische Prüfung gehört zu einer Unterrichtseinheit der Oberstufe zur analytischen Untersuchung von Säuren und Protolysen (Phase Q3). **Zeitrahmen:** eine Planungsstunde, zwei bis drei betreute Laborstunden und eine Auswertungsstunde.\n\n## Alltagskontext und verfügbares Material\n\nAuf sauren Lebensmitteln stehen Bezeichnungen wie „mild“ oder Hinweise auf eine Verdünnung. Ein schulisches Laborteam möchte untersuchen, welche chemisch überprüfbaren Aussagen sich daraus ableiten lassen. Leite daraus selbst eine Frage ab. Fragestellung, Hypothese, Methode und Messplan werden dir nicht vorgegeben.\n\n**Material zur Auswahl:**\n- Proben einer verdünnten einbasigen Säure, von der Lehrkraft als geeignet freigegeben und nicht zum Probieren\n- gegebenenfalls geeignete Lebensmittelproben\n- Wasser, Messgefäße, Bürette, Pipetten, ein pH-Messgerät\n- freigegebene Indikatoren\n- eine verdünnte Maßlösung mit dokumentierter Konzentration, von der Lehrkraft bereitgestellt\n\nGeräteanleitungen und Stoffinformationen werden bereitgestellt. Vor Beginn prüft die Lehrkraft deinen Plan, die Schutzmaßnahmen, die Aufsicht, die Stoffmengen und die Entsorgung. Ohne diese Prüfung wird kein Versuch durchgeführt.\n\n**Fachliche Orientierung:**\n- Der pH-Wert beschreibt die Aktivität von Oxoniumionen. Er ist kein allgemeines Maß für die gesamte titrierbare Säuremenge.\n- Für eine geeignete einbasige Säure gilt bei vollständiger Neutralisation näherungsweise `n(Säure) = n(OH⁻)`.\n- Bei Stoffgemischen musst du eine Titration vorsichtig deuten: Sie erfasst die Neutralisationsäquivalente bis zum gewählten Endpunkt.\n- Verdünnung verändert die Konzentration. Sie entfernt aber nicht die ursprünglich vorhandene Stoffmenge aus dem gesamten Ansatz.\n\n## Eigenständiger Auftrag\n\n1. **(10 BE)** Formuliere aus dem Kontext **selbst** eine chemisch untersuchbare Frage. Stelle eine prüfbare Hypothese auf und begründe sie mit einem passenden Konzept oder einer Theorie. Leite daraus ab:\n   - einen erwartbaren qualitativen Befund,\n   - einen erwartbaren quantitativen Befund,\n   - einen unter zuverlässigen Bedingungen erhaltenen Gegenbefund, der deiner Hypothese widersprechen würde.\n\n2. **(12 BE)** Wähle selbst geeignete qualitative **und** quantitative Analysenmethoden und begründe deine Wahl. Entwirf den vollständigen Messplan mit:\n   - Proben bzw. Ansätzen,\n   - veränderter Größe und Messgröße,\n   - Kontrollen und konstant gehaltenen Bedingungen,\n   - geeigneten Messbereichen und Wiederholungen,\n   - Entscheidung über den Endpunkt bzw. das Messkriterium,\n   - geplanter Auswertung.\n\n   Begründe, welche Methoden deine konkrete Frage beantworten und welche nicht. Reiche deinen Plan zur Sicherheitsprüfung ein. Änderungen müssen nachvollziehbar bleiben.\n\n3. **(12 BE)** Führe nach der Prüfung beide Untersuchungsanteile überwiegend selbstständig **tatsächlich** im betreuten Schullabor durch. Protokolliere schon während der Arbeit:\n   - eigene qualitative Beobachtungen und quantitative Rohmesswerte,\n   - Geräteauflösung, relevante Bedingungen und Probenvorbereitung,\n   - begründete Abweichungen.\n\n   Halte auch Fehlschläge und auffällige Werte fest.\n\n4. **(16 BE)** Wähle für deine tatsächlichen Daten selbst geeignete mathematische Verfahren und digitale Werkzeuge aus und begründe die Wahl. Gib an:\n   - den Rechenweg mit Einheiten und gegebenenfalls Verdünnungsfaktoren,\n   - ein zweckmäßiges Diagramm,\n   - eine Einschätzung der Streuung bzw. Messunsicherheit.\n\n   Erläutere mit chemischen Konzepten und mathematischer Auswertung, ob deine Daten die Hypothese im geprüften Bereich stützen oder ihr widersprechen. Unterscheide dabei einen belastbaren Gegenbefund von einer fehlerhaften Durchführung.\n\n5. **(10 BE)** Beziehe die Ergebnisse auf deine eigene Ausgangsfrage. Begründe rückblickend deine Vorgehensweise und diskutiere mindestens zwei konkrete Unsicherheiten oder Grenzen. Entwirf eine verbesserte Folgeuntersuchung und sage, welche Unsicherheit sie verringert bzw. welche offene Frage sie untersucht.\n\n## Vollständige Abgabe\n\nAbzugeben sind:\n- der vorab formulierte eigene Plan und die Hypothese,\n- die festgehaltene Sicherheitsprüfung bzw. Planänderung,\n- deine eigenen Rohaufzeichnungen,\n- die tatsächlichen qualitativen Befunde,\n- ein reproduzierbarer digitaler Auswertungsstand mit Formeln,\n- der begründete Schluss und die Prozessreflexion.\n\nDie Betreuung dokumentiert ohne Personen- oder Klassendaten, welche Arbeiten du selbst ausgeführt hast und welche fachlichen Hilfen nötig waren. Bei Gruppenarbeit müssen deine individuellen Leistungen erkennbar sein.\n\nFolgendes ersetzt die tatsächliche selbstständige qualitative und quantitative Durchführung nicht:\n- Beispieldaten,\n- ein nachträglich verfasstes Idealprotokoll,\n- eine schriftliche Versuchsidee.\n\nWenn ein eigener vorab formulierter Plan mit Hypothese, einer der beiden tatsächlich durchgeführten Untersuchungsanteile oder prüfbare eigene Daten fehlen, ist die Prüfung unvollständig. Sie kann dann nicht positiv abgeschlossen werden. Eine chemisch begründete Widerlegung deiner Hypothese ist ein zulässiges Ergebnis und kein automatischer Misserfolg.\n\n**Maximal 60 BE.**\n\n---\n\nWenn du deine Laborarbeit abgeschlossen hast, schick mir deine vollständige Abgabe hier im Chat. Fotos deiner Rohaufzeichnungen und Diagramme sind gern gesehen. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ab315f52-a9e3-5c1c-a404-7fb1a96a3eaf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ab315f52-a9e3-5c1c-a404-7fb1a96a3eaf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.4
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dir das erste Lernziel aus der Liste eingestellt. Wenn dir eins der anderen lieber ist, sag einfach Bescheid.\n\nDein aktives Lernziel: Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten\n\nDieses Thema gehört zur Einheit „Feiner als Schalen“. Das Schalenmodell kennst du schon. Jetzt sehen wir, dass die Schalen selbst noch in Stufen unterteilt sind.\n\n## Die Idee in Kürze\n\n**1. Ionisierungsenergien zeigen die Stufen.** Die erste Ionisierungsenergie ist die Energie, die man braucht, um einem Atom sein äußerstes Elektron wegzunehmen. In der 2. Periode steigt sie meist von links nach rechts, weil der Kern immer stärker zieht (Werte in eV):\n\nLi 5,4 · Be 9,3 · **B 8,3** · C 11,3 · N 14,5 · **O 13,6** · F 17,4 · Ne 21,6\n\n- **Der Knick bei Bor:** Das 5. Elektron sitzt höher. Es beginnt eine neue Unterstufe: Nach **2s** (2 Plätze, bei Be voll) kommt **2p** (3 Plätze für je 2 Elektronen).\n- **Der Knick bei Sauerstoff:** Hier beginnt keine neue Stufe. Das 4. Elektron in 2p muss sich einen Platz mit einem anderen teilen. Die beiden stoßen sich ab, darum geht eines leichter weg.\n\n**2. Zwei Zahlen beschreiben die Lage.** Die Hauptquantenzahl *n* nennt die Schale. Die Nebenquantenzahl *l* nennt die Unterstufe und läuft von 0 bis n−1. Dabei steht l = 0 für s und l = 1 für p. Zu n = 2 gehören also 2s und 2p.\n\n**3. Flammenfarben zeigen die Stufen auch.** Über E = 1240 eV·nm / λ kannst du aus der Wellenlänge die Energie des Lichts berechnen.\n- **Natrium:** Das gelbe Licht (589 nm) trägt 2,1 eV. Für einen Sprung aus der 4. Schale wären es mindestens 3,2 eV. Das Elektron fällt also innerhalb der 3. Schale, von **3p nach 3s**.\n- **Kalium:** Die Linie bei 404 nm trägt 3,1 eV. Das reicht für einen Sprung zwischen zwei Schalen, von 5p nach 4s.\n\n## Deine Übung: „Rote Flamme, gelbe Flamme“\n\n**a) Versuch:** Leg einen Holzspieß zehn Minuten in Salzwasser, einen zweiten in Wasser mit Natron und einen dritten in reines Wasser. Halte sie dann nacheinander kurz in den blauen Teil einer Gasflamme.\n\nDen Versuch machst du nur mit einer erwachsenen Person, mit zurückgebundenen Haaren und einem Glas Wasser zum Löschen daneben. Ohne Gasflamme nimmst du dieses Ergebnis: Salz und Natron färben die blaue Flamme kräftig gelb, der Spieß aus reinem Wasser kaum. (Kochsalz ist NaCl, Natron ist NaHCO₃.)\n- Welche Farbe siehst du jeweils?\n- Von welchen Teilchen stammt die Farbe?\n- Wozu dient der dritte Spieß?\n- Warum taugt ein Teelicht für diesen Versuch nicht?\n\n**b) Lithium:** Lithiumsalze färben Flammen rot. Das Licht hat 671 nm und entsteht, wenn das äußerste Elektron nach 2s zurückfällt. Aus der dritten Schale wären es mindestens 3,4 eV. Woher kommt das Elektron? Rechne mit E = 1240 eV·nm / λ.\n\n**c) 3. Periode:** Man misst diese ersten Ionisierungsenergien (in eV):\n\nNa 5,1 · Mg 7,6 · Al 6,0 · Si 8,2 · P 10,5 · S 10,4 · Cl 13,0 · Ar 15,8\n\n- Wo beginnt eine neue Unterstufe?\n- Gib *n* und *l* für das äußerste Elektron von Magnesium und von Aluminium an.\n\nDu kannst alles auf einmal beantworten oder Teil für Teil. Wenn dir vorher etwas unklar ist, frag gern nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+      "expectedStateVersion": 102,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 103
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Flammenversuch** (zu Hause am Gasherd, meine Mutter war dabei, Haare zusammengebunden, Wasserglas daneben)\n- Salzwasser: kräftig gelb-orange, ein paar Sekunden lang.\n- Natronwasser: auch gelb.\n- Reines Wasser: fast nichts, die Flamme blieb blau. Ganz am Ende gab es ein bisschen Gelb-Orange, ich glaube, weil das Holz selbst angefangen hat zu brennen. Beim ersten Versuch habe ich den Spieß nämlich zu lange reingehalten und er ist angekokelt.\n- Die Farbe stammt vom Natrium, denn das haben NaCl und NaHCO₃ gemeinsam. Chlorid kann es nicht sein, weil Natron keins enthält. Leuchten tun Natriumatome: In der Flamme bekommt Na⁺ ein Elektron, das angeregt wird und beim Zurückfallen Licht abgibt.\n- Der dritte Spieß ist die Blindprobe. Er zeigt, dass das Gelb nicht schon vom Holz oder Wasser kommt.\n- Ein Teelicht brennt selbst gelb (glühender Ruß), da würde man das Gelb vom Natrium nicht erkennen. Außerdem ist es nicht so heiß wie die Gasflamme.\n\n**b) Lithium**\nE = 1240 eV·nm / 671 nm ≈ 1,85 eV\nProbe: 1,85 · 671 ≈ 1241, passt.\n1,85 eV ist viel weniger als 3,4 eV, also kommt das Elektron nicht aus der dritten Schale. Es bleibt in der 2. Schale und fällt von **2p nach 2s**.\n\n**c) 3. Periode**\n- Bei **Al** beginnt eine neue Unterstufe (3p), weil der Wert von Mg 7,6 auf 6,0 eV sinkt, obwohl die Kernladung steigt.\n- Mg: n = 3, l = 0 (3s)\n- Al: n = 3, l = 1 (3p)\n- Der Knick von P zu S (10,5 auf 10,4) ist wie bei Sauerstoff: keine neue Stufe, sondern zwei Elektronen teilen sich einen Platz und stoßen sich ab.",
+   "coach": [
+    "Sehr stark, das ist in allen drei Teilen richtig und sauber begründet.\n\n- **a)** Du hast den Versuch wirklich gemacht und sorgfältig beobachtet. Natrium als gemeinsames Teilchen ist richtig erkannt, und Chlorid hast du mit dem Natron sogar ausdrücklich ausgeschlossen. Auch die Blindprobe ist richtig gedeutet. Schön ist, dass du das späte Gelb-Orange beim reinen Wasser kritisch dem angekokelten Holz zuschreibst. Genau dafür ist die Blindprobe da. Beim Teelicht stimmt das Argument mit dem eigenen gelben Licht vom glühenden Ruß.\n- **b)** 1,85 eV ist richtig berechnet, und die Probe hast du auch gemacht. Der Schluss auf 2p → 2s ist korrekt begründet.\n- **c)** Al als Beginn von 3p, Mg mit n = 3, l = 0 und Al mit n = 3, l = 1: alles richtig. Den Knick von P zu S hast du von dir aus mit dem Sauerstoff-Fall verglichen, das war gar nicht gefragt.\n\n**Diese Aufgabe** ist damit gelöst. Für das ganze Lernziel fehlen noch zwei Dinge, die bisher nicht drankamen: das **schrittweise Wegnehmen mehrerer Elektronen** und ein **Lichtsprung zwischen zwei Schalen**. Dazu eine kurze Aufgabe:\n\n## Aufgabe: Magnesium Schritt für Schritt\n\n**a)** Einem Magnesiumatom werden nacheinander Elektronen weggenommen. Man misst:\n1. Elektron: 7,6 eV\n2. Elektron: 15,0 eV\n3. Elektron: 80,1 eV\n\n- Warum kostet schon das 2. Elektron mehr als das 1., obwohl beide aus derselben Unterstufe kommen?\n- Was verrät dir der große Sprung beim 3. Elektron?\n- Gib n und l für das 2. und für das 3. weggenommene Elektron an.\n\n**b)** Natrium sendet außer dem gelben Licht auch eine schwache Linie bei 330 nm aus. Das Elektron fällt dabei zurück nach 3s.\n- Berechne die Energie dieses Lichts.\n- Fällt das Elektron innerhalb der 3. Schale oder aus einer höheren Schale? Begründe mit dem Wert von mindestens 3,2 eV für einen Sprung aus der 4. Schale."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.6,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für deine Mitarbeit heute! Das Lernziel zu den Unterenergiestufen ist noch offen, dafür fehlen nur noch die zwei Punkte aus der letzten Aufgabe. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 25,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten\n\nWir sind in der Einheit **„Feiner als Schalen“**. Dahinter steckt die Frage: Reicht das einfache Schalenmodell eigentlich aus, oder sind die Schalen noch feiner unterteilt? Messdaten geben darauf eine Antwort.\n\n**Zum Einstieg ein kleines Rätsel:**\nDie erste Ionisierungsenergie ist die Energie, die man braucht, um einem Atom sein äußerstes Elektron wegzunehmen. In der 2. Periode misst man (in eV):\n\n| Li | Be | B | C | N | O | F | Ne |\n|---|---|---|---|---|---|---|---|\n| 5,4 | 9,3 | **8,3** | 11,3 | 14,5 | **13,6** | 17,4 | 21,6 |\n\nInsgesamt steigen die Werte, weil der Kern mit jedem Proton stärker zieht. Bei **Bor** fällt der Wert aber, obwohl Bor ein Proton mehr hat als Beryllium.\n\n👉 **Was meinst du: Was sagt dieser Knick über das fünfte Elektron von Bor aus?**\n\nRate ruhig einfach mal. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid, dann erkläre ich es dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, das fünfte Elektron von Bor sitzt nicht an derselben Stelle wie die beiden Außenelektronen von Beryllium, sondern in einer etwas höher liegenden Unterstufe der 2. Schale. Dort ist es weniger fest gebunden und lässt sich leichter entfernen, obwohl der Kern ein Proton mehr hat.",
+   "coach": [
+    "Genau richtig! 🎯 Das fünfte Elektron sitzt höher, und deshalb kostet es weniger Energie, obwohl der Kern stärker zieht. Ich ergänze noch die fehlenden Bausteine:\n\n**1. Zwei Unterstufen in der 2. Schale**\n- Die untere Unterstufe hat Platz für 2 Elektronen. Bei Beryllium ist sie voll.\n- Mit Bor beginnt die obere. Sie hat 3 Plätze für je 2 Elektronen, also 6 Elektronen, und ist bei Neon voll.\n\n**2. Zwei Zahlen zum Beschreiben**\n- **Hauptquantenzahl n** = Schale (hier n = 2)\n- **Nebenquantenzahl l** = Unterstufe, von 0 bis n−1\n- Für n = 2 heißt das: l = 0 → **2s**, l = 1 → **2p**\n- Das fünfte Elektron von Bor ist also ein 2p-Elektron (n = 2, l = 1).\n\n**3. Der kleine Knick bei Sauerstoff ist etwas anderes**\nHier beginnt keine neue Unterstufe. Die ersten drei 2p-Elektronen haben je einen eigenen Platz, das vierte muss sich einen Platz teilen. Die beiden stoßen sich ab, deshalb lässt sich eines leichter entfernen.\n\n**4. Große Sprünge = andere Schale**\nNatrium: 1. Ionisierungsenergie 5,1 eV, 2. Ionisierungsenergie 47,3 eV. Dieser riesige Sprung zeigt, dass das zweite Elektron aus der Schale darunter stammt.\n\n**5. Unterstufen kann man sogar sehen: Flammenfarben**\nMit E = 1240 eV·nm / λ gilt für das Natrium-Gelb bei 589 nm: E ≈ 2,1 eV. Ein Rückfall aus der 4. Schale bräuchte mindestens 3,2 eV. Das Elektron fällt also innerhalb der 3. Schale, von **3p nach 3s**.\n\n---\n\n### Übungsaufgabe: „Rote Flamme, gelbe Flamme“\n\n**a) Versuch** *(nur mit einer erwachsenen Person, Haare zurückgebunden, ein Glas Wasser zum Löschen bereit)*\nLeg einen Holzspieß zehn Minuten in Salzwasser, einen zweiten in Wasser mit Natron und einen dritten in reines Wasser. Halte sie dann nacheinander kurz in den blauen Teil einer Gasflamme. Kochsalz ist NaCl, Natron NaHCO₃.\n- Welche Farbe siehst du jeweils?\n- Von welchen Teilchen stammt die Farbe?\n- Wozu dient der dritte Spieß?\n- Warum taugt ein Teelicht für diesen Versuch nicht?\n\n*Ohne Gasflamme nimmst du dieses Ergebnis:* Salz und Natron färben die blaue Flamme kräftig gelb, der Spieß aus reinem Wasser kaum.\n\n**b) Lithium**\nLithiumsalze färben Flammen rot. Das Licht hat **671 nm** und entsteht, wenn das äußerste Elektron nach **2s** zurückfällt. Aus der dritten Schale wären es mindestens **3,4 eV**. Woher kommt das Elektron? Rechne mit E = 1240 eV·nm / λ.\n\n**c) 3. Periode**\nErste Ionisierungsenergien in eV:\n\n| Na | Mg | Al | Si | P | S | Cl | Ar |\n|---|---|---|---|---|---|---|---|\n| 5,1 | 7,6 | 6,0 | 8,2 | 10,5 | 10,4 | 13,0 | 15,8 |\n\nWo beginnt eine neue Unterstufe? Gib **n** und **l** für das äußerste Elektron von **Magnesium** und von **Aluminium** an.\n\nNimm dir Zeit und schick mir deine Antworten, wenn du fertig bist. ✍️"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Versuch**\nIch habe den Versuch nicht selbst gemacht und nehme dein vorgegebenes Ergebnis.\n\n- **Farben:** Der Salzwasser-Spieß und der Natron-Spieß färben die Flamme kräftig gelb, der Spieß mit reinem Wasser kaum.\n- **Teilchen:** Die Farbe kommt vom Natrium, denn das steckt in beiden Salzen. Chlorid und Hydrogencarbonat können es nicht sein, sonst sähen die beiden Flammen verschieden aus. In der Flamme bekommen die Na⁺-Ionen wieder ein Elektron, und die angeregten Na-Atome senden das gelbe Licht aus.\n- **Dritter Spieß:** Er ist die Blindprobe. Damit sieht man, dass das Gelb nicht schon vom Holz oder Wasser kommt.\n- **Teelicht:** Seine Flamme leuchtet selbst schon gelb (glühender Ruß), deshalb könnte man das Natrium-Gelb nicht davon unterscheiden.\n\n**b) Lithium**\nE = 1240 eV·nm / 671 nm ≈ **1,85 eV**\n\nAus der 3. Schale wären es mindestens 3,4 eV, so viel Energie hat das Licht nicht. Also kommt das Elektron aus der 2. Schale, und zwar von **2p nach 2s**.\nKontrolle: Rotes Licht hat eine größere Wellenlänge als gelbes (589 nm, 2,1 eV), also passt die kleinere Energie.\n\n**c) 3. Periode**\n- Mit **Na** beginnt die 3s-Unterstufe (und damit die 3. Schale).\n- Mit **Al** beginnt die neue Unterstufe 3p. Das sieht man am Abfall von 7,6 auf 6,0 eV, obwohl Al ein Proton mehr hat.\n- **Magnesium:** äußerstes Elektron in 3s, also **n = 3, l = 0**\n- **Aluminium:** äußerstes Elektron in 3p, also **n = 3, l = 1**\n\nDer kleine Abfall von P (10,5) zu S (10,4) ist keine neue Unterstufe. Wie bei Sauerstoff muss sich dort das vierte p-Elektron einen Platz teilen, und die beiden stoßen sich ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark! 💪 Deine Abgabe ist vollständig und fachlich sauber:\n\n- **a)** Gut begründet: Natrium ist das einzige Element, das in beiden Salzen steckt, also kommt die Farbe vom Natrium. Blindprobe und Teelicht (Eigenleuchten durch glühenden Ruß) hast du richtig erklärt. Dass Na⁺ in der Flamme wieder zu angeregten Na-Atomen wird, ist ein schönes Detail.\n- **b)** 1,85 eV ist richtig gerechnet. Weil das weniger als 3,4 eV ist, fällt das Elektron von 2p nach 2s. Deinen Vergleich mit dem Natrium-Gelb als Kontrolle finde ich super.\n- **c)** Die neue Unterstufe beginnt bei Al. Mg hat n = 3, l = 0, Al hat n = 3, l = 1. Dass der Knick bei P/S kein Unterstufenbeginn ist, sondern durch Abstoßung im geteilten Platz entsteht, hast du ganz von selbst erkannt. Klasse!\n\nZwei Fälle aus dem Lernziel fehlen noch. Dafür gibt es eine kurze letzte Aufgabe:\n\n### Abschlussaufgabe\n\n**d) Ionisierungsenergien nacheinander**\nBei Magnesium misst man nacheinander, in eV:\n1. Elektron: **7,6**, 2. Elektron: **15,0**, 3. Elektron: **80,1**\n- Warum kostet das 2. Elektron mehr als das 1., obwohl beide aus derselben Unterstufe kommen?\n- Was verrät der riesige Sprung zum 3. Elektron? Gib für das 2. und das 3. entfernte Elektron jeweils **n** und **l** an.\n\n**e) Rückfall in zwei Schritten**\nBeim Kalium fällt ein Elektron von 5p nach 4s. Auf einmal wird dabei Licht mit **3,1 eV** (404 nm) frei. Stattdessen kann es auch über eine Zwischenstufe in zwei Schritten fallen. Die zweite Lichtportion hat **1,6 eV**.\n- Welche Energie hat die erste Lichtportion?\n- Welche Wellenlänge hat sie? Könnte man dieses Licht sehen? (Sichtbar ist etwa 400 bis 750 nm.)\n\nSchick mir deine Antworten, wenn du so weit bist. ✍️"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**d) Ionisierungsenergien von Magnesium**\n\n- **2. gegenüber 1. Elektron:** Beide kommen aus 3s. Nach dem ersten Elektron bleibt aber ein Mg⁺-Ion mit 12 Protonen und nur noch 11 Elektronen. Das zweite Elektron muss also von einem positiv geladenen Teilchen weg. Außerdem fehlt die Abstoßung durch den bisherigen Partner in 3s, deshalb ist es fester gebunden (15,0 statt 7,6 eV).\n- **Sprung zum 3. Elektron:** Die 3. Schale ist nach zwei Elektronen leer, das dritte stammt aus der Schale darunter. Die liegt näher am Kern und wird weniger abgeschirmt. Das zeigt auch, dass Mg zwei Außenelektronen hat.\n- **2. entferntes Elektron:** n = 3, l = 0 (3s)\n- **3. entferntes Elektron:** n = 2, l = 1 (2p), weil 2p die höchste besetzte Unterstufe unter 3s ist.\n\n**e) Kalium, Rückfall in zwei Schritten**\n\nDie Gesamtenergie ist auf beiden Wegen gleich, weil Start (5p) und Ziel (4s) dieselben sind:\n\nE₁ = 3,1 eV − 1,6 eV = **1,5 eV**\n\nλ = 1240 eV·nm / 1,5 eV ≈ **827 nm**\n\nDas liegt über 750 nm, also im Infraroten. Man kann es **nicht sehen**.\n\nKontrolle: 1240 / 827 ≈ 1,5 eV, und 1,5 + 1,6 = 3,1 eV. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, ausgezeichnet! 🎉\n\n- **d)** Du hast beide Gründe erkannt: Das zweite Elektron muss sich von einem positiv geladenen Mg⁺-Ion lösen, und die Abstoßung durch den Partner in 3s fällt weg. Den großen Sprung hast du richtig gedeutet: Das 3. Elektron kommt aus der Schale darunter. 2. Elektron: n = 3, l = 0. 3. Elektron: n = 2, l = 1. Stimmt genau.\n- **e)** 1,5 eV und ≈ 827 nm sind richtig. Das Licht liegt im Infraroten und ist unsichtbar. Dass du mit gleichem Start und gleichem Ziel argumentiert und am Ende eine Kontrollrechnung gemacht hast, war sehr gut.\n\nDamit hast du alle Teile des Lernziels selbstständig gezeigt: Flammenfarben und Spektrallinien, erste und aufeinanderfolgende Ionisierungsenergien sowie die Zuordnung von n und l. **„Unterenergiestufen aus Spektren und Ionisierungsenergien ableiten“ ist gemeistert und gespeichert.** ✅\n\nGut passen würde als Nächstes die Prüfung **„Farben aus dem Inneren einer Schale“**. Sie gehört genau zu diesem Thema: Du ordnest nacheinander entfernte Elektronen ihren Unterstufen zu, wertest Rubidium-Spektrallinien aus und prüfst einen Einwand. Es gibt auch andere Themen, zum Beispiel **„Chemische Informationen aus Quellen erschließen“** oder die Prüfungen rund um Säure-Base-Titration.\n\nMöchtest du weitermachen, oder hast du zuerst noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "49235cbe-6658-5e7e-8bd4-398416bcebdc",
+      "savedMastery": 1,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 5
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Farben aus dem Inneren einer Schale\n\nDas ist eine **Prüfung**. Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst sie dann gesammelt in einer Nachricht ab. Bis dahin kann ich nichts prüfen, bestätigen oder Tipps geben. Insgesamt gibt es **maximal 12 Punkte**. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung abbrechen.\n\n---\n\n## A · Spuren im Atom\n\nMan kann einem Atom auch mehrere Elektronen nacheinander wegnehmen. Jedes weitere kostet mehr Energie, weil das Teilchen dann schon positiv geladen ist. Ein Aluminiumatom hat 13 Elektronen. Für die ersten vier misst man **6,0 eV**, **18,8 eV**, **28,4 eV** und **120 eV**. Aus welcher Unterstufe stammt jedes der vier? Gib jeweils **n** und **l** an und begründe deine Zuordnung mit den Sprüngen in den Messwerten.\n\nRubidium verdankt seinen Namen tiefroten Linien. Eine davon hat **780 nm**. Sie entsteht, wenn das äußerste Elektron nach **5s** zurückfällt. Eine andere Linie hat **1370 nm** und ist für das Auge unsichtbar. Bei ihr fällt das Elektron von **6s** genau auf die Stufe, von der die rote Linie ausgeht. Wie weit liegt 6s über 5s? Rechne mit E = 1240 eV·nm / λ. Begründe damit, ob das rote Licht aus der sechsten Schale kommen kann, und nenne die Stufe, von der es ausgeht.\n\nZu den Hauptgruppen der fünften Periode gehören Rb, Sr, In, Sn, Sb, Te, I und Xe. Von einem dieser Atome weißt du nur: Sein äußerstes Elektron hat **n = 5** und **l = 1**, und in dieser Unterstufe teilen sich noch keine zwei Elektronen einen Platz. Welche Elemente kommen infrage? Welche Messung entscheidet zwischen ihnen?\n\n## B · Verrutschte Werte\n\nIn der zweiten Periode hat man für jedes Element gemessen, wie viel Energie das erste und wie viel das zweite Elektron braucht, beides in eV:\n\n| Element | Be | B | C | N | O | F | Ne |\n|---|---|---|---|---|---|---|---|\n| erstes Elektron | 9,3 | 8,3 | 11,3 | 14,5 | 13,6 | 17,4 | 21,6 |\n| zweites Elektron | 18,2 | 25,2 | 24,4 | 29,6 | 35,1 | 35,0 | 41,0 |\n\nJan sagt: „Beim zweiten Elektron liegen die Rückgänge bei anderen Elementen als beim ersten. Mit Unterstufen kann das nichts zu tun haben, denn die gehören fest zum Element.“ Was hat Jan richtig beobachtet, und was übersieht er? Erkläre beide Rückgänge beim zweiten Elektron.\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist. ✍️"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 105
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Spuren im Atom**\n\n**Aluminium**\nBesetzung: 13 Elektronen, also 1s² 2s² 2p⁶ 3s² 3p¹. Entfernt wird immer das am höchsten liegende Elektron.\n\n| Elektron | Energie | Unterstufe | n | l |\n|---|---|---|---|---|\n| 1. | 6,0 eV | 3p | 3 | 1 |\n| 2. | 18,8 eV | 3s | 3 | 0 |\n| 3. | 28,4 eV | 3s | 3 | 0 |\n| 4. | 120 eV | 2p | 2 | 1 |\n\nBegründung mit den Sprüngen:\n- **6,0 → 18,8 eV (+12,8):** Ein Teil kommt daher, dass das Teilchen jetzt positiv geladen ist. Dazu kommt der Wechsel von 3p in die tiefere Unterstufe 3s.\n- **18,8 → 28,4 eV (+9,6):** Der Anstieg ist kleiner, beide Elektronen stammen aus 3s. Er kommt von der höheren Ladung und der wegfallenden Abstoßung durch den Partner.\n- **28,4 → 120 eV (+91,6):** Das ist ein riesiger Sprung. Die 3. Schale ist leer, das 4. Elektron kommt aus der 2. Schale, und zwar aus deren höchster Unterstufe 2p.\n\n**Rubidium**\n- Rote Linie: E = 1240 / 780 ≈ **1,59 eV**. Die Ausgangsstufe X liegt also 1,59 eV über 5s.\n- Unsichtbare Linie: E = 1240 / 1370 ≈ **0,91 eV**. 6s liegt 0,91 eV über X.\n- Abstand: 6s liegt 1,59 + 0,91 = **2,50 eV** über 5s.\n\n6s ist die unterste Unterstufe der 6. Schale. Ein Rückfall aus der 6. Schale nach 5s bringt also mindestens 2,50 eV. Das rote Licht hat nur 1,59 eV und kann deshalb nicht von dort kommen. Es geht von **5p** (n = 5, l = 1) aus, der nächsten Unterstufe über 5s.\n\n**Unbekanntes Element**\nn = 5 und l = 1 bedeutet 5p. Ohne geteilten Platz sind es 1 bis 3 Elektronen in 5p. Infrage kommen **In (5p¹), Sn (5p²) und Sb (5p³)**.\n\nEntscheiden kann man mit den **aufeinanderfolgenden Ionisierungsenergien** (mindestens bis zum 6. Elektron). Man schaut, nach welchem Elektron der große Sprung kommt, also wann die 5. Schale leer ist:\n- Sprung nach dem 3. Elektron: In\n- Sprung nach dem 4. Elektron: Sn\n- Sprung nach dem 5. Elektron: Sb\n\n**B · Verrutschte Werte**\n\n**Was Jan richtig sieht:** Beim ersten Elektron gehen die Werte bei **B und O** zurück, beim zweiten bei **C (25,2 → 24,4) und F (35,1 → 35,0)**, also jeweils ein Element später.\n\n**Was er übersieht:** Welche Unterstufe das entfernte Elektron hat, hängt davon ab, wie viele Elektronen das Teilchen gerade besitzt, und nicht nur vom Elementnamen. Das zweite Elektron wird aus einem einfach positiven Ion entfernt. Dieses hat so viele Elektronen wie das Atom davor.\n\n- **Rückgang bei C:** B⁺ hat 4 Elektronen (1s² 2s²), das entfernte Elektron kommt aus 2s. C⁺ hat 5 Elektronen (1s² 2s² 2p¹), das Elektron kommt aus der höheren Unterstufe 2p. Es ist leichter zu entfernen, obwohl C ein Proton mehr hat.\n- **Rückgang bei F:** O⁺ hat 7 Elektronen (2p³), jedes 2p-Elektron hat einen eigenen Platz. F⁺ hat 8 Elektronen (2p⁴), zwei müssen sich einen Platz teilen. Sie stoßen sich ab, und das gleicht das zusätzliche Proton gerade etwas mehr als aus. Deshalb ist der Rückgang so klein.\n\nDie Rückgänge passen also genau zu den Unterstufen. Sie sind nur um ein Element verschoben, weil ein Elektron weniger da ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Farben aus dem Inneren einer Schale“** mit **12 von 12 Punkten bestanden**. Sie ist als gemeistert gespeichert. 🏆\n\n**Bewertung nach Teilen:**\n\n- **A1 · Aluminium: 3/3.** Deine Zuordnung 3p, 3s, 3s, 2p mit allen n- und l-Werten ist richtig. Den riesigen Sprung vor dem 4. Elektron hast du als Wechsel in die 2. Schale gedeutet. Auch den Vergleich +12,8 eV gegenüber +9,6 eV hast du gezogen: Der größere erste Zuwachs liegt nicht nur an der Ladung, sondern auch am Wechsel von 3p in das tiefere 3s.\n- **A2 · Rubidium: 3/3.** 1,59 eV + 0,91 eV ≈ 2,50 eV ist richtig. Weil 6s die unterste Stufe der 6. Schale ist, hast du die 6. Schale korrekt ausgeschlossen und 5p als Ausgangsstufe genannt.\n- **A3 · Unbekanntes Element: 3/3.** In, Sn und Sb sind richtig. In der Musterlösung steht als entscheidende Messung die erste Ionisierungsenergie, die von In zu Sb ansteigt, oder das Linienspektrum, weil jedes Element eigene Linien hat. Deine Idee mit den aufeinanderfolgenden Ionisierungsenergien und der Frage, nach welchem Elektron der große Sprung kommt, ist ein anderer, genauso gültiger Weg. Sie zählt voll.\n- **B · Jans Einwand: 3/3.** Seine Beobachtung hast du bestätigt: Beim zweiten Elektron liegen die Rückgänge bei C und F. Bei C⁺ beginnt 2p, bei F⁺ entsteht der erste geteilte Platz, und dort hast du ausdrücklich keine neue Unterstufe angenommen. Dein Schluss, dass die Verschiebung genau zu den Unterstufen passt, deckt sich mit der Musterlösung: Jans Messwerte sprechen eher *für* Unterstufen.\n\nEine fehlerfreie, sauber begründete Abgabe! 👏\n\nAls Nächstes stehen zum Beispiel **„Chemische Informationen aus Quellen erschließen“** (ein Lernziel) oder die Prüfungen **„Antazida im Magensafttest“**, **„Wie sauer ist der Saft?“** und **„Eine Säure-Base-Titration praktisch planen, durchführen und auswerten“** zur Auswahl.\n\nMöchtest du mit einem davon weitermachen, oder hast du noch Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+      "expectedStateVersion": 105,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6b9f8bc7-51a6-5217-a9d5-55f081b75e43",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.9,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Informationen aus Quellen erschließen\n\nBei diesem Ziel geht es nicht um eine neue Formel, sondern um eine Arbeitstechnik. Du willst eine chemische Frage beantworten und hast mehrere Quellen vor dir. Dann musst du entscheiden: Was ist wirklich relevant, wie ordne ich es fachlich, wie werte ich es für meine Zielgruppe aus, und woher stammt es? Das brauchst du später, wenn du fossile und nachwachsende Rohstoffe bewerten sollst.\n\n**Ein kleiner Einstieg.** Die Frage lautet: *„Ist Biodiesel aus Raps klimafreundlicher als fossiler Diesel?“* Dazu findest du drei Quellen. Alle drei sind von mir für die Übung erfunden:\n\n1. **Werbeprospekt einer Raps-Ölmühle:** „Unser Biodiesel ist 100 % klimaneutral, denn die Pflanze hat beim Wachsen genau so viel CO₂ aufgenommen, wie beim Verbrennen frei wird!“\n2. **Messbericht eines Umweltforschungsinstituts (2023):** In einer Tabelle stehen die Treibhausgas-Emissionen über den gesamten Lebensweg (Anbau, Dünger, Transport, Verarbeitung, Verbrennung) in g CO₂-Äquivalent pro MJ Kraftstoff: fossiler Diesel ≈ 94, Raps-Biodiesel ≈ 50.\n3. **Fachtext aus einem Chemie-Lehrbuch:** Bei der Verbrennung von Fettsäuremethylestern entstehen CO₂ und H₂O. Außerdem wird beim Rapsanbau mit Stickstoffdünger Lachgas (N₂O) frei, ein starkes Treibhausgas.\n\n👉 **Deine erste Einschätzung:** Welche Quelle(n) würdest du zur Beantwortung der Frage heranziehen, welcher würdest du nur eingeschränkt trauen, und warum?\n\nAntworte ruhig spontan. Wenn du lieber erst eine kurze Anleitung möchtest, wie man Quellen systematisch prüft, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 107
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fece532-d052-5633-b24e-ca5595fd76d0"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b1bb5d9-07b1-5ba9-b320-cc97be917c60",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 30.2,
+    "learner": 2.6
+   }
+  }
+ ]
+}

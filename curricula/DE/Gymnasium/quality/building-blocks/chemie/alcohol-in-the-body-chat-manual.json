@@ -1,0 +1,1008 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e31fba5c-1801-58e9-8c0f-6ff11fc38748",
+ "label": "alcohol-in-the-body",
+ "title": "Alkohol im Körper",
+ "taskId": "6d84fbd7-79ea-5725-8dc6-52482b7bfa85",
+ "contentSha256": "sha256:fc883e1d76bfcdfe779e0e95738462d2b0dc205f912f140889b78041aeb678aa",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 140: working note in English before set_skillpilot_mastery: \"All aspects shown. Save mastery.\""
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "carbon-goes-round",
+   "the-greenhouse-effect-and-climate-action",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "fuel-from-the-field",
+   "comparing-fuels-fairly"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 277,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/manual/walk-manual-transcript-277.json",
+   "finalSha256": "sha256:84680beb039300a2456ef2f083344f1cf7088ce60a4e1c346cb5f5dcbca3bfe6",
+   "sha256": "sha256:2095fab235a23cca18cec8d8326248794dbf98ed0bf6a23d25d2c92c5d18a82f",
+   "bytes": 1116863,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 128,
+   "firstGoalId": "a25a19ed-aec3-59cc-ae28-31d98746cb9d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 138
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a25a19ed-aec3-59cc-ae28-31d98746cb9d",
+     "completed": true,
+     "turn": 140,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+     "completed": true,
+     "turn": 145,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 142,
+   "conversation": 22,
+   "stoppedAtGoalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 23,
+   "turn": 143,
+   "newLearningSession": true,
+   "resumedAtGoalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6d84fbd7-79ea-5725-8dc6-52482b7bfa85",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5c629213c43c919edfb24d9923816d84cbdfbeb4c4be2b725c6e7a3652cd6b29",
+    "rubricRevision": "sha256:c662060204bfd0b6f12674691d9d194042e73b9eaec89ae271ecdb12c56c181f",
+    "fingerprint": "sha256:ae9f48f5545964bfb70d14bea712327933f454509f65c46425d6d9da3a008d57",
+    "passedAt": "2026-12-24T15:11:15.255490Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 146,
+   "taskCoverage": 1,
+   "handedInTurn": 147,
+   "evaluatedInTurn": 147,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 147,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 147,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5c629213c43c919edfb24d9923816d84cbdfbeb4c4be2b725c6e7a3652cd6b29",
+    "rubricRevision": "sha256:c662060204bfd0b6f12674691d9d194042e73b9eaec89ae271ecdb12c56c181f",
+    "fingerprint": "sha256:ae9f48f5545964bfb70d14bea712327933f454509f65c46425d6d9da3a008d57",
+    "passedAt": "2026-12-24T15:11:15.255490Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+   "toTitle": "Fraktionierung und Cracken erklären",
+   "to": {
+    "block": "from-crude-oil-to-petrol",
+    "unitId": "ef8e2cf5-f048-5045-a938-f6fea7194f9a"
+   },
+   "turn": 148,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 138,
+   "goalId": "a25a19ed-aec3-59cc-ae28-31d98746cb9d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 141,
+   "goalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 146,
+   "goalId": "6d84fbd7-79ea-5725-8dc6-52482b7bfa85",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 148,
+   "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 140,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All aspects shown. Save mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 22,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:04:25.838Z",
+   "endedAt": "2026-12-24T15:09:19.176Z",
+   "checksPassed": false,
+   "failures": [
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 23,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:09:19.891Z",
+   "endedAt": "2026-12-24T15:11:55.286Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a25a19ed-aec3-59cc-ae28-31d98746cb9d": "Ethanolwirkungen im Körper und Alltagsrisiken einordnen",
+  "cd9ec99b-b694-5673-863c-55528e31250a": "Gesundheitliche und gesellschaftliche Alkoholrisiken beurteilen",
+  "6d84fbd7-79ea-5725-8dc6-52482b7bfa85": "Die Frühschicht",
+  "8ceb1749-fce0-584f-a2b8-0a309282329a": "Fraktionierung und Cracken erklären",
+  "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439": "Fehling- und Tollens-Probe: typische Befunde abrufen",
+  "27045f71-10ed-57d3-ac99-cfbe5d6b515a": "Propanal und Propanon praktisch nachweisen und unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 2.0807,
+  "learnerUsd": 0.3821,
+  "totalUsd": 2.4628
+ },
+ "startedAt": "2026-12-24T15:04:25.838Z",
+ "finishedAt": "2026-12-24T15:11:55.286Z",
+ "transcript": [
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Propanal und Propanon praktisch nachweisen und unterscheiden\n\nDas ist eine **praktische Prüfung**. Du führst sie selbst im betreuten Fachraum durch und reichst danach alles zusammen ein. Hier ist die vollständige Aufgabe:\n\n---\n\n**Arbeitskanäle und erforderlicher Nachweis**\nDiese praktische Prüfung findet ausschließlich im betreuten Fachraum statt, nachdem die verantwortliche Lehrkraft den konkreten Aufbau nach der aktuellen schulischen Gefährdungsbeurteilung freigegeben und Schutz, Abbruch und Entsorgung erläutert hat. Die lokale Freigabe ist eine Voraussetzung für die Durchführung; dieses Aufgabenpaket erteilt sie nicht. Keine Durchführung zu Hause.\n\n**A:** Lege vor Beginn deinen eigenen Plan vor. Die Lehrkraft prüft die sichere Ausführbarkeit; ihre Hinweise ersetzen keine zu bewertende fachliche Planung.\n**B:** Führe die Handlungen selbst aus und führe unmittelbar ein eigenes Rohdaten-/Beobachtungsprotokoll. Eine beaufsichtigende Fachperson muss die jeweils genannten Kernhandlungen tatsächlich beobachten und deren Durchführung eindeutig dem Versuch zuordnen können.\n**C:** Reiche Plan, eigenes Protokoll, überprüfbaren Durchführungsnachweis und fachliche Auswertung gemeinsam ein. Keine Namen, Fotos von Personen oder private Kontaktdaten sind nötig.\n\nBloße Beschreibung, Selbstauskunft, simulierte Daten, Videozuschauen und abgeschriebene Musterwerte ersetzen die Durchführung nicht. Ohne überprüfbaren Nachweis der vollständigen Kernhandlungen gibt es für die damit verbundenen Rubrikzeilen keine Durchführungspunkte und die praktische Prüfung ist nicht bestanden; die praktische Kompetenz bleibt offen. Ein Sicherheitsabbruch wird als solcher dokumentiert. Abweichende eigene Daten sind nach fachlicher Plausibilität, Messgrenzen und Umgang mit Fehlern zu bewerten, nicht nach Gleichheit mit Musterzahlen. Für einen erfolgreichen Abschluss müssen alle fünf Rubrikzeilen vollständig erfüllt sein: 10 von 10 BE. Fachlich gleichwertige begründete Darstellungen werden anerkannt.\n\n**Material und festgelegter Vergleich**\nZwei von der Lehrkraft codierte wässrige Proben P/Q enthalten jeweils etwa 0,10 mol/L Propanal beziehungsweise Propanon, genau eine Probe je Stoff. Die Zuordnung bleibt während der Beobachtung verdeckt. Hinzu kommen eine bekannte 0,10-mol/L-Propanal-Positivkontrolle und deionisiertes Wasser als Negativ-/Blindkontrolle. Vorgefertigte Fehling-I-Lösung (c(CuSO₄) ungefähr 0,28 mol/L) und Fehling-II-Lösung (alkalische Tartratlösung, c(NaOH) ungefähr 2,5 mol/L; Tartratüberschuss), beschriftete Reagenzgläser, getrennte dosierende Pipetten, Gestell/Zange, Thermometer, elektrisch beheiztes Wasserbad und gekennzeichneter Kupferabfall stehen bereit. Die Lehrkraft prüft die tatsächlich verwendeten Konzentrationen, Sicherheitsdatenblätter und Durchführbarkeit; sie stellt die Reagenzien bereit. Schutzbrille/Laborkleidung, geeigneter Handschutz nach Plan, Arbeit im Abzug, keine offene Flamme, keine geschlossenen erhitzten Gefäße, kein Riechen oder Probieren. Kupferhaltige Reste vollständig getrennt sammeln.\n\n**Aufgaben und beobachtbare Kernhandlungen**\n\n1. Plane vier gleich behandelte Ansätze P, Q, +, − und begründe Kontrollen und Wahl der Fehling-Probe für dieses konkrete Stoffpaar. Halte Beobachtung und erwartete Deutung vorab auseinander. **(2 BE)**\n2. Gib mit getrennten Pipetten in jedes beschriftete Glas 0,50 mL Fehling I und 0,50 mL Fehling II, mische vorsichtig und setze jeweils 0,50 mL der zugehörigen Probe/Kontrolle zu. Behandle alle vier offenen Gläser für fünf Minuten im Wasserbad bei 75–80 °C unter den freigegebenen Schutzbedingungen. Die Lehrkraft beobachtet Dosieren, Kontaminationsvermeidung, kontrolliertes Erwärmen und Abfallhandhabung unmittelbar. **(2 BE)**\n3. Protokolliere pro Glas tatsächliche Mengen, Temperatur/Zeit, Ausgangsfarbe und Farbe/Niederschlag unmittelbar nach der gleichen Behandlungszeit. Prüfe zuerst die Kontrollfunktion. Ordne erst danach P/Q zu. Bei versagender Positivkontrolle, positiver Blindkontrolle oder unklarem Befund ist keine sichere Stoffzuordnung möglich; dokumentiere die Grenze und wiederhole nach fachlicher Fehlerklärung. **(2 BE)**\n4. Erkläre die positive Reaktion am Propanal mit einer fachlich ausgeglichenen vereinfachten ionischen Redoxgleichung; deute das Verhalten von Propanon unter genau diesen Bedingungen. **(2 BE)**\n5. Neuer Fall: Eine unbekannte Zuckerprobe liefert ebenfalls eine positive Fehling-Probe. Beweist das, dass es Propanal ist oder dass jede ketonhaltige Verbindung grundsätzlich negativ reagieren muss? Begründe. **(2 BE)**\n\n**Leere Beobachtungstabelle:** Ansatz P/Q/+/−; Volumina; Zeit/Temperatur; vorher; nachher; Kontrollprüfung; Zuordnung/Unsicherheit; beobachtete Kernhandlungen. Keine Beobachtungen sind vorausgefüllt.\n\n**Maximal: 10 BE**\n\n---\n\nSo geht es weiter: Du bearbeitest alles allein und reichst es **einmal vollständig** ein. Dazu gehören dein Plan, dein Protokoll, der Nachweis der Durchführung (z. B. ein lesbares Foto des Protokolls mit der Bestätigung der Lehrkraft) und deine Auswertung. Vorher prüfe oder bespreche ich keine Teile. Wenn du festhängst, kannst du einreichen, was du hast, oder die Prüfung ohne Wertung verlassen.\n\nWenn du den Versuch erst später im Fachraum machen kannst, ist das kein Problem. Melde dich einfach mit deiner Einreichung, sobald du so weit bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27045f71-10ed-57d3-ac99-cfbe5d6b515a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fbe14075-5bc8-5ecb-be5b-34d5f1ccc439"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27045f71-10ed-57d3-ac99-cfbe5d6b515a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.7
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ethanolwirkungen im Körper und Alltagsrisiken einordnen\n\nZum Einstieg eine Alltagsszene: Nach einer Feier trinkt jemand drei Tassen Kaffee und sagt: „Jetzt bin ich wieder nüchtern.“ Wach vielleicht. Aber nüchtern?\n\n**Was im Körper passiert, kurz zusammengefasst:**\n\n- **Verteilung:** Über seine OH-Gruppe bildet Ethanol Wasserstoffbrücken. Deshalb mischt es sich mit Wasser und verteilt sich im ganzen Körperwasser, kaum aber im Fett. Im Gehirn dämpft es die Nervenzellen. Man reagiert langsamer, sieht schlechter und überschätzt sich.\n- **Abbau in der Leber:** Enzyme oxidieren das Ethanol Schritt für Schritt:\n  CH₃−CH₂−OH → CH₃−CHO → CH₃−COOH → am Ende CO₂ + H₂O\n  Im ersten Schritt gibt das Molekül zwei H-Atome ab, im zweiten nimmt es ein O-Atom auf. Das Zwischenprodukt **Ethanal** ist giftig: Es schädigt Zellen und macht übel.\n- **Konstantes Tempo:** Vom Enzym für den ersten Schritt gibt es nur eine begrenzte Menge, und es ist schnell voll ausgelastet. Der Blutalkohol sinkt deshalb fast gleichmäßig, um etwa **0,15 ‰ pro Stunde**. Je nach Mensch liegt der Wert zwischen 0,1 und 0,2 ‰. Kaffee, Schlaf oder eine kalte Dusche machen die Leber nicht schneller.\n- **Schätzung:** Promille = Masse Ethanol / (Anteil × Körpermasse). Der Anteil steht für das Körperwasser, bei Männern etwa 0,7. Ein Promille bedeutet 1 g Ethanol pro kg Blut. Ein Beispiel: 750 mL Wein mit 12 % enthalten 90 mL Ethanol, das sind 71 g. Bei 80 kg ergibt das 71 / (0,7 · 80) ≈ 1,3 ‰. Bis der Wert auf null fällt, dauert es etwa 1,3 / 0,15 ≈ 8,7 h, bei langsamem Abbau sogar 13 h.\n\nDer Kaffee vertreibt also nur die Müdigkeit. Man fühlt sich fit, hat aber genauso viel Ethanol im Blut, und das ist gefährlicher, nicht sicherer. So eine Rechnung ist immer nur eine Schätzung und nie eine Erlaubnis zu fahren.\n\n---\n\n**Übung: Der Morgen nach der Hochzeit**\n\nEine erfundene erwachsene Frau wiegt 60 kg. Auf einer Hochzeit trinkt sie bis ein Uhr nachts sechs Gläser Sekt zu je 100 mL mit 11 % Alkohol. Bei ihr zählt rund 0,6 der Körpermasse. Ethanol hat die Dichte 0,79 g/mL. Um sieben Uhr will sie mit dem Auto heimfahren.\n\n1. Schätze, wie viel Promille sie um ein Uhr und wie viel sie um sieben Uhr hat. Rechne beim Abbau mit der ganzen Spanne von 0,1 bis 0,2 Promille je Stunde. Schon bei etwa 0,3 Promille lassen Aufmerksamkeit und Reaktion messbar nach. Beurteile die Fahrt. Wo ist deine Rechnung unsicher?\n2. Angenommen, ein Test zeigt um sieben Uhr 0,5 Promille. Rechne zurück: Welche Werte sind dann um ein Uhr möglich? Passt deine Schätzung dazu?\n3. Nun ein anderer Stoff. In schwarz gebranntem Schnaps kann Methanol CH₃−OH sein. Auch Methanol oxidieren Enzyme der Leber in zwei Schritten. Welche Stoffe entstehen nacheinander? Vergiftete fühlen sich oft stundenlang nur leicht betrunken. Atemnot und Sehstörungen kommen erst danach. Wie passt das zum Abbau?\n\nWenn dir an der Erklärung noch etwas unklar ist, frag gern zuerst nach. Sonst leg los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a25a19ed-aec3-59cc-ae28-31d98746cb9d",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 92
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a25a19ed-aec3-59cc-ae28-31d98746cb9d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a25a19ed-aec3-59cc-ae28-31d98746cb9d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schätzung**\n\nEthanolvolumen: 6 · 100 mL · 0,11 = 66 mL\nMasse: 66 mL · 0,79 g/mL ≈ 52 g\nUm 1 Uhr: 52 g / (0,6 · 60 kg) = 52 / 36 ≈ **1,45 ‰**\n\nVon 1 bis 7 Uhr sind es 6 h:\n- langsamer Abbau: 1,45 − 6 · 0,1 = **0,85 ‰**\n- schneller Abbau: 1,45 − 6 · 0,2 = **0,25 ‰**\n\n**Urteil:** Sie sollte nicht fahren. Fast die ganze Spanne liegt über 0,3 ‰, der größere Teil auch über 0,5 ‰. Selbst beim günstigsten Wert von 0,25 ‰ ist sie nicht sicher nüchtern, und dazu kommen Müdigkeit und Kater.\n\n**Unsicherheiten:**\n- Der Körperanteil 0,6 und die Abbaurate sind nur Durchschnittswerte.\n- Ich habe so gerechnet, als wäre um 1 Uhr alles auf einmal im Blut. Tatsächlich wird schon während des Feierns abgebaut, was den Wert senkt. Kurz nach dem letzten Glas ist aber vielleicht noch nicht alles aufgenommen.\n- Wann sie wie viel getrunken hat und was sie gegessen hat, ist unbekannt.\n\n**2. Rückrechnung von 0,5 ‰ um 7 Uhr**\n\n0,5 + 6 · 0,1 = 1,1 ‰\n0,5 + 6 · 0,2 = 1,7 ‰\n\nUm 1 Uhr wären also **1,1 bis 1,7 ‰** möglich. Meine 1,45 ‰ liegen darin. Das entspräche einem Abbau von (1,45 − 0,5) / 6 ≈ 0,16 ‰ pro Stunde.\n\n**3. Methanol**\n\nCH₃−OH → HCHO (Methanal, Formaldehyd) → HCOOH (Methansäure, Ameisensäure)\n\nIm ersten Schritt werden zwei H-Atome abgegeben, im zweiten kommt ein O-Atom dazu.\n\nMethanol selbst berauscht nur leicht. Giftig sind vor allem die Abbauprodukte, und die entstehen erst nach und nach, weil die Enzyme nur begrenzt schnell arbeiten. Die Ameisensäure sammelt sich an und übersäuert das Blut, was zur Atemnot passt. Außerdem schädigt sie den Sehnerv. Deshalb kommen die schweren Beschwerden erst Stunden später.",
+   "coach": [
+    "Die Aufgabe hast du sauber gelöst:\n\n- **Rechnung:** 52 g Ethanol ergeben ≈ 1,45 ‰ um ein Uhr. Um sieben Uhr liegst du mit der ganzen Abbauspanne bei 0,25 bis 0,85 ‰. Richtig und vollständig.\n- **Urteil und Unsicherheiten:** Klar begründet. Besonders gut ist, dass du zwei gegenläufige Effekte erkannt hast: Schon während der Feier wird Ethanol abgebaut, gleichzeitig ist kurz nach dem letzten Glas vielleicht noch nicht alles aufgenommen.\n- **Rückrechnung:** 1,1 bis 1,7 ‰. Die Plausibilitätsprüfung mit ≈ 0,16 ‰ pro Stunde ist ein schöner Zusatz.\n- **Methanol:** Methanal und Methansäure sind richtig. Auch die Erklärung der verzögerten Vergiftung durch die langsam entstehenden giftigen Abbauprodukte stimmt.\n\nFür das ganze Lernziel fehlt noch ein Baustein: wie **Ethanol selbst im Körper wirkt**. Das habe ich bisher nur erklärt, du hast es noch nicht selbst gezeigt. Dazu eine kurze Aufgabe:\n\n**Der Morgen danach**\nDie Frau aus der Aufgabe wacht um sieben Uhr mit Kopfschmerzen und Übelkeit auf. Sie trinkt zwei Espresso, fühlt sich danach fit und sagt: „Mir geht's gut, das Schlimmste ist vorbei.“\n\nErkläre ihr in eigenen Worten:\n1. Warum ist das Ethanol nicht nur in Magen und Blut, sondern auch im Gehirn angekommen? Was bewirkt es dort, und was bedeutet das konkret fürs Autofahren?\n2. Welcher Stoff aus dem Abbau trägt wahrscheinlich zu ihrer Übelkeit bei, und warum?\n3. Warum ist ihr „Ich fühle mich fit“ gerade nach dem Espresso eher ein zusätzliches Risiko als ein Zeichen, dass sie fahren kann?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a25a19ed-aec3-59cc-ae28-31d98746cb9d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.3,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gehirn und Autofahren**\nEthanol ist ein kleines Molekül, das wegen seiner OH-Gruppe gut wasserlöslich ist. Es gelangt aus Magen und Dünndarm ins Blut und verteilt sich im ganzen Körperwasser. Das Gehirn ist gut durchblutet, und Ethanol kommt durch die Blut-Hirn-Schranke, weil es so klein ist und auch Membranen durchqueren kann. Dort dämpft es die Nervenzellen. Du reagierst langsamer, siehst schlechter, kannst dich schlechter konzentrieren und überschätzt dich. Beim Autofahren heißt das: Du bremst später, der Bremsweg wird länger, und du gehst eher Risiken ein. Um sieben Uhr hast du nach der Schätzung noch etwa 0,25 bis 0,85 ‰.\n\n**2. Übelkeit**\nWahrscheinlich trägt Ethanal dazu bei. Die Leber oxidiert Ethanol zuerst zu Ethanal (CH₃−CHO) und dann weiter zu Ethansäure. Ethanal ist giftig, schädigt Zellen und macht übel. Es ist aber vermutlich nicht die einzige Ursache für den Kater, auch Flüssigkeitsverlust und wenig Schlaf spielen wohl mit.\n\n**3. Espresso**\nDas Koffein macht dich nur wacher, am Ethanol im Blut ändert es nichts. Die Leber baut weiter nur etwa 0,1 bis 0,2 ‰ pro Stunde ab, weil das Enzym schon ausgelastet ist. Du merkst die Müdigkeit weniger und traust dir deshalb mehr zu, reagierst aber immer noch schlechter. Genau dann steigt man eher ins Auto. Also lass es stehen und fahr mit jemandem mit oder nimm Bus oder Taxi. Auch ein paar Stunden Warten reicht vielleicht erst später: Im ungünstigen Fall (0,85 ‰ und 0,1 ‰ pro Stunde) dauert es noch etwa 8,5 Stunden bis null, also bis ungefähr halb vier nachmittags.",
+   "coach": [
+    "All aspects shown. Save mastery.",
+    "Sehr gut! Damit hast du auch den letzten Baustein gezeigt:\n\n- **Wirkung im Körper:** Ethanol verteilt sich über das Körperwasser, kommt durch die Blut-Hirn-Schranke und dämpft die Nervenzellen. Daraus hast du konkrete Folgen fürs Fahren abgeleitet: späteres Bremsen, längerer Bremsweg, mehr Risikobereitschaft.\n- **Ethanal** hast du als giftiges Zwischenprodukt richtig eingeordnet und dabei sauber eingeschränkt, dass es nicht die einzige Ursache für den Kater ist.\n- **Espresso:** Du hast gut erklärt, warum sich die Frau falsch einschätzt. Dass du mit 0,85 ‰ gerechnet hast, wann sie im ungünstigsten Fall wirklich bei null wäre (gegen halb vier nachmittags), war ein starker Abschluss.\n\nNach meiner Einschätzung beherrschst du **Ethanolwirkungen im Körper und Alltagsrisiken einordnen**. Das Lernziel ist abgeschlossen und gespeichert.\n\nAls Nächstes würde gut **Gesundheitliche und gesellschaftliche Alkoholrisiken beurteilen** passen: langfristige Schäden, Abhängigkeit und Risiken im Alltag. Sollen wir damit weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a25a19ed-aec3-59cc-ae28-31d98746cb9d",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a25a19ed-aec3-59cc-ae28-31d98746cb9d",
+      "savedMastery": 1,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesundheitliche und gesellschaftliche Alkoholrisiken beurteilen\n\nZum Einstieg ein Fall: Eine erwachsene Frau trinkt abends ein Glas Wein, um besser einzuschlafen. Nach einigen Wochen reicht eines nicht mehr, nach einem Jahr ist es eine halbe Flasche. Ohne Wein liegt sie wach, ist unruhig und schwitzt. Was ist da passiert?\n\n**Die Kernideen:**\n\n- **Gewöhnung und Entzug:** Ethanol dämpft die Nervenzellen. Kommt es jeden Abend, hält das Gehirn dagegen und macht sich selbst erregbarer. Dann braucht es mehr Alkohol für dieselbe Wirkung (Toleranz). Fehlt der Alkohol, bleibt nur das Dagegenhalten übrig und wird als Unruhe, Schwitzen oder Zittern spürbar. Das ist der **Entzug**. Außerdem lernt das Gehirn, dass Trinken Erleichterung bringt, und so wächst das Verlangen.\n- **Ursachen der Abhängigkeit:** Meist wirken mehrere zusammen: Veranlagung, ein früher Beginn, die Umgebung (Clique, Stress, Einsamkeit) und das Trinken als „Mittel gegen“ etwas.\n- **Langzeitschäden:** In der Leber entsteht giftiges Ethanal. Die Leber verfettet, entzündet sich und vernarbt. Ethanal greift das Erbgut an, deshalb steigt das Krebsrisiko, etwa in Mund, Speiseröhre und Darm. Herz, Blutdruck und Gehirn nehmen ebenfalls Schaden.\n- **Akute Gefahren am selben Abend:** Stürze, Unfälle, Gewalt, Unterkühlung und Ersticken an Erbrochenem. Ist jemand kaum noch ansprechbar: **112 rufen, in die stabile Seitenlage bringen, warm halten, dabeibleiben.**\n- **Einen Fall beurteilen:** Zähl zuerst Gramm, nicht Gläser. Ein halber Liter Bier mit 5 % enthält etwa 20 g Ethanol, drei Schnäpse zu je 20 mL mit 40 % enthalten etwa 19 g, also fast gleich viel. Dann frag weiter: Wie oft? Wozu? Wird es mehr? Was passiert ohne? Eine Menge ganz ohne Risiko gibt es nicht.\n- **Hilfe:** Hilfe gibt es bei einer Vertrauensperson, in der Arztpraxis oder bei einer Suchtberatungsstelle. Wer körperlich abhängig ist, sollte nicht allein von heute auf morgen aufhören. Ein Entzug kann gefährlich sein und gehört in ärztliche Hände.\n\n---\n\n**Übung: Der Mann auf der Parkbank**\n\nDieser Fall ist erfunden. In einer Winternacht liegt ein erwachsener Mann auf einer Parkbank. Neben ihm stehen leere Bierflaschen. Er reagiert kaum, wenn man ihn anspricht. Jemand sagt: „Lass ihn schlafen, Alkohol wärmt doch. Sein Gesicht ist ganz rot und warm.“ Ethanol weitet die Blutgefäße der Haut, deshalb fließt mehr warmes Blut dorthin.\n\n1. Welche Gefahren drohen ihm in dieser Nacht? Was folgt aus der warmen Haut wirklich? Was tust du der Reihe nach?\n2. Später erfährst du seine Geschichte. Er trinkt seit zehn Jahren jeden Abend vier Flaschen Bier zu je 330 mL mit 4,8 % Alkohol. Ethanol hat die Dichte 0,79 g/mL. Mit 14 Jahren fing er an, weil alle in der Clique tranken. Nach einer Trennung wurde es mehr. Heute zittern ihm morgens die Hände, bis er etwas trinkt. Wie viel Gramm Ethanol sind das an einem Abend und in einer Woche? Welche Schäden drohen auf Dauer? Welche Ursachen der Abhängigkeit erkennst du in seiner Geschichte?\n3. Ein Kollege rät ihm: „Hör einfach heute auf, dann ist es vorbei.“ Warum ist das ein gefährlicher Rat, und was wäre besser?\n\nFrag gern zuerst nach, wenn etwas unklar ist. Sonst leg los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 94
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 22,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! **Gesundheitliche und gesellschaftliche Alkoholrisiken beurteilen** bleibt dein aktives Lernziel. Du kannst dort jederzeit weitermachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 23,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gesundheitliche und gesellschaftliche Alkoholrisiken beurteilen\n\nHier geht es um die Frage, wie Alkohol dem Körper schadet, welche Gefahren schon am selben Abend drohen und warum manche Menschen abhängig werden. Am Ende kannst du einen konkreten Fall begründet beurteilen.\n\n**Ein Fall zum Einstieg (erfunden):**\nEine erwachsene Frau trinkt abends ein Glas Wein, um besser einzuschlafen. Nach ein paar Wochen reicht ihr ein Glas nicht mehr, nach einem Jahr ist es eine halbe Flasche. Ohne Wein liegt sie wach, ist unruhig und schwitzt.\n\n**Deine erste Idee:** Was glaubst du, ist in ihrem Körper, vor allem im Gehirn, passiert? Warum braucht sie immer mehr, und warum geht es ihr ohne Wein schlecht?\n\nSchreib einfach, was du vermutest. Ein halber Satz reicht. Du kannst auch sagen „Erklär's mir erst“, dann erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, ihr Gehirn hat sich an den Alkohol gewöhnt: Alkohol dämpft, und der Körper steuert dagegen, deshalb braucht sie immer mehr für die gleiche Wirkung. Fehlt der Wein, wirkt nur noch die Gegenregulation, und sie ist unruhig, schwitzt und kann nicht schlafen.",
+   "coach": [
+    "Genau so ist es, und du hast es sauber erklärt. Ethanol dämpft die Nervenzellen. Kommt es jeden Abend, macht sich das Gehirn selbst erregbarer, um dagegenzuhalten. Dann braucht sie mehr für dieselbe Wirkung (**Toleranz**). Fehlt der Wein, bleibt nur das Dagegenhalten übrig, und sie spürt **Entzug**.\n\nZwei Punkte gehören noch dazu:\n- **Lernen im Belohnungssystem:** Das Gehirn merkt sich „Trinken bringt Erleichterung“. So wächst das Verlangen.\n- **Mehrere Ursachen wirken zusammen:** Veranlagung, ein früher Beginn und die Umgebung, also Stress, Einsamkeit oder eine Clique, in der immer getrunken wird.\n\nZum Beurteilen gibt es eine Faustregel: **Gramm zählen, nicht Gläser.** Ethanol-Masse = Volumen × Alkoholanteil × Dichte (0,79 g/mL). Ein halber Liter Bier mit 5 % sind 25 mL Ethanol, also rund 20 g. Das ist fast so viel wie drei Schnäpse.\n\nJetzt du, mit einem neuen Fall:\n\n---\n\n**Der Mann auf der Parkbank** *(erfunden)*\n\nIn einer Winternacht liegt ein erwachsener Mann auf einer Parkbank. Neben ihm stehen leere Bierflaschen. Er reagiert kaum, wenn man ihn anspricht. Jemand sagt: „Lass ihn schlafen, Alkohol wärmt doch. Sein Gesicht ist ganz rot und warm.“ Ethanol weitet die Blutgefäße der Haut, deshalb fließt mehr warmes Blut dorthin.\n\n1. Welche Gefahren drohen ihm in dieser Nacht? Was folgt aus der warmen Haut wirklich? Was tust du der Reihe nach?\n\nSpäter erfährst du seine Geschichte. Er trinkt seit zehn Jahren jeden Abend vier Flaschen Bier zu je 330 mL mit 4,8 % Alkohol. Ethanol hat die Dichte 0,79 g/mL. Mit 14 Jahren fing er an, weil alle in der Clique tranken. Nach einer Trennung wurde es mehr. Heute zittern ihm morgens die Hände, bis er etwas trinkt.\n\n2. Wie viel Gramm Ethanol sind das an einem Abend und in einer Woche? Welche Schäden drohen auf Dauer? Welche Ursachen der Abhängigkeit erkennst du in seiner Geschichte?\n\n3. Ein Kollege rät ihm: „Hör einfach heute auf, dann ist es vorbei.“ Warum ist das ein gefährlicher Rat, und was wäre besser?\n\n---\n\nDu kannst alles auf einmal beantworten oder Teil für Teil. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gefahren in der Nacht**\n\n- **Unterkühlung:** Die warme, rote Haut heißt nicht, dass Alkohol wärmt. Durch die weiten Gefäße gibt der Körper mehr Wärme an die kalte Luft ab, und die Kerntemperatur sinkt. Er merkt das wahrscheinlich nicht einmal.\n- **Alkoholvergiftung:** Er reagiert kaum. Ethanol dämpft das Gehirn, die Atmung kann flach werden oder aussetzen.\n- **Ersticken:** Er könnte sich erbrechen, und die Schutzreflexe sind schwach.\n\nWas ich tue: Ich spreche ihn laut an und rüttle ihn, rufe dann den Notruf 112 und prüfe die Atmung. Atmet er normal, lege ich ihn in die stabile Seitenlage, decke ihn mit einer Jacke zu (auch gegen die Kälte von unten) und bleibe bei ihm, bis Hilfe da ist. Atmet er nicht normal, beginne ich mit der Herzdruckmassage. Ich lasse ihn nicht \"ausschlafen\".\n\n**2. Menge, Schäden, Ursachen**\n\n- Volumen Bier: 4 · 330 mL = 1320 mL\n- Ethanol: 1320 mL · 0,048 = 63,4 mL\n- Masse: 63,4 mL · 0,79 g/mL ≈ **50 g pro Abend**\n- Woche: 7 · 50 g ≈ **350 g**\n\nKurze Probe: Ein halber Liter hat etwa 20 g, 1,3 L haben dann gut 50 g. Das passt.\n\nSchäden auf Dauer: Leber (Fettleber, Entzündung, Zirrhose), Bauchspeicheldrüse, Herz und Blutdruck, Gehirn und Nerven (Gedächtnis), erhöhtes Krebsrisiko (Mund, Speiseröhre, Leber, Darm). Dazu kommen Probleme in Beruf und Beziehungen.\n\nUrsachen: früher Beginn mit 14, Gruppendruck in der Clique, Stress und Einsamkeit nach der Trennung, außerdem Gewöhnung und das Lernen \"Trinken erleichtert\". Ob er eine Veranlagung hat, weiß man aus der Geschichte nicht. Das Zittern am Morgen ist ein Zeichen für Entzug, also für körperliche Abhängigkeit.\n\n**3. \"Hör einfach heute auf\"**\n\nSein Gehirn hat sich auf den Alkohol eingestellt und ist übererregbar. Fällt die Dämpfung plötzlich weg, kann der Entzug schwer werden, mit Krampfanfällen oder Delirium, und das kann lebensgefährlich sein. Besser ist ein ärztlich begleiteter Entzug, erster Schritt Hausarzt oder Suchtberatung. Danach braucht er weitere Unterstützung, z. B. Therapie oder eine Selbsthilfegruppe, weil das Verlangen mit dem Entzug nicht einfach weg ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe! Du hast alle drei Teile selbstständig und richtig gelöst:\n\n- **Nacht:** Du hast erkannt, dass die warme Haut nicht wärmt. Gerade durch die weiten Gefäße verliert der Körper mehr Wärme, und es droht Unterkühlung. Dazu hast du Vergiftung mit Atemdämpfung und Ersticken genannt. Deine Hilfe stimmt in der richtigen Reihenfolge: ansprechen, 112, Atmung prüfen, Seitenlage, warm halten, dabeibleiben. Die Herzdruckmassage hast du als Ausweg auch bedacht.\n- **Rechnung:** Rund 50 g pro Abend und 350 g pro Woche, mit einer sinnvollen Probe. Bei den Schäden hast du mehrere Organe und das Krebsrisiko genannt.\n- **Ursachen:** Früher Beginn, Clique, Trennung, Gewöhnung und das Lernen im Belohnungssystem. Dass du die Veranlagung als „nicht bekannt“ offen gelassen hast, ist sauber gedacht. Das Zittern am Morgen hast du richtig als Entzugszeichen gedeutet.\n- **Rat des Kollegen:** Du hast den plötzlichen Entzug als gefährlich beurteilt, weil Krampfanfälle oder ein Delir drohen. Danach hast du einen ärztlich begleiteten Weg mit Nachsorge vorgeschlagen.\n\nNach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist **als gemeistert gespeichert**. 🎉\n\nAls Nächstes könntest du zum Beispiel weitermachen mit:\n- **Die Frühschicht** (Prüfung): Blutwerte mit dem Ethanolabbau deuten, von einem Messwert auf die getrunkene Menge zurückrechnen und Trinkmuster vergleichen. Das passt direkt zum Thema von eben.\n- **Fraktionierung und Cracken erklären**\n- **Bioethanolproduktion erklären**\n- **Brennwert und Heizwert von Energieträgern erläutern**\n\nIch habe noch weitere offene Themen. Möchtest du mit einem davon weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cd9ec99b-b694-5673-863c-55528e31250a",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Frühschicht\n\nDas ist eine **Prüfung**. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst einmal ab. Vorher kann ich nichts prüfen, bestätigen oder erklären. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. **Maximal gibt es 12 Punkte.**\n\n---\n\nEin Busbetrieb bereitet eine Schulung über Alkohol vor. Alle Personen sind erwachsen und erfunden, die Werte sind vereinfacht. Ethanol hat die Dichte 0,79 g/mL. Im Blut sinkt sein Gehalt je Stunde um 0,1 bis 0,2 Promille.\n\n**A · Drei Fälle.**\nBei manchen Menschen arbeitet eines der beiden Enzyme für den Abbau sehr langsam. P und Q trinken je ein kleines Glas Sekt. Danach misst man:\n\n| Messung | P | Q |\n| --- | --- | --- |\n| Ethanol nach 30 Minuten | 0,20 Promille | 0,20 Promille |\n| Ethanol nach 90 Minuten | 0,05 Promille | 0,06 Promille |\n| Ethanal, verglichen mit P | 1 | 20 |\n| Befinden | unauffällig | rotes Gesicht, Herzklopfen, Übelkeit |\n\nSchreib die beiden Abbauschritte mit Halbstrukturformeln auf und begründe, warum beide Oxidationen sind. Welcher Schritt läuft bei Q langsam? Begründe mit den Messwerten und erkläre damit das Befinden. Schadet Q dieselbe Menge Alkohol auf Dauer mehr oder weniger als P?\n\nUm 5:30 Uhr zeigt die Messung bei einem Fahrer 0,30 Promille. Er wiegt 90 kg, bei ihm zählt 0,7 der Körpermasse. Er sagt: „Um 21:30 Uhr war Schluss. Ich hatte nur zwei Gläser Wein, je 200 mL mit 13 %.“ Rechne zurück: Welche Promillewerte sind für 21:30 Uhr möglich? Wie viel Gramm Ethanol muss er mindestens getrunken haben? Passt das zu seiner Aussage? Ab wann ist er sicher wieder bei null, und ändert starker Kaffee daran etwas?\n\nR und S trinken in der Woche gleich viel Ethanol. R trinkt jeden Abend 15 g, um abzuschalten. S trinkt an sechs Tagen nichts und am Samstag 105 g in kurzer Zeit. S wiegt 75 kg, auch hier zählt 0,7 der Körpermasse. Ist das Risiko gleich? Beurteile getrennt: Gefahren am selben Abend, Schäden auf Dauer, Gefahr der Abhängigkeit. Begründe jeweils mit dem Trinkmuster, und berechne dabei, wie viel Promille S höchstens erreicht.\n\n**B · „Ich vertrage das.“**\nEin Kollege sagt: „Nach vier Gläsern merkt man mir nichts an. Mein Körper hat sich daran gewöhnt. Also schadet mir Alkohol weniger als anderen. Und süchtig werden sowieso nur Leute ohne Willen.“ Was daran stimmt? Erkläre, was diese Gewöhnung im Körper bedeutet, warum sie ihn nicht schützt und welche neue Gefahr sie mit sich bringt. Was sagst du zu seinem letzten Satz?\n\n---\n\nNimm dir die Zeit, die du brauchst. Schreib deine Abgabe, wenn du fertig bist. Formeln kannst du als Text schreiben oder als Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6d84fbd7-79ea-5725-8dc6-52482b7bfa85",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d84fbd7-79ea-5725-8dc6-52482b7bfa85",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d84fbd7-79ea-5725-8dc6-52482b7bfa85",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A, Fall 1: P und Q**\n\nAbbauschritte:\n1. CH₃–CH₂–OH → CH₃–CHO + 2 H⁺ + 2 e⁻ (Ethanol → Ethanal)\n2. CH₃–CHO + H₂O → CH₃–COOH + 2 H⁺ + 2 e⁻ (Ethanal → Ethansäure)\n\nBeides sind Oxidationen, weil Elektronen abgegeben werden. Die Oxidationszahl des C-Atoms mit dem Sauerstoff steigt von −I auf +I und dann auf +III.\n\nBei Q ist **Schritt 2** langsam. Ethanol sinkt bei beiden fast gleich schnell (P: 0,15, Q: 0,14 Promille in einer Stunde), also läuft Schritt 1 normal. Ethanal ist bei Q aber 20-mal so hoch: Es wird gebildet, aber nur langsam weiter abgebaut und staut sich. Ethanal ist giftig, daher rotes Gesicht, Herzklopfen und Übelkeit. Auf Dauer schadet dieselbe Menge Q **mehr**, vor allem durch ein höheres Krebsrisiko (z. B. Speiseröhre).\n\n**Fall 2: Der Fahrer**\n\nVon 21:30 bis 5:30 Uhr sind es 8 h.\n- Minimum um 21:30: 0,30 + 8 · 0,1 = **1,1 Promille**\n- Maximum: 0,30 + 8 · 0,2 = **1,9 Promille**\n\n(Annahme: Um 21:30 war schon alles im Blut und danach kam nichts mehr dazu.)\n\nRechnung: 90 kg · 0,7 = 63 kg. Mindestmasse: 1,1 g/kg · 63 kg ≈ **69 g Ethanol**.\n\nSeine Angabe: 400 mL · 0,13 = 52 mL, mal 0,79 g/mL ≈ 41 g. Das ergibt höchstens 41 / 63 ≈ 0,65 Promille und wäre um 5:30 längst abgebaut. **Die Aussage passt nicht.** Er muss mehr oder auch später getrunken haben.\n\nSicher bei null (langsamster Abbau): 0,30 / 0,1 = 3 h, also ab **8:30 Uhr**, wenn er nichts mehr trinkt. Kaffee ändert daran nichts. Er macht vielleicht wacher, beschleunigt aber nicht den Abbau.\n\n**Fall 3: R und S**\n\nBeide kommen auf 105 g pro Woche. S höchstens: 75 · 0,7 = 52,5 kg, 105 g / 52,5 kg = **2,0 Promille** (ohne Abbau während des Trinkens gerechnet).\n\n- **Am selben Abend:** S ist viel stärker gefährdet (Stürze, Unfälle, Gewalt, Vergiftung, Erbrechen und Ersticken, Unterkühlung). Bei R ist das Risiko mit 15 g klein, aber nicht null, z. B. beim Autofahren.\n- **Auf Dauer:** Beide haben ein Risiko, weil die Gesamtmenge zählt und es besonders beim Krebs keine sichere Menge gibt. Bei S belasten die hohen Spitzen Leber, Herz und Gehirn vermutlich zusätzlich.\n- **Abhängigkeit:** R trinkt täglich und gezielt zum Abschalten. So lernt das Gehirn „Alkohol entspannt“, das kann zur Gewohnheit werden und sich steigern. S hat Pausen, aber das Trinken von so viel in kurzer Zeit ist auch riskant, weil es ein Zeichen für Kontrollverlust sein kann. Keiner von beiden ist sicher.\n\n**Teil B: „Ich vertrage das“**\n\nRichtig ist, dass es Gewöhnung gibt und man ihm weniger anmerken kann. Das Gehirn steuert gegen die Dämpfung und macht sich erregbarer. Auch die Leber kann etwas schneller abbauen.\n\nDas schützt ihn nicht: Leber, Herz, Schleimhäute und Gehirn bekommen den Alkohol und das Ethanal trotzdem ab. Weil er für dieselbe Wirkung mehr trinkt, wird der Schaden eher größer. Neu dazu kommt, dass er sich fit fühlt und deshalb vielleicht fährt oder weitertrinkt, obwohl der Promillewert hoch ist. Außerdem ist Toleranz ein Warnzeichen für Abhängigkeit, und beim plötzlichen Aufhören kann Entzug auftreten.\n\nDer letzte Satz ist falsch. Abhängigkeit ist eine Krankheit, keine Willensschwäche. Veranlagung, früher Beginn, Stress, Umfeld und das Lernen im Belohnungssystem wirken zusammen, das kann jeden treffen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Die Frühschicht: 12 von 12 Punkten, bestanden ✅\n\nNach meiner Einschätzung hast du **diese Prüfung bestanden**. Sie ist **als gemeistert gespeichert**.\n\n**A · Abbau bei P und Q: 3/3**\nBeide Schritte stimmen mit Formeln. Die Oxidation hast du über die Elektronenabgabe und die Oxidationszahlen −I → +I → +III begründet. Aus dem gleich schnell sinkenden Ethanol und dem 20-fachen Ethanal hast du richtig auf den langsamen zweiten Schritt geschlossen. Das Befinden hast du mit dem giftigen Ethanal erklärt, dazu das höhere Risiko auf Dauer für Q.\n*Ergänzung aus der Musterlösung:* Ethanal greift Zellen und Erbgut an. Am Promillewert sieht man diesen Unterschied gar nicht.\n\n**A · Rückrechnung beim Fahrer: 3/3**\n1,1 bis 1,9 Promille, mindestens rund 69 g, im Vergleich zu 41 g aus seiner Angabe. Damit hast du die Aussage widerlegt. Sicher bei null ist er erst um 8:30 Uhr, und Kaffee beschleunigt den Abbau nicht. Dass du deine Annahme dazugeschrieben hast, ist sehr sauber.\n*Konsequenz für die Schulung:* Bis dahin darf er keinen Bus fahren.\n\n**A · R und S: 3/3**\n2,0 Promille für S sind richtig berechnet. Du hast die akuten Gefahren klar S zugeordnet und die Schäden auf Dauer für beide über die gleiche Gesamtmenge begründet. Das tägliche Trinken von R zum Abschalten hast du als Warnzeichen für Abhängigkeit gedeutet, und auch das Rauschtrinken von S als Zeichen für Kontrollverlust.\nDein Fazit „keiner von beiden ist sicher“ trifft es. Die Musterlösung sagt dazu: Wer von beiden eher abhängig wird, lässt sich aus den Angaben nicht ablesen.\n\n**B · „Ich vertrage das“: 3/3**\nDu hast die Gewöhnung als Anpassung des Gehirns erklärt. Organe bekommen trotzdem Ethanol und Ethanal ab, also schützt sie nicht. Als neue Gefahr hast du genannt, dass er mehr trinkt und sich überschätzt. Den letzten Satz hast du mit mehreren Ursachen statt fehlendem Willen widerlegt.\n*Ergänzung:* Baut seine Leber schneller ab, entsteht das Ethanal nur schneller, aber nicht weniger. Für den Kollegen wären eine Arztpraxis oder eine Suchtberatung gute Anlaufstellen.\n\n---\n\nAls Nächstes stehen zum Beispiel diese Themen offen:\n- **Fraktionierung und Cracken erklären**\n- **Bioethanolproduktion erklären**\n- **Brennwert und Heizwert von Energieträgern erläutern**\n- **Zwei Flaschen ohne Etikett** (Prüfung zur Fehling-Probe)\n\nMöchtest du mit einem davon weitermachen? Wenn ja, sag mir welches. Oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6d84fbd7-79ea-5725-8dc6-52482b7bfa85",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d84fbd7-79ea-5725-8dc6-52482b7bfa85",
+      "expectedStateVersion": 96,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d84fbd7-79ea-5725-8dc6-52482b7bfa85",
+      "savedMastery": 1,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 28.8,
+    "learner": 16.8
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fraktionierung und Cracken erklären\n\nIch habe das erste Thema aus der Liste genommen. Wenn du lieber ein anderes möchtest, sag einfach Bescheid.\n\n**Die Frage dieser Einheit:** Rohöl ist schwarz und zäh, Benzin ist klar und dünnflüssig. Trotzdem steckt ein Teil des Benzins schon fertig im Rohöl. Wie bekommt man ihn heraus, und woher kommt der Rest?\n\nZwei Dinge kennst du schon, die hier helfen:\n- Rohöl ist ein **Gemisch** aus sehr vielen Kohlenwasserstoffen, vor allem aus Alkanen.\n- Je **länger** ein Alkanmolekül ist, desto stärker halten **Van-der-Waals-Kräfte** die Moleküle zusammen.\n\n**Deine erste Idee:**\n1. Wie könnte man dieses Gemisch auftrennen, und wonach wird dabei sortiert?\n2. Eine Raffinerie bekommt aus dem Rohöl weniger Benzin, als gebraucht wird, und zu viel von den ganz langen Molekülen. Was könnte man mit den langen Molekülen machen, um mehr Benzin zu bekommen?\n\nSchreib einfach deine Vermutung, ein paar Stichworte reichen. Du kannst auch „Erklär's mir erst“ sagen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 98
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "27045f71-10ed-57d3-ac99-cfbe5d6b515a"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ceb1749-fce0-584f-a2b8-0a309282329a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.8,
+    "learner": 2.2
+   }
+  }
+ ]
+}

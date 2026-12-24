@@ -1,0 +1,1043 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1400b205-5183-5c12-91af-77a857a3e72e",
+ "label": "functional-groups-containing-oxygen",
+ "title": "Funktionelle Gruppen mit Sauerstoff",
+ "taskId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+ "contentSha256": "sha256:2d3ec315928f7c0a42080314ec72d19951660780be8b94b98f657d09a5020fac",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 63: working note in English before set_skillpilot_mastery: \"Both are correct. All aspects shown → write mastery.\""
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "the-greenhouse-effect-and-climate-action",
+   "carbon-goes-round",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "comparing-fuels-fairly",
+   "fuel-from-the-field"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 286,
+  "conversations": 33,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/autopilot/walk-autopilot-transcript-286.json",
+   "finalSha256": "sha256:f1a2c14b2e248e160387da1be88b2607f7523b7181c457b794bf701558a8c8da",
+   "sha256": "sha256:8afec654ee5dbca3a1f693972f90c9c8b5554a687b851fdee6bb6cb65f68ee7e",
+   "bytes": 1061853,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 56,
+   "firstGoalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+   "chosenBy": "backend",
+   "startedInTurn": 55
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+     "completed": true,
+     "turn": 58,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+     "completed": true,
+     "turn": 63,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 59,
+   "conversation": 13,
+   "stoppedAtGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 60,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3b520d39882ccb21ef1ef3d1749282c35773308d74873ad47ca32772fcda9c30",
+    "rubricRevision": "sha256:9726b2f9ab8c92285de07ca281ad7c89b02beb2d2b625b30f2f7afb1a0da8248",
+    "fingerprint": "sha256:8ce7f92edd3ea6b52aa0c638be4e25e16c3402128db1607a221fbaf645474f93",
+    "passedAt": "2026-12-24T14:39:59.527610Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 65,
+   "taskCoverage": 1,
+   "handedInTurn": 66,
+   "evaluatedInTurn": 66,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 66,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 66,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3b520d39882ccb21ef1ef3d1749282c35773308d74873ad47ca32772fcda9c30",
+    "rubricRevision": "sha256:9726b2f9ab8c92285de07ca281ad7c89b02beb2d2b625b30f2f7afb1a0da8248",
+    "fingerprint": "sha256:8ce7f92edd3ea6b52aa0c638be4e25e16c3402128db1607a221fbaf645474f93",
+    "passedAt": "2026-12-24T14:39:59.527610Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+   "toTitle": "Alkanole benennen",
+   "to": {
+    "block": "alcohols-and-their-isomers",
+    "unitId": "ab96b0bf-f627-5aa4-aedb-7f990779bb46"
+   },
+   "turn": 66,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 55,
+   "goalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 65,
+   "goalId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 12
+  },
+  {
+   "turn": 66,
+   "goalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 63,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "Both are correct. All aspects shown → write mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:36:31.296Z",
+   "endedAt": "2026-12-24T14:37:28.112Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:37:29.189Z",
+   "endedAt": "2026-12-24T14:40:11.168Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7990387d-f254-5d3b-a589-a3e7ed9502a3": "Sauerstoffhaltige organische Stoffklassen einteilen",
+  "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935": "Sauerstoffhaltige organische Verbindungen nach IUPAC benennen",
+  "9d437c04-def6-5311-ae77-a62de7adb29f": "Wonach reifer Käse riecht",
+  "536b48b2-7822-5b7e-9059-ad43400da7e0": "Alkanole benennen",
+  "fb6c937b-8346-5b32-9629-8584618c85d6": "Zink aus altem Stahl",
+  "f6d7386c-dda4-501d-84da-0c881362e724": "Lernkarten - Organische Stoffklassen – Kursauswahl"
+ },
+ "cost": {
+  "coachUsd": 1.9115,
+  "learnerUsd": 0.1722,
+  "totalUsd": 2.0837
+ },
+ "startedAt": "2026-12-24T14:36:31.296Z",
+ "finishedAt": "2026-12-24T14:40:11.168Z",
+ "transcript": [
+  {
+   "index": 55,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Weg eines Zinkatoms**\n\nAm Anfang liegt das Zink als Atom in der Zinkschicht auf dem alten Blech.\n\n| Schritt | Zink danach | Art | Begründung mit Teilchen |\n|---|---|---|---|\n| 1 Verdampfen | Atom | physikalisch | Die Zn-Atome gehen nur in den Gaszustand, es entsteht kein neuer Stoff. |\n| 2 Verbrennen | Ion Zn²⁺ | Elektronenübergang | Zn → Zn²⁺ + 2 e⁻ und O₂ + 4 e⁻ → 2 O²⁻ |\n| 3 Säure | Ion Zn²⁺ | Protonenübergang | O²⁻ nimmt 2 H⁺ auf und wird zu H₂O. Zn²⁺ bleibt unverändert. |\n| 4 Strom | Atom | Elektronenübergang | Zn²⁺ + 2 e⁻ → Zn. Der Sauerstoff im Wasser gibt Elektronen ab: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻ |\n| 5 Tauchen | Atom | physikalisch | Das Zink wird flüssig und erstarrt auf dem Blech wieder. |\n\n**Addition von 3 und 4** (Schritt 3 mal 2):\n\n2 ZnO + 4 H⁺ → 2 Zn²⁺ + 2 H₂O\n2 Zn²⁺ + 2 H₂O → 2 Zn + O₂ + 4 H⁺\nSumme: **2 ZnO → 2 Zn + O₂**\n\nProbe: links und rechts stehen je 2 Zn und 2 O.\n\n- Die Säure wird in Schritt 3 verbraucht und in Schritt 4 wieder gebildet. Sie läuft also im Kreis.\n- Der Sauerstoff aus Schritt 2 kommt als O₂ wieder frei. Genau genommen geht er erst ins Wasser, und in Schritt 4 entsteht dafür gleich viel O₂ aus Wasser.\n- Ständig zuführen muss man elektrische Energie, denn die Summenreaktion läuft nicht von allein ab. Dazu kommt Wärme für den Ofen und das Zinkbad.\n\n**Grauer Staub:** Hier liegt (mindestens teilweise) metallisches Zink vor, also Zn-Atome.\nZn + 2 H⁺ → Zn²⁺ + H₂\nFür H₂ müssen die H⁺-Ionen Elektronen bekommen. Das Zn-Atom kann zwei abgeben. Im ZnO ist das Zink schon Zn²⁺ und hat diese Elektronen nicht mehr. Die O²⁻-Ionen geben an H⁺ keine Elektronen ab, sie nehmen nur die Protonen auf. Deshalb entsteht nur Wasser.\n\nIm Abgas wurde also nicht der ganze Zinkdampf oxidiert. Das kann daran liegen, dass zu wenig Luft bzw. Sauerstoff da war oder dass der Dampf abgekühlt ist, bevor er reagieren konnte.\n\n**B · Reicht das Zink für immer?**\n\nRichtig ist, dass die Zinkatome nicht verschwinden.\n\nVerlust in 50 Jahren: 50 · 0,3 kg = 15 kg\nAnteil: 15 kg / 500 kg = 0,03 = **3 %**\n(Dabei nehme ich an, dass jedes Jahr gleich viel abgewaschen wird.)\n\nDieses Zink ist als Zn²⁺-Ionen mit dem Regenwasser in den Boden, in Flüsse und schließlich ins Meer gelangt. Es ist sehr stark verdünnt und weit verteilt. Es zurückzuholen würde riesige Wassermengen und sehr viel Energie und Aufwand kosten.\n\nMias Schluss ist deshalb falsch. Dass die Atome noch existieren, heißt nicht, dass wir sie nutzen können. Durch solche Verluste wird der nutzbare Vorrat kleiner. Außerdem steckt viel Zink lange in Dächern, Autos usw. fest, und wenn mehr gebraucht wird als zurückkommt, muss neues her. Recycling kann den Bedarf an Bergwerken also verringern, aber nicht ganz ersetzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Hervorragend! Du hast **12 von 12 Punkten**. Die Prüfung **„Zink aus altem Stahl“ ist bestanden und als gemeistert gespeichert.** 🎉\n\n**Bewertung nach Teilen**\n\n- **A · Weg des Zinkatoms (3/3):** Du hast alle fünf Schritte richtig eingeordnet und jedes Mal gesagt, ob Zink als Atom oder als Ion vorliegt. Deine Begründungen nennen die richtigen Teilchen: Zn gibt in Schritt 2 Elektronen ab, O²⁻ nimmt in Schritt 3 Protonen auf, und in Schritt 4 nimmt Zn²⁺ Elektronen auf. Gut ist auch, dass du in Schritt 4 sagst, woher die Elektronen kommen, nämlich vom Sauerstoff im Wasser.\n- **A · Bilanz von Schritt 3 und 4 (3/3):** Du hast Schritt 3 richtig verdoppelt und kommst auf 2 ZnO → 2 Zn + O₂. Die Säure läuft im Kreis. Du hast erkannt, dass in Schritt 4 genauso viel O₂ entsteht, wie das Zink aufgenommen hat, und du hast sauber unterschieden, wo dieser Sauerstoff zwischendurch steckt. Die Energiezufuhr hast du vollständig genannt: Strom, Wärme für den Ofen und Wärme für das Zinkbad.\n- **A · Grauer Staub (3/3):** Vom Wasserstoff schließt du richtig auf metallisches Zink. Die Begründung stimmt: Zn²⁺ hat seine zwei Elektronen schon abgegeben, und O²⁻ nimmt nur Protonen auf. Daraus folgerst du, dass der Dampf abkühlte, bevor er oxidiert wurde, und als mögliche Ursache nennst du zu wenig Luft. Das deckt alles ab.\n- **B · Mias Aussage (3/3):** Du bestätigst den Erhalt der Atome, rechnest 3 % in 50 Jahren richtig aus und weist Mias Schluss mit der starken Verdünnung als Zn²⁺ in Boden, Flüssen und Meer zurück. Gut ist auch, dass du deine Annahme nennst, nämlich gleiche Verluste in jedem Jahr. Dein Gedanke, dass Zink lange in Dächern und Autos „festsitzt“, steht so auch in der Musterlösung.\n\n**Vergleich mit der Musterlösung:** Deine Abgabe deckt sich inhaltlich in allen Punkten mit ihr. Die Musterlösung beschreibt den grauen Staub etwas ausdrücklicher als *physikalischen* Vorgang: Der Zinkdampf ist nur abgekühlt und fest geworden. Genau das hast du mit „abgekühlt, bevor er reagieren konnte“ gemeint. Am Ende steht dort derselbe Kernsatz wie bei dir: Aus „kein Atom verschwindet“ folgt nicht „alles ist wieder nutzbar“.\n\nAls nächstes Thema schlägt SkillPilot **„Sauerstoffhaltige organische Stoffklassen einteilen“** vor. Wollen wir weitermachen, oder hast du noch Fragen zur Zink-Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+      "expectedStateVersion": 36,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb6c937b-8346-5b32-9629-8584618c85d6",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.5,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sauerstoffhaltige organische Stoffklassen einteilen\n\nZum Einstieg ein kleines Rätsel aus dem Alltag:\n\n- In vielen Handdesinfektionsmitteln steckt **Propan-2-ol**: CH₃–CH(OH)–CH₃\n- Im Essig steckt **Essigsäure**: CH₃–COOH\n\nIn beiden Formeln steht **OH**. Trotzdem ist nur einer der beiden Stoffe eine Säure. **Was meinst du, warum?**\n\nEin kleiner Tipp zum Lesen der Formeln: Jedes Kohlenstoffatom steht mit seinen Wasserstoffatomen zusammen. Was in Klammern steht, hängt am Atom davor. Zeichne im Zweifel alle Bindungen aus, denn jedes C-Atom hat vier.\n\nSag mir einfach deine Idee, auch wenn du dir unsicher bist. Oder schreib „erklär's mir“, dann erkläre ich dir, wie man Alkohole, Aldehyde, Ketone und Carbonsäuren an ihren funktionellen Gruppen auseinanderhält."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "536b48b2-7822-5b7e-9059-ad43400da7e0"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, es liegt daran, was noch am selben C-Atom hängt: Bei der Essigsäure sitzt neben dem OH noch ein doppelt gebundenes O, das Elektronen abzieht, sodass das H⁺ leichter abgegeben werden kann. Beim Propan-2-ol fehlt das, deshalb ist es keine Säure.",
+   "coach": [
+    "Genau richtig! Das C-Atom mit der Doppelbindung zum O und der OH-Gruppe zusammen heißt **Carboxygruppe (–COOH)**. Weil das doppelt gebundene O Elektronen abzieht, kann sich das H der OH-Gruppe in Wasser als H⁺ lösen. Beim Propan-2-ol hat das mittlere C-Atom nur Einfachbindungen, deshalb ist es ein **Alkohol**.\n\nDaraus ergibt sich das ganze Einteilungsschema. Zuerst suchst du nach einer **Carbonylgruppe (C=O)**. Wenn eine da ist, prüfst du, was am selben C-Atom noch hängt:\n\n| Am C=O-Kohlenstoff hängt | Kurz | Stoffklasse | Beispiel |\n| --- | --- | --- | --- |\n| eine OH-Gruppe | –COOH | Carbonsäure | Essigsäure im Essig |\n| ein H-Atom | –CHO | Aldehyd | Methanal für Leim in Spanplatten |\n| nur Kohlenstoff | –CO– | Keton | Propanon im Nagellackentferner |\n\nDanach suchst du nach übrigen OH-Gruppen. Sitzt eine an einem C-Atom mit nur Einfachbindungen, ist der Stoff (auch) ein **Alkohol**. Ein Molekül kann deshalb zu zwei Klassen gehören. Ein Beispiel ist Milchsäure, CH₃–CH(OH)–COOH. Vorsicht bei **–CHO**: Darin steckt keine OH-Gruppe. H und O hängen dort einzeln am C-Atom.\n\n**Jetzt du: „Vier Stoffe aus dem Haus“**\n\n(CH₂)₈ bedeutet, dass acht CH₂-Gruppen aufeinanderfolgen.\n\n| Stoff aus | Halbstrukturformel |\n| --- | --- |\n| Handcreme | HO–CH₂–CH(OH)–CH₂–OH |\n| Orangenschale, ein Duftstoff | CH₃–(CH₂)₈–CHO |\n| Kerzen | CH₃–(CH₂)₁₆–COOH |\n| Klebstoff, ein Lösemittel | CH₃–CH₂–CO–CH₃ |\n\n1. Zu welcher Stoffklasse gehört jeder Stoff? Nenne jedes Mal das Kohlenstoffatom, an dem du es erkennst, und was daran hängt.\n2. Diethylether war früher ein Narkosemittel: CH₃–CH₂–O–CH₂–CH₃. Passt er in eine der vier Klassen? Begründe.\n3. Im sauren Apfel steckt HOOC–CH₂–CH(OH)–COOH. Dabei ist HOOC dasselbe wie COOH, nur von der anderen Seite geschrieben. Zu welchen Klassen gehört dieser Stoff, und woran siehst du es?\n4. Nenne zu jeder der vier Klassen einen weiteren Stoff aus Alltag oder Technik und wozu man ihn braucht.\n\nDu kannst die Antworten nacheinander oder alle auf einmal schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.**\n- **Handcreme:** Alkohol. Es gibt keine C=O-Gruppe, aber an allen drei C-Atomen hängt je eine OH-Gruppe, und diese C-Atome haben nur Einfachbindungen.\n- **Orangenschale:** Aldehyd. Am C der CHO-Gruppe (ganz rechts) hängen ein doppelt gebundenes O und ein H, außerdem die Kette CH₃–(CH₂)₈. Eine OH-Gruppe gibt es nicht.\n- **Kerzen:** Carbonsäure. Am letzten C hängen ein doppelt gebundenes O und eine OH-Gruppe (COOH).\n- **Klebstoff:** Keton. Das zweite C von rechts (CO) hat ein doppelt gebundenes O, daran hängen nur C-Atome: links CH₃–CH₂ und rechts CH₃.\n\n**2.** Diethylether passt in keine der vier Klassen. Er hat keine C=O-Gruppe, also ist er kein Aldehyd, Keton oder eine Carbonsäure. Er hat auch keine OH-Gruppe, also ist er kein Alkohol. Das O sitzt zwischen zwei C-Atomen. Ich glaube, das nennt man Ether.\n\n**3.** Der Stoff ist Carbonsäure und Alkohol zugleich. An beiden Enden sitzt eine COOH-Gruppe (C mit =O und OH). In der Mitte hängt eine OH-Gruppe an einem C mit nur Einfachbindungen.\n\n**4.**\n- Alkohol: Ethanol, zum Desinfizieren\n- Aldehyd: Zimtaldehyd, als Aroma in Lebensmitteln\n- Keton: Cyclohexanon, zur Herstellung von Nylon\n- Carbonsäure: Citronensäure, zum Entkalken",
+   "coach": [
+    "Sehr stark, alles stimmt!\n\n- **1.** Du hast alle vier Stoffe richtig eingeordnet und jedes Mal das entscheidende C-Atom mit seinen Nachbarn genannt. Besonders gut: Beim Aldehyd hast du ausdrücklich gesagt, dass in –CHO keine OH-Gruppe steckt.\n- **2.** Deine Begründung per Ausschluss ist sauber: kein C=O und kein OH. Und du hast recht, das ist ein **Ether** (R–O–R).\n- **3.** Den Apfelsäure-Doppelcharakter hast du erkannt: zwei Carboxygruppen und dazu eine OH-Gruppe an einem C-Atom mit nur Einfachbindungen, also Carbonsäure und Alkohol zugleich.\n- **4.** Deine Beispiele passen alle. Cyclohexanon ist ein schönes Technikbeispiel, es ist tatsächlich ein Ausgangsstoff für Nylon.\n\nDamit beherrschst du nach meiner Einschätzung das Lernziel **„Sauerstoffhaltige organische Stoffklassen einteilen“**, und es ist gespeichert. 🎉\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es weiter mit dem Thema **„Sauerstoffhaltige organische Verbindungen nach IUPAC benennen“**.\n\nWollen wir weitermachen, oder hast du noch Fragen zu den Stoffklassen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7990387d-f254-5d3b-a589-a3e7ed9502a3",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, gute Arbeit heute! Dein Fortschritt ist gespeichert. Starte zum Weitermachen einfach auf skillpilot.com wieder „Lernen starten“. Schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Bevor wir weitermachen: In dieser Einheit ist gerade **1 Lernkarte** fällig. Du kannst sie jetzt in der Kartenansicht üben.\n\nSag einfach Bescheid, wenn du fertig bist. Dann geht es mit deinem aktuellen Lernziel weiter: IUPAC-Namen für Alkohole, Aldehyde, Ketone und Carbonsäuren."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "536b48b2-7822-5b7e-9059-ad43400da7e0"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "f6d7386c-dda4-501d-84da-0c881362e724",
+      "practiceScopeId": "chemistry-e2",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Lernkarte habe ich geübt und bewertet. Wir können jetzt mit den IUPAC-Namen für Alkohole, Aldehyde, Ketone und Carbonsäuren weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Sauerstoffhaltige organische Verbindungen nach IUPAC benennen\n\nDu hast an diesem Ziel schon gearbeitet. Was hast du dazu bisher selbst gelöst, zum Beispiel Alkohole oder Ketone benennen oder einen Namen in eine Formel zurückübersetzen?\n\nHier eine kurze Erinnerung an die Regeln:\n- **Endung = Stoffklasse:** -ol (Alkohol), -al (Aldehyd), -on (Keton), -säure (Carbonsäure)\n- **Hauptkette:** die längste Kette, zu der das C-Atom der funktionellen Gruppe gehört\n- **Nummerierung:** Die funktionelle Gruppe bekommt die kleinstmögliche Nummer. Sie hat Vorrang vor Verzweigungen.\n- **Aldehyd und Carbonsäure:** Das C-Atom der Gruppe ist immer C1. Die 1 schreibt man nicht.\n\nHier ist eine Aufgabe, die alles verbindet:\n\n**Womit Ameisen Alarm schlagen**\n\nAfrikanische Weberameisen warnen einander mit Duftstoffen. Drei davon sind (a), (b) und (c). Angreifer bespritzen sie außerdem mit (d).\n\n(a) CH₃–(CH₂)₄–CHO\n(b) CH₃–(CH₂)₄–CH₂–OH\n(c) CH₃–CH₂–CO–(CH₂)₇–CH₃\n(d) H–COOH\n\nDabei steht (CH₂)₄ für vier CH₂-Gruppen hintereinander. Ein Alkan mit elf Kohlenstoffatomen heißt Undecan.\n\n1. Benenne alle vier Stoffe.\n2. Blattschneiderameisen benutzen **4-Methylheptan-3-on**. Schreib die Halbstrukturformel auf und bestimme daraus die Summenformel.\n3. Warum gibt es Hexan-3-on, aber keinen Stoff mit dem Namen Hexan-3-al? Begründe mit den vier Bindungen des Kohlenstoffatoms.\n\nDu kannst alles auf einmal schicken oder Teil für Teil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "536b48b2-7822-5b7e-9059-ad43400da7e0"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Namen**\n\n- (a) Die CHO-Gruppe zeigt, dass es ein Aldehyd ist. C-Atome: 1 + 4 + 1 = 6, also **Hexanal**.\n- (b) Die OH-Gruppe zeigt, dass es ein Alkohol ist. C-Atome: 1 + 4 + 1 = 6. Die OH-Gruppe sitzt am Ende, also **Hexan-1-ol**.\n- (c) Die CO-Gruppe liegt mitten in der Kette, also ist es ein Keton. C-Atome: 1 + 1 + 1 + 7 + 1 = 11. Von links gezählt sitzt die CO-Gruppe an C3, von rechts an C9, also **Undecan-3-on**.\n- (d) Carbonsäure mit einem C-Atom: **Methansäure** (Ameisensäure).\n\n**2. 4-Methylheptan-3-on**\n\nDie Hauptkette hat 7 C-Atome, die C=O-Gruppe sitzt an C3 und die Methylgruppe an C4:\n\nCH₃–CH₂–CO–CH(CH₃)–CH₂–CH₂–CH₃\n\n- C: 7 in der Kette + 1 in der Methylgruppe = 8\n- H: 3 + 2 + 0 + 1 + 3 + 2 + 2 + 3 = 16\n- O: 1\n\nSummenformel: **C₈H₁₆O**. Zur Kontrolle: Ein Keton ohne Ring hat CₙH₂ₙO, das passt.\n\n**3. Warum es kein Hexan-3-al gibt**\n\nBei einem Aldehyd trägt das C-Atom der Gruppe eine Doppelbindung zum O (2 Bindungen) und ein H (1 Bindung). Damit bleibt nur noch 1 Bindung für ein weiteres C-Atom, also muss es am Kettenende sitzen (C1).\n\nC3 in einer Sechserkette hat links und rechts je einen C-Nachbarn (2 Bindungen). Mit der Doppelbindung zum O sind alle 4 Bindungen belegt, und für das H ist kein Platz mehr. Deshalb ist das ein Keton, nämlich Hexan-3-on.",
+   "coach": [
+    "Sehr stark. Alles richtig und sauber begründet:\n\n- **1.** Hexanal, Hexan-1-ol, Undecan-3-on und Methansäure sind korrekt. Bei (c) hast du von beiden Seiten gezählt und die kleinere Nummer genommen. Beim Aldehyd und bei der Säure hast du die 1 zu Recht weggelassen.\n- **2.** Die Halbstrukturformel stimmt, die Summenformel C₈H₁₆O auch. Die Kontrolle mit CₙH₂ₙO ist ein schöner Zusatz.\n- **3.** Die Begründung mit den vier Bindungen ist genau richtig. Am C3 ist kein Platz mehr für das H.\n\n**Diese Aufgabe** ist damit gelöst. Für das ganze Lernziel fehlt noch ein Fall: Du benennst selbst ein **verzweigtes** Molekül, bei dem funktionelle Gruppe und Verzweigung um die kleine Nummer konkurrieren. Das ist die typische Falle. Deshalb zwei kurze Aufgaben:\n\n**Benenne nach IUPAC:**\n\n(e) CH₃–CH(CH₃)–CH₂–CH(OH)–CH₃\n\n(f) CH₃–CH₂–CH(CH₃)–CH₂–COOH\n\nSchreib zu beiden kurz dazu, von welcher Seite du nummerierst und warum."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**(e) CH₃–CH(CH₃)–CH₂–CH(OH)–CH₃**\n\n- Die längste Kette mit dem C-Atom der OH-Gruppe hat 5 C-Atome, also Pentan. Dazu kommt eine Methylgruppe.\n- Von rechts gezählt sitzt OH an C2 und Methyl an C4. Von links wäre es OH an C4 und Methyl an C2.\n- Die funktionelle Gruppe hat Vorrang, also zähle ich von rechts: **4-Methylpentan-2-ol**.\n- Kontrolle: 5 + 1 = 6 C-Atome, wie in der Formel.\n\n**(f) CH₃–CH₂–CH(CH₃)–CH₂–COOH**\n\n- Das C-Atom der COOH-Gruppe ist immer C1, also zähle ich von rechts.\n- Die Kette hat 5 C-Atome (Pentansäure), die Methylgruppe sitzt an C3: **3-Methylpentansäure**.\n- Von links gezählt wäre die Methylgruppe zwar auch an C3, aber die COOH-Gruppe wäre dann an C5. Das geht nicht.\n- Kontrolle: 5 + 1 = 6 C-Atome, passt.",
+   "coach": [
+    "Both are correct. All aspects shown → write mastery.",
+    "Beide richtig: **4-Methylpentan-2-ol** und **3-Methylpentansäure**.\n\n- Bei (e) hast du genau die typische Falle erkannt. Von links bekäme die Verzweigung die kleine Nummer, aber die OH-Gruppe hat Vorrang.\n- Bei (f) hast du sauber begründet, warum das C-Atom der COOH-Gruppe C1 sein muss. Die Kontrolle über die Anzahl der C-Atome ist eine gute Gewohnheit.\n\nDu hast alle vier Stoffklassen benannt und die Nummern richtig gesetzt oder weggelassen. Außerdem hast du einen Namen in eine Formel zurückübersetzt, mit den Bindungen begründet und Verzweigungen nach der richtigen Rangfolge nummeriert. Damit beherrschst du **dieses Lernziel** „Sauerstoffhaltige organische Verbindungen nach IUPAC benennen“. Es ist gespeichert. 🎉\n\nAls Nächstes ist wieder **1 Lernkarte** fällig. Danach könntest du zum Beispiel die Prüfung **„Wonach reifer Käse riecht“** angehen, die genau an dieses Thema anschließt.\n\nSollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zur Benennung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e14abd24-a0e5-5ab5-ade3-a8ae4f49e935",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9d437c04-def6-5311-ae77-a62de7adb29f"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 4
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die **1 fällige Lernkarte** ist jetzt in der Kartenansicht bereit.\n\nSag Bescheid, wenn du fertig bist. Dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "f6d7386c-dda4-501d-84da-0c881362e724",
+      "practiceScopeId": "chemistry-e2",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Lernkarte habe ich geübt und bewertet, wir können mit dem nächsten Thema weitermachen.",
+   "coach": [
+    "Autopilot choice: activate exam goal.",
+    "Dein aktives Lernziel: Wonach reifer Käse riecht\n\nDas ist eine **Prüfung**. Sie funktioniert wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst sie zusammen ab. Bis dahin prüfe oder kommentiere ich nichts und gebe keine Hinweise. Du kannst insgesamt **12 Punkte** erreichen.\n\n---\n\n**Wonach reifer Käse riecht**\n\nDer Geruch von reifem Käse entsteht aus vielen Stoffen. Diese vier kommen in Camembert oder Blauschimmelkäse vor:\n\n| Stoff | Halbstrukturformel | Er riecht |\n| --- | --- | --- |\n| 1 | CH₃–CH₂–CH₂–CH₂–CH₂–CO–CH₃ | nach Blauschimmelkäse |\n| 2 | CH₃–CH(CH₃)–CH₂–CHO | malzig |\n| 3 | HOOC–CH₂–CH(CH₃)–CH₃ | nach alten Socken |\n| 4 | CH₃–CH₂–CH₂–CH₂–CH₂–CH(OH)–CH₃ | fruchtig |\n\n**A · Ordnen und benennen.** Zu welcher Stoffklasse gehört jeder der vier Stoffe? Begründe jedes Mal mit dem Kohlenstoffatom, auf das es ankommt. Nenne außerdem zu zwei dieser Klassen einen anderen Stoff aus Alltag oder Technik und seine Verwendung.\n\nBenenne alle vier Stoffe nach den IUPAC-Regeln. Erkläre an Stoff 1 und an Stoff 2, wie du auf die Nummern kommst.\n\nFür Fruchtaromen verwendet man einen fünften Stoff. Seine Summenformel ist C₇H₁₄O. Die Kette ist unverzweigt und bildet keinen Ring. Zwischen den Kohlenstoffatomen gibt es nur Einfachbindungen. Das Molekül sieht von beiden Enden aus gleich aus. Bestimme seine Halbstrukturformel und seinen Namen und begründe jeden Schritt. Gib dann einen Stoff mit derselben Summenformel an, der zu einer anderen der vier Klassen gehört.\n\n**B · Beides drin, also Säure?** Acetoin riecht nach Butter und kommt auch in Käse vor: CH₃–CH(OH)–CO–CH₃. Nora sagt: „Darin stecken eine Doppelbindung zu Sauerstoff und eine Hydroxygruppe, genau wie in Essigsäure. Also ist Acetoin eine Carbonsäure.“ Was stimmt an der Überlegung, und wo geht sie schief? Welche Stoffklasse oder welche Stoffklassen passen zu Acetoin? Gib danach eine Carbonsäure mit derselben Summenformel an, mit Halbstrukturformel und Namen.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Viel Erfolg! 🧀"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d437c04-def6-5311-ae77-a62de7adb29f"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d437c04-def6-5311-ae77-a62de7adb29f"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "536b48b2-7822-5b7e-9059-ad43400da7e0"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 30.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Ordnen und benennen**\n\n**Stoffklassen**\n- **Stoff 1: Keton.** Das C der C=O-Gruppe (im CO) sitzt innerhalb der Kette und ist mit zwei C-Atomen verbunden.\n- **Stoff 2: Aldehyd.** Das C der CHO-Gruppe trägt ein doppelt gebundenes O und ein H und sitzt am Kettenende.\n- **Stoff 3: Carbonsäure.** Ein C-Atom (HOOC) trägt ein doppelt gebundenes O und zugleich eine OH-Gruppe.\n- **Stoff 4: Alkohol.** Das C mit der OH-Gruppe hat sonst nur Einfachbindungen (zwei C, ein H) und kein doppelt gebundenes O.\n\n**Andere Stoffe aus Alltag und Technik**\n- Keton: Propanon (Aceton), Lösungsmittel, z. B. in Nagellackentferner.\n- Alkohol: Ethanol, z. B. in Desinfektionsmitteln.\n\n**Namen**\n- **Stoff 1: Heptan-2-on.** Die Kette hat 5 + 1 + 1 = 7 C-Atome. Von rechts gezählt sitzt die CO-Gruppe an C2, von links an C6. Ich nehme die kleinere Nummer.\n- **Stoff 2: 3-Methylbutanal.** Das C der CHO-Gruppe ist immer C1, deshalb zähle ich von rechts. Die längste Kette hat 4 C-Atome, die Methylgruppe sitzt an C3. Die 1 für die Aldehydgruppe schreibt man nicht.\n- **Stoff 3: 3-Methylbutansäure.** C1 ist das C der COOH-Gruppe.\n- **Stoff 4: Heptan-2-ol.** Die Kette hat 7 C-Atome, von rechts gezählt sitzt OH an C2 (von links an C6).\n\n**Der fünfte Stoff, C₇H₁₄O**\n- Ein gesättigtes Molekül mit 7 C ohne Ring hätte 16 H. Hier sind es nur 14, also gibt es eine Doppelbindung.\n- Zwischen den C-Atomen gibt es nur Einfachbindungen, also muss es eine C=O-Doppelbindung sein. Damit ist es ein Aldehyd oder ein Keton.\n- Ein Aldehyd hat an einem Ende CHO und am anderen CH₃, sieht also nicht von beiden Enden gleich aus. Es ist ein Keton.\n- Wegen der Symmetrie sitzt die CO-Gruppe in der Mitte, an C4, mit je 3 C-Atomen links und rechts.\n\nCH₃–CH₂–CH₂–CO–CH₂–CH₂–CH₃, **Heptan-4-on**\nKontrolle: C: 7, H: 3+2+2+2+2+3 = 14, O: 1. Passt.\n\nGleiche Summenformel, andere Klasse: **Heptanal**, CH₃–(CH₂)₅–CHO (Aldehyd).\n\n**B · Acetoin**\n\nRichtig an Noras Überlegung ist, dass Acetoin eine C=O-Doppelbindung und eine OH-Gruppe hat, wie Essigsäure.\n\nFalsch ist der Schluss daraus. Bei einer Carbonsäure müssen beide **am selben C-Atom** sitzen (COOH-Gruppe). Bei Acetoin sitzt die OH-Gruppe an einem C und das doppelt gebundene O am Nachbar-C. Es sind also zwei getrennte Gruppen.\n\nAcetoin ist deshalb **Alkohol und Keton** zugleich.\n\nSummenformel: CH₃–CH(OH)–CO–CH₃ ergibt C₄H₈O₂.\nCarbonsäure mit derselben Summenformel: CH₃–CH₂–CH₂–COOH, **Butansäure**.\nKontrolle: C: 4, H: 3+2+2+1 = 8, O: 2. Passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Wonach reifer Käse riecht“** mit **12 von 12 Punkten** bestanden. Sie ist als bestanden gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n- **A1 · Stoffklassen (3/3):** Alle vier Stoffe sind richtig eingeordnet. Du hast jedes Mal mit dem entscheidenden C-Atom und seinen Nachbarn begründet. Deine Beispiele Propanon (Nagellackentferner) und Ethanol (Desinfektion) passen. Die Musterlösung nennt statt Ethanol Propan-2-ol, aber beides zählt gleich.\n- **A2 · Namen (3/3):** Heptan-2-on, 3-Methylbutanal, 3-Methylbutansäure und Heptan-2-ol sind alle richtig. Die Nummern bei Stoff 1 und Stoff 2 hast du sauber erklärt.\n- **A3 · Fünfter Stoff (3/3):** Dein Weg unterscheidet sich von der Musterlösung und ist genauso gut.\n  - Du hast mit den fehlenden zwei H-Atomen auf eine Doppelbindung geschlossen. Weil es keine C=C-Doppelbindung gibt, muss es C=O sein.\n  - Dann hast du den Aldehyd wegen der Symmetrie ausgeschlossen und die CO-Gruppe an C4 gesetzt.\n  - Die Musterlösung geht andersherum vor: Sie setzt das O wegen der Symmetrie zuerst an C4. Dann vergleicht sie OH und C=O und zeigt mit der H-Zahl (16 statt 14), dass es C=O sein muss.\n  - Beide Wege führen zu Heptan-4-on. Heptanal als Stoff aus einer anderen Klasse ist richtig.\n- **B · Acetoin (3/3):** Du hast anerkannt, was an Noras Überlegung stimmt, und den Fehler genau benannt: Bei einer Carbonsäure sitzen C=O und OH **am selben C-Atom**. Acetoin ist Keton und Alkohol zugleich. Butansäure mit C₄H₈O₂ stimmt, die Kontrolle hast du auch gemacht.\n\nAls nächstes Thema steht **„Alkanole benennen“** bereit. Darin geht es unter anderem um Fälle, in denen die OH-Gruppe von beiden Seiten dieselbe Nummer bekommt.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+      "expectedStateVersion": 42,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9d437c04-def6-5311-ae77-a62de7adb29f",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "536b48b2-7822-5b7e-9059-ad43400da7e0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 28.5,
+    "learner": 12.2
+   }
+  }
+ ]
+}
