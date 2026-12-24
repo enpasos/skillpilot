@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:47f53641d3176fdc6b68c9bd2d4e7573d5977900efd0c0d298337fc50fe3800b
+Edition: sha256:2c7d10857f4c198786715162453cc913c70ec43697f3370378273fd23325a8a3
 
 Path:
 - Ladungsträger in Magnetfeldern bei beliebigem Eintrittswinkel: velocity components, circle plus uniform advance, r and T from the usable centripetal force, field from the advance per turn; lesson numbers (53°, 2.4 µs, 0.52 T) and exercise correct.
@@ -14,4 +14,6 @@ Closing task:
 Must fix: none.
 
 Should improve:
-- Goal image 7fe6f8a1 (separate image batch): the banner on the perpendicular component is imprecise.
+- Goal image 7fe6f8a1 (separate image batch): the banner on the perpendicular component is imprecise. (solved)
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:47f53641d3176fdc6b68c9bd2d4e7573d5977900efd0c0d298337fc50fe3800b with this one. Only the description of the path picture is new. I opened the picture: field to the right, line, circle in oblique view and helix, and its banner now says only the component across the field leads to a Lorentz force, which solves the path record's image wish.

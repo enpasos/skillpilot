@@ -1,7 +1,11 @@
 Verdict: confirmed (at or above)
-Edition: sha256:25880ac0ab031d5da2e132244c94242c455824460242fedfc3f4f06e6400342e
+Edition: sha256:83c8b42fcd6b7820989ca3a41ce283bc240de5570087132522d6c6213383e89a
 Real tasks compared: IQB pool, all grundlegend: 2019 part B WTR Analysis 2, 2a–c (CO2 model with offset: start value, argue a bound is kept, draw graph); 2022 part A (no aids) Analysis 1_2, a (find a and b of a·b^x from its graph); 2024 part B MMS Analysis 1, 1a (start temperature and time to reach a value); 2017 part B CAS, 1c (long-run behaviour and its meaning).
 Comparison: A reconstructs offset model and factor from rounded data, harder than 2022 1_2a. B's model choice, C's asymptote argument and D's two bounded processes give no method and include claims to judge and context, above the start-value, bound and long-run parts. A and B exceed basic demand, not clearly for a closing task.
 What real tasks demand beyond this: computing when an offset model reaches a value (now taught in goal 4 via the gap, but not asked in the closing task; logarithm method in ef8fd5d8; belongs here); drawing the graph (taught only verbally here; belongs here); e-notation (9ff50bfa, Q1 G); rates and derivatives (3827bb10, Q1 G).
 Must fix: none.
 Should improve: In C ask from which minute the camera shows 29 dm² if it rounds to whole values: 240·(7/8)^t<0.5, t about 46.2 or later. Add a short sketch of C's graph with its asymptote.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:25880ac0ab031d5da2e132244c94242c455824460242fedfc3f4f06e6400342e with this one. New picture descriptions (among them 2^x/0.5^x and 3·1.5^x+2 with f(0)=5) and one reworded sentence in the model-comparison lesson. The sentence now names linear and quadratic growth explicitly as the cases where the step factor approaches 1 while the exponential factor stays constant; this is correct in German and English and agrees with the long-run statement in the path record.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:3053eb933310dcda96c3d326629f42738b261b4360aeddd9a3a5dbb17e84e89b with this one. Only the English text of goal 7 changed from 'graphically and numerically' to 'both graphically and by calculation'. It now matches the German 'graphisch und rechnerisch' and the lesson's pump example, so the closing task, rubric and records are unaffected.

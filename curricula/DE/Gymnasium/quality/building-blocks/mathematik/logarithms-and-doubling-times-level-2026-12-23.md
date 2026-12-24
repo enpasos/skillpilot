@@ -1,7 +1,9 @@
 Verdict: confirmed (at or above)
-Edition: sha256:fcfb00e9ddccb2d8e017c4e2c7657225a0867a5c360d98c2a4b0361890e87389
+Edition: sha256:9c5c3c77aaa46f6f85c2c2170a477fabecf0da3afaf541ea85daf00d759c3739
 Real tasks compared: Few exist; I found no grundlegend pool part on doubling or half-life. grundlegend: 2019 part B WTR Analysis 2, 2d, second half (time at which an exponential rate of change first falls below a value); 2024 part B MMS Analysis 1, 1a, second half (time at which an offset exponential reaches a temperature), and 1d (formulate the task belonging to a given halfway-temperature calculation).
 Comparison: The closing task gives no method. It asks to judge a linear ordering rule (A), reverse time (B), equate a share of two exponential stocks (C) and (D, new data) recover an active-day factor from a fall to 5/8 despite a pause, then compute a half-life from that non-halving decrease. This is harder than the real parts; D now also needs a logarithm. A's independence from the starting value resembles an erhöht part (2024 B MMS 1, 1c); goal 5 teaches it, so it is not clearly excessive.
 What real tasks demand beyond this: first isolating the power in d+b·e^(kt)=c (block 92f2cb68, E1, whose closing task does not ask for a time either); e-notation (9ff50bfa, Q1 G); average and instantaneous rate (3a8d96bd, E1; 3827bb10, Q1 G). Natural logarithm goals appear only in the LK block f48b5d47; I found no G goal naming solving e-equations.
 Must fix: none.
 Should improve: Give the later GK path an explicit place for solving e^(kt)=c.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:fcfb00e9ddccb2d8e017c4e2c7657225a0867a5c360d98c2a4b0361890e87389 with this one. Changed only picture descriptions for logarithm, exponential-equation and doubling/half-life goals. log12/log2=3.585 lies between 3 and 4 (8<12<16), 3*2^4=48, and the columns 100-200-400 and 100-50-25 give one-hour doubling and half-life, matching goals and records.

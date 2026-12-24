@@ -215,7 +215,7 @@ if (historicalAssetManifest.schemaVersion !== 1 || !Array.isArray(historicalAsse
     }
     if (dated) {
       if (!retiredDatedEditionWitness(entry, subject, goalId)) {
-        fail(`${relativePath}: retired dated PNG lacks an exact archived positive review.`)
+        fail(`${relativePath}: retired dated lacks an exact archived positive review.`)
         continue
       }
       const successor = entry.supersededBy
@@ -224,7 +224,7 @@ if (historicalAssetManifest.schemaVersion !== 1 || !Array.isArray(historicalAsse
         && (isDatedGoalVisualizationUrl(subject, goalId, `/assets/goal-visualizations/${successor}`)
           || [...allowedExtensions].some(extension => path.posix.basename(successor) === `${goalId}${extension}`))
       if (!sameGoal) {
-        fail(`${relativePath}: retired dated PNG successor must belong to the same goal.`)
+        fail(`${relativePath}: retired dated successor must belong to the same goal.`)
         continue
       }
       retiredDatedSuccessors.set(relativePath, { successor, subject, goalId })
@@ -289,7 +289,7 @@ for (const landscapePath of landscapePaths) {
       const editionSha256 = matchesDefaultFileName ? undefined
         : getReviewedGoalVisualizationEditionSha256(repoRoot, landscapeSubject, goal.id, link.url)
       if (!editionSha256 && !matchesDefaultFileName) {
-        fail(`${prefix}: image filename must be ${expectedFileName} or a QA-bound dated PNG edition.`)
+        fail(`${prefix}: image filename must be ${expectedFileName} or a QA-bound dated edition.`)
       }
 
       const assetRelativePath = link.url.replace('/assets/goal-visualizations/', '')
@@ -359,7 +359,7 @@ for (const landscapePath of landscapePaths) {
           fail(`${prefix}: canonical/public/backend asset hashes differ for ${assetRelativePath}.`)
         }
         if (editionSha256 && hashes.some((hash) => hash !== editionSha256)) {
-          fail(`${prefix}: dated PNG edition hash differs from QA for ${assetRelativePath}.`)
+          fail(`${prefix}: dated edition hash differs from QA for ${assetRelativePath}.`)
         }
       }
       checkEnglishEdition(link, prefix, prefix, path.join(repoRoot, canonicalRoot), 'canonical',
@@ -459,7 +459,7 @@ for (const [relativePath, { successor, subject, goalId }] of retiredDatedSuccess
   let next = successor
   while (true) {
     if (visited.has(next)) {
-      fail(`${relativePath}: retired dated PNG successor chain has a cycle.`)
+      fail(`${relativePath}: retired dated successor chain has a cycle.`)
       break
     }
     visited.add(next)
@@ -467,7 +467,7 @@ for (const [relativePath, { successor, subject, goalId }] of retiredDatedSuccess
     if (primary?.subject === subject && primary?.goalId === goalId) break
     const retired = retiredDatedSuccessors.get(next)
     if (retired?.subject !== subject || retired?.goalId !== goalId) {
-      fail(`${relativePath}: retired dated PNG successor chain does not reach the current primary of its goal.`)
+      fail(`${relativePath}: retired dated successor chain does not reach the current primary of its goal.`)
       break
     }
     next = retired.successor

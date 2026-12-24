@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:b26c974f72b64a544947d144bebfe33ee0326a3b19b624f615ed1aa84f80e950
+Edition: sha256:293e1d7a107ab248cc0a02abdbb2226c308f6bde78a5825e64abccc2bbc96c6d
 
 Remaining must fix: none.
 
@@ -10,3 +10,5 @@ Omission scripts:
 - audio-programme-order-d: 9 of 12, pass mark 10, fails.
 
 Fair pass: A learner who shows all four cores and makes small formal slips reaches at least 10 of 12, and other correct methods count in full.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:b26c974f72b64a544947d144bebfe33ee0326a3b19b624f615ed1aa84f80e950 with this one. Only the description of the composition picture is new. I recomputed the shear and stretch: (1|2) goes to (3|2) and then to (6|2), and B·A (matrix acting first on the right) matches the lesson goal and the path record.

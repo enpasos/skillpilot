@@ -15,3 +15,5 @@ Closing task:
 Must fix: none.
 
 Should improve: none.
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. Two prior goals changed: the centripetal force is now written F = mv²/r instead of F_z, and the angular-velocity goal speaks of magnitudes of path and angular velocity (define, calculate, v = ωr). I checked the packet: this block writes mv²/r with the word Zentripetalkraft and needs only magnitudes, and the prior lesson still introduces F_z itself.
