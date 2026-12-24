@@ -46,7 +46,7 @@ class ProvisionedCurriculumPackageConformanceTest {
         assertThat(activePackage.packageVersion()).isEqualTo(PACKAGE_VERSION);
         assertThat(activePackage.releaseId()).isEqualTo(PACKAGE_ID + "@" + PACKAGE_VERSION);
         assertThat(activePackage.contentDigest())
-                .isEqualTo("sha256:e4797aa2f468597cf21754776af58df38e5ba99e3d6a1da9226d70012ee815db");
+                .isEqualTo("sha256:68fd799ea67bf1dddb6f1efb47c2c8abc93a3aeb74d10b34ff569498849d499a");
         assertThat(activePackage.capabilities()).contains(
                 "learningUnitsV1", "assessmentMaterialsV1", "localizedResourceLinksAndRubricsV1");
         assertThat(snapshot.rootLandscapeIds()).hasSize(1);
@@ -74,17 +74,17 @@ class ProvisionedCurriculumPackageConformanceTest {
                         .map(CurriculumRuntimeSnapshot.ResourceDescriptor::artifact)
                         .mapToLong(CurriculumRuntimeSnapshot.Artifact::bytes)
                         .sum())
-                .isEqualTo(1_543_223_785L);
+                .isEqualTo(1_533_278_811L);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/jpeg"))
                         .count())
-                .isEqualTo(544);
+                .isEqualTo(539);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/png"))
                         .count())
-                .isEqualTo(310);
+                .isEqualTo(315);
         assertThat(snapshot.resourcesById().values().stream()
                         .filter(resource -> resource.delivery().equals("embedded"))
                         .filter(resource -> resource.mediaType().equals("image/svg+xml"))

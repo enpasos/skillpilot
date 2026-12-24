@@ -10,6 +10,8 @@ Die [Prüfung zu sieben Anschlüssen](math-kurs-anschluesse-20261217-v1/synthesi
 
 In der [Prüfung von acht Zielen der Sekundarstufe I](math-kurs-sek-i-20261217-v1/synthesis-authoring.json) blieb ein Text offen. Die [Folgeprüfung](math-kurs-haeufigkeiten-20261217-v1/synthesis-authoring.json) bestätigt den präzisierten Text. Die relative Häufigkeit eines Ereignisses liefert einen Schätzwert für seine Wahrscheinlichkeit.
 
+Am 24. Dezember 2026 kamen zwei Prüfungen hinzu. Die [Prüfung zu sechs Zielen im räumlichen Koordinatensystem](math-kurs-schraegbilder-20261224-v1/synthesis-authoring.json) gilt den Texten mit den neu berechneten Zeichnungen. Beim [Ableiten von Kehrwerten und Wurzeln](math-kurs-ableitungen-20261224-v1/synthesis-authoring.json) ist die Potenzregel für ganzzahlige Exponenten jetzt vorausgesetzt.
+
 ## Nachweise
 
 Die [Anwendungsfälle](positive-evidence/) berücksichtigen den jeweiligen Lernort. Eine Aufgabe, die den jeweiligen Lernstand prüfen soll, darf keine erst später eingeführte Methode verlangen. Die [Bildprüfung](visual/README.md) behandelt die drei präzisierten Beschreibungen. Der [Lernkartenbericht](recall-and-atomicity/M.current.report.md) nennt die geprüften Sichten, Karten und Ursprünge.

@@ -4423,7 +4423,10 @@ def renderer_provenance_self_test() -> int:
                 decision["programDrawingEvidence"] = renderers.drawing_evidence(row)
             versioned.append(projection(decision))
 
-    if not versioned or not imports or codes(imports, 1) or codes(versioned + imports, 2):
+    # A package holds one image per goal. A versioned image has replaced the imported one of its goal.
+    replaced = {row[0]["resourceId"] for row in versioned}
+    kept = [row for row in imports if row[0]["resourceId"] not in replaced]
+    if not versioned or not kept or codes(imports, 1) or codes(versioned + kept, 2):
         raise ValidationFailure("Actual versioned image and historic import projections must validate")
     count = 2
     imported = imports[0]
