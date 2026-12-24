@@ -2190,7 +2190,8 @@ function evaluateRouteEndpointCompositionVisibility(
   // Read the actual rendered targets for every isolated stage and every full course.
   const nationalSubject = profile.profileId === 'canonical-math-sek1' ? 'mathematik'
     : profile.profileId === 'canonical-physics-sek1' ? 'physik'
-      : profile.profileId === 'canonical-chemistry-sek2' ? 'chemie' : null
+      : profile.profileId === 'canonical-chemistry-sek2' ? 'chemie'
+        : profile.profileId === 'canonical-biology-sek2' ? 'biologie' : null
   const nationalTargets = new Map<string, Map<string, string>>()
   if (nationalSubject && (!compositionViewFiles || allViewEntries.some(({ view }) =>
     !view.scope.jurisdiction && view.landscapeId === profile.landscapeId))) {
@@ -6664,6 +6665,7 @@ async function generateStatus(inputs: VerificationInputReader, assertCurrent: ()
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-mathematik.json'))
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-physik.json'))
   inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-chemie.json'))
+  inputs.readText(resolve(repoRoot, 'scripts/config/canonical-course-biologie.json'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/explicitAtomicRouteEndpoints.ts'))
   inputs.readText(resolve(repoRoot, 'app/scripts/lib/compositionStageRouteMembership.ts'))
   inputs.readText(resolve(repoRoot, 'app/src/utils/learnerCompositionScopeMatching.ts'))

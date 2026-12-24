@@ -53,6 +53,7 @@ import org.springframework.web.server.ResponseStatusException;
 class LearningPlanNationalCourseIntegrationTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
+    private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String SERIES = "12a8dffc-dea7-5f2c-b490-2a1a2bb6901b";
     private static final String MEAN_RATE = "ae20183e-92b5-5521-b8e0-9a8662cf51f5";
     @Autowired LandscapeProperties curriculum;
@@ -91,7 +92,12 @@ class LearningPlanNationalCourseIntegrationTest {
                 new Move("chemie", CHEMISTRY, "de-de-gym-chemistry-gk",
                         "de-de-gym-chemistry-gk-direct-acquisition-foundations-20261016",
                         "5b1bb5d9-07b1-5ba9-b320-cc97be917c60", "ac8b6c0f-98b2-5092-806d-d9498efbfa35",
-                        "030fee39-9bb8-584d-9efc-30564b038c34", "6056b435-f6e7-5833-953c-3770a9d708e2"));
+                        "030fee39-9bb8-584d-9efc-30564b038c34", "6056b435-f6e7-5833-953c-3770a9d708e2"),
+                // The gene as a carrier of information opens genetics. Mutagens follow where cells repair their DNA.
+                new Move("biologie", BIOLOGY, "de-de-gym-biology-gk",
+                        "biology-genetic-information-models",
+                        "ac9e824f-003c-50ac-8751-2b8456004c63", "3a0d6c82-f9f0-5ad1-bb0b-b948e4450d04",
+                        "0fc49f13-3bc0-5d9b-8b03-c1598883056d", "0b2d18be-5851-559f-96f5-e5526588f333"));
     }
 
     @ParameterizedTest
@@ -106,8 +112,10 @@ class LearningPlanNationalCourseIntegrationTest {
         // Chemistry named this section after each course. The combined course folds the two into one.
         String combined = "composition:merged:" + move.view().replace("-gk", "-lk") + "+" + move.view()
                 + ":structure:" + move.formerSection().replace("chemistry-gk-", "chemistry-gk-lk-");
-        assertThat(views.resolveStructureReference(combined)).isNotNull()
-                .isEqualTo(previous.resolveStructureReference(combined));
+        assertThat(views.resolveStructureReference(combined)).isEqualTo(previous.resolveStructureReference(combined));
+        // Biology had no advanced course without a Land before 25 December 2026 and therefore no combined one.
+        if (BIOLOGY.equals(move.landscape())) assertThat(views.resolveStructureReference(combined)).isNull();
+        else assertThat(views.resolveStructureReference(combined)).isNotNull();
 
         String id = createLearner(move.landscape(), false);
         LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
@@ -153,6 +161,7 @@ class LearningPlanNationalCourseIntegrationTest {
         String root = move.section(switch (move.subject()) {
             case "mathematik" -> "math-root";
             case "physik" -> "physics-root";
+            case "biologie" -> "biology-root";
             default -> "chemistry-root";
         });
         var today = views.resolveStructureReference(root);
@@ -196,7 +205,10 @@ class LearningPlanNationalCourseIntegrationTest {
                         "de-de-gym-seki-chemistry-source-backed-acid-redox-acquisition",
                         "4961130b-1ee8-58f2-a319-dff0a864db6a"),
                 new EarlierTarget("chemie", CHEMISTRY, "de-de-gym-chemistry-gk",
-                        "chemistry-root", "4bdbdf32-3021-5a0a-b412-b611166b2d21"));
+                        "chemistry-root", "4bdbdf32-3021-5a0a-b412-b611166b2d21"),
+                // Preimplantation diagnosis is an extension of the new Biology course.
+                new EarlierTarget("biologie", BIOLOGY, "de-de-gym-biology-gk",
+                        "biology-root", "10a8dac7-65c8-5f85-a944-3e2a7d2c6028"));
     }
 
     enum Focus { SECTION, DIRECT, MULTIPLE, NONE, CLUSTER }
@@ -533,10 +545,13 @@ class LearningPlanNationalCourseIntegrationTest {
                 // These three card decks left the course without a Land. Its own decks hold their cards.
                 case "chemie" -> new Topic("SekII", "composition:de-de-gym-sekii-chemistry-gk:structure:"
                         + "chemistry-split3-compact-recall-9", 3, "4a98bbee-41cb-5aef-91c6-f18d7bf2a214", 10);
+                // Each former section keeps a target today. A catalog cluster on genetic engineering does not.
+                case "biologie" -> new Topic("CrossStage", null, 0, "ff5405a2-d329-580f-88ed-da184d06375e", 4);
                 default -> throw new IllegalArgumentException(move.subject());
             };
-            return Stream.of(Arguments.of(move, topic.stage(), topic.section(), topic.size()),
-                    Arguments.of(move, topic.stage(), topic.cluster(), topic.clusterSize()));
+            var cluster = Arguments.of(move, topic.stage(), topic.cluster(), topic.clusterSize());
+            return topic.section() == null ? Stream.of(cluster)
+                    : Stream.of(Arguments.of(move, topic.stage(), topic.section(), topic.size()), cluster);
         });
     }
 
@@ -645,11 +660,15 @@ class LearningPlanNationalCourseIntegrationTest {
 
     private CompositionViewService previousCourse(String subject, Path directory) throws Exception {
         var path = Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views").resolve(subject));
-        String resource = "/curriculum-compatibility/" + subject
-                + ("chemie".equals(subject) ? "-20261223" : "-20261217") + ".json.gz";
+        String resource = "/curriculum-compatibility/" + subject + switch (subject) {
+            case "chemie" -> "-20261223";
+            case "biologie" -> "-20261225";
+            default -> "-20261217";
+        } + ".json.gz";
         try (var stream = new GZIPInputStream(getClass().getResourceAsStream(resource))) {
             Map<String, String> files = json.readValue(stream, new TypeReference<>() {});
-            assertThat(files).hasSize(5);
+            // Biology had one view for the lower stage and one for the whole basic course.
+            assertThat(files).hasSize("biologie".equals(subject) ? 2 : 5);
             for (var entry : files.entrySet()) Files.writeString(path.resolve(entry.getKey()), entry.getValue());
         }
         var properties = new LandscapeProperties();

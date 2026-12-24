@@ -9,7 +9,7 @@ from generate_physics_partial_orders import partial_order
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'scripts/config'
 CATALOG = ROOT / 'curricula/DE/Gymnasium/canonical'
-SUBJECTS = {'mathematik': 'math', 'physik': 'physics', 'chemie': 'chemistry'}
+SUBJECTS = {'mathematik': 'math', 'physik': 'physics', 'chemie': 'chemistry', 'biologie': 'biology'}
 LOWER = ('5', '6', '7', '8', '9', '10')
 UPPER = ('E1', 'E2', 'Q1', 'Q2', 'Q3', 'Q4', 'frei')
 
@@ -325,7 +325,7 @@ class Course:
             stages.append(section(key, 'Sekundarstufe I' if lower else 'Sekundarstufe II',
                                   'Lower secondary' if lower else 'Upper secondary',
                                   children, zip(timed[1:], timed)))
-        english = {'math': 'Mathematics', 'physics': 'Physics', 'chemistry': 'Chemistry'}[self.subject]
+        english = {'math': 'Mathematics', 'physics': 'Physics', 'chemistry': 'Chemistry', 'biology': 'Biology'}[self.subject]
         top = section(root['id'], root['label'], root.get('labelEn', english),
                       stages, [(stages[1]['id'], stages[0]['id'])] if len(stages) == 2 else [])
         regular = list(members(top))
@@ -379,7 +379,7 @@ class Course:
         return {**view, 'rootNodes': [top]}
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=4)
 def course(subject):
     src = read(CONFIG / f'canonical-course-{subject}.json')
     goals = {g['id']: g for code in SUBJECTS
@@ -393,7 +393,9 @@ def project(view):
 
 
 if __name__ == '__main__':
-    # Writes the five Chemistry views without a Land. Mathematics and Physics have generators with further steps.
-    for path in sorted((CATALOG.parent / 'composition-views/chemie').glob('de-de-*.view.json')):
+    # Writes the five Chemistry and five Biology views without a Land. Mathematics and Physics have generators with
+    # further steps.
+    for path in sorted(p for s in ('chemie', 'biologie')
+                       for p in (CATALOG.parent / 'composition-views' / s).glob('de-de-*.view.json')):
         path.write_text(json.dumps(project(read(path)), ensure_ascii=False, indent=2) + '\n', encoding='utf8')
         print(path.name)

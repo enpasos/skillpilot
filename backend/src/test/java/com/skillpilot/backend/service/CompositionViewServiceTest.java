@@ -104,6 +104,7 @@ class CompositionViewServiceTest {
     private static final String CANONICAL_MATH_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String CANONICAL_PHYSICS_ID = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final String CANONICAL_CHEMISTRY_ID = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
+    private static final String CANONICAL_BIOLOGY_ID = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String CANONICAL_HISTORY_ID = "92406d94-e3c1-58ec-b7c6-12122278d25a";
 
     @Test
@@ -662,11 +663,14 @@ class CompositionViewServiceTest {
     /**
      * The course without a Land follows the national standards and leaves out what a single Land adds. Each Land
      * decides its own compulsory topics, so its learners read a view of their Land in every stage and course.
+     * Biology has no view of a Land for the advanced course and, except in Saxony-Anhalt, none for the upper stage
+     * alone. There the service names no view and the learner reads the catalog as the Land applies it.
      */
     @Test
     void findLearnerScopeView_neverServesTheCourseWithoutALandToALand() {
         CompositionViewService service = createService();
-        for (String landscapeId : List.of(CANONICAL_MATH_ID, CANONICAL_PHYSICS_ID, CANONICAL_CHEMISTRY_ID)) {
+        Set<String> withoutView = new TreeSet<>();
+        for (String landscapeId : List.of(CANONICAL_MATH_ID, CANONICAL_PHYSICS_ID, CANONICAL_CHEMISTRY_ID, CANONICAL_BIOLOGY_ID)) {
             for (String land : List.of("DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-MV",
                     "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH")) {
                 for (String stage : List.of("SekI", "SekII", "CrossStage")) {
@@ -675,6 +679,10 @@ class CompositionViewServiceTest {
                                 "schoolForm", "Gymnasium", "jurisdiction", land, "stage", stage, "durationModel", "G9"));
                         if (!course.isEmpty()) scope.put("courseProfile", course);
                         Map<String, Object> match = service.findLearnerScopeView(landscapeId, scope);
+                        if (match == null && CANONICAL_BIOLOGY_ID.equals(landscapeId)) {
+                            withoutView.add(land + " " + stage + " " + course);
+                            continue;
+                        }
                         assertThat(match).as(landscapeId + " " + scope).isNotNull();
                         List<?> sources = match.get("mergedFromViewIds") instanceof List<?> ids && !ids.isEmpty()
                                 ? ids : List.of(match.get("viewId"));
@@ -686,6 +694,7 @@ class CompositionViewServiceTest {
                 }
             }
         }
+        assertThat(withoutView).hasSize(-1);
     }
 
     /** Both courses in Bavaria keep the one course their advanced view describes, as before the basic view existed. */
