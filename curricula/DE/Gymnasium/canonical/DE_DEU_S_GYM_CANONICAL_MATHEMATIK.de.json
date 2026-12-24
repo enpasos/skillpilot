@@ -3884,7 +3884,8 @@
         "343d332a-6b6b-570f-908f-6d7b24f58268",
         "2c05d746-9a53-5596-bf69-c8a242f393b8",
         "b73a8e84-c82b-5a5c-9f56-d7556d9dc234",
-        "2adc632b-a6de-55a5-940b-d740ce028caf"
+        "2adc632b-a6de-55a5-940b-d740ce028caf",
+        "791584aa-f641-50bf-96fc-e886bd6af99d"
       ],
       "requires": [],
       "applicability": {
@@ -54617,7 +54618,8 @@
       ],
       "contains": [
         "fd2fa63c-5626-4dc3-86b3-3672e906e34a",
-        "75efcc7c-3c96-47c6-a681-1e9337862a20"
+        "75efcc7c-3c96-47c6-a681-1e9337862a20",
+        "e712d450-9fd7-5f99-8148-4ae27f4f777e"
       ],
       "requires": [],
       "dimensionTags": {
@@ -55116,6 +55118,75 @@
           "provider": "OpenAI Codex / local correction with Python and Pillow (base image: Google Gemini / Nano Banana Pro)",
           "description": "Visualisierung zum Lernziel: Veröffentlichte Erhebungen kritisch beurteilen.",
           "altText": "Bei einer Mensa-Befragung in einer Mittagspause sind 68 % von 50 Befragten zufrieden. Die grüne Säule reicht von der abgeschnittenen Grundlinie bei 50 % bis 68 %, ein roter Pfeil weist auf den Achsenbruch hin. Fünf Prüffragen beziehen sich auf Befragte, Auswahl, Frageformulierung, Achsenbeginn und zulässige Schlüsse. Die Gelegenheitsstichprobe erlaubt keine automatische Verallgemeinerung auf die ganze Schule.",
+          "lang": "de",
+          "license": "AI-generated, SkillPilot-curated",
+          "reviewStatus": "pilot"
+        }
+      ]
+    },
+    {
+      "id": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "shortKey": "canonical_math_estimate_population_proportion",
+      "title": "Einen unbekannten Anteil aus einer Stichprobe schätzen",
+      "titleEn": "Estimate an unknown proportion from a sample",
+      "description": "Die lernende Person kann aus einer Zufallsstichprobe vom Umfang $n$ mit $k$ Treffern den unbekannten Anteil in der Grundgesamtheit durch $h=\\frac{k}{n}$ schätzen und auf die Grundgesamtheit hochrechnen. Sie gibt an, unter welcher Bedingung diese Schätzung gerechtfertigt ist, und erklärt mit dem Binomialmodell, warum Schätzwerte aus gleich großen Stichproben streuen und warum ihre Standardabweichung bei vierfachem Umfang nur noch halb so groß ist.",
+      "descriptionEn": "From a random sample of size $n$ with $k$ successes, the learner can estimate the unknown proportion in the population by $h=\\frac{k}{n}$ and scale it up to the population. The learner states the condition that justifies this estimate and uses the binomial model to explain why estimates from samples of equal size vary and why their standard deviation is only half as large when the sample size is four times as large.",
+      "weight": 1,
+      "tags": [
+        "GK",
+        "LK"
+      ],
+      "contains": [],
+      "requires": [
+        "75efcc7c-3c96-47c6-a681-1e9337862a20",
+        "7d41b805-0fd8-5ac3-980d-79112a27c1b4"
+      ],
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB2",
+        "processCompetencies": [
+          "K2.2",
+          "K3.2"
+        ],
+        "guidingIdeas": [
+          "L5"
+        ],
+        "phase": "Q3",
+        "area": "Stochastics",
+        "topicCode": "CANONICAL.MATH.SEK2.STATISTICS.ESTIMATE_PROPORTION"
+      },
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "type": "atomic",
+      "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+          "title": "Visualisierung: Einen unbekannten Anteil aus einer Stichprobe schätzen",
+          "url": "/assets/goal-visualizations/mathematik/e712d450-9fd7-5f99-8148-4ae27f4f777e/e712d450-9fd7-5f99-8148-4ae27f4f777e.m9-20261224.png",
+          "provider": "Claude Code / drawn with Python",
+          "description": "Visualisierung zum Lernziel: Einen unbekannten Anteil aus einer Stichprobe schätzen.",
+          "altText": "Links werden aus einer Lieferung mit 20 000 Teilen, deren Anteil p defekter Teile unbekannt ist, 100 Teile ausgelost. Acht davon sind rot als defekt markiert, also h = k/n = 8/100 = 0,08 und hochgerechnet 0,08 · 20 000 = 1600 Teile. Rechts stehen zwei Stabdiagramme der Schätzwerte h für den gedachten Anteil p = 0,1 untereinander auf gleicher waagerechter Achse von 0 bis 0,20. Bei n = 100 beträgt die Standardabweichung 0,03, bei n = 400 nur 0,015: Vierfacher Umfang, halbe Streuung.",
           "lang": "de",
           "license": "AI-generated, SkillPilot-curated",
           "reviewStatus": "pilot"
@@ -116524,6 +116595,117 @@
         "solutionContentEn": "**A.** $X$ counts broken tips. At most $64$ intact means at least $73-64=9$ broken. At the boundary $p_0=0.08$ the complaint is most likely under the contract claim. For a cumulative binomial calculation choose $n=73$, upper count $8$ and in turn $p=0.08$ and $p=0.19$. In the first case $\\alpha=P(X\\ge9)\\approx1-0.8722=0.1278$. In the second, passing the shipment is the error, so $\\beta=P(X\\le8)\\approx0.0480$.\n\n**B.** Under $H_0:p\\le0.08$ the Type I error is to make a complaint about a shipment that meets the contract. The supplier would then replace it unnecessarily. A significance level limits exactly this risk, so the agreed choice protects the supplier. Under $H_0:p\\ge0.08$ the limited risk would instead be that of letting a shipment with too high a breakage rate pass. That would protect the buyer. The entry shows only that a complaint was made and the goods were replaced. It does not show the true breakage rate of the shipment. If that rate was above $0.08$, the complaint was justified.\n\n**C.** If complaints start at $k$, counts up to and including $k-1$ pass. The higher the cutoff, the less often the supplier has to replace goods. We therefore want the highest cutoff with $P(X\\le k-1)\\le0.18$ at $p=0.19$. For $k=11$ we have $P(X\\le10)\\approx0.1569$. For $k=12$ the risk is already $P(X\\le11)\\approx0.2448$. Every higher cutoff lets still more shipments pass. Complaints should therefore start at $11$ broken tips. At the contract boundary the false-alarm risk falls from about $0.1278$ to $1-P(X\\le10)\\approx1-0.9698=0.0302$.\n\n**D.** “There were $73-63=10$ broken tips in the sample. No complaint is being made, because complaints start at $11$ broken tips. The sample gives too little reason to doubt the promised rate. Whether the entire shipment meets it remains open. A shipment whose breakage rate is actually higher can also give this result.”"
       },
       "phase": "Q3"
+    },
+    {
+      "id": "791584aa-f641-50bf-96fc-e886bd6af99d",
+      "shortKey": "assess_seagrass_in_the_bay",
+      "type": "atomic",
+      "nodeKind": "exam",
+      "tags": [
+        "GK",
+        "LK",
+        "canonical",
+        "phase:SekII",
+        "Practice",
+        "Assessment",
+        "ExamTask"
+      ],
+      "weight": 1,
+      "description": "Du prüfst Schätzungen aus Unterwasserfotos und bestimmst Umfänge von Stichproben.",
+      "descriptionEn": "You check estimates from underwater photos and determine sample sizes.",
+      "requires": [
+        "e712d450-9fd7-5f99-8148-4ae27f4f777e"
+      ],
+      "contains": [],
+      "applicability": {
+        "jurisdiction": [
+          "DE-BB",
+          "DE-BE",
+          "DE-BW",
+          "DE-BY",
+          "DE-HB",
+          "DE-HE",
+          "DE-HH",
+          "DE-MV",
+          "DE-NI",
+          "DE-NW",
+          "DE-RP",
+          "DE-SH",
+          "DE-SL",
+          "DE-SN",
+          "DE-ST",
+          "DE-TH"
+        ]
+      },
+      "extendedData": {
+        "applicabilityFromRequires": true
+      },
+      "dimensionTags": {
+        "framework": "canonical-gymnasium-math",
+        "demandLevel": "AB3",
+        "processCompetencies": [
+          "K2.2",
+          "K3.2"
+        ],
+        "guidingIdeas": [
+          "L5"
+        ],
+        "phase": "GLOBAL",
+        "area": "Probability",
+        "topicCode": "CANONICAL.MATH.SEK2.ASSESS_SEAGRASS_IN_THE_BAY"
+      },
+      "sourceRef": "curricula/DE/Gymnasium/assessments/mathematik/seagrass-in-the-bay-20261224-v1/author-assessment.json",
+      "title": "Seegras in der Bucht",
+      "titleEn": "Seagrass in the bay",
+      "examData": {
+        "reviewStatus": "released",
+        "reviewNote": "Independent reading in German and English, omission scripts and comparison with real basic-level Abitur tasks checked on 24 December 2026. See curricula/DE/Gymnasium/quality/building-blocks/mathematik/review.json.",
+        "coveredGoalIds": [
+          "e712d450-9fd7-5f99-8148-4ae27f4f777e"
+        ],
+        "coveredStrands": [
+          "L5"
+        ],
+        "demandLevels": [
+          "AB2",
+          "AB3"
+        ],
+        "scoring": {
+          "maxPoints": 12,
+          "passingPoints": 10,
+          "steps": [
+            {
+              "id": "A",
+              "points": 3,
+              "description": "Kern: Aus dem Unterschied der beiden Hochrechnungen den Umfang $250$ herleiten. Mindestens nötig ist, dass zwei Treffer $720$ Quadrate ausmachen, einer also $360$, und dass $90000$ durch $360$ geteilt wird. Der Weg über die Anteile $0{,}22$ und $0{,}228$, die sich um zwei Treffer unterscheiden, zählt ebenso. Wer bei $360$ stehen bleibt oder die Trefferzahl $55$ oder $57$ für den Umfang hält, erreicht den Kern nicht. Detail: Den jetzt geschätzten Anteil $0{,}228$ angeben. Für alle Schritte gilt: Ein belegter Kern zählt $2{,}5$ Punkte, das Detail weitere $0{,}5$ Punkte. Fehlt der Kern oder widerspricht die Antwort ihm, zählt der Schritt null Punkte. Gleichwertige Belege an anderer Stelle und andere richtige Wege zählen voll. Kleine Rechen-, Schreib- und Rundungsfehler lassen einen belegten Kern bestehen. Ein Fehler, der die Fehlvorstellung ausdrückt, ist kein kleiner Fehler. Folgefehler zählen nur an der ersten Stelle.",
+              "descriptionEn": "Core: Derive the sample size $250$ from the difference between the two scaled-up numbers. The minimum is that two successes account for $720$ squares, so one for $360$, and that $90000$ is divided by $360$. The route through the proportions $0.22$ and $0.228$, which differ by two successes, counts equally. Stopping at $360$ or taking the success count $55$ or $57$ for the sample size misses the core. Detail: State the proportion now estimated, $0.228$. For all steps: A demonstrated core earns $2.5$ marks and the detail another $0.5$ marks. A missing or contradicted core earns zero for that step. Accept equivalent evidence elsewhere and other valid methods in full. Minor arithmetic, notation and rounding errors leave a demonstrated core intact. An error that expresses the misconception is not minor. Count a carried error only where it first occurs."
+            },
+            {
+              "id": "B",
+              "points": 3,
+              "description": "Kern: Die Schätzung wegen der ungleichen Chancen beim Auslosen zurückweisen. Als Beleg genügt, dass ein Quadrat der flachen Zone eher gezogen wird als eines der tiefen oder dass die kleinere flache Zone die Hälfte der Fotos liefert. Mit dieser Begründung zählt auch eine getrennte Hochrechnung der Zonen auf $20880$. Wer die Schätzung annimmt, weil gelost wurde oder $300$ Fotos viele sind, erreicht den Kern nicht. Dasselbe gilt, wenn nur mehr Fotos verlangt oder nur die verschiedenen Trefferzahlen genannt werden. Detail: Eine Ziehung beschreiben, bei der jedes Quadrat der Bucht dieselbe Chance hat, etwa $300$ aus allen $90000$.",
+              "descriptionEn": "Core: Reject the estimate because of the unequal chances in the draw. It is enough to say that a square in the shallow zone is more likely to be drawn than one in the deep zone, or that the smaller shallow zone supplies half of the photos. With this reason, scaling up the zones separately to $20880$ also counts. Accepting the estimate because the squares were drawn at random or because $300$ photos are many misses the core. The same holds for only asking for more photos or only pointing to the different success counts. Detail: Describe a draw in which every square of the bay has the same chance, such as $300$ from all $90000$."
+            },
+            {
+              "id": "C",
+              "points": 3,
+              "description": "Kern: Den Schluss mit der Streuung im Binomialmodell zurückweisen. Mindestens nötig ist für einen gedachten Anteil nahe $0{,}2$ die Standardabweichung, rund $0{,}016$ beim Schätzwert, $10$ bei der Trefferzahl oder $1440$ bei der Hochrechnung, und der Vergleich mit den Ergebnissen in derselben Größe. Wer meint, zwei richtige Zählungen müssten übereinstimmen, wer nur auf den Zufall verweist, ohne die Streuung zu berechnen, oder wer $1440$ Quadrate mit $10$ Treffern vergleicht, erreicht den Kern nicht. Detail: Sagen, dass offen bleibt, welche Gruppe näher liegt, weil der wahre Anteil unbekannt ist.",
+              "descriptionEn": "Core: Reject the conclusion using the spread in the binomial model. The minimum is the standard deviation for an imagined proportion near $0.2$, about $0.016$ for the estimate, $10$ for the success count or $1440$ for the scaled-up number, and a comparison with the results in the same quantity. Expecting two correct counts to agree, merely pointing to chance without calculating the spread, or comparing $1440$ squares with $10$ successes misses the core. Detail: Say that it remains open which group is closer because the true proportion is unknown."
+            },
+            {
+              "id": "D",
+              "points": 3,
+              "description": "Kern: Den Umfang $630$ mit dem Binomialmodell begründen. Mindestens nötig ist als Grund, dass die Standardabweichung der Trefferzahl nur wie $\\sqrt n$ wächst und für den Schätzwert durch $n$ geteilt wird, oder dass der Umfang in $\\sqrt{\\frac{p(1-p)}n}$ im Nenner unter der Wurzel steht. Eine Rechnung mit einem gedachten Anteil genügt. Wer linear rechnet und $420$ erhält, nur eine Merkregel ohne einen solchen Grund nennt oder die Streuung der Trefferzahl für die des Schätzwerts hält, erreicht den Kern nicht. Detail: Sagen, dass die Anzahl der Fotos mit Seegras dann stärker schwankt.",
+              "descriptionEn": "Core: Justify the sample size $630$ with the binomial model. The minimum reason is that the standard deviation of the success count grows only like $\\sqrt n$ and is divided by $n$ for the estimate, or that the sample size in $\\sqrt{\\frac{p(1-p)}n}$ is in the denominator under the root. A calculation with one imagined proportion is enough. Calculating linearly and getting $420$, only quoting a rule of thumb without such a reason, or taking the spread of the success count for that of the estimate misses the core. Detail: Say that the number of photos with seagrass then varies more."
+            }
+          ]
+        },
+        "sourceArtifactPath": "curricula/DE/Gymnasium/assessments/mathematik/seagrass-in-the-bay-20261224-v1/author-assessment.json",
+        "taskContent": "**A.** Eine Bucht ist auf der Karte in $90000$ gleich große Quadrate geteilt. Ein Team lost einige davon aus, macht unter Wasser von jedem ein Foto und rechnet hoch: $19800$ Quadrate der Bucht haben Seegras. Dann entdeckt es auf zwei weiteren dieser Fotos doch noch Seegras und verbessert die Hochrechnung auf $20520$. Wie viele Quadrate wurden ausgelost? Begründe. Wie groß ist jetzt der Schätzwert für den Anteil der Quadrate mit Seegras?\n\n**B.** Im Sommer lost das Team $150$ der $18000$ Quadrate in der flachen Zone aus und $150$ der $72000$ Quadrate in der tiefen Zone. Seegras ist auf $90$ Fotos aus der flachen und auf $21$ Fotos aus der tiefen Zone. Das Team rechnet $\\frac{90+21}{300}=0{,}37$ und schätzt, dass $33300$ Quadrate der Bucht Seegras haben. Ist diese Schätzung gerechtfertigt? Begründe. Wenn nicht, beschreibe, wie das Team $300$ Quadrate auslosen müsste, damit die Rechnung gerechtfertigt ist.\n\n**C.** In derselben Herbstwoche losen zwei Gruppen unabhängig voneinander je $625$ der $90000$ Quadrate aus. Die eine rechnet auf $17280$ Quadrate mit Seegras hoch, die andere auf $18720$. Jemand meint: „$1440$ Quadrate Unterschied, also hat eine Gruppe falsch gezählt.“ Beurteile diesen Schluss. Zeige dazu mit einer Rechnung, ob so verschiedene Ergebnisse auch bei richtigem Zählen normal sind. Lässt sich sagen, welche Gruppe näher am wahren Anteil liegt? Begründe kurz.\n\n**D.** In einer ebenso großen Nachbarbucht waren bisher Stichproben aus $280$ ausgelosten Quadraten üblich. Künftig sollen die Schätzwerte für den Anteil weniger streuen: Ihre Standardabweichung soll nur noch zwei Drittel so groß sein. Wie viele Quadrate müssen dafür ausgelost werden? Erkläre auch, warum die Standardabweichung so vom Umfang abhängt. Schwankt die Anzahl der Fotos mit Seegras dann stärker oder schwächer als bisher?",
+        "solutionContent": "**A.** Zwei Treffer mehr heben die Hochrechnung um $20520-19800=720$ Quadrate. Ein Treffer steht also für $\\frac{720}2=360$ Quadrate. Beim Hochrechnen steht jedes ausgeloste Quadrat für gleich viele Quadrate der Bucht. Ausgelost wurden deshalb $\\frac{90000}{360}=250$ Quadrate. Das Team schätzt den Anteil jetzt auf $h=\\frac{20520}{90000}=0{,}228$, also $22{,}8\\,\\%$. Zur Probe: $\\frac{20520}{360}=57$ Treffer und $\\frac{57}{250}=0{,}228$.\n\n**B.** Nein. Ein Quadrat der flachen Zone wurde mit der Chance $\\frac{150}{18000}=\\frac1{120}$ ausgelost, eines der tiefen Zone nur mit $\\frac{150}{72000}=\\frac1{480}$. Die flache Zone ist ein Fünftel der Bucht, liefert aber die Hälfte der Fotos. Sie zählt also zu stark. Weil dort viel öfter Seegras ist, wird die Schätzung zu hoch. Getrennt hochgerechnet wären es $\\frac{90}{150}\\cdot18000+\\frac{21}{150}\\cdot72000=10800+10080=20880$ Quadrate. Gerechtfertigt ist die Rechnung, wenn das Team $300$ Quadrate aus allen $90000$ auslost. Dann hat jedes Quadrat dieselbe Chance. Auch $60$ aus der flachen und $240$ aus der tiefen Zone passen, denn $\\frac{60}{18000}=\\frac{240}{72000}$.\n\n**C.** Der Schluss ist nicht gerechtfertigt. Die Gruppen schätzen die Anteile $\\frac{17280}{90000}=0{,}192$ und $\\frac{18720}{90000}=0{,}208$. Wir rechnen mit einem gedachten Anteil dazwischen, $p=0{,}2$. Weil $625$ klein gegen $90000$ ist, passt das Binomialmodell. Schätzwerte aus $625$ Quadraten haben dann die Standardabweichung $\\sqrt{\\frac{0{,}2\\cdot0{,}8}{625}}=0{,}016$. Beide Ergebnisse liegen nur $0{,}008$ neben $0{,}2$, das ist eine halbe Standardabweichung. So verschiedene Ergebnisse sind auch bei richtigem Zählen normal. Mit den Trefferzahlen geht es genauso: $120$ und $130$ liegen um den Erwartungswert $125$, und die Standardabweichung ist $10$. Welche Gruppe näher am wahren Anteil liegt, lässt sich nicht sagen, weil dieser Anteil unbekannt ist.\n\n**D.** Die Trefferzahl hat die Standardabweichung $\\sqrt{np(1-p)}$. Für den Schätzwert wird sie durch $n$ geteilt: $\\frac{\\sqrt{np(1-p)}}n=\\sqrt{\\frac{p(1-p)}n}$. Der Umfang steht im Nenner unter der Wurzel. Wird er von $280$ auf $n$ erhöht, ändert sich die Standardabweichung deshalb um den Faktor $\\sqrt{\\frac{280}n}$, egal wie groß der Anteil $p$ ist. Aus $\\sqrt{\\frac{280}n}=\\frac23$ folgt $\\frac{280}n=\\frac49$, also $n=630$. Die Anzahl der Fotos mit Seegras schwankt dann stärker, denn ihre Standardabweichung wächst um den Faktor $\\sqrt{\\frac{630}{280}}=\\frac32$.",
+        "taskContentEn": "**A.** On the map a bay is divided into $90000$ squares of equal size. A team draws some of them at random, takes an underwater photo of each and scales up: $19800$ squares of the bay have seagrass. Then it spots seagrass after all on two more of these photos and corrects the scaled-up number to $20520$. How many squares were drawn? Give your reasoning. What is the team's estimate now for the proportion of squares with seagrass?\n\n**B.** In summer the team randomly draws $150$ of the $18000$ squares in the shallow zone and $150$ of the $72000$ squares in the deep zone. Seagrass appears on $90$ photos from the shallow zone and on $21$ photos from the deep zone. The team calculates $\\frac{90+21}{300}=0.37$ and estimates that $33300$ squares of the bay have seagrass. Is this estimate justified? Give your reasoning. If not, describe how the team would have to draw $300$ squares for the calculation to be justified.\n\n**C.** In the same autumn week two groups work independently. Each randomly draws $625$ of the $90000$ squares. One scales up to $17280$ squares with seagrass, the other to $18720$. Someone says, “A difference of $1440$ squares, so one group counted wrongly.” Assess this conclusion. Show with a calculation whether results this different are also normal when everyone counts correctly. Can you tell which group is closer to the true proportion? Give a brief reason.\n\n**D.** In a neighbouring bay of the same size, samples have so far consisted of $280$ randomly drawn squares. In future the estimates of the proportion should vary less: their standard deviation should be only two thirds as large. How many squares must be drawn for this? Also explain why the standard deviation depends on the sample size in this way. Will the number of photos with seagrass then vary more or less than before?",
+        "solutionContentEn": "**A.** Two more successes raise the scaled-up number by $20520-19800=720$ squares. So one success stands for $\\frac{720}2=360$ squares. When you scale up, each square drawn stands for the same number of squares in the bay. The team therefore drew $\\frac{90000}{360}=250$ squares. It now estimates the proportion as $h=\\frac{20520}{90000}=0.228$, or $22.8\\,\\%$. As a check: $\\frac{20520}{360}=57$ successes and $\\frac{57}{250}=0.228$.\n\n**B.** No. A square in the shallow zone had the chance $\\frac{150}{18000}=\\frac1{120}$ of being drawn, one in the deep zone only $\\frac{150}{72000}=\\frac1{480}$. The shallow zone is a fifth of the bay but supplies half of the photos. So it counts too heavily. Because seagrass is much more common there, the estimate comes out too high. Scaling up each zone separately would give $\\frac{90}{150}\\cdot18000+\\frac{21}{150}\\cdot72000=10800+10080=20880$ squares. The calculation is justified if the team draws $300$ squares from all $90000$. Then every square has the same chance. Drawing $60$ from the shallow and $240$ from the deep zone also works, because $\\frac{60}{18000}=\\frac{240}{72000}$.\n\n**C.** The conclusion is not justified. The groups estimate the proportions $\\frac{17280}{90000}=0.192$ and $\\frac{18720}{90000}=0.208$. We calculate with an imagined proportion in between, $p=0.2$. Because $625$ is small compared with $90000$, the binomial model fits. Estimates from $625$ squares then have standard deviation $\\sqrt{\\frac{0.2\\cdot0.8}{625}}=0.016$. Both results are only $0.008$ away from $0.2$, which is half a standard deviation. Results this different are normal even when everyone counts correctly. It works the same way with the success counts: $120$ and $130$ lie around the expected value $125$, and the standard deviation is $10$. There is no telling which group is closer to the true proportion, because that proportion is unknown.\n\n**D.** The success count has standard deviation $\\sqrt{np(1-p)}$. For the estimate this is divided by $n$: $\\frac{\\sqrt{np(1-p)}}n=\\sqrt{\\frac{p(1-p)}n}$. The sample size is in the denominator under the root. If it rises from $280$ to $n$, the standard deviation therefore changes by the factor $\\sqrt{\\frac{280}n}$, whatever the proportion $p$ is. From $\\sqrt{\\frac{280}n}=\\frac23$ it follows that $\\frac{280}n=\\frac49$, so $n=630$. The number of photos with seagrass then varies more, because its standard deviation grows by the factor $\\sqrt{\\frac{630}{280}}=\\frac32$."
+      }
     }
   ]
 }
