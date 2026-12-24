@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
   BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, contextOffer, createEventCollector,
-  PLAN_BLOCK_LAST_DAY, learnerSay, parseRunArguments, planBlockDates, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
+  PLAN_BLOCK_LAST_DAY, learnerSay, namesInAddress, parseRunArguments, planBlockDates, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
 } from './claude_plugin_e2e.mjs'
 import {
   APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilReached, validateSuite,
@@ -268,6 +268,9 @@ test('reports carry no session, credential, permanent id or account data', () =>
   for (const forbidden of [SESSION, PERMANENT, 'someone@example.org', 'abcdefghijklmnopqrstuvwxyz', capability, 'secret"']) assert.ok(!serialized.includes(forbidden), forbidden)
   assert.match(cleaned.text, /\[learning-session\].*\[permanent-id\].*\[email\].*\[REDACTED_CREDENTIAL\].*\[opaque:[0-9a-f]{16}\]/u)
   assert.equal(cleaned.count, 3)
+  // Claude Code tells the coach the address of its account; the coach may call the learner by the name in it.
+  assert.equal(sanitizeReport('Gut gelöst, Erika. Erikas Ansatz trägt.', namesInAddress('erika.j-muster2@example.org')), 'Gut gelöst, [name]. [name]s Ansatz trägt.')
+  assert.deepEqual([namesInAddress('erika.j-muster2@example.org').map(([name]) => name), namesInAddress(undefined)], [['Erika', 'Muster'], []])
   assert.equal(renderTranscript([{ type: 'user', text: `Start ${SESSION}` }, { type: 'tool', name: 'x' }, { type: 'assistant', text: 'Hallo' }], [[SESSION, '[learning-session]']]).includes(SESSION), false)
 })
 
@@ -787,6 +790,40 @@ process.stdin.on('end', () => {
     await assert.rejects(say(reply, { stopReason: 'max_tokens' }), /Simulated learner failed: .*max_tokens/u)
     await assert.rejects(say(reply, { exitCode: 7 }), /Simulated learner failed: .*code 7/u)
     assert.equal((await say(reply + '!', { requireComplete: false })).text, reply)
+  } finally { rmSync(workspace, { recursive: true, force: true }) }
+})
+
+test('a learner reads the public web only when its task asks for research, and the reply names each look-up', async () => {
+  const workspace = mkdtempSync(join(tmpdir(), 'learner-research-'))
+  try {
+    const path = join(workspace, 'learner')
+    const call = (id, name, input) => ({ type: 'assistant', message: { model: 'any', content: [{ type: 'text', text: 'Ich suche.' }, { type: 'tool_use', id, name, input }] } })
+    const answer = (id, isError = false) => ({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, is_error: isError, content: 'Seite' }] } })
+    const say = (calls, options) => {
+      const payload = [{ type: 'system', subtype: 'init', model: 'any' }, ...calls, { type: 'assistant', message: { model: 'any', content: [{ type: 'text', text: 'Meine Antwort' }] } },
+        { type: 'result', subtype: 'success', result: 'Meine Antwort', stop_reason: 'end_turn', modelUsage: { helper: { outputTokens: 10 }, any: { outputTokens: 2 } } }]
+      writeFileSync(path, `#!/usr/bin/env node
+require('node:fs').writeFileSync(${JSON.stringify(join(workspace, 'arguments.json'))}, JSON.stringify(process.argv.slice(2)))
+process.stdin.resume()
+process.stdin.on('end', () => process.stdout.write(${JSON.stringify(payload.map(raw => JSON.stringify(raw)).join('\n'))}))
+`, { mode: 0o755 })
+      return learnerSay({ cli: { path }, model: 'any', persona: 'persona', transcript: 'transcript', workspace, timeoutMs: 10_000, requireComplete: true, ...options })
+    }
+    const argumentsOf = name => { const all = JSON.parse(readFileSync(join(workspace, 'arguments.json'), 'utf8')); return all.includes(name) ? all[all.indexOf(name) + 1] : null }
+    const research = { blockedDomains: ['skillpilot.com', 'github.com'] }
+    const lookups = [call('1', 'WebSearch', { query: 'Rapsöl' }), answer('1'), call('2', 'WebFetch', { url: 'https://example.org/a', prompt: 'Lies' }), answer('2', true)]
+    assert.deepEqual(await say(lookups, { research }), {
+      text: 'Meine Antwort', costUsd: 0, model: 'any', research: [{ tool: 'WebSearch', target: 'Rapsöl', ok: true }, { tool: 'WebFetch', target: 'https://example.org/a', ok: false }],
+    })
+    assert.deepEqual(['--tools', '--allowedTools', '--disallowedTools'].map(argumentsOf),
+      ['WebSearch,WebFetch', 'WebSearch,WebFetch', 'WebFetch(domain:skillpilot.com),WebFetch(domain:github.com)'])
+    assert.deepEqual(await say([], { research }), { text: 'Meine Antwort', costUsd: 0, model: 'any' })
+    assert.deepEqual(await say([], {}), { text: 'Meine Antwort', costUsd: 0, model: 'any' })
+    assert.deepEqual(['--tools', '--allowedTools'].map(argumentsOf), ['', null])
+    await assert.rejects(say(lookups, {}), /Unexpected learner tool call/u)
+    await assert.rejects(say([call('1', 'Bash', { command: 'ls' }), answer('1')], { research }), /Unexpected learner tool call/u)
+    await assert.rejects(say([call('1', 'mcp__skillpilot__get_skillpilot_context', {}), answer('1')], { research }), /Unexpected learner tool call/u)
+    await assert.rejects(say([], { research, requireComplete: false }), /Research needs the learner stream/u)
   } finally { rmSync(workspace, { recursive: true, force: true }) }
 })
 

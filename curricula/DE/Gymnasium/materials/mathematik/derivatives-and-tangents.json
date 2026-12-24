@@ -6,22 +6,24 @@
       "goalId": "6517427b-cf4e-5ebf-9a76-e1035617687c",
       "de": {
         "title": "Zwei Kurven an derselben Stelle",
-        "prompt": "Vergleiche $u(x)=5/x^4$ und $v(x)=6\\sqrt{x}$ an der Stelle $x=4$. Bestimme beide Ableitungsfunktionen samt Geltungsbereich und die Steigungen dort. Begründe jeweils einen Umformungsschritt, der die Ableitung erklärt. Welche der beiden Kurven erreicht die senkrechte Achse?",
+        "prompt": "Vergleiche $u(x)=5/x^4$ und $v(x)=6\\sqrt{x}$ an der Stelle $x=4$. Bestimme beide Ableitungsfunktionen samt Geltungsbereich und die Steigungen dort. Begründe jeweils einen Umformungsschritt, der die Ableitung erklärt. Welche der beiden Kurven erreicht die senkrechte Achse, und hat sie dort eine endliche Steigung? Der Graph von $z(x)=5/(x-2)^4-1$ entsteht durch Schieben aus dem Graphen von $u$. Beschreibe die Verschiebung. An welcher Stelle hat der Graph von $z$ die Steigung $u'(4)$? Begründe auch das.",
         "hint": "Was bleibt beim Subtrahieren zweier Kehrwerte im Zähler? Was ergibt das Produkt aus Summe und Differenz zweier Wurzeln?",
-        "solution": "Beim Hauptnenner kommt $x^4-(x+h)^4$ in den Zähler. Der zugehörige Differenzenquotient enthält damit das Negative des Quotienten für die vierte Potenz. Es folgt $u'(x)=-20/x^5$ für $x\\ne0$, also $u'(4)=-5/256$. Bei der Wurzel hebt das Erweitern mit der Wurzelsumme den Schritt $h$ heraus. So folgt $v'(x)=3/\\sqrt{x}$ für $x>0$ und $v'(4)=3/2$. Nur $v$ erreicht die senkrechte Achse, mit $v(0)=0$ und ohne endliche Steigung.",
+        "solution": "Beim Hauptnenner kommt $x^4-(x+h)^4$ in den Zähler. Der zugehörige Differenzenquotient enthält damit das Negative des Quotienten für die vierte Potenz. Es folgt $u'(x)=-20/x^5$ für $x\\ne0$, also $u'(4)=-5/256$. Bei der Wurzel hebt das Erweitern mit der Wurzelsumme den Schritt $h$ heraus. So folgt $v'(x)=3/\\sqrt{x}$ für $x>0$ und $v'(4)=3/2$. Nur $v$ erreicht die senkrechte Achse, mit $v(0)=0$ und ohne endliche Steigung. Der Graph von $z$ ist der um $2$ nach rechts und um $1$ nach unten geschobene Graph von $u$. Beim Schieben wandert jede Tangente mit und behält ihre Steigung. Die gesuchte Stelle ist $x=6$, zwei Einheiten weiter rechts. Das Schieben nach unten ändert keine Steigung.",
         "evidenceCriteria": [
           "Erkläre das Minuszeichen beim Kehrwert und die Rolle der Wurzelsumme oder begründe beide Ableitungen gleichwertig.",
-          "Gib die beiden Steigungen und die Bereiche an. Unterscheide Funktionswert und Steigung am Rand."
+          "Gib die beiden Steigungen und die Bereiche an. Unterscheide Funktionswert und Steigung am Rand.",
+          "Lies die Verschiebung aus dem Term ab. Erkläre, weshalb sich dabei die Stelle ändert und die Steigung nicht."
         ]
       },
       "en": {
         "title": "Two curves at the same input",
-        "prompt": "Compare $u(x)=5/x^4$ and $v(x)=6\\sqrt{x}$ at $x=4$. Find the derivative functions, their domains and the slopes there. For each curve justify one algebraic step that explains the derivative. Which curve reaches the vertical axis?",
+        "prompt": "Compare $u(x)=5/x^4$ and $v(x)=6\\sqrt{x}$ at $x=4$. Find the derivative functions, their domains and the slopes there. For each curve justify one algebraic step that explains the derivative. Which curve reaches the vertical axis, and does it have a finite slope there? The graph of $z(x)=5/(x-2)^4-1$ is a shifted copy of the graph of $u$. Describe the shift. At which input does the graph of $z$ have the slope $u'(4)$? Justify this too.",
         "hint": "What remains in the numerator when you subtract two reciprocals? What is the product of the sum and the difference of two roots?",
-        "solution": "Putting the fractions over a common denominator gives the numerator $x^4-(x+h)^4$. The resulting difference quotient therefore contains the negative of the quotient for the fourth power. Thus $u'(x)=-20/x^5$ for $x\\ne0$, giving $u'(4)=-5/256$. For the root, multiplying by the sum of the roots produces a factor $h$ that cancels. Hence $v'(x)=3/\\sqrt{x}$ for $x>0$, with $v'(4)=3/2$. Only $v$ reaches the vertical axis, with $v(0)=0$ and no finite slope.",
+        "solution": "Putting the fractions over a common denominator gives the numerator $x^4-(x+h)^4$. The resulting difference quotient therefore contains the negative of the quotient for the fourth power. Thus $u'(x)=-20/x^5$ for $x\\ne0$, giving $u'(4)=-5/256$. For the root, multiplying by the sum of the roots produces a factor $h$ that cancels. Hence $v'(x)=3/\\sqrt{x}$ for $x>0$, with $v'(4)=3/2$. Only $v$ reaches the vertical axis, with $v(0)=0$ and no finite slope. The graph of $z$ is the graph of $u$ shifted by $2$ to the right and by $1$ down. Shifting moves each tangent along and keeps its slope. The input is $x=6$, two units further to the right. Shifting down changes no slope.",
         "evidenceCriteria": [
           "Explain the sign for the reciprocal and the role of the sum of roots, or give equivalent reasoning for the two derivatives.",
-          "Give both slopes and domains. Distinguish height from slope at the endpoint."
+          "Give both slopes and domains. Distinguish height from slope at the endpoint.",
+          "Read the shift from the term. Explain why it changes the input but not the slope."
         ]
       }
     },

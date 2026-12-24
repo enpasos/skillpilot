@@ -1,0 +1,693 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1604aa12-093e-5b71-9536-04d12594d775",
+ "label": "why-an-egg-sets-when-boiled",
+ "title": "Warum ein Ei beim Kochen fest wird",
+ "taskId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+ "contentSha256": "sha256:e79e6839a9e9b78463a22d70d5ecd9c4e0522a2949b785c391bcc93da812da93",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:78519252181e9ffdbf687532ea3b659244633c677b309a1c2f251890a28f294d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ea9d7e52",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "why-an-egg-sets-when-boiled",
+   "tailor-made-plastics"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 38,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-ea9d7e52/autopilot/walk-autopilot-transcript-38.json",
+   "finalSha256": "sha256:8d5b0583378dd6399339b23af751a832ae04cfc92bca969673db7ed688cacec2",
+   "sha256": "sha256:532b75b08c67be42dd7765c876a7d808eade5454c5754d2ffc23bd25219970ec",
+   "bytes": 142937,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b13d386c2be3a1ff2c2147275ec176f4e10fa40a1b31a095f8f607e4da1afd26",
+    "rubricRevision": "sha256:0f3e266d2a166c27b2d6650f8fe117e3cbc8188db5e946ca35cc08ff47e0bfb5",
+    "fingerprint": "sha256:d4d6c6c8368203d6dddcfc8f11cd7b6065e94ce628b54fe5a4c8bd096f754ddc",
+    "passedAt": "2026-12-24T15:46:24.277782Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b13d386c2be3a1ff2c2147275ec176f4e10fa40a1b31a095f8f607e4da1afd26",
+    "rubricRevision": "sha256:0f3e266d2a166c27b2d6650f8fe117e3cbc8188db5e946ca35cc08ff47e0bfb5",
+    "fingerprint": "sha256:d4d6c6c8368203d6dddcfc8f11cd7b6065e94ce628b54fe5a4c8bd096f754ddc",
+    "passedAt": "2026-12-24T15:46:24.277782Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+   "toTitle": "Thermisches Verhalten von Kunststoffen erklären",
+   "to": {
+    "block": "tailor-made-plastics",
+    "unitId": "d94f105d-0b61-57da-afe1-4b5bcb2aee7c"
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 6,
+   "goalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:44:34.295Z",
+   "endedAt": "2026-12-24T15:45:06.692Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:45:07.540Z",
+   "endedAt": "2026-12-24T15:46:31.143Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "058dca74-1b57-5eb3-9c94-1c7b6cc795ad": "Proteinlöslichkeit und Denaturierung erklären",
+  "c5aa6f14-b004-5afd-a8da-9d243785d674": "Ein Enzym auf Reisen",
+  "3aef6d91-04ff-5ec7-b92e-ccf330d9816a": "Thermisches Verhalten von Kunststoffen erklären",
+  "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81": "Aminosäure, Zwitterion und Peptidbindung abrufen"
+ },
+ "cost": {
+  "coachUsd": 0.5412,
+  "learnerUsd": 0.1028,
+  "totalUsd": 0.644
+ },
+ "startedAt": "2026-12-24T15:44:34.295Z",
+ "finishedAt": "2026-12-24T15:46:31.143Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor wir mit dem neuen Lernziel starten: In dieser Einheit sind 3 Lernkarten fällig. Du kannst sie jetzt direkt in der Kartenansicht durchgehen. Sag mir einfach Bescheid, wenn du fertig bist, dann machen wir mit dem aktiven Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3aef6d91-04ff-5ec7-b92e-ccf330d9816a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
+      "practiceScopeId": "00172cde-4cb4-52c2-a821-1953d857680c",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit den 3 Lernkarten fertig. Wir können mit dem aktiven Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Proteinlöslichkeit und Denaturierung erklären\n\nDu kennst schon Proteinstruktur und Faltung. Jetzt geht es darum, was mit Proteinen passiert, wenn sie ihre Gestalt verlieren, und warum das für Enzyme wichtig ist. Als Einstieg: Eiklar wird beim Erhitzen fest und bleibt es auch nach dem Abkühlen. Wie erklärst du dir das? Schreib einfach deine erste Idee auf. Wenn du unsicher bist, erkläre ich es dir gern an einem Beispiel.\n\nDanach bekommst du eine Aufgabe, „Ein Blutfleck im Trikot“. Darin wendest du das Wissen auf Hitze, Enzyme im Waschmittel und ausgeflockte Proteine an."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3aef6d91-04ff-5ec7-b92e-ccf330d9816a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Proteine im Eiklar verlieren beim Erhitzen ihre Form, weil die Wärme die Bindungen löst, die die Struktur zusammenhalten. Die entfalteten Ketten verknäueln sich dann miteinander und bleiben so fest, auch wenn es wieder abkühlt.",
+   "coach": [
+    "Das ist ein guter Ansatz, und er stimmt in den wichtigen Punkten.\n\n- **Entfalten:** Wärme bringt die Ketten in heftigere Bewegung. Dadurch lösen sich die schwachen Kräfte, die die Faltung halten. Das sind Wasserstoffbrücken, Van-der-Waals-Kräfte und die Anziehung zwischen −COO⁻ und −NH₃⁺.\n- **Zusammenlagern:** Beim Entfalten liegen unpolare Teile frei. Sie lagern sich mit denen anderer Ketten zusammen, und teils bilden sich neue Disulfidbrücken. So entsteht ein Netz, das Wasser festhält.\n- **Beim Abkühlen:** Aus dem Gewirr findet kaum eine Kette in ihre alte Gestalt zurück. Deshalb bleibt das Eiklar fest.\n\nEine Frage bleibt offen: Welche Bindungen halten die Kette selbst zusammen, und was passiert mit ihnen beim Kochen?\n\nJetzt kommt die Aufgabe, in der du das anwendest:\n\n**Ein Blutfleck im Trikot**\n\nBeim Handball ist Blut auf ein Trikot aus Baumwolle getropft. Im Blut sind viele Proteine gelöst, auch der rote Blutfarbstoff ist eines. In einem Ratgeber steht: „Sofort mit kaltem Wasser ausspülen, nie mit heißem.“\n\n1. Erkläre den Rat. Was geschieht in heißem Wasser mit den Proteinen, und was an ihnen bleibt dabei ganz?\n\nDen Rest des Flecks soll ein Waschmittel entfernen. Es enthält ein Enzym aus Bakterien, das Proteine in kurze Stücke spaltet, und die lösen sich gut. Dieses Enzym hält mehr Wärme aus als die meisten Enzyme deines Körpers. Die Tabelle zeigt Beispieldaten dafür, wie schnell das Enzym arbeitet. Der höchste Wert ist auf 100 % gesetzt.\n\n| Temperatur | Tempo des Enzyms |\n| --- | --- |\n| 20 °C | 15 % |\n| 30 °C | 30 % |\n| 40 °C | 58 % |\n| 50 °C | 92 % |\n| 60 °C | 100 % |\n| 70 °C | 18 % |\n\n2. Warum steigen die Werte erst und fallen dann? Jemand wäscht bei 90 °C und lässt die Waschlauge danach auf 50 °C abkühlen. Wie gut arbeitet das Enzym jetzt? Begründe.\n3. In Waschmitteln für Wolle fehlt dieses Enzym. Wolle besteht aus dem Protein Keratin. Was würde das Enzym mit den Ketten des Keratins machen? Vergleiche das mit dem, was Wärme mit einem Protein macht.\n4. Proteine aus Blut flocken im Labor auch ohne Hitze aus, wenn viel Ammoniumsulfat dazukommt. Jemand gibt zu solchen Flocken viel kaltes Wasser, ebenso zu Flocken, die beim Erhitzen entstanden sind. Welche lösen sich auf, welche nicht? Begründe mit der Gestalt der Proteine.\n\nNimm dir Zeit und antworte in deinen eigenen Worten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke fürs Lernen heute. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Proteinlöslichkeit und Denaturierung erklären\n\nWir machen mit diesem Ziel weiter. Ich beginne mit einer Frage zum Einstieg:\n\nBeim Braten wird Eiklar fest und bleibt es auch im Kühlschrank. Butter wird beim Abkühlen dagegen wieder fest, nachdem sie geschmolzen ist. Warum wird das Eiklar nicht wieder flüssig? Schreib mir gern deine erste Idee, auch wenn du dir nicht sicher bist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel.\n\nDanach gebe ich dir eine Aufgabe zum Anwenden, bei der es um einen Blutfleck im Handballtrikot geht. Darin kommen Hitze, Enzyme im Waschmittel und Proteinflocken vor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3aef6d91-04ff-5ec7-b92e-ccf330d9816a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, beim Braten verändert die Hitze die Form der Proteine im Eiklar. Sie klappen auf und verknäueln sich neu, und das lässt sich nicht einfach rückgängig machen. Bei Butter schmelzen nur Fette, die sich beim Abkühlen wieder anordnen, ohne dass etwas kaputtgeht.",
+   "coach": [
+    "Das ist ein guter Start. Hitze lässt die gefalteten Proteine entfalten. Unpolare Teile liegen dann frei und lagern sich zwischen verschiedenen Ketten zusammen. Dabei entsteht ein Netz, das das Wasser festhält. Beim Abkühlen findet kaum eine Kette in ihre alte Gestalt zurück. Bei Butter bleiben die Moleküle dagegen unverändert, sie ordnen sich nur anders an.\n\nWas noch fehlt: Was geschieht dabei mit den Peptidbindungen? Und was ist mit Flocken, die ohne Hitze entstehen?\n\nJetzt kommt die Anwendungsaufgabe, die du bitte selbst löst:\n\n**Ein Blutfleck im Trikot**\n\nBeim Handball ist Blut auf ein Trikot aus Baumwolle getropft. Im Blut sind viele Proteine gelöst, auch der rote Blutfarbstoff ist eines. In einem Ratgeber steht: „Sofort mit kaltem Wasser ausspülen, nie mit heißem.“\n\n**a)** Erkläre den Rat. Was geschieht in heißem Wasser mit den Proteinen, und was an ihnen bleibt dabei ganz?\n\n**b)** Den Rest des Flecks soll ein Waschmittel entfernen. Es enthält ein Enzym aus Bakterien, das Proteine in kurze Stücke spaltet, und die lösen sich gut. Die Tabelle zeigt Beispieldaten dafür, wie schnell das Enzym arbeitet. Der höchste Wert ist auf 100 % gesetzt.\n\n| Temperatur | Tempo des Enzyms |\n| --- | --- |\n| 20 °C | 15 % |\n| 30 °C | 30 % |\n| 40 °C | 58 % |\n| 50 °C | 92 % |\n| 60 °C | 100 % |\n| 70 °C | 18 % |\n\nWarum steigen die Werte erst und fallen dann? Jemand wäscht bei 90 °C und lässt die Waschlauge danach auf 50 °C abkühlen. Wie gut arbeitet das Enzym jetzt? Begründe.\n\n**c)** In Waschmitteln für Wolle fehlt dieses Enzym. Wolle besteht aus dem Protein Keratin. Was würde das Enzym mit den Ketten des Keratins machen? Vergleiche das mit dem, was Wärme mit einem Protein macht.\n\n**d)** Proteine aus Blut flocken im Labor auch ohne Hitze aus, wenn viel Ammoniumsulfat dazukommt. Jemand gibt zu solchen Flocken viel kaltes Wasser, ebenso zu Flocken, die beim Erhitzen entstanden sind. Welche lösen sich auf, welche nicht? Begründe mit der Gestalt der Proteine."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** In heißem Wasser entfalten sich die Proteine (Denaturierung). Die Wärme bringt die Ketten so zum Schwingen, dass schwache Wechselwirkungen (Wasserstoffbrücken, Ionenbindungen, unpolare Anziehungen) aufbrechen. Unpolare Teile liegen frei, die Ketten lagern sich zusammen und flocken aus. Der Fleck würde dadurch im Stoff festsitzen. Ganz bleiben die Peptidbindungen und damit die Aminosäuresequenz (Primärstruktur), weil Wärme dafür nicht reicht.\n\n**b)** Bis 60 °C steigt das Tempo, weil die Teilchen schneller sind und öfter mit dem Enzym zusammenstoßen. Bei 70 °C fällt es stark auf 18 %, weil das Enzym selbst ein Protein ist und denaturiert: Die Form des aktiven Zentrums geht verloren, das Substrat passt nicht mehr. Bei 90 °C ist das Enzym denaturiert, und die Gestalt kommt beim Abkühlen auf 50 °C nicht zurück. Es arbeitet also kaum oder gar nicht, nicht mit 92 %. Die Tabelle gilt nur für Enzyme, die nicht vorher erhitzt wurden.\n\n**c)** Das Enzym spaltet die Peptidbindungen und zerlegt die Keratinketten in kurze Stücke. Die Wolle würde sich auflösen oder zerfallen, deshalb fehlt das Enzym. Wärme dagegen spaltet nur die schwachen Wechselwirkungen und verändert die Gestalt. Die Kette bleibt dabei ganz, die Primärstruktur bleibt erhalten.\n\n**d)** Die Flocken aus Ammoniumsulfat lösen sich in viel Wasser wieder auf. Das Salz entzieht den Proteinen nur die Hydrathülle, die Gestalt bleibt aber erhalten. Verdünnt man, kommt das Wasser zurück, und die Proteine lösen sich. Die hitzeausgeflockten Proteine lösen sich nicht, weil sie denaturiert sind. Ihre unpolaren Teile liegen außen und haben sich zwischen den Ketten verbunden, und die ursprüngliche Gestalt kehrt nicht zurück.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Abgabe. Nach meiner Einschätzung ist das Lernziel „Proteinlöslichkeit und Denaturierung erklären“ damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **a)** Du hast den Rat richtig erklärt. Hitze entfaltet die Proteine, die unpolaren Teile lagern sich zusammen, und die Proteine werden unlöslich. Die Peptidbindungen und damit die Primärstruktur bleiben ganz.\n- **b)** Du hast den Anstieg mit der schnelleren Reaktion erklärt und den Abfall mit der verlorenen Gestalt des aktiven Zentrums. Du hast auch richtig begründet, dass das Enzym nach 90 °C beim Abkühlen auf 50 °C kaum noch arbeitet, weil die Gestalt nicht zurückkehrt.\n- **c)** Du hast sauber getrennt, was das Enzym und was die Wärme mit den Ketten macht. Das Enzym spaltet Peptidbindungen, Wärme verändert nur die Faltung.\n- **d)** Du hast die Ammoniumsulfat-Flocken von den hitzeausgeflockten unterschieden. Ihre Gestalt bleibt erhalten, deshalb lösen sie sich in viel Wasser wieder. Die denaturierten Flocken lösen sich nicht.\n\nEine kleine Präzisierung zu d): Das Salz „entzieht“ nicht einfach die Hydrathülle. Seine Ionen binden selbst viel Wasser, und deshalb fehlt es den Proteinen.\n\nAls Nächstes steht eine Prüfung an: **„Ein Enzym auf Reisen“**. Sie arbeitet wie eine schriftliche Klausur. Du bekommst alle Teile auf einmal, löst sie allein und gibst sie einmal ab. Vorher gibt es keine Hinweise.\n\nPasst es für dich, jetzt damit weiterzumachen, oder möchtest du zuerst noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "058dca74-1b57-5eb3-9c94-1c7b6cc795ad",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung **„Ein Enzym auf Reisen“**. Du kannst höchstens 12 Punkte erreichen. Löse alles allein und gib am Ende einmal vollständig ab. Vorher kann ich nichts prüfen und gebe keine Hinweise.\n\n---\n\nLipase ist ein Enzym. Es spaltet im Dünndarm Fette, damit der Körper sie aufnehmen kann. Manchen Menschen fehlt Lipase. Für sie gibt es Kapseln mit vielen kleinen Kügelchen, in denen Lipase steckt. Jedes Kügelchen hat einen Überzug. Er löst sich nur dort auf, wo der pH-Wert über 5,5 liegt. Im Magen liegt der pH-Wert etwa zwischen 1 und 3, im Dünndarm etwa zwischen 6 und 8. Die Aufgabe ist vereinfacht. Für ein echtes Medikament gilt seine Packungsbeilage.\n\n**A · Der Weg der Lipase**\n\nLipase ohne Überzug verliert in Salzsäure von pH 2 ihre Wirkung. In der gefalteten Kette liegt an vielen Stellen eine Gruppe –COO⁻ einer Gruppe –NH₃⁺ gegenüber. Erkläre Schritt für Schritt, was die Säure an einem solchen Paar ändert und warum die Lipase danach kein Fett mehr spaltet. Stell auch die Gleichung für die Gruppe auf, die mit der Säure reagiert.\n\nDrei Personen nehmen die Kügelchen verschieden ein. Ben schluckt sie ganz, zusammen mit Apfelmus von pH 3,5. Cem rührt sie in Vanillepudding von pH 6,6 und isst ihn eine Stunde später, ohne zu kauen. Dana zerkaut sie zusammen mit dem Apfelmus. Bei wem kommt wirksame Lipase im Dünndarm an? Beschreibe für alle drei, was unterwegs mit dem Überzug und mit der Lipase geschieht.\n\nEin Labor füllt vier Röhrchen mit derselben klaren Lipaselösung. Eine Stunde lang behandelt es jedes anders: Eines steht bei 4 °C und eines bei 85 °C. Eines bekommt Salzsäure bis pH 2 und eines sehr viel von dem Salz Natriumsulfat. Danach bringt das Labor alle auf 37 °C und pH 7, entfernt das Natriumsulfat und misst die Wirkung. Unbehandelte Lipase hat den Wert 100 %. Bei pH 5,0 gleichen sich die Ladungen der Lipase im Mittel aus. Leider fehlen die Etiketten. Die Tabelle zeigt Beispieldaten.\n\n| Röhrchen | während der Behandlung | Wirkung danach |\n| --- | --- | --- |\n| 1 | klar | 3 % |\n| 2 | Flocken | 95 % |\n| 3 | klar | 98 % |\n| 4 | Flocken | 1 % |\n\nWelches Röhrchen wurde wie behandelt? Begründe jede Zuordnung mit dem Aussehen und der Wirkung. In einem Röhrchen wirkt die Lipase nicht mehr, und trotzdem entstehen keine Flocken. Erkläre, warum.\n\n**B · Von selbst zurück?**\n\nTim sagt: „Salzsäure ändert die Reihenfolge der Aminosäuren in der Lipase nicht. Im Dünndarm passt der pH-Wert wieder. Also faltet sich die Lipase dort von selbst richtig zusammen und wirkt wieder. Der Überzug ist überflüssig.“ Was stimmt daran, was nicht? Begründe mit einem Wert aus der Tabelle und damit, was mit den Ketten der Lipase geschieht. Im Magen arbeitet außerdem Pepsin, ein Enzym, das Peptidbindungen spaltet. Was bedeutet das für Tims ersten Satz?\n\n---\n\nSchreib deine Antworten zu allen Teilen und schick sie gesammelt ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Der Weg der Lipase**\n\n**Säure am Paar –COO⁻ / –NH₃⁺:**\n1. Bei pH 2 gibt es viele H₃O⁺-Ionen. Die Carboxylatgruppe nimmt ein H⁺ auf: –COO⁻ + H₃O⁺ → –COOH + H₂O.\n2. Die Gruppe –COOH ist ungeladen. Die Anziehung zur –NH₃⁺-Gruppe (Ionenbindung/Salzbrücke) fällt weg. Die Aminogruppe bleibt bei pH 2 protoniert.\n3. Das passiert an vielen Stellen, und die Faltung verliert ihren Halt. Die Kette entfaltet sich (Denaturierung).\n4. Damit ändert sich auch die Form des aktiven Zentrums. Das Fett passt nicht mehr hinein, die Lipase spaltet es nicht mehr.\n5. Die Peptidbindungen bleiben ganz, nur die Gestalt geht verloren.\n\n**Die drei Personen:**\n- **Ben:** Das Apfelmus hat pH 3,5, das ist unter 5,5. Der Überzug bleibt ganz und schützt die Lipase im Magen (pH 1–3). Erst im Dünndarm (pH 6–8) löst er sich auf und setzt die Lipase frei. Bei Ben kommt wirksame Lipase an.\n- **Cem:** Der Pudding hat pH 6,6, das ist über 5,5. Der Überzug löst sich schon im Pudding auf. Die freie Lipase ist dann eine Stunde lang ungeschützt und gelangt in den Magen. Dort denaturiert die Säure sie. Bei Cem kommt keine wirksame Lipase an.\n- **Dana:** Beim Zerkauen wird der Überzug mechanisch zerstört, obwohl das Apfelmus sauer ist. Die Lipase liegt frei vor und wird im Magen denaturiert. Bei Dana kommt keine wirksame Lipase an.\n\nNur bei Ben kommt wirksame Lipase an.\n\n**Die Röhrchen:**\n- **Röhrchen 3 = 4 °C.** Es ist klar und hat 98 % Wirkung. Kälte verändert die Gestalt nicht, die Lipase bleibt intakt.\n- **Röhrchen 4 = 85 °C.** Es hat Flocken und nur 1 % Wirkung. Hitze entfaltet die Lipase, die unpolaren Teile lagern sich zwischen den Ketten zusammen, und die Proteine flocken aus. Das ist irreversibel.\n- **Röhrchen 2 = Natriumsulfat.** Es hat Flocken, aber 95 % Wirkung. Das Salz bindet viel Wasser, die Proteine verlieren ihre Hydrathülle und flocken aus. Die Gestalt bleibt aber erhalten. Nach dem Entfernen des Salzes lösen sie sich wieder und wirken wieder (reversibel).\n- **Röhrchen 1 = Salzsäure pH 2.** Es ist klar und hat nur 3 % Wirkung. Die Lipase ist denaturiert.\n\n**Warum bei pH 2 keine Flocken entstehen:** Die Lipase gleicht ihre Ladungen bei pH 5,0 im Mittel aus. Dort wäre sie am schlechtesten löslich. Bei pH 2 sind die –COO⁻-Gruppen protoniert, die –NH₃⁺-Gruppen bleiben. Alle Ketten tragen deshalb überwiegend positive Ladung. Gleiche Ladungen stoßen sich ab, und die Ketten umgeben sich mit Wasser. Sie bleiben gelöst und flocken nicht aus, obwohl die Gestalt zerstört ist.\n\n**B · Von selbst zurück?**\n\n**Was stimmt:** Salzsäure ändert die Reihenfolge der Aminosäuren nicht, weil sie die Peptidbindungen nicht spaltet. Die Primärstruktur bleibt erhalten. Auch der pH-Wert im Dünndarm passt für Lipase wieder.\n\n**Was nicht stimmt:** Röhrchen 1 wurde auf pH 7 und 37 °C zurückgebracht und wirkt trotzdem nur zu 3 %. Die Lipase faltet sich also nicht von selbst richtig zurück. Die entfalteten Ketten finden nicht in ihre alte Gestalt zurück. Sie verknäueln sich anders oder lagern sich aneinander, und die Salzbrücken bilden sich nicht an den richtigen Stellen. Das aktive Zentrum entsteht nicht neu. Der Überzug ist deshalb nicht überflüssig, sondern schützt die Lipase vor der Säure.\n\n**Pepsin:** Pepsin spaltet Peptidbindungen. Die entfaltete Lipase ist dafür gut zugänglich. Im Magen würde die Kette in kurze Stücke zerlegt, und dann ändert sich die Reihenfolge der Aminosäuren doch. Tims erster Satz gilt nur für die Säure allein, im Magen aber nicht mehr. Aus kurzen Stücken kann sich die Lipase nie wieder zusammenfalten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist die Prüfung „Ein Enzym auf Reisen“ damit bestanden und gespeichert.\n\n**Teil A, Weg der Lipase (3 von 3):** Du hast den Weg von –COO⁻ + H₃O⁺ → –COOH + H₂O bis zum Verlust der Tasche für das Fett richtig beschrieben. Auch die Gleichung stimmt. Zu den Personen hast du richtig begründet, dass nur bei Ben wirksame Lipase im Dünndarm ankommt. Bei Cem löst sich der Überzug schon im Pudding auf. Bei Dana zerbricht er beim Kauen.\n\n**Röhrchen (3 von 3):** Du hast alle vier Zuordnungen richtig begründet: 1 Salzsäure, 2 Natriumsulfat, 3 Kälte, 4 Hitze. Dass Röhrchen 1 trotz verlorener Gestalt klar bleibt, hast du mit der gleichen positiven Ladung der Ketten bei pH 2 erklärt, die sich abstoßen. Das ist genau die Musterlösung.\n\n**Teil B, Tims Schluss (3 von 3):** Du hast ihn mit den 3 % aus Röhrchen 1 widerlegt, obwohl dort wieder pH 7 herrschte. Du hast richtig gesagt, dass sein erster Satz für die Säure allein stimmt. Außerdem hast du erkannt, dass Pepsin die Kette zerschneidet.\n\n**Ein Hinweis zur Vertiefung:** Die Musterlösung nennt einen weiteren möglichen Grund dafür, dass die Lipase nach der Säure nicht zurückfaltet. Beim Neutralisieren von pH 2 auf pH 7 durchläuft die Lösung pH 5,0, wo sich die Ladungen ausgleichen. Dann fällt die Abstoßung weg, und freiliegende unpolare Teile verschiedener Ketten lagern sich zusammen. Das ist dieselbe Idee wie bei der Hitze.\n\n**Wie geht es weiter?** Es sind 1 Lernkarte zu dieser Einheit fällig. Ich schlage vor, sie zuerst zu machen. Danach wäre das nächste Thema **„Thermisches Verhalten von Kunststoffen erklären“** (Glasübergang und Schmelzbereich).\n\nPasst das für dich, oder möchtest du noch bei der Lipase bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5aa6f14-b004-5afd-a8da-9d243785d674",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3aef6d91-04ff-5ec7-b92e-ccf330d9816a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 21.1
+   }
+  }
+ ]
+}

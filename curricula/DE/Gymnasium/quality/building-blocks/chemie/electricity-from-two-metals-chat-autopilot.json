@@ -1,0 +1,723 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c56dbae3-49ba-5c59-acf7-5fca462c7d7d",
+ "label": "electricity-from-two-metals",
+ "title": "Strom aus zwei Metallen",
+ "taskId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+ "contentSha256": "sha256:f6230c0794d79652d61f72488557582aa892a7d769903b615a04186fb157c33f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendBuild": "406518d78553d5354c83b1888cad8a614b4d4ed7",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c76e1bac74cd13706407dcaafb18d5fa9b5245c7642e35e0f42b31dc1e5700be"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:a44ddd14e56c3ee67da588c93913104351a111f9086d7a4652db6deb2003e55e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 12,
+  "sequence": [
+   "even-pure-water-contains-ions",
+   "strong-and-weak-acids",
+   "electricity-from-two-metals",
+   "predicting-cell-voltages",
+   "using-and-disposing-of-batteries"
+  ],
+  "leftOpen": [
+   "Übung: Gewinnung seltener Metalle für Spannungsquellen diskutieren"
+  ],
+  "status": "interrupted",
+  "turns": 53,
+  "conversations": 11,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q3-gk/autopilot/walk-autopilot-transcript-53.json",
+   "finalSha256": "sha256:3dd56da0c63be70d6d91d726ca9956ab7d78c00ebd5d4fbbaea6c07b02a47f9c",
+   "sha256": "sha256:63e797aa5403df4e78f3207c8a64d09638431dd87576acc6978b1447cedb9c16",
+   "bytes": 203723,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 52,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 18,
+   "firstGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+   "chosenBy": "backend",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+     "completed": true,
+     "turn": 25,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 22,
+   "conversation": 5,
+   "stoppedAtGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 23,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7d07a39c79aaf61214621e5c109dc8982f3d94623e9f141812eb982169a0dc5c",
+    "rubricRevision": "sha256:6762bb9925d201e07344325688f1840994bedb2f178fb59eeafb8ddfa6c3d453",
+    "fingerprint": "sha256:184584970b990876a1fb7853575a0c50027077b6b92609f950022f0eeb71621a",
+    "passedAt": "2026-12-24T15:32:16.500817Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 26,
+   "taskCoverage": 1,
+   "handedInTurn": 27,
+   "evaluatedInTurn": 27,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 27,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 27,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7d07a39c79aaf61214621e5c109dc8982f3d94623e9f141812eb982169a0dc5c",
+    "rubricRevision": "sha256:6762bb9925d201e07344325688f1840994bedb2f178fb59eeafb8ddfa6c3d453",
+    "fingerprint": "sha256:184584970b990876a1fb7853575a0c50027077b6b92609f950022f0eeb71621a",
+    "passedAt": "2026-12-24T15:32:16.500817Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "toTitle": "Spannungsreihen nutzen",
+   "to": {
+    "block": "predicting-cell-voltages",
+    "unitId": "266dd3f5-85eb-5df4-a1fb-9282406dbe9e"
+   },
+   "turn": 27,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 25,
+   "goalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:29:09.117Z",
+   "endedAt": "2026-12-24T15:30:32.788Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:30:33.557Z",
+   "endedAt": "2026-12-24T15:32:30.426Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f0939f88-a6af-5334-ac4d-5d54732af25a": "Galvanische Elemente deuten",
+  "f81fdd93-360c-5863-8a5a-ac3bf86abc85": "Strom für ein Herz",
+  "8be14f15-2258-58e6-ae4e-38953f5d0570": "Spannungsreihen nutzen",
+  "bacf2568-03bc-5655-8798-cda078c897e3": "Starke Referenzsäure für die Getränkekontrolle titrieren",
+  "1051c091-a044-5a09-8946-60a4b5e5d185": "Photosynthese als Redoxprinzip beschreiben"
+ },
+ "cost": {
+  "coachUsd": 1.2209,
+  "learnerUsd": 0.1688,
+  "totalUsd": 1.3897
+ },
+ "startedAt": "2026-12-24T15:29:09.117Z",
+ "finishedAt": "2026-12-24T15:32:30.426Z",
+ "transcript": [
+  {
+   "index": 18,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Starke Referenzsäure für die Getränkekontrolle titrieren\n\nDas ist eine Prüfung. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teilaufgaben allein und gibst sie dann gesammelt einmal ab. Vor der Abgabe kann ich nichts prüfen und keine Hinweise geben. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Höchstpunktzahl: **30 BE**.\n\n---\n\n**Kontext:** Ein Getränkelabor kontrolliert eine starke Referenzsäure zur Prüfung seiner Analytik. Diese Referenz ist kein Getränk. Bearbeitet werden bereitgestellte Modelldaten; es wird kein eigener Versuch ausgeführt.\n\n**Material 1:** 25,0 mL einer wässrigen Salzsäure-Referenzprobe werden mit Natronlauge c(NaOH) = 0,100 mol/L titriert. HCl ist im verdünnten Modell vollständig in H₃O⁺ und Cl⁻ überführt; weitere titrierbare Bestandteile sind ausgeschlossen. Der Anfangs-pH liegt gerundet bei 1,00. Der Neutralisations-Umschlag wird nach 24,8 mL Natronlauge registriert. Im Modell fällt er mit dem Äquivalenzpunkt zusammen.\n\n**Material 2:** Die starke Säure wird mit einer starken Base titriert. Bei 25 °C gilt im Modell am Äquivalenzpunkt pH ≈ 7. Der verwendete Indikator Bromthymolblau schlägt im Bereich um Neutralität um. Das Volumen wird beim ersten bleibenden Umschlag abgelesen; eine mögliche Differenz zwischen Umschlags- und Äquivalenzpunkt ist im Modell vernachlässigt. Es wird keine Titrationskurve schwacher Säuren vorgelegt oder vorausgesetzt.\n\n**Material 3:** Die interne Vorgabe für diese Referenzlösung lautet c(HCl) ≤ 0,100 mol/L. Keine Messunsicherheiten oder weiteren Chargenwerte sind angegeben.\n\n**Aufgaben:**\n\n1. Formulieren Sie die Protonenübertragung von HCl auf Wasser und benennen Sie ein korrespondierendes Säure-Base-Paar. (5 BE)\n2. Erläutern Sie anhand der vollständigen Protolyse, der Neutralisation und des Indikatorumschlags das Auswertungsmodell. Begründen Sie den ungefähren Anfangs-pH und nennen Sie eine Grenze der Gleichsetzung von Umschlags- und Äquivalenzpunkt. (8 BE)\n3. Berechnen Sie die Stoffmengenkonzentration der Referenzsäure aus dem angegebenen Verbrauch. (9 BE)\n4. Beurteilen Sie die interne Vorgabe anhand des Ergebnisses und erläutern Sie, welche Aussage die knappe Unterschreitung ohne Messunsicherheit oder weitere Chargendaten nicht erlaubt. (8 BE)\n\n---\n\nSchick mir alle Antworten zusammen, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bacf2568-03bc-5655-8798-cda078c897e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f0939f88-a6af-5334-ac4d-5d54732af25a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bacf2568-03bc-5655-8798-cda078c897e3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Protonenübertragung**\n\nHCl + H₂O → H₃O⁺ + Cl⁻\n\nHCl gibt ein Proton ab und ist die Säure (Donator), H₂O nimmt es auf und ist die Base (Akzeptor). Ein korrespondierendes Säure-Base-Paar ist HCl/Cl⁻ (das andere wäre H₃O⁺/H₂O).\n\n**Aufgabe 2: Auswertungsmodell**\n\n*Protolyse und Anfangs-pH:* HCl ist eine starke Säure und vollständig protolysiert. Deshalb gilt c(H₃O⁺) = c₀(HCl). Mit dem Ergebnis aus Aufgabe 3 ist pH = −lg(0,0992) ≈ 1,00. Das passt zum angegebenen Anfangs-pH.\n\n*Neutralisation:* H₃O⁺ + OH⁻ → 2 H₂O\n\nNa⁺ und Cl⁻ reagieren dabei nicht mit. Ein H₃O⁺ verbraucht genau ein OH⁻. Am Äquivalenzpunkt gilt also n(NaOH zugegeben) = n(HCl am Anfang). Weil Na⁺ und Cl⁻ praktisch weder sauer noch basisch reagieren, ist dort bei 25 °C pH ≈ 7.\n\n*Indikator:* Bromthymolblau ist im Sauren gelb, um pH 7 grün und im Basischen blau (Umschlag etwa pH 6,0 bis 7,6). Beim ersten bleibenden Umschlag liest man das Volumen ab und setzt es mit dem Äquivalenzvolumen gleich. Bei starker Säure und starker Base springt der pH-Wert am Äquivalenzpunkt sehr steil, deshalb ist das eine gute Näherung.\n\n*Grenze:* Der Umschlagspunkt ist das, was man sieht, der Äquivalenzpunkt ist durch die Stoffmengen festgelegt. Bromthymolblau schlägt über einen pH-Bereich um, und ein bleibend blauer Ton zeigt schon einen kleinen Überschuss an Lauge an. Auch die Tropfengröße und die Farbwahrnehmung begrenzen die Genauigkeit. Dann wäre V etwas zu groß und die berechnete Konzentration etwas zu hoch.\n\n**Aufgabe 3: Konzentration**\n\nn(NaOH) = c · V = 0,100 mol/L · 0,0248 L = 0,00248 mol\n\nWegen des Verhältnisses 1 : 1 gilt n(HCl) = 0,00248 mol.\n\nc(HCl) = n / V = 0,00248 mol / 0,0250 L = **0,0992 mol/L**\n\nProbe: Es wurde etwas weniger Lauge (24,8 mL) als Probe (25,0 mL) verbraucht, also muss die Säure etwas verdünnter als 0,100 mol/L sein. Das stimmt.\n\n**Aufgabe 4: Beurteilung**\n\n0,0992 mol/L ≤ 0,100 mol/L. Die interne Vorgabe ist für diese Probe nach dem Modellwert **eingehalten**.\n\nDer Abstand ist aber knapp: 0,0008 mol/L, also 0,8 %. Die Grenze wäre bei einem Verbrauch von 25,0 mL erreicht, das sind nur 0,2 mL mehr als gemessen.\n\nOhne Messunsicherheit kann man nicht sagen, dass der wahre Wert *sicher* unter der Grenze liegt. Ablesefehler an der Bürette, Fehler beim Abmessen der Probe, die Abweichung beim Umschlag oder eine ungenaue Konzentration der Natronlauge könnten in dieser Größenordnung liegen. Außerdem ist nur ein Wert angegeben. Über Streuung und Reproduzierbarkeit, andere Proben oder die ganze Charge lässt sich deshalb nichts aussagen. Sinnvoll wären Mehrfachtitrationen und eine Angabe der Messunsicherheit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Glückwunsch, du hast **30 von 30 BE** und damit bestanden. Die Prüfung „Starke Referenzsäure für die Getränkekontrolle titrieren“ ist als gemeistert gespeichert.\n\n**Bewertung nach Aufgaben**\n\n**Aufgabe 1 (5/5 BE):** Die Gleichung HCl + H₂O → H₃O⁺ + Cl⁻ ist ausgeglichen. Donator und Akzeptor hast du richtig zugeordnet. Du nennst das Paar HCl/Cl⁻ und zusätzlich H₃O⁺/H₂O.\n\n**Aufgabe 2 (8/8 BE):**\n- **Vollständige Protolyse:** richtig, c(H₃O⁺) = c₀(HCl).\n- **Anfangs-pH:** Du rechnest mit 0,0992 mol/L, die Musterlösung mit „nahe 0,100 mol/L“. Beides ist gleichwertig und ergibt pH ≈ 1,00.\n- **Neutralisation 1 : 1:** H₃O⁺ + OH⁻ → 2 H₂O, dazu Na⁺ und Cl⁻ als Ionen, die nicht mitreagieren. Damit ist auch pH ≈ 7 am Äquivalenzpunkt begründet.\n- **Grenze der Gleichsetzung:** Du trennst klar zwischen dem sichtbaren Signal (Umschlag) und dem Punkt, der durch die Stoffmengen festgelegt ist (Äquivalenzpunkt). Den Umschlagsbereich, die Tropfengröße und die Farbwahrnehmung nennst du als Fehlerquellen. Stark ist, dass du auch die Richtung des Fehlers angibst: zu großes V, also zu hohe Konzentration. Das ging über die Anforderung hinaus.\n\n**Aufgabe 3 (9/9 BE):** Volumen in Liter umgerechnet, n(NaOH) = 0,00248 mol, auf HCl übertragen mit 1 : 1, geteilt durch 0,0250 L, Ergebnis **0,0992 mol/L** mit Einheit. Alles vollständig. Deine Plausibilitätsprobe (weniger Lauge als Probe, also verdünnter) ist eine gute Gewohnheit.\n\n**Aufgabe 4 (8/8 BE):**\n- **Vergleich:** Die Vorgabe ist für den Modellwert eingehalten.\n- **Abstand:** 0,0008 mol/L, also 0,8 %, richtig berechnet. Schön ist auch die Umrechnung auf „nur 0,2 mL mehr Verbrauch“.\n- **Fehlende Messunsicherheit:** sauber begründet, mit konkreten Fehlerquellen.\n- **Keine Aussage über die Charge:** Du hältst fest, dass ein einzelner Wert nichts über Streuung, andere Proben oder die ganze Charge aussagt. Die Musterlösung nennt dazu noch einen Punkt: Das Ergebnis sagt auch nichts darüber, ob ein Getränk gesundheitlich geeignet ist. Die Referenz ist ja selbst kein Getränk. Dein Kernargument deckt das Kriterium aber vollständig ab.\n\nInsgesamt ist das eine sehr saubere, fachlich präzise Abgabe.\n\n---\n\nAls Nächstes kommt das Thema **„Galvanische Elemente deuten“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Titration?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bacf2568-03bc-5655-8798-cda078c897e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bacf2568-03bc-5655-8798-cda078c897e3",
+      "expectedStateVersion": 16,
+      "earnedPoints": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bacf2568-03bc-5655-8798-cda078c897e3",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.5,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Galvanische Elemente deuten\n\nDazu eine Alltagsfrage: In jeder von zwei Zitronen stecken ein Zinknagel und eine Kupfermünze. Zusammen können die Zitronen eine sparsame Digitaluhr betreiben. **Woher kommt der Strom?**\n\nRedoxreihen und Redoxgleichungen aus Teilgleichungen kannst du schon. Darauf bauen wir jetzt auf. Den Kern kennst du vielleicht: Taucht man Zink in Kupfersulfatlösung, gibt das Zink seine Elektronen **direkt** an die Cu²⁺-Ionen ab. Dabei wird nur Wärme frei, und es fließt kein nutzbarer Strom.\n\nEine Frage zum Einstieg, auch eine Vermutung zählt:\n**Was müsste man an diesem Aufbau ändern, damit die Elektronen durch einen Draht fließen und z. B. eine Lampe zum Leuchten bringen?**\n\nWenn du lieber erst eine Erklärung zum Daniell-Element möchtest, mit Minus- und Pluspol, Anode und Kathode und Salzbrücke, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Elektronen dürften nicht mehr direkt vom Zink zum Cu²⁺ springen. Man müsste Zink (in Zinksalzlösung) und Kupfer (in Kupfersalzlösung) in zwei getrennte Gefäße stellen, die Metalle mit einem Draht über die Lampe verbinden und die Lösungen mit so etwas wie einer Salzbrücke, damit Ionen wandern können und der Stromkreis geschlossen ist.",
+   "coach": [
+    "Genau das ist die Idee des galvanischen Elements: **Oxidation und Reduktion räumlich trennen.** Dein Aufbau ist das **Daniell-Element**. Ich ergänze die Fachbegriffe:\n\n**Zinkseite (Donator):**\nZn → Zn²⁺ + 2 e⁻\nDie Elektronen bleiben im Metall zurück und drängen in den Draht. Zink ist deshalb der **Minuspol**. Hier werden Elektronen abgegeben (Oxidation), das ist die **Anode**.\n\n**Kupferseite (Akzeptor):**\nCu²⁺ + 2 e⁻ → Cu\nHier werden die Elektronen aus dem Draht aufgenommen. Kupfer ist der **Pluspol**. Hier findet die Reduktion statt, das ist die **Kathode**.\n\nJede Seite ist eine **Halbzelle**, das Metallblech darin heißt **Elektrode**.\n\n**Warum die Salzbrücke nötig ist:** Links entstehen ständig zusätzliche positive Ionen, rechts verschwinden welche. Ohne Ausgleich würde sich die Ladung trennen und der Strom käme sofort zum Erliegen. Deshalb wandern durch die Brücke **Anionen zur Zinkseite** und **Kationen zur Kupferseite**. Ein häufiger Irrtum: Die Elektronen fließen nicht durch die Lösung zurück. **Im Draht tragen Elektronen den Strom, in der Lösung Ionen.** Erst beide Wege zusammen schließen den Kreis.\n\n**Zur Spannung, qualitativ:** Vergleicht man Zellen unter gleichen Bedingungen, gilt: Bei gleichem Akzeptor ist die Spannung umso größer, je leichter der Donator Elektronen abgibt. Bei gleichem Donator erhöht ein stärkerer Akzeptor die Spannung.\n\n---\n\nJetzt bist du dran, mit einem neuen Fall:\n\n**Das Auto, das mit Salzwasser fährt**\n\nIn einem Spielzeugauto steckt keine fertige Batterie. Unter der Haube liegen eine Platte aus Magnesium und eine poröse Platte aus Kohle, in die Luft eindringt. In den Spalt dazwischen kommt Salzwasser, also Wasser mit Na⁺- und Cl⁻-Ionen. Ein Draht führt von der einen Platte über den Motor zur anderen, und das Auto fährt los. Magnesium bildet dabei Mg²⁺-Ionen. Kohle leitet den Strom und verändert sich nicht. An ihr entstehen aus Wasser und dem Sauerstoff der Luft Hydroxid-Ionen, OH⁻.\n\n1. Schreib für beide Platten die Teilgleichung auf und bilde ihre Summe. Lass Folgereaktionen der Ionen dabei weg. Welche Platte ist Minuspol, welche Pluspol, welche Anode, welche Kathode?\n2. Wohin wandern im Spalt die Na⁺-Ionen, wohin die Cl⁻-Ionen, und warum? Füllt man zu Beginn statt Salzwasser reines Wasser mit Zucker ein, rührt sich das Auto nicht. Zuckermoleküle sind ungeladen. Erkläre, woran es scheitert.\n3. „Fährt mit Salzwasser!“ steht auf der erfundenen Packung. Als das Auto stehen bleibt, ist von einer Platte nur noch die Halterung übrig. Welche Platte wurde verbraucht, und woher kam die Energie? Beurteile den Satz auf der Packung.\n4. Stell dir nun dieselbe Zelle mit Zink anstelle von Magnesium vor. In der Redoxreihe steht Magnesium noch links von Zink. Erwartest du im Modell bei gleicher Reaktion an der Kohle eine größere oder eine kleinere Zellspannung? Begründe.\n\nLass dir Zeit. Bei Fragen helfe ich gern weiter."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die Titrationsprüfung hast du heute bestanden und gespeichert. Wenn du weitermachen willst, starte einfach über skillpilot.com eine neue Lernsitzung. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Galvanische Elemente deuten\n\nEin kleines Experiment zum Einstieg: In zwei Zitronen steckt jeweils ein Zinknagel und eine Kupfermünze. Wenn man die beiden Zitronen verbindet, läuft damit eine sparsame Digitaluhr. **Woher kommt der Strom?**\n\nRedoxreihen und Teilgleichungen kennst du schon, darauf bauen wir auf. Zwei Fragen an dich, bevor ich etwas erkläre:\n\n1. Welches der beiden Metalle gibt in der Zitrone wohl Elektronen ab, Zink oder Kupfer? Und warum?\n2. Was meinst du: Warum braucht man überhaupt zwei verschiedene Metalle und den Saft dazwischen?\n\nSchreib einfach auf, was du vermutest. Ganz richtig muss das noch nicht sein. Du kannst auch sagen „Erklär's mir erst“, dann fange ich mit dem Aufbau einer galvanischen Zelle am Beispiel des Daniell-Elements an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1051c091-a044-5a09-8946-60a4b5e5d185"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Ich vermute, Zink gibt die Elektronen ab, weil es unedler ist und in der Redoxreihe über Kupfer das stärkere Reduktionsmittel ist: Zn → Zn²⁺ + 2 e⁻.\n2. Bei zwei gleichen Metallen gäbe es keinen Unterschied im Bestreben, Elektronen abzugeben, also keine Spannung, und der Saft leitet vermutlich als Elektrolyt die Ionen, damit der Stromkreis geschlossen ist.",
+   "coach": [
+    "Beide Vermutungen stimmen, und du hast sie gut begründet. Jetzt ergänze ich, was noch fehlt.\n\n**Aufbau einer galvanischen Zelle (Daniell-Element)**\nLegt man Zink in Kupfersulfatlösung, gibt Zink seine Elektronen direkt an die Cu²⁺-Ionen ab. Dabei wird nur Wärme frei. Eine galvanische Zelle trennt deshalb Oxidation und Reduktion räumlich:\n- Links liegt ein Zinkblech in einer Zn²⁺-Lösung. Hier läuft die Oxidation ab: Zn → Zn²⁺ + 2 e⁻. Die Elektronen drängen in den Draht, deshalb ist Zink der **Minuspol**. Weil hier Elektronen abgegeben werden, heißt diese Elektrode **Anode**.\n- Rechts liegt ein Kupferblech in einer Cu²⁺-Lösung. Hier läuft die Reduktion ab: Cu²⁺ + 2 e⁻ → Cu. Kupfer ist der **Pluspol**. Weil hier Elektronen aufgenommen werden, heißt diese Elektrode **Kathode**.\n- Jede Seite ist eine **Halbzelle**.\n\n**Der Ladungsausgleich – das ist das fehlende Bindeglied zu deinem Punkt 2**\nAuf der Zinkseite kommen positive Ionen dazu, auf der Kupferseite verschwinden welche. Ohne Ausgleich wäre der Strom sofort wieder weg. Durch die **Salzbrücke** wandern deshalb **Anionen zur Zinkseite** und **Kationen zur Kupferseite**.\nEin häufiger Irrtum: Die Elektronen fließen nicht durch die Lösung zurück. Im Draht tragen Elektronen den Strom, in der Lösung tun das Ionen. Erst beide Wege zusammen schließen den Stromkreis.\n\n**Wovon hängt die Spannung ab? (qualitativ)**\n- Ist der Akzeptor gleich, steigt die Spannung, je leichter der Donator Elektronen abgibt, je weiter er also in der Redoxreihe zur unedlen Seite steht.\n- Ist der Donator gleich, liefert ein stärkerer Akzeptor eine höhere Spannung. Das gilt auch für Nichtmetalle als Akzeptoren.\n\n**Zurück zur Zitrone**\nIm Saft gibt es kaum Cu²⁺-Ionen. Elektronenakzeptoren an der Münze sind deshalb die H⁺-Ionen des sauren Safts (2 H⁺ + 2 e⁻ → H₂) und gelöster Sauerstoff. Der Nagel wird dabei dünner, und die Energie stammt aus der Reaktion des Zinks. Eine Zitrone liefert etwa 0,9 V. Die Uhr braucht 1,5 V, also schaltet man zwei Zitronen in Reihe: Der Nagel der einen Zitrone wird mit der Münze der anderen verbunden, dann addieren sich die Spannungen.\n\n---\n\n**Jetzt bist du dran: „Das Auto, das mit Salzwasser fährt“**\n\nIn einem Spielzeugauto steckt keine fertige Batterie. Unter der Haube liegen eine Platte aus Magnesium und eine poröse Platte aus Kohle, in die Luft eindringt. In den Spalt dazwischen kommt Salzwasser, also Wasser mit Na⁺- und Cl⁻-Ionen. Ein Draht führt von der einen Platte über den Motor zur anderen, und das Auto fährt los. Magnesium bildet dabei Mg²⁺-Ionen. Kohle leitet den Strom und verändert sich nicht. An ihr entstehen aus Wasser und dem Sauerstoff der Luft Hydroxid-Ionen (OH⁻).\n\n**a)** Schreib für beide Platten die Teilgleichung auf und bilde ihre Summe. Folgereaktionen der Ionen lässt du dabei weg. Welche Platte ist Minuspol, welche Pluspol, welche Anode, welche Kathode?\n\n**b)** Wohin wandern im Spalt die Na⁺-Ionen, wohin die Cl⁻-Ionen, und warum? Füllt man zu Beginn statt Salzwasser reines Wasser mit Zucker ein, rührt sich das Auto nicht. Zuckermoleküle sind ungeladen. Erkläre, woran es scheitert.\n\n**c)** „Fährt mit Salzwasser!“ steht auf der erfundenen Packung. Als das Auto stehen bleibt, ist von einer Platte nur noch die Halterung übrig. Welche Platte wurde verbraucht, und woher kam die Energie? Beurteile den Satz auf der Packung.\nStell dir nun dieselbe Zelle mit Zink anstelle von Magnesium vor. In der Redoxreihe steht Magnesium noch links von Zink. Erwartest du im Modell bei gleicher Reaktion an der Kohle eine größere oder eine kleinere Zellspannung? Begründe.\n\nLass dir Zeit. Du kannst alles auf einmal schicken oder die Teile einzeln."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Teilgleichungen**\n\nMagnesiumplatte (Oxidation): Mg → Mg²⁺ + 2 e⁻ | ·2\nKohleplatte (Reduktion): O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻\n\nSumme: **2 Mg + O₂ + 2 H₂O → 2 Mg²⁺ + 4 OH⁻**\n\nKontrolle: Links und rechts stehen je 2 Mg, 4 O und 4 H. Die Ladung ist links 0 und rechts (+4) + (−4) = 0.\n\n- Magnesium gibt Elektronen ab. Es ist also die **Anode** und der **Minuspol**.\n- An der Kohle werden Elektronen aufgenommen. Sie ist die **Kathode** und der **Pluspol**.\n\n**b) Ionenwanderung**\n\n- **Cl⁻ wandert zum Magnesium**, weil dort durch die Mg²⁺-Ionen positive Ladung dazukommt, die ausgeglichen werden muss.\n- **Na⁺ wandert zur Kohle**, weil dort mit den OH⁻-Ionen negative Ladung entsteht.\n\nBei Zuckerwasser gibt es (fast) keine Ionen, weil Zuckermoleküle ungeladen sind. Dann kann in der Lösung keine Ladung transportiert werden. Der Stromkreis ist im Spalt nicht geschlossen, es fließt praktisch kein Strom und der Motor läuft nicht.\n\n**c) Packung und Vergleich mit Zink**\n\nVerbraucht wurde die **Magnesiumplatte**, weil sie zu Mg²⁺ oxidiert wird. Die Kohle verändert sich nicht. Die Energie stammt aus der Redoxreaktion von Magnesium mit Sauerstoff (und Wasser).\n\nDer Satz „Fährt mit Salzwasser!“ ist irreführend. Das Salzwasser ist nur der Elektrolyt, der die Ionen leitet, und nicht der Brennstoff. Ehrlicher wäre: „Fährt mit Magnesium und Luft, braucht Salzwasser zum Leiten.“ Neues Salzwasser allein würde das stehengebliebene Auto nicht wieder zum Fahren bringen, man bräuchte eine neue Magnesiumplatte.\n\nMit Zink erwarte ich eine **kleinere Zellspannung**. Der Akzeptor (O₂ an der Kohle) ist derselbe, aber Zink steht in der Redoxreihe rechts von Magnesium. Es ist also edler und gibt Elektronen weniger leicht ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr starke Abgabe. Du hast die Aufgabe vollständig und richtig gelöst:\n\n- **a)** Beide Teilgleichungen sind korrekt, auch die Sauerstoffreduktion zu OH⁻. Den Elektronenausgleich mit ·2 hast du sauber gemacht und Atome und Ladungen selbst kontrolliert. Minuspol/Anode (Magnesium) und Pluspol/Kathode (Kohle) hast du richtig zugeordnet.\n- **b)** Die Ionenwanderung hast du genau richtig mit den Ladungen begründet, die an beiden Platten entstehen. Auch beim Zuckerwasser hast du den Kern getroffen: Ohne Ionen gibt es keinen Ladungstransport in der Lösung, und der Stromkreis bleibt offen.\n- **c)** Du hast Magnesium als verbrauchten Stoff und Energiequelle erkannt und den Werbesatz treffend auseinandergenommen. Deine Umformulierung „Fährt mit Magnesium und Luft“ ist richtig gut. Auch die kleinere Spannung mit Zink hast du sauber begründet: gleicher Akzeptor, aber ein Donator, der Elektronen weniger leicht abgibt.\n\nDamit hast du alles gezeigt, was zu diesem Lernziel gehört: den Aufbau und die Funktionsweise einer galvanischen Zelle, die Elektrodenreaktionen und die qualitative Erklärung der Zellspannung, und das an einer neuen, unbekannten Zelle. **„Galvanische Elemente deuten“ ist nach meiner Einschätzung gemeistert und gespeichert.** 🎉\n\nAls Nächstes steht die Prüfung **„Strom für ein Herz“** an (maximal 12 Punkte). Sie funktioniert wie ein schriftlicher Test: Du bekommst die ganze Aufgabe auf einmal, bearbeitest sie allein und gibst einmal ab.\n\nMöchtest du die Prüfung jetzt angehen, oder hast du vorher noch Fragen zu galvanischen Zellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0939f88-a6af-5334-ac4d-5d54732af25a",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strom für ein Herz\n\n**Prüfung – maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen ab. Bis zu deiner Abgabe kann ich nichts prüfen, bestätigen oder dir Hinweise geben.\n\n---\n\nEin Herzschrittmacher gibt dem Herzen mit kleinen Stromstößen den Takt vor. Ab den 1970er-Jahren bekamen viele dieser Geräte ihren Strom aus einer Zelle mit Lithium und Iod, \\(\\mathrm{I_2}\\). Lithium gehört zu den unedelsten Metallen. Ein Zusatz macht das Gemisch auf der Iodseite elektrisch leitfähig. Wir betrachten ein Modell ganz ohne Flüssigkeit. Wo Lithium und Iod sich berühren, bildet sich sofort eine hauchdünne feste Schicht aus Lithiumiodid, \\(\\mathrm{LiI}\\). Dieses Salz besteht aus \\(\\mathrm{Li^+}\\)- und \\(\\mathrm{I^-}\\)-Ionen. Elektronen leitet es nicht. Im Modell können darin die kleinen \\(\\mathrm{Li^+}\\)-Ionen langsam wandern, die großen \\(\\mathrm{I^-}\\)-Ionen nicht.\n\nVom Lithium und vom Iod führt je ein Draht nach außen zum Gerät. Für die frische Zelle ergibt sich rechnerisch eine Spannung von \\(2{,}8\\,\\mathrm{V}\\). Nach langem Betrieb ist das Lithium dünner geworden, ein Teil des Iods ist verschwunden, und die Schicht aus Lithiumiodid ist viel dicker.\n\n**A · Eine Zelle ohne Flüssigkeit.**\nSchließ aus den Veränderungen, was auf der Lithiumseite und was auf der Iodseite geschieht. Schreib für jede Seite die Teilgleichung auf und fasse beide zu einer Gleichung zusammen. Welche Seite ist Minuspol, welche Pluspol, welche Anode, welche Kathode?\n\nWie schließt sich in dieser Zelle der Stromkreis? Sag, welche Teilchen sich außen im Draht bewegen und welche innen in der Schicht, jeweils mit der Richtung. Begründe die Richtung innen mit den Ladungen, die auf beiden Seiten der Schicht entstehen. Auf welcher Seite wächst die Schicht weiter, beim Lithium oder beim Iod?\n\nFür zwei weitere Zellen mit Lithium liegen gerundete Rechenwerte vor, \\(3{,}5\\,\\mathrm{V}\\) und \\(2{,}2\\,\\mathrm{V}\\). Einmal ersetzt Brom das Iod, einmal Schwefel. Welcher Wert gehört zu welcher Zelle? Nutze zwei Beobachtungen. Mit Brom entsteht aus \\(\\mathrm{I^-}\\)-Ionen Iod. Mit Iod entsteht aus \\(\\mathrm{S^{2-}}\\)-Ionen Schwefel. Nimm an, dass die Akzeptoren in den Zellen dieselbe Rangfolge haben wie in diesen Lösungsversuchen. In einer dritten Rechnung bleibt die Iodseite gleich. Ein anderes Metall liefert als Donator eine kleinere Zellspannung als \\(2{,}8\\,\\mathrm{V}\\). Was verrät das über das Metall im Vergleich zu Lithium? Begründe beide Schlüsse.\n\n**B · Weg mit der Schicht?**\nJe weiter die Ladungsträger bei gleicher Spannung durch dasselbe Material wandern müssen, desto weniger Ladung gelangt bei gleicher Fläche pro Sekunde hindurch. Das bedeutet weniger Strom. „Die wachsende Schicht begrenzt also den Strom“, sagt Mira in einem erfundenen Gespräch. „Könnte man sie ganz weglassen, bekäme das Gerät mehr Strom.“ Was stimmt daran, was nicht? Begründe mit dem Weg der Elektronen. Vergleiche auch den Verbrauch von Lithium und Iod bei der Lagerung ohne angeschlossenes Gerät. Nimm für Miras Vorschlag an, dass die Reaktionsprodukte ständig entfernt werden und keine neue Schicht entsteht.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Falls du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Eine Zelle ohne Flüssigkeit**\n\n**Teilgleichungen**\nDas Lithium wird dünner und Iod verschwindet. Lithium wird also zu Li⁺ oxidiert und Iod zu I⁻ reduziert.\n\n- Lithiumseite (Oxidation): Li → Li⁺ + e⁻ | ·2\n- Iodseite (Reduktion): I₂ + 2 e⁻ → 2 I⁻\n- Summe: **2 Li + I₂ → 2 LiI**\n\nKontrolle: 2 Li und 2 I auf beiden Seiten, die Ladung ist links und rechts 0.\n\nLithium ist **Minuspol** und **Anode**, die Iodseite ist **Pluspol** und **Kathode**.\n\n**Stromkreis**\n- Außen bewegen sich **Elektronen** im Draht vom Lithium durch das Gerät zur Iodseite.\n- Innen wandern **Li⁺-Ionen** durch die LiI-Schicht vom Lithium zur Iodseite.\n- Begründung: Auf der Lithiumseite entstehen positive Ladungen (Li⁺), auf der Iodseite negative (I⁻). Zum Ausgleich müssen die Li⁺-Ionen zu den I⁻-Ionen wandern. Die I⁻-Ionen können nicht in die Gegenrichtung wandern.\n- Die Schicht wächst deshalb **auf der Iodseite** weiter, weil dort die ankommenden Li⁺-Ionen auf die neu gebildeten I⁻-Ionen treffen.\n\n**Die weiteren Zellen**\n- Brom macht aus I⁻ Iod, nimmt dem I⁻ also Elektronen weg. Br₂ ist damit ein stärkerer Akzeptor als I₂.\n- Iod macht aus S²⁻ Schwefel. I₂ ist damit ein stärkerer Akzeptor als Schwefel.\n- Rangfolge der Akzeptoren: Br₂ > I₂ > S.\n- Bei gleichem Donator Lithium gibt der stärkere Akzeptor die höhere Spannung: **Brom 3,5 V, Schwefel 2,2 V** (dazwischen liegt Iod mit 2,8 V).\n\nDas andere Metall in der dritten Rechnung gibt bei gleichem Akzeptor eine kleinere Spannung. Es gibt also **weniger leicht Elektronen ab als Lithium**. Es ist das schwächere Reduktionsmittel, ist edler und steht in der Redoxreihe rechts von Lithium.\n\n**B · Weg mit der Schicht?**\n\n**Was stimmt:** Die Li⁺-Ionen müssen durch die Schicht wandern. Je dicker sie wird, desto länger ist der Weg und desto kleiner der Strom. Eine dünnere Schicht wäre also günstig für den Strom.\n\n**Was nicht stimmt:** Ganz weglassen darf man sie nicht. Die Schicht leitet Li⁺-Ionen, aber keine Elektronen. Deshalb müssen die Elektronen den Umweg über den Draht und das Gerät nehmen. Ohne Schicht berührt das Iod direkt das Lithium, und die Elektronen gehen dort unmittelbar vom Li auf das I₂ über. Das ist wie ein Kurzschluss im Inneren: Das Gerät bekommt nicht mehr Strom, sondern der Umsatz läuft an ihm vorbei, und die Energie wird als Wärme frei.\n\n**Lagerung ohne Gerät**\n- **Mit Schicht:** Die Elektronen können weder durch den offenen Draht noch durch die Schicht. Wandern ein paar Li⁺-Ionen los, ohne dass Elektronen nachkommen, baut sich eine Ladungstrennung auf, die weitere Ionen zurückhält. Lithium und Iod werden daher im Modell praktisch nicht verbraucht.\n- **Ohne Schicht (Produkte ständig entfernt):** Lithium und Iod reagieren laufend direkt miteinander, auch ohne angeschlossenes Gerät. Beide werden verbraucht, bis einer der Stoffe aufgebraucht ist. Die Zelle wäre dann leer, bevor man sie benutzt.\n\nDie Schicht begrenzt also den Strom, sie ist aber auch nötig, weil sie die beiden Stoffe trennt und gleichzeitig die Ionen leitet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten. Prüfung „Strom für ein Herz“ bestanden!** 🎉 Nach meiner Einschätzung ist dieses Ziel damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 · Teilgleichungen, Summe, Pole (3/3):** Du hast aus den Beobachtungen richtig geschlossen: Lithium wird dünner, also oxidiert, und Iod verschwindet, also wird es reduziert. Beide Teilgleichungen stimmen, der Elektronenausgleich auch, und die Summe 2 Li + I₂ → 2 LiI ist korrekt. Minuspol/Anode und Pluspol/Kathode hast du richtig zugeordnet.\n- **A2 · Stromkreis (3/3):** Du hast genau getrennt, was außen und was innen geschieht: Außen fließen Elektronen vom Lithium zum Iod, innen wandern Li⁺-Ionen zur Iodseite. Die Richtung hast du sauber mit den Ladungen begründet, die auf beiden Seiten der Schicht entstehen. Dass die Schicht auf der Iodseite wächst, hast du richtig erkannt und begründet.\n- **A3 · Rückwärtsfrage (3/3):** Aus beiden Lösungsversuchen hast du die Rangfolge Br₂ > I₂ > S abgeleitet. Daraus folgt bei gleichem Donator die richtige Zuordnung: Brom 3,5 V, Schwefel 2,2 V. Beim dritten Metall hast du korrekt geschlossen, dass es ein schwächerer Donator und damit edler als Lithium ist.\n- **B · Miras Vorschlag (3/3):** Du hast den richtigen Teil bestätigt: Ein längerer Weg durch die Schicht bedeutet weniger Strom. Den Denkfehler hast du am Weg der Elektronen gezeigt: Ohne Schicht gehen sie direkt vom Li auf das I₂ über und umgehen das Gerät. Dein Vergleich mit einem inneren Kurzschluss trifft es genau. Auch den Vergleich der Lagerung hast du richtig gezogen: Mit Schicht wird im Modell praktisch nichts verbraucht, ohne Schicht reagieren beide Stoffe weiter.\n\n**Vergleich mit der Musterlösung**\nDeine Argumentation deckt sich in allen Punkten mit der Musterlösung. Der Kernsatz dort lautet: *„Erst die Schicht zwingt die Elektronen auf den Weg durch das Gerät.“* Genau das hast du mit deinem Schlussgedanken ausgedrückt: Die Schicht trennt die beiden Stoffe und leitet trotzdem die Ionen. Bei der Lagerung bist du sogar etwas weiter gegangen als die Musterlösung. Du hast erklärt, warum ohne äußeren Stromkreis auch kaum Ionen wandern: Es baut sich eine Ladungstrennung auf. Das ist fachlich schlüssig.\n\n---\n\nAls Nächstes käme das Thema **„Spannungsreihen nutzen“**. Dort geht es darum, wie man mit Standardpotenzialen Zellspannungen wie die 1,10 V beim Daniell-Element berechnet und die Richtung von Redoxreaktionen vorhersagt.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f81fdd93-360c-5863-8a5a-ac3bf86abc85",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26,
+    "learner": 14.2
+   }
+  }
+ ]
+}

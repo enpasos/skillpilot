@@ -1,0 +1,998 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "105596f4-e19d-5e6c-9c4d-487446c0ade3",
+ "label": "what-candle-wax-is-made-of",
+ "title": "Woraus Kerzenwachs besteht",
+ "taskId": "cca1d319-38c1-54dd-b76e-6121d281b39a",
+ "contentSha256": "sha256:ed2a3733c1d783c1cc2f6a682f848579ac59e9e40e5a05db8afa2786f83c6981",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback what-candle-wax-is-made-of: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b846ec03cc4416b20d46caa1e9a3a48747702d5bf5576189991dfca189567f7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "what-candle-wax-is-made-of",
+   "ordering-and-naming-hydrocarbons",
+   "from-molecular-structure-to-boiling-point",
+   "sorting-substances-by-their-particles",
+   "carbon-goes-round",
+   "the-greenhouse-effect-and-climate-action",
+   "functional-groups-containing-oxygen",
+   "alcohols-and-their-isomers",
+   "a-molecule-with-two-sides",
+   "oxidising-alcohols",
+   "alcohol-in-the-body",
+   "from-crude-oil-to-petrol",
+   "fuel-from-the-field",
+   "comparing-fuels-fairly"
+  ],
+  "leftOpen": [
+   "Propanal und Propanon praktisch nachweisen und unterscheiden"
+  ],
+  "status": "interrupted",
+  "turns": 277,
+  "conversations": 31,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e2/manual/walk-manual-transcript-277.json",
+   "finalSha256": "sha256:84680beb039300a2456ef2f083344f1cf7088ce60a4e1c346cb5f5dcbca3bfe6",
+   "sha256": "sha256:2095fab235a23cca18cec8d8326248794dbf98ed0bf6a23d25d2c92c5d18a82f",
+   "bytes": 1116863,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cca1d319-38c1-54dd-b76e-6121d281b39a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:038919364140de28690c60fa4644b51519fad39644da9a788d3f4aacef896408",
+    "rubricRevision": "sha256:5250cd2fc8e0c6a308efeaffef216159c4fc3a3666eda3876db107beae0423f2",
+    "fingerprint": "sha256:893113223de9964a88e1544cada5b07678c1ba1e87277fde9f452d3d8a25b5af",
+    "passedAt": "2026-12-24T14:14:30.258687Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:038919364140de28690c60fa4644b51519fad39644da9a788d3f4aacef896408",
+    "rubricRevision": "sha256:5250cd2fc8e0c6a308efeaffef216159c4fc3a3666eda3876db107beae0423f2",
+    "fingerprint": "sha256:893113223de9964a88e1544cada5b07678c1ba1e87277fde9f452d3d8a25b5af",
+    "passedAt": "2026-12-24T14:14:30.258687Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+   "toTitle": "Alkane, Alkene und Alkine beschreiben",
+   "to": {
+    "block": "ordering-and-naming-hydrocarbons",
+    "unitId": "3ebd22d3-3fd9-5fda-ab32-ced936c6ed29"
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 7
+  },
+  {
+   "turn": 8,
+   "goalId": "cca1d319-38c1-54dd-b76e-6121d281b39a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 11,
+   "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:11:26.674Z",
+   "endedAt": "2026-12-24T14:12:25.747Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:12:26.554Z",
+   "endedAt": "2026-12-24T14:15:24.192Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ddb76915-4d63-5375-901d-4e659f5e9b09": "Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten",
+  "cca1d319-38c1-54dd-b76e-6121d281b39a": "Proben im heißen Rohr",
+  "dd58c029-176f-5d99-923e-1c1fda6cf58e": "Alkane, Alkene und Alkine beschreiben",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "3d3231f9-039d-5ce5-9e8e-af219c7fee08": "Eigenschaften über Wechselwirkungen erklären"
+ },
+ "cost": {
+  "coachUsd": 1.7161,
+  "learnerUsd": 0.1817,
+  "totalUsd": 1.8978
+ },
+ "startedAt": "2026-12-24T14:11:26.674Z",
+ "finishedAt": "2026-12-24T14:15:24.192Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Schön, dass du weitermachst! Gerade ist kein Lernziel aktiv, du kannst also selbst wählen, womit es weitergeht.\n\n**Zuerst ein Angebot:** In dieser Einheit sind gerade 7 Karteikarten fällig. Wir können mit denen anfangen.\n\n**Oder du suchst dir eines dieser Lernziele aus:**\n\n1. **Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten:** Du weist Kohlenstoffdioxid und Wasser nach und schließt daraus, dass die Probe Kohlenstoff und Wasserstoff enthält.\n2. **Alkane, Alkene und Alkine beschreiben:** Du ordnest Namen, Strukturformeln und Skelettformeln zu und erkennst, ob es um denselben Stoff, um Isomere oder um eine homologe Reihe geht.\n3. **Eigenschaften über Wechselwirkungen erklären:** Du begründest mit Van-der-Waals-Kräften und Wasserstoffbrücken, warum Stoffe bei bestimmten Temperaturen schmelzen oder sieden und wie gut sie sich lösen.\n4. **Stoffe nach Struktur und Eigenschaften ordnen:** Du ordnest Stoffe auf Stoff- und Teilchenebene und erklärst oder sagst ihre Eigenschaften vorher.\n5. **Treibhauseffekt über die Strahlungsbilanz erklären:** Es geht um Einstrahlung, Absorption und Emission. Du berechnest die Energiebilanz und folgerst daraus, wie sich die Temperatur entwickelt.\n6. **Stoffkreisläufe mit Reaktionen und physikalischen Vorgängen beschreiben:** Du beschreibst Kreisläufe in Natur und Technik.\n7. **Polare Eigenschaften erklären:** Du deutest Löslichkeit und Siedetemperatur mit Dipol-Dipol-Wechselwirkungen und Wasserstoffbrücken.\n8. **Brennwert und Heizwert von Energieträgern erläutern:** Du erklärst den Unterschied über die Wärme, die beim Kondensieren von Wasserdampf frei wird, und vergleichst Energieträger.\n9. **Chemische Quellen und Darstellungen kritisch prüfen:** Du beurteilst, wie relevant und vertrauenswürdig Quellen sind und welche Absicht dahintersteckt.\n10. **Komplexe chemische Quellen selbstständig erschließen:** Du recherchierst eine chemische Frage, ziehst einen Schluss und belegst ihn mit Quellen.\n\nWas möchtest du machen: die Karteikarten oder eines der Lernziele? Nenn mir einfach die Nummer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ddb76915-4d63-5375-901d-4e659f5e9b09"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten\n\nDamit sind wir in der Einheit **„Woraus Kerzenwachs besteht“**. Ein Teelicht brennt so lange, bis die Schale leer ist. Wohin verschwindet das Wachs, und aus welchen Elementen besteht es? Ansehen kann man ihm das nicht. Man kann aber auffangen, was beim Verbrennen daraus entsteht.\n\n**So läuft der Versuch ab:**\n- Das Teelicht brennt unter einer Glasglocke, in die getrocknete Luft strömt.\n- Eine Pumpe saugt die Abgase erst durch **weißes Kupfersulfat** und dann durch **Kalkwasser**.\n- Nach zwei Minuten ist das Kupfersulfat **blau** und das Kalkwasser **milchig**.\n- Dann kommt die Gegenprobe: frisches Kupfersulfat, frisches Kalkwasser und **kein** Teelicht. Die Pumpe läuft wieder zwei Minuten. Das Kupfersulfat bleibt weiß, das Kalkwasser bleibt klar.\n\nDie Nachweisreaktionen kennst du schon. Bevor ich weiter erkläre, interessiert mich deine Idee:\n\n**Was kannst du aus diesen Beobachtungen über die Elemente im Wachs schließen? Und wozu dient die Gegenprobe ohne Teelicht?**\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd58c029-176f-5d99-923e-1c1fda6cf58e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Das Wachs enthält Kohlenstoff und Wasserstoff, denn das blaue Kupfersulfat zeigt Wasser an und das trübe Kalkwasser Kohlenstoffdioxid. Die Gegenprobe zeigt, dass beides nicht schon aus der Luft oder den Geräten kommt, sondern wirklich aus der brennenden Kerze.",
+   "coach": [
+    "Gut beobachtet! Aus Wasser schließt du auf Wasserstoff, aus Kohlenstoffdioxid auf Kohlenstoff, und den Blindversuch hast du richtig eingeordnet. Genau so heißt der Versuch ohne Probe.\n\n**Was noch zur Begründung gehört: die Atome**\n\nNach Dalton werden bei einer Reaktion Atome nur neu verbunden. Keines entsteht, keines verschwindet. Daraus folgt:\n- Jedes C-Atom im CO₂ war vorher schon da. Aus der Luft stammt es laut Blindversuch nicht, also steckte es im Wachs.\n- Für die H-Atome im Wasser gilt dasselbe.\n\n**Zwei typische Fallen:**\n- *„Dann war Wasser im Wachs.“* Das stimmt nicht. Schmilzt Wachs, ohne zu brennen, bleibt Kupfersulfat darüber weiß. Das Wasser bildet sich erst in der Flamme. Im Wachs stecken nur die **Wasserstoffatome**.\n- *Sauerstoff:* Er ist zwar in beiden Produkten enthalten, aber die Luft liefert ihn für die Verbrennung. Ob ein Teil davon schon im Wachs war, kann der Versuch nicht zeigen. „Qualitativ“ heißt außerdem: Du erfährst, *welche* Elemente da sind, aber nicht, *wie viel* davon.\n\nJetzt wendest du das auf einen neuen Fall an:\n\n---\n\n**Tropfen am kalten Topf**\n\nAuf dem Gasherd steht ein Topf mit kaltem Wasser. Kurz nach dem Anzünden hängen außen am Topf Tropfen. In einer Lehrküche hat man das genauer untersucht:\n\n| Versuch | Beobachtung |\n| --- | --- |\n| Tropfen von außen auf weißes Kupfersulfat getupft | Pulver wird blau |\n| gleicher Topf mit kaltem Wasser, Gas nicht angezündet | Topf bleibt außen trocken |\n| Abgase der Flamme eine Minute durch Kalkwasser gesaugt | Kalkwasser wird milchig |\n| Küchenluft ohne Flamme eine Minute durch Kalkwasser gesaugt | Kalkwasser bleibt klar |\n\n1. Welche Elemente stecken im Erdgas, das hier verbrennt? Begründe für jedes Element, warum seine Atome nicht aus der Küchenluft stammen.\n2. Tim sagt: „Die Flamme ist blau und rußt nicht. Also enthält das Gas keinen Kohlenstoff.“ Was antwortest du ihm?\n3. Stell dir vor, die zweite Zeile der Tabelle fehlt. Welcher deiner Schlüsse wäre dann unsicher und welcher nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, du hast heute einen guten Anfang gemacht. Das Lernziel bleibt aktiv, du kannst später einfach damit weitermachen. Bis zum nächsten Mal und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten\n\nKurz vorweg: In dieser Einheit sind gerade **7 Lernkarten fällig**. Willst du die zuerst durchgehen? Dann starte ich sie. Wir können aber auch direkt mit dem Lernziel anfangen.\n\n**Darum geht es:** Ein Teelicht brennt, bis die Schale leer ist. Wohin verschwindet das Wachs, und aus welchen Elementen besteht es? Ansehen kann man ihm das nicht. Man kann aber auffangen, was beim Verbrennen daraus entsteht.\n\nSo sieht der Versuch aus: Das Teelicht brennt unter einer Glasglocke, in die getrocknete Luft strömt. Eine Pumpe saugt die Abgase erst durch weißes Kupfersulfat und dann durch Kalkwasser. Nach zwei Minuten ist das Pulver **blau** und das Kalkwasser **milchig**.\n\nDanach kommt ein zweiter Durchgang. Die Glocke wird gespült und alles frisch befüllt. Die Pumpe läuft noch einmal zwei Minuten, diesmal **ohne Teelicht**. Das Pulver bleibt weiß, das Kalkwasser bleibt klar.\n\n**Deine erste Überlegung:**\n1. Welche Stoffe hast du mit den beiden Nachweisen gefunden?\n2. Was kannst du daraus über die Elemente im Wachs schließen? Wozu dient der zweite Durchgang ohne Teelicht?\n\nSchreib einfach auf, was du denkst. Es muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd58c029-176f-5d99-923e-1c1fda6cf58e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Gefunden habe ich Wasser (weißes Kupfersulfat wird blau) und Kohlenstoffdioxid (Kalkwasser wird milchig).\n2. Also müssten im Wachs Wasserstoff und Kohlenstoff sein, denn der Sauerstoff kann ja aus der Luft kommen. Der zweite Durchgang ist eine Blindprobe: Er zeigt, dass das Wasser und das CO₂ nicht schon aus der Luft oder den Geräten stammen, sondern wirklich vom brennenden Teelicht.",
+   "coach": [
+    "Das stimmt. Du hast beide Nachweise richtig gedeutet und die Blindprobe genau erklärt.\n\nEin Schritt fehlt noch, damit der Schluss ganz sauber ist: **Warum** müssen die C- und H-Atome aus dem Wachs stammen? Dahinter steckt Daltons Idee. Bei einer Reaktion werden Atome nur neu verbunden, keines entsteht und keines verschwindet. Jedes C-Atom im CO₂ und jedes H-Atom im H₂O war also vorher schon da. Die Blindprobe schließt die Luft als Quelle aus. Also bleibt nur das Wachs.\n\nZwei Feinheiten, die oft falsch gemacht werden:\n- **Im Wachs war kein Wasser.** Es enthält nur die Wasserstoffatome. Das Wasser entsteht erst in der Flamme. Schmilzt Wachs, ohne zu brennen, bleibt Kupfersulfat darüber weiß.\n- **Über Sauerstoff sagt der Versuch nichts.** Du hast richtig gesagt, dass er aus der Luft kommen *kann*. Ob trotzdem ein Teil schon im Wachs steckte, lässt sich so nicht prüfen. Die Analyse ist außerdem **qualitativ**: Du erfährst, *welche* Elemente da sind, aber nicht, wie viel.\n\n---\n\n**Jetzt bist du dran: Tropfen am kalten Topf**\n\nAuf dem Gasherd steht ein Topf mit kaltem Wasser. Kurz nach dem Anzünden hängen außen am Topf Tropfen. In einer Lehrküche hat man das genauer untersucht:\n\n| Versuch | Beobachtung |\n| --- | --- |\n| Tropfen von außen auf weißes Kupfersulfat getupft | Pulver wird blau |\n| gleicher Topf mit kaltem Wasser, Gas nicht angezündet | Topf bleibt außen trocken |\n| Abgase der Flamme eine Minute durch Kalkwasser gesaugt | Kalkwasser wird milchig |\n| Küchenluft ohne Flamme eine Minute durch Kalkwasser gesaugt | Kalkwasser bleibt klar |\n\n1. Welche Elemente stecken im Erdgas, das hier verbrennt? Begründe für jedes Element, warum seine Atome nicht aus der Küchenluft stammen.\n2. Tim sagt: „Die Flamme ist blau und rußt nicht. Also enthält das Gas keinen Kohlenstoff.“ Was antwortest du ihm?\n3. Stell dir vor, die zweite Zeile der Tabelle fehlt. Welcher deiner Schlüsse wäre dann unsicher und welcher nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Elemente im Erdgas: Wasserstoff und Kohlenstoff.**\n- Wasserstoff: Die Tropfen färben weißes Kupfersulfat blau, es ist also Wasser. Ohne Flamme bleibt der Topf trocken. Das Wasser ist also nicht bloß Luftfeuchtigkeit, die sich am kalten Topf niederschlägt, sondern entsteht beim Verbrennen. Atome entstehen nicht neu, die H-Atome müssen deshalb aus dem Gas kommen.\n- Kohlenstoff: Das Kalkwasser wird durch die Abgase milchig, also ist CO₂ entstanden. Mit Küchenluft allein bleibt es in derselben Zeit klar. Die C-Atome stammen also nicht (in nennenswerter Menge) aus der Luft, sondern aus dem Gas.\n- Sauerstoff: Dazu kann ich nichts sagen, weil er aus der Luft kommen kann.\n\n2. Tim liegt falsch. Dass es nicht rußt, heißt nur, dass das Gas vollständig verbrennt, weil genug Sauerstoff da ist. Dann wird der ganze Kohlenstoff zu CO₂, und das ist ein farbloses Gas, das man nicht sieht. Das milchige Kalkwasser zeigt, dass Kohlenstoff da ist.\n\n3. Ohne die zweite Zeile wäre der Schluss auf **Wasserstoff** unsicher. Die Tropfen könnten dann auch Kondenswasser aus der feuchten Küchenluft sein, so wie bei einer kalten Flasche aus dem Kühlschrank. Der Schluss auf **Kohlenstoff** bliebe sicher, weil er durch die eigene Blindprobe mit Küchenluft (vierte Zeile) abgesichert ist.",
+   "coach": [
+    "Sehr stark, alle drei Teile sind fachlich sauber gelöst:\n\n- **Teil 1:** Du hast aus den Nachweisen von Wasser und CO₂ auf Wasserstoff und Kohlenstoff geschlossen. Für jedes Element hast du die Küchenluft mit dem passenden Gegenversuch als Quelle ausgeschlossen. Dabei hast du mit der Erhaltung der Atome argumentiert. Auch beim Sauerstoff hast du richtig gesagt, dass der Versuch dazu nichts zeigt.\n- **Teil 2:** Gut erklärt: Bei vollständiger Verbrennung wird der Kohlenstoff zu unsichtbarem CO₂. Dass die Flamme nicht rußt, schließt Kohlenstoff also nicht aus.\n- **Teil 3:** Das ist der anspruchsvollste Teil, und du hast ihn genau getroffen. Ohne Zeile 2 wäre der Schluss auf Wasserstoff unsicher, weil Kondenswasser aus der Raumluft möglich wäre. Der Schluss auf Kohlenstoff bleibt durch die eigene Blindprobe gesichert. Das Beispiel mit der kalten Flasche passt dazu sehr gut.\n\nDamit hast du **dieses Lernziel** „Qualitative Elementaranalyse von Kohlenwasserstoffen auswerten“ aus meiner Sicht gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes sind **7 Lernkarten** dieser Einheit fällig, die würde ich dir zuerst anbieten. Danach kommt die Prüfung **„Proben im heißen Rohr“**, die genau zu diesem Thema passt. Wollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ddb76915-4d63-5375-901d-4e659f5e9b09",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cca1d319-38c1-54dd-b76e-6121d281b39a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Lernkarten für dich gestartet. Laut Übung sind jetzt **3 Karten** fällig. Du bearbeitest und bewertest sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit der Prüfung **„Proben im heißen Rohr“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-e2",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Proben im heißen Rohr\n\nDas ist eine **Prüfung**. Sie läuft wie ein schriftlicher Test: Du bearbeitest alle Teile allein und gibst dann alles auf einmal ab. Vorher bewerte und bestätige ich nichts und gebe keine Hinweise. Erreichbar sind **12 Punkte**.\n\n---\n\nEin Labor verbrennt kleine Proben in einem heißen Rohr. Durch das Rohr strömt getrocknete Luft. Was hinten herauskommt, strömt erst über weißes Kupfersulfat und dann durch Kalkwasser. Das ist das Protokoll:\n\n| im Rohr | Dauer | weißes Kupfersulfat | Kalkwasser |\n| --- | --- | --- | --- |\n| keine Probe, nur Luft | zehn Minuten | bleibt weiß | wird ganz leicht trüb |\n| P, Schnipsel einer Plastiktüte | drei Minuten | wird blau | wird milchig |\n| Q, ein schwarzes Pulver | drei Minuten | bleibt weiß | wird milchig |\n| R, ein Gas | drei Minuten | wird blau | bleibt klar |\n\n**A · Was steckt in den Proben?** Welche Elemente enthält P? Begründe mit den Atomen. Ohne Probe ist das Kalkwasser nicht ganz klar geblieben. Woher kommt das, und stört es deinen Schluss?\n\nWerte auch Q und R aus. „Bleibt weiß“ und „bleibt klar“ sind ebenfalls Ergebnisse. Woran siehst du, dass du dich auf sie verlassen kannst? Nenne zu Q und zu R je einen Stoff, der passt.\n\nEine zweite Gruppe untersucht dieselben Proben mit den gleichen Geräten. Auch bei ihr sind Luft, Rohr und Proben trocken, und alle Verbindungen sind dicht. Trotzdem wird das Kupfersulfat jedes Mal blau, sogar mit Luft allein. Das Kalkwasser verhält sich wie in der Tabelle. Was muss beim Aufbau anders gewesen sein? Welches Element kann diese Gruppe in einer Probe trotzdem sicher nachweisen, welches nicht?\n\n**B · Zucker und Plastik.** Auch Zucker wird im Luftstrom verbrannt. Das Kupfersulfat wird blau, das Kalkwasser milchig. Mira sagt: „Zucker und P zeigen dasselbe. Also bestehen sie aus denselben Elementen.“\n\nDann erhitzt sie beide noch einmal, diesmal in einem Strom aus trockenem Stickstoff statt in Luft. Auch der Zucker war vorher gut getrocknet. Er wird schwarz, und das Kupfersulfat wird blau. P erhitzt sie so stark, dass es in brennbare Gase zerfällt. Das Kupfersulfat bleibt dabei weiß.\n\nWas stimmt an Miras Satz, was nicht? Was verrät der neue Versuch über Zucker und was über P? Warum war das im Luftstrom nicht zu sehen?\n\n---\n\nNimm dir Zeit und schick mir deine vollständige Abgabe, wenn du fertig bist. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cca1d319-38c1-54dd-b76e-6121d281b39a"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cca1d319-38c1-54dd-b76e-6121d281b39a",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cca1d319-38c1-54dd-b76e-6121d281b39a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dd58c029-176f-5d99-923e-1c1fda6cf58e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cca1d319-38c1-54dd-b76e-6121d281b39a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was steckt in den Proben?**\n\n**P:** Kupfersulfat wird blau, also ist Wasser entstanden. Kalkwasser wird milchig, also ist CO₂ entstanden. P enthält deshalb **Wasserstoff und Kohlenstoff**. Atome entstehen nicht neu. Die Luft war getrocknet und scheidet als Quelle für H aus. Für C zeigt die Blindprobe, dass die Luft viel zu wenig liefert. Die H- und C-Atome stammen also aus P. Über Sauerstoff in P sagt der Versuch nichts.\n\n**Leichte Trübung ohne Probe:** Luft enthält selbst ein wenig CO₂ (etwa 0,04 %), und das Trocknen entfernt nur das Wasser. Meinen Schluss stört das nicht: Die Blindprobe lief zehn Minuten und wurde nur ganz leicht trüb. Die Proben liefen nur drei Minuten und wurden richtig milchig, das CO₂ kommt also aus der Probe.\n\n**Q:** Es enthält **Kohlenstoff**, Wasserstoff ist nicht nachweisbar. Passender Stoff: Kohlenstoff, z. B. Holzkohlepulver oder Graphit.\n\n**R:** Es enthält **Wasserstoff**, Kohlenstoff ist nicht nachweisbar (klar trotz des bisschen CO₂ aus der Luft, weil drei Minuten dafür zu kurz sind). Passender Stoff: Wasserstoffgas H₂.\n\n**Verlass auf die negativen Ergebnisse:** Mit denselben Geräten und in derselben Zeit haben beide Nachweise bei anderen Proben angeschlagen. Das Kupfersulfat wurde bei P und R blau, das Kalkwasser bei P und Q milchig. Die Nachweismittel funktionieren also, und \"bleibt weiß\" bzw. \"bleibt klar\" liegt nicht an einem Defekt.\n\n**Zweite Gruppe:** Sie muss die Reihenfolge vertauscht haben, also **erst Kalkwasser, dann Kupfersulfat**. Der Gasstrom nimmt aus dem Kalkwasser Wasser mit, und das färbt das Kupfersulfat immer blau. **Kohlenstoff** kann die Gruppe trotzdem sicher nachweisen. **Wasserstoff** kann sie nicht nachweisen, weil man nicht weiß, ob das Wasser aus der Probe oder aus dem Kalkwasser kommt.\n\n**B · Zucker und Plastik**\n\n**Miras Satz:** Richtig ist, dass Zucker und P beide Kohlenstoff und Wasserstoff enthalten. Falsch ist der Schluss, dass sie aus *denselben* Elementen bestehen. Der Versuch in Luft zeigt nur C und H und kann weitere Elemente nicht ausschließen, vor allem nicht Sauerstoff.\n\n**Zucker im Stickstoff:** Er wird schwarz, es bleibt also Kohlenstoff zurück. Außerdem entsteht Wasser. Der Zucker war trocken, der Stickstoff auch, und es kommt kein Sauerstoff von außen dazu. Die H- und die O-Atome des Wassers müssen deshalb beide aus dem Zucker stammen. **Zucker enthält also C, H und O.**\n\n**P im Stickstoff:** Es entsteht kein Wasser. Es gibt also keinen Hinweis auf Sauerstoff in P, anders als beim Zucker. Ganz bewiesen ist damit aber nicht, dass P keinen Sauerstoff enthält, denn er könnte auch in den entstandenen Gasen stecken.\n\n**Warum man das in Luft nicht sah:** Dort liefert die Luft reichlich Sauerstoff für Wasser und CO₂. Man kann nicht unterscheiden, ob ein O-Atom aus der Luft oder aus der Probe kommt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 11,5 von 12 Punkten.** Die Prüfung „Proben im heißen Rohr“ hast du damit aus meiner Sicht gemeistert, und sie ist gespeichert. 🎉\n\n**Bewertung im Einzelnen**\n\n**A1 · Elemente in P, leichte Trübung ohne Probe (3/3)**\nDu schließt aus Wasser und CO₂ auf H und C und argumentierst dabei mit der Erhaltung der Atome. Den Vergleich „10 Minuten nur leicht trüb“ gegen „3 Minuten milchig“ hast du genau so begründet wie die Musterlösung. Die Trübung führst du richtig auf das CO₂ der Luft zurück. Gut ist auch, dass du Sauerstoff ausdrücklich offenlässt.\n\n**A2 · Q und R (3/3)**\nDein Schluss ist richtig: Q enthält Kohlenstoff ohne Wasserstoff, R Wasserstoff ohne Kohlenstoff. Du belegst, dass beide Nachweise in derselben Anlage bei anderen Proben anschlagen. Deine Beispielstoffe Graphit/Holzkohle und H₂ passen. Die Musterlösung nennt noch einen zusätzlichen Beleg: Q und R sind wirklich verbrannt, weil jeweils das *andere* Produkt auftaucht.\n\n**A3 · Zweite Gruppe (2,5/3)**\nDen Kern hast du vollständig: Die Gefäße waren vertauscht, das Gas nimmt Wasser aus dem Kalkwasser mit, und deshalb ist Wasserstoff nicht mehr nachweisbar. Dass Kohlenstoff weiter sicher nachweisbar ist, hast du richtig festgestellt, aber **nicht begründet**. Das kostet einen halben Punkt. Die Begründung wäre: Das Kalkwasser bekommt die Verbrennungsgase jetzt sogar als Erstes, also genauso wie bei der ersten Gruppe. Am CO₂-Nachweis ändert sich nichts.\n\n**B · Zucker und Plastik (3/3)**\nHier bist du teilweise über die Musterlösung hinausgegangen. Bei Miras Satz trennst du sauber, was stimmt und was nicht. Zucker enthält Sauerstoff, weil im trockenen Stickstoff trotzdem Wasser entsteht. Bei P hast du die Vorsicht gut getroffen: Es gibt keinen Hinweis auf Sauerstoff, bewiesen ist das aber nicht, weil er in den anderen Gasen stecken könnte. Auch die Begründung, warum die Luft den Unterschied verdeckt, ist richtig.\n\n---\n\nAls Nächstes sind **4 Lernkarten** dieser Einheit fällig, die würde ich dir zuerst anbieten. Danach könnten wir mit dem Thema **„Alkane, Alkene und Alkine beschreiben“** weitermachen. Wollen wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cca1d319-38c1-54dd-b76e-6121d281b39a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cca1d319-38c1-54dd-b76e-6121d281b39a",
+      "expectedStateVersion": 15,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cca1d319-38c1-54dd-b76e-6121d281b39a",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dd58c029-176f-5d99-923e-1c1fda6cf58e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 28.9,
+    "learner": 13.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die **4 fälligen Lernkarten** für dich gestartet. Du bearbeitest und bewertest sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit **„Alkane, Alkene und Alkine beschreiben“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-e2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 16,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Alkane, Alkene und Alkine beschreiben\n\n**Ein Rätsel zum Einstieg:** Zwei Gaskartuschen fürs Camping enthalten je einen Stoff mit der Summenformel C₄H₁₀. Bei leichtem Frost brennt der Kocher aber nur mit einer davon. Ihr Inhalt siedet schon bei −12 °C, der andere erst bei −0,5 °C.\n\nDie Erklärung steckt darin, **wie die Atome verknüpft sind**. Kohlenstoff bildet vier Bindungen, Wasserstoff eine. Vier C-Atome können zum Beispiel eine gerade Kette bilden:\n\nCH₃–CH₂–CH₂–CH₃ (**Butan**)\n\n**Deine erste Überlegung:** Wie könnte man dieselben 4 C-Atome und 10 H-Atome noch anders verknüpfen, sodass trotzdem jedes C vier Bindungen hat? Schreib deine Idee als Halbstrukturformel auf, zum Beispiel im Stil CH₃–CH(…)–… Wenn du eine Idee hast, wie der Stoff heißen könnte, schreib sie gern dazu.\n\nWenn du lieber zuerst eine Erklärung zu Namen und Formeln möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd58c029-176f-5d99-923e-1c1fda6cf58e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d3231f9-039d-5ce5-9e8e-af219c7fee08"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd58c029-176f-5d99-923e-1c1fda6cf58e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.8,
+    "learner": 2.1
+   }
+  }
+ ]
+}

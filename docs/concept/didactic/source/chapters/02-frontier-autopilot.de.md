@@ -12,7 +12,7 @@ Das Cockpit mischt die angezeigten Einzelziele der Frontier. Wer zwischen mehrer
 
 #### Strategie 2: Sequenziell (*Schritt für Schritt* / *Sequential*)
 
-Das Cockpit behält die Reihenfolge der angebotenen Ziele bei. Nach einem Abschluss sucht AutoPilot beim freien Lernen zunächst nach einem passenden Anschluss in der Nähe des bisherigen Ziels. Dabei kann eine empfohlene Vorbereitung Vorrang haben. Gibt es keinen passenden Anschluss im selben Zweig, kommt das erste geeignete Ziel der geordneten Frontier infrage. Freiwillige Zusatzarbeit beginnt nur auf Wunsch.
+Das Cockpit behält die Reihenfolge der angebotenen Ziele bei. Nach einem Abschluss bleibt AutoPilot beim freien Lernen zunächst im selben Abschnitt des Lernbaums. So kommt die Abschlussaufgabe eines Bausteins, bevor der nächste Baustein beginnt. Fehlt für die Ziele des Abschnitts noch Vorwissen, kommt dieses als Nächstes. Nach einer Vorbereitung und zwischen Prüfungsaufgaben wählt er im Abschnitt das fachlich nächstliegende Ziel. Eine empfohlene Vorbereitung kann Vorrang haben. Ist der Abschnitt abgeschlossen, sucht AutoPilot im nächstgrößeren Abschnitt weiter. Danach kommt das erste geeignete Ziel der geordneten Frontier infrage. Freiwillige Zusatzarbeit beginnt nur auf Wunsch.
 
 #### Strategie 3: Einheit für Einheit (*Zielstandard; Umsetzung `F13` offen*)
 

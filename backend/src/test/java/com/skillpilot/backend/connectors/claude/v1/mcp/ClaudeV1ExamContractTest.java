@@ -8,7 +8,11 @@ import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionRepository;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1SessionTokenCodec;
 import com.skillpilot.backend.landscape.ExamData;
+import com.skillpilot.backend.landscape.LandscapeService;
+import com.skillpilot.backend.landscape.LearningGoal;
+import com.skillpilot.backend.landscape.SkillLandscape;
 import com.skillpilot.backend.repository.LearnerRepository;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
@@ -59,6 +63,9 @@ class ClaudeV1ExamContractTest {
 
     @Autowired
     private ClaudeV1SessionTokenCodec sessionTokens;
+
+    @Autowired
+    private LandscapeService landscapeService;
 
     private String connectionId;
     private String otherConnectionId;
@@ -207,6 +214,33 @@ class ClaudeV1ExamContractTest {
         assertThrows(
                 ClaudeV1McpContractAdapter.ToolConflictException.class,
                 () -> contractAdapter.requireValidExamEvaluation(exceedsMaximum, EXAM_GOAL_ID));
+    }
+
+    /** Eight released tasks could not be graded in chat until 24 December 2026: a step text was above the limit. */
+    @Test
+    void everyReleasedTaskOfTheCatalogCanBeGradedInChat() {
+        int released = 0;
+        List<String> refused = new ArrayList<>();
+        for (SkillLandscape landscape : landscapeService.getAll()) {
+            for (LearningGoal goal : landscape.getGoals()) {
+                ExamData exam = goal.getExamData();
+                if (exam == null || !"released".equals(exam.getReviewStatus())) continue;
+                released++;
+                ExamData.Scoring scoring = exam.getScoring();
+                var evaluation = new CoachToolFacade.ExamEvaluationResult(goal.getId(), exam.getSolutionContent(),
+                        exam.getSolutionContentEn(), scoring == null ? null : new CoachToolFacade.ExamScoring(
+                                scoring.getMaxPoints(), scoring.getPassingPoints(), scoring.getSteps() == null ? null
+                                        : scoring.getSteps().stream().map(step -> new CoachToolFacade.ExamScoringStep(
+                                                step.getId(), step.getPoints(), step.getDescription())).toList()));
+                try {
+                    contractAdapter.requireValidExamEvaluation(evaluation, goal.getId());
+                } catch (ClaudeV1McpContractAdapter.ToolConflictException refusal) {
+                    refused.add(goal.getId() + " " + goal.getTitle());
+                }
+            }
+        }
+        assertTrue(released > 1_000, "The real catalog is loaded: " + released);
+        assertEquals(List.of(), refused);
     }
 
     private CoachToolFacade.ExamEvaluationResult evaluation(

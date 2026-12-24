@@ -1,0 +1,796 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1a9b4cc8-08aa-535b-81d4-b904d25444a5",
+ "label": "how-an-ester-forms-step-by-step",
+ "title": "Wie ein Ester Schritt für Schritt entsteht",
+ "taskId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+ "contentSha256": "sha256:4372c33054975d6ea2d388363eec2d47baf3acdd8c64482df4cf3f3617c471aa",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment how-an-ester-forms-step-by-step: 2 learner message(s) before the hand-in",
+  "feedback how-an-ester-forms-step-by-step: 11.5 of 12 points",
+  "pause Wie ein Ester Schritt für Schritt entsteht: it fell at the closing task, because the goal was stored before the pause could fall",
+  "turn 1: working note before get_skillpilot_coach_context: \"Karten haben die stateVersion geändert; erst Kontext neu laden.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:072f7d3181c82357a69b1cb3a75065cc539c270b69f65f43e6a09bf57d701474"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-68975003",
+  "focus": "the selected building blocks",
+  "blocks": 5,
+  "sequence": [
+   "how-an-ester-forms-step-by-step",
+   "image-and-mirror-image",
+   "sugars-as-chains-and-rings",
+   "testing-for-sugars"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 38,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-68975003/autopilot/walk-autopilot-transcript-38.json",
+   "finalSha256": "sha256:4ed8ded2b9da2343d0759279f0e0b7fbf178e7db3d374967093d42806f9e520b",
+   "sha256": "sha256:4d8b0be4d7f6ce3100e2e32f5a6364fc505d0951f100844a3b9ae8b78b7d7df6",
+   "bytes": 159192,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4459dc8c5d7818d7fbdab49f18d086049235e5814af4498c2fb2dd91b81550be",
+    "rubricRevision": "sha256:0dca328eab83f457ac115f2ec6ad79ca81511f1d5484393f8b160b89ac6542fa",
+    "fingerprint": "sha256:2b87c143c61d5424c67f3cb4ecfceaf42b02b9f816965ab34ce0e09f1b969878",
+    "passedAt": "2026-12-24T15:47:59.204649Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 4,
+   "taskCoverage": 0.989,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4459dc8c5d7818d7fbdab49f18d086049235e5814af4498c2fb2dd91b81550be",
+    "rubricRevision": "sha256:0dca328eab83f457ac115f2ec6ad79ca81511f1d5484393f8b160b89ac6542fa",
+    "fingerprint": "sha256:2b87c143c61d5424c67f3cb4ecfceaf42b02b9f816965ab34ce0e09f1b969878",
+    "passedAt": "2026-12-24T15:47:59.204649Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+   "toTitle": "Stereozentren erkennen",
+   "to": {
+    "block": "image-and-mirror-image",
+    "unitId": "150a03ca-a607-5b75-964f-3965d6d790a9"
+   },
+   "turn": 7,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 4,
+   "goalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 7,
+   "goalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Karten haben die stateVersion geändert; erst Kontext neu laden."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:45:26.477Z",
+   "endedAt": "2026-12-24T15:47:04.968Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:47:06.346Z",
+   "endedAt": "2026-12-24T15:48:07.376Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "98ae3f8e-4800-5ff3-bd2c-89434c006143": "Carbonsäureester und Carbonsäureamide durch Kondensation bilden",
+  "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad": "Pfirsichduft aus einer Kette",
+  "b92bfa45-b500-5647-8fd2-a14b708aaf59": "Stereozentren erkennen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "31148286-b8db-57a7-8da2-2e0479240a2c": "Lernkarten - Naturstoffe"
+ },
+ "cost": {
+  "coachUsd": 0.7008,
+  "learnerUsd": 0.1122,
+  "totalUsd": 0.813
+ },
+ "startedAt": "2026-12-24T15:45:26.477Z",
+ "finishedAt": "2026-12-24T15:48:07.376Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind Lernkarten fällig. Du kannst sie jetzt in der Kartenansicht üben. Sag mir danach einfach Bescheid, dann machen wir mit deinem aktuellen Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b92bfa45-b500-5647-8fd2-a14b708aaf59"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-q1",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Lass uns mit meinem aktuellen Lernziel weitermachen.",
+   "coach": [
+    "Karten haben die stateVersion geändert; erst Kontext neu laden.",
+    "Dein aktives Lernziel: Carbonsäureester und Carbonsäureamide durch Kondensation bilden\n\nEster und Amide stecken in vielen Alltagsprodukten, von Fruchtaromen bis zu Hautcremes. Heute geht es darum, wie sie entstehen und warum ein Amin mit einer Säure erst einmal nur ein Salz bildet.\n\nIch habe keinen Einblick in frühere Sitzungen. Hast du an diesem Ziel schon etwas gelöst? Wenn ja, was? Dann setze ich genau dort an. Wenn nicht, startest du direkt mit dieser Aufgabe:\n\n**Zwei Stoffe für die Hautcreme**\n\nIn manchen Hautcremes stecken ein Ester und ein Amid aus derselben Säure, der Hexadecansäure aus Palmöl. Sie heißt hier kurz $\\mathrm{R{-}COOH}$.\n\n1. Für den Ester $\\mathrm{R{-}COO{-}CH(CH_3)_2}$ erwärmt man die Säure mit Propan-2-ol und etwas Schwefelsäure. Beschreib die Teilschritte. Welches Elektronenpaar geht wohin, welche Bindung entsteht, welche löst sich? In welchem Teilschritt wird ein Proton gebunden, in welchem wird eines frei? Wie ist das Teilchen dazwischen geladen?\n\n2. Für das Amid $\\mathrm{R{-}CO{-}NH{-}CH_2{-}CH_2{-}OH}$ verrührt man die geschmolzene Säure bei $70\\,\\mathrm{^\\circ C}$ mit 2-Aminoethanol, $\\mathrm{H_2N{-}CH_2{-}CH_2{-}OH}$. Zuerst entsteht nur eine seifige Masse. Gibt man eine Probe davon in Wasser, leitet das Wasser den Strom. Was hat sich gebildet? Stell die Gleichung auf und erkläre, warum es noch nicht das Amid ist.\n\n3. Das Amid bildet sich erst bei etwa $180\\,\\mathrm{^\\circ C}$. Der offene Kessel steht auf einer Waage, und immer wieder kommt eine Probe in frisches Wasser. Was zeigen Waage und Leitfähigkeit beim Verrühren, was beim Erhitzen? Begründe.\n\nSchreib gern in eigenen Worten und so weit, wie du kommst. Wenn du bei einem Teil unsicher bist, sag es, dann erkläre ich dir die Stelle."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b92bfa45-b500-5647-8fd2-a14b708aaf59"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe an diesem Ziel noch nichts gelöst, deshalb starte ich direkt mit der Aufgabe.\n\n**1. Ester (Säurekatalyse)**\n- Schritt 1: Das Carbonyl-O der Säure nimmt ein H⁺ aus der Schwefelsäure auf. Ein freies Elektronenpaar des O bildet die neue O–H-Bindung. Das Teilchen ist jetzt positiv geladen, und das Carbonyl-C ist stärker positiviert.\n- Schritt 2: Ein freies Elektronenpaar am O des Propan-2-ols greift das Carbonyl-C an. Es entsteht eine neue C–O-Bindung. Die C=O-π-Bindung klappt zum O hin und wird zu einem freien Paar, das O ist dann eine OH-Gruppe. Das Zwischenteilchen ist tetraedrisch und positiv geladen (Oxonium).\n- Schritt 3: Ein Proton wandert vom angreifenden O zu einer der OH-Gruppen. Das Teilchen bleibt positiv geladen.\n- Schritt 4: Wasser spaltet sich ab. Die C–O-Bindung löst sich, und das Bindungselektronenpaar geht ans O des Wassers. Zurück bleibt das positiv geladene, protonierte Ester-Teilchen.\n- Schritt 5: Ein Proton wird abgegeben (frei), und der neutrale Ester entsteht. Die Säure ist also ein Katalysator, und die ganze Reaktion ist eine Gleichgewichtsreaktion.\n\n**2. Seifige Masse**\nR–COOH + H₂N–CH₂–CH₂–OH → R–COO⁻ + ⁺H₃N–CH₂–CH₂–OH\n\nEs hat sich ein Salz gebildet, nämlich ein Ammoniumcarboxylat. Deshalb leitet die wässrige Probe den Strom: Es sind Ionen vorhanden. Das freie Elektronenpaar am N nimmt das saure H⁺ auf, und diese Säure-Base-Reaktion läuft schnell und schon bei niedriger Temperatur ab. Das Carboxylat ist negativ geladen und deshalb ein schlechtes Angriffsziel für Nucleophile. Das Ammonium-N hat kein freies Paar mehr und kann nicht angreifen. Eine C–N-Bindung hat sich also noch nicht gebildet, daher ist es noch kein Amid.\n\n**3. Waage und Leitfähigkeit**\n- Beim Verrühren bei 70 °C bleibt die Masse praktisch gleich, weil nichts abgespalten wird (nur Protonenübertragung). Die Leitfähigkeit ist hoch, weil das Salz vorliegt.\n- Beim Erhitzen auf etwa 180 °C wird die Masse kleiner. Aus dem Salz entsteht unter Wasserabspaltung das Amid: R–COO⁻ ⁺H₃N–R' → R–CO–NH–R' + H₂O. Das Wasser verdampft aus dem offenen Kessel. Die Leitfähigkeit der Proben sinkt, weil das Amid ein Molekül ohne Ionen ist und die Salzmenge abnimmt. Wenn alles umgesetzt ist, bleiben Masse und Leitfähigkeit etwa konstant niedrig.\n\nBeim Teil mit dem Ester bin ich nicht ganz sicher, ob die Protonenübertragung in Schritt 3 so richtig beschrieben ist.",
+   "coach": [
+    "Das Ziel „Carbonsäureester und Carbonsäureamide durch Kondensation bilden“ ist nach meiner Einschätzung gemeistert und gespeichert. Du hast alle drei Teile selbstständig und richtig gelöst.\n\n**Ester**\n- Die fünf Teilschritte stehen in der richtigen Reihenfolge.\n- Du hast das Elektronenpaar beim Angriff benannt und das Zwischenteilchen als positiv geladen erkannt.\n- Das Wasser stammt aus der Carboxygruppe. Am Ende wird das Proton wieder frei, deshalb wird die Säure nicht verbraucht.\n\n**Dein Zweifel zu Schritt 3**\nDeine Beschreibung ist richtig. Das Proton wandert vom angreifenden Sauerstoff (dem früheren Alkohol-O) zu einer OH-Gruppe am Acylkohlenstoff. Diese Gruppe kann danach als Wasser weggehen. Die Gesamtladung bleibt dabei +1, nur der Ort der Ladung ändert sich.\n\n**Amid und Salz**\n- Du hast die Gleichung für das Ammoniumcarboxylat richtig aufgestellt und die Leitfähigkeit mit den Ionen begründet.\n- Du hast erklärt, warum keine Reaktion zum Amid läuft: Das N hat kein freies Paar mehr, und das Carboxylat ist ein schlechtes Angriffsziel.\n\n**Waage und Leitfähigkeit**\nBeim Verrühren bleiben Masse und Ionen gleich. Beim Erhitzen sinkt die Masse, weil Wasser entweicht, und die Leitfähigkeit nimmt ab.\n\nAls Nächstes sind Lernkarten dieser Einheit fällig. Danach kann es bei einem neuen Lernziel weitergehen. Ist das für dich in Ordnung, oder möchtest du zu diesem Ziel noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "98ae3f8e-4800-5ff3-bd2c-89434c006143",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 17.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind 3 Lernkarten fällig. Du kannst sie jetzt in der Kartenansicht üben. Sag mir danach Bescheid, dann machen wir mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "31148286-b8db-57a7-8da2-2e0479240a2c",
+      "practiceScopeId": "chemistry-q1",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die drei Lernkarten geübt und bewertet. Lass uns mit dem nächsten Lernziel weitermachen.",
+   "coach": [
+    "Jetzt setze ich das vom System gewählte nächste Ziel aktiv.",
+    "Dein aktives Lernziel: Pfirsichduft aus einer Kette\n\nDas ist eine Prüfung mit maximal 12 Punkten. Du bearbeitest sie allein und gibst am Ende alles auf einmal ab. Bis dahin kann ich nichts prüfen und keine Hinweise geben. Wenn du nur Teile abgibst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\n**Aufgabe**\n\nZum Duft reifer Pfirsiche gehört ein Ester, in dessen Molekül ein Ring steckt. Für Lebensmittel lässt man Hefen die Vorstufe bilden, die 4-Hydroxydecansäure:\n\n$$\\mathrm{CH_3{-}(CH_2)_5{-}CH(OH){-}CH_2{-}CH_2{-}COOH}$$\n\nErwärmt man sie mit ein paar Tropfen Schwefelsäure, schließt sich jedes Molekül zu einem Ring, und ein Molekül Wasser wird frei. Die Kohlenstoffatome zählst du von rechts: Nummer 1 gehört zur Carboxygruppe, an Nummer 4 sitzt die Hydroxygruppe.\n\n**A · Eine Kette, ein Ring**\n\n1. Erkläre Schritt für Schritt, wie aus der Kette der fertige Ester mit dem Ring wird. Sag jedes Mal, welches Elektronenpaar wohin geht, welche Bindung entsteht und welche sich löst. Welche Ladung trägt das Teilchen nach jedem Teilschritt? Worte genügen, Teilgleichungen sind auch erlaubt. Welche Atome bilden den Ring?\n\n2. Für einen Modellversuch nimmst du an: In jedem Molekül der 4-Hydroxydecansäure ist genau ein Sauerstoffatom ein $\\mathrm{^{18}O}$, und es sitzt immer in derselben Gruppe. Das Wasser wird sofort entfernt, damit nichts rückwärts läuft. Genau die Hälfte der Wassermoleküle enthält $\\mathrm{^{18}O}$.\n   - In welcher Gruppe saß das schwere Atom?\n   - Erkläre am Bau des Teilchens, aus dem das Wasser weggeht, warum es gerade die Hälfte ist.\n   - Wo steckt $\\mathrm{^{18}O}$, wenn es nicht im Wasser ist?\n\n3. 4-Aminobutansäure, $\\mathrm{H_2N{-}CH_2{-}CH_2{-}CH_2{-}COOH}$, kommt in Tomaten vor. Auch aus ihr kann ein Ring entstehen, mit einer Amidbindung. Bei Raumtemperatur geschieht das nicht. Ihre Kristalle lösen sich gut in Wasser und schmelzen erst bei etwa $200\\,\\mathrm{^\\circ C}$. Beim Schmelzen entweicht Wasserdampf, und der Ring bleibt übrig. Die Ringverbindung schmilzt schon bei $25\\,\\mathrm{^\\circ C}$.\n   - Welche Teilchen bilden die Kristalle?\n   - Warum schließt sich der Ring nicht bei Raumtemperatur, beim starken Erhitzen aber doch?\n   - Erkläre auch die beiden Schmelztemperaturen mit der Anziehung zwischen den Teilchen.\n\n**B · Ein paar Tropfen für beide**\n\nNora möchte den Ring aus 4-Aminobutansäure ohne starkes Erhitzen herstellen. Sie sagt: „Beim Pfirsichduft reichen ein paar Tropfen Säure für unzählige Moleküle. Also nehme ich sie auch hier, dann schließt sich der Ring schon bei Raumtemperatur.\"\n\n- Warum reichen beim Pfirsichduft wirklich ein paar Tropfen?\n- Was geschieht mit den zugesetzten Protonen bei der 4-Aminobutansäure?\n- Begründe, ob sich der Ring jetzt schließen kann, und beurteile Noras Plan.\n\nSag Bescheid, wenn du alles zusammen abgibst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b92bfa45-b500-5647-8fd2-a14b708aaf59"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Die Prüfung „Pfirsichduft aus einer Kette\" wartet noch auf dich. Dein bisheriger Fortschritt ist gespeichert. Schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Pfirsichduft aus einer Kette\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher kann ich dir keine Hinweise geben und keinen Teil prüfen oder besprechen. Du kannst höchstens **12 Punkte** erreichen. Antworten kannst du schriftlich oder gesprochen geben.\n\n---\n\n**Aufgabe**\n\nZum Duft reifer Pfirsiche gehört ein Ester, in dessen Molekül ein Ring steckt. Für Lebensmittel lässt man Hefen die Vorstufe bilden, die 4-Hydroxydecansäure:\n\n\\[\n\\mathrm{CH_3{-}(CH_2)_5{-}CH(OH){-}CH_2{-}CH_2{-}COOH}\n\\]\n\nErwärmt man sie mit ein paar Tropfen Schwefelsäure, schließt sich jedes Molekül zu einem Ring, und ein Molekül Wasser wird frei. Die Kohlenstoffatome zählst du von rechts: Nummer 1 gehört zur Carboxygruppe, an Nummer 4 sitzt die Hydroxygruppe.\n\n**A · Eine Kette, ein Ring.**\n\n1. Erkläre Schritt für Schritt, wie aus der Kette der fertige Ester mit dem Ring wird.\n   - Sag jedes Mal, welches Elektronenpaar wohin geht, welche Bindung entsteht und welche sich löst.\n   - Welche Ladung trägt das Teilchen nach jedem Teilschritt?\n   - Worte genügen, Teilgleichungen sind auch erlaubt.\n   - Welche Atome bilden den Ring?\n\n2. Für einen Modellversuch nimmst du an: In jedem Molekül der 4-Hydroxydecansäure ist genau ein Sauerstoffatom ein \\(\\mathrm{^{18}O}\\), und es sitzt immer in derselben Gruppe. Das Wasser wird sofort entfernt, damit nichts rückwärts läuft. Genau die Hälfte der Wassermoleküle enthält \\(\\mathrm{^{18}O}\\).\n   - In welcher Gruppe saß das schwere Atom?\n   - Erkläre am Bau des Teilchens, aus dem das Wasser weggeht, warum es gerade die Hälfte ist.\n   - Wo steckt \\(\\mathrm{^{18}O}\\), wenn es nicht im Wasser ist?\n\n3. 4-Aminobutansäure, \\(\\mathrm{H_2N{-}CH_2{-}CH_2{-}CH_2{-}COOH}\\), kommt in Tomaten vor. Auch aus ihr kann ein Ring entstehen, mit einer Amidbindung. Bei Raumtemperatur geschieht das nicht. Ihre Kristalle lösen sich gut in Wasser und schmelzen erst bei etwa \\(200\\,\\mathrm{^\\circ C}\\). Beim Schmelzen entweicht Wasserdampf, und der Ring bleibt übrig. Die Ringverbindung schmilzt schon bei \\(25\\,\\mathrm{^\\circ C}\\).\n   - Welche Teilchen bilden die Kristalle?\n   - Warum schließt sich der Ring nicht bei Raumtemperatur, beim starken Erhitzen aber doch?\n   - Erkläre auch die beiden Schmelztemperaturen mit der Anziehung zwischen den Teilchen.\n\n**B · Ein paar Tropfen für beide.**\n\nNora möchte den Ring aus 4-Aminobutansäure ohne starkes Erhitzen herstellen. Sie sagt: „Beim Pfirsichduft reichen ein paar Tropfen Säure für unzählige Moleküle. Also nehme ich sie auch hier, dann schließt sich der Ring schon bei Raumtemperatur.“\n\n- Warum reichen beim Pfirsichduft wirklich ein paar Tropfen?\n- Was geschieht mit den zugesetzten Protonen bei der 4-Aminobutansäure?\n- Begründe, ob sich der Ring jetzt schließen kann, und beurteile Noras Plan.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es vorliegt. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b92bfa45-b500-5647-8fd2-a14b708aaf59"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Pfirsichduft aus einer Kette**\n\n**A1: Von der Kette zum Ring**\n\nSchritt 1, Protonierung: Ein freies Elektronenpaar am Carbonyl-O (C=O) der Carboxygruppe bindet ein H⁺ aus der Schwefelsäure. Es entsteht eine neue O–H-Bindung. Das Teilchen ist jetzt ein Kation (+1). Die positive Ladung ist über C1 und beide O verteilt (Mesomerie). C1 ist dadurch stark elektrophil.\n\nSchritt 2, Ringschluss: Ein freies Elektronenpaar am O der Hydroxygruppe an C4 greift C1 an. Es entsteht eine neue O–C1-Bindung. Die C=O-π-Bindung löst sich, ihr Elektronenpaar wandert zum O und bildet dort eine OH-Gruppe. Dieser Zwischenstoff ist ein Oxonium-Ion (+1). Am C1 sitzen nun zwei OH-Gruppen und der Ring-O.\n\nSchritt 3, Protonenübertragung: Das H⁺ am Ring-O wandert auf eine der OH-Gruppen an C1. Dazu bildet ein freies Elektronenpaar dieses OH eine neue O–H-Bindung, die O–H-Bindung am Ring-O löst sich. Es entsteht –OH₂⁺ (Ladung +1).\n\nSchritt 4, Wasserabspaltung: Das Elektronenpaar der C1–OH₂⁺-Bindung geht an den Sauerstoff. Die C–O-Bindung löst sich, H₂O verlässt das Molekül. C1 trägt nun die positive Ladung (+1), stabilisiert durch die freien Elektronenpaare der verbleibenden OH-Gruppe und des Ring-O.\n\nSchritt 5, Deprotonierung: Das Elektronenpaar der O–H-Bindung der verbliebenen OH-Gruppe wird zur C=O-Doppelbindung. Das H⁺ geht ab und regeneriert den Katalysator. Das Teilchen ist neutral (0). Es ist ein Lacton, das γ-Decalacton.\n\nRingatome: C1, C2, C3, C4 und der Sauerstoff, der vorher die OH-Gruppe an C4 war. Das ist ein Fünfring.\n\n**A2: Markierung mit ¹⁸O**\n\n- Das schwere Atom saß in der Carboxygruppe. Säße es in der OH-Gruppe an C4, würde es zum Ring-O und bliebe im Ester. Dann enthielte nie ein Wassermolekül ¹⁸O (0 % statt 50 %).\n- Warum genau die Hälfte: Das Wasser geht aus dem Teilchen weg, bei dem C1 zwei OH-Gruppen und den Ring-O trägt. Nach der Protonenübertragung sind die beiden OH-Gruppen gleichwertig, denn eine stammt aus dem früheren C=O, die andere aus dem früheren O–H. Welche als H₂O geht, ist Zufall. Die Wahrscheinlichkeit ist also 50 : 50, und genau die Hälfte der Wassermoleküle enthält ¹⁸O.\n- Wenn ¹⁸O nicht im Wasser ist, steckt es im Lacton in der C=O-Gruppe (Carbonylgruppe). Im Ring-O steckt es nicht.\n\n**A3: 4-Aminobutansäure**\n\n- Die Kristalle bestehen aus Zwitterionen, ⁺H₃N–(CH₂)₃–COO⁻. Das ist ein Ionengitter, die Teilchen halten über Ionenbindungen und Ladungsanziehung zusammen.\n- Bei Raumtemperatur: Das N ist als –NH₃⁺ protoniert und hat kein freies Elektronenpaar. Es ist also nicht nukleophil. Das Carboxylat –COO⁻ ist kaum elektrophil. Außerdem liegen die Teilchen fest im Gitter.\n- Beim starken Erhitzen: Es gibt genug Energie, um das Gitter zu überwinden. Ein H⁺ geht vom NH₃⁺ zurück zum COO⁻. Dann liegen freies –NH₂ und –COOH vor. Das N greift mit seinem Elektronenpaar C1 an, es entsteht die Amidbindung, und Wasser entweicht als Dampf. Das verschiebt das Gleichgewicht zum Ring.\n- Schmelztemperaturen: Im Ionengitter wirken starke Ionenbindungen, deshalb schmilzt die Aminosäure erst bei ca. 200 °C. Das Lactam ist neutral. Zwischen seinen Molekülen wirken nur Dipol-Dipol-Kräfte und Wasserstoffbrücken (N–H···O=C). Sie sind viel schwächer, deshalb schmilzt es schon bei 25 °C.\n\n**B: Noras Plan**\n\n- Beim Pfirsichduft ist H⁺ ein Katalysator. Es wird in Schritt 1 gebunden und in Schritt 5 zurückgebildet, es wird also nicht verbraucht. Deshalb reichen wenige Tropfen für unzählige Moleküle.\n- Bei der 4-Aminobutansäure bindet das H⁺ an die Aminogruppe, denn das Amin ist die stärkere Base. Es entsteht –NH₃⁺. Das H⁺ wird verbraucht und nicht zurückgegeben, solange Säure im Überschuss ist.\n- Der Ring kann sich so nicht schließen. Das N hat kein freies Elektronenpaar mehr und kann C1 nicht angreifen. Zusätzliche Säure macht das Amin also noch weniger reaktiv.\n- Beurteilung: Noras Plan ist falsch. Sie überträgt das Katalysatorprinzip der Veresterung falsch auf eine Amidbildung. Sinnvoll wären Erhitzen mit Wasserentzug oder ein aktiviertes Carbonsäure-Derivat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **bestanden**: **11,5 von 12 Punkten**. Das Lernziel „Pfirsichduft aus einer Kette“ ist damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Kette zu Ring (3 von 3):** Dein Mechanismus stimmt in der Reihenfolge und in den Ladungen.\n  - Protonierung am Carbonyl-O, dann Angriff der OH-Gruppe an C4 auf C1.\n  - Protonenwanderung zur OH-Gruppe, die abgeht, dann Wasserabspaltung.\n  - Deprotonierung zum neutralen Lacton.\n  - Die Ladung ist nach jedem Schritt richtig angegeben, nur das Endprodukt ist neutral.\n  - Der Fünfring aus C1 bis C4 und einem Sauerstoffatom ist richtig.\n- **A2, ¹⁸O-Markierung (3 von 3):**\n  - Das schwere Atom saß in der Carboxygruppe.\n  - Vor der Wasserabgabe tragen zwei gleichwertige OH-Gruppen an C1 das Wasser. Daraus ergibt sich das Verhältnis 50 : 50.\n  - Der Rest bleibt als C=O im Lacton.\n- **A3, 4-Aminobutansäure (3 von 3):**\n  - Die Kristalle bestehen aus Zwitterionen. Dem Stickstoff fehlt dort das freie Elektronenpaar.\n  - Beim Erhitzen wandern Protonen zurück, der Stickstoff greift an und Wasser entweicht.\n  - Die Schmelztemperaturen erklärst du mit Ionenanziehung im Kristall und schwächeren Kräften beim ungeladenen Amid. Die Wasserstoffbrücken sind ebenfalls richtig.\n- **B, Noras Plan (2,5 von 3):**\n  - Richtig: Beim Pfirsichduft wird das Proton im letzten Schritt zurückgebildet, die Säure ist ein Katalysator. Bei der Aminosäure fehlt dem Stickstoff das freie Elektronenpaar, Noras Plan scheitert also.\n  - Ungenau: Du schreibst, das zugesetzte H⁺ binde an die Aminogruppe. Im Zwitterion ist der Stickstoff aber schon protoniert. Die zusätzlichen Protonen binden an die negativ geladene Gruppe –COO⁻ und bleiben dort. Das hätte den halben Punkt gekostet.\n\nInsgesamt war das eine sehr saubere Abgabe.\n\nAls Nächstes steht „Stereozentren erkennen“ an. Möchtest du damit weitermachen, oder hast du erst noch Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+      "expectedStateVersion": 14,
+      "earnedPoints": 11.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9e73a6e2-f71d-5a4f-b03f-120fe66ef7ad",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b92bfa45-b500-5647-8fd2-a14b708aaf59",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 27.2
+   }
+  }
+ ]
+}

@@ -179,6 +179,12 @@ class MathematicsPathBReplayTest(unittest.TestCase):
         for goal in (dict(new, resourceLinks=[]), dict(new, resourceLinks=[new['resourceLinks'][0]] * 2)):
             with self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
                 restore(goal, former)
+        # An English picture text that came later leaves the picture again. Any other field was there before.
+        english = dict(new, resourceLinks=[dict(new['resourceLinks'][0], altTextEn='New'), new['resourceLinks'][1]])
+        self.assertEqual(restore(english, dict(former, picture=dict(former['picture'], altTextEn=None))), old)
+        for added in (dict(titleEn=None), dict(url=None), dict(altTextEn='New')):
+            with self.subTest(added=added), self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
+                restore(english, dict(former, picture=dict(former['picture'], **added)))
         for key, previous in (('group', dict(title='Alt')), ('missing', former)):
             with self.assertRaisesRegex(ValueError, 'Invalid Mathematics goal edition'):
                 restore(new, previous, key=key)

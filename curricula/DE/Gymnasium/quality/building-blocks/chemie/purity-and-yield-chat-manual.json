@@ -1,0 +1,985 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cbc1c8b0-159c-58b7-9e08-0fedb9b1d473",
+ "label": "purity-and-yield",
+ "title": "Reinheit und Ausbeute",
+ "taskId": "195c8530-f6fc-5251-bdcd-2a95f0290647",
+ "contentSha256": "sha256:d038e30ff322d1e8e115352362a60b78c498bba2b3ae5676f739b8591e9605dc",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c9ceeb5a957297e0e121dcd6cab3af08107a5bfe79862059b5dbab4602f7425e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 13,
+  "sequence": [
+   "counting-particles-by-weighing",
+   "from-mass-to-amount-of-substance",
+   "equal-volumes-equal-numbers-of-particles",
+   "predicting-amounts-in-reactions",
+   "identifying-an-unknown-gas",
+   "purity-and-yield",
+   "concentration-and-ph",
+   "which-acid-wins",
+   "tracking-electrons-with-oxidation-numbers",
+   "noble-and-base-metals",
+   "settling-a-question-with-your-own-data",
+   "finer-than-shells"
+  ],
+  "leftOpen": [
+   "Eine Säure-Base-Titration praktisch planen, durchführen und auswerten",
+   "Eigene saure Proben qualitativ und quantitativ untersuchen"
+  ],
+  "status": "interrupted",
+  "turns": 166,
+  "conversations": 26,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-e1/manual/walk-manual-transcript-166.json",
+   "finalSha256": "sha256:68420bd15422641adf34277daa3384cb62a68aa1e8708310ca26fc0058e792cf",
+   "sha256": "sha256:db02436b11bce107a4925488f95b06fbf9a5c28efdf7adef7f7ce7588c4835df",
+   "bytes": 659274,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 40,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 65,
+   "firstGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 64
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+     "completed": true,
+     "turn": 66,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+     "completed": true,
+     "turn": 70,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 11,
+   "stoppedAtGoalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "195c8530-f6fc-5251-bdcd-2a95f0290647",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f5afac6ebcd0f77ba180826917e4c0a9f275501f8eeb4ffb23624464fa1900a9",
+    "rubricRevision": "sha256:daf389ea03f43fabb39dfe46f3d971b79e3c3e504d5d407460e049cef86d0381",
+    "fingerprint": "sha256:1d288f7c329dc0071309b9bda4bdcbf5b3c5a12a5dd76f14dc89dced4f29c1e3",
+    "passedAt": "2026-12-24T14:40:28.383897Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 71,
+   "taskCoverage": 1,
+   "handedInTurn": 72,
+   "evaluatedInTurn": 72,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 72,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 72,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f5afac6ebcd0f77ba180826917e4c0a9f275501f8eeb4ffb23624464fa1900a9",
+    "rubricRevision": "sha256:daf389ea03f43fabb39dfe46f3d971b79e3c3e504d5d407460e049cef86d0381",
+    "fingerprint": "sha256:1d288f7c329dc0071309b9bda4bdcbf5b3c5a12a5dd76f14dc89dced4f29c1e3",
+    "passedAt": "2026-12-24T14:40:28.383897Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+   "toTitle": "pH-Wert einer Lösung aus ihrer Herstellung vorhersagen",
+   "to": {
+    "block": "concentration-and-ph",
+    "unitId": "bc90ce44-cb7a-533c-923f-2fe2ffff322e"
+   },
+   "turn": 73,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 64,
+   "goalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 71,
+   "goalId": "195c8530-f6fc-5251-bdcd-2a95f0290647",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 73,
+   "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T14:36:50.960Z",
+   "endedAt": "2026-12-24T14:38:13.955Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T14:38:14.775Z",
+   "endedAt": "2026-12-24T14:41:12.503Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b732c780-beb8-55f3-8503-edd6b8677a3a": "Massenbilanzen physikalischer Trennungen prüfen",
+  "e7c3d20e-4b13-560b-b8ee-c5abca8cc624": "Stoffe isolieren, reinigen und Ausbeute beurteilen",
+  "195c8530-f6fc-5251-bdcd-2a95f0290647": "Salpeter aus einem Gemisch",
+  "f1ed86f0-534d-57d7-8952-a004a331cc54": "pH-Wert einer Lösung aus ihrer Herstellung vorhersagen",
+  "02634fdd-c8ba-591a-b240-77129b1bebb8": "Konzentrationen durch Säure-Base-Titration bestimmen"
+ },
+ "cost": {
+  "coachUsd": 2.0303,
+  "learnerUsd": 0.1901,
+  "totalUsd": 2.2204
+ },
+ "startedAt": "2026-12-24T14:36:50.960Z",
+ "finishedAt": "2026-12-24T14:41:12.503Z",
+ "transcript": [
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Massenbilanzen physikalischer Trennungen prüfen\n\nDieses Ziel gehört zur Einheit „Reinheit und Ausbeute“. Die Frage dahinter: Nach einer Trennung fehlt scheinbar Masse. Wo ist sie geblieben, und war die Trennung gut?\n\n**Kurz die Idee, an einem Beispiel:**\n\nEine Gruppe trennt 50,0 g Streusalz in Salz und Sand. Am Ende wiegt sie 17,6 g Salz und 30,9 g Sand, zusammen 48,5 g. Es fehlen also 1,5 g.\n\n1. **Systemgrenze festlegen:** Masse verschwindet nicht, sie liegt nur dort, wo du nicht gewogen hast. Lege deshalb fest, was du mitzählst. Zählst du nur die beiden trockenen Produkte, fehlt etwas. Zählst du alles, was aus dem Gemisch kam, muss die Bilanz aufgehen.\n2. **Fehlende Masse mit Messungen belegen:**\n   - Das Filterpapier ist nach dem Trocknen 0,6 g schwerer. Dort hängt noch Sand mit etwas Salz.\n   - Eine Vergleichsprobe zeigt: In 50,0 g Streusalz stecken 0,9 g Wasser. Das ist beim Eindampfen entwichen.\n   - Damit geht die Bilanz auf: 17,6 + 30,9 + 0,6 + 0,9 = 50,0 g.\n   - Wichtig: Jeder Posten muss gemessen sein. „Der Rest ist wohl verdunstet“ ist keine Prüfung.\n3. **Gewonnene Masse und Rückgewinnungsgrad auseinanderhalten:** 17,6 g Salz sind die gewonnene Masse. Ob das viel ist, weißt du erst, wenn du den Anfangsgehalt kennst. Besteht das Streusalz zu 36 % aus Salz, waren 18,0 g drin. Dann ist der Rückgewinnungsgrad 17,6 / 18,0 ≈ 98 %.\n\nDie Bilanz beantwortet also die Frage, wo die Masse geblieben ist. Für die Frage, wie viel vom gesuchten Stoff du bekommen hast, brauchst du zusätzlich den Anfangsgehalt.\n\n---\n\n**Deine Aufgabe: „Was fehlt nach dem Kaffeekochen?“**\n\nIn eine Kaffeemaschine kommen 60,0 g trockenes Kaffeepulver und 1000,0 g Wasser. Danach wiegt der Kaffee 885,0 g und der nasse Kaffeesatz 150,0 g. Die ganze Maschine stand mit allem Inhalt während des Brühens auf einer Waage. Sie wurde dabei um 25,0 g leichter.\n\na) Stell eine Bilanz auf und nenne die Systemgrenze, die du dafür wählst.\n\nb) Der Kaffeesatz wiegt nach dem Trocknen noch 48,0 g. Was ist aus dem übrigen Pulver geworden?\n\nc) Der Kaffee enthält 0,60 g Koffein. Jemand möchte wissen, welcher Anteil des Koffeins aus dem Pulver gelöst wurde. Was fehlt dafür? Rechne den Anteil aus, wenn das Pulver 0,72 g Koffein enthielt.\n\nZeig mir deinen Rechenweg. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1ed86f0-534d-57d7-8952-a004a331cc54"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Massenbilanzen physikalischer Trennungen prüfen\n\nDarum geht es in der Einheit „Reinheit und Ausbeute“: Masse verschwindet bei einer Trennung nicht. Sie kann aber an einer Stelle landen, die du nicht mitgewogen hast. Wenn also scheinbar etwas fehlt, gehst du in drei Schritten vor:\n\n1. **Systemgrenze festlegen:** Was zählst du mit? Nur die trockenen Produkte oder alles, was das Gemisch verlassen hat?\n2. **Fehlende Masse mit Messwerten erklären:** Zum Beispiel Rückstände im Filterpapier oder Wasser, das beim Eindampfen entweicht. Jeder Posten muss gemessen sein. „Der Rest ist wohl verdunstet“ reicht als Erklärung nicht.\n3. **Gewonnene Masse und Rückgewinnungsgrad auseinanderhalten:** Wie viel Gramm du gewonnen hast, sagt noch nichts darüber, wie gut die Trennung war. Einen Prozentwert kannst du nur ausrechnen, wenn du weißt, wie viel vom Stoff am Anfang im Gemisch war.\n\nFalls du mit diesem Ziel schon angefangen hast, sag mir kurz, was du schon gelöst hast. Sonst leg gleich mit dieser Aufgabe los:\n\n**Was fehlt nach dem Kaffeekochen?**\n\nIn eine Kaffeemaschine kommen 60,0 g trockenes Kaffeepulver und 1000,0 g Wasser. Danach wiegen der Kaffee 885,0 g und der nasse Kaffeesatz 150,0 g. Die ganze Maschine mit allem Inhalt stand während des Brühens auf einer Waage. Sie wurde um 25,0 g leichter.\n\na) Stell eine Bilanz auf und nenne die Grenze, die du dafür wählst.\nb) Der Kaffeesatz wiegt nach dem Trocknen noch 48,0 g. Was ist aus dem übrigen Pulver geworden?\nc) Der Kaffee enthält 0,60 g Koffein. Jemand möchte wissen, welcher Anteil des Koffeins aus dem Pulver gelöst wurde. Was fehlt dafür? Rechne den Anteil aus, wenn das Pulver 0,72 g Koffein enthielt.\n\nSchreib mir deine Lösung mit Rechenweg. Wenn du irgendwo hängst, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1ed86f0-534d-57d7-8952-a004a331cc54"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1ed86f0-534d-57d7-8952-a004a331cc54"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.3
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Bilanz**\nAls Grenze nehme ich die Maschine mit allem, was drin ist, also so, wie sie auf der Waage steht.\n\n- Hinein: 60,0 g Pulver + 1000,0 g Wasser = 1060,0 g\n- Am Ende gewogen: 885,0 g Kaffee + 150,0 g nasser Satz = 1035,0 g\n- Differenz: 1060,0 g − 1035,0 g = 25,0 g\n\nDas passt genau zu den 25,0 g, um die die Maschine leichter wurde. Diese Masse hat die Grenze verlassen, vermutlich als Wasserdampf. Die Waage zeigt nur, *dass* etwas entwichen ist, nicht *was*.\n\n**b) Das übrige Pulver**\n60,0 g − 48,0 g = 12,0 g fehlen im trockenen Satz. Sie müssten sich im Wasser gelöst haben und jetzt im Kaffee sein (wenn sonst nirgends etwas hängen geblieben ist).\n\nProbe über das Wasser:\n- im nassen Satz: 150,0 g − 48,0 g = 102,0 g\n- im Kaffee: 885,0 g − 12,0 g = 873,0 g\n- Summe mit Dampf: 102,0 g + 873,0 g + 25,0 g = 1000,0 g ✓\n\nDie Probe geht auf. Sie ist aber kein unabhängiger Beweis für die 12 g, weil ich die Zahl dabei schon benutzt habe.\n\n**c) Koffein**\nDie 0,60 g allein reichen nicht, man muss auch wissen, wie viel Koffein vorher im Pulver war. Mit 0,72 g:\n\nAnteil = 0,60 g / 0,72 g = 0,833, also etwa **83 %**\n\nDie restlichen 0,12 g sind vermutlich noch im nassen Satz. Das wurde aber nicht gemessen.",
+   "coach": [
+    "Sehr sauber gelöst. Du hast in allen drei Teilen gezeigt, worauf es ankommt:\n\n- **Systemgrenze und Bilanz:** Du hast die Grenze klar benannt (Maschine mit Inhalt auf der Waage). Die Bilanz geht mit den gemessenen 25,0 g Gewichtsverlust auf 1060,0 g auf. Dein Hinweis, dass die Waage nur zeigt, *dass* etwas entwichen ist und nicht *was*, ist genau die richtige Vorsicht.\n- **Fehlende Masse mit Messwerten erklärt:** Du hast die 12,0 g aus dem trockenen Pulver und dem trockenen Satz hergeleitet. Die Probe über das Wasser ist ein gutes Extra. Und du hast richtig erkannt, dass sie kein unabhängiger Beweis ist, weil die 12 g schon drinstecken.\n- **Gewonnene Menge vs. Anteil:** Du hast den fehlenden Anfangsgehalt als Lücke erkannt und dann korrekt etwa 83 % berechnet. Gut auch, dass du die restlichen 0,12 g Koffein ausdrücklich als nicht gemessen gekennzeichnet hast.\n\nDamit hast du nach meiner Einschätzung **dieses Lernziel gemeistert, und es ist gespeichert.** 🎉\n\nAls Nächstes würde **„Stoffe isolieren, reinigen und Ausbeute beurteilen“** passen. Dabei gewinnst du einen Stoff aus einem Gemisch, reinigst ihn und beurteilst, wie rein das Produkt ist und wie hoch die Ausbeute war. Sollen wir damit weitermachen, oder hast du zu dieser Aufgabe noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b732c780-beb8-55f3-8503-edd6b8677a3a",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e7c3d20e-4b13-560b-b8ee-c5abca8cc624"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stoffe isolieren, reinigen und Ausbeute beurteilen\n\nDas knüpft direkt an die Massenbilanzen an. Jetzt planst du die Trennung selbst und beurteilst danach zwei Dinge getrennt: **wie viel** du zurückbekommen hast und **wie rein** es ist.\n\n**Das Prinzip an einem Beispiel:** Benzoesäure ist mit Sand und Kochsalz verunreinigt. (Der Staub reizt Augen und Atemwege, also Schutzbrille tragen und nichts aufwirbeln.) Du suchst Eigenschaften, in denen sich die drei Stoffe unterscheiden:\n\n- Sand löst sich nicht in Wasser.\n- Kochsalz löst sich gut, egal ob das Wasser heiß oder kalt ist.\n- Benzoesäure löst sich heiß viel besser als kalt. Bei 20 °C bleiben in 100 mL nur 0,29 g gelöst.\n\nDaraus ergibt sich das **Umkristallisieren**:\n1. In möglichst wenig heißem Wasser lösen und heiß filtrieren. Der Sand bleibt im Filter.\n2. Abkühlen lassen. Die Benzoesäure kristallisiert aus, das Salz bleibt gelöst.\n3. Erneut filtrieren, mit wenig eiskaltem Wasser nachspülen und trocknen.\n\n**Ausbeute:** 2,00 g Kristalle aus 2,50 g ergeben 80 %. Das ist nicht unbedingt schlampig, denn 0,29 g mussten im kalten Wasser bleiben. Mehr als 2,21 g waren mit 100 mL also gar nicht zu holen.\n\n**Reinheit:** Die zeigt dir die Ausbeute nicht, dafür prüfst du eine Eigenschaft. Reine Benzoesäure schmilzt bei 122 °C innerhalb von 1–2 Grad. Ist sie verunreinigt, schmilzt sie früher und über einen größeren Bereich.\n\n**Praxistipp:** Wiegst du mehr, als überhaupt möglich ist, sind die Kristalle meist noch nass. Trockne also so lange und wiege erneut, bis sich die Masse nicht mehr ändert. Schreib jeden Messwert sofort auf.\n\n---\n\n**Aufgabe: Salz aus der Küche zurückgewinnen**\n\nMisch 20 g Kochsalz mit zwei Teelöffeln trockener Erde oder gebrauchtem, getrocknetem Kaffeesatz. Plane, wie du möglichst viel und möglichst reines Salz zurückbekommst, und führe es durch. Du brauchst eine Küchenwaage, Kaffeefilter und einen tiefen Teller. Wiege zuerst den leeren Teller. Lass das Wasser an einem warmen Ort verdunsten, statt es auf dem Herd einzukochen. Das gewonnene Salz isst du nicht.\n\n- Begründe jeden Schritt mit einer Eigenschaft der Stoffe.\n- Schreib die Massen vorher und nachher mit Uhrzeit auf.\n- Bestimme deine Ausbeute.\n- Überleg dir eine Prüfung der Reinheit, bei der du nichts probierst, und führe sie durch.\n- Wo ist der fehlende Rest geblieben?\n\nHeb dein Protokoll auf, du brauchst es für die Abschlussaufgabe.\n\n**Falls du gerade nicht experimentieren kannst,** werte zum Üben dieses Protokoll aus: eingesetzt 20 g, nach einem Tag 22 g, nach zwei Tagen 18 g, nach drei Tagen 18 g, Kristalle leicht bräunlich.\n\nWie möchtest du vorgehen: selbst experimentieren oder das Beispielprotokoll auswerten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1ed86f0-534d-57d7-8952-a004a331cc54"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, mach gern Schluss für heute. Massenbilanzen ist gespeichert. Mit „Stoffe isolieren, reinigen und Ausbeute beurteilen“ machst du nächstes Mal weiter. Bis bald und schöne Feiertage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stoffe isolieren, reinigen und Ausbeute beurteilen\n\nVielleicht hast du mit diesem Ziel schon angefangen. Sag mir dann kurz, was du schon gemacht hast, etwa ob du das Küchensalz-Experiment schon durchgeführt hast. Dann baue ich darauf auf.\n\n**Worum es geht:** Du sollst einen Stoff aus einem Gemisch zurückgewinnen und reinigen. Dafür nutzt du Eigenschaften, in denen sich die Stoffe unterscheiden. Am Ende beurteilst du zwei Dinge getrennt:\n- **Ausbeute:** Wie viel hast du zurückbekommen?\n- **Reinheit:** Wie sauber ist das Produkt?\n\n**Ein Beispiel:** Benzoesäure ist mit Sand und Kochsalz verunreinigt.\n- Sand löst sich nicht in Wasser.\n- Salz löst sich gut, egal ob das Wasser heiß oder kalt ist.\n- Benzoesäure löst sich gut in heißem Wasser, aber kaum in kaltem.\n\nSo gehst du vor:\n1. Alles in wenig heißem Wasser lösen.\n2. Heiß filtrieren: Der Sand bleibt im Filter.\n3. Abkühlen lassen: Die Benzoesäure kristallisiert aus, das Salz bleibt gelöst.\n4. Nochmal filtrieren, mit eiskaltem Wasser nachspülen und trocknen.\n\nAm Ende misst du den Schmelzpunkt. Liegt er eng bei 122 °C, ist die Benzoesäure rein.\n\n**Deine Aufgabe: Salz aus der Küche zurückgewinnen.** Wähle eine der beiden Varianten:\n\n**A) Selbst experimentieren:** Misch 20 g Kochsalz mit zwei Teelöffeln trockener Erde oder getrocknetem Kaffeesatz.\n- Plane, wie du möglichst viel und möglichst reines Salz zurückbekommst, und führe es durch.\n- Du brauchst eine Küchenwaage, Kaffeefilter und einen tiefen Teller. Wiege den leeren Teller zuerst.\n- Lass das Wasser an einem warmen Ort verdunsten, nicht auf dem Herd.\n- Begründe jeden Schritt mit einer Eigenschaft der Stoffe.\n- Schreib die Massen vorher und nachher mit Uhrzeit auf.\n- Bestimme deine Ausbeute.\n- Überlege dir eine Prüfung der Reinheit, bei der du nichts probierst, und führe sie durch.\n- Erkläre, wo der fehlende Rest geblieben ist.\n- Das gewonnene Salz isst du nicht. Heb dein Protokoll auf, du brauchst es für die Abschlussaufgabe.\n\n**B) Wenn du gerade nicht experimentieren kannst,** werte dieses Protokoll aus: eingesetzt 20 g Salz, nach einem Tag 22 g, nach zwei Tagen 18 g, nach drei Tagen 18 g, die Kristalle sind leicht bräunlich.\n- Welche Schritte hätten zu diesem Ergebnis geführt? Begründe jeden Schritt mit einer Stoffeigenschaft.\n- Welche Masse verwendest du für die Ausbeute, und warum? Wie hoch ist die Ausbeute?\n- Was sagt die Farbe über die Reinheit? Wie könnte man die Reinheit ohne Probieren genauer prüfen?\n- Wo ist der fehlende Rest geblieben?\n\nDu kannst auch erst einmal nur deine Idee schreiben. Bei Fragen erkläre ich gern mehr."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1ed86f0-534d-57d7-8952-a004a331cc54"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.8
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe Variante A mit Kaffeesatz gemacht.\n\n**Durchführung und Begründung**\n1. 20 g Salz mit 2 Teelöffeln trockenem Kaffeesatz gemischt.\n2. 80 ml warmes Wasser dazu und umgerührt. Salz ist wasserlöslich, der Kaffeesatz größtenteils nicht. 20 g brauchen mindestens etwa 56 ml (ca. 36 g Salz pro 100 g Wasser).\n3. Durch den Kaffeefilter filtriert: Die ungelösten Körner sind zu groß für die Poren, die Salzlösung läuft durch.\n4. Mit 20 ml Wasser nachgespült, um Salzlösung aus dem Kaffeesatz zu holen.\n5. Im tiefen Teller auf der Fensterbank über der Heizung stehen lassen: Wasser verdunstet, Salz nicht.\n\n**Messwerte** (leerer Teller: 312 g)\n\n| Zeitpunkt | Teller mit Inhalt | Inhalt |\n|---|---|---|\n| Tag 1, 10:00 (nach dem Filtrieren) | 401 g | 89 g Lösung |\n| Tag 2, 10:00 | 348 g | 36 g |\n| Tag 3, 10:00 | 331 g | 19 g |\n| Tag 3, 18:00 | 329 g | 17 g |\n| Tag 4, 10:00 | 329 g | 17 g |\n\n**Ausbeute:** Ich nehme die 17 g, weil sich die Masse nicht mehr ändert, das Salz also trocken sein sollte.\n17 g / 20 g · 100 % = **85 %**\n\n**Reinheit:** Die Kristalle sind hellbraun. Ich habe je 1 g von meinem Salz und von frischem Salz in je 20 ml Wasser gelöst und vor weißem Papier verglichen. Meine Lösung ist gelblich, die andere farblos. Krümel sehe ich keine. Also ist der Kaffeesatz abgetrennt, aber lösliche Farbstoffe aus dem Kaffee sind noch drin. Deshalb ist die echte Salzausbeute wohl etwas kleiner als 85 %.\n\n**Was schiefging und wo der Rest ist:** Beim Eingießen ist etwas Lösung über den Filterrand geschwappt, und ich musste neu filtrieren. Außerdem blieb nasser Kaffeesatz mit Salzlösung im Filter, und etwas Lösung hing im Becher. Am Tellerrand hat sich eine Kruste gebildet, die wurde aber mitgewogen und zählt nicht zum Verlust.\n\nEine Frage habe ich: Wie bekomme ich die braune Farbe raus? Umkristallisieren wie bei der Benzoesäure geht vermutlich schlecht, weil sich Salz kalt fast genauso gut löst wie heiß, oder?",
+   "coach": [
+    "Sehr gutes Protokoll! Ich halte **dieses Lernziel** für erreicht und habe es als gemeistert gespeichert. ✅\n\n**Was du gezeigt hast:**\n- **Jeden Schritt begründet:** Lösen (Löslichkeit), Filtrieren (Teilchengröße), Verdunsten (Wasser flüchtig, Salz nicht). Die Wassermenge hast du sogar mit der Löslichkeit nachgerechnet.\n- **Sauber protokolliert:** Leergewicht, Massen mit Uhrzeit, und du hast bis zur konstanten Masse gewartet. Die 17 g zu nehmen statt eines früheren Werts ist genau richtig.\n- **Ausbeute und Reinheit getrennt beurteilt:** 85 % Ausbeute, dazu eine eigene Reinheitsprüfung mit Vergleichsprobe, ohne zu probieren. Dass die braunen Stoffe in den 17 g mitgewogen sind und die echte Salzausbeute deshalb kleiner ist, ist ein starker Gedanke.\n- **Verluste erklärt:** übergeschwappte Lösung, Salzlösung im nassen Kaffeesatz und im Becher. Auch der Hinweis, dass die Randkruste kein Verlust ist, stimmt.\n\n**Zu deiner Frage mit der braunen Farbe:** Du hast recht. Kochsalz löst sich in kaltem Wasser (ca. 36 g pro 100 g) fast genauso gut wie in heißem (ca. 39 g). Beim Abkühlen fällt deshalb kaum etwas aus, und Umkristallisieren wie bei der Benzoesäure bringt wenig. Es gibt zwei bessere Wege:\n1. **Aktivkohle:** Gib etwas Aktivkohle in die Salzlösung (gibt es z. B. in der Apotheke). Rühre um, lass sie kurz einwirken und filtriere dann. Die Farbstoffe aus dem Kaffee lagern sich an der riesigen Oberfläche der Kohle an (Adsorption), das Salz bleibt gelöst. Das ist ein übliches Verfahren zum Entfärben.\n2. **Nicht ganz eindampfen:** Lass nur einen Teil des Wassers verdunsten und gieß die Restlösung ab, bevor alles trocken ist. Die Farbstoffe sind nur in kleiner Menge da und bleiben deshalb eher in der Restlösung. Die zuerst entstehenden Kristalle sind reiner. Dafür sinkt die Ausbeute: Das ist wieder das Hin und Her zwischen Reinheit und Ausbeute.\n\nAls Nächstes würde gut die Prüfung **„Salpeter aus einem Gemisch“** passen. Dort geht es um Kristallisation, Massenbilanz und Reinheit, also genau das, was du gerade gemacht hast. Möchtest du damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7c3d20e-4b13-560b-b8ee-c5abca8cc624",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "195c8530-f6fc-5251-bdcd-2a95f0290647"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.9,
+    "learner": 12
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Salpeter aus einem Gemisch\n\nDas ist eine Prüfung. Sie läuft wie eine schriftliche Arbeit: Du bearbeitest alle Teile allein und gibst dann alles auf einmal ab. Vorher kann ich nichts prüfen, bestätigen oder mit Tipps helfen. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Maximal erreichbar sind **20 Punkte**.\n\n---\n\nEin Gemisch enthält 90,0 g Kaliumnitrat (Salpeter) und 10,0 g Kochsalz. Beide Stoffe sind weiß. Die Tabelle zeigt, wie viel Gramm sich in 100 g Wasser höchstens lösen. Nimm an, dass sich die beiden Salze dabei nicht beeinflussen.\n\n| Temperatur | Kaliumnitrat | Kochsalz |\n| --- | --- | --- |\n| 20 °C | 31,6 g | 35,9 g |\n| 60 °C | 110 g | 37,1 g |\n\n**A · Vom Gemisch zum Kristall.** Eine Gruppe löst das Gemisch in 100 g Wasser bei 60 °C, kühlt auf 20 °C ab, filtriert und trocknet. Erkläre mit der Tabelle, warum dabei Kaliumnitrat vom Kochsalz getrennt wird. Warum hätte es nicht genügt, das Gemisch zu lösen und das ganze Wasser zu verdampfen? Wie viel Kaliumnitrat kann höchstens auskristallisieren?\n\nDas Protokoll nennt 61,0 g feuchte Kristalle und 136,5 g Filtrat. Das feuchte Filterpapier wiegt 1,6 g mehr als vorher, und das offene Becherglas hat beim Erwärmen 0,9 g verloren. Prüfe die Massenbilanz und nenne deine Grenze. Erst nach all diesen Wägungen spült die Gruppe die Kristalle mit eiskaltem Wasser und trocknet sie. Jetzt sind es 55,5 g, und eine Prüfung findet darin kein Kochsalz. Welchen Anteil des eingesetzten Kaliumnitrats hat die Gruppe gewonnen? Welche Angabe hätte dir für diesen Anteil gefehlt, wenn die Zusammensetzung des Gemischs unbekannt wäre?\n\nEine zweite Gruppe löst das gleiche Gemisch in fast kochendem Wasser und erhält bei 20 °C sogar 74,2 g reines, trockenes Kaliumnitrat. Wie viel Wasser hat sie verwendet, wenn nichts verloren ging? Warum wäre es keine gute Idee, nur 20 g Wasser zu nehmen?\n\n**B · Besser als möglich?** Vor dem Trocknen schrieb jemand aus der ersten Gruppe: „Wir haben 61,0 g, das ist mehr als erwartet. Und die Kristalle sind schneeweiß, also rein.“ Prüfe beide Aussagen. Mit welcher Untersuchung könnte man die Reinheit wirklich beurteilen?\n\n**C · Dein eigenes Salz.** Leg das Protokoll deiner eigenen Salztrennung vor. Das fertige Protokoll aus der Übung zählt hier nicht. Begründe dein Verfahren mit den Eigenschaften der Stoffe. Was hast du beachtet, damit der Versuch sicher ablief? Nenne die eingesetzte Masse, jede Wägung mit Zeitpunkt und deine Ausbeute. Beschreib, wie du die Reinheit geprüft und was du dabei gesehen hast. Welche Stelle deines Versuchs hat am meisten Salz gekostet, und was würdest du beim nächsten Mal ändern?\n\n---\n\nViel Erfolg! Schick mir deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "195c8530-f6fc-5251-bdcd-2a95f0290647",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "195c8530-f6fc-5251-bdcd-2a95f0290647",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f1ed86f0-534d-57d7-8952-a004a331cc54"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "195c8530-f6fc-5251-bdcd-2a95f0290647",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe**\n\n**A · Vom Gemisch zum Kristall**\n\n*Trennung:* In 100 g Wasser bei 60 °C lösen sich beide Salze vollständig (90 g < 110 g und 10 g < 37,1 g). Bei 20 °C bleiben nur 31,6 g Kaliumnitrat gelöst, der Rest kristallisiert aus. Die 10 g Kochsalz liegen unter 35,9 g und bleiben gelöst. Beim Filtrieren bleiben also die KNO₃-Kristalle im Filter, und das NaCl geht ins Filtrat.\n\n*Nur eindampfen:* Dann fallen am Ende beide Salze aus, und man hat wieder ein Gemisch.\n\n*Höchstmenge:* 90,0 g − 31,6 g = **58,4 g**\n\n*Massenbilanz:*\n- Vorher: 90,0 + 10,0 + 100 = 200,0 g\n- Nachher: 61,0 + 136,5 + 1,6 + 0,9 = 200,0 g\n\nDie Bilanz geht auf. Meine Grenze: Jede Wägung ist nur auf etwa 0,1 g genau, zusammen können also ein paar Zehntelgramm Abweichung unbemerkt bleiben. Außerdem zeigt die Bilanz nur, dass die Gesamtmasse stimmt, aber nicht, welcher Stoff wo steckt.\n\n*Anteil:* 55,5 g / 90,0 g = **61,7 %**. Bei unbekanntem Gemisch hätte mir der Massenanteil (Gehalt) an Kaliumnitrat gefehlt.\nDie 2,9 g Unterschied zu 58,4 g sind vermutlich vor allem beim Spülen in Lösung gegangen.\n\n*Zweite Gruppe:* Gelöst bleiben 90,0 − 74,2 = 15,8 g KNO₃.\nWasser = 15,8 g / 31,6 g · 100 g = **50 g**\nProbe: In 50 g Wasser lösen sich bis zu 17,95 g NaCl, die 10 g bleiben also gelöst.\n\n*Nur 20 g Wasser:* Bei 20 °C lösen sich darin nur 35,9 · 0,2 = 7,2 g NaCl. Etwa 2,8 g Kochsalz würden mit auskristallisieren, das Produkt wäre unrein. Außerdem entsteht ein dicker Kristallbrei, in dem viel Restlösung hängt, und vielleicht löst sich nicht einmal alles (dafür steht kein Wert in der Tabelle).\n\n**B · Besser als möglich?**\n\n„Mehr als erwartet“: Höchstens 58,4 g trockenes KNO₃ können auskristallisieren. Die 61,0 g sind feucht, enthalten also noch Wasser und darin gelöste Salze, auch NaCl. Das ist keine höhere Ausbeute.\n\n„Schneeweiß, also rein“: Das stimmt nicht als Begründung, weil Kochsalz auch weiß ist.\n\nUntersuchung: Eine Probe in destilliertem Wasser lösen und Silbernitratlösung zugeben. Eine weiße Trübung zeigt Chlorid und damit Kochsalz an. Zum Vergleich macht man dasselbe nur mit destilliertem Wasser.\n\n**C · Mein eigenes Salz**\n\n*Verfahren:* 20 g Kochsalz mit 2 Teelöffeln trockenem Kaffeesatz gemischt, in 80 ml warmem Wasser gelöst (Salz ist wasserlöslich, Kaffeesatz größtenteils nicht), durch einen Kaffeefilter filtriert (die ungelösten Teilchen werden zurückgehalten), mit 20 ml Wasser nachgespült und das Wasser auf der Fensterbank über der Heizung verdunsten lassen (Wasser ist flüchtig, Salz nicht).\n\n*Sicherheit:* Nur warmes Wasser, nicht auf dem Herd eingedampft, nichts probiert und das Salz nicht gegessen.\n\n*Massen:* eingesetzt 20 g Salz, leerer Teller 312 g\n\n| Zeitpunkt | Teller mit Inhalt | Inhalt |\n|---|---|---|\n| Tag 1, 10:00 | 401 g | 89 g |\n| Tag 2, 10:00 | 348 g | 36 g |\n| Tag 3, 10:00 | 331 g | 19 g |\n| Tag 3, 18:00 | 329 g | 17 g |\n| Tag 4, 10:00 | 329 g | 17 g |\n\n*Ausbeute:* 17 g / 20 g = **85 %** (Masse konstant). Das Produkt enthält noch Farbstoffe, die reine Salzausbeute ist also etwas kleiner.\n\n*Reinheit:* Die Kristalle sind hellbraun. Je 1 g in 20 ml Wasser vor weißem Papier verglichen: meine Lösung gelblich, die mit frischem Salz farblos, keine Krümel. Es sind also noch lösliche Kaffeestoffe drin.\n\n*Größter Verlust:* Ich vermute, es war die Salzlösung, die im nassen Kaffeesatz und Filter geblieben ist. Sicher weiß ich das nicht, weil ich die Verluste (auch Übergeschwapptes und Reste im Becher) nicht einzeln gewogen habe.\n\n*Nächstes Mal:* den Satz zweimal mit wenig Wasser nachspülen, an einem Löffelstiel entlang langsam eingießen, damit nichts überschwappt, und gegen die Farbe Aktivkohle verwenden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden mit **20 von 20 Punkten**! Ich halte die Prüfung **„Salpeter aus einem Gemisch“** für bestanden und habe sie als gemeistert gespeichert. 🎉\n\n**Bewertung nach Teilen:**\n\n- **A · Trennung und Höchstmenge (4/4):** Du hast richtig begründet, dass bei 60 °C beide Salze gelöst sind und bei 20 °C nur das Kaliumnitrat über die Löslichkeitsgrenze kommt. Das Kochsalz bleibt mit 10 g < 35,9 g gelöst. Auch richtig: Beim vollständigen Eindampfen bleibt wieder ein Gemisch. Die Höchstmenge von 58,4 g stimmt.\n- **A · Massenbilanz und Anteil (4/4):** 200,0 g vorher und nachher, 55,5 g / 90,0 g ≈ 62 %, und als fehlende Angabe der Gehalt an Kaliumnitrat. Alles richtig.\n- **A · Zweite Gruppe (4/4):** 15,8 g gelöst, also 50 g Wasser. Die Gegenprobe mit dem Kochsalz ist ein schöner Zusatz. Bei 20 g Wasser hast du sowohl das mitkristallisierende Kochsalz als auch die Frage genannt, ob sich überhaupt alles löst.\n- **B · Besser als möglich? (4/4):** Die 61,0 g enthalten anhaftende Lösung, und „weiß“ sagt nichts, weil Kochsalz auch weiß ist. Den Chloridnachweis mit Silbernitrat und Blindprobe hast du sauber beschrieben.\n- **C · Dein eigenes Salz (4/4):** Du hast ein eigenes Protokoll mit begründeten Schritten, Wägungen mit Uhrzeit, Ausbeute aus der konstanten Masse, Reinheitsprüfung mit Vergleichsprobe, Sicherheitsmaßnahmen und Verbesserungen vorgelegt. Gut, dass du ehrlich schreibst, dass du die einzelnen Verluste nicht gewogen hast.\n\n**Zum Vergleich mit der Musterlösung:**\n- **„Grenze“ in der Massenbilanz:** Gemeint war eher die *Bilanzgrenze*, also was alles dazugehört. Zur Bilanz gehört alles aus dem Becherglas. Das Spülwasser kam erst nach den Wägungen dazu und gehört nicht hinein. Du hast die Bilanz genau so aufgestellt und zusätzlich die Messgenauigkeit und die Grenze der Aussage genannt. Das ist gleichwertig.\n- **Reinheit prüfen:** Die Musterlösung nennt als zweite Möglichkeit noch den Vergleich der Schmelztemperatur mit reinem Kaliumnitrat, wie bei der Benzoesäure.\n\nAls Nächstes schlägt SkillPilot **„pH-Wert einer Lösung aus ihrer Herstellung vorhersagen“** vor. Zu deinem Thema würde auch die praktische **„Prüfung: Präparation, Reinigung und Ausbeute – Isolierung und Synthesereinigung“** passen. Willst du mit einem davon weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "195c8530-f6fc-5251-bdcd-2a95f0290647",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "195c8530-f6fc-5251-bdcd-2a95f0290647",
+      "expectedStateVersion": 70,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "195c8530-f6fc-5251-bdcd-2a95f0290647",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f1ed86f0-534d-57d7-8952-a004a331cc54"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 35.3,
+    "learner": 22.8
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: pH-Wert einer Lösung aus ihrer Herstellung vorhersagen\n\n**Einstiegsfrage:** Salzsäure mit c = 0,10 mol/L hat pH 1. Du nimmst 10 mL davon und füllst mit Wasser auf 100 mL auf. Ist die Lösung jetzt fast neutral? Was meinst du?\n\n**Kurz das Werkzeug dazu:**\n- **Konzentration:** c = n / V. Beim Verdünnen bleibt die Stoffmenge n gleich, nur das Volumen wächst. In 10 mL Säure mit 0,10 mol/L stecken 0,0010 mol. Auf 0,100 L verteilt sind das 0,010 mol/L, also ein Zehntel.\n- **Starke Säure:** Jedes HCl gibt sein Proton ab, also gilt c(H₃O⁺) = 0,010 mol/L = 10⁻² mol/L. Daraus folgt **pH = −lg c(H₃O⁺) = 2**. Rückwärts geht es auch: Zu pH 2,3 gehören 10⁻²·³ ≈ 0,0050 mol/L. Ein Zehntel der Konzentration bedeutet pH + 1, also ist die Lösung noch lange nicht neutral.\n- **Starke Base:** Aus jedem NaOH wird ein OH⁻-Ion. Bei 25 °C gilt **pH + pOH = 14**. Für Natronlauge mit 0,010 mol/L ist pOH = 2, also pH = 12.\n- **Plausibilität:** Eine Säure bleibt immer unter 7, egal wie stark du sie verdünnst. Messgeräte zeigen den pH-Wert oft auf 0,1 genau an. Erwartest du 12,0 und misst 11,9, passt das. Bei 11,5 stimmt etwas nicht.\n\n**Übung: Eine Lösung nach Maß**\n\n1. **Herstellen:** Stell 500 mL Natron-Lösung mit c = 0,50 mol/L her. Natron ist Natriumhydrogencarbonat (NaHCO₃) mit M = 84 g/mol. Du findest es im Supermarkt beim Backpulver, und es ist *nicht* die ätzende Natronlauge.\n   - Berechne die Masse, wiege sie ab, löse sie zuerst in weniger Wasser und fülle dann auf.\n   - Schreib auf, was du tatsächlich gewogen und gemessen hast.\n   - Wie genau ist deine Konzentration, wenn die Küchenwaage nur ganze Gramm anzeigt?\n2. **Rotkohltest:** Für Rotkohlsaft übergießt du klein geschnittene rohe Rotkohlblätter mit heißem Wasser und gießt ihn nach zehn Minuten ab. Gib etwas davon in eine kleine Probe deiner Lösung und beschreibe die Farbe. Rot steht für sauer, violett für neutral, blau bis grün für basisch. Passt das?\n3. **Rechnen:** 5,0 mL Salzsäure mit c = 1,0 mol/L werden auf 500 mL verdünnt. Welchen pH-Wert erwartest du? Jemand misst 2,4. Was könnte passiert sein?\n\nDu kannst gern mit der Einstiegsfrage oder Teil 3 anfangen, falls du gerade nicht in der Küche stehst. Bei Fragen erkläre ich gern mehr."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "02634fdd-c8ba-591a-b240-77129b1bebb8"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1ed86f0-534d-57d7-8952-a004a331cc54",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 29.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

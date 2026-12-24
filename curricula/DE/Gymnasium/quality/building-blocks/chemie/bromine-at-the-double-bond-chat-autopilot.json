@@ -1,0 +1,905 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1dd4011d-ddc3-573a-9f1e-ea3a357f2259",
+ "label": "bromine-at-the-double-bond",
+ "title": "Brom an der Doppelbindung",
+ "taskId": "91b0dede-a9cc-513c-b6d9-af8604fb68dc",
+ "contentSha256": "sha256:12c8770507faa081acb4f79c381a920889662bb800387dac628c36154d06ffe5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 19 the backend offered 3fb7dea4-f832-5e23-b518-68b13a655b92 with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendBuild": "367221d9b4f768e4da62c1e2418c32a3b5e08c88",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:2ae85b00a1d4374424ddf76181fdfefba20c6476d0fb3d16ec7292d41b39f8c8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:64ebf2ec92e0fe8a25fcf6f3b744ce2e4f61d50fccc72fbd0d7c723b26c1c327",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:26d575368c95799e01a1478c618370f0be3a5efdd88fd07b5896e4d69d85a858",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 15,
+  "sequence": [
+   "when-one-formula-is-not-enough",
+   "bromine-at-the-double-bond",
+   "from-monomer-to-plastic",
+   "polyesters-and-polyamides",
+   "tailor-made-plastics",
+   "judging-plastics",
+   "why-the-carboxy-group-is-acidic",
+   "forming-and-splitting-esters"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 102,
+  "conversations": 19,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q1-gk/autopilot/walk-autopilot-transcript-102.json",
+   "finalSha256": "sha256:d728a5c31de34121e17af98c72c9dd331a21c62323b177f4354fe04685f8bad1",
+   "sha256": "sha256:32c4b0f1d9800984db327099548c1882824507546c6dedfc64353f72e18c346c",
+   "bytes": 405211,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 50,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 12,
+   "firstGoalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+     "completed": true,
+     "turn": 25,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "622f09e5-a5bb-5ccf-919f-bae990c7c116",
+     "completed": true,
+     "turn": 28,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 22,
+   "conversation": 4,
+   "stoppedAtGoalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 5,
+   "turn": 23,
+   "newLearningSession": true,
+   "resumedAtGoalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "91b0dede-a9cc-513c-b6d9-af8604fb68dc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:24ad792db6cb486fef0751d19553a5d8829d387efebc1660dbb32c613e43b692",
+    "rubricRevision": "sha256:91949dc21c8361a8f32c292a6a0b0510826ed9b2dbfc0d72afd26453135e212b",
+    "fingerprint": "sha256:a8c9c4912780ffb8b2605d62318a798fc5c2281b2776ff1e3fcf4a538f7706f3",
+    "passedAt": "2026-12-24T15:15:22.045884Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 29,
+   "taskCoverage": 1,
+   "handedInTurn": 30,
+   "evaluatedInTurn": 30,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 30,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 30,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:24ad792db6cb486fef0751d19553a5d8829d387efebc1660dbb32c613e43b692",
+    "rubricRevision": "sha256:91949dc21c8361a8f32c292a6a0b0510826ed9b2dbfc0d72afd26453135e212b",
+    "fingerprint": "sha256:a8c9c4912780ffb8b2605d62318a798fc5c2281b2776ff1e3fcf4a538f7706f3",
+    "passedAt": "2026-12-24T15:15:22.045884Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "toTitle": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+   "to": {
+    "block": "radicals-in-chain-reactions",
+    "unitId": "c219686a-d0c5-5cf8-91e2-184a522e6b4b"
+   },
+   "turn": 30,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 21,
+   "goalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 25,
+   "goalId": "622f09e5-a5bb-5ccf-919f-bae990c7c116",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 28,
+   "goalId": "91b0dede-a9cc-513c-b6d9-af8604fb68dc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 30,
+   "goalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:09:30.584Z",
+   "endedAt": "2026-12-24T15:12:43.466Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:12:44.213Z",
+   "endedAt": "2026-12-24T15:15:34.990Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3fb7dea4-f832-5e23-b518-68b13a655b92": "Elektrophile Addition mechanistisch darstellen",
+  "17acbdec-5274-510f-8588-0eac164ebbe5": "Halogenreaktionen von Kohlenwasserstoffen vergleichen",
+  "622f09e5-a5bb-5ccf-919f-bae990c7c116": "Bindungsänderungen und Nachweise bei Halogenreaktionen deuten",
+  "91b0dede-a9cc-513c-b6d9-af8604fb68dc": "Eine Creme, die nicht ranzig wird",
+  "3c9bfa10-9a13-50cc-96c8-6213e28d6c54": "Halogenkohlenwasserstoffe quellenkritisch bewerten",
+  "3be2d0b7-c22f-57d4-886a-10fc04a629f5": "Radikalische Substitution nachvollziehen"
+ },
+ "cost": {
+  "coachUsd": 1.6117,
+  "learnerUsd": 0.332,
+  "totalUsd": 1.9437
+ },
+ "startedAt": "2026-12-24T15:09:30.584Z",
+ "finishedAt": "2026-12-24T15:15:34.990Z",
+ "transcript": [
+  {
+   "index": 12,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Radikalische Substitution nachvollziehen\n\nWir machen bei diesem Thema weiter. Falls du hier schon etwas gemacht hast: Was davon hast du schon gelöst oder verstanden, zum Beispiel die Startreaktion, die Kettenschritte oder den Kettenabbruch?\n\nDamit wir wissen, worum es geht, hier das Ausgangsexperiment: Eine Lehrkraft füllt im Abzug zwei Gläser mit Hexan (C₆H₁₄) und etwas Brom. Ein Glas wickelt sie in Alufolie, das andere stellt sie unter eine Lampe. Nach ein paar Minuten ist das beleuchtete Glas farblos, das dunkle ist noch braun.\n\n**Was meinst du: Warum reagiert Brom mit einem Alkan erst, wenn Licht darauf fällt?** Ein kleiner Tipp zum Nachdenken: Ein Mol Br–Br-Bindungen braucht 193 kJ zum Spalten, ein Mol C–H-Bindungen etwa 413 kJ. Ein Mol Lichtportionen (Photonen) aus sichtbarem Licht bringt höchstens etwa 300 kJ mit.\n\nSag mir einfach deine Idee, auch wenn du dir nicht sicher bist. Du kannst mich auch bitten, es dir direkt zu erklären."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3be2d0b7-c22f-57d4-886a-10fc04a629f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "ja",
+   "coach": [
+    "Dein aktives Lernziel: Elektrophile Addition mechanistisch darstellen\n\nDu kennst jetzt die Reaktion von Brom mit einem Alkan. Hier kommt der Gegenfall:\n\nEin reifer Apfel gibt **Ethen** ab, CH₂=CH₂. Das Gas lässt Früchte reifen, deshalb werden grüne Bananen neben einem Apfel schneller gelb. Im Abzug leitet eine Lehrkraft Ethen in eine braune Lösung von Brom, die kein Wasser enthält. Die Lösung wird schnell farblos, **auch im Dunkeln**. Mit dem Alkan Ethan passiert im Dunkeln dagegen gar nichts, wie du gerade beim Hexan gesehen hast.\n\n**Was hat Ethen, das Ethan fehlt, und warum braucht die Reaktion dann kein Licht?** Ein Tipp: Überleg, wie viele Elektronenpaare zwischen den beiden C-Atomen liegen und wo sie sich aufhalten. Und überleg, was eine solche Elektronenwolke mit einem Brommolekül macht, das sich ihr nähert.\n\nSag mir deine Idee, oder bitte mich, es direkt zu erklären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+      "expectedStateVersion": 14,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ethen hat eine C=C-Doppelbindung, und das zweite Elektronenpaar (π-Bindung) liegt ober- und unterhalb der Molekülebene, ist also gut angreifbar. Ich vermute, diese Elektronenwolke polarisiert das Br₂-Molekül, sodass die Br–Br-Bindung ungleich in Br⁺ und Br⁻ bricht und deshalb kein Licht für Radikale nötig ist.",
+   "coach": [
+    "Sehr gut, das ist der Kern. Eine Feinheit stimmt noch nicht ganz: Es entsteht kein freies Br⁺-Ion. Die Spaltung der Br–Br-Bindung und die neue Bindung zum Ethen passieren **gleichzeitig**. Schritt für Schritt sieht das so aus:\n\n**1. Polarisierung:** Br₂ ist eigentlich unpolar. Nähert es sich der Doppelbindung, drückt die negative Elektronenwolke seine Elektronen nach hinten. Das vordere Br-Atom wird δ⁺, das hintere δ⁻.\n\n**2. Erster Schritt, Bildung des Bromonium-Ions:** Das zweite Elektronenpaar der Doppelbindung (das π-Elektronenpaar) wandert zum vorderen Br-Atom und bildet eine neue Bindung. Gleichzeitig löst sich die Br–Br-Bindung, und **beide** Elektronen gehen mit dem hinteren Br-Atom weg. Es wird zum Bromid-Ion:\n\nCH₂=CH₂ + Br₂ → C₂H₄Br⁺ + Br⁻\n\nIm C₂H₄Br⁺ ist das Br-Atom an **beide** C-Atome gebunden. Für die zweite Bindung gibt es eines seiner freien Elektronenpaare her. So entsteht ein Dreiring, das **Bromonium-Ion**.\n\n**3. Zweiter Schritt:** Das Br⁻ greift von der Rückseite an, weil vorne das große Br-Atom im Weg ist. Eines seiner Elektronenpaare bildet eine Bindung zu einem C-Atom. Dort löst sich die Bindung zum Ring-Br, und dieses Br-Atom behält das Elektronenpaar:\n\nC₂H₄Br⁺ + Br⁻ → CH₂Br–CH₂Br  (1,2-Dibromethan)\n\nEs wird nichts ersetzt, es kommt nur etwas dazu. Das ist eine **Addition**. Das vordere Br-Atom holt sich ein Elektronenpaar, ist also **elektrophil**. Daher der Name **elektrophile Addition**.\n\nDen Unterschied zur Radikalreaktion hast du richtig erkannt: Dort trennt Licht die Bindung so, dass jedes Atom ein Elektron bekommt. Hier bekommt ein Atom beide Elektronen, es entstehen Ionen. Den Anstoß gibt die Elektronendichte, und die ist auch im Dunkeln da.\n\n---\n\n**Jetzt du: Kältespray aus zwei Gasen**\n\nAuf einer Prellung hilft Kältespray. Manche Sprays enthalten Chlorethan, C₂H₅Cl, das auf der Haut verdampft und sie dabei kühlt. Man stellt es aus Ethen und Chlorwasserstoff (HCl) her. Licht braucht die Reaktion nicht. Ein Hilfsstoff beschleunigt sie, den kannst du hier weglassen. Wasserstoff hat die Elektronegativität 2,2, Chlor 3,2.\n\n1. Welches Atom des Chlorwasserstoffs holt sich das Elektronenpaar der Doppelbindung? Begründe mit Teilladungen. Woher kommen sie hier, und woher kamen sie beim Brommolekül?\n2. Stell die Reaktion in zwei Teilgleichungen dar. Sag bei jedem Schritt, welches Elektronenpaar wohin wandert. Ein Wasserstoffatom hat keine freien Elektronenpaare. Es kann nicht wie Brom mit einem eigenen Paar eine zweite Bindung bilden. Wo sitzt deshalb die Ladung im Teilchen zwischen den beiden Schritten?\n3. Ethan reagiert mit Chlorwasserstoff nicht. Erkläre das mit der Lage seiner Elektronenpaare."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welches Atom holt sich das Elektronenpaar?**\n\nDas **H-Atom**. Chlor ist elektronegativer (3,2 gegenüber 2,2, Differenz 1,0) und zieht das Bindungspaar zu sich. Deshalb ist H δ⁺ und Cl δ⁻. Beim HCl ist dieser Dipol also von vornherein da. Br₂ ist dagegen unpolar, dort entstehen die Teilladungen erst, wenn die Elektronenwolke der Doppelbindung die Elektronen im Br₂ wegdrückt.\n\n**2. Teilgleichungen**\n\nSchritt 1: CH₂=CH₂ + H–Cl → CH₃–CH₂⁺ + Cl⁻\n\nDas π-Elektronenpaar wandert zum H-Atom und bildet eine C–H-Bindung. Gleichzeitig geht das Paar der H–Cl-Bindung ganz zum Cl, und es entsteht Cl⁻.\n\nDie positive Ladung sitzt am **anderen C-Atom**, das kein H dazubekommen hat. Es hat seinen Anteil am π-Paar verloren und hat nur noch drei Bindungen, also nur sechs Außenelektronen. Ein Dreiring wie beim Bromonium-Ion geht nicht, weil das H kein freies Paar für eine zweite Bindung hat.\n\nSchritt 2: CH₃–CH₂⁺ + Cl⁻ → CH₃–CH₂–Cl\n\nEin freies Elektronenpaar des Cl⁻ wandert zum positiven C-Atom und bildet die C–Cl-Bindung.\n\nProbe: In der Summe steht C₂H₄ + HCl → C₂H₅Cl. Atome und Ladungen passen.\n\n**3. Warum reagiert Ethan nicht?**\n\nEthan hat nur Einfachbindungen. Alle Elektronenpaare liegen fest zwischen jeweils zwei Atomkernen, und es gibt kein π-Paar oberhalb und unterhalb des Moleküls. Deshalb ist kein gut zugängliches Paar da, das das δ⁺-H angreifen könnte, ohne dass dabei eine Bindung zerbricht, die das Molekül zusammenhält.",
+   "coach": [
+    "Hervorragend! Dieses Lernziel beherrschst du aus meiner Sicht, und ich habe es als gemeistert gespeichert.\n\nDas hast du gezeigt:\n- **Angreifendes Atom:** Du hast richtig begründet, dass H δ⁺ ist, mit der Elektronegativitätsdifferenz. Den Unterschied hast du klar benannt: Bei HCl ist der Dipol von vornherein da, bei Br₂ wird er erst durch die Doppelbindung erzeugt.\n- **Mechanismus:** Beide Teilgleichungen stimmen und sind ausgeglichen, und die Wanderung der Elektronenpaare hast du in jedem Schritt beschrieben. Besonders stark: Du hast selbst erklärt, warum hier kein Dreiring möglich ist und die positive Ladung deshalb am anderen C-Atom sitzt (CH₃–CH₂⁺, mit nur sechs Außenelektronen).\n- **Ethan:** Alle Elektronenpaare liegen fest zwischen den Kernen, es gibt kein zugängliches π-Paar. Das ist genau der entscheidende Punkt.\n\nAls Nächstes käme das Thema **„Halogenreaktionen von Kohlenwasserstoffen vergleichen“**. Darin bringst du die radikalische Substitution und die elektrophile Addition zusammen. Sollen wir damit weitermachen, oder hast du noch Fragen zur elektrophilen Addition?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3fb7dea4-f832-5e23-b518-68b13a655b92",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 8
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, schöne Pause! Heute hast du „Radikalische Substitution nachvollziehen“ und „Elektrophile Addition mechanistisch darstellen“ geschafft, und beide Lernziele sind gespeichert. Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Halogenreaktionen von Kohlenwasserstoffen vergleichen\n\nZum Einstieg ein Alltagsproblem: Im Frühjahr springt der Rasenmäher nicht an, weil Harz die feinen Düsen verklebt. Das kommt von Alkenen im alten Benzin, die mit dem Sauerstoff der Luft reagieren und dabei verkleben. Wie findet man heraus, ob ein Benzin Alkene enthält? Dafür nimmt man **Brom**.\n\n**Der Versuch:** In zwei Gläsern sind Pentan (ein Alkan, gesättigt) und Pent-1-en (ein Alken, ungesättigt). Beide sind in einem unpolaren Lösemittel gelöst, das kein Wasser enthält und selbst nicht reagiert. In jedes Glas kommt etwas braunes Brom.\n\n| | Pentan | Pent-1-en |\n|---|---|---|\n| im Dunkeln | bleibt braun | sofort farblos |\n| im Licht | langsam farblos | schon farblos |\n| feuchtes Indikatorpapier darüber | wird im Licht rot | bleibt, wie es ist |\n\nBevor ich erkläre, was dahintersteckt, bist du dran:\n\n**Was vermutest du: Warum braucht Pentan Licht, Pent-1-en aber nicht? Und warum färbt sich das Indikatorpapier nur beim Pentan rot?**\n\nEin grober Gedanke reicht, auch ein Teil davon. Wenn du lieber direkt die Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3c9bfa10-9a13-50cc-96c8-6213e28d6c54"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Beim Pent-1-en ist die Doppelbindung eine elektronenreiche Stelle, an die sich Brom direkt anlagern kann, während beim Pentan erst das Licht Brom in Radikale spalten muss. Beim Pentan wird dabei ein H gegen Br ausgetauscht, sodass HBr entsteht, das das feuchte Papier rot färbt. Beim Alken lagert sich Br₂ nur an und es bleibt keine Säure übrig.",
+   "coach": [
+    "Deine Vermutung stimmt in allen Punkten:\n\n- **Pent-1-en:** Die elektronenreiche Doppelbindung greift das Brommolekül direkt an, beide Bromatome lagern sich an. Das ist eine **Addition**: C₅H₁₀ + Br₂ → C₅H₁₀Br₂. Es bleibt kein Atom übrig, also entsteht kein HBr.\n- **Pentan:** Erst das Licht spaltet Br₂ in Radikale, dann ersetzt ein Bromatom ein H-Atom. Das ist eine **Substitution**: C₅H₁₂ + Br₂ → C₅H₁₁Br + HBr. Das HBr-Gas bildet mit dem Wasser im Papier eine Säure, deshalb wird es rot.\n\nNoch zwei Ergänzungen: Mit Chlor laufen beide Reaktionen genauso ab, nur heftiger. Iod ist so träge, dass es mit Alkanen praktisch nicht reagiert.\n\nJetzt wendest du das selbst auf einen neuen Fall an:\n\n---\n\n**Welcher Kanister ist der richtige?**\n\nEine Schuhmacherei verdünnt ihren Kleber mit Heptan, C₇H₁₆. Geliefert wurden zwei Kanister ohne Namen. In einem ist Heptan, im anderen aus Versehen Hept-1-en, C₇H₁₄. Beide Flüssigkeiten sind farblos, und sie sieden fast bei derselben Temperatur (98 °C und 94 °C). Ein Labor prüft sie deshalb mit Brom. Es arbeitet in einem unpolaren Lösemittel, das kein Wasser enthält und selbst nicht reagiert.\n\n1. Schreib auf, was du bei beiden Flüssigkeiten erwartest: erst im Dunkeln, dann im Licht, dazu am feuchten Indikatorpapier. Nenn jeweils die Art der Reaktion, und gib die Gleichung mit einem Brommolekül an.\n2. Aus Heptan entstehen mehrere Stoffe mit einem Bromatom, aus Hept-1-en nur einer mit zwei Bromatomen. Wie viele sind es beim Heptan? Begründe beide Zahlen, und gib die Halbstrukturformel des Stoffs aus Hept-1-en an.\n3. Ein Praktikant hat beide Proben ans sonnige Fenster gestellt. Er notiert: „Probe 1 nach zehn Minuten farblos, Probe 2 sofort. Beide sind farblos, also ist in beiden Kanistern Hept-1-en.“ Was ist daran falsch, und was verrät die Notiz trotzdem?\n\n---\n\nLass dir Zeit. Du kannst alle Teile auf einmal beantworten oder einzeln."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erwartungen**\n\n| | Heptan | Hept-1-en |\n|---|---|---|\n| im Dunkeln | bleibt braun | sofort farblos |\n| im Licht | wird langsam farblos | ist schon farblos |\n| feuchtes Indikatorpapier | wird im Licht rot | bleibt unverändert |\n| Reaktionsart | radikalische Substitution | elektrophile Addition |\n\n- Heptan: C₇H₁₆ + Br₂ → C₇H₁₅Br + HBr (nur mit Licht)\n- Hept-1-en: C₇H₁₄ + Br₂ → C₇H₁₄Br₂\n\nKurz geprüft: Links und rechts stehen bei Heptan je 7 C, 16 H und 2 Br, beim Hepten je 7 C, 14 H und 2 Br.\n\n**2. Anzahl der Produkte**\n\nBeim **Heptan** sind es **vier** Monobromheptane: 1-, 2-, 3- und 4-Bromheptan. Bei der Substitution kann das Br ein H an verschiedenen C-Atomen ersetzen. Die Kette ist symmetrisch, deshalb sind C1 und C7, C2 und C6 sowie C3 und C5 gleichwertig, und C4 liegt allein in der Mitte. (Spiegelbildisomere habe ich nicht mitgezählt.)\n\nBeim **Hept-1-en** ist es nur **einer**, weil die Bromatome genau an die beiden C-Atome der Doppelbindung gehen, also an C1 und C2. Das ist 1,2-Dibromheptan:\nCH₂Br–CHBr–CH₂–CH₂–CH₂–CH₂–CH₃\n\n**3. Notiz des Praktikanten**\n\nDer Fehler ist, dass „farblos“ allein kein Beweis für ein Alken ist. Am sonnigen Fenster reagiert auch Heptan mit Brom, weil das Licht die Br₂-Moleküle in Radikale spaltet. Er hätte im Dunkeln testen müssen.\n\nDie Notiz verrät aber etwas über die Geschwindigkeit: Probe 2 wird sofort farblos, ist also wahrscheinlich Hept-1-en. Probe 1 braucht zehn Minuten und ist wahrscheinlich Heptan. Absichern kann man das mit einem Versuch im Dunkeln oder mit feuchtem Indikatorpapier über Probe 1, das wegen des HBr rot werden müsste.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr stark, alles sitzt:\n\n- **Teil 1:** Die Tabelle ist vollständig, die Reaktionsarten sind richtig benannt und beide Gleichungen ausgeglichen. Dass du die Atomzahlen selbst nachgeprüft hast, ist eine gute Angewohnheit.\n- **Teil 2:** Vier Bromheptane, sauber über die Symmetrie der Kette begründet. Dazu genau ein Dibromheptan, weil die Bromatome nur an C1 und C2 der Doppelbindung landen können. Die Halbstrukturformel von 1,2-Dibromheptan stimmt. Dass du Spiegelbildisomere ausdrücklich ausgeklammert hast, zeigt, dass du genau hinschaust.\n- **Teil 3:** Du hast den typischen Denkfehler erkannt: „farblos“ ohne die Bedingung „im Dunkeln“ beweist nichts. Trotzdem hast du aus den Zeiten richtig abgeleitet, welcher Kanister was enthält, und zwei passende Kontrollversuche vorgeschlagen.\n\nDas Lernziel **„Halogenreaktionen von Kohlenwasserstoffen vergleichen“** hast du damit nach meiner Einschätzung gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes käme **„Bindungsänderungen und Nachweise bei Halogenreaktionen deuten“**. Dabei geht es darum, was mit den Bindungen genau passiert und mit welchem Nachweis man was zeigen kann.\n\nWollen wir weitermachen, oder hast du zu diesem Thema noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17acbdec-5274-510f-8588-0eac164ebbe5",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "622f09e5-a5bb-5ccf-919f-bae990c7c116",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "622f09e5-a5bb-5ccf-919f-bae990c7c116",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bindungsänderungen und Nachweise bei Halogenreaktionen deuten\n\nDiesmal geht es um Speiseöl. Auf dem Sonnenblumenöl steht „reich an ungesättigten Fettsäuren“, auf dem Kokosfett nicht. Jedes Fettmolekül trägt drei lange Fettsäureketten. Gesättigte Ketten sind wie Alkane gebaut, ungesättigte wie Alkene.\n\n**Der Versuch:** Im Dunkeln schüttelt eine Lehrkraft gleich viel Sonnenblumenöl und geschmolzenes Kokosfett mit **Bromwasser**, also einer braunen Lösung von Brom in Wasser. Beim Öl verschwindet viel braune Farbe, beim Fett kaum etwas.\n\nZum Einstieg zwei Fragen an dich:\n\n1. **Was passiert an einer C=C-Doppelbindung mit den Bindungen, wenn sich ein Brommolekül anlagert?** Denk an die beiden Elektronenpaare zwischen den Kohlenstoffatomen. Was wird verbraucht, was bleibt?\n2. **Kann man aus der Menge verschwundener Farbe etwas schließen**, nicht nur daraus, *ob* sie verschwindet?\n\nAuch hier reicht eine erste Idee. Wenn du lieber direkt die Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "622f09e5-a5bb-5ccf-919f-bae990c7c116",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "622f09e5-a5bb-5ccf-919f-bae990c7c116",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. An der Doppelbindung wird eines der beiden Elektronenpaare (die schwächere π-Bindung) verbraucht, und die Br–Br-Bindung bricht. Die σ-Bindung zwischen den C-Atomen bleibt, und es entstehen zwei neue C–Br-Bindungen.\n\n2. Ich vermute ja: Jede C=C-Bindung verbraucht ein Br₂, also gilt: Je mehr Farbe verschwindet, desto mehr Doppelbindungen stecken in der gleichen Menge Fett. Beim Sonnenblumenöl sind es demnach viel mehr als beim Kokosfett.",
+   "coach": [
+    "Beides richtig. Dass du σ- und π-Bindung unterscheidest, ist sogar genauer als nötig.\n\nDazu drei Ergänzungen, die du gleich brauchst:\n\n**1. Geometrie an der Doppelbindung**\n- Vorher: zwei Elektronenpaare, C–C-Abstand **134 pm**, Bindungswinkel rund **120°**.\n- Nachher: nur noch ein Elektronenpaar, Abstand **154 pm**. Jedes C-Atom hat jetzt vier Nachbarn, die Winkel schrumpfen auf rund **109,5°**.\n- Die Kette bricht **nicht** auseinander, das ist der typische Fehler. Zum Vergleich: Eine Substitution tauscht nur eine C–H-Bindung gegen eine C–Br-Bindung.\n\n**2. Mengen kann man zählen**\nEine Doppelbindung verbraucht ein Br₂, eine Dreifachbindung kann zwei aufnehmen. 100 Moleküle Sonnenblumenöl verbrauchen rund 450 Brommoleküle. Das sind **im Mittel 4,5 Doppelbindungen** pro Molekül. Bei Kokosfett verbrauchen 100 Moleküle nur rund 20 Brommoleküle.\n\n**3. Achtung bei Bromwasser**\nIn Wasser läuft der zweite Schritt oft anders. Um das Bromonium-Ion herum sind viel mehr Wassermoleküle als Bromid-Ionen, deshalb greift meist ein Wassermolekül an:\n\nCH₂=CH₂ + Br₂ + H₂O → CH₂Br–CH₂OH + HBr\n\nEs entsteht ein Bromalkohol, und **HBr wird frei**. „Addition ohne Bromwasserstoff“ gilt also nur ohne Wasser.\n\n**Welcher Nachweis für welche Frage?**\n| Frage | Nachweis |\n|---|---|\n| Gibt es Mehrfachbindungen? | Brom verschwindet im Dunkeln |\n| Läuft eine Substitution ab? | ohne Wasser arbeiten, feuchtes Indikatorpapier darüber; HBr färbt es rot |\n| Sind Bromid-Ionen im Wasser? | Silbernitratlösung: Ag⁺ + Br⁻ → AgBr, ein blassgelber Niederschlag |\n\nFür den Versuch ohne Wasser schüttelt man die Probe vorher mit einem unpolaren Lösemittel. Das Öl geht hinein, wasserlösliche Stoffe bleiben zurück.\n\n---\n\n**Was Brom über Leinöl verrät**\n\nMit Leinöl rührt man Ölfarben an, und manche essen es auf Quark. 100 Moleküle Leinöl verbrauchen im Dunkeln rund 640 Brommoleküle.\n\n1. Wie viele Doppelbindungen hat ein Leinölmolekül im Mittel? Kann jedes einzelne Molekül genau so viele haben?\n2. An einer Stelle der Kette steht –CH₂–CH=CH–CH₂–. Schreib auf, wie diese Stelle aussieht, wenn dort Brom ohne Wasser reagiert hat. Was ändert sich an den Elektronenpaaren, am Abstand der Kohlenstoffatome und an den Winkeln? Was bleibt in der Kette, wie es war?\n3. Eine Lehrkraft schüttelt Leinöl im Dunkeln mit Bromwasser, bis die braune Farbe verschwunden ist. Dann gibt sie Silbernitratlösung in das Wasser, und es wird blassgelb trüb. Ben schließt: „Da sind Bromid-Ionen. Also hat Brom Wasserstoffatome ersetzt, das war eine Substitution.“ Woher können die Bromid-Ionen auch stammen? Mit welchem Versuch lässt sich prüfen, ob eine Substitution stattfindet?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "622f09e5-a5bb-5ccf-919f-bae990c7c116",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Doppelbindungen pro Molekül**\nEine C=C-Bindung verbraucht ein Br₂. Also gilt: 640 Br₂ : 100 Moleküle = **im Mittel 6,4 Doppelbindungen**.\nEin einzelnes Molekül kann nicht 6,4 haben, weil es nur ganze Doppelbindungen gibt. Leinöl ist eine Mischung aus Molekülen, zum Beispiel mit 6 oder 7 Doppelbindungen (oder auch anderen Zahlen), und 6,4 ist der Durchschnitt.\n\n**2. Die Stelle nach der Reaktion**\n–CH₂–CHBr–CHBr–CH₂–\n\n- **Elektronenpaare:** Zwischen den beiden mittleren C-Atomen waren es zwei, jetzt ist es nur noch eines. Die π-Bindung ist weg, die Br–Br-Bindung bricht, und es entstehen zwei C–Br-Bindungen.\n- **Abstand:** Er wächst von 134 pm auf 154 pm.\n- **Winkel:** Sie werden kleiner, von rund 120° auf rund 109,5°.\n- **Unverändert:** Die Kette bleibt zusammen, weil die σ-Bindung erhalten bleibt. Auch alle H-Atome bleiben an ihren C-Atomen, und die CH₂-Gruppen ändern sich nicht.\n\n**3. Bens Schluss**\nEr ist nicht zwingend, denn mit Bromwasser entsteht auch bei der Addition HBr. Statt des zweiten Br-Atoms lagert sich eine OH-Gruppe aus dem Wasser an:\n–CH=CH– + Br₂ + H₂O → –CHBr–CH(OH)– + HBr\nDas HBr gibt im Wasser Bromid-Ionen ab, und die fallen mit Silberionen als AgBr aus.\n\n**Prüfversuch:** Leinöl in einem unpolaren, wasserfreien Lösemittel lösen, im Dunkeln Brom zugeben und feuchtes Indikatorpapier darüberhalten. Wird die Lösung farblos und das Papier bleibt unverändert, war es eine Addition ohne Substitution. Wird das Papier rot, entsteht HBr, und dann läuft auch eine Substitution ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Wieder eine sehr saubere Abgabe:\n\n- **Teil 1:** Aus 640 : 100 hast du 6,4 Doppelbindungen im Mittel berechnet. Richtig gefolgert, dass kein Molekül „6,4“ Doppelbindungen haben kann und Leinöl deshalb ein Gemisch sein muss.\n- **Teil 2:** Das Produkt –CH₂–CHBr–CHBr–CH₂– stimmt. Elektronenpaare (2 → 1), Abstand (134 → 154 pm) und Winkel (120° → 109,5°) hast du vollständig beschrieben. Dazu kommt der wichtige Punkt, dass die Kette über die σ-Bindung zusammenbleibt.\n- **Teil 3:** Du hast Bens Fehlschluss erkannt: Bei der Addition in Wasser entsteht ein Bromalkohol und HBr, und das liefert die Bromid-Ionen. Dein Gegenversuch ist genau der richtige: ohne Wasser, im Dunkeln, mit feuchtem Indikatorpapier darüber.\n\nDas Lernziel **„Bindungsänderungen und Nachweise bei Halogenreaktionen deuten“** hast du damit nach meiner Einschätzung gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes steht die **Prüfung „Eine Creme, die nicht ranzig wird“** an. Darin kommen die Themen dieser Einheit zusammen: elektrophile Addition, Brom im Dunkeln und im Licht, Rückschlüsse aus Bindungsabständen und ein voreiliger Nachweis. Sie läuft wie eine schriftliche Klausur: Du siehst alle Aufgaben auf einmal, arbeitest allein und gibst einmal ab.\n\nMöchtest du die Prüfung jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "622f09e5-a5bb-5ccf-919f-bae990c7c116",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "622f09e5-a5bb-5ccf-919f-bae990c7c116",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91b0dede-a9cc-513c-b6d9-af8604fb68dc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91b0dede-a9cc-513c-b6d9-af8604fb68dc",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung. Du kannst insgesamt **12 Punkte** erreichen. Bearbeite alle Teile allein und schick mir dann deine vollständige Abgabe. Vorher kommentiere ich nichts.\n\n---\n\n# Eine Creme, die nicht ranzig wird\n\nViele Hautcremes enthalten Squalan, einen flüssigen Kohlenwasserstoff. Man stellt es aus Squalen her, das in Oliven und in der Leber von Haien vorkommt. Squalen, C₃₀H₅₀, hat sechs Doppelbindungen und keinen Ring. An der Luft wird es ranzig. Deshalb lagert man an jede Doppelbindung ein Wasserstoffmolekül an. So entsteht Squalan, C₃₀H₆₂, und das hält sich lange. Die Stoffe gibt es wirklich. Das Labor, seine Versuche und seine Messwerte sind für diese Aufgabe erfunden. Mechanismen kannst du in Worten und Teilgleichungen angeben, den Bau von Molekülen mit Halbstrukturformeln.\n\n## A · Was Brom verrät\n\nDas Labor prüft mit Brom, ob alle Doppelbindungen verschwunden sind. Vorher untersucht es an einem kleinen Alken, wie diese Reaktion abläuft. Es leitet But-2-en, CH₃–CH=CH–CH₃, im Dunkeln in Bromwasser, in dem viel Kochsalz gelöst ist. Darin sind also auch sehr viele Chlorid-Ionen. Danach findet das Labor drei Produkte:\n\n- CH₃–CHBr–CHBr–CH₃\n- CH₃–CHBr–CHCl–CH₃\n- CH₃–CHBr–CH(OH)–CH₃\n\nEin Produkt mit zwei Chloratomen findet es nie. Stell in zwei Teilgleichungen dar, wie das Produkt mit dem Chloratom entsteht. Sag bei jedem Schritt, welches Elektronenpaar wohin wandert und welche Bindung sich löst. Was bringt das unpolare Brommolekül dazu, hier zu reagieren? Von welcher Seite kommt das Teilchen, das im zweiten Schritt angreift? Erkläre mit deinen beiden Schritten, warum es drei Produkte gibt, warum in jedem ein Bromatom sitzt und warum nie zwei Chloratome zusammenkommen.\n\nNun kommen drei Proben an die Reihe: reines Squalen, reines Squalan und eine misslungene Probe. Bei ihrer Herstellung hat der Wasserstoff nicht für alle Doppelbindungen gereicht. In jedem Glas sind gleich viele Moleküle, gelöst in einem unpolaren Lösemittel, das kein Wasser enthält und selbst nicht mit Brom reagiert. Im Dunkeln tropft das Labor Bromlösung dazu, bis die braune Farbe bleibt.\n\n| Glas | Tropfen, die im Dunkeln sofort farblos wurden |\n|---|---|\n| 1 | 3 |\n| 2 | 0 |\n| 3 | 60 |\n\nDanach stellt das Labor alle drei braunen Gläser unter eine helle Lampe. In jedem verschwindet die Farbe langsam, und feuchtes Indikatorpapier darüber wird rot. Im Dunkeln war es bei keinem Glas rot geworden.\n\nWelche Probe ist in welchem Glas, und woran erkennst du das? Vergleich die Reaktion im Dunkeln mit der im Licht: Unter welcher Bedingung läuft jede ab, was sieht man dabei, welche Produkte entstehen? Gib zu jeder der beiden eine Gleichung an. Warum wird das Papier über Glas 3 erst im Licht rot? Welcher Anteil der Doppelbindungen ist in der misslungenen Probe übrig geblieben?\n\nIm Schrank steht noch ein Fläschchen, auf dem der Name fehlt. Darin ist ein Kohlenwasserstoff, dessen sechs Kohlenstoffatome eine unverzweigte Kette bilden. Im Dunkeln reagiert er mit Brom. Das Labor arbeitet ohne Wasser und untersucht zwei Stufen. In beiden sitzen Bromatome nur am dritten und am vierten Kohlenstoffatom.\n\n| Stufe | Abstand zwischen drittem und viertem Kohlenstoffatom | Winkel an diesen beiden Atomen |\n|---|---|---|\n| Jedes Molekül hat ein Brommolekül aufgenommen. | 134 pm | rund 120° |\n| Im Dunkeln wird kein Brom mehr aufgenommen. | 154 pm | rund 109,5° |\n\nZum Vergleich: In Ethan sind die Kohlenstoffatome 154 pm voneinander entfernt, in Ethen 134 pm, in Ethin 120 pm.\n\nWelcher Kohlenwasserstoff war in dem Fläschchen? Nenn seinen Namen, und gib die Halbstrukturformeln aller drei Stoffe an. Begründe mit den Abständen, wie viele Elektronenpaare jeweils zwischen dem dritten und dem vierten Kohlenstoffatom liegen. Wie viele Brommoleküle nimmt ein Molekül insgesamt auf?\n\n## B · Ist noch Squalen in der Creme?\n\nDie fertige Creme besteht aus Squalan, Wasser, Vitamin C und einem Stoff, der Öl und Wasser vermischt und nicht mit Brom reagiert. Squalan und Squalen lösen sich in unpolaren Lösemitteln, aber nicht in Wasser. Bei Vitamin C ist es umgekehrt. Mit Brom reagiert Vitamin C ohne Licht:\n\nC₆H₈O₆ + Br₂ → C₆H₆O₆ + 2 HBr\n\nJule schüttelt im Dunkeln etwas Creme mit Bromwasser. Sie schreibt: „Die braune Farbe ist sofort verschwunden. Also wurde Brom verbraucht, und zwar ohne Licht. Das kann nur Squalen gewesen sein. Beim Anlagern des Wasserstoffs ist etwas schiefgegangen.“\n\nWas stimmt an Jules Gedanken, und welcher Schluss ist nicht bewiesen? Geh dazu die Stoffe der Creme durch: Welcher kann das Brom verbraucht haben, welcher nicht? Beschreib einen Versuch, der entscheidet, ob Squalen in der Creme ist. Sag dazu, welche Beobachtung für Squalen spricht und welche dagegen.\n\n---\n\nViel Erfolg! Schick mir alles in einer Nachricht, sobald du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91b0dede-a9cc-513c-b6d9-af8604fb68dc",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# A · Was Brom verrät\n\n**Mechanismus**\n\n*Schritt 1:* CH₃–CH=CH–CH₃ + Br₂ → Bromonium-Ion + Br⁻\n\nDas unpolare Br₂ kommt in die Nähe der elektronenreichen Doppelbindung. Deren Elektronen stoßen die Elektronen im Br₂ ab, sodass es polarisiert wird: Das nähere Br wird δ+, das fernere δ−. Das π-Elektronenpaar wandert zum nahen Br. Gleichzeitig löst sich die Br–Br-Bindung, und ihr Elektronenpaar geht ganz an das ferne Br, das als Br⁻ abgeht. Es entsteht ein Dreiring aus C, C und Br mit positiver Ladung. Die σ-Bindung zwischen den C-Atomen bleibt.\n\n*Schritt 2:* Bromonium-Ion + Cl⁻ → CH₃–CHBr–CHCl–CH₃\n\nDas Cl⁻ greift von der Seite an, die der Br-Brücke gegenüberliegt. Ein freies Elektronenpaar des Cl⁻ bildet die neue C–Cl-Bindung. Die C–Br-Bindung an diesem C-Atom löst sich, und ihr Elektronenpaar geht an das Brom.\n\n**Warum drei Produkte?**\nIm zweiten Schritt konkurrieren Br⁻, Cl⁻ und H₂O um das Bromonium-Ion. Br⁻ gibt das Dibromprodukt, Cl⁻ das Bromchlorprodukt. H₂O greift mit einem freien Elektronenpaar an und gibt danach ein H⁺ ab, so entsteht der Bromalkohol.\n\nIn jedem Produkt sitzt ein Br, weil der erste Schritt immer über das Brom läuft. Zwei Cl-Atome gibt es nie, weil Cl⁻ negativ ist und nicht von der elektronenreichen Doppelbindung angegriffen wird. Es kann erst im zweiten Schritt dazukommen, und da ist nur noch ein Platz frei.\n\n**Die drei Proben**\n\n- **Glas 2: Squalan** (0 Tropfen), es hat keine Doppelbindung.\n- **Glas 3: Squalen** (60 Tropfen), es hat 6 Doppelbindungen je Molekül.\n- **Glas 1: misslungene Probe** (3 Tropfen), sie hat nur noch wenige Doppelbindungen.\n\nBei gleich vielen Molekülen ist die Tropfenzahl proportional zur Zahl der Doppelbindungen. Übrig sind also 3 : 60 = **5 %** der Doppelbindungen, im Mittel 0,3 pro Molekül (6 · 0,05).\n\n**Dunkel und Licht**\n\n| | im Dunkeln | im Licht |\n|---|---|---|\n| Reaktion | elektrophile Addition an C=C | radikalische Substitution |\n| Beobachtung | sofort farblos, Papier bleibt | langsam farblos, Papier wird rot |\n| Produkt | Bromverbindung, kein HBr | Bromverbindung und HBr |\n\n- Dunkel: C₃₀H₅₀ + 6 Br₂ → C₃₀H₅₀Br₁₂\n- Licht: C₃₀H₆₂ + Br₂ → C₃₀H₆₁Br + HBr\n\nBei Glas 3 lagert sich im Dunkeln das Brom nur an, dabei entsteht kein HBr. Das Produkt hat aber weiterhin C–H-Bindungen. Erst das Licht spaltet das überschüssige Br₂ in Radikale, die H-Atome ersetzen:\nC₃₀H₅₀Br₁₂ + Br₂ → C₃₀H₄₉Br₁₃ + HBr\nDas HBr färbt das feuchte Papier rot.\n\n**Das Fläschchen: Hex-3-in**\n\n- Ausgangsstoff: CH₃–CH₂–C≡C–CH₂–CH₃\n- Stufe 1: CH₃–CH₂–CBr=CBr–CH₂–CH₃ (3,4-Dibromhex-3-en)\n- Stufe 2: CH₃–CH₂–CBr₂–CBr₂–CH₂–CH₃ (3,3,4,4-Tetrabromhexan)\n\nIn Stufe 1 sind es 134 pm wie in Ethen, also **zwei** Elektronenpaare. In Stufe 2 sind es 154 pm wie in Ethan, also **ein** Elektronenpaar. Da jede Addition ein Paar zwischen den C-Atomen verbraucht, waren es am Anfang **drei** (Dreifachbindung, wie in Ethin mit 120 pm). Insgesamt nimmt ein Molekül **2 Br₂** auf.\n\n# B · Ist noch Squalen in der Creme?\n\n**Richtig** ist, dass Brom verbraucht wurde, und zwar ohne Licht. Eine radikalische Substitution war es also nicht. **Nicht bewiesen** ist, dass Squalen das Brom verbraucht hat.\n\n- **Vitamin C:** kann es gewesen sein, denn es reagiert ohne Licht mit Brom.\n- **Squalen:** könnte es auch sein, falls noch etwas da ist.\n- **Squalan:** nein, ohne Licht reagiert es nicht.\n- **Vermittlerstoff:** nein, er reagiert nicht mit Brom.\n- **Wasser:** nein, es löst das Brom nur (Bromwasser ist ja selbst braun).\n\n**Versuch:** Die Creme mit einem unpolaren, nicht reagierenden Lösemittel schütteln und die Schichten trennen. Squalan und eventuelles Squalen gehen ins Lösemittel, Vitamin C bleibt im Wasser. Die obere bzw. unpolare Schicht abnehmen, noch einmal mit Wasser waschen und im Dunkeln tropfenweise Bromlösung zugeben.\n\n- **Für Squalen:** Die braune Farbe verschwindet sofort.\n- **Gegen Squalen:** Die Lösung bleibt schon beim ersten Tropfen braun.\n\nZum Vergleich kann man dasselbe mit reinem Squalan machen, um zu sehen, dass das Lösemittel nichts verbraucht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\nDie Prüfung **„Eine Creme, die nicht ranzig wird“** hast du bestanden, und sie ist als gemeistert gespeichert.\n\n**A1 · Mechanismus (3/3)**\nDeine Erklärung ist vollständig: Die Elektronendichte der Doppelbindung polarisiert das Br₂. Im ersten Schritt entsteht das Bromonium-Ion, und du hast für jeden Schritt gesagt, welches Elektronenpaar wohin wandert und welche Bindung sich löst. Im zweiten Schritt greift Cl⁻ von der Gegenseite an. Die drei Produkte führst du richtig auf Br⁻, Cl⁻ und H₂O zurück, der Bromalkohol entsteht unter Abgabe von H⁺. Auch die Begründung für „immer ein Br, nie zwei Cl“ stimmt.\n\n**A2 · Drei Proben (3/3)**\nDie Zuordnung (Glas 1 misslungen, Glas 2 Squalan, Glas 3 Squalen) ist richtig. Addition im Dunkeln und Substitution im Licht hast du sauber getrennt, mit beiden Gleichungen. Den Rest hast du richtig mit 5 % berechnet. Die Zusatzgleichung für die Substitution am Additionsprodukt in Glas 3 ist ein schönes Extra.\n\n**A3 · Das Fläschchen (3/3)**\nHex-3-in ist richtig. Den Weg 134 pm → zwei Paare, 154 pm → ein Paar, also vorher drei Paare hast du klar begründet. Alle drei Halbstrukturformeln stimmen, ebenso die 2 Br₂. Die Musterlösung grenzt noch ausdrücklich gegen Hex-3-en ab: Dort wäre der Abstand schon nach dem ersten Br₂ auf 154 pm gewachsen. Verlangt war das nicht, es ist aber ein gutes Kontrollargument.\n\n**B · Jules Schluss (3/3)**\nDu hast Vitamin C als zweiten Brom-Verbraucher erkannt, Squalan, den Vermittlerstoff und Wasser ausgeschlossen und richtig gesagt, was an Jules Gedanken stimmt. Dein Versuch entfernt das Vitamin C durch Ausschütteln und zeigt im Dunkeln eindeutig für oder gegen Squalen, sogar mit Waschschritt und Blindprobe. Die Musterlösung nennt noch eine weitere Möglichkeit: dieselbe Creme ohne Vitamin C anrühren und prüfen.\n\n---\n\nAls Nächstes käme **„Halogenkohlenwasserstoffe quellenkritisch bewerten“**. Darin beurteilst du anhand selbst recherchierter Quellen Nutzen und Folgen eines Stoffs wie FCKW.\n\nMöchtest du weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "91b0dede-a9cc-513c-b6d9-af8604fb68dc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91b0dede-a9cc-513c-b6d9-af8604fb68dc",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91b0dede-a9cc-513c-b6d9-af8604fb68dc",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c9bfa10-9a13-50cc-96c8-6213e28d6c54",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 26.9,
+    "learner": 21.3
+   }
+  }
+ ]
+}

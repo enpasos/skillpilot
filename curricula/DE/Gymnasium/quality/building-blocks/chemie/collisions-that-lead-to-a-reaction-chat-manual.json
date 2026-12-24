@@ -1,0 +1,1205 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "2a5669fc-8918-5c72-a1e1-2745a365129f",
+ "label": "collisions-that-lead-to-a-reaction",
+ "title": "Stöße, die zur Reaktion führen",
+ "taskId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+ "contentSha256": "sha256:831efa548dbea819d91ff8b2d2545a951049569c464b0f5b4e7ec3b234947c2b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-opus-5-5",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-opus-5-5",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendBuild": "4a047b7ece86c333adc5b57ef54c4f3b89b293c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:36242b58af9267999a0d860c3e4b7d7c7a29894bc8e2169d5b275b12f1616b5e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3459c4dfd52e5732d5382d20725c012d3fa0a69bba60008d5c26ead2de8874a3",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:2ca49b4715e3a18a4923e7a238389bd24ce3ed7f2c9c4e9bb00a0f0e6d66ff95"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 12,
+  "sequence": [
+   "heat-work-and-internal-energy",
+   "measuring-heat-of-reaction-and-finding-it-by-a-detour",
+   "reaction-enthalpies-from-tables-and-bonds",
+   "how-fast-does-a-reaction-go",
+   "collisions-that-lead-to-a-reaction"
+  ],
+  "leftOpen": [],
+  "status": "interrupted",
+  "turns": 59,
+  "conversations": 11,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-q2-gk/manual/walk-manual-transcript-59.json",
+   "finalSha256": "sha256:f66b34ce502509fae720963f8cb70ee0782528a63488b68e8a1c9d0c94c336df",
+   "sha256": "sha256:9c6630138627cdd17220c522da87e309d5bc55265818a0aad7c2572cfecc0fed",
+   "bytes": 246003,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 51,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 44,
+   "firstGoalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 43
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+     "completed": true,
+     "turn": 45,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+     "completed": true,
+     "turn": 49,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "536030f8-70dc-519d-8039-92290c68d95d",
+     "completed": true,
+     "turn": 53,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 47,
+   "conversation": 9,
+   "stoppedAtGoalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 48,
+   "newLearningSession": true,
+   "resumedAtGoalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d2b9a7d4fde2de60b6e36d3af115ab3ffe02398425383360b3156bf96caef5cb",
+    "rubricRevision": "sha256:c3d98c70da44da930826decde7228829430f7f6b99a7b1b1fa2426c05dab02da",
+    "fingerprint": "sha256:be5895b0275e45486c83098132fa5bf445d14690195611716b8caf26457ab5a3",
+    "passedAt": "2026-12-24T15:38:59.368318Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 54,
+   "taskCoverage": 1,
+   "handedInTurn": 55,
+   "evaluatedInTurn": 55,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 55,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 55,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d2b9a7d4fde2de60b6e36d3af115ab3ffe02398425383360b3156bf96caef5cb",
+    "rubricRevision": "sha256:c3d98c70da44da930826decde7228829430f7f6b99a7b1b1fa2426c05dab02da",
+    "fingerprint": "sha256:be5895b0275e45486c83098132fa5bf445d14690195611716b8caf26457ab5a3",
+    "passedAt": "2026-12-24T15:38:59.368318Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+   "toTitle": "Katalysatoreinsatz in technischen Prozessen ökologisch bewerten",
+   "to": {
+    "block": "the-catalytic-converter-in-a-car",
+    "unitId": "dfec38fc-00e1-5324-a57b-3fa569c168b0"
+   },
+   "turn": 56,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 43,
+   "goalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 46,
+   "goalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 52,
+   "goalId": "536030f8-70dc-519d-8039-92290c68d95d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 56,
+   "goalId": "00c647e8-0858-5640-b9da-76d85d528820",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:34:14.751Z",
+   "endedAt": "2026-12-24T15:35:29.461Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-24T15:35:30.254Z",
+   "endedAt": "2026-12-24T15:39:46.288Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3ce81f96-4fbb-5022-88b7-337a000315ed": "Einflussfaktoren diskutieren",
+  "56115f9d-1d32-5454-94b1-00dbc4a7bc6f": "RGT-Regel anwenden",
+  "536030f8-70dc-519d-8039-92290c68d95d": "Reaktionsbedingungen hypothesengeleitet untersuchen",
+  "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c": "Wann werden Nüsse ranzig?",
+  "00c647e8-0858-5640-b9da-76d85d528820": "Katalysatoreinsatz in technischen Prozessen ökologisch bewerten",
+  "81373fb7-2a4a-5b2c-acd0-b4e775acaa65": "Gleichgewichtsdynamik nachweisen",
+  "2ab83298-e12b-5d4e-bd90-4cacdbccecf2": "RGT-Faustregel abrufen"
+ },
+ "cost": {
+  "coachUsd": 2.3481,
+  "learnerUsd": 0.3426,
+  "totalUsd": 2.6907
+ },
+ "startedAt": "2026-12-24T15:34:14.751Z",
+ "finishedAt": "2026-12-24T15:39:46.288Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einflussfaktoren diskutieren\n\n**Die Frage dahinter:** Eine Geologin tropft kalte, verdünnte Salzsäure auf zwei helle Steine. Auf dem Kalkstein schäumt es sofort, auf dem Dolomit CaMg(CO₃)₂ fast gar nicht. Kratzt sie etwas Dolomit zu Pulver oder nimmt sie warme Säure, schäumt auch er. Was ist dann bei den Teilchen anders?\n\n**Stoßtheorie, kurz und knapp:** Oxonium-Ionen geben Protonen an Carbonat-Ionen ab. Dafür müssen sie zusammenstoßen, doch nicht jeder Stoß führt zur Reaktion. Ein Stoß ist nur **wirksam**, wenn\n1. die Teilchen zusammen mindestens die **Aktivierungsenergie** mitbringen und\n2. sie in **passender Lage** aufeinandertreffen (hier zeigt ein H-Atom des Oxonium-Ions auf ein O-Atom des Carbonats).\n\nJe mehr wirksame Stöße pro Sekunde, desto schneller die Reaktion. Damit lassen sich vier Faktoren erklären:\n\n- **Stoffart:** Im Dolomit sind die Ionen anders angeordnet. Bei gleicher Temperatur und gleicher Oberfläche führen weniger Stöße zur Reaktion, möglicherweise wegen einer höheren Aktivierungsenergie. Am Schäumen allein erkennst du die Höhe dieser Hürde aber nicht.\n- **Zerteilungsgrad:** Ein 1-cm-Würfel hat 6 cm² Oberfläche. Zerlegt in 1000 Würfelchen mit 0,1 cm Kante sind es zusammen 60 cm². Das ist zehnmal so viel Platz für Stöße.\n- **Konzentration:** Mehr Teilchen pro Volumen bedeuten häufigere Stöße. Wird Säure verbraucht, treffen weniger Oxonium-Ionen auf den Stein, und das Schäumen lässt nach.\n- **Temperatur:** Der Satz „Warme Teilchen stoßen öfter“ stimmt, erklärt aber zu wenig. Bei +10 K sind Gasmoleküle im Mittel nur knapp 2 % schneller, viele Reaktionen laufen aber doppelt so schnell. Entscheidend ist, dass ein **viel größerer Anteil der Stöße** genug Energie hat. Die Aktivierungsenergie selbst bleibt dabei für denselben Reaktionsweg im Modell gleich.\n\n---\n\n**Deine Übung: Backpulver mit Bremse**\n\nBackpulver enthält Natriumhydrogencarbonat und ein saures Salz. Im feuchten Teig geben die Ionen des sauren Salzes Protonen an die Hydrogencarbonat-Ionen ab. Dabei entsteht CO₂ und bläht den Teig auf.\n\nZwei Sorten unterscheiden sich nur im sauren Salz. Das Salz muss sich erst lösen, damit seine Ionen auf die Reaktionspartner treffen. Das kann je nach Salz unterschiedlich lange dauern. Beide Teige können gleich viel Gas bilden. Die Modellwerte zeigen die Zeit, bis die Hälfte dieser Menge entstanden ist:\n\n| Saures Salz | Teig bei 20 °C | Teig bei 70 °C |\n|---|---|---|\n| Weinstein | 4 min | 12 s |\n| langsam wirkendes saures Diphosphat | 4 h | 2 min |\n\n1. Wie könnte die Wahl des Salzes den Zeitunterschied bei 20 °C erklären? Warum geht es in der Wärme bei beiden schneller? Begründe mit Stößen.\n2. Eine Bäckerei lässt den Teig vor dem Backen eine Stunde bei 20 °C stehen. Mindestens die Hälfte des Gases soll erst im Ofen entstehen. Welche Sorte passt laut Tabelle? Begründe.\n3. Was könnte die Gasbildung bremsen: gröbere Weinstein-Körner oder doppelt so viel Milch? Nimm für die Milch zunächst an, dass sie nur die schon gelösten Stoffe verdünnt. Erkläre beide Ideen mit Stößen. Was bleibt im echten Teig unsicher?\n\nSchreib mir deine Antworten, und frag gern, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81373fb7-2a4a-5b2c-acd0-b4e775acaa65"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einflussfaktoren diskutieren\n\nDarum geht es: Eine Geologin tropft kalte, verdünnte Salzsäure auf zwei helle Steine. Auf dem Kalkstein schäumt es sofort, auf dem Dolomit fast gar nicht. Wenn sie den Dolomit zu Pulver kratzt oder warme Säure nimmt, schäumt er auch. Woran das liegt, erklärst du mit der **Stoßtheorie**:\n\n- Ein Stoß führt nur dann zur Reaktion, wenn die Teilchen **genug Energie** mitbringen (mindestens die Aktivierungsenergie) und **in passender Lage** aufeinandertreffen.\n- Je mehr **wirksame Stöße pro Sekunde**, desto schneller läuft die Reaktion.\n- Was das beeinflusst: **Stoffart**, **Konzentration**, **Zerteilungsgrad** (wie fein ein Stoff zerteilt ist) und **Temperatur**.\n\nHast du an diesem Ziel schon gearbeitet? Dann sag kurz, was du schon kannst. Sonst legen wir direkt mit dieser Aufgabe los:\n\n---\n\n**Backpulver mit Bremse**\n\nBackpulver enthält Natriumhydrogencarbonat und ein saures Salz. Im feuchten Teig geben die Ionen des sauren Salzes Protonen an die Hydrogencarbonat-Ionen ab. Dabei entsteht Kohlenstoffdioxid und bläht den Teig auf.\n\nZwei Sorten unterscheiden sich nur im sauren Salz. Das Salz muss sich erst lösen, damit seine Ionen auf die Reaktionspartner treffen. Das kann je nach Salz unterschiedlich lange dauern. Beide Teige können gleich viel Gas bilden. Die Modellwerte zeigen die Zeit bis zur Hälfte dieser Menge.\n\n| Saures Salz | Teig bei 20 °C | Teig bei 70 °C |\n| --- | --- | --- |\n| Weinstein | 4 min | 12 s |\n| langsam wirkendes saures Diphosphat | 4 h | 2 min |\n\n1. Wie könnte die Wahl des Salzes den Zeitunterschied bei 20 °C erklären? Warum geht es in der Wärme bei beiden schneller? Begründe mit Stößen.\n2. Eine Bäckerei lässt den Teig vor dem Backen eine Stunde bei 20 °C stehen. Mindestens die Hälfte des Gases soll erst im Ofen entstehen. Welche Sorte passt laut Tabelle? Begründe.\n3. Was könnte die Gasbildung bremsen, gröbere Weinstein-Körner oder doppelt so viel Milch? Nimm für die Milch zunächst an, dass sie nur die schon gelösten Stoffe verdünnt. Erkläre beide Ideen mit Stößen. Was bleibt im echten Teig unsicher?\n\n---\n\nDu kannst die Teile einzeln oder alle zusammen beantworten. Wenn du irgendwo hängst oder erst eine Erklärung möchtest, zum Beispiel zur Temperatur, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "81373fb7-2a4a-5b2c-acd0-b4e775acaa65"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe noch nicht an dem Ziel gearbeitet, ich versuche die Aufgabe direkt.\n\n**1.** Bei 20 °C muss sich das saure Salz erst lösen, denn nur gelöste Ionen können richtig mit den Hydrogencarbonat-Ionen zusammenstoßen. Weinstein löst sich vermutlich schneller als das Diphosphat. Dadurch sind früher mehr Ionen in der Lösung, es gibt mehr wirksame Stöße pro Sekunde, und die Hälfte des Gases ist schon nach 4 min statt nach 4 h da. Es könnte aber auch an der Stoffart liegen, also dass das Diphosphat seine Protonen schwerer abgibt (höhere Aktivierungsenergie). Aus der Tabelle allein kann ich das nicht unterscheiden.\nIn der Wärme bewegen sich die Teilchen schneller. Sie stoßen häufiger zusammen, und vor allem haben mehr Stöße mindestens die Aktivierungsenergie. Außerdem löst sich das Salz wahrscheinlich schneller.\n\n**2.** 1 h = 60 min. Weinstein hat die Hälfte schon nach 4 min erreicht, nach 60 min ist also mehr als die Hälfte weg. Beim Diphosphat dauert es 4 h = 240 min bis zur Hälfte, nach 60 min ist also weniger als die Hälfte entstanden. Damit bleibt mehr als die Hälfte für den Ofen, **das Diphosphat passt**.\nKontrolle: 60 min < 240 min, passt.\n\n**3.** *Gröbere Körner:* Die Oberfläche ist bei gleicher Masse kleiner. Das Salz löst sich langsamer, es sind weniger Ionen pro Zeit gelöst, also gibt es weniger wirksame Stöße pro Sekunde. Das bremst.\n*Doppelt so viel Milch:* Die gelösten Teilchen verteilen sich auf mehr Flüssigkeit, die Konzentration sinkt, sie treffen sich seltener. Das bremst auch.\n*Unsicher im echten Teig:* In mehr Milch kann sich auch mehr Salz lösen, das vorher noch fest war, dann wäre die Verdünnung nicht der einzige Effekt. Milch ist außerdem selbst etwas sauer, glaube ich. Und der Teig wird dünner, sodass sich die Teilchen leichter bewegen können, aber vielleicht entweicht auch mehr Gas.",
+   "coach": [
+    "Stark gelöst, und das ohne Vorbereitung! Bei allen vier Einflussfaktoren hast du sauber mit Stößen argumentiert:\n\n- **Stoffart:** Du hast zwei mögliche Ursachen getrennt: unterschiedlich schnelles Lösen oder eine höhere Aktivierungsenergie beim Diphosphat. Du hast auch richtig erkannt, dass die Tabelle allein nicht zeigt, welche davon zutrifft.\n- **Temperatur:** Du nennst nicht nur „häufigere Stöße“, sondern vor allem den größeren Anteil an Stößen mit genug Energie. Genau das ist der entscheidende Punkt.\n- **Bäckerei:** Du hast das Diphosphat gewählt und das mit 60 min gegen 4 min und 240 min schlüssig begründet.\n- **Zerteilungsgrad und Konzentration:** Gröbere Körner bedeuten weniger Oberfläche, mehr Milch bedeutet eine geringere Konzentration. In beiden Fällen gibt es weniger wirksame Stöße pro Sekunde. Dazu kommen gute Grenzen der Vorhersage, zum Beispiel dass sich in mehr Milch auch mehr Salz lösen kann.\n\nZum Weiterdenken: Wenn der Teig dünner wird, können Teilchen leichter herankommen. Das zeigt, dass sich im echten Teig mehrere Effekte überlagern.\n\n**Nach meiner Einschätzung beherrschst du damit das Lernziel „Einflussfaktoren diskutieren“, und es ist gespeichert.**\n\nAls Nächstes würde ich **„RGT-Regel anwenden“** vorschlagen. Da geht es darum, mit einer Faustregel abzuschätzen, wie viel schneller eine Reaktion bei höherer Temperatur läuft. Das passt gut zu deinem Temperatur-Argument. Diese Themen kannst du auch wählen:\n\n- Reaktionsbedingungen hypothesengeleitet untersuchen\n- Katalysatoreinsatz in technischen Prozessen ökologisch bewerten\n- Gleichgewichtsdynamik nachweisen\n- Wissenschaftliche Gültigkeitskriterien anwenden\n- Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten\n- Chemische Sachverhalte fachlich diskutieren\n\nWollen wir mit der RGT-Regel weitermachen, möchtest du ein anderes Thema oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3ce81f96-4fbb-5022-88b7-337a000315ed",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "56115f9d-1d32-5454-94b1-00dbc4a7bc6f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: RGT-Regel anwenden\n\nDas schließt direkt an dein Temperatur-Argument an: Wenn es wärmer ist, haben mehr Stöße genug Energie. Die **RGT-Regel** (Reaktionsgeschwindigkeit-Temperatur-Regel) macht daraus eine Faustregel zum Abschätzen:\n\n- **Wenn es 10 K wärmer ist** (also 10 °C mehr), laufen viele Reaktionen etwa **zwei- bis dreimal so schnell**. In manchen Büchern steht „zwei- bis viermal“. Sag deshalb immer dazu, mit welchem Faktor du rechnest.\n- **Bei mehreren 10-K-Schritten wird multipliziert, nicht addiert:** 30 K mehr mit Faktor 2 ergibt 2 · 2 · 2 = 8-mal so schnell, nicht 6-mal.\n- **Geschwindigkeit und Dauer verhalten sich umgekehrt:** Was viermal so schnell läuft, dauert nur ein Viertel so lange.\n- **Den Faktor kannst du auch aus Messwerten bestimmen:** 54 min bei 15 °C und 6 min bei 35 °C bedeuten 9-mal so schnell über zwei Schritte. Wegen 3 · 3 = 9 passt dort der Faktor 3.\n- **Die Regel gilt nur in einem begrenzten Bereich.** Weit außerhalb davon können andere Effekte dazukommen, zum Beispiel dass Enzyme in der Hitze unwirksam werden.\n\n---\n\n**Kichererbsen auf der Berghütte**\n\nEingeweichte Kichererbsen werden in kochendem Wasser bei 100 °C nach 60 min weich. Im Schnellkochtopf ist der Druck höher. Dort siedet Wasser erst bei 120 °C, und die Kichererbsen sind schon nach 15 min weich. Alle Zahlen sind gerundete Modellwerte.\n\n1. Welcher Faktor für 10 K passt zu diesen beiden Zeiten?\n2. Auf einer Berghütte siedet Wasser schon bei 90 °C. Wie lange brauchen nach der Regel die Kichererbsen dort im offenen Topf?\n3. Nur als Gedankenexperiment, nicht zum Nachmachen! Jemand will auf der Hütte Gas sparen: „Dann halten wir das Wasser eben bei 40 °C und warten länger.“ Welche Dauer sagt die RGT-Regel voraus? Warum solltest du dich auf diese Zahl nicht verlassen?\n\n---\n\nProbier's gern wieder direkt. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "536030f8-70dc-519d-8039-92290c68d95d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Lernziel „Einflussfaktoren diskutieren“ ist gespeichert. Die RGT-Regel bleibt dein aktives Lernziel, dort kannst du nächstes Mal direkt mit der Kichererbsen-Aufgabe einsteigen. Für die nächste Sitzung startest du auf skillpilot.com einfach wieder mit „Lernen starten“. Frohe Weihnachten! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: RGT-Regel anwenden\n\nDarum geht es: Warum bleibt Milch im Kühlschrank länger frisch als in der warmen Küche, und **wie viel** länger ungefähr?\n\n**Die Regel in Kürze**\n- Die **RGT-Regel** (Reaktionsgeschwindigkeit-Temperatur-Regel) besagt: Ist es **10 K wärmer**, laufen viele Reaktionen etwa **2- bis 3-mal so schnell**. Manche Bücher sagen auch 2- bis 4-mal. Gib deshalb immer an, mit welchem Faktor du rechnest.\n- Der Grund: Bei höherer Temperatur haben mehr Teilchenstöße genug Energie, um eine Reaktion auszulösen.\n- **Die Faktoren werden multipliziert, nicht addiert.** Bei 30 K Unterschied und Faktor 2 ergibt sich 2 · 2 · 2 = **8**, nicht 6.\n- Wenn etwas doppelt so schnell läuft, dauert es nur halb so lange. Bei der Geschwindigkeit wird also multipliziert, bei der Dauer geteilt (und umgekehrt).\n- Die Regel ist eine **Faustregel** und gilt nur in einem begrenzten Bereich. Bei großer Hitze können zum Beispiel Enzyme (Eiweißstoffe, die Reaktionen beschleunigen) unwirksam werden.\n\n**Beispiel Milch:** Bei 25 °C wird sie nach 1 Tag sauer. Von 25 °C auf 5 °C sind es zwei 10-K-Schritte. Mit Faktor 2 läuft die Reaktion nur noch ¼ so schnell, mit Faktor 3 nur noch 1/9 so schnell. Die Milch hält sich also etwa **4 bis 9 Tage**. Das ist eine Modellrechnung und keine sichere Haltbarkeitsangabe.\n\n---\n\n**Deine Aufgabe: Kichererbsen auf der Berghütte**\n\nEingeweichte Kichererbsen werden in kochendem Wasser bei 100 °C nach 60 min weich. Im Schnellkochtopf ist der Druck höher. Dort siedet Wasser erst bei 120 °C, und die Kichererbsen sind schon nach 15 min weich. Alle Zahlen sind gerundete Modellwerte.\n\n1. Welcher Faktor für 10 K passt zu diesen beiden Zeiten?\n2. Auf einer Berghütte siedet Wasser schon bei 90 °C. Wie lange brauchen die Kichererbsen dort laut Regel im offenen Topf?\n3. Nur als Gedankenexperiment, nicht zum Nachmachen! Jemand will auf der Hütte Gas sparen: „Dann halten wir das Wasser eben bei 40 °C und warten länger.“ Welche Dauer sagt die RGT-Regel voraus? Warum solltest du dich auf diese Zahl nicht verlassen?\n\nSchreib deine Lösungen auf, gern mit Rechenweg. Falls du an einer Stelle hängst oder etwas genauer erklärt haben möchtest, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "536030f8-70dc-519d-8039-92290c68d95d"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.1
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Faktor für 10 K**\nVon 100 °C auf 120 °C sind es 20 K, also zwei 10-K-Schritte. Die Zeit sinkt von 60 min auf 15 min, das Ganze läuft also 4-mal so schnell.\nFaktor · Faktor = 4, also ist der **Faktor 2**.\nProbe: 60 min : 2 = 30 min, 30 min : 2 = 15 min. Passt.\n\n**2. Berghütte bei 90 °C**\nDas ist ein 10-K-Schritt unter 100 °C. Die Reaktion ist also halb so schnell und dauert doppelt so lange: 60 min · 2 = **120 min**.\n\n**3. Bei 40 °C**\nVon 100 °C auf 40 °C sind es 60 K, also 6 Schritte. 2⁶ = 64, also 60 min · 64 = 3840 min = **64 h**, fast 3 Tage.\n\nDarauf würde ich mich nicht verlassen, weil die RGT-Regel nur eine Faustregel für einen begrenzten Bereich ist und 60 K ein großer Sprung sind. Beim Weichwerden passiert außerdem vermutlich etwas, das eine Mindesttemperatur braucht (die Stärke verkleistert, soweit ich weiß, erst ab etwa 60 °C). Dann würden die Kichererbsen auch nach 64 h nicht richtig weich. Dazu kommt, dass sich bei 40 °C Bakterien gut vermehren und rohe Kichererbsen Stoffe enthalten, die erst durch richtiges Erhitzen unschädlich werden.",
+   "coach": [
+    "Hervorragend gelöst! Alle drei Teile stimmen, und dein Rechenweg ist klar nachvollziehbar.\n\n- **Faktor bestimmen:** Du hast die 20 K richtig als zwei Schritte erkannt. Aus „viermal so schnell“ hast du über Faktor · Faktor = 4 auf den **Faktor 2** geschlossen, und die Probe bestätigt das.\n- **Abschätzen in Richtung kälter:** 10 K kälter heißt doppelt so lange, also **120 min**. Richtig gedacht.\n- **Mehrere Schritte multiplizieren:** Bei 60 K hast du korrekt mit 2⁶ = 64 gerechnet und nicht addiert. 3840 min ergeben **64 h**.\n- **Gültigkeitsbereich:** Deine Begründung geht sogar über das Nötige hinaus. Die RGT-Regel ist eine Faustregel für einen begrenzten Bereich. Wenn ein Vorgang wie das Verkleistern der Stärke erst ab einer Mindesttemperatur abläuft, sagt die Regel dafür nichts mehr Sinnvolles voraus. Auch dein Hinweis auf Bakterien und die Stoffe in rohen Hülsenfrüchten, die erst durch richtiges Erhitzen unschädlich werden, ist fachlich passend.\n\nDamit hast du das Lernziel **„RGT-Regel anwenden“** gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit dem nächsten Thema weiter. Möchtest du jetzt mit der Karte weitermachen, oder hast du noch Fragen zur RGT-Regel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "56115f9d-1d32-5454-94b1-00dbc4a7bc6f",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "536030f8-70dc-519d-8039-92290c68d95d"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist jetzt im Kartenfenster geöffnet. Bearbeite und bewerte sie bitte direkt dort. Schreib mir danach einfach „fertig“ oder „weiter“, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "2ab83298-e12b-5d4e-bd90-4cacdbccecf2",
+      "practiceScopeId": "chemistry-q2",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Danke, die Karte ist erledigt! Für heute ist keine weitere Karte fällig.\n\nDiese Themen kannst du als Nächstes beginnen:\n\n1. **Reaktionsbedingungen hypothesengeleitet untersuchen:** Experimente planen, durchführen und auswerten, um zu prüfen, wie Bedingungen wie die Temperatur die Reaktionsgeschwindigkeit beeinflussen. Das schließt direkt an die RGT-Regel an.\n2. **RGT-Faustregel abrufen:** Die RGT-Regel mit ihrer Begrenzung über die Lernkarten sicher abrufen.\n3. **Katalysatoreinsatz in technischen Prozessen ökologisch bewerten**\n4. **Gleichgewichtsdynamik nachweisen**\n5. **Wissenschaftliche Gültigkeitskriterien anwenden**\n6. **Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten**\n7. **Chemische Sachverhalte fachlich diskutieren**\n\nIch würde Nummer 1 empfehlen, weil es inhaltlich direkt an das Thema von eben anknüpft. Welches Thema möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "536030f8-70dc-519d-8039-92290c68d95d"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsbedingungen hypothesengeleitet untersuchen\n\nEben hast du die Wirkung der Temperatur berechnet. Jetzt geht es darum, so einen Einfluss **selbst experimentell zu prüfen**, und zwar planvoll und fair.\n\n**So läuft eine hypothesengeleitete Untersuchung ab** (Beispiel: der Versuch mit dem „verschwindenden Kreuz“, bei dem Thiosulfat mit Säure reagiert und die Lösung durch Schwefel trüb wird)\n\n1. **Hypothese mit Begründung und möglichem Gegenbefund:** „Bei halber Thiosulfatkonzentration bleibt das Kreuz etwa doppelt so lange sichtbar. Es gibt dann nur etwa halb so viele Stöße pro Sekunde.“ Gleich lange Zeiten würden gegen diese Hypothese sprechen.\n2. **Fairer Vergleich:** Du änderst nur **eine** Bedingung. Ein typischer Fehler wäre, einfach weniger Lösung zu nehmen. Dann ist auch die Flüssigkeitsschicht dünner, und du hast zwei Dinge gleichzeitig verändert. Deshalb füllst du mit Wasser auf. Säuremenge, Glas, Temperatur und die beobachtende Person bleiben gleich. Start und Ende müssen eindeutig festgelegt sein: Die Uhr startet beim Mischen und stoppt, wenn das Kreuz verschwindet.\n3. **Wiederholen:** Du misst jeden Fall dreimal. Daraus bildest du den Mittelwert, und die Streuung schätzt du über die Spanne zwischen längster und kürzester Zeit.\n4. **Urteil mit Grenzen:** Wenn die Daten die Hypothese stützen, ist sie damit nicht bewiesen. Du benennst die größte Unsicherheit und wie sie sich auf die Ergebnisse auswirken könnte.\n\n---\n\n**Deine Aufgabe: Ganz, geviertelt, zerdrückt**\n\nEine Brausetablette enthält eine feste Säure und Natriumhydrogencarbonat. In Wasser reagieren beide miteinander, und Kohlenstoffdioxid sprudelt heraus. Untersuche selbst, wie die Zerteilung die Dauer des Brausens beeinflusst. Das Lösen und die Gasbildung laufen dabei zusammen ab.\n\n**Material:** neun gleiche Brausetabletten mit Vitaminen oder Mineralstoffen aus dem Supermarkt (keine Medikamente), ein hohes, durchsichtiges Glas mit reichlich Platz für Schaum, Leitungswasser, ein Löffel und eine Stoppuhr. Vergleiche ganze, geviertelte und zerdrückte Tabletten in je 200 mL Wasser. Zerdrück die Tablette in einem gefalteten Blatt Papier, so geht nichts verloren.\n⚠️ Verschließ das Glas nie, das Gas könnte es sprengen. Trink nichts davon. Gieß die Lösungen mit reichlich Wasser in den Ausguss.\n\n1. **Hypothese:** Schreib zuerst deine Hypothese auf. Begründe sie mit Stößen und sag, welcher Befund dagegen spräche.\n2. **Plan:** Plane einen fairen Vergleich. Was änderst du, was hältst du gleich, und wie legst du Start und Ende fest?\n3. **Durchführung:** Miss jeden Fall dreimal. Halte den Ablauf und alle Einzelbeobachtungen mit Zeiten in deinem eigenen Protokoll fest, auch misslungene Versuche.\n4. **Auswertung:** Vergleiche Mittelwerte und Streuung. Stützen die Zeiten deine Hypothese? Nenne eine Unsicherheit und ihre mögliche Wirkung.\n5. **Rechnung:** Betrachte die Tablette als runde Scheibe mit 2,5 cm Durchmesser und 0,5 cm Höhe. Ihre Oberfläche beträgt rund 13,7 cm². Wie viel Fläche kommt durch zwei senkrecht zueinander stehende Schnitte durch die Mitte dazu? Jeder Schnitt legt auf jeder Seite insgesamt ein Rechteck aus Durchmesser und Höhe frei. Warum könnte Zerdrücken mehr bewirken?\n6. **Abgrenzung:** Jemand möchte dasselbe mit Zucker untersuchen, der sich in Tee auflöst. Warum ist das kein Versuch zur Reaktionsgeschwindigkeit?\n\nBeispieldaten, falls Messungen fehlen oder misslingen (nur für die Auswertung, für die Durchführung zählt dein eigenes Protokoll):\n\n| Tablette | Zeiten in s |\n| --- | --- |\n| ganz | 62, 66, 64 |\n| geviertelt | 52, 56, 54 |\n| zerdrückt | 16, 19, 16 |\n\nDu kannst Schritt für Schritt vorgehen. Schick mir zum Beispiel zuerst deine Hypothese und deinen Plan, und dann nach dem Versuch dein Protokoll und die Auswertung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "536030f8-70dc-519d-8039-92290c68d95d",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "536030f8-70dc-519d-8039-92290c68d95d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ab83298-e12b-5d4e-bd90-4cacdbccecf2"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "536030f8-70dc-519d-8039-92290c68d95d",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "536030f8-70dc-519d-8039-92290c68d95d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 34.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Hypothese**\nJe stärker die Tablette zerteilt ist, desto kürzer braust sie. Dann ist mehr Oberfläche mit dem Wasser in Kontakt, und pro Sekunde können mehr Wassermoleküle auf den Feststoff treffen. So kommen auch Säure und Hydrogencarbonat schneller gelöst zusammen und stoßen aufeinander.\nDagegen spräche, wenn alle drei Formen etwa gleich lange brausen oder die zerteilten sogar länger.\n\n**2. Plan**\n- Ich ändere nur die Zerteilung: ganz, geviertelt, zerdrückt.\n- Gleich bleiben Tablettensorte, 200 mL Leitungswasser (gleich kalt, jedes Mal frisch), dasselbe Glas, kein Umrühren und ich als Beobachterin.\n- Start: Die Tablette bzw. alle Stücke kommen ins Wasser. Ende: Am Boden und an der Oberfläche ist kein sprudelndes Stück mehr zu sehen. Einzelne Bläschen an der Glaswand zählen nicht.\n\n**3. Protokoll**\nIch habe nacheinander je drei Versuche pro Form gemacht und das Glas dazwischen ausgespült.\n\n| Tablette | Zeiten in s | Beobachtungen |\n| --- | --- | --- |\n| ganz | 74, 70, 72 | Bei Versuch 1 habe ich die Uhr etwa 2 s zu spät gestartet. |\n| geviertelt | 61, 57, 62 | Beim Schneiden bzw. Brechen sind die Viertel ungleich geworden und haben etwas gekrümelt. |\n| zerdrückt | 22, 25, 21 | Es schäumte stark. Bei Versuch 2 blieb Pulver am Löffel und trieb als Klumpen oben. |\n\n**4. Auswertung**\n- ganz: (74 + 70 + 72) : 3 = **72 s**, Spanne 4 s\n- geviertelt: (61 + 57 + 62) : 3 = **60 s**, Spanne 5 s\n- zerdrückt: (22 + 25 + 21) : 3 ≈ **23 s**, Spanne 4 s\n\nDie Unterschiede zwischen den Mittelwerten (12 s und 37 s) sind deutlich größer als die Spannen, und die Zeitbereiche überlappen nicht. Die Daten stützen meine Hypothese, beweisen sie aber nicht.\n\nDie größte Unsicherheit ist das Ende, weil das Sprudeln langsam ausläuft. Das kann die Zeiten um einige Sekunden verlängern oder verkürzen. Beim Unterschied zwischen ganz und geviertelt fällt das mehr ins Gewicht als beim Zerdrücken. Der späte Start macht den ersten Wert etwas zu klein (eher 76 s), am Ergebnis ändert das nichts.\n\n**5. Rechnung**\nEin Schnitt legt zwei Flächen frei: 2 · 2,5 cm · 0,5 cm = 2,5 cm². Zwei Schnitte ergeben **5 cm²** zusätzlich.\nNeu sind es 13,7 + 5 = 18,7 cm², und 18,7 : 13,7 ≈ 1,36, also rund 36 % mehr.\nBeim Zerdrücken entstehen sehr viele kleine Körnchen, deshalb wächst die Oberfläche viel stärker als beim Vierteln. Das passt dazu, dass die Zeit hier auf etwa ein Drittel sinkt. Außerdem verteilen sich die Krümel durch den Schaum besser im Wasser.\n\n**6. Zucker**\nBeim Auflösen von Zucker entsteht kein neuer Stoff. Die Zuckermoleküle verteilen sich nur im Tee, und man kann den Zucker durch Verdampfen wieder zurückbekommen. Es ist also ein Lösevorgang und keine chemische Reaktion. Man würde die Lösegeschwindigkeit messen, nicht die Reaktionsgeschwindigkeit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Starke Arbeit, das war eine vollständige, saubere Untersuchung!\n\n- **Hypothese und Gegenbefund:** Deine Hypothese ist mit Stößen begründet: Mehr Oberfläche bedeutet mehr Treffer pro Sekunde. Den möglichen Gegenbefund hast du klar benannt, nämlich gleiche oder längere Zeiten.\n- **Fairer Plan:** Du hast nur die Zerteilung verändert und alle anderen Bedingungen ausdrücklich konstant gehalten. Auch das frische, gleich kalte Wasser hast du bedacht. Start und Ende sind eindeutig festgelegt, und dass einzelne Bläschen an der Glaswand nicht zählen, ist ein gutes Detail.\n- **Durchführung und Protokoll:** Du hast jeden Fall dreimal gemessen und alle Einzelwerte notiert. Ehrlich festgehaltene Pannen wie den späten Start, ungleiche Viertel und den Pulverklumpen am Löffel gehören genau so in ein gutes Protokoll.\n- **Auswertung:** Mittelwerte und Spannen stimmen. Dein Argument, dass die Unterschiede deutlich größer sind als die Streuung und sich die Bereiche nicht überlappen, ist genau der richtige Maßstab. Du hast außerdem richtig erkannt, dass die Daten die Hypothese stützen, sie aber nicht beweisen. Auch die Korrektur des ersten Werts auf etwa 76 s ist richtig gedacht: Wer zu spät startet, misst eine zu kurze Zeit.\n- **Rechnung:** 5 cm² zusätzlich, also rund 36 % mehr Oberfläche. Das ist korrekt, und die Erklärung, warum das Zerdrücken weit mehr bewirkt, ist überzeugend.\n- **Zucker:** Hier entsteht kein neuer Stoff, es ist ein Lösevorgang. Die Abgrenzung von einer Reaktion ist sauber.\n\nDamit hast du das Lernziel **„Reaktionsbedingungen hypothesengeleitet untersuchen“** gemeistert, und es ist gespeichert. 🎉\n\nAls Nächstes steht dir jetzt die Abschlussprüfung dieser Einheit offen: **„Wann werden Nüsse ranzig?“** Darin verbindest du Stoßtheorie, RGT-Regel, Energieprofile und eine eigene Untersuchung zur Reaktionsgeschwindigkeit. Alternativ kannst du auch ein anderes Thema wählen, etwa **„Katalysatoreinsatz in technischen Prozessen ökologisch bewerten“** oder **„Gleichgewichtsdynamik nachweisen“**.\n\nMöchtest du mit der Prüfung weitermachen, oder hast du vorher noch Fragen zu deiner Untersuchung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "536030f8-70dc-519d-8039-92290c68d95d",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "536030f8-70dc-519d-8039-92290c68d95d",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2ab83298-e12b-5d4e-bd90-4cacdbccecf2"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wann werden Nüsse ranzig?\n\nDas ist die **Prüfung** dieser Einheit. Sie funktioniert wie eine schriftliche Klausur: Du bearbeitest alle Teile selbstständig und gibst sie dann einmal gesammelt ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder Tipps geben. Erst danach bewerte ich alles und wir besprechen die Lösung. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\nWenn Nussfett mit Sauerstoff reagiert, können Stoffe entstehen, die ranzig riechen. Ein Betrieb lagert gleich schwere Nussproben bei 18 °C im Dunkeln. Jede Woche prüft er, ob der Geruch eine festgelegte Stärke erreicht hat. Die Haselnüsse stammen aus derselben Packung. Druck und Gasvolumen sind gleich, die Gasanteile bleiben im Modell konstant. Die Proben 2, 3 und 4 sind gleich fein gemahlen. Betrieb und Versuchsdaten sind erfunden.\n\n| Probe | Nüsse | Gas in der Packung | ranzig nach |\n| --- | --- | --- | --- |\n| 1 | Haselnüsse, ganz | Luft mit 21 % Sauerstoff | 36 Wochen |\n| 2 | Haselnüsse, gemahlen | Luft mit 21 % Sauerstoff | 8 Wochen |\n| 3 | Haselnüsse, gemahlen | Stickstoff mit 4 % Sauerstoff | 40 Wochen |\n| 4 | Walnüsse, gemahlen | Luft mit 21 % Sauerstoff | 2 Wochen |\n\n**A · Vom Regal in den Wärmeschrank.**\nWarum halten die gemahlenen Haselnüsse in Probe 3 etwa so lange wie die ganzen in Probe 1? Erkläre das Zusammenspiel von Zerteilungsgrad und Sauerstoffkonzentration mit wirksamen Stößen. Zeige an den Zeiten, welche Vergleichsprobe du dazu brauchst und warum 1 und 3 allein nicht reichen.\n\nEine neue Packung soll bei 18 °C für 48 Wochen vor ranzigem Geruch schützen. Ein Test im Wärmeschrank soll diese Lagerzeit auf 3 Wochen verkürzen. Welche Temperatur ergibt sich nach der RGT-Regel mit dem Faktor 2 für je 10 K? Zwischen welchen zwei benachbarten Temperaturstufen des Schranks läge sie beim Faktor 3? Die Stufen beginnen bei 18 °C und liegen jeweils 10 K auseinander. Zeige deinen Rechenweg.\n\nJemand im Betrieb will es noch schneller und testet Nüsse bei 138 °C im Röstofen. Welche Dauer in Stunden sagt die RGT-Regel mit dem Faktor 2 dort anstelle der 48 Wochen voraus? Im Probelauf sind die Nüsse nach 30 min dunkelbraun und bitter, aber nicht ranzig. Was sagt dieser Probelauf über die Haltbarkeit bei 18 °C aus? Begründe.\n\n**B · Drei Energieprofile.**\nSelin zeichnet für das Ranzigwerden drei vereinfachte Energieprofile. Das erste steht für Probe 2, das zweite für Probe 4 und das dritte für Probe 2 bei 28 °C. Der Reaktionsweg bleibt beim Erwärmen gleich. Im zweiten und dritten Profil zeichnet sie jeweils eine niedrigere Hürde als im ersten.\n\nSelin meint: „Die Fette in den beiden Nusssorten sind unterschiedlich zusammengesetzt. Die Walnüsse werden früher ranzig. Das beweist, dass die Aktivierungsenergie kleiner ist. Wärme beschleunigt die Reaktion auf dieselbe Weise.“ Prüfe mit der Tabelle und der Stoßtheorie, ob die niedrigeren Hürden gerechtfertigt sind. Wie verläuft das dritte Profil im Vergleich zum ersten von den Ausgangsstoffen bis zu den Produkten?\n\n**C · Deine eigene Untersuchung.**\nFühre den Versuch vor der Bearbeitung der Aufgabe durch. Wie beeinflusst die Temperatur oder die Konzentration die Geschwindigkeit einer Reaktion? Plane selbst, wie du das prüfst. Auch ein selbst geplanter Versuch aus dem Unterricht zählt. Zu Hause verwendest du nur Lebensmittel und höchstens handwarmes Wasser. Lass Gefäße offen. Iss keine Versuchsproben. Gib feste Lebensmittelreste in den Bioabfall.\n\nDu könntest zum Beispiel untersuchen, wie schnell frisch geschnittene Apfelscheiben an der Luft braun werden. Dabei reagieren Stoffe im Apfel mithilfe von Enzymen mit Sauerstoff. Verwende einen Apfel, der an der Schnittfläche sichtbar bräunt. Prüfe an einem Probestück, welche Färbung gut zu erkennen ist.\n\nBegründe deine Hypothese vorab mit Stößen. Ändere gezielt nur eine Bedingung. Halte in deinem Rohprotokoll fest, was du verändert, gleich gehalten und gemessen hast. Notiere für jede Bedingung mindestens drei Messversuche mit allen Einzelwerten und Störungen. Vergleiche Mittelwerte und Streuung. Wie gut stützen deine Befunde die Hypothese? Wie könnte die wichtigste Unsicherheit dein Urteil beeinflussen?\n\nFalls Messungen misslingen, werte zusätzlich diese erfundenen Beispieldaten aus. Sie ersetzen das eigene Rohprotokoll nicht. Gleich dicke Scheiben desselben Apfels erreichen denselben hellbraunen Farbton bei 23 °C nach 22, 27 und 23 min, bei 7 °C nach 68, 72 und 67 min. Prüfe damit die Vermutung, dass Kühlen die Bräunung verzögert.\n\n---\n\nLass dir Zeit, besonders für den Versuch in Teil C. Schick mir deine vollständige Abgabe mit allen drei Teilen, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch abgeben, was du bis dahin hast, oder die Prüfung ohne Bewertung abbrechen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2ab83298-e12b-5d4e-bd90-4cacdbccecf2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 30,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe „Wann werden Nüsse ranzig?“\n\n## A · Vom Regal in den Wärmeschrank\n\n**Zerteilung und Sauerstoff**\n- **Mahlen** vergrößert die Oberfläche. Mehr Fettmoleküle sind für Sauerstoff erreichbar, also gibt es pro Sekunde mehr Stöße und damit auch mehr wirksame Stöße. Von Probe 1 zu Probe 2 sinkt die Zeit von 36 auf 8 Wochen, das ist 4,5-mal so schnell.\n- **Weniger Sauerstoff** (4 % statt 21 %) heißt weniger O₂-Moleküle pro Volumen, also seltener wirksame Stöße. Von Probe 2 zu Probe 3 steigt die Zeit von 8 auf 40 Wochen, das ist 5-mal so lang.\n- Beide Wirkungen heben sich ungefähr auf. Deshalb hält Probe 3 (40 Wochen) etwa so lange wie Probe 1 (36 Wochen).\n\nProbe 1 und 3 allein reichen nicht, weil sich dort **zwei** Bedingungen gleichzeitig unterscheiden. Aus 36 und 40 Wochen könnte man sogar fälschlich schließen, dass beides kaum etwas ausmacht. Man braucht Probe 2, denn sie unterscheidet sich von 1 nur in der Zerteilung und von 3 nur im Sauerstoffanteil.\n\n**Wärmeschrank**\n48 Wochen : 3 Wochen = 16, die Reaktion muss also 16-mal so schnell sein.\n- Faktor 2: 16 = 2⁴, also 4 Schritte = 40 K. 18 °C + 40 K = **58 °C**.\n- Faktor 3: 3² = 9 ist zu wenig, 3³ = 27 ist zu viel. Die Temperatur liegt **zwischen 38 °C und 48 °C**.\n\n**Röstofen**\n138 °C − 18 °C = 120 K = 12 Schritte, 2¹² = 4096.\n48 Wochen = 48 · 7 · 24 h = 8064 h.\n8064 h : 4096 ≈ **2 h**.\n\nDer Probelauf sagt über die Haltbarkeit bei 18 °C **nichts Verlässliches** aus. Nach 30 min sind laut Vorhersage die 2 h noch gar nicht erreicht, „nicht ranzig“ bestätigt oder widerlegt also nichts. Außerdem laufen bei 138 °C andere Reaktionen ab (Rösten, Bräunen, Bitterwerden), die bei 18 °C praktisch keine Rolle spielen. 120 K sind viel zu weit für die Faustregel.\n\n## B · Drei Energieprofile\n\n**Zweites Profil (Walnuss):** Die niedrigere Hürde ist möglich, aber **nicht bewiesen**. Probe 2 und 4 zeigen nur, dass Walnüsse schneller ranzig werden (2 statt 8 Wochen). Die Nusssorten unterscheiden sich in mehreren Dingen. Zum Beispiel könnten die Walnussfette mehr angreifbare Stellen haben, sodass mehr Stöße passend treffen. Auch der Fettgehalt, schützende Stoffe oder der Eigengeruch könnten anders sein. Eine kürzere Zeit allein sagt also nicht, wie hoch die Aktivierungsenergie ist.\n\n**Drittes Profil (28 °C):** Die niedrigere Hürde ist **falsch**. Bei gleichem Reaktionsweg ändert Erwärmen die Aktivierungsenergie nicht. Die Teilchen sind im Mittel schneller, und ein größerer Anteil der Stöße hat genug Energie, um die gleich hohe Hürde zu überwinden. Außerdem gibt es etwas mehr Stöße.\n\nDas dritte Profil verläuft also **wie das erste**: gleiches Niveau der Ausgangsstoffe, gleich hoher Gipfel, gleiches Niveau der Produkte.\n\n## C · Eigene Untersuchung: Temperatur und Apfelbräunung\n\n**Hypothese:** Im Kühlschrank bräunen Apfelscheiben langsamer als in der Küche. Bei tieferer Temperatur bewegen sich die Teilchen langsamer, sie stoßen seltener zusammen, und weniger Stöße haben genug Energie. Dagegen spräche, wenn beide etwa gleich schnell oder die kalten schneller braun werden.\n\n**Plan**\n- Verändert: nur die Temperatur (Küche 21 °C, Kühlschrank 6 °C).\n- Gleich: derselbe Apfel, etwa 5 mm dicke Scheiben, Schnittfläche nach oben, offener weißer Teller, dieselbe Beobachterin.\n- Gemessen: Zeit vom Schneiden bis zu einem hellbraunen Farbton, den ich vorher an einem Probestück festgelegt und unter der Küchenlampe fotografiert habe. Kontrolle alle 2 min mit dem Foto daneben.\n\n**Rohprotokoll**\n\n| Versuch | 21 °C | 6 °C |\n| --- | --- | --- |\n| 1 | 24 min | 54 min |\n| 2 | 28 min | 62 min |\n| 3 | 26 min | 52 min |\n\nStörungen:\n- Eine erste Scheibe in der Küche ist mit der Schnittfläche auf den Teller gerutscht. Ich habe den Wert verworfen und eine neue Scheibe genommen.\n- Die Kühlschrankscheiben habe ich zum Vergleichen jedes Mal kurz unter die Lampe geholt, dabei wurden sie etwas wärmer.\n- Bei Versuch 2 (6 °C) war die Scheibe fleckig braun und der Endpunkt schwer zu erkennen.\n\nDie Reste kamen in den Bioabfall, gegessen habe ich nichts davon.\n\n**Auswertung**\n- 21 °C: (24 + 28 + 26) : 3 = **26 min**, Spanne 4 min\n- 6 °C: (54 + 62 + 52) : 3 = **56 min**, Spanne 10 min\n\nIm Kühlschrank dauert es etwa 2,2-mal so lange. Der Unterschied von 30 min ist deutlich größer als die Spannen, und die Bereiche überlappen nicht. Die Daten **stützen** die Hypothese, beweisen sie aber nicht, denn es waren nur ein Apfel und drei Werte je Temperatur.\n\n**Wichtigste Unsicherheit:** die Farbbeurteilung nach Augenmaß, zusammen mit dem Kontrollabstand von 2 min. Das kann einzelne Zeiten um einige Minuten verschieben. Den Unterschied von 30 min erklärt es kaum, der Faktor 2,2 ist aber nur ungefähr. Das kurze Herausholen hat die kalten Proben eher schneller bräunen lassen, der wahre Unterschied wäre dann eher größer. Im Kühlschrank ist außerdem die Luft anders (trockener), das konnte ich nicht gleich halten und es könnte die Bräunung auch beeinflussen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 20 von 20 Punkten, Prüfung bestanden 🎉\n\nDie Prüfung **„Wann werden Nüsse ranzig?“** ist bestanden und gespeichert. Hier die Bewertung Teil für Teil:\n\n**A1: Zerteilung und Sauerstoff (4/4)**\nDu erklärst beide Einflüsse richtig über wirksame Stöße: Mahlen bedeutet mehr erreichbare Fettoberfläche, weniger Sauerstoff bedeutet seltenere Treffer. Probe 2 ist bei dir richtig die Brücke, denn 1→2 zeigt nur die Zerteilung und 2→3 nur den Sauerstoff. Dein Hinweis, dass man aus 36 und 40 Wochen fälschlich schließen könnte, beides sei egal, steht genau so auch in der Musterlösung.\n\n**A2: Wärmeschrank (4/4)**\nDu rechnest 16 = 2⁴, also 4 Schritte und damit **58 °C**. Beim Faktor 3 hast du die Grenzen mit 9 < 16 < 27 sauber hergeleitet und kommst auf **38 °C bis 48 °C**.\n\n**A3: Röstofen (4/4)**\nDie Rechnung 2¹² = 4096 und 8064 h : 4096 ≈ **2 h** stimmt. Deine Begründung ist besonders stark: Nach 30 min ist erst etwa ein Viertel der vorhergesagten Zeit vergangen. „Nicht ranzig“ widerlegt die Rechnung also noch gar nicht. Außerdem laufen beim Rösten andere Vorgänge ab, und 120 K liegen weit außerhalb dessen, wofür die Faustregel abgesichert ist.\n\n**B: Energieprofile (4/4)**\nDu hast Selins Gleichsetzung genau richtig auseinandergenommen. Bei der Walnuss ist eine niedrigere Hürde möglich, aber durch die Zeiten nicht belegt. Beim Erwärmen bleibt die Hürde gleich, nur hat ein größerer Anteil der Stöße genug Energie. Das dritte Profil beschreibst du korrekt als identisch mit dem ersten. Die Musterlösung ergänzt noch einen kleinen Punkt: Ob die Produkte energetisch höher oder tiefer liegen als die Ausgangsstoffe, lässt sich aus der Tabelle gar nicht ablesen.\n\n**C: Eigene Untersuchung (4/4)**\nDein Rohprotokoll ist vollständig. Es enthält die mit Stößen begründete Hypothese samt Gegenbefund, genau eine veränderte Bedingung, ein klares Messkriterium mit Referenzfoto, je drei Einzelwerte und ehrlich notierte Störungen. Die Auswertung mit Mittelwerten, Spannen und dem Vergleich zur Streuung ist richtig. Besonders gut ist, dass du die Richtung der Unsicherheit durchdacht hast: Das Herausholen der Scheiben macht den gemessenen Unterschied eher kleiner. Auch die Luftfeuchte als nicht kontrollierte Bedingung zu erkennen, zeigt einen sehr kritischen Blick.\n\nEine durchweg souveräne Abgabe, gratuliere!\n\n---\n\nAls Nächstes kannst du zum Beispiel mit **„Katalysatoreinsatz in technischen Prozessen ökologisch bewerten“** oder **„Gleichgewichtsdynamik nachweisen“** weitermachen. Möchtest du gleich weiterlernen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+      "expectedStateVersion": 42,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d3b5ed3b-5f34-5b4f-9364-57a2f936af0c",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2ab83298-e12b-5d4e-bd90-4cacdbccecf2"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 29.9,
+    "learner": 26.7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Katalysatoreinsatz in technischen Prozessen ökologisch bewerten\n\nIn deinen Energieprofilen aus der Prüfung blieb die Hürde gleich hoch. Ein **Katalysator** dagegen bietet der Reaktion einen *anderen Weg* über niedrigere Hürden an. Darum geht es jetzt, und um die Frage, ob sich sein Einsatz für die Umwelt lohnt.\n\n**Beispiel Autokatalysator**\n\n2 NO + 2 CO → N₂ + 2 CO₂ (bei 2 mol NO werden rund 747 kJ frei)\n\n- **Stoffebene:** In derselben Zeit verschwindet mehr von den giftigen Gasen. Die Reaktion läuft also schneller.\n- **Teilchenebene (Modell):** NO haftet an einem freien Platz der Platinoberfläche, seine Bindung lockert sich und bricht. Ein CO-Molekül vom Nachbarplatz nimmt das Sauerstoffatom auf und löst sich als CO₂ ab. Je zwei Stickstoffatome verbinden sich zu N₂. Danach sind die Plätze wieder frei.\n- **Energie:** Dieser Weg hat mehrere niedrigere Gipfel, also eine **kleinere Aktivierungsenergie**. Dadurch haben mehr Stöße genug Energie. Anfang und Ende bleiben aber gleich, deshalb werden auch am Platin rund 747 kJ frei. Der Katalysator „liefert“ also **keine** Energie.\n- **Teilnehmen ≠ verbraucht werden:** Das Metall nimmt an der Reaktion teil, liegt aber nach jedem Durchgang wieder unverändert vor. Deshalb steht es in der Gesamtgleichung nicht.\n\n**Ökologisch bewerten in drei Schritten**\n1. **Tatsachen sammeln.** Nutzen: Ein betriebswarmer Kat setzt über 90 % der Schadgase um. Belastungen: Kalt wirkt er kaum, für wenige Gramm Edelmetall wird viel Gestein bewegt, und CO₂ entsteht weiterhin. Teilweises Recycling ist aber möglich.\n2. **Einen Maßstab nennen**, zum Beispiel: „Ich gewichte saubere Luft an der Straße höher als den Rohstoffbedarf.“\n3. **Die Gewichtung begründen**, zum Beispiel: „Der Kat mindert täglich die Belastung durch giftige Gase, und die Metalle lassen sich wiederverwenden. Das CO₂-Problem bleibt aber bestehen.“\n\n---\n\n**Deine Aufgabe: Saures Gas aus der Kupferhütte**\n\nIn unserem Beispiel entstehen in einer Kupferhütte je Tonne Kupfer 2 t Schwefeldioxid. Das Gas reizt die Atemwege und trägt zu saurem Regen bei. Die Hütte leitet das gesamte Gas mit Luft bei etwa 450 °C über einen Katalysator mit Vanadiumoxid, V₂O₅.\n\n2 SO₂ + O₂ → 2 SO₃\n\nOhne Vanadiumoxid läuft bei dieser Temperatur fast nichts. Ein vereinfachtes Modell beschreibt den ersten Schritt so:\n\nV₂O₅ + SO₂ → 2 VO₂ + SO₃\n\n1. Erkläre mit der Energie der Stöße, warum die Reaktion am Vanadiumoxid schnell läuft. Ändert das Vanadiumoxid bei gleichem Umsatz, also für dieselbe Menge an umgesetztem Gas, die Reaktionsenthalpie?\n2. Stell die Gleichung für den zweiten Schritt auf, der den Katalysator zurückbildet. Zeig, dass beide Schritte zusammen die Gesamtgleichung ergeben.\n3. Im Modell liegen während des Betriebs V₂O₅ und VO₂ nebeneinander vor. Belegt das, dass der Katalysator verbraucht wird? Begründe.\n4. In mehreren Stufen setzt die Anlage insgesamt 99,7 % des Schwefeldioxids um. Der Rest entweicht. Wie viel ist das je Tonne Kupfer?\n5. Aus dem Schwefeltrioxid entstehen rund 3050 kg Schwefelsäure für die Industrie. Das giftige Vanadiumoxid muss in dieser Anlage nach einigen Jahren ersetzt und fachgerecht entsorgt werden. Der Kohlenstoffdioxidausstoß der Hütte bleibt im Modell gleich. Bewerte den Einsatz des Katalysators aus ökologischer Sicht. Nenne deinen Maßstab und begründe, was für dich stärker wiegt.\n\nSchick mir deine Lösung, wenn du fertig bist. Falls du an einer Stelle hängst, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "00c647e8-0858-5640-b9da-76d85d528820",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2ab83298-e12b-5d4e-bd90-4cacdbccecf2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "00c647e8-0858-5640-b9da-76d85d528820",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "00c647e8-0858-5640-b9da-76d85d528820",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 30.6,
+    "learner": 2.2
+   }
+  }
+ ]
+}
