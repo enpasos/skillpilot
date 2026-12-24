@@ -14,6 +14,8 @@ type Additions = {
 type CourseDelta = {
   currentCatalogSha256WithoutLearningUnits: string
   previousCatalogSha256WithoutLearningUnits: string
+  /** What each goal required in the published Land courses, before its prerequisites were corrected. */
+  revisedRequiresByGoalId?: Record<string, string[]>
   previousRequiresByGoalId: Record<string, string[]>
   bohrModelGoalId: string
   previousTextByGoalId: Record<string, Record<string, string>>
@@ -55,6 +57,12 @@ export function physicsBeforeCourse(repoRoot: string, live: SkillLandscape) {
   const delta: CourseDelta = read('app/scripts/config/physics-course-prerequisite-replay-20261217.json')
   const prior = physicsBeforeAssessments(live, additions, delta.currentCatalogSha256WithoutLearningUnits)
   const goals = new Map(prior.goals.map(goal => [goal.id, goal]))
+  for (const [id, requires] of Object.entries(delta.revisedRequiresByGoalId ?? {})) {
+    const goal = goals.get(id)
+    assert(goal?.type === 'atomic' && Array.isArray(requires) && new Set(requires).size === requires.length, id)
+    assert.notDeepEqual(requires, goal.requires, id)
+    goal.requires = requires
+  }
   for (const [id, requires] of Object.entries(delta.previousRequiresByGoalId)) {
     const goal = goals.get(id)
     assert(goal?.type === 'atomic' && goal.nodeKind === (decks.has(id) ? 'memory' : undefined)

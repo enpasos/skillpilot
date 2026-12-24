@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "e322310f-f33a-485d-bc23-2412a6b8fa12",
+      "de": {
+        "title": "Pixelbilder zuschneiden",
+        "prompt": "Ein quadratisches Pixelbild hat $x$ Zeilen mit je $x$ Pixeln. Pixel sind die kleinen Bildpunkte auf einem Bildschirm. Die Zahl $x$ ist größer als $4$. Rechts und unten wird je ein Streifen abgeschnitten, der $4$ Pixel breit ist. Übrig bleibt ein kleineres Quadrat.\n\nSchreibe die Anzahl der übrigen Pixel ohne Klammern. Nora erwartet am Ende $-16$, weil zweimal etwas wegfällt. Erkläre am Bild, warum dort $+16$ steht.\n\nZwei weitere Bilder haben $25x^2+20x+4$ und $x^2-49$ Pixel. Schreibe beide Terme als Produkt aus zwei Klammern. Welches der beiden Bilder kann für jedes $x$ ab $8$ ein Quadrat sein?\n\nFür ein letztes Bild behauptet Nora: $x^2+8x+25=(x+5)^2$. Prüfe das.",
+        "hint": "Zeichne das große Quadrat und beide Streifen. Welcher Teil gehört zu beiden Streifen?",
+        "solution": "Übrig bleiben $(x-4)^2=x^2-4x-4x+16=x^2-8x+16$ Pixel. Jeder Streifen hat im ganzen Bild $4x$ Pixel. Zieht man beide ab, wird die Ecke unten rechts mit $4\\cdot4=16$ Pixeln zweimal abgezogen. Sie war aber nur einmal da. Darum kommen $16$ wieder dazu.\n\nEs ist $25x^2+20x+4=(5x+2)(5x+2)=(5x+2)^2$, denn $25x^2=(5x)^2$, $4=2^2$ und $2\\cdot5x\\cdot2=20x$. Es ist $x^2-49=(x+7)(x-7)$, denn $7x$ und $-7x$ heben sich auf. Das erste Bild kann ein Quadrat mit $5x+2$ Pixeln in jeder Zeile sein. Das zweite ist mit $x+7$ und $x-7$ ein Rechteck, dessen Seiten verschieden lang sind. Für $x=8$ hat es $15$ Pixel. Aus $15$ Pixeln kann man kein Quadrat legen.\n\nNoras letzte Gleichung stimmt nicht. Zu $(x+5)^2$ gehört die Mitte $2\\cdot x\\cdot5=10x$, nicht $8x$. Richtig ist $(x+5)^2=x^2+10x+25$.",
+        "evidenceCriteria": [
+          "Multipliziere $(x-4)^2$ vollständig aus, mit der Mitte $-8x$.",
+          "Erkläre $+16$ damit, dass die Ecke zu beiden Streifen gehört.",
+          "Schreibe beide Terme als Produkt und entscheide, welches Bild für jedes $x$ ein Quadrat sein kann.",
+          "Widerlege Noras Gleichung mit der Mitte des Terms."
+        ]
+      },
+      "en": {
+        "title": "Cropping pixel images",
+        "prompt": "A square pixel image has $x$ rows of $x$ pixels each. Pixels are the tiny dots that make up a picture on a screen. The number $x$ is greater than $4$. On the right and at the bottom, a strip is cut off that is $4$ pixels wide. A smaller square is left.\n\nWrite the number of pixels that are left without brackets. Nora expects $-16$ at the end, because something is taken away twice. Use the image to explain why it says $+16$ there.\n\nTwo other images have $25x^2+20x+4$ and $x^2-49$ pixels. Write both expressions as a product of two brackets. Which of the two images can be a square for every $x$ from $8$ upwards?\n\nFor a last image Nora claims: $x^2+8x+25=(x+5)^2$. Check this.",
+        "hint": "Draw the large square and both strips. Which part belongs to both strips?",
+        "solution": "There are $(x-4)^2=x^2-4x-4x+16=x^2-8x+16$ pixels left. In the whole image, each strip has $4x$ pixels. If you subtract both, the bottom right corner with its $4\\cdot4=16$ pixels is subtracted twice. But it was there only once. That is why $16$ is added back.\n\nWe have $25x^2+20x+4=(5x+2)(5x+2)=(5x+2)^2$, because $25x^2=(5x)^2$, $4=2^2$ and $2\\cdot5x\\cdot2=20x$. We have $x^2-49=(x+7)(x-7)$, because $7x$ and $-7x$ cancel out. The first image can be a square with $5x+2$ pixels in each row. The second one, with $x+7$ and $x-7$, is a rectangle whose sides have different lengths. For $x=8$ it has $15$ pixels. You cannot make a square out of $15$ pixels.\n\nNora’s last equation is not correct. With $(x+5)^2$ the middle term is $2\\cdot x\\cdot5=10x$, not $8x$. The correct result is $(x+5)^2=x^2+10x+25$.",
+        "evidenceCriteria": [
+          "Expand $(x-4)^2$ completely, with the middle term $-8x$.",
+          "Explain $+16$ by saying that the corner belongs to both strips.",
+          "Write both expressions as a product and decide which image can be a square for every $x$.",
+          "Refute Nora’s equation using the middle term."
+        ]
+      }
+    },
+    {
+      "goalId": "367a59ce-a388-5c93-b6f9-a3b0c6c3b45e",
+      "de": {
+        "title": "Heute mitnehmen, später zahlen",
+        "prompt": "Ein Laden verkauft ein Fahrrad für $600$ Euro und wirbt: Heute mitnehmen, erst in zwei Jahren alles auf einmal zahlen. Am Ende jedes Jahres kommen $8\\,\\%$ Zinsen zur Schuld dazu. Mila rechnet: „Zweimal $8\\,\\%$ von $600$ Euro, das sind $96$ Euro Zinsen.“\n\nWie viel ist nach zwei Jahren wirklich zu zahlen? Sage, welche Angaben hier Anfangskapital, Zinssatz, Laufzeit und Endkapital sind. Erkläre mit dem passenden Fachwort, woher der Unterschied zu Milas Rechnung kommt.",
+        "hint": "Wie hoch ist die Schuld, von der im zweiten Jahr $8\\,\\%$ berechnet werden?",
+        "solution": "Im ersten Jahr kommen $48$ Euro Zinsen dazu. Die Schuld beträgt dann $648$ Euro. Im zweiten Jahr sind es $8\\,\\%$ von $648$ Euro, also $51{,}84$ Euro. Zu zahlen sind $648+51{,}84=699{,}84$ Euro.\n\nDas Anfangskapital ist das geliehene Geld, $600$ Euro. Der Zinssatz ist $8\\,\\%$ im Jahr, die Laufzeit zwei Jahre. Das Endkapital ist alles, was am Ende zu zahlen ist, $699{,}84$ Euro.\n\nMila kommt auf $696$ Euro. Es fehlen $3{,}84$ Euro. Das sind $8\\,\\%$ von den $48$ Euro Zinsen des ersten Jahres. Solche Zinsen auf Zinsen heißen Zinseszins.",
+        "evidenceCriteria": [
+          "Berechne die Zinsen des zweiten Jahres von $648$ Euro und nenne $699{,}84$ Euro.",
+          "Ordne allen vier Wörtern die passende Angabe zu.",
+          "Erkläre die fehlenden $3{,}84$ Euro als Zinsen auf die Zinsen des ersten Jahres und nenne das Fachwort Zinseszins."
+        ]
+      },
+      "en": {
+        "title": "Take it today, pay later",
+        "prompt": "A shop sells a bicycle for $600$ euros and advertises: take it today and pay everything at once in two years. At the end of each year $8\\,\\%$ interest is added to the debt. Mila works out: “Two lots of $8\\,\\%$ of $600$ euros, that is $96$ euros of interest.”\n\nHow much really has to be paid after two years? Say which pieces of information are the initial capital, the interest rate, the duration and the final capital here. Use the correct technical term to explain where the difference from Mila’s calculation comes from.",
+        "hint": "How large is the debt from which $8\\,\\%$ is worked out in the second year?",
+        "solution": "In the first year $48$ euros of interest are added. The debt is then $648$ euros. In the second year it is $8\\,\\%$ of $648$ euros, which is $51.84$ euros. The amount to pay is $648+51.84=699.84$ euros.\n\nThe initial capital is the borrowed money, $600$ euros. The interest rate is $8\\,\\%$ per year, the duration is two years. The final capital is everything that has to be paid at the end, $699.84$ euros.\n\nMila gets $696$ euros. That is $3.84$ euros too little. This is $8\\,\\%$ of the $48$ euros of interest from the first year. Interest on interest like this is called compound interest.",
+        "evidenceCriteria": [
+          "Work out the interest for the second year from $648$ euros and state $699.84$ euros.",
+          "Match all four words with the correct information.",
+          "Explain the missing $3.84$ euros as interest on the first year’s interest and name the term compound interest."
+        ]
+      }
+    },
+    {
+      "goalId": "1842da92-ca2c-5fed-a946-e6413a6285bb",
+      "de": {
+        "title": "Der Sparbrief im Prospekt",
+        "prompt": "Bei einem Sparbrief legst du Geld für eine feste Zeit an. In einem Prospekt steht: „Aus $1\\,000$ Euro werden in drei Jahren $1\\,175$ Euro. Das sind fast $6\\,\\%$ im Jahr!“ Die Zinsen werden am Ende jedes Jahres gutgeschrieben und bringen danach selbst Zinsen.\n\nBerechne in einer Tabelle, was nach drei Jahren bei $6\\,\\%$ auf dem Konto wäre. Bestimme dann den Zinssatz auf halbe Prozent genau. Runde Beträge auf Cent. Wie kommt der Prospekt wohl auf seine Zahl?\n\nEine Tabellenkalkulation hat das Startguthaben in `B2`. Welche Formel tippst du für $6\\,\\%$ in `B3`?",
+        "hint": "Liegt das Ergebnis bei $6\\,\\%$ über oder unter $1\\,175$ Euro? Welchen Zinssatz probierst du danach?",
+        "solution": "Bei $6\\,\\%$ stehen nach den drei Jahren $1\\,060$, $1\\,123{,}60$ und $1\\,191{,}02$ Euro auf dem Konto. Das ist zu viel. Bei $5\\,\\%$ sind es $1\\,050$, $1\\,102{,}50$ und $1\\,157{,}63$ Euro. Das ist zu wenig. Bei $5{,}5\\,\\%$ sind es $1\\,055$, $1\\,113{,}03$ und $1\\,174{,}25$ Euro. Es fehlen nur $75$ Cent. Der Zinssatz ist also ungefähr $5{,}5\\,\\%$.\n\nDer Prospekt hat wohl die $175$ Euro gleichmäßig auf drei Jahre verteilt. Das sind rund $58$ Euro, also $5{,}8\\,\\%$ von $1\\,000$ Euro. Dabei fehlt, dass ab dem zweiten Jahr mehr als $1\\,000$ Euro verzinst werden.\n\nIn `B3` steht `=B2+B2*6/100`.",
+        "evidenceCriteria": [
+          "Berechne für $6\\,\\%$ alle drei Jahre, jedes Mal vom Guthaben des Vorjahres.",
+          "Grenze den Zinssatz von beiden Seiten ein und nenne $5{,}5\\,\\%$ mit dem Endwert $1\\,174{,}25$ Euro.",
+          "Erkläre, dass der Prospekt die Zinsen gleichmäßig auf die Jahre verteilt.",
+          "Gib eine Formel an, die zu `B2` die Zinsen von `B2` dazuzählt."
+        ]
+      },
+      "en": {
+        "title": "The savings bond in the brochure",
+        "prompt": "With a savings bond you invest money for a fixed time. A brochure says: “In three years $1\\,000$ euros turn into $1\\,175$ euros. That is almost $6\\,\\%$ a year!” The interest is credited at the end of each year and then earns interest itself.\n\nUse a table to work out what would be in the account after three years at $6\\,\\%$. Then find the interest rate to the nearest half per cent. Round amounts to the cent. How do you think the brochure got its number?\n\nA spreadsheet has the starting balance in `B2`. Which formula do you type in `B3` for $6\\,\\%$?",
+        "hint": "Is the result at $6\\,\\%$ above or below $1\\,175$ euros? Which interest rate do you try next?",
+        "solution": "At $6\\,\\%$ the balances after the three years are $1\\,060$, $1\\,123.60$ and $1\\,191.02$ euros. That is too much. At $5\\,\\%$ they are $1\\,050$, $1\\,102.50$ and $1\\,157.63$ euros. That is too little. At $5.5\\,\\%$ they are $1\\,055$, $1\\,113.03$ and $1\\,174.25$ euros. Only $75$ cents are missing. So the interest rate is about $5.5\\,\\%$.\n\nThe brochure probably spread the $175$ euros evenly over three years. That is about $58$ euros, or $5.8\\,\\%$ of $1\\,000$ euros. This ignores that from the second year on, interest is paid on more than $1\\,000$ euros.\n\nThe formula in `B3` is `=B2+B2*6/100`.",
+        "evidenceCriteria": [
+          "Work out all three years for $6\\,\\%$, each time from the previous year’s balance.",
+          "Narrow the interest rate down from both sides and state $5.5\\,\\%$ with the final value $1\\,174.25$ euros.",
+          "Explain that the brochure spreads the interest evenly over the years.",
+          "Give a formula that adds the interest on `B2` to `B2`."
+        ]
+      }
+    },
+    {
+      "goalId": "f6574cdc-e29c-5a8f-a009-9f28b3bcf9be",
+      "de": {
+        "title": "Der Laptop auf Raten",
+        "prompt": "Selma kauft einen Laptop für $900$ Euro auf Raten. Am Ende jedes Jahres kommen erst $10\\,\\%$ Zinsen zur Schuld dazu, gleich danach zahlt Selma eine Rate. Alle Raten sind gleich, nur die letzte darf kleiner sein. Nach der dritten Rate soll nichts mehr offen sein.\n\nSelma meint: „$900:3=300$, also zahle ich jedes Jahr $300$ Euro.“ Prüfe das mit einer Tabelle. Finde dann durch Probieren die kleinste Rate in vollen zehn Euro, die reicht. Zeige, dass zehn Euro weniger nicht genügen. Wie viel muss Selma beim dritten Mal nur noch zahlen? Wie viel von ihrer ersten Rate ist Tilgung?",
+        "hint": "Was passiert mit der Restschuld am Ende, wenn du jede Rate um $50$ Euro erhöhst?",
+        "solution": "Mit $300$ Euro bleiben nacheinander $690$, $459$ und $204{,}90$ Euro offen. Das reicht nicht, weil Selma die Zinsen vergessen hat.\n\nMit $350$ Euro sind es $640$, $354$ und $39{,}40$ Euro, immer noch zu viel. Mit $360$ Euro sind es $630$, $333$ und $6{,}30$ Euro, das reicht knapp nicht. Mit $370$ Euro bleiben erst $620$, dann $312$ Euro. Mit Zinsen sind das am Ende des dritten Jahres $343{,}20$ Euro. Das ist weniger als eine Rate. Die gesuchte Rate ist also $370$ Euro, und beim dritten Mal zahlt Selma nur noch $343{,}20$ Euro.\n\nIm ersten Jahr kommen $90$ Euro Zinsen dazu. Von den $370$ Euro der ersten Rate sind also $370-90=280$ Euro Tilgung.",
+        "evidenceCriteria": [
+          "Berechne die Restschuld für $300$ Euro Jahr für Jahr, erst mit Zinsen, dann mit Rate.",
+          "Vergleiche $360$ und $370$ Euro und entscheide dich mit der Restschuld für $370$ Euro.",
+          "Nenne die letzte Zahlung von $343{,}20$ Euro.",
+          "Trenne bei der ersten Rate die $90$ Euro Zinsen von der Tilgung."
+        ]
+      },
+      "en": {
+        "title": "Paying for a laptop in instalments",
+        "prompt": "Selma buys a laptop for $900$ euros and pays it back bit by bit. At the end of each year $10\\,\\%$ interest is added to the debt first, and right after that Selma makes a repayment. All the repayments are the same, only the last one may be smaller. After the third repayment nothing should be left to pay.\n\nSelma thinks: “$900:3=300$, so I pay $300$ euros every year.” Check this with a table. Then try out amounts to find the smallest repayment in whole tens of euros that is enough. Show that ten euros less is not enough. How much does Selma still have to pay the third time? How much of her first repayment pays off the principal?",
+        "hint": "What happens to the remaining debt at the end if you raise each repayment by $50$ euros?",
+        "solution": "With $300$ euros, the amounts left to pay are $690$, $459$ and $204.90$ euros in turn. That is not enough, because Selma forgot the interest.\n\nWith $350$ euros they are $640$, $354$ and $39.40$ euros, still too much. With $360$ euros they are $630$, $333$ and $6.30$ euros, which is just not enough. With $370$ euros there are first $620$, then $312$ euros left. With interest that is, at the end of the third year, $343.20$ euros. This is less than one repayment. So the repayment we are looking for is $370$ euros, and the third time Selma only pays $343.20$ euros.\n\nIn the first year $90$ euros of interest are added. Of the $370$ euros in the first repayment, $370-90=280$ euros therefore pay off the principal.",
+        "evidenceCriteria": [
+          "Work out the remaining debt for $300$ euros year by year, first with interest, then with the repayment.",
+          "Compare $360$ and $370$ euros and use the remaining debt to decide on $370$ euros.",
+          "State the last payment of $343.20$ euros.",
+          "Separate the $90$ euros of interest in the first repayment from the part that pays off the principal."
+        ]
+      }
+    },
+    {
+      "goalId": "fc34449a-fbf4-574c-884f-ecdf48b42d2e",
+      "de": {
+        "title": "Rahmen für die Fotoausstellung",
+        "prompt": "Eine Schule möchte für eine Fotoausstellung $37$ Bilderrahmen zu je $25$ Euro kaufen. Auf dem Konto sind $800$ Euro. Am Ende jedes Jahres kommen $5\\,\\%$ Zinsen dazu, eingezahlt wird nichts.\n\nHannah meint: „Es fehlen $125$ Euro, und im Jahr gibt es $40$ Euro Zinsen. $125:40$ ist etwas mehr als drei, also dauert es vier Jahre.“ Prüfe das mit einer Tabelle. Nach wie vielen Jahren reicht das Geld zum ersten Mal? Woran siehst du, dass es ein Jahr früher noch nicht reicht?\n\nIn einer Tabellenkalkulation steht das Startguthaben in `B2`, darunter jedes Jahr eine Zeile. In welcher Zelle reicht das Geld zum ersten Mal?",
+        "hint": "Von welchem Guthaben gibt es im zweiten Jahr $5\\,\\%$?",
+        "solution": "Die Rahmen kosten $37\\cdot25=925$ Euro.\n\n| Jahr | Zinsen | Guthaben |\n|---:|---:|---:|\n| $0$ | | $800$ |\n| $1$ | $40$ | $840$ |\n| $2$ | $42$ | $882$ |\n| $3$ | $44{,}10$ | $926{,}10$ |\n\nNach zwei Jahren sind es $882$ Euro, das ist noch zu wenig. Nach drei Jahren sind es $926{,}10$ Euro, das reicht zum ersten Mal. Hannah rechnet jedes Jahr mit $40$ Euro. Die Zinsen steigen aber, weil auch die Zinsen der Jahre davor verzinst werden.\n\nDas Startguthaben gehört zum Jahr $0$ und steht in `B2`. Dann gehören `B3`, `B4` und `B5` zu den drei Jahren. Die gesuchte Zelle ist `B5`.",
+        "evidenceCriteria": [
+          "Berechne die Zinsen in jedem Jahr vom neuen Guthaben.",
+          "Nenne drei Jahre und zeige mit $882$ Euro, dass zwei Jahre nicht reichen.",
+          "Erkläre, warum Hannahs $40$ Euro nur für das erste Jahr stimmen.",
+          "Finde die Zelle `B5` und beachte dabei, dass die Startzeile zum Jahr $0$ gehört."
+        ]
+      },
+      "en": {
+        "title": "Frames for the photo exhibition",
+        "prompt": "For a photo exhibition a school wants to buy $37$ picture frames at $25$ euros each. There are $800$ euros in the account. At the end of each year $5\\,\\%$ interest is added, and nothing is paid in.\n\nHannah thinks: “We are $125$ euros short, and there are $40$ euros of interest a year. $125:40$ is a little more than three, so it takes four years.” Check this with a table. After how many years is there enough money for the first time? How can you see that it is not enough one year earlier?\n\nIn a spreadsheet the starting balance is in `B2`, with one row for each year below it. In which cell is there enough money for the first time?",
+        "hint": "In the second year, which balance earns $5\\,\\%$?",
+        "solution": "The frames cost $37\\cdot25=925$ euros.\n\n| Year | Interest | Balance |\n|---:|---:|---:|\n| $0$ | | $800$ |\n| $1$ | $40$ | $840$ |\n| $2$ | $42$ | $882$ |\n| $3$ | $44.10$ | $926.10$ |\n\nAfter two years there are $882$ euros, which is still too little. After three years there are $926.10$ euros, which is enough for the first time. Hannah uses $40$ euros for every year. But the interest goes up, because the interest from the years before earns interest too.\n\nThe starting balance belongs to year $0$ and is in `B2`. So `B3`, `B4` and `B5` belong to the three years. The cell we are looking for is `B5`.",
+        "evidenceCriteria": [
+          "Work out the interest in each year from the new balance.",
+          "State three years and use $882$ euros to show that two years are not enough.",
+          "Explain why Hannah’s $40$ euros are only correct for the first year.",
+          "Find the cell `B5`, taking into account that the starting row belongs to year $0$."
+        ]
+      }
+    }
+  ]
+}

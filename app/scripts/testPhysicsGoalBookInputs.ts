@@ -4316,6 +4316,7 @@ function checkNationalPhysicsCourse(path: string) {
     assert.equal(entries.length, 1, view.viewId + ': ' + deckId + ' in ' + unitId)
     decksByUnit.set(unitId, deckId)
   }
+  expectDeck('physics-seki', 'd01eab0c-35d5-5b3f-b683-4e591dc19b00', stage !== 'SekII')
   expectDeck('physics-j8', '616e5896-9ad0-53a4-96ca-4c941aebe431', stage !== 'SekII')
   expectDeck('e5aeee62-98e5-5e14-a939-1d475ccf2a20', 'c1812ded-4ed2-50af-80ae-7f3e52af9b1a', stage !== 'SekI')
   expectDeck('7108eee3-95d4-5f99-aeec-c6575259b7a5', '327d1635-b6fe-546d-a779-3c82b57b6f62', stage !== 'SekI')

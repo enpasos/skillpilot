@@ -5,7 +5,7 @@ interface CatalogGoal {
 }
 
 /**
- * Take the ordinary goals a course received later off a copied catalog. `changed` compares a goal with its pin, and the
+ * Take the ordinary goals and card decks a course received later off a copied catalog. `changed` compares a goal with its pin, and the
  * caller's digest of the earlier catalog proves everything else unchanged.
  */
 export function removeCourseGoals(catalog: { goals?: CatalogGoal[] }, pins: CourseGoalPin[],
@@ -17,7 +17,7 @@ export function removeCourseGoals(catalog: { goals?: CatalogGoal[] }, pins: Cour
     const goal = rows.find(row => row.id === pin.goalId)
     const parents = rows.filter(row => row.contains?.includes(pin.goalId))
     const [parent] = parents
-    if (goal?.type !== 'atomic' || 'nodeKind' in goal || 'examData' in goal || !Array.isArray(goal.contains) || goal.contains.length
+    if (goal?.type !== 'atomic' || (goal.nodeKind ?? 'memory') !== 'memory' || 'examData' in goal || !Array.isArray(goal.contains) || goal.contains.length
       || changed(goal, pin) || parents.length !== 1 || parent.id !== pin.parentId || parent.type !== 'cluster'
       || parent.contains!.filter(id => id === pin.goalId).length !== 1) {
       throw new Error('Invalid course goal: ' + pin.goalId)
