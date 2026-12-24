@@ -11,6 +11,7 @@ import type { CompositionView, CompositionViewNode } from '../../src/utils/autho
 import { viewUnitPreparationPlacements } from '../../src/utils/authoring/compositionViewLearningUnits'
 import { compareLearnerCompositionScopeMatches, scoreLearnerCompositionScope } from '../../src/utils/learnerCompositionScopeMatching'
 import { listRepositorySchoolOfferings } from '../reportMathPhysicsNativeInventory'
+import { acceptedExerciseSha256 } from './correctedExercise'
 import { UnitGraph } from './learningUnitContracts'
 import { evaluateLearningFlowQuality, reviewRevision, type ExpectedUnit, type LearningFlowInput,
   type ProjectionInput, type Review, type TaskRow, type UnitInput } from './learningFlowQuality'
@@ -179,7 +180,8 @@ function addMeasurementTasks(root: string, inputs: VerificationInputReader, cata
     const source = digest(inputs.readText(resolve(root, entry.sourceArtifact.path)))
     const exercise = digest(inputs.readText(resolve(root, entry.exercise.path)))
     const current = review.reviewAuthority === 'independent-ai-review' && entry.skillGoalId === goal
-      && source === entry.sourceArtifact.sha256 && exercise === entry.exercise.sha256
+      && source === entry.sourceArtifact.sha256
+      && exercise === acceptedExerciseSha256(entry.exercise, path => inputs.readText(resolve(root, path)))
       && digest(JSON.stringify(exam)) === entry.currentExamDataSha256
       && isDeepStrictEqual(row.requires, [goal]) && isDeepStrictEqual(exam.coveredGoalIds, [goal])
       && entry.pointsByStep.length === performances.length

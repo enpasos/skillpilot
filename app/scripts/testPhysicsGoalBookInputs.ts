@@ -16,6 +16,7 @@ import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringRevie
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
 import { assertFinalPhysicsAtlasPublishedTargets, assertFinalPhysicsAtlasDraftTargets } from './lib/physicsFinalGoalBookAtlasTargets'
 import { assessmentReviewRevisions } from './lib/learningUnitContracts'
+import { acceptedExerciseSha256 } from './lib/correctedExercise'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -1473,9 +1474,9 @@ for (const row of motionExtensions) {
   assert.equal(steps.reduce((sum, step) => sum + step.points, 0), maxPoints)
   for (const step of steps) assert(maxPoints - step.points < passingPoints, step.id)
   assert.equal(exam.sourceArtifactPath, row.sourceArtifact.path)
-  for (const file of [row.sourceArtifact, row.exercise]) {
-    assert.equal(sha256(readFileSync(resolve(repoRoot, file.path), 'utf8')), file.sha256, file.path)
-  }
+  const readText = (path: string) => readFileSync(resolve(repoRoot, path), 'utf8')
+  assert.equal(sha256(readText(row.sourceArtifact.path)), row.sourceArtifact.sha256, row.sourceArtifact.path)
+  assert.equal(sha256(readText(row.exercise.path)), acceptedExerciseSha256(row.exercise, readText), row.exercise.path)
   const practice = readJson<{ landscapeId: string; exercises: Array<{ goalId: string }> }>(row.exercise.path)
   assert.equal(practice.landscapeId, LANDSCAPE_ID)
   assert.deepEqual(practice.exercises.map(entry => entry.goalId), [skillGoalId])
@@ -1900,7 +1901,7 @@ const e1ReviewPreparation = new Map(preparationBeforeCourse.goals.map(goal =>
   ] as const
   const vertical = 'c5807a37-129e-5df6-8989-482bc7f5683e'
   const ids = [...covered.map(([id]) => id), handover.skillGoalId, vertical]
-  assert.equal(w1RowDigest(ids.map(id => rawGoalById.get(id))), 'b32d0c9460763baebdbe1a22d8b587b48629e03a4e154acd0c2a4eecd68d5df0')
+  assert.equal(w1RowDigest(ids.map(id => rawGoalById.get(id))), '643f0bf70d7ddd3b4353305ea906061a70017d69071e058e2bc42438305c7202')
   for (const [id, attempt] of covered) {
     const { directGoals } = readJson<{ directGoals: Array<{ id: string }> }>(
       `${achievableReviewRoot}/${attempt}/round-a/canonical-input.json`)
@@ -3159,7 +3160,11 @@ assert.deepEqual(
   [wellEnergyId, wellProbabilityId],
 )
 for (const [goalId, expectedRequires] of [
-  [wellEnergyId, ['51bc5513-6879-548f-b19a-9746b667f1a3']],
+  [wellEnergyId, [
+    '51bc5513-6879-548f-b19a-9746b667f1a3',
+    'dfa53498-34f5-5326-9d94-87e7b528caf3', // Momentum from the de Broglie wavelength.
+    'd5772db3-120c-5c37-ab46-2336d02236b0', // Standing waves that fit into the well.
+  ]],
   [wellProbabilityId, [
     '51bc5513-6879-548f-b19a-9746b667f1a3',
     'b9bbd2a8-1379-5ffb-817f-41467d48abef', // Definite integral for interval probability.
@@ -3505,8 +3510,16 @@ assert.equal(priorForeignEdges.size, foreignRequiresEdges.length)
 // swap between tasks cannot preserve the proof by keeping the same totals.
 // Predicting the effect of doubling a sphere's radius still requires
 // substitution. The GK now reaches it directly, bypassing Coulomb's law.
-assert.equal(foreignRequiresEdges.length, 181)
+assert.equal(foreignRequiresEdges.length, 182)
 assert(priorForeignEdges.delete('98e42cda-9e5d-5910-b2c0-3e631fd20c78>a6469c01-6ca3-5eb2-a82c-94f3d0560b32'))
+// The Q2 and Q3 blocks add two prerequisites where the first action needs them and drop one that no action used.
+for (const edge of [
+  '692db5b6-8be1-5c7b-8307-3a02afb21ea0>9db266a2-1889-5792-82b0-a7463f0832f1',
+  'd2860d7f-32ff-5d74-b2f8-b7bfc8d75aec>6596405a-9728-41df-9163-53670ec2a937',
+]) assert(priorForeignEdges.delete(edge), edge)
+const droppedWellEdge = '51bc5513-6879-548f-b19a-9746b667f1a3>f08d06dc-139d-5fd2-892c-8cc919b1e4fc'
+assert(!priorForeignEdges.has(droppedWellEdge))
+priorForeignEdges.add(droppedWellEdge)
 assert.equal(priorForeignEdges.size, 180)
 for (const [ownerId, goalId] of [
   ['09f2cdbd-64e0-55d2-ada7-1190f4fd50df', 'd0a9e407-e654-5940-958f-6f608bf3d654'],
@@ -4307,7 +4320,7 @@ function checkNationalPhysicsCourse(path: string) {
   expectDeck('e5aeee62-98e5-5e14-a939-1d475ccf2a20', 'c1812ded-4ed2-50af-80ae-7f3e52af9b1a', stage !== 'SekI')
   expectDeck('7108eee3-95d4-5f99-aeec-c6575259b7a5', '327d1635-b6fe-546d-a779-3c82b57b6f62', stage !== 'SekI')
   expectDeck('physics-q1', '3701f1c3-aa3d-59e9-8cfc-cac6df053f0c', stage !== 'SekI')
-  expectDeck('c9f3a6ea-6ddf-5589-bda6-83e1eac8ad40', '39eb74b9-41fa-5980-87d9-aaf819d9fc8b', courseProfile === 'LK')
+  expectDeck('4e9a85c8-f1d2-5516-a615-2301863a6214', '39eb74b9-41fa-5980-87d9-aaf819d9fc8b', courseProfile === 'LK')
   expectDeck('45bba9ee-8538-5222-8926-0d5cd4777dca', '3bf7cf08-daa9-556b-9f02-7c83914be8f6', courseProfile === 'LK')
   for (const [phase, opening] of Object.entries(physicsCourse.openingIds)) {
     if (stage === 'CrossStage' || stage === phase) expected.add(opening)
