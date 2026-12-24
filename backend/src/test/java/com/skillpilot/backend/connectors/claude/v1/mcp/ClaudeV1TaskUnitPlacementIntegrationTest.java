@@ -106,15 +106,8 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     private static final String EMPTIED_Q1_MAGNET_TASK = "b4175564-4397-5c08-90ba-4f13231a75ec";
     private static final String EMPTIED_Q1_PATH = "existing-assessment-path-549a427d-f10a-5537-990e-6fdd7466848b";
 
-    /**
-     * One walkthrough: the learner's scope and the unit (a section of the learner's tree) the rule moves tasks into.
-     * {@code goalsThenTasks} says whether AutoPilot, too, gives all the unit's goals before its moved tasks: it picks in
-     * the backend's authored target order, which the rule leaves as it is (so the frontier without focus stays equal),
-     * and there a moved task comes as soon as what it examines is passed. In the Berlin unit the two moved tasks examine
-     * its first goals and stand before its later ones in that order.
-     */
-    record Walk(String name, String subject, String jurisdiction, String stage, String course, String node,
-            boolean goalsThenTasks) {
+    /** One walkthrough: the learner's scope and the unit (a section of the learner's tree) the rule moves tasks into. */
+    record Walk(String name, String subject, String jurisdiction, String stage, String course, String node) {
         @Override
         public String toString() {
             return name;
@@ -123,12 +116,12 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
 
     static Stream<Arguments> walks() {
         List<Walk> walks = List.of(
-                new Walk("Hessian Physics Q2 Mechanische Wellen", PHYSICS, "DE-HE", "SekII", "LK", WAVES, true),
+                new Walk("Hessian Physics Q2 Mechanische Wellen", PHYSICS, "DE-HE", "SekII", "LK", WAVES),
                 new Walk("Berlin Mathematics Sek II vector operations", MATHEMATICS, "DE-BE", "SekII", "GK",
-                        "shared-vector-operations-q2-6b3e75b2-fbfd-51c1-9e02-e9b9f7080d44-sekii-q2", false),
-                new Walk("Hessian Mathematics Sek II GK+LK E.5", MATHEMATICS, "DE-HE", "SekII", "GK+LK", "he-upper-0-e-5", true),
+                        "shared-vector-operations-q2-6b3e75b2-fbfd-51c1-9e02-e9b9f7080d44-sekii-q2"),
+                new Walk("Hessian Mathematics Sek II GK+LK E.5", MATHEMATICS, "DE-HE", "SekII", "GK+LK", "he-upper-0-e-5"),
                 new Walk("Hessian Economics", ECONOMICS, "DE-HE", "CrossStage", "GK",
-                        "explicit-he-gk-8-78e1c6b3-06c1-54b6-ae94-a61ab598bf4a", true));
+                        "explicit-he-gk-8-78e1c6b3-06c1-54b6-ae94-a61ab598bf4a"));
         String only = System.getenv().getOrDefault("SKILLPILOT_TASK_WALK_ONLY", ".*");
         return walks.stream().filter(walk -> walk.name().matches(only))
                 .flatMap(walk -> Stream.of(Arguments.of(walk, false), Arguments.of(walk, true)));
@@ -254,15 +247,22 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
                 : id.substring(0, 8)).toList());
         assertThat(learned).as("learned in %s", walk).containsAll(work);
         assertThat(offeredTasks).containsExactlyInAnyOrderElementsOf(moved);
-        // The learner gets the unit's goals, then its tasks (with AutoPilot on where the target order has them so).
-        int lastGoal = learned.stream().filter(understanding::contains).mapToInt(learned::indexOf).max().orElse(-1);
-        int firstTask = learned.stream().filter(moved::contains).mapToInt(learned::indexOf).min().orElseThrow();
-        if (!autoPilot || walk.goalsThenTasks()) {
-            assertThat(firstTask).as("first moved task after the unit's goals in %s", learned).isGreaterThan(lastGoal);
-        } else {
-            assertThat(firstTask).as("a moved task before the unit's last goal in %s", learned).isLessThan(lastGoal);
-            if ("DE-BE".equals(walk.jurisdiction())) assertThat(practised).contains(SCALING_CARD);
+        // A moved task closes its own unit. AutoPilot completes a child section, its tasks included, before the next one.
+        for (var move : result.moves()) {
+            if (!moved.contains(move.taskId())) continue;
+            List<String> unitGoals = new ArrayList<>(learnerService.resolveLearningPlanGoalIds(learnerId, walk.subject(),
+                    List.of("composition:" + viewId + ":structure:" + move.unit())));
+            unitGoals.retainAll(understanding);
+            int first = unitGoals.stream().mapToInt(learned::indexOf).min().orElseThrow();
+            int last = unitGoals.stream().mapToInt(learned::indexOf).max().orElseThrow();
+            assertThat(learned.indexOf(move.taskId())).as("%s after the goals of its unit in %s", move.taskId(), learned)
+                    .isGreaterThan(last);
+            if (autoPilot) {
+                assertThat(learned.subList(first, last + 1)).as("the unit of %s in one go", move.taskId())
+                        .filteredOn(understanding::contains).containsExactlyInAnyOrderElementsOf(unitGoals);
+            }
         }
+        if (autoPilot && "DE-BE".equals(walk.jurisdiction())) assertThat(practised).contains(SCALING_CARD);
         assertThat(focusIds()).containsExactly(focus);
     }
 
