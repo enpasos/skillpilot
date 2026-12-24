@@ -185,6 +185,7 @@ class LearnerServiceCanonicalProjectionTest {
     private static final String CANONICAL_CHEMISTRY_REDOX_TERMS_ID = "04fa0ba1-eb6e-53c8-93d4-dfa28bb4b162";
     private static final String CANONICAL_CHEMISTRY_OXIDATION_NUMBERS_ID = "4961130b-1ee8-58f2-a319-dff0a864db6a";
     private static final String CANONICAL_CHEMISTRY_ARRHENIUS_ID = "28bb9d15-f865-5843-a035-6066580fea64";
+    private static final String CANONICAL_CHEMISTRY_BRONSTED_ID = "1c1420c2-a8e2-520f-8015-6df637a973bd";
     private static final String CANONICAL_CHEMISTRY_PH_ID = "f1ed86f0-534d-57d7-8952-a004a331cc54";
     private static final String CANONICAL_CHEMISTRY_SIMPLE_REDOX_SERIES_ID = "16da6a4d-8e9c-5f5d-b69d-338d67a2d362";
     private static final String CANONICAL_CHEMISTRY_GALVANIC_ID = "f0939f88-a6af-5334-ac4d-5d54732af25a";
@@ -614,8 +615,24 @@ class LearnerServiceCanonicalProjectionTest {
 
         assertThat(frontier)
                 .extracting(FrontierGoal::id)
-                .contains(CANONICAL_CHEMISTRY_ARRHENIUS_ID, CANONICAL_CHEMISTRY_PH_ID)
-                .doesNotContain(CANONICAL_CHEMISTRY_WHY_ID, LEGACY_SEK1_CHEMISTRY_ACID_BASE_ID);
+                .contains(CANONICAL_CHEMISTRY_ARRHENIUS_ID, CANONICAL_CHEMISTRY_BRONSTED_ID)
+                .doesNotContain(CANONICAL_CHEMISTRY_WHY_ID, LEGACY_SEK1_CHEMISTRY_ACID_BASE_ID)
+                // Predicting a pH value from the preparation needs the Brønsted concept first.
+                .doesNotContain(CANONICAL_CHEMISTRY_PH_ID);
+
+        when(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID))
+                .thenReturn(List.of(
+                        new Mastery(learner, LEGACY_SEK1_CHEMISTRY_WHY_ID, 1.0),
+                        new Mastery(learner, LEGACY_SEK1_CHEMISTRY_WORKING_METHODS_ID, 1.0),
+                        new Mastery(learner, LEGACY_SEK1_CHEMISTRY_SUBSTANCES_ID, 1.0),
+                        new Mastery(learner, LEGACY_SEK1_CHEMISTRY_STATES_ID, 1.0),
+                        new Mastery(learner, LEGACY_SEK1_CHEMISTRY_SOLUTIONS_ID, 1.0),
+                        new Mastery(learner, LEGACY_SEK1_CHEMISTRY_ACID_BASE_ID, 1.0),
+                        new Mastery(learner, CANONICAL_CHEMISTRY_BRONSTED_ID, 1.0)));
+        assertThat(learnerService.getRichFrontier(LEARNER_ID))
+                .extracting(FrontierGoal::id)
+                .contains(CANONICAL_CHEMISTRY_PH_ID)
+                .doesNotContain(CANONICAL_CHEMISTRY_BRONSTED_ID);
     }
 
     @Test

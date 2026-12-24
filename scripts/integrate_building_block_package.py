@@ -14,7 +14,7 @@ An author writes the files outside the repository, laid out as inside it:
 This copies them, names them in the registers and gives each building block its closing task. A task belongs to the
 building block whose goals it covers and applies in the Länder where all its prerequisites do. Running it again after a
 correction replaces the earlier edition of the same task. It issues no receipt and renews no view:
-docs/dev/m9-mathematik-physik.md lists the steps that follow.
+docs/dev/m9-mathematik-physik.md and docs/dev/m9-chemie.md list the steps that follow.
 
   npm --prefix app run report:applicability
   python3 -B scripts/integrate_building_block_package.py --subject mathematik --package <folder> --date 2026-12-23
@@ -35,6 +35,7 @@ GYM = Path("curricula/DE/Gymnasium")
 SUBJECTS = {
     "mathematik": ("mathematik", "DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json", "c01b1ce9-a667-4a46-b251-ec33ae602b15"),
     "physik": ("physics", "DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json", "bf980fff-b62b-4ea4-a20d-31681a7ad785"),
+    "chemie": ("chemie", "DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json", "442c31c5-c561-5c7a-90bb-2335d779175c"),
 }
 # "Pfeile für gerichtete Größen lesen und zeichnen", taught in grade 8. A task that asks for such arrows may name it.
 ARROWS = "b77a7e93-22f9-5722-a4cc-f18a149ab030"
@@ -193,7 +194,10 @@ def main():
     additions = source / "indispensable-performances.additions.json"
     if additions.is_file():
         path = ROOT / GYM / "assessments" / args.subject / "indispensable-performances.json"
-        performances, new = read(path), read(additions)["assessments"]
+        brought = read(additions)
+        # The first package of a subject brings the register of the performances with it.
+        performances = read(path) if path.is_file() else {**brought, "assessments": {}}
+        new = brought["assessments"]
         # A building block may keep the task it has; then only the performances of that task are new.
         if not {task_id for task_id, _ in listed} <= set(new) <= {block.get("taskId") for block in course["blocks"]}:
             raise SystemExit("The performances belong to other tasks than the closing tasks of the course")
@@ -206,7 +210,7 @@ def main():
         known = {row["goalId"] for row in register_tasks["tasks"]}
         register_tasks["tasks"] += [{"goalId": i, "source": name} for i, name in listed if i not in known]
         path.write_text(encode(register_tasks), encoding="utf8")
-    else:
+    elif args.subject == "physik":
         path = ROOT / "scripts/config/physics-course-assessment-replay-20261217.json"
         replay = read(path)
         pins = {row["goalId"]: row for row in replay["assessments"]}

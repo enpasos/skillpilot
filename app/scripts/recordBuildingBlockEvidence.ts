@@ -6,8 +6,12 @@
  *   tsx scripts/recordBuildingBlockEvidence.ts --unit <unitId> --criterion <path|level|chat|acceptance|walk>
  *     --file <name in reviews/building-blocks/> --result <confirmed|not confirmed> --reader <who read or ran it>
  *     --date <YYYY-MM-DD> [--auto-pilot <true|false>] [--course <landscapeId>] [--dry-run]
+ *   tsx scripts/recordBuildingBlockEvidence.ts --records <file.json> [--course <landscapeId>] [--dry-run]
  *
- * A block of the canonical Mathematics or Physics course needs `--course` with the subject's landscape ID.
+ * `--records` takes a list of records another program prepared, such as the confirmed blocks of one chat walk
+ * (scripts/claude_course_walk.mjs record): all of them are entered or none. A record may name the `sha256` of its file and the
+ * `contentSha256` of its block; one that no longer holds refuses the list.
+ * A block of a canonical school course needs `--course` with the subject's landscape ID.
  * `--auto-pilot` is required for chat runs and the whole walk and refused otherwise. The whole walk is recorded on the
  * course's own unit. The record binds the file's SHA-256 and the digests the central report computes now
  * (generateBuildingBlockQualityStatus): the block's contentSha256, for the path also its priorKnowledgeSha256, for the
@@ -57,6 +61,9 @@ export interface CurrentCourse {
   rootUnitId: string
   buildingBlocks: { unitId: string; contentSha256: string; priorKnowledgeSha256: string; comicsSha256: string | null }[]
 }
+
+/** A record another program prepared, with the digests it was made for. */
+export type PreparedRecord = Omit<EvidenceInput, 'bytes'> & Partial<Pick<EvidenceRecord, 'sha256' | 'contentSha256'>>
 
 const sha = (bytes: Buffer) => 'sha256:' + createHash('sha256').update(bytes).digest('hex')
 
@@ -123,10 +130,24 @@ export function upsertEvidence(register: EvidenceRegister, record: EvidenceRecor
   return { schemaVersion: 1, landscapeId: register.landscapeId, records }
 }
 
+/** The records for the current course, or an error that names the first one whose file or block is not the prepared one. */
+export function preparedRecords(course: CurrentCourse, prepared: PreparedRecord[], readBytes: (file: string) => Buffer | null): EvidenceRecord[] {
+  if (!Array.isArray(prepared) || !prepared.length) throw new Error('The list holds no record')
+  return prepared.map(input => {
+    const record = evidenceRecord(course, { ...input, bytes: evidenceFileName.test(input.file) ? readBytes(input.file) : null })
+    for (const field of ['sha256', 'contentSha256'] as const) {
+      if (input[field] !== undefined && input[field] !== record[field]) {
+        throw new Error(`${input.file} was made for another ${field === 'sha256' ? 'version of the file' : `content of ${input.unitId}`}`)
+      }
+    }
+    return record
+  })
+}
+
 function parseArgs(args: string[]) {
   const options: Record<string, string> = {}
   let dryRun = false
-  const known = new Set(['--unit', '--criterion', '--file', '--result', '--reader', '--date', '--auto-pilot', '--course'])
+  const known = new Set(['--unit', '--criterion', '--file', '--result', '--reader', '--date', '--auto-pilot', '--course', '--records'])
   for (let index = 0; index < args.length; index++) {
     const flag = args[index]
     if (flag === '--dry-run') { dryRun = true; continue }
@@ -136,9 +157,11 @@ function parseArgs(args: string[]) {
     if (flag in options) throw new Error(`${flag} is given twice`)
     options[flag] = value
   }
-  for (const flag of ['--unit', '--criterion', '--file', '--result', '--reader', '--date']) {
-    if (!options[flag]) throw new Error(`Give ${flag}`)
-  }
+  const ofOneRecord = ['--unit', '--criterion', '--file', '--result', '--reader', '--date']
+  const mixed = options['--records'] && [...ofOneRecord, '--auto-pilot'].find(flag => options[flag])
+  if (mixed) throw new Error(`--records takes no ${mixed}`)
+  const missing = !options['--records'] && ofOneRecord.find(flag => !options[flag])
+  if (missing) throw new Error(`Give ${missing}`)
   const mode = options['--auto-pilot']
   if (mode !== undefined && mode !== 'true' && mode !== 'false') throw new Error('--auto-pilot must be true or false')
   return { options, dryRun, autoPilot: mode === undefined ? undefined : mode === 'true' }
@@ -179,25 +202,26 @@ function main() {
   const target = courseTarget(wanted)
   const { row } = target
   const directory = join(root, target.directory)
-  const path = join(directory, options['--file'])
-  const bytes = evidenceFileName.test(options['--file']) && existsSync(path) ? readFileSync(path) : null
-  const record = evidenceRecord({ ...row, rootUnitId: target.rootUnitId }, {
-    unitId: options['--unit'], criterion: options['--criterion'], file: options['--file'], bytes,
+  const prepared: PreparedRecord[] = options['--records'] ? JSON.parse(readFileSync(resolve(options['--records']), 'utf8')) : [{
+    unitId: options['--unit'], criterion: options['--criterion'], file: options['--file'],
     result: options['--result'], reader: options['--reader'], date: options['--date'], autoPilot,
-  })
+  }]
+  const records = preparedRecords({ ...row, rootUnitId: target.rootUnitId }, prepared,
+    file => existsSync(join(directory, file)) ? readFileSync(join(directory, file)) : null)
   const registerPath = join(directory, 'review.json')
   const register: EvidenceRegister = existsSync(registerPath)
     ? JSON.parse(readFileSync(registerPath, 'utf8')) : { schemaVersion: 1, landscapeId: row.landscapeId, records: [] }
   if (register.schemaVersion !== 1 || register.landscapeId !== row.landscapeId) throw new Error(`${registerPath} belongs to another course or schema`)
-  const next = upsertEvidence(register, record)
-  console.log(JSON.stringify(record, null, 2))
+  const next = records.reduce(upsertEvidence, register)
+  if (!options['--records']) console.log(JSON.stringify(records[0], null, 2))
   if (dryRun) { console.log('Dry run: the register is unchanged.'); return }
   writeFileSync(registerPath, JSON.stringify(next, null, 2) + '\n')
   // The effect as the report reads it.
   const after = courseTarget(wanted).row
-  const result = record.criterion === 'walk' ? after.walk
-    : after.buildingBlocks.find(block => block.unitId === record.unitId)!.criteria[record.criterion]
-  console.log(`${record.criterion} of ${record.unitId}: ${result.met ? 'met' : 'not met'}${result.findings.length ? ' · ' + JSON.stringify(result.findings) : ''}`)
+  for (const { unitId, criterion } of records) {
+    const result = criterion === 'walk' ? after.walk : after.buildingBlocks.find(block => block.unitId === unitId)!.criteria[criterion]
+    console.log(`${criterion} of ${unitId}: ${result.met ? 'met' : 'not met'}${result.findings.length ? ' · ' + JSON.stringify(result.findings) : ''}`)
+  }
   console.log(`${after.awardedBlocks} of ${after.blocks} building blocks on M9 · `
     + Object.entries(after.metPerCriterion).map(([criterion, count]) => `${criterion} ${count}`).join(' · ')
     + '. Run npm --prefix app run report:building-block-quality to write the report.')

@@ -23,7 +23,6 @@ GERMAN_SOURCE = "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_DEUTSCH
 # fingerprint guard with a profile that can reach it. Older formats fail first
 # on the language fields, as tested in test_package_language_fields.py.
 PROFILE = ROOT / "contracts/curriculum-package/v1.5/profiles/de-gymnasium-mathematik-release-model-v1.5.profile.json"
-Q = "bf17cada-3ccd-5d9a-b9e3-42065cfdbb01"
 CURRENT = "sha256:" + "a" * 64
 BASELINE = "sha256:" + "b" * 64
 
@@ -334,11 +333,12 @@ class SemanticKindReductionTest(unittest.TestCase):
         ledger = compiler.load_json(ROOT / profile["canonicalLandscape"]["semanticKindLedgerPath"])
         decisions = {row["goalId"]: row["sourceFingerprint"] for row in ledger["decisions"]}
         fingerprints = self.fingerprint_document(document)
-        # Both tools check source order. Additional certified cuts can move the
-        # first stale ledger binding before the original first Math example q.
+        # Both tools check source order. A goal whose ledger decision was renewed
+        # for its current content no longer needs the context, so the example is
+        # the first goal that still does (until 24 December 2026 it was bf17cada).
         stale_goals = [goal["id"] for goal in document["goals"]
                        if fingerprints[goal["id"]] != decisions[goal["id"]]]
-        self.assertIn(Q, stale_goals, "the original first Math case still needs the verified context")
+        self.assertTrue(stale_goals, "no goal needs the verified context any more: this test has lost its example")
         expected = f"Stale semantic-kind decision for goal {stale_goals[0]}"
         with patch.object(compiler, "load_verified_semantic_kind_bindings", return_value=None):
             with self.assertRaisesRegex(compiler.CompilationError, expected):
@@ -360,9 +360,11 @@ class SemanticKindReductionTest(unittest.TestCase):
         verified = bridge.load_verified_semantic_kind_bindings(ROOT, ROOT / SOURCE, document, fingerprints)
         self.assertIsNotNone(verified)
         ledger = compiler.load_json(ROOT / profile["canonicalLandscape"]["semanticKindLedgerPath"])
-        historical = next(row["sourceFingerprint"] for row in ledger["decisions"] if row["goalId"] == Q)
-        self.assertNotEqual(fingerprints[Q], historical)
-        self.assertEqual(verified.baseline_fingerprints[Q], historical)
+        historical = {row["goalId"]: row["sourceFingerprint"] for row in ledger["decisions"]
+                      if fingerprints[row["goalId"]] != row["sourceFingerprint"]}
+        self.assertTrue(historical, "no goal needs the verified context any more: this test has lost its example")
+        for goal_id, baseline in historical.items():
+            self.assertEqual(verified.baseline_fingerprints[goal_id], baseline, goal_id)
         self.assertEqual(set(verified.baseline_fingerprints), set(fingerprints))
         self.assertEqual(verified.provenance["canonicalSource"]["sha256"], bridge.digest((ROOT / SOURCE).read_bytes()))
 

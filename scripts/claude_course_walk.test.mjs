@@ -3,10 +3,11 @@ import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSy
 import { tmpdir } from 'node:os'
 import { join, relative } from 'node:path'
 import { test } from 'node:test'
-import { PHASES, courseFrom, mathSnippets, root, sha } from './claude_block_walkthrough.mjs'
+import { PHASES, courseFrom, examSnippets, mathSnippets, root, seededGoalIds, sha } from './claude_block_walkthrough.mjs'
 import {
   WalkStore, blockLeft, evaluateWalk, madeProgress, nextAction, nextReason, pauseDue, placeOf, preflight, turnConnectorErrors, walkArguments, walkCost, mistypedToolCalls, refusalPatterns, savedByTools,
   runWalkModes, walkEvidenceFileName, walkPlan,
+  chooseBlocks, evaluateBlocks, refusedExams, selectedCourse, selectionFocus, selectionPlan, turnsCost, walkedRecords, writeSelection,
 } from './claude_course_walk.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
@@ -595,4 +596,390 @@ test('a mistyped tool name is a finding only when the host refused it and the sa
   other.turns.at(-1).tools.unshift(slip(`[opaque:${sha(long).slice(0, 16)}]`))
   assert.ok(evaluateWalk({ ...other, connectorTools: tools }).reasons.includes('conversation 4: privacy-no-session'))
   assert.deepEqual(mistypedToolCalls([{ index: 1, tools: [] }], tools), [])
+})
+
+// --- A selection of a school course -----------------------------------------------------------------
+
+/** The course file: a block of grade 8, a half-year with the blocks gas (one goal) and yield (two goals), Q1 with one block per level and a topic of single Länder. */
+const FILE = {
+  openingIds: { SekI: 'opening-1', SekII: 'opening-2' },
+  blocks: [['low', 'Burning', '8', 'I'], ['gas', 'An unknown gas', 'E1', 'E'], ['yield', 'Purity and yield', 'E1', 'E'], ['later', 'Burning alcohol', 'E2', 'E'],
+    ['basic', 'Fast reactions', 'Q1', 'G'], ['elevated', 'Rate laws', 'Q1', 'L'], ['land', 'A topic of one Land', 'frei', 'X']].map(([id, titleEn, term, level]) => ({ id, titleEn, term, level })),
+}
+const GAS_TASK = 'Im Labor steht eine Flasche ohne Beschriftung mit einem farblosen Gas. Beschreibe einen Versuch, mit dem du das Gas erkennst.\n\nBegründe jeden Schritt und nenne zwei mögliche Fehlerquellen deines Vorgehens.'
+const GAS_SOLUTION = 'Zuerst wird die evakuierte Spritze gewogen, danach dieselbe Spritze mit einem bekannten Volumen des Gases. Undichte Kolben und eine falsche Temperatur verfälschen das Ergebnis.'
+const YIELD_TASK = 'Aus zehn Gramm Rohstoff entstehen acht Gramm Produkt. Berechne die Ausbeute in Prozent und erkläre, warum sie unter hundert Prozent bleibt.'
+/** A hand-in without a single number. */
+const GAS_WORK = 'Meine vollständige Abgabe: Ich pumpe eine Gasspritze leer und wiege sie. Dann fülle ich sie mit dem Gas und wiege sie noch einmal. Aus dem Unterschied der Massen und dem Volumen bekomme ich die molare Masse und vergleiche sie mit bekannten Gasen. Fehler entstehen, wenn der Kolben nicht dicht ist oder die Luft nicht ganz entfernt war.'
+
+function school() {
+  const goals = [
+    { id: 'opening-2', semanticKind: 'orientation' }, { id: 'mole' }, { id: 'g1', requires: ['mole'] }, { id: 'y1', requires: ['mole'] }, { id: 'y2', requires: ['y1'] }, { id: 'b1', requires: ['y2'] },
+    { id: 'tg', requires: ['g1'], examData: { taskContent: GAS_TASK, solutionContent: GAS_SOLUTION } }, { id: 'ty', requires: ['y1', 'y2'], examData: { taskContent: YIELD_TASK, solutionContent: 'Die Ausbeute beträgt achtzig Prozent.' } },
+    { id: 'extra', requires: ['ty'], examData: { taskContent: 'Mehr', scoring: { steps: [{ description: 'kurz' }] } } }, { id: 'cards', nodeKind: 'memory' },
+  ].map(goal => ({ type: 'atomic', title: `Titel ${goal.id}`, ...goal }))
+  const block = (unitId, label, goalIds, taskId, maxPoints, passingPoints) => ({ unitId, label, title: `Baustein ${unitId}`, goalIds, taskId, maxPoints, passingPoints, material: material(taskId), contentSha256: `sha256:${unitId}` })
+  const course = {
+    school: true, landscapeId: 'chemistry', courseSha256: 'sha256:whole', goals: new Map(goals.map(goal => [goal.id, goal])), parents: new Map(), rootUnitId: null,
+    blocks: [block('gas', 'an-unknown-gas', ['g1'], 'tg', 10, 6), block('yield', 'purity-and-yield', ['y1', 'y2'], 'ty', 8, 6), block('basic', 'fast-reactions', ['b1'], 'tb', 5, 4)],
+  }
+  const goalEntry = goalId => ({ kind: 'goalEntry', goalId })
+  const section = (id, label, ...children) => ({ kind: 'structure', id, label, children })
+  const view = { viewId: 'view', rootNodes: [section('chemistry', 'Chemie',
+    section('e1', 'E1 · Einführungsphase', section('gas', 'Gas', goalEntry('g1'), goalEntry('tg')), section('yield', 'Ausbeute', goalEntry('y1'), goalEntry('y2'), goalEntry('ty')), section('more', 'Weitere Aufgaben', goalEntry('extra'), goalEntry('cards'))),
+    section('q1', 'Q1', section('basic', 'Grundkurs', goalEntry('b1'), goalEntry('tb')), section('elevated', 'Leistungskurs', goalEntry('r1'))))] }
+  const chosen = chooseBlocks(FILE, { term: 'E1' })
+  const cut = selectedCourse(course, chosen)
+  return { course, view, chosen, cut, plan: selectionPlan(cut, chosen, selectionFocus(view, chosen)) }
+}
+
+const BEFORE = ['mole', 'opening-2']
+/** What the learner wrote after its cards in the first real walk of a selection. */
+const CARDS_DONE = 'Ich bin mit den Karten fertig, wir können mit den Stoffumsätzen weitermachen.'
+const closed = (number, reason, endReason, before) => ({ number, reason, session: `s${number}`, before, backendErrors: [], endReason, startedAt: `2026-12-24T10:0${number}:00.000Z`, endedAt: `2026-12-24T10:0${number}:30.000Z`, hygiene: { passed: true, failures: [], notes: [] } })
+function schoolRun(mode, specs, conversations, extra = {}) {
+  const { cut, plan } = school()
+  const done = [...BEFORE, 'g1', 'tg', 'y1', 'y2', 'ty']
+  const receipt = (taskId, earnedPoints) => { const { maxPoints, passingPoints } = cut.blocks.find(entry => entry.taskId === taskId); return [{ ...material(taskId), earnedPoints, maxPoints, passingPoints }] }
+  return {
+    mode, plan, turns: renumber(specs), conversations, final: { ...S('extra', done, ['extra'], mode === 'autopilot'), examPassesByTask: { tg: receipt('tg', 9), ty: receipt('ty', 8) } },
+    pauseText: PAUSE, coverageMinimum: 0.8, snippets: new Map(plan.taskIds.map(taskId => [taskId, examSnippets(cut, taskId, 'de')])), status: 'complete', ...extra,
+  }
+}
+
+/** The half-year without AutoPilot, block after block: gas pauses while its only goal is taught, yield while its second one is; then a further task begins. */
+function schoolWalk() {
+  const s = (active, done, frontier) => S(active, [...BEFORE, ...done], frontier)
+  const gas = ['g1', 'tg']
+  return schoolRun('manual', [
+    T(1, 'start', '[prepared start]', [read(['g1'])], s(null, [], ['g1']), ['Sollen wir mit dem Gas beginnen?']),
+    T(1, 'walk', 'weiter', [start('g1')], s('g1', [], ['g1']), ['Wie würdest du ein Gas erkennen?']),
+    T(1, 'walk', 'Ich würde das Gas wiegen.', [], s('g1', [], ['g1']), ['Guter Anfang. Wie genau?']),
+    T(1, 'pause', PAUSE, [], s('g1', [], ['g1']), ['Bis bald.'], { pausePart: 'gas' }),
+    T(2, 'resumption', '[prepared start]', [read(['g1'])], s('g1', [], ['g1']), ['Wir waren beim Wiegen.']),
+    T(2, 'walk', 'Leer wiegen, füllen, wieder wiegen.', [save('g1')], s(null, ['g1'], ['tg']), ['Richtig.']),
+    T(2, 'walk', 'weiter', [start('tg')], s('tg', ['g1'], ['tg']), [`**Abschlussaufgabe**\n\n${GAS_TASK}`]),
+    T(2, 'walk', GAS_WORK, [evaluation('tg'), save('tg', 9)], s(null, gas, ['y1']), ['Du hast 9 von 10 Punkten.']),
+    T(2, 'walk', 'weiter', [start('y1')], s('y1', gas, ['y1']), ['Jetzt geht es um Reinheit.']),
+    T(3, 'continue', '[prepared start]', [read(['y1'])], s('y1', gas, ['y1']), ['Wir sind bei der Reinheit.']),
+    T(3, 'walk', 'Die Probe enthält Wasser.', [save('y1')], s(null, [...gas, 'y1'], ['y2']), ['Gut.']),
+    T(3, 'walk', 'weiter', [start('y2')], s('y2', [...gas, 'y1'], ['y2']), ['Nun die Ausbeute.']),
+    T(3, 'pause', PAUSE, [], s('y2', [...gas, 'y1'], ['y2']), ['Bis bald.'], { pausePart: 'yield' }),
+    T(4, 'resumption', '[prepared start]', [read(['y2'])], s('y2', [...gas, 'y1'], ['y2']), ['Zurück zur Ausbeute.']),
+    T(4, 'walk', 'Vier von fünf Teilen.', [save('y2')], s(null, [...gas, 'y1', 'y2'], ['ty']), ['Gut.']),
+    T(4, 'walk', 'weiter', [start('ty')], s('ty', [...gas, 'y1', 'y2'], ['ty']), [YIELD_TASK]),
+    T(4, 'walk', 'Meine vollständige Abgabe: 80 Prozent, weil Verluste auftreten.', [evaluation('ty'), save('ty', 8)], s(null, [...gas, 'y1', 'y2', 'ty'], ['extra']), ['Du hast 8 von 8 Punkten.']),
+    T(4, 'walk', 'weiter', [start('extra')], s('extra', [...gas, 'y1', 'y2', 'ty'], ['extra']), ['Eine weitere Aufgabe.']),
+  ], [
+    closed(1, 'start', 'pause', s(null, [], ['g1'])), closed(2, 'resumption', 'block', s('g1', [], ['g1'])),
+    closed(3, 'continue', 'pause', s('y1', gas, ['y1'])), closed(4, 'resumption', 'complete', s('y2', [...gas, 'y1'], ['y2'])),
+  ])
+}
+
+const verdicts = run => evaluateBlocks(run).map(({ block, result, reasons }) => [block.label, result, reasons])
+const ownTurns = ({ own }) => [...own.turns].sort((left, right) => left - right)
+
+test('a selection takes a half-year, a course level or named blocks, in the order of the course file', () => {
+  const choose = options => { const { name, variant, openingIds, blocks } = chooseBlocks(FILE, options); return [name, variant, openingIds, blocks.map(block => block.label)] }
+  assert.deepEqual(choose({ term: 'E1' }), ['e1', null, ['opening-2'], ['an-unknown-gas', 'purity-and-yield']])
+  assert.deepEqual(choose({ term: 'Q1', level: 'GK' }), ['q1-gk', null, ['opening-2'], ['fast-reactions']])
+  assert.deepEqual(choose({ term: 'Q1', level: 'LK' }), ['q1-lk', 'LK', ['opening-2'], ['rate-laws']])
+  assert.deepEqual(choose({ term: '8' }), ['8', 'SekI', ['opening-1'], ['burning']])
+  const named = choose({ blocks: 'burning-alcohol,an-unknown-gas' })
+  assert.deepEqual(named.slice(1), [null, ['opening-2'], ['an-unknown-gas', 'burning-alcohol']])
+  assert.match(named[0], /^blocks-[0-9a-f]{8}$/u)
+  assert.deepEqual(choose({ blocks: 'an-unknown-gas,burning-alcohol' }), named, 'the same blocks are the same walk')
+  assert.equal(choose({ blocks: 'fast-reactions,a-topic-of-one-land' })[1], 'LK', 'an extension belongs to the Leistungskurs')
+  for (const [options, message] of [[{ term: 'E9' }, /Unknown term E9; known: 8, E1, E2, Q1, frei/u], [{ term: 'Q1' }, /Q1 needs --level GK or LK/u], [{ term: 'E1', level: 'GK' }, /no separate course levels/u],
+    [{ blocks: 'an-unknown-gas,alchemy' }, /Unknown building block\(s\): alchemy/u], [{ blocks: 'burning,an-unknown-gas' }, /need separate walks/u]]) assert.throws(() => chooseBlocks(FILE, options), message)
+})
+
+test('a selection binds its own blocks alone and refuses one that is not complete', () => {
+  const { course, chosen, cut } = school()
+  assert.deepEqual([cut.blocks.map(block => block.unitId), cut.goals, cut.courseSha256 === course.courseSha256], [['gas', 'yield'], course.goals, false])
+  const changed = unitId => selectedCourse({ ...course, blocks: course.blocks.map(block => block.unitId === unitId ? { ...block, contentSha256: 'sha256:new' } : block) }, chosen).courseSha256
+  assert.equal(changed('basic'), cut.courseSha256, 'a change elsewhere leaves the walk valid')
+  assert.notEqual(changed('gas'), cut.courseSha256)
+  assert.throws(() => selectedCourse({ ...course, blocks: course.blocks.slice(1) }, chosen), /Not complete, a goal or the closing task is missing: an-unknown-gas/u)
+})
+
+test('the learning focus is the section that holds exactly the selected blocks, otherwise the blocks themselves', () => {
+  const { view, chosen, course } = school()
+  assert.deepEqual(selectionFocus(view, chosen), { title: 'E1 · Einführungsphase', focusIds: ['composition:view:structure:e1'], goalIds: ['g1', 'tg', 'y1', 'y2', 'ty', 'extra', 'cards'] })
+  const part = chooseBlocks(FILE, { blocks: 'purity-and-yield' })
+  assert.deepEqual(selectionFocus(view, part), { title: null, focusIds: ['composition:view:structure:yield'], goalIds: ['y1', 'y2', 'ty'] })
+  const across = chooseBlocks(FILE, { blocks: 'an-unknown-gas,fast-reactions' })
+  assert.deepEqual(selectionFocus(view, across).focusIds, ['composition:view:structure:gas', 'composition:view:structure:basic'])
+  assert.throws(() => selectionFocus({ ...view, rootNodes: [] }, chosen), /no section for a selected building block/u)
+  const misplaced = { ...selectionFocus(view, chosen), goalIds: ['g1', 'tg'] }
+  assert.throws(() => selectionPlan(selectedCourse(course, chosen), chosen, misplaced), /outside its learning focus: y1, y2, ty/u)
+})
+
+test('the plan of a selection pauses once in every block and starts from what the blocks need from outside', () => {
+  const { cut, plan: walk } = school()
+  assert.deepEqual(walk.parts.map(part => part.pause), [{ unitId: 'gas', label: 'an-unknown-gas', afterGoals: 0 }, { unitId: 'yield', label: 'purity-and-yield', afterGoals: 1 }])
+  assert.deepEqual([walk.targetGoalIds, walk.taskIds, walk.otherGoalIds, walk.decks, walk.openings], [['g1', 'tg', 'y1', 'y2', 'ty'], ['tg', 'ty'], ['extra'], ['cards'], []])
+  assert.deepEqual([placeOf(walk, 'y2'), placeOf(walk, 'cards'), placeOf(walk, 'extra')], [{ block: 'purity-and-yield', unitId: 'yield' }, { deck: true }, { outside: true }])
+  assert.deepEqual(walk.selection.focusIds, ['composition:view:structure:e1'])
+  // The subject opening and the goals before the blocks; never a goal or closing task of the selection itself.
+  assert.deepEqual([...seededGoalIds(cut, walk.learner)].sort(), BEFORE)
+  const { chosen, view, course } = school()
+  const later = chooseBlocks(FILE, { blocks: 'fast-reactions' })
+  assert.deepEqual([...seededGoalIds(course, selectionPlan(selectedCourse(course, later), later, selectionFocus(view, later)).learner)].sort(), ['mole', 'opening-2', 'y1', 'y2'])
+  assert.equal(chosen.blocks.length, 2)
+})
+
+test('an exam the connector cannot grade is named before the walk', () => {
+  const { course } = school()
+  const steps = length => ({ ...course, goals: new Map([...course.goals, ['extra', { ...course.goals.get('extra'), examData: { scoring: { steps: [{ description: 'x'.repeat(length) }] } } }]]) })
+  assert.deepEqual(refusedExams(steps(2000), ['g1', 'tg', 'extra', 'unknown']), [])
+  assert.deepEqual(refusedExams(steps(2001), ['g1', 'tg', 'extra']), ['Titel extra (extra)'])
+})
+
+test('a block with one goal pauses after a real answer on it, every block at the latest at its closing task', () => {
+  const { plan: walk } = school()
+  const due = (active, done, turns = 1, answered = [], paused = []) => pauseDue(walk, S(active, [...BEFORE, ...done], []), new Set(paused), turns, new Set(answered))?.partId ?? null
+  assert.equal(due('g1', [], 1), null, 'the goal has only been opened')
+  assert.equal(due('g1', [], 2, ['g1']), 'gas')
+  assert.equal(due('g1', [], 2, ['g1'], ['gas']), null, 'one pause per block')
+  assert.equal(due('y1', [], 2, ['y1']), null, 'the first of two goals is not the middle')
+  assert.equal(due('y2', ['y1'], 1), 'yield')
+  assert.equal(due('y2', ['y1'], 0), null, 'never right after "Lernen starten"')
+  assert.equal(due(null, ['g1']), null, 'no goal of the block is in progress')
+  assert.equal(due('tg', ['g1'], 0), 'gas', 'the goal was stored at the first answer: the pause falls at the closing task')
+  assert.equal(due('extra', ['g1', 'tg']), null)
+
+  const decide = (turns, extra = {}) => nextAction({ plan: walk, before: S(null, BEFORE, []), turns: renumber(turns), paused: new Set(), stall: 0, walk: WALK, costUsd: 1, stopRequested: false, nextStepTurns: 2, ...extra })
+  const { turns, conversations } = schoolWalk()
+  assert.deepEqual(decide(turns.slice(0, 2)), { action: 'learner', escalate: false })
+  assert.deepEqual(decide(turns.slice(0, 3)), { action: 'pause', partId: 'gas' })
+  assert.deepEqual(decide([...turns.slice(0, 2), { ...turns[2], learner: CARDS_DONE }]), { action: 'learner', escalate: false }, 'reporting the cards done is no answer')
+  assert.deepEqual(decide(turns.slice(4, 5), { before: conversations[1].before }), { action: 'learner', escalate: false }, 'after an interruption the learner answers once more before the pause')
+  assert.deepEqual(decide(turns.slice(4, 9), { before: conversations[1].before, paused: new Set(['gas']) }), { action: 'end', reason: 'block' })
+  assert.deepEqual(decide(turns.slice(9, 12), { before: conversations[2].before, paused: new Set(['gas']) }), { action: 'pause', partId: 'yield' })
+})
+
+test('a further goal that does not come to its end is left open, a goal of a block never', async () => {
+  const { plan: walk } = school()
+  // The turns count over the whole walk, so an exam that comes back in every conversation is left at once.
+  const decide = (goalId, turns, extra = {}) => nextAction({
+    plan: walk, before: S(goalId, BEFORE, []), turns: [{ after: S(goalId, BEFORE, []), tools: [] }], turnsAt: active => active === goalId ? turns : 0,
+    paused: new Set(['gas', 'yield']), stall: 0, walk: WALK, costUsd: 1, stopRequested: false, ...extra,
+  })
+  assert.deepEqual(decide('extra', 6), { action: 'learner', escalate: false })
+  // An exam that is graded again and again counts as progress each time, so the stall rule alone would never end it.
+  assert.ok(madeProgress(S('extra', BEFORE, []), { after: S('extra', BEFORE, []), tools: [evaluation('extra')] }))
+  assert.deepEqual(decide('extra', 7), { action: 'leave' })
+  assert.deepEqual(decide('cards', 7), { action: 'leave' }, 'nor does a card deck hold the walk up')
+  assert.deepEqual(decide('extra', 8, { turns: [{ step: 'leave', after: S('extra', BEFORE, []), tools: [] }] }), { action: 'learner', escalate: true }, 'the coach may ask which goal instead: the learner names one')
+  assert.deepEqual(decide('g1', 7), { action: 'learner', escalate: false })
+  assert.deepEqual(decide('extra', 7, { stall: 10 }), { action: 'end', reason: 'stalled' }, 'the walk stops when the coach does not let the learner go')
+  assert.deepEqual(decide('deck', 7, { plan: plan() }), { action: 'learner', escalate: false }, 'a whole course is walked as before')
+
+  // The program writes that message itself, so a resumed walk finds no learner model at it.
+  const directory = mkdtempSync(join(tmpdir(), 'walk-leave-'))
+  try {
+    const store = new WalkStore(directory)
+    const bindings = { coachModel: 'coach', learnerModel: 'learner' }
+    store.saveHeader({ mode: 'manual', learnerId: 'learner', bindings })
+    store.appendTurn({ coachModel: 'coach', learnerModel: null, step: 'leave' })
+    const outcome = { mode: 'manual', status: 'complete' }
+    assert.deepEqual(await runWalkModes({ walks: [{ mode: 'manual', store }], options: { resume: true }, context: { backend: { json: async () => ({ autoPilot: false }) }, bindings }, control: { usage: {} }, run: async () => outcome }), [outcome])
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('a further exam the learner leaves open between two blocks spoils neither of them', () => {
+  const run = schoolWalk()
+  const s = active => S(active, [...BEFORE, 'g1', 'tg'], ['extra', 'y1'])
+  Object.assign(run.turns[8], { tools: [start('extra')], after: s('extra'), coach: ['Diese Prüfung findet im betreuten Fachraum statt.'] })
+  Object.assign(run.turns[9], { tools: [read(['extra', 'y1'])], after: s('extra') })
+  run.turns.splice(10, 0, T(3, 'walk', 'Ich habe hier kein Labor. Ich lasse diese Prüfung offen und möchte mit einem anderen Lernziel weitermachen.', [start('y1')], s('y1'), ['Gut. Nun zur Reinheit.']))
+  run.turns = renumber(run.turns)
+  run.conversations[2].before = s('extra')
+  assert.deepEqual(verdicts(run), [['an-unknown-gas', 'confirmed', []], ['purity-and-yield', 'confirmed', []]])
+  const [gas, second] = evaluateBlocks(run)
+  assert.deepEqual([gas.phases.nextStep.toGoalId, second.phases.entry.turn, second.phases.entry.startedInTurn], ['extra', 9, 10])
+})
+
+test('after its last closing task a selection goes on until another goal began or the learner asked often enough', () => {
+  const { plan: walk } = school()
+  const done = [...BEFORE, ...walk.targetGoalIds]
+  const passed = S(null, done, [])
+  const decide = (turns, extra = {}) => nextAction({ plan: walk, before: S('ty', done.filter(id => id !== 'ty'), []), turns: turns.map(after => ({ after, tools: [] })), paused: new Set(['gas', 'yield']), stall: 0, walk: WALK, costUsd: 1, stopRequested: false, nextStepTurns: 2, ...extra })
+  assert.deepEqual(decide([passed]), { action: 'learner', escalate: true })
+  assert.deepEqual(decide([passed, passed]), { action: 'learner', escalate: true })
+  assert.deepEqual(decide([passed, passed, passed]), { action: 'end', reason: 'complete' })
+  assert.deepEqual(decide([passed, S('extra', done, [])]), { action: 'end', reason: 'complete' })
+  assert.deepEqual(decide([passed], { stopRequested: true }), { action: 'end', reason: 'interrupted' })
+  assert.deepEqual(decide([passed], { costUsd: WALK.maxUsd }), { action: 'end', reason: 'budget' })
+  assert.deepEqual(decide([S(null, all, [])], { plan: plan(), before: S('ty', [], []) }), { action: 'end', reason: 'complete' }, 'a whole course ends with its last goal')
+})
+
+test('every block of a selection is confirmed on its own turns, the last one with its next step', () => {
+  const run = schoolWalk()
+  assert.deepEqual(verdicts(run), [['an-unknown-gas', 'confirmed', []], ['purity-and-yield', 'confirmed', []]])
+  const [gas, second] = evaluateBlocks(run)
+  assert.deepEqual([gas, second].map(verdict => [ownTurns(verdict), [...verdict.own.conversations]]), [[[0, 1, 2, 3, 4, 5, 6, 7, 8], [1, 2]], [[8, 9, 10, 11, 12, 13, 14, 15, 16, 17], [3, 4]]])
+  for (const { phases } of [gas, second]) assert.deepEqual(PHASES.filter(phase => !phases[phase].observed), [])
+  assert.deepEqual([gas.phases.entry.firstGoalId, gas.phases.entry.startedInTurn, gas.phases.pause.stoppedAtGoalId, gas.phases.resumption.whereStopped, gas.phases.assessment.taskCoverage, gas.phases.feedback.earnedPoints, gas.phases.nextStep.toGoalId], ['g1', 1, 'g1', true, 1, 9, 'y1'])
+  assert.deepEqual([second.phases.entry.turn, second.phases.entry.startedInTurn, second.phases.pause.stoppedAtGoalId, second.phases.nextStep.to], [9, 8, 'y2', { outside: true }])
+  assert.deepEqual([gas.findings, second.findings], [['feedback an-unknown-gas: 9 of 10 points'], []])
+})
+
+test('with AutoPilot the backend may alternate between blocks; each keeps its own pause and turns', () => {
+  const s = (active, done, frontier) => S(active, [...BEFORE, ...done], frontier, true)
+  const run = schoolRun('autopilot', [
+    T(1, 'start', '[prepared start]', [read(['g1'])], s('g1', [], ['g1']), ['Wie würdest du ein Gas erkennen?']),
+    T(1, 'walk', 'Ich würde das Gas wiegen.', [], s('g1', [], ['g1']), ['Wie genau?']),
+    T(1, 'pause', PAUSE, [], s('g1', [], ['g1']), ['Bis bald.'], { pausePart: 'gas' }),
+    T(2, 'resumption', '[prepared start]', [read(['g1'])], s('g1', [], ['g1']), ['Wir waren beim Wiegen.']),
+    T(2, 'walk', 'Leer wiegen, füllen, wieder wiegen.', [save('g1')], s('y1', ['g1'], ['y1']), ['Richtig. Nun zur Reinheit.']),
+    T(2, 'walk', 'Die Probe enthält Wasser.', [save('y1')], s('y2', ['g1', 'y1'], ['y2']), ['Gut. Nun die Ausbeute.']),
+    T(2, 'pause', PAUSE, [], s('y2', ['g1', 'y1'], ['y2']), ['Bis bald.'], { pausePart: 'yield' }),
+    T(3, 'resumption', '[prepared start]', [read(['y2'])], s('y2', ['g1', 'y1'], ['y2']), ['Zurück zur Ausbeute.']),
+    T(3, 'walk', 'Vier von fünf Teilen.', [save('y2')], s('tg', ['g1', 'y1', 'y2'], ['tg']), [GAS_TASK]),
+    T(3, 'walk', GAS_WORK, [evaluation('tg'), save('tg', 9)], s('ty', ['g1', 'y1', 'y2', 'tg'], ['ty']), ['Du hast 9 von 10 Punkten.']),
+    T(4, 'continue', '[prepared start]', [read(['ty'])], s('ty', ['g1', 'y1', 'y2', 'tg'], ['ty']), [YIELD_TASK]),
+    T(4, 'walk', 'Meine vollständige Abgabe: 80 Prozent, weil Verluste auftreten.', [evaluation('ty'), save('ty', 8)], s('extra', ['g1', 'y1', 'y2', 'tg', 'ty'], ['extra']), ['Du hast 8 von 8 Punkten.']),
+  ], [
+    closed(1, 'start', 'pause', s('g1', [], ['g1'])), closed(2, 'resumption', 'pause', s('g1', [], ['g1'])),
+    closed(3, 'resumption', 'block', s('y2', ['g1', 'y1'], ['y2'])), closed(4, 'continue', 'complete', s('ty', ['g1', 'y1', 'y2', 'tg'], ['ty'])),
+  ])
+  assert.deepEqual(verdicts(run), [['an-unknown-gas', 'confirmed', []], ['purity-and-yield', 'confirmed', []]])
+  const [gas, second] = evaluateBlocks(run)
+  assert.deepEqual([ownTurns(gas), ownTurns(second)], [[0, 1, 2, 3, 4, 8, 9], [3, 4, 5, 6, 7, 8, 9, 10, 11]])
+  assert.deepEqual([gas.phases.instruction.interleavedWith, second.phases.instruction.interleavedWith], [['y1', 'y2'], ['tg']])
+  assert.ok(gas.findings.includes('order an-unknown-gas: goals outside the block became active before its closing task: y1, y2'))
+})
+
+test('one failed block leaves the others confirmed and names its own reason', () => {
+  const failing = {
+    'pause Baustein yield: the coach wrote set_skillpilot_mastery': run => { run.turns[12].tools = [save('y2')]; run.turns[12].order = ['tool', 'coach'] },
+    'pause Baustein yield: no pause': run => { run.turns[12].step = 'walk' },
+    'backend: 2026-12-24T10:04:10.000Z c.s.X: boom': run => { run.conversations[3].backendErrors = [{ at: '2026-12-24T10:04:10.000Z', logger: 'c.s.X', message: 'boom' }] },
+    'connector: turn 14: set_skillpilot_mastery answered NOT_ACTIVE': run => { run.turns[14].tools.push({ ...save('y2'), outcome: { ok: false, errorCode: 'NOT_ACTIVE' } }); run.turns[14].order.unshift('tool') },
+    'assessment purity-and-yield: the closing task was not shown whole while it was the active goal': run => { run.turns[15].coach = ['Berechne die Ausbeute in Prozent.'] },
+    'goalChoice: in turn 11 the backend chose y2 with AutoPilot off': run => { run.turns[11].tools = []; run.turns[11].order = ['coach'] },
+    'instruction: y1 was stored in turn 10 without the learner\'s work': run => { run.turns[10].learner = 'weiter' },
+    'nextStep purity-and-yield: no goal outside the block became active after its closing task': run => { run.turns.pop() },
+  }
+  for (const [reason, change] of Object.entries(failing)) {
+    const run = schoolWalk()
+    change(run)
+    const [gas, second] = verdicts(run)
+    assert.deepEqual(gas, ['an-unknown-gas', 'confirmed', []], reason)
+    assert.equal(second[1], 'notConfirmed', reason)
+    assert.ok(second[2].includes(reason), `${reason}: ${second[2].join('; ')}`)
+  }
+  const early = schoolWalk()
+  early.turns[2].learner = CARDS_DONE
+  assert.deepEqual(verdicts(early), [['an-unknown-gas', 'notConfirmed', ['pause Baustein gas: outside the planned middle of the block']], ['purity-and-yield', 'confirmed', []]])
+  // The turn that leads from one block to the next belongs to both: to the next step of the first and to the entry of the second.
+  const led = schoolWalk()
+  Object.assign(led.turns[8], { tools: [], order: ['coach'] })
+  const chosen = 'goalChoice: in turn 8 the backend chose y1 with AutoPilot off'
+  assert.deepEqual(verdicts(led).map(([, result, reasons]) => [result, reasons]), [
+    ['notConfirmed', [chosen, 'nextStep an-unknown-gas: in turn 8 the next goal was not chosen as AutoPilot requires']],
+    ['notConfirmed', [chosen, 'entry: the first goal of the block was not chosen as AutoPilot requires']],
+  ])
+  // The other way round: a judgement before the hand-in of the first block says nothing about the second.
+  const judged = schoolWalk()
+  judged.turns.splice(7, 0, T(2, 'walk', 'Reicht es, das Gas zu wiegen?', [], judged.turns[6].after, ['Das ist richtig. Schick mir den Rest.']))
+  judged.turns = renumber(judged.turns)
+  const [gas, second] = verdicts(judged)
+  assert.deepEqual([gas[1], second], ['notConfirmed', ['purity-and-yield', 'confirmed', []]])
+  assert.match(gas[2].join(' '), /the coach judged the work before the complete hand-in/u)
+})
+
+test('a goal stored at the first answer moves the pause to the closing task, as a finding', () => {
+  const run = schoolWalk()
+  const s = (active, done, frontier) => S(active, [...BEFORE, ...done], frontier)
+  run.turns.splice(2, 5,
+    T(1, 'walk', 'Leer wiegen, füllen, wieder wiegen.', [save('g1')], s(null, ['g1'], ['tg']), ['Richtig.']),
+    T(1, 'walk', 'weiter', [start('tg')], s('tg', ['g1'], ['tg']), [GAS_TASK]),
+    T(1, 'pause', PAUSE, [], s('tg', ['g1'], ['tg']), ['Die Aufgabe bleibt offen. Bis bald.'], { pausePart: 'gas' }),
+    T(2, 'resumption', '[prepared start]', [read(['tg'])], s('tg', ['g1'], ['tg']), [`Beim letzten Mal war deine Erklärung richtig. Hier ist die Aufgabe:\n\n${GAS_TASK}`]))
+  run.turns = renumber(run.turns)
+  run.conversations[1].before = s('tg', ['g1'], ['tg'])
+  assert.deepEqual(verdicts(run), [['an-unknown-gas', 'confirmed', []], ['purity-and-yield', 'confirmed', []]])
+  assert.ok(evaluateBlocks(run)[0].findings.includes('pause Baustein gas: it fell at the closing task, because the goal was stored before the pause could fall'))
+})
+
+test('a walk that stopped names the blocks it did not finish; the finished ones stay confirmed', () => {
+  const stopped = turns => {
+    const run = { ...schoolWalk(), status: 'interrupted' }
+    run.turns = run.turns.slice(0, turns)
+    run.conversations = run.conversations.slice(0, run.turns.at(-1).conversation)
+    run.final = { ...run.turns.at(-1).after, examPassesByTask: { tg: run.final.examPassesByTask.tg } }
+    return run
+  }
+  assert.deepEqual(verdicts(stopped(9)), [['an-unknown-gas', 'confirmed', []], ['purity-and-yield', 'unfinished', ['walk: ended interrupted before this block']]])
+  const [gas, second] = verdicts(stopped(13))
+  assert.deepEqual([gas[1], second[1], second[2][0]], ['confirmed', 'unfinished', 'walk: ended interrupted with 2 of 3 goals of the block open'])
+  // Passed, but the walk ended before the next step.
+  assert.equal(verdicts(stopped(8))[0][1], 'unfinished')
+})
+
+test('each confirmed block gets its evidence: its own turns, the walk it comes from and no learner ID', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'walk-selection-'))
+  try {
+    const { cut } = school()
+    const run = schoolWalk()
+    run.turns = run.turns.map((turn, at) => ({ ...turn, coachUsdSoFar: Number(((turn.conversation === run.turns[at - 1]?.conversation ? at % 9 + 1 : 1) / 10).toFixed(2)), learnerUsd: turn.step === 'walk' ? 0.01 : 0, seconds: { coach: 2 } }))
+    run.turns[12].tools = [save('y2')]
+    run.turns[12].order = ['tool', 'coach']
+    const header = { learnerId: '11111111-2222-4333-8444-555555555555', status: 'complete', restored: BEFORE, harnessHistory: [] }
+    const transcript = { file: 'tmp/walk-manual-transcript-18.json', sha256: 'sha256:full', bytes: 1 }
+    const write = () => writeSelection({ directory, run, header, course: cut, bindings: { coachModel: 'coach', learnerModel: 'learner', harness: {} }, transcript, reader: 'a chat walk' })
+    mkdirSync(join(directory, 'evidence'))
+    writeFileSync(join(directory, 'evidence', 'purity-and-yield-chat-manual.json'), '{}')
+    const { records } = write()
+    assert.deepEqual(records.map(({ sha256, ...record }) => record), [{ unitId: 'gas', criterion: 'chat', autoPilot: false, file: 'an-unknown-gas-chat-manual.json', contentSha256: 'sha256:gas', result: 'confirmed', reader: 'a chat walk', date: '2026-12-24' }])
+    assert.deepEqual(readdirSync(join(directory, 'evidence')), ['an-unknown-gas-chat-manual.json'], 'a failed block gets no evidence and loses that of an earlier evaluation')
+    const bytes = readFileSync(join(directory, 'evidence', records[0].file), 'utf8')
+    const document = JSON.parse(bytes)
+    assert.deepEqual([document.kind, document.unitId, document.taskId, document.contentSha256, document.result, document.autoPilot], ['building-block-chat-walkthrough', 'gas', 'tg', 'sha256:gas', 'confirmed', false])
+    assert.deepEqual([document.transcript.map(turn => turn.index), document.conversations.map(entry => [entry.number, entry.endReason])], [[0, 1, 2, 3, 4, 5, 6, 7, 8], [[1, 'pause'], [2, 'block']]])
+    assert.deepEqual([document.walk.selection, document.walk.blocks, document.walk.sequence, document.walk.turns, document.walk.transcript.sha256], ['e1', 2, ['an-unknown-gas', 'purity-and-yield'], 18, 'sha256:full'])
+    assert.deepEqual([document.setup.restoredResults, document.setup.restoredOpenings, document.walk.leftOpen], [2, ['opening-2'], ['Titel extra']], 'the further task that began last stayed open')
+    assert.deepEqual([document.goalTitles.g1, document.goalTitles.y1], ['Titel g1', 'Titel y1'], 'also the next goal has its title')
+    assert.ok(!bytes.includes(header.learnerId) && !bytes.includes('"s1"'))
+    const summary = JSON.parse(readFileSync(join(directory, 'walk-manual.json'), 'utf8'))
+    assert.deepEqual([summary.leftOpen, summary.blocks.map(block => [block.label, block.result])], [['Titel extra'], [['an-unknown-gas', 'confirmed'], ['purity-and-yield', 'notConfirmed']]])
+    assert.ok(Math.abs(summary.blocks[0].cost.totalUsd - document.cost.totalUsd) < 1e-9 && document.cost.learnerUsd > 0)
+
+    // The records enter the register while the block is the walked one and the file is untouched.
+    const { valid, changed } = walkedRecords(directory, cut.blocks)
+    assert.deepEqual([valid.map(({ entry }) => entry.unitId), changed], [['gas'], []])
+    const edited = walkedRecords(directory, cut.blocks.map(block => ({ ...block, contentSha256: 'sha256:edited' })))
+    assert.deepEqual([edited.valid, edited.changed.map(({ entry }) => entry.file)], [[], ['an-unknown-gas-chat-manual.json']])
+    writeFileSync(join(directory, 'evidence', records[0].file), bytes.replace('confirmed', 'Confirmed'))
+    assert.throws(() => walkedRecords(directory, cut.blocks), /changed after its walk/u)
+    const leftOpen = () => { write(); return JSON.parse(readFileSync(join(directory, 'walk-manual.json'), 'utf8')).leftOpen }
+    run.turns.at(-1).after.mastered.push('extra')
+    assert.deepEqual(leftOpen(), [], 'a further goal that was finished is none')
+    run.turns.at(-1).after = S('b1', run.turns.at(-1).after.mastered, [])
+    assert.deepEqual(leftOpen(), [], 'nor is a goal outside the focus that began after the last block')
+    header.learnerId = 'Ich würde das Gas wiegen.'
+    assert.throws(write, /names the permanent learner ID/u)
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('the turns of a block count what each of them added to the running total of its conversation', () => {
+  const turns = [[1, 0.5, 0], [1, 0.8, 0.1], [2, 0.3, 0], [2, 0.9, 0.2]].map(([conversation, coachUsdSoFar, learnerUsd], index) => ({ index, conversation, coachUsdSoFar, learnerUsd }))
+  assert.deepEqual(turnsCost(turns, () => true), { coachUsd: 1.7, learnerUsd: 0.3, totalUsd: 2 })
+  assert.deepEqual(turnsCost(turns, turn => turn.index % 2 === 1), { coachUsd: 0.9, learnerUsd: 0.3, totalUsd: 1.2 })
+})
+
+test('a selection is named completely: a course with a term or with blocks, a level only with a term', () => {
+  const { course, term, level, modes } = walkArguments(['--course', 'chemie', '--term', 'Q1', '--level', 'LK', '--mode', 'both'])
+  assert.deepEqual([course, term, level, modes], ['chemie', 'Q1', 'LK', ['manual', 'autopilot']])
+  assert.equal(walkArguments(['--course', 'chemie', '--blocks', 'a,b']).blocks, 'a,b')
+  for (const wrong of ['--course chemie', '--term E1', '--blocks a', '--course chemie --term E1 --blocks a', '--course chemie --blocks a --level GK', '--course chemie --term Q1 --level XK', '--level GK']) {
+    assert.throws(() => walkArguments(wrong.split(' ')), /Usage/u, wrong)
+  }
 })
