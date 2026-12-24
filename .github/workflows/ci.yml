@@ -256,11 +256,14 @@ jobs:
         with:
           # Claude validation needs its complete release history and backend
           # resources, but not the multi-gigabyte curriculum/media checkout.
+          # The walk through a school course names its view and its catalog.
           sparse-checkout: |
             .github/workflows
             ai/claude
             app/src/locales
             backend
+            curricula/DE/Gymnasium/canonical
+            curricula/DE/Gymnasium/composition-views
             deploy/nginx
             docs/deploy
             scripts

@@ -27,7 +27,7 @@ import { checkPhysicsAssessmentReleases, physicsBlockRecords } from './lib/autho
 import { PHYSICS_ASSESSMENT_REPLAY_PATH, PHYSICS_COURSE_PATH } from './lib/physicsQaStageTargets'
 import { checkTwoLanguages } from './lib/twoLanguageCheck'
 import { liveVerificationInputs } from './lib/verificationInputSnapshot'
-import { checkUnitPlanningReleases, planningGoalDefinition, reviewedPlanningDefinition, validateIndividualAssessmentOffers, validateSectionAssessmentPolicy } from './checkUnitPlanningReleases'
+import { checkUnitPlanningReleases, planningGoalDefinition, reviewedPlanningDefinition, withoutEnglishLinkTexts, validateIndividualAssessmentOffers, validateSectionAssessmentPolicy } from './checkUnitPlanningReleases'
 
 const routeProfiles = createRouteProfiles()
 const root = resolve(import.meta.dirname, '../..')
@@ -295,9 +295,9 @@ assert.equal(preparationReview.goalId, acceleratedMotion.id)
 assert.equal(preparationReview.creditedProfile, creditedDefinition.profileFingerprint)
 assert.equal(preparationReview.witnessId, credit.requiredPartIds[0])
 assert.equal(preparationReview.witnessSha256,
-  fingerprintCurrentCurriculumDocument(canonicalLandscape.goals.find(goal => goal.id === preparationReview.witnessId)))
+  fingerprintCurrentCurriculumDocument(withoutEnglishLinkTexts(canonicalLandscape.goals.find(goal => goal.id === preparationReview.witnessId)!)))
 assert.equal(preparationReview.lawsSha256,
-  fingerprintCurrentCurriculumDocument(canonicalLandscape.goals.find(goal => goal.id === preparationReview.lawsId)))
+  fingerprintCurrentCurriculumDocument(withoutEnglishLinkTexts(canonicalLandscape.goals.find(goal => goal.id === preparationReview.lawsId)!)))
 assert.equal(preparationReview.previousGoalSha256, currentPlanningReview.currentBinding.currentFullGoalNormalizedSha256)
 assert.deepEqual(Object.keys(preparationReview.previousFields).sort(), ['description', 'descriptionEn', 'requires'])
 const previousAcceleration = { ...acceleratedMotion, ...preparationReview.previousFields }
@@ -320,6 +320,15 @@ for (const patch of [
 }
 assert.throws(() => reviewedPlanningDefinition({ ...acceleratedMotion, applicability: {} }, credit.release.fingerprint, canonicalLandscape.goals),
   /Current goal differs/)
+// The English texts of its picture came after the review and are no part of it. The picture and its German texts are.
+const picture = acceleratedMotion.resourceLinks![0]
+for (const [field, reviewed] of [['titleEn', false], ['descriptionEn', false], ['altTextEn', false],
+  ['title', true], ['description', true], ['altText', true], ['url', true]] as const) {
+  const changed = { ...acceleratedMotion, resourceLinks: [{ ...picture, [field]: 'changed' }] }
+  const read = () => reviewedPlanningDefinition(changed, credit.release.fingerprint, canonicalLandscape.goals)
+  if (reviewed) assert.throws(read, /Current goal differs/, field)
+  else assert.equal(read(), creditedDefinition.definition, field)
+}
 for (const affected of [preparationReview.lawsId, preparationReview.witnessId]) {
   const changed = canonicalLandscape.goals.map(goal => goal.id === affected ? { ...goal, requires: [] } : goal)
   assert.throws(() => reviewedPlanningDefinition(acceleratedMotion, credit.release.fingerprint, changed),

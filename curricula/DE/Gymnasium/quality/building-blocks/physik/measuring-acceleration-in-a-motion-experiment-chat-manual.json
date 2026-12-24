@@ -1,0 +1,1322 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7108eee3-95d4-5f99-aeec-c6575259b7a5",
+ "label": "measuring-acceleration-in-a-motion-experiment",
+ "title": "Beschleunigung im Fahrversuch",
+ "taskId": "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+ "contentSha256": "sha256:78470f80f98eac22ff1b55f142c6dd936e330bc16f45ae317233121ddce4eea6",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "feefd6cde1e0038429a9b499c997da45aa1fbe25",
+  "backendBuild": "feefd6cde1e0038429a9b499c997da45aa1fbe25",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:123a2dfbf01cfaafd67e85cdf8a5158006e30540c02f1675897a8d1c4004cb04"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:f393b4817a2f28afea09f97e7940247eac446f72adef5c3145fdd4c954fe28f1",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4591f30741438f0f3ffa297985f129e93f897cf9695ae0d828ef8e83a9918cec",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d593bbe6121034a1b6edde6c3dc49e253113c3f07b7351f8bb8f8bc94620c30f"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3351f00b",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "average-and-instantaneous-velocity",
+   "measuring-acceleration-in-a-motion-experiment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 30,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-3351f00b/manual/walk-manual-transcript-30.json",
+   "finalSha256": "sha256:17ee86ac7e09b6c554ff5677a176baa7fcafb5e881f537daeccbf05a55d6af97",
+   "sha256": "sha256:b07cdc54f67240a0fc3f63aaacbab9573ccda179a287dac7a599bb8b6c4ef886",
+   "bytes": 94374,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 49,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 13,
+   "firstGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 12
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+     "completed": true,
+     "turn": 15,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+     "completed": true,
+     "turn": 26,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 18,
+   "conversation": 3,
+   "stoppedAtGoalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 19,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b82c8ccdbd52e66d8acc0f224e3c3d14b9c30b686f5a9edab61f0abfa3eda880",
+    "rubricRevision": "sha256:e4469d7f4bd59091ad11c6fd1c0a75a6351a94c20c36f88168addac6ef2a3cb8",
+    "fingerprint": "sha256:2e321da0d8d7cc0e1f56849b6332f304e7e8e69c451388e1f5d8c87bf5e78609",
+    "passedAt": "2026-12-24T15:25:26.189205Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 27,
+   "taskCoverage": 1,
+   "handedInTurn": 28,
+   "evaluatedInTurn": 28,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 28,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 28,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b82c8ccdbd52e66d8acc0f224e3c3d14b9c30b686f5a9edab61f0abfa3eda880",
+    "rubricRevision": "sha256:e4469d7f4bd59091ad11c6fd1c0a75a6351a94c20c36f88168addac6ef2a3cb8",
+    "fingerprint": "sha256:2e321da0d8d7cc0e1f56849b6332f304e7e8e69c451388e1f5d8c87bf5e78609",
+    "passedAt": "2026-12-24T15:25:26.189205Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3c5bfda6-7bce-5857-ba47-51e2f367a034",
+   "toTitle": "Wann soll Mia den Film schneiden?",
+   "to": {
+    "outside": true
+   },
+   "turn": 29,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 12,
+   "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 27,
+   "goalId": "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 29,
+   "goalId": "3c5bfda6-7bce-5857-ba47-51e2f367a034",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:21:12.239Z",
+   "endedAt": "2026-12-24T15:22:24.461Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T15:22:25.200Z",
+   "endedAt": "2026-12-24T15:25:46.548Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "19872eeb-cfb0-5251-9a54-faaccb780fe1": "Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen",
+  "e4b38061-1f28-43ad-8371-a3e7c0e81856": "Gleichmäßig beschleunigte Bewegung und Beschleunigung",
+  "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b": "Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten",
+  "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a": "Welche Antriebsstufe zieht stärker an?",
+  "3c5bfda6-7bce-5857-ba47-51e2f367a034": "Wann soll Mia den Film schneiden?",
+  "327d1635-b6fe-546d-a779-3c82b57b6f62": "Lernkarten zur mittleren Beschleunigung",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 1.3341,
+  "learnerUsd": 0.4418,
+  "totalUsd": 1.7759
+ },
+ "startedAt": "2026-12-24T15:21:12.239Z",
+ "finishedAt": "2026-12-24T15:25:46.548Z",
+ "transcript": [
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen\n\nBisher ging es darum, wie schnell sich der **Ort** ändert. Jetzt geht es darum, wie schnell sich die **Geschwindigkeit** ändert. Die **mittlere Beschleunigung** gibt an, um wie viel sich die gerichtete Geschwindigkeit im Mittel pro Sekunde ändert.\n\n**Probier es gleich aus:** Mia steuert in einem Computerspiel einen Aufzug. Nach oben zählt positiv. Der Sensor zeigt:\n\n- bei 2 s: −5 m/s\n- bei 5 s: −2 m/s\n\nPilot sagt: „Der Aufzug ist langsamer geworden.“ Mia hat eine **positive** mittlere Beschleunigung ausgerechnet.\n\n**Wer hat recht?** Rechne die mittlere Beschleunigung aus, mit Einheit, und erkläre, was die Vorzeichen der Geschwindigkeit und der Änderung jeweils bedeuten.\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen**\n\nEs geht darum, was zwei Geschwindigkeitswerte über eine Fahrt verraten und was nicht. Probier es gleich an diesem Fall aus.\n\n### Was zeigt der Aufzugsensor?\n\nMia steuert in einem Computerspiel einen Aufzug. Nach oben zählen wir positiv. Der Sensor zeigt bei 2 s den Wert −5 m/s und bei 5 s den Wert −2 m/s. Pilot meint, der Aufzug sei langsamer geworden. Mia hat eine positive mittlere Beschleunigung ausgerechnet.\n\n1. Wer hat recht?\n2. Was weißt du über die Anzeige bei 3 s? Gib zwei mögliche Werte an und beschreibe jeweils eine passende Fahrt.\n3. Was ändert sich, wenn die Beschleunigung im ganzen Abschnitt gleich bleibt? Erkläre, was beim Weiterfahren mit genau dieser Beschleunigung bis 8 s passiert.\n4. Bei einer anderen Fahrt wurde der erste Wert gelöscht. Der zweite Wert beträgt jetzt +1 m/s. Die mittlere Beschleunigung zwischen den beiden Zeitpunkten beträgt −1 m/s². Stelle den ersten Wert wieder her.\n\nSchreib deine Rechnung und eine kurze Begründung dazu. Du kannst auch Teil für Teil antworten und mit einer ersten Idee zu Teil 1 anfangen. Wenn dir die mittlere Beschleunigung noch neu ist oder du hängst, sag Bescheid, dann erkläre ich sie dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Wer hat recht?**\nBeide, finde ich.\na_m = Δv/Δt = (−2 m/s − (−5 m/s)) / (5 s − 2 s) = (+3 m/s) / 3 s = **+1 m/s²**\nDer Betrag der Geschwindigkeit sinkt von 5 m/s auf 2 m/s. Der Aufzug fährt also bei 5 s langsamer abwärts als bei 2 s, da hat Pilot recht. Mia hat auch recht: Die Beschleunigung ist positiv, weil sie nach oben zeigt, also gegen die Fahrtrichtung. Positiv heißt deshalb nicht automatisch \"schneller\". Pilots Aussage gilt aber nur für den Vergleich von Anfang und Ende, nicht unbedingt für jeden Moment dazwischen.\n\n**2. Anzeige bei 3 s**\nDie kann man aus den zwei Werten nicht wissen.\n- Möglich ist −4 m/s: Der Aufzug bremst gleichmäßig ab und fährt die ganze Zeit abwärts.\n- Möglich ist auch +1 m/s: Der Aufzug bremst stark, fährt kurz nach oben, kehrt wieder um und hat bei 5 s wieder −2 m/s.\n\n**3. Gleichbleibende Beschleunigung**\nDann ist der Wert eindeutig: v(3 s) = −5 m/s + 1 m/s² · 1 s = **−4 m/s**.\nBis 8 s: v(8 s) = −2 m/s + 1 m/s² · 3 s = **+1 m/s**\nBei 7 s ist v = 0. Der Aufzug wird also bis 7 s abwärts immer langsamer, steht für einen Augenblick, fährt dann nach oben und wird dabei schneller.\n\n**4. Gelöschter Wert**\nIch nehme an, es sind wieder die Zeitpunkte 2 s und 5 s.\n−1 m/s² = (+1 m/s − v₁) / 3 s\n−3 m/s = 1 m/s − v₁\nv₁ = **+4 m/s**\nProbe: (1 − 4) / 3 = −1 m/s², passt. Der Aufzug fuhr also zu beiden Zeitpunkten nach oben, am Ende aber langsamer.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das ist alles richtig, mit sauberen Begründungen.**\n\n- **Teil 1:** Du hast die Richtung der Geschwindigkeit, die Änderung des Tempos und das Vorzeichen der Beschleunigung klar auseinandergehalten. Auch deine Einschränkung zu Pilots Aussage stimmt.\n- **Teil 2:** Beide Werte sind möglich und die Fahrten passen dazu. Die zwei Messungen legen den Wert bei 3 s nicht fest.\n- **Teil 3:** −4 m/s, +1 m/s und die Umkehr bei 7 s stimmen. Das gilt unter der Annahme gleichbleibender Beschleunigung.\n- **Teil 4:** +4 m/s ist richtig. Deine Annahme mit denselben Zeitpunkten passt; es kommt dabei nur auf den Abstand von 3 s an.\n\nEin Punkt fehlt mir noch, nämlich was der Mittelwert über die **Beschleunigung** in einzelnen Augenblicken aussagt. Dazu eine kurze neue Situation:\n\n> Bei einer weiteren Fahrt zeigt der Sensor bei 1 s den Wert −3 m/s und bei 4 s wieder −3 m/s. Mia sagt: „Dann war die Beschleunigung die ganze Zeit null.“\n\nHat sie recht? Begründe deine Antwort, und wenn du widersprichst, beschreibe eine passende Fahrt und was die Beschleunigung dabei in verschiedenen Augenblicken macht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, Mia hat nicht recht, jedenfalls folgt das nicht aus den zwei Werten.\n\n**Rechnung:** a_m = (−3 m/s − (−3 m/s)) / (4 s − 1 s) = 0 / 3 s = 0 m/s²\n\nNull ist also nur die **mittlere** Beschleunigung. Sie sagt, dass die Geschwindigkeit am Ende wieder genauso groß ist wie am Anfang, aber nicht, was dazwischen passiert.\n\n**Passende Fahrt** (nach oben positiv):\n- Bei 1 s fährt der Aufzug mit −3 m/s abwärts.\n- Von 1 s bis 2,5 s bremst er gleichmäßig auf −1,5 m/s ab. Dort ist a = (+1,5 m/s) / (1,5 s) = **+1 m/s²**.\n- Von 2,5 s bis 4 s wird er abwärts wieder gleichmäßig schneller bis −3 m/s. Dort ist a = (−1,5 m/s) / (1,5 s) = **−1 m/s²**.\n\n**Probe:** +1 m/s² · 1,5 s + (−1 m/s²) · 1,5 s = 0, also ist die Geschwindigkeit bei 4 s wieder −3 m/s. Die Beschleunigung war aber nicht die ganze Zeit null, sondern erst positiv und dann negativ. Beim Wechsel bei 2,5 s ist der Knick scharf, in echt würde sie dort stetig durch null gehen.\n\nMias Aussage wäre auch möglich (konstant −3 m/s), sie ist nur nicht sicher.",
+   "coach": [
+    "**Richtig, und damit ist das Lernziel „Aus zwei Geschwindigkeiten die mittlere Beschleunigung bestimmen“ geschafft und gespeichert.**\n\nDu hast klar getrennt: 0 m/s² ist nur der Mittelwert, in den einzelnen Augenblicken war die Beschleunigung in deiner Fahrt erst +1 m/s² und dann −1 m/s². Deine Werte und die Probe stimmen. Gut ist auch dein Zusatz, dass Mia recht haben *könnte*, die zwei Messungen es aber nicht beweisen.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach könnte es mit **„Gleichmäßig beschleunigte Bewegung und Beschleunigung“** weitergehen.\n\nSollen wir mit der Lernkarte weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "19872eeb-cfb0-5251-9a54-faaccb780fe1",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e4b38061-1f28-43ad-8371-a3e7c0e81856"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte zur Einheit „Beschleunigung im Fahrversuch“ ist bereit. Bearbeite und bewerte sie in der Lernkarten-Ansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Falls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "327d1635-b6fe-546d-a779-3c82b57b6f62",
+      "practiceScopeId": "7108eee3-95d4-5f99-aeec-c6575259b7a5",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 18,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Gleichmäßig beschleunigte Bewegung und Beschleunigung**\n\nBisher hast du mit gleichbleibender Beschleunigung Geschwindigkeiten vorhergesagt. Jetzt kommen der Ort und die Diagramme dazu.\n\n### Wo ist der Wagen auf der Rückfahrt?\n\nEin Wagen rollt eine gerade Rampe hinauf und wieder hinunter. Er startet an der Marke 0 m. Wir messen entlang der Rampe. Bergauf zählt positiv. Die gerichtete Geschwindigkeit nimmt in vier Sekunden gleichmäßig von +8 m/s auf −8 m/s ab.\n\n1. Nach drei Sekunden liest Mia am Tacho 4 m/s ab. „Dann müssen wir jetzt zwölf Meter vom Start entfernt sein.“ Prüfe ihre Aussage. Wo ist der Wagen nach diesen drei Sekunden? Wie weit ist er bis dahin gerollt? Welche mittlere gerichtete Geschwindigkeit hatte er seit dem Start? Begründe, wie die Werte zur Anzeige passen.\n2. Skizziere oder beschreibe für die gesamten vier Sekunden, wie sich Ort, gerichtete Geschwindigkeit und Beschleunigung mit der Zeit ändern. Was ist im Augenblick der Umkehr null?\n3. Im Beschleunigungsdiagramm zeichnet Pilot von 1 s bis 3 s ein Rechteck bis zur Zeitachse. Erkläre das Vorzeichen, die Einheit und die Bedeutung des Flächeninhalts. Wie kommst du damit von der Geschwindigkeit bei 1 s zur Geschwindigkeit bei 3 s?\n\nDu kannst rechnen, zeichnen (z. B. ein Foto deiner Skizze) oder in Worten beschreiben, auch Teil für Teil. Wenn du lieber erst eine Erklärung an einem anderen Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e4b38061-1f28-43ad-8371-a3e7c0e81856"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein neues Lernziel „Gleichmäßig beschleunigte Bewegung und Beschleunigung“ ist noch offen, du kannst dort wieder einsteigen.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gleichmäßig beschleunigte Bewegung und Beschleunigung\n\nStell dir einen Zeichenstift auf einer geraden Führung vor. Nach rechts zählt positiv. Er startet bei 15 cm und fährt zunächst **nach links**, mit −4 cm/s. Sein Antrieb erhöht die gerichtete Geschwindigkeit **in jeder Sekunde um 2 cm/s**. Diese gleichbleibende Änderung pro Zeit ist eine konstante Beschleunigung von +2 cm/s².\n\n**Was meinst du: Wie bewegt sich der Stift in den ersten vier Sekunden?** Beschreib in eigenen Worten, was mit seiner Geschwindigkeit und seiner Bewegungsrichtung passiert. Eine Vermutung reicht völlig.\n\nWenn dir das neu ist, erkläre ich es dir zuerst am Beispiel. Und falls du an diesem Thema schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der Stift fährt zuerst nach links und wird dabei langsamer, weil sich die Geschwindigkeit jede Sekunde um 2 cm/s erhöht (−4, −2, 0). Nach 2 s steht er kurz, dann fährt er nach rechts und wird schneller (+2, +4 cm/s nach 3 s und 4 s).",
+   "coach": [
+    "Genau richtig. Dein entscheidender Punkt: Die gerichtete Geschwindigkeit nimmt **die ganze Zeit** zu (−4 → +4 cm/s), obwohl der Stift zuerst **langsamer** und erst danach schneller wird. „Die Geschwindigkeit erhöht sich“ heißt also nicht automatisch, dass das Tempo steigt.\n\nJetzt bringen wir die Bewegung in Diagramme. Der Stift startet bei 15 cm.\n\n**Skizziere oder beschreibe für die 4 Sekunden:**\n\n1. **Zeit-Beschleunigungs-Diagramm:** Wie verläuft die Linie, und was passiert bei t = 2 s, wenn der Stift kurz steht?\n2. **Zeit-Geschwindigkeits-Diagramm:** Welche Form hat der Graph?\n3. **Zeit-Ort-Diagramm:** Wo ist der Stift nach 1, 2, 3 und 4 s, und welche Form hat die Kurve?\n\nBegründe besonders, wie du auf die Orte kommst. Du kannst auch ein Foto deiner Skizze schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. t-a-Diagramm:** Eine waagrechte Linie bei +2 cm/s² von 0 bis 4 s. Bei t = 2 s passiert dort nichts Besonderes: Der Stift steht zwar kurz (v = 0), aber die Geschwindigkeit ändert sich weiter, also bleibt a = +2 cm/s².\n\n**2. t-v-Diagramm:** Eine steigende Gerade von −4 cm/s (t = 0) durch 0 (t = 2 s) bis +4 cm/s (t = 4 s), also v(t) = −4 + 2·t (in cm/s, t in s).\n\n**3. t-x-Diagramm:** Ich nehme für jede Sekunde die mittlere Geschwindigkeit (Anfang plus Ende, durch 2). Das geht, weil v gleichmäßig steigt.\n\n- 0 bis 1 s: (−4 + (−2))/2 = −3 cm/s, also x(1) = 15 − 3 = **12 cm**\n- 1 bis 2 s: −1 cm/s, also x(2) = **11 cm**\n- 2 bis 3 s: +1 cm/s, also x(3) = **12 cm**\n- 3 bis 4 s: +3 cm/s, also x(4) = **15 cm**\n\nDie Kurve ist eine nach oben geöffnete Parabel mit dem tiefsten Punkt bei (2 s | 11 cm). Dort ist die Tangente waagrecht, weil v = 0 ist.\n\n**Probe:** Mit x(t) = 15 − 4t + t² kommt für t = 4 wieder 15 − 16 + 16 = 15 cm heraus. Das passt auch zur Symmetrie: Er fährt 4 cm nach links und 4 cm wieder zurück.",
+   "coach": [
+    "Sehr starke Lösung. **Nach meiner Einschätzung beherrschst du „Gleichmäßig beschleunigte Bewegung und Beschleunigung“, und das ist jetzt gespeichert.**\n\n- **Beschleunigung:** Du hast klar getrennt, dass bei t = 2 s zwar v = 0 ist, aber weiterhin a = +2 cm/s² gilt.\n- **Geschwindigkeit:** Die Gerade, der Nulldurchgang und v(t) = −4 + 2·t stimmen.\n- **Ort:** Deine Werte 12, 11, 12 und 15 cm sind richtig, ebenso die nach oben geöffnete Parabel mit dem Tiefpunkt bei (2 s | 11 cm). Die Probe mit x(t) = 15 − 4t + t² ist ein schöner zusätzlicher Check.\n\nEine Kleinigkeit zur Sprache: Der Stift fährt 4 cm nach links und 4 cm zurück. Sein **Weg** ist also 8 cm, seine **Ortsänderung** nach 4 s aber null.\n\nIn dieser Lerneinheit ist gerade **1 Lernkarte fällig**. Danach wäre als Nächstes „Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten“ dran.\n\n**Möchtest du mit der Karte weitermachen, oder hast du erst noch Fragen zu diesem Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e4b38061-1f28-43ad-8371-a3e7c0e81856",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit dem angeleiteten Versuch zur mittleren Beschleunigung weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "7108eee3-95d4-5f99-aeec-c6575259b7a5",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten\n\n**Die Frage:** Wird eine Murmel auf einer etwas steileren Rinne stärker beschleunigt, und wie stark?\n\n**Das brauchst du:** eine kurze Papprinne, eine Murmel, ein Lineal, ein Handtuch als Fang und ein Handy zum Filmen. Die Rinne liegt am Boden und wird an einem Ende nur wenig angehoben.\n\n**Die Grundidee:** Du bestimmst in zwei kurzen Zeitfenstern je eine mittlere Geschwindigkeit. Aus deren Änderung pro Zeit schätzt du die mittlere Beschleunigung.\n\n**Bevor du etwas aufbaust, plane den Versuch:**\n\n1. **Aufbau und Sicherheit:** Wie stellst du Rinne, Lineal, Handtuch und Kamera auf? Wie lässt du die Murmel los?\n2. **Zeitbasis:** Woher weißt du, wie viel Zeit zwischen zwei Filmbildern liegt?\n3. **Messfenster:** Welche Fenster willst du auswerten, und warum gerade diese?\n4. **Zweiter Durchgang:** Was veränderst du, was hältst du gleich, und was erwartest du?\n\nStichpunkte reichen. Danach führst du den Versuch selbst durch und wertest deine eigenen Messwerte aus. Wenn dir Material fehlt oder du zuerst ein Beispiel zur Rechnung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aufbau und Sicherheit**\n- Eine Papprinne von etwa 80 cm Länge liegt am Boden, ein Ende auf einem Buch (ca. 3 cm hoch).\n- Das Lineal bzw. Maßband liegt direkt neben der Rinne, mit Strichen bei 10, 20, 50 und 60 cm ab dem Startpunkt.\n- Das Handtuch kommt ans untere Ende, damit die Murmel nicht wegrollt und niemand darauf ausrutscht.\n- Das Handy steht fest (angelehnt, nicht in der Hand), seitlich mit etwas Abstand und auf die Mitte gerichtet, damit man beide Fenster sieht und schräge Blickwinkel klein bleiben.\n- Ich halte die Murmel mit einem Stift am Start fest und ziehe ihn nach oben weg, ohne sie anzuschubsen.\n\n**2. Zeitbasis**\nIch schaue in den Videoinfos nach der Bildrate. Bei 30 Bildern pro Sekunde liegen 1/30 s ≈ 0,033 s zwischen zwei Bildern. Zur Kontrolle filme ich kurz eine Stoppuhr mit, besonders falls ich Zeitlupe nehme, weil die Abspielzeit dann nicht die echte Zeit ist.\n\n**3. Messfenster**\n- Fenster A geht von 10 bis 20 cm, Fenster B von 50 bis 60 cm.\n- Für jedes rechne ich v = Δx/Δt.\n- Sie liegen weit auseinander, damit sich die Geschwindigkeit deutlich ändert. Sie sind aber nicht zu kurz, sonst macht ein Bild Unsicherheit zu viel aus.\n- Dann rechne ich a = (v_B − v_A)/(t_B − t_A). Dabei sind t_A und t_B die **Mitten** der Zeitfenster, weil bei gleichmäßiger Beschleunigung die mittlere Geschwindigkeit genau zur Zeitmitte erreicht wird.\n\n**4. Zweiter Durchgang**\n- Ich ändere nur die Höhe, von 3 cm auf 6 cm.\n- Gleich bleiben Murmel, Rinne, Startpunkt, Loslassen, Messfenster und Kameraposition.\n- Ich erwarte, dass a größer wird, ungefähr doppelt so groß, weil die Neigung bei so kleinen Winkeln etwa doppelt so stark ist.\n- Jede Höhe filme ich dreimal und bilde den Mittelwert.",
+   "coach": [
+    "Dein Plan ist sehr gut. Besonders stark ist, dass du die **Zeitmitten** nimmst, nur die Höhe veränderst und bei Zeitlupe an die echte Zeit denkst.\n\nEin praktischer Tipp: Im Video wird die Murmel selten genau bei 10 oder 20 cm zu sehen sein. Nimm dann das Bild, das am nächsten liegt, und notiere den **tatsächlich abgelesenen** Ort.\n\n**Jetzt bist du dran: Führe den Versuch durch.** Schick mir danach:\n\n1. **Rohwerte:** für jede Fahrt an den vier Fenstergrenzen die Bildnummer und den Ort, getrennt für 3 cm und 6 cm, dazu deine Bildrate.\n2. **Auswertung:** v_A, v_B, die Zeitmitten und a für jede Fahrt, außerdem die Mittelwerte. Lege auch fest, welche Richtung positiv zählt, und sag, was das Vorzeichen von a bedeutet.\n3. **Vergleich und Messgrenzen:** Passt das Ergebnis zu deiner Erwartung? Wie genau kannst du ablesen, und was heißt das für deinen Vergleich? Was lässt sich aus zwei Fenstern nicht schließen?\n\nBitte schick deine echten Messwerte, auch wenn sie nicht „schön“ aussehen. Du kannst dir Zeit lassen und später mit den Daten weitermachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe den Versuch gemacht. Beim ersten Anlauf ist mein angelehntes Handy umgerutscht, danach habe ich es zwischen zwei Bücher geklemmt. Einmal ist die Murmel beim Loslassen an die Seite gestoßen, diese Fahrt habe ich wiederholt.\n\n**Positive Richtung:** die Rinne hinunter. **Bildrate:** 30 Bilder/s. Bild 0 ist das Loslassen.\n\n**1. Rohwerte** (Bildnummer | Ort in cm, an den vier Fenstergrenzen)\n\n| Fahrt | Höhe | A Anfang | A Ende | B Anfang | B Ende |\n|---|---|---|---|---|---|\n| 1 | 3 cm | 29 \\| 10,5 | 41 \\| 20,5 | 64 \\| 50 | 70 \\| 59,5 |\n| 2 | 3 cm | 28 \\| 9,5 | 40 \\| 19,5 | 65 \\| 50,5 | 71 \\| 60 |\n| 3 | 3 cm | 29 \\| 10 | 41 \\| 20 | 65 \\| 50 | 71 \\| 59,5 |\n| 4 | 6 cm | 20 \\| 10,5 | 28 \\| 20,5 | 44 \\| 50 | 48 \\| 60 |\n| 5 | 6 cm | 19 \\| 9,5 | 28 \\| 20 | 44 \\| 50,5 | 48 \\| 60,5 |\n| 6 | 6 cm | 20 \\| 10 | 28 \\| 20 | 44 \\| 49,5 | 48 \\| 59,5 |\n\n**2. Auswertung**\n\nIch rechne v = Δx / (ΔBilder/30) und als Zeitmitte den mittleren Bildwert durch 30. Beispiel Fahrt 1: v_A = 10 cm / (12/30 s) = 25 cm/s, v_B = 9,5 / (6/30) = 47,5 cm/s, a = 22,5 / (2,23 − 1,17) = 21,1 cm/s².\n\n| Fahrt | v_A (cm/s) | v_B (cm/s) | t_A (s) | t_B (s) | a (cm/s²) |\n|---|---|---|---|---|---|\n| 1 | 25,0 | 47,5 | 1,17 | 2,23 | 21,1 |\n| 2 | 25,0 | 47,5 | 1,13 | 2,27 | 19,9 |\n| 3 | 25,0 | 47,5 | 1,17 | 2,27 | 20,5 |\n| 4 | 37,5 | 75,0 | 0,80 | 1,53 | 51,1 |\n| 5 | 35,0 | 75,0 | 0,78 | 1,53 | 53,3 |\n| 6 | 37,5 | 75,0 | 0,80 | 1,53 | 51,1 |\n\n**Mittelwerte:** bei 3 cm etwa 21 cm/s², bei 6 cm etwa 52 cm/s².\nDas Vorzeichen ist positiv, also nimmt die Geschwindigkeit in Richtung die Rinne hinunter zu.\n\n**3. Vergleich und Messgrenzen**\n- Die steilere Rinne gibt die größere Beschleunigung, wie erwartet. Der Faktor ist aber etwa 2,5 statt 2.\n- Den Ort kann ich auf etwa ±0,5 cm ablesen. Stärker stört die Zeit: Fenster B dauert bei 6 cm nur 4 Bilder. Mit ±1 Bild liegt v_B zwischen 60 und 100 cm/s und a grob zwischen 31 und 85 cm/s².\n- Bei 3 cm (6 ± 1 Bilder) liegt a grob zwischen 15 und 30 cm/s². Die Bereiche überlappen nicht, also ist „steiler gibt mehr Beschleunigung“ abgesichert. Der Faktor 2,5 ist dagegen sehr ungenau.\n- Dass die drei Fahrten so ähnlich sind, heißt nicht, dass die Werte so genau sind, weil das Bildraster jedes Mal fast gleich rundet.\n- Eine mögliche Erklärung für mehr als den Faktor 2 ist, dass die Reibung bei der flachen Rinne mehr ausmacht. Belegen kann ich das nicht.\n- Mit nur zwei Fenstern kann ich nicht zeigen, dass a auf der ganzen Strecke konstant ist. Ich bekomme nur den Mittelwert zwischen den beiden Zeitmitten. Dafür bräuchte ich mindestens ein drittes Fenster.",
+   "coach": [
+    "Das ist eine richtig gute Auswertung mit echten Rohwerten. Ich habe deine sechs Fahrten nachgerechnet, die Werte für v und a stimmen. Stark ist auch dein Hinweis, dass ähnliche Wiederholungen noch keine Genauigkeit beweisen.\n\n**Eine Stelle trägt aber noch nicht:** dein Schluss, dass sich die Bereiche nicht überlappen und der Unterschied damit abgesichert ist. In deine Grenzen ist nur ein Teil der Unsicherheiten eingegangen:\n\n- Du hast nur v_B schwanken lassen und v_A festgehalten.\n- Deine Ableseunsicherheit von ±0,5 cm kommt in der Rechnung nicht vor.\n\n**Prüf das bitte noch einmal**, am Beispiel von Fahrt 1 (3 cm) und Fahrt 4 (6 cm):\n\n1. Nimm ±0,5 cm für **jeden** Ort und ±1 Bild für **jede** Fensterdauer an. Die Zeitmitten darfst du als fest behandeln. Welchen kleinsten und größten Wert kann a jeweils haben?\n2. Ist der Unterschied zwischen den Höhen damit noch belegt?\n3. Was würdest du an der Messung oder Auswertung ändern, um ihn sicherer zu zeigen, und warum hilft das?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 19
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Stimmt, ich hatte nur v_B schwanken lassen. Jeder Ort hat ±0,5 cm, also hat jede Strecke Δx ±1 cm. Für den kleinsten Wert von a nehme ich v_B möglichst klein und v_A möglichst groß, für den größten umgekehrt.\n\n**1. Grenzen**\n\n**Fahrt 1 (3 cm)**, Abstand der Zeitmitten 32/30 s ≈ 1,07 s:\n- v_A: Δx = 9 bis 11 cm in 11 bis 13 Bildern, also 9/(13/30) ≈ 20,8 bis 11/(11/30) = 30,0 cm/s\n- v_B: Δx = 8,5 bis 10,5 cm in 5 bis 7 Bildern, also 8,5/(7/30) ≈ 36,4 bis 10,5/(5/30) = 63,0 cm/s\n- a_min = (36,4 − 30,0)/1,07 ≈ **6 cm/s²**\n- a_max = (63,0 − 20,8)/1,07 ≈ **40 cm/s²**\n\n**Fahrt 4 (6 cm)**, Abstand der Zeitmitten 22/30 s ≈ 0,73 s:\n- v_A: 9 bis 11 cm in 7 bis 9 Bildern, also 30,0 bis 47,1 cm/s\n- v_B: 9 bis 11 cm in 3 bis 5 Bildern, also 54 bis 110 cm/s\n- a_min = (54 − 47,1)/0,73 ≈ **9 cm/s²**\n- a_max = (110 − 30)/0,73 ≈ **109 cm/s²**\n\n**2. Ist der Unterschied belegt?**\nNein. Die Bereiche 6 bis 40 und 9 bis 109 cm/s² überlappen deutlich. Meine Werte *deuten darauf hin*, dass die steilere Rinne stärker beschleunigt, aber mit diesen Grenzen ist es nicht abgesichert. Die Grenzen sind allerdings vorsichtig, weil dafür alle Fehler gleichzeitig in die ungünstigste Richtung gehen müssen.\n\n**3. Was ich ändern würde**\n- **Zeitlupe mit 240 Bildern/s** (mit Stoppuhr geprüft): Ein Bild ist dann nur 1/8 so lang. Aus 4 ± 1 Bildern werden etwa 32 ± 1, also rund 3 % statt 25 % Unsicherheit.\n- **Längere Fenster**, z. B. 10 bis 30 cm und 50 bis 70 cm: ±1 cm sind dann nur noch 5 % statt etwa 10 % der Strecke.\n- Die Kamera fest und gerade auf das Maßband richten und die Striche deutlicher machen, damit ich den Ort genauer ablesen kann.\n\nNur öfter zu wiederholen hilft wenig, weil das Ablesen im gleichen Bildraster jedes Mal ähnlich danebenliegen kann.",
+   "coach": [
+    "Deine neue Rechnung stimmt: **6 bis 40 cm/s²** und **9 bis 109 cm/s²**. Dein Schluss ist jetzt richtig: Die Werte sprechen für eine größere Beschleunigung bei 6 cm, belegen sie mit diesen vorsichtigen Grenzen aber nicht.\n\n**Nach meiner Einschätzung beherrschst du „Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten“, und das ist gespeichert.**\n\n- **Planung und Durchführung:** sicherer Aufbau, begründete Zeitbasis und Messfenster, eigene Rohwerte bei zwei Höhen und ein offener Umgang mit den Pannen.\n- **Auswertung:** a ist mit etwa 21 bzw. 52 cm/s² aus den Zeitmitten richtig bestimmt, und das Vorzeichen ist gedeutet.\n- **Messgrenzen:** Du hast erkannt, dass Wiederholen allein wenig hilft. Höhere Bildrate und längere Fenster verkleinern dagegen die Unsicherheit gezielt.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Welche Antriebsstufe zieht stärker an?“** vor. Dabei arbeitest du allein, ohne Hilfen, und gibst deine Lösung einmal vollständig ab.\n\n**Ist es okay, damit weiterzumachen, oder hast du erst noch Fragen zum Versuch?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 13.9
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Antriebsstufe zieht stärker an?\n\n**Prüfungsaufgabe · maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie in einer vollständigen Abgabe ab. Hinweise und Rückmeldung gibt es erst danach.\n\n---\n\n### A · Zwei Einstellungen\n\nEin Modellzug fährt auf einer geraden Tischbahn nach links. Das Team will wissen, ob sich die Beschleunigung bei einer anderen Antriebsstufe erkennbar ändert. Entwirf vor der Auswertung einen kurzen, sicheren Aufnahmeplan. Lege fest, was du änderst, was du beibehältst und wie du aus den Bildern vergleichbare Messungen gewinnst. Wozu würdest du jede Fahrt mehrmals aufnehmen? Mit einem eigenen Zug kannst du den Plan erproben und deine beiden Messreihen verwenden. Für die Textabgabe stehen dir die folgenden Bilder zur Verfügung.\n\nFür die Auswertung sind die Bilder beider Fahrten als Text ausgelesen. In jeder Aufnahme liegen genau acht gleich lange Bildabstände in einer Sekunde. Der feste Maßstab wächst nach rechts. Die Ortsmarke am Zug lässt sich mit höchstens 0,1 cm Fehler ablesen. Beide Aufnahmen setzen während der Fahrt ein.\n\n| Bildnummer | 0 | 4 | 8 | 12 | 16 |\n|---|---|---|---|---|---|\n| Stufe I, Ort in cm | 80 | 77 | 72 | 65 | 56 |\n| Stufe II, Ort in cm | 80 | 76 | 68 | 56 | 40 |\n\nGewinne für jede Fahrt zwei lokale Geschwindigkeitswerte aus selbst gewählten Zeitfenstern. Begründe die Wahl und ihre zeitliche Zuordnung. Schätze daraus die mittlere Beschleunigung für beide Fahrten. Welchen Unterschied kannst du trotz der Ablesefehler vertreten? Was folgt über Richtung und Tempo? Prüfe mit weiteren Bildern, ob eine gleichbleibende Beschleunigung zu den Fahrten passt, und sage, was über den Verlauf zwischen den Bildern offen bleibt.\n\n### B · Ein fehlender Eintrag\n\nBei einem weiteren Lauf endet ein viersekündiger Ausschnitt mit −10 cm/s. Für diesen Ausschnitt ist eine mittlere Beschleunigung von −4 cm/s² gesichert. Mit welcher gerichteten Geschwindigkeit begann er? Prüfe deinen Anfangswert. Wann kehrt der Zug im Modell konstanter Beschleunigung um? Erkläre, ob diese Zeit auch ohne die Modellannahme folgt.\n\n### C · Drei Anzeigen\n\nBei einem anderen Lauf beginnt der Zug am Ort 12 cm mit +3 cm/s. Die Beschleunigungsanzeige zeichnet drei Sekunden lang eine waagerechte Linie bei −2 cm/s². Jemand schreibt: „Dann fällt der Ortsgraph die ganzen drei Sekunden geradlinig.“ Prüfe das. Beschreibe die drei Zeitdiagramme so, dass jemand sie zeichnen kann, einschließlich der Lage des Umkehrpunkts und des Endpunkts im Ortsdiagramm. Eine Antwort in Textform genügt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Meine Abgabe\n\n## A · Zwei Einstellungen\n\n**Aufnahmeplan**\n- **Aufbau und Sicherheit:** gerade Bahn flach und fest auf dem Tisch, weicher Prellbock am Ende, keine Finger am fahrenden Zug, Kabel aus dem Weg. Das Maßband liegt fest neben der Bahn und wächst nach rechts. Die Kamera steht fest, mittig und senkrecht zur Bahn.\n- **Ich ändere:** nur die Antriebsstufe.\n- **Gleich bleiben:** Zug, Beladung, Ortsmarke, Bahn, Akkustand (möglichst), Startstelle, Startvorgang, Kamera, Bildrate und ausgewertete Bildnummern.\n- **Vergleichbare Messungen:** Ich lese immer dieselbe Marke in Bildern mit gleichem Abstand ab und prüfe die Bildrate mit einer mitgefilmten Stoppuhr.\n- **Mehrmals aufnehmen:** So sehe ich, wie stark die Fahrten streuen, und erkenne Ausreißer. Fehler, die immer gleich sind (z. B. ein schiefer Blickwinkel), verschwinden dadurch nicht.\n\nEinen eigenen Zug habe ich nicht, deshalb nehme ich die gegebenen Daten.\n\n**Zeitfenster**\n8 Bildabstände sind 1 s, also gehören die Bilder 0, 4, 8, 12, 16 zu t = 0; 0,5; 1,0; 1,5; 2,0 s. Positiv ist rechts.\n\nIch nehme Bild 0 bis 8 und Bild 8 bis 16. Die Fenster sind je 1 s lang, dadurch wirkt der Ablesefehler wenig. Die mittlere Geschwindigkeit ordne ich der Zeitmitte zu (0,5 s und 1,5 s). Bei konstanter Beschleunigung ist sie dort genau die Momentangeschwindigkeit, sonst nur näherungsweise.\n\n| | v bei 0,5 s | v bei 1,5 s | a = Δv / 1 s |\n|---|---|---|---|\n| Stufe I | (72 − 80)/1 = −8 cm/s | (56 − 72)/1 = −16 cm/s | **−8 cm/s²** |\n| Stufe II | (68 − 80)/1 = −12 cm/s | (40 − 68)/1 = −28 cm/s | **−16 cm/s²** |\n\n**Ablesefehler**\nJeder Ort hat höchstens ±0,1 cm, also hat jedes v höchstens ±0,2 cm/s und jedes a höchstens ±0,4 cm/s².\n- Stufe I: −8,4 bis −7,6 cm/s²\n- Stufe II: −16,4 bis −15,6 cm/s²\n\nDie Bereiche überlappen nicht. Ich kann also vertreten, dass der Betrag der Beschleunigung bei Stufe II um 7,2 bis 8,8 cm/s² größer ist. Die Zeiten habe ich dabei als genau angenommen, und das gilt für diese zwei Fahrten.\n\n**Richtung und Tempo:** v und a sind beide negativ. Der Zug fährt nach links und wird schneller, bei Stufe II stärker.\n\n**Prüfung mit den weiteren Bildern (4 und 12)**\nGeschwindigkeiten in den vier Halbsekunden (Mitten 0,25; 0,75; 1,25; 1,75 s):\n- Stufe I: −6, −10, −14, −18 cm/s, also jeweils −4 cm/s in 0,5 s\n- Stufe II: −8, −16, −24, −32 cm/s, also jeweils −8 cm/s in 0,5 s\n\nDas passt zu konstanter Beschleunigung. Probe: x = 80 − 4t − 4t² (Stufe I) und x = 80 − 4t − 8t² (Stufe II) treffen alle fünf Orte.\n\n**Offen:** Zwischen den ausgewerteten Bildern kann der Zug z. B. kurz ruckeln, ohne dass ich es sehe. Über die Zeit vor Bild 0 und nach Bild 16 sagen die Daten nichts.\n\n## B · Fehlender Eintrag\n\nv_Ende = v₀ + a·Δt, also −10 = v₀ + (−4)·4 und damit **v₀ = +6 cm/s**.\nProbe: (−10 − 6)/4 = −4 cm/s² ✓\n\nBei konstanter Beschleunigung gilt 0 = 6 − 4t, also kehrt der Zug **1,5 s** nach Beginn des Ausschnitts um.\n\nOhne die Modellannahme folgt diese Zeit nicht. Weil sich die Geschwindigkeit eines Zuges nicht sprunghaft ändert, muss sie irgendwann durch null gehen, aber der Zeitpunkt ist offen. Beispiel: Der Zug fährt 3 s lang mit +6 cm/s und geht dann in 1 s gleichmäßig auf −10 cm/s. Die mittlere Beschleunigung ist auch −4 cm/s², die Umkehr liegt aber erst bei 3 + 6/16 ≈ 3,4 s.\n\n## C · Drei Anzeigen\n\n**Die Aussage ist falsch.** Waagerecht ist nur der a-Graph. Die Geschwindigkeit ändert sich dabei ständig, deshalb ist der Ortsgraph gekrümmt. Er steigt außerdem zuerst.\n\nv(t) = 3 − 2t und x(t) = 12 + 3t − t² (cm, s)\n\n- **t-a:** waagerechte Linie bei −2 cm/s² von 0 bis 3 s.\n- **t-v:** fallende Gerade von (0 | +3) über (1,5 | 0) nach (3 | −3).\n- **t-x:** nach unten geöffnete Parabel durch (0 | 12), (1 | 14), **Umkehrpunkt (1,5 | 14,25)**, (2 | 14), **Endpunkt (3 | 12)**. Die Steigung ist am Anfang +3 cm/s, am Scheitel null und am Ende −3 cm/s.\n\nBis 1,5 s fährt der Zug in positive Richtung und wird langsamer, danach fährt er zurück und wird schneller.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Prüfung ist als bestanden gespeichert. Nach meiner Einschätzung beherrschst du **„Welche Antriebsstufe zieht stärker an?“**.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Plan und Geschwindigkeiten | 3/3 | Nur die Antriebsstufe geändert, sichere und vergleichbare Messung, Fenster begründet, alle vier Geschwindigkeiten den Zeitmitten zugeordnet, Wiederholungen mit der Streuung begründet |\n| **A2** Beschleunigung und Grenzen | 3/3 | −8 und −16 cm/s² richtig, Richtung und Tempo getrennt, Unterschied mit Fehlergrenzen belegt, Konstanz mit weiteren Bildern geprüft, Offenes benannt |\n| **B** Fehlender Eintrag | 3/3 | v₀ = +6 cm/s mit Probe, Umkehr nach 1,5 s im Modell und ein passendes Gegenbeispiel ohne das Modell |\n| **C** Drei Diagramme | 3/3 | Aussage widerlegt, alle drei Verläufe, Umkehrpunkt (1,5 s \\| 14,25 cm) und Endpunkt (3 s \\| 12 cm) |\n\n**Vergleich mit der Musterlösung**\n- **Fenster:** Die Musterlösung nimmt zwei halbe Sekunden am Anfang und am Ende, mit Zeitmitten bei 0,25 s und 1,75 s. Du hast zwei ganze Sekunden genommen. Beide Wege führen auf −8 und −16 cm/s².\n- **Fehlergrenzen:** Dort sind es höchstens etwa ±0,54 cm/s², bei dir ±0,4 cm/s².\n- **Ursache:** Die Musterlösung betont, dass erst Wiederholungen zeigen, ob der Unterschied wirklich an der Antriebsstufe liegt. Dein Zusatz „gilt für diese zwei Fahrten“ geht in diese Richtung.\n\nBesonders stark war dein Gegenbeispiel in B: Du hast nicht nur behauptet, dass die Umkehrzeit offen ist, sondern es mit Zahlen gezeigt.\n\nAls Nächstes schlage ich eine weitere Prüfungsaufgabe vor: **„Wann soll Mia den Film schneiden?“**\n\n**Möchtest du damit weitermachen, oder hast du erst noch Fragen zu dieser Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bc2d44e7-f3e1-57ae-9f00-52fc50150e6a",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 24
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung, das freut mich! Ich habe noch Zeit und möchte gern weiterlernen, also machen wir mit der Prüfungsaufgabe **„Wann soll Mia den Film schneiden?“** weiter.",
+   "coach": [
+    "Dein aktives Lernziel: Wann soll Mia den Film schneiden?\n\n**Prüfungsaufgabe · maximal 20 Punkte.** Bearbeite alle Teile allein und gib sie in einer vollständigen Abgabe ab. Hinweise und Rückmeldung gibt es erst danach.\n\n---\n\nEin Wagen fährt auf einer geraden Bahn. Nach rechts zählt die Geschwindigkeit positiv. Die Messwerte gelten im angegebenen Augenblick. Zwischen den Messungen ändert sich die Geschwindigkeit ohne Sprünge.\n\n### A\n\nIm ersten Film zeigt die Messleiste diese Werte.\n\n| Zeit im Film | 1 s | 3 s | 7 s |\n|---|---:|---:|---:|\n| Geschwindigkeit | +3 m/s | −1 m/s | −3 m/s |\n\nVergleiche die mittlere Beschleunigung in den beiden aufeinanderfolgenden Abschnitten und über die gesamte Zeit von 1 s bis 7 s. Vergleiche für jeden der beiden Abschnitte das Tempo am Anfang und am Ende. In welchem Abschnitt ist der Wagen am Ende schneller unterwegs als am Anfang? Erkläre das an den Messwerten.\n\nMia will den Film bei 2,5 s schneiden, genau in dem Augenblick, in dem der Wagen seine Richtung wechselt. Reichen die Messwerte für diese Entscheidung? Belege dein Urteil mit möglichen Bewegungsverläufen. Prüfe Mias Vorschlag anschließend unter der Annahme, dass die Beschleunigung im ersten Abschnitt konstant ist. Welche Beschleunigung hat der Wagen dann beim Richtungswechsel? Lass die Annahme jetzt wieder fallen. Welche zusätzliche Messung könnte Mias Schnittzeit widerlegen?\n\n### B\n\nIm zweiten Film steht für den Zeitraum von 5 s bis 9 s eine mittlere Beschleunigung von +0,75 m/s² im Protokoll. Bei 9 s zeigt die Messleiste −1 m/s. Stelle die fehlende Anzeige bei 5 s wieder her und erkläre, was das Plus im Protokoll hier bedeutet. Vergleiche das Tempo zu Beginn und am Ende dieses Zeitraums.\n\n### C\n\nBei einer weiteren Aufnahme zeigt die Messleiste zu Beginn −6 m/s und am Ende nach 8 s +6 m/s. Im Protokoll steht „(−6 m/s + 6 m/s) / 2 = 0 m/s“. Was hat das Team damit berechnet? Eine Schülerin schließt daraus, dass die mittlere Beschleunigung null war. Prüfe das und bestimme die mittlere Beschleunigung dieser Fahrt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3c5bfda6-7bce-5857-ba47-51e2f367a034",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c5bfda6-7bce-5857-ba47-51e2f367a034",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "327d1635-b6fe-546d-a779-3c82b57b6f62"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "3c5bfda6-7bce-5857-ba47-51e2f367a034",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.9
+   }
+  }
+ ]
+}
