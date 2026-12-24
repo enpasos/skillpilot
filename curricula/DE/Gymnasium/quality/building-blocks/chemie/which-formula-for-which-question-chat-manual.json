@@ -1,0 +1,1060 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1fc46cd3-b093-51c0-916b-46a0e994e0f5",
+ "label": "which-formula-for-which-question",
+ "title": "Welche Formel für welche Frage?",
+ "taskId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+ "contentSha256": "sha256:31a8cd28fa0b23184128cd492f35a7b9685666a147fe3be51ef45d21256d35c7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 2: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 6: the coach mistyped the name of set_skillpilot_active_goal; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 0: working note in English before set_skillpilot_active_goal: \"Only one goal is open, so I'll activate it.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:76ff408d1e7952506a0417c9c07250f982670c40b0f0bbbc5940c5d1ee955d1a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-99c80f0f",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "which-formula-for-which-question"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-99c80f0f/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:3158994d253191d0ff1f025bfe451fa1540a200d6c7ad48d850be705ca4a974f",
+   "sha256": "sha256:c892c3956f1da8949ed9a6a902be510e14d8d28b90a3a89f198c742c0b2dfd8b",
+   "bytes": 41538,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 22,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f328f6e9922609008847d6c79f08121c2b8687d3d8948011479503d0ee6b3700",
+    "rubricRevision": "sha256:57a8c65b74039315201947995eaa410a771044b54756966887c732367ff1b609",
+    "fingerprint": "sha256:d6c51ca468eb82da1a10f6996d0839f1b83de771ff49ca5d366996b174cef5d9",
+    "passedAt": "2026-12-24T19:25:16.160899Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.871,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f328f6e9922609008847d6c79f08121c2b8687d3d8948011479503d0ee6b3700",
+    "rubricRevision": "sha256:57a8c65b74039315201947995eaa410a771044b54756966887c732367ff1b609",
+    "fingerprint": "sha256:d6c51ca468eb82da1a10f6996d0839f1b83de771ff49ca5d366996b174cef5d9",
+    "passedAt": "2026-12-24T19:25:16.160899Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+   "toTitle": "Molekülgeometrien mit dem EPA-Modell erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 0,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_active_goal",
+   "text": "Only one goal is open, so I'll activate it."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:23:10.778Z",
+   "endedAt": "2026-12-24T19:24:06.364Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:24:06.982Z",
+   "endedAt": "2026-12-24T19:26:05.384Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "95dc0ee5-a0af-5682-af32-d66e36fbeb50": "Chemische Fach- und Symbolsprache ebenengerecht verwenden",
+  "92c99237-1c74-54fc-bf08-9191656afaa6": "Moleküldarstellungen situationsgerecht umwandeln",
+  "d53f0ea4-f646-5b03-83ce-25cafbb9c58c": "Untertitel für einen Film über Iod",
+  "67cd332f-9db7-50e1-87f6-172ef3714300": "Molekülgeometrien mit dem EPA-Modell erklären",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.8479,
+  "learnerUsd": 0.1794,
+  "totalUsd": 1.0273
+ },
+ "startedAt": "2026-12-24T19:23:10.778Z",
+ "finishedAt": "2026-12-24T19:26:05.384Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Only one goal is open, so I'll activate it.",
+    "Dein aktives Lernziel: Chemische Fach- und Symbolsprache ebenengerecht verwenden\n\nHier geht es darum, zwischen Alltagssprache, Stoffebene (was man sieht) und Teilchenebene (was man erklärt) zu wechseln. Die passenden Symbole und Formeln gehören jeweils dazu.\n\nEin kurzes Beispiel: „Der Zucker löst sich in Wasser“ beschreibt die Stoffebene. Auf der Teilchenebene lösen sich Zuckermoleküle aus dem Kristall, weil sich Wasser- und Zuckermoleküle gegenseitig anziehen. Einem einzelnen Molekül gibst du keine Stoffeigenschaften wie „flüssig“ oder „silbrig“. Diese Eigenschaften gehören zu vielen Teilchen zusammen. Auch Ionen kannst du mit Symbolen zeigen: \\(\\mathrm{Cl+e^-\\rightarrow Cl^-}\\). Dabei stimmen links und rechts die Ladungen überein.\n\n**Aufgabe: Ein silbriger Überzug**\n\nIn einem Film bekommt eine Metallplatte in einer Lösung einen silbrigen Überzug aus Nickel. Im erfundenen Untertitel steht: „Die Nickelteilchen werden silbrig und fest.“\n\n1. Wie beschreibst du Farbe und Aggregatzustand der Nickelschicht, ohne einzelnen Teilchen Stoffeigenschaften zuzuschreiben?\n2. In der Lösung sind Nickel-Ionen \\(\\mathrm{Ni^{2+}}\\). Ein solches Ion nimmt an der Platte Elektronen auf und wird zu einem neutralen Nickelatom \\(\\mathrm{Ni}\\). Wie viele Elektronen braucht es? Begründe das mit der Ladung und schreibe die Gleichung dazu.\n3. Was müsste bei der umgekehrten Änderung mit den Elektronen geschehen? Formuliere den Vorgang in Worten und mit Symbolen.\n\nVersuch es gern zuerst allein. Wenn du irgendwo unsicher bist, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "95dc0ee5-a0af-5682-af32-d66e36fbeb50"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "95dc0ee5-a0af-5682-af32-d66e36fbeb50"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Die Nickelschicht ist ein silbrig glänzender Feststoff. Die Eigenschaften „silbrig“ und „fest“ gehören zum Stoff Nickel, also zu sehr vielen Nickelatomen zusammen. Ein einzelnes Atom ist weder silbrig noch fest. Besser wäre der Untertitel: „Aus Nickel-Ionen bilden sich Nickelatome, die zusammen eine silbrige, feste Schicht bilden.“\n\n**2.** Ni²⁺ hat die Ladung 2+. Das Atom Ni ist neutral, also Ladung 0. Damit die Ladung links und rechts gleich ist, muss das Ion zwei negative Ladungen aufnehmen. Es braucht also 2 Elektronen.\nGleichung: Ni²⁺ + 2 e⁻ → Ni\nLadungskontrolle: links +2 + 2·(−1) = 0, rechts 0. Das stimmt.\n\n**3.** Bei der umgekehrten Änderung gibt das Nickelatom zwei Elektronen ab und wird zum Ni²⁺-Ion. In Worten: Ein neutrales Nickelatom gibt 2 Elektronen ab und wird zu einem zweifach positiv geladenen Nickel-Ion.\nGleichung: Ni → Ni²⁺ + 2 e⁻\nLadungskontrolle: links 0, rechts +2 + 2·(−1) = 0. Das stimmt.",
+   "coach": [
+    "Das war sehr sauber gelöst.\n\n- **Stoff- und Teilchenebene:** Du hast „silbrig“ und „fest“ dem Stoff Nickel zugeordnet, also vielen Atomen zusammen. Dem einzelnen Atom hast du diese Eigenschaften nicht zugeschrieben. Deinen verbesserten Untertitel kann man genau so verwenden.\n- **Aufnahme von Elektronen:** Du hast mit der Ladung begründet, dass \\(\\mathrm{Ni^{2+}}\\) zwei Elektronen braucht. Die Gleichung \\(\\mathrm{Ni^{2+}+2\\,e^-\\rightarrow Ni}\\) hast du mit einer Ladungskontrolle belegt.\n- **Umgekehrte Änderung:** Du hast sie in Worten und mit \\(\\mathrm{Ni\\rightarrow Ni^{2+}+2\\,e^-}\\) richtig ausgedrückt, wieder mit Ladungskontrolle.\n\nNach meiner Einschätzung hast du dieses Lernziel damit gemeistert, und es ist gespeichert.\n\nAls Nächstes steht das Lernziel „Moleküldarstellungen situationsgerecht umwandeln“ an. Möchtest du damit weitermachen, oder willst du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "95dc0ee5-a0af-5682-af32-d66e36fbeb50",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "92c99237-1c74-54fc-bf08-9191656afaa6"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Moleküldarstellungen situationsgerecht umwandeln\n\nHier geht es darum, Formeldarstellungen eines Moleküls ineinander umzuwandeln. Du wählst dann die Darstellung, die zur Situation passt.\n\n- **Summenformel**, z. B. \\(\\mathrm{C_2H_6O}\\): Sie sagt dir, welche Atome und wie viele davon im Molekül stecken. Wer wie mit wem verbunden ist, sagt sie nicht.\n- **Halbstrukturformel**, z. B. \\(\\mathrm{CH_3{-}CH_2{-}OH}\\): Sie zeigt, welche Atome Nachbarn sind. Außerdem steht dort, wie viele Wasserstoffatome an welchem Atom hängen.\n- **Valenzstrichformel**: Jede Bindung ist ein Strich, und die freien Elektronenpaare sind auch eingezeichnet.\n\nDieselbe Summenformel kann zu verschiedenen Molekülen gehören. Ethanol \\(\\mathrm{CH_3{-}CH_2{-}OH}\\) und Dimethylether \\(\\mathrm{CH_3{-}O{-}CH_3}\\) haben beide \\(\\mathrm{C_2H_6O}\\). Die längste Formel ist also nicht immer die beste. Zum Ausgleichen einer Gleichung reicht die Summenformel. Für ein Modell brauchst du die Nachbarschaften. Freie Paare siehst du nur in der Valenzstrichformel.\n\n**Aufgabe: Was verbindet ein Stab?**\n\nFür ein Modell von Hydroxylamin \\(\\mathrm{H_2N{-}OH}\\) liegen fünf Kugeln und fünf Stäbe bereit.\n\n1. Leite die Summenformel ab. Wie viele Kugeln jeder Sorte und wie viele Stäbe verbaust du bei einem Stab pro Einfachbindung? Begründe das, indem du die Nachbarn abzählst.\n2. Stelle die Valenzstrichformel auf. Du kannst sie auch in Worten beschreiben. Stickstoff hat fünf Außenelektronen, Sauerstoff sechs. Könntest du ein freies Elektronenpaar mit einem Stab zwischen zwei Kugeln zeigen? Begründe.\n3. Du willst jemandem kurz mitteilen, wie viele Wasserstoffatome am Stickstoff sitzen. Welche der drei Formeln zeigt das direkt und am kürzesten?\n\nVersuch es gern erst allein. Wenn du hängst, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {
+      "goalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+      "expectedStateVersion": "10",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die gute Arbeit heute! Dein erstes Lernziel ist gespeichert. Wenn du wieder einsteigst, starte auf skillpilot.com einfach eine neue Lernsitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Moleküldarstellungen situationsgerecht umwandeln\n\nHier geht es darum, Summenformel, Halbstrukturformel und Valenzstrichformel ineinander umzuwandeln. Du sollst dabei auch entscheiden, welche Darstellung für welchen Zweck passt. Die Valenzstrichformeln hast du schon gelernt, darauf bauen wir auf.\n\n**Aufgabe: Was verbindet ein Stab?**\n\nFür ein Modell von Hydroxylamin, \\(\\mathrm{H_2N{-}OH}\\), liegen fünf Kugeln und fünf Stäbe bereit.\n\n1. Leite die Summenformel ab. Wie viele Kugeln jeder Sorte brauchst du? Wie viele Stäbe verbaust du, wenn jede Einfachbindung einen Stab bekommt? Begründe das, indem du die Nachbarn abzählst.\n2. Stelle die Valenzstrichformel auf. Du kannst sie auch in Worten beschreiben. Stickstoff hat fünf Außenelektronen, Sauerstoff sechs. Könntest du ein freies Elektronenpaar mit einem Stab zwischen zwei Kugeln zeigen? Begründe.\n3. Du willst jemandem kurz mitteilen, wie viele Wasserstoffatome am Stickstoff sitzen. Welche der drei Formeln zeigt das direkt und am kürzesten?\n\nSchreib einfach auf, was du schon weißt. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich dir diesen Teil mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Summenformel und Stäbe**\nHydroxylamin H₂N-OH besteht aus 1 N, 1 O und 3 H. Die Summenformel ist also H₃NO (oder NH₃O). Das sind 5 Kugeln: 1 Stickstoff, 1 Sauerstoff und 3 Wasserstoff.\n\nStäbe zähle ich über die Nachbarn:\n- N hat 3 Nachbarn (2 H und O).\n- O hat 2 Nachbarn (N und H).\n- Jedes H hat 1 Nachbarn, zusammen 3.\n\nDie Summe ist 3 + 2 + 3 = 8. Jeder Stab hat zwei Enden und wird so doppelt gezählt, also 8 : 2 = 4 Stäbe. Ich verbaue 4 Stäbe, der fünfte bleibt übrig.\nKontrolle: 2 × N-H, 1 × N-O und 1 × O-H ergeben 4. Das passt.\n\n**2. Valenzstrichformel**\n- N hat 3 Bindungen (2 × H, 1 × O). Von seinen 5 Außenelektronen sind 3 in Bindungen, die übrigen 2 bilden 1 freies Elektronenpaar.\n- O hat 2 Bindungen (N und H). Von seinen 6 Außenelektronen sind 2 in Bindungen, die übrigen 4 bilden 2 freie Elektronenpaare.\n\nIn Worten: H-N(|)-O(|)(|)-H, wobei N ein Paar und O zwei Paare als Striche direkt am Atom trägt. Der N hat die beiden H und den O als Nachbarn.\n\nEin freies Elektronenpaar kann ich nicht mit einem Stab zwischen zwei Kugeln zeigen. Ein Stab steht für ein bindendes Paar, das zwei Atomen gemeinsam gehört. Ein freies Paar gehört nur einem Atom und hat keinen Bindungspartner. Im Modell bleibt es deshalb unsichtbar, in der Formel zeichne ich es als Strich am Atom.\n\n**3. Wasserstoffatome am Stickstoff**\nAm direktesten und kürzesten zeigt das die Halbstrukturformel H₂N-OH. Das tiefgestellte 2 hinter dem H steht direkt am N. Die Summenformel H₃NO zeigt nur 3 H insgesamt, aber nicht, wo sie sitzen. Die Valenzstrichformel zeigt es auch, ist aber länger.",
+   "coach": [
+    "Das war stark gelöst, und das Lernziel ist abgeschlossen.\n\n- **Summenformel und Stäbe:** Du hast H₃NO richtig abgeleitet. Deine Zählung über die Nachbarn (3 + 2 + 3 = 8, geteilt durch 2, also 4 Stäbe) war sauber, und du hast sie mit den einzelnen Bindungen kontrolliert. Dass der fünfte Stab übrig bleibt, hast du damit schon richtig erkannt.\n- **Valenzstrichformel:** Du hast alle Bindungen angegeben und die freien Paare richtig bestimmt, nämlich 1 am Stickstoff und 2 am Sauerstoff. Das sind drei freie Paare.\n- **Freies Paar und Stab:** Du hast begründet, warum ein Stab nur ein bindendes Paar zeigt. Ein freies Paar gehört nur einem Atom, deshalb bleibt es im Modell unsichtbar.\n- **Passende Darstellung:** Du hast die Halbstrukturformel H₂N‑OH gewählt, weil sie die Zahl der H am N direkt zeigt. Die Summenformel kann das nicht, die Valenzstrichformel ist dafür länger.\n\nMeiner Einschätzung nach hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\nAls Nächstes steht eine Prüfung an: „Untertitel für einen Film über Iod“. Dort übersetzt du Filmtexte in Fachsprache, rekonstruierst eine Teilchengleichung und wählst passende Darstellungen zum Molekülbau. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu Hydroxylamin oder den Formeln fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "92c99237-1c74-54fc-bf08-9191656afaa6",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d53f0ea4-f646-5b03-83ce-25cafbb9c58c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Untertitel für einen Film über Iod\n\nDas ist eine Prüfung wie eine schriftliche Klausur. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\nEin erfundener Schulfilm zeigt Iod. Die Untertitel sind noch nicht fertig.\n\n## A · Drei Szenen\n\n**Szene 1:** Ein Iodkristall wird kleiner. Direkt aus dem Feststoff entsteht violetter Dampf. In beiden Zuständen besteht Iod aus Molekülen mit je zwei Iodatomen. Das Symbol für Iod ist \\(\\mathrm{I}\\).\n\n- Beschreibe in Alltagssprache, was mit dem Kristall geschieht und was du über ihm siehst.\n- Im Entwurf steht „Das feste Iodmolekül wird gasförmig.“ Was ist daran falsch?\n- Ersetze den Satz in Fachsprache durch zwei Sätze: einen über den Stoff Iod und einen über seine Moleküle. Verwende im zweiten Satz die Molekülformel. Sag dort auch, welche Anziehung beim Übergang überwunden wird und was erhalten bleibt.\n\n**Szene 2:** Aus gleichartigen, einatomigen Ionen entstehen ein Iodmolekül und zwei Elektronen. Der Name der Ionen endet wie bei Fluorid auf „id“.\n\n- Welche Ionen waren am Anfang da?\n- Rekonstruiere diesen Teil der Reaktion als Gleichung und in Worten mit den Namen der Teilchen.\n- Prüfe die Ladung auf beiden Seiten.\n\n**Szene 3:** Du siehst zwei Modelle von Verbindungen mit Iod. In beiden sind zwei Kohlenstoffatome durch eine Einfachbindung verbunden. Jedes Kohlenstoffatom hat insgesamt vier Einfachbindungen. Alle übrigen Bindungen führen zu Wasserstoff oder Iod.\n\n| Modell | Wo sitzen die beiden Iodatome? |\n| --- | --- |\n| P | An jedem Kohlenstoffatom sitzt eines. |\n| Q | Beide sitzen am selben Kohlenstoffatom. |\n\n- Schreibe zu jedem Modell die Halbstrukturformel und die Summenformel.\n- Welche der beiden Schreibweisen genügt, damit man die Modelle nach einer Pause wieder richtig zuordnen kann? Begründe.\n\n## B · Die letzte Einblendung\n\nZum Molekül \\(\\mathrm{CH_3I}\\) sagt die Sprecherin: „Mit der Valenzstrichformel kann ich die freien Elektronenpaare am Iodatom zeigen. Ich zeichne die Bindungen als flaches Kreuz. Bei einer so genauen Formel müssen dann auch alle Atome in einer Ebene liegen.“\n\n- Prüfe beide Aussagen.\n- Beschreibe die vollständige Valenzstrichformel.\n- Empfiehl für die räumliche Anordnung eine Darstellung und begründe sie. Iod hat sieben Außenelektronen.\n\nDu kannst in Worten oder schriftlich antworten. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen. Schick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:10879ac77661cafd]",
+     "input": {
+      "goalId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+      "expectedStateVersion": "12",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Drei Szenen**\n\n**Szene 1**\n- Alltagssprache: Der Iodkristall wird nach und nach kleiner. Ohne zu schmelzen, steigt violetter Dampf von ihm auf.\n- Falsch am Entwurf: „fest“ und „gasförmig“ beschreiben den Stoff, also sehr viele Teilchen zusammen. Ein einzelnes Molekül ist nicht fest oder gasförmig. Außerdem wird das Molekül selbst nicht verändert.\n- Fachsprache:\n  1. Der Stoff Iod sublimiert, er geht direkt vom festen in den gasförmigen Zustand über.\n  2. Dabei werden die zwischenmolekularen Anziehungskräfte (Van-der-Waals-Kräfte) zwischen den I₂-Molekülen überwunden. Die Atombindung innerhalb jedes I₂-Moleküls bleibt erhalten, die Moleküle bleiben I₂.\n\n**Szene 2**\n- Am Anfang waren Iodid-Ionen da, I⁻.\n- Gleichung: 2 I⁻ → I₂ + 2 e⁻\n- In Worten: Zwei Iodid-Ionen geben zwei Elektronen ab und bilden ein Iod-Molekül. Das ist eine Oxidation.\n- Ladung links: 2 · (−1) = −2. Rechts: 0 + 2 · (−1) = −2. Die Ladung stimmt.\n\n**Szene 3**\nEthan-Gerüst: Jedes C hat 4 Bindungen, eine geht zum anderen C. Das ergibt 3 + 3 = 6 Plätze, davon 2 für I und 4 für H. Beide Verbindungen haben die Summenformel C₂H₄I₂.\n- P: Halbstrukturformel ICH₂–CH₂I, Summenformel C₂H₄I₂\n- Q: Halbstrukturformel CH₃–CHI₂, Summenformel C₂H₄I₂\n- Die Summenformel reicht nicht, denn sie ist bei P und Q gleich. Die Halbstrukturformel genügt, weil sie zeigt, an welchem C die Iodatome sitzen. Es sind Isomere.\n\n**B · Die letzte Einblendung**\n\n- Aussage 1 stimmt. Die Valenzstrichformel zeigt die freien Elektronenpaare. Iod hat 7 Außenelektronen, 1 ist in der Bindung zum C, die übrigen 6 bilden 3 freie Paare.\n- Aussage 2 stimmt nicht. Das flache Kreuz ist nur eine Zeichnung in der Ebene. Die Valenzstrichformel zeigt die Bindungen und freien Paare, aber nicht die Geometrie. Die Atome von CH₃I liegen nicht in einer Ebene. Um das C sind die vier Bindungen tetraedrisch angeordnet (etwa 109,5°).\n- Vollständige Valenzstrichformel: Das C steht in der Mitte mit drei Strichen zu den drei H und einem Strich zum I. C und H haben keine freien Paare. Das I trägt drei freie Paare als Striche, also 3 Striche + 1 Bindung = 8 Elektronen.\n- Empfehlung für die räumliche Anordnung: eine Keilstrichformel oder ein Kugel-Stab-Modell. In der Keilstrichformel liegen C, I und ein H in der Papierebene, ein H zeigt mit Keil nach vorn und ein H mit gestricheltem Strich nach hinten. Das zeigt den Tetraeder, den die flache Valenzstrichformel nicht zeigen kann.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht, die Prüfung ist bestanden. Meiner Einschätzung nach ist das Lernziel „Untertitel für einen Film über Iod“ gemeistert, und das ist gespeichert.\n\n**Bewertung nach Teilaufgaben**\n- **A1, Sublimation (3/3):** Du hast den Kristall und den violetten Dampf in Alltagssprache beschrieben. Du hast erkannt, dass „fest“ und „gasförmig“ den Stoff beschreiben und nicht ein einzelnes Molekül. Deine zwei Fachsätze trennen die Ebenen sauber. Der Stoff Iod sublimiert. Zwischen den I₂-Molekülen werden die Anziehungskräfte überwunden, und die Atombindung im Molekül bleibt erhalten.\n- **A2, Iodid-Ionen (3/3):** Mit 2 I⁻ → I₂ + 2 e⁻ hast du die Gleichung richtig rekonstruiert. Auch die Worte mit den Teilchennamen stimmen. Die Ladung hast du auf beiden Seiten mit −2 nachgewiesen.\n- **A3, Modelle P und Q (3/3):** Du hast ICH₂–CH₂I und CH₃–CHI₂ mit der gemeinsamen Summenformel C₂H₄I₂ aufgestellt. Du hast richtig begründet, dass nur die Halbstrukturformel zeigt, an welchem C die Iodatome sitzen. Der Hinweis auf Isomere passt dazu.\n- **B, CH₃I (3/3):** Du hast die erste Aussage mit vier Bindungen am C und drei freien Paaren am I bestätigt. Du hast die zweite Aussage widerlegt, weil die Valenzstrichformel keine Geometrie zeigt. CH₃I ist tetraedrisch gebaut. Mit Keilstrichformel oder Kugel-Stab-Modell hast du eine passende räumliche Darstellung empfohlen und begründet.\n\n**Vergleich mit der Musterlösung:** Deine Lösung stimmt in allen Kernpunkten mit ihr überein. Die Keilstrichformel als räumliche Darstellung ist fachlich gleichwertig zum Kugel-Stab-Modell der Musterlösung und zählt voll.\n\nFür heute gibt es im Moment keinen weiteren Lernschritt, den ich dir direkt anbieten kann. Wenn du weitermachen willst, schau auf skillpilot.com in dein Personal Curriculum. Möchtest du noch etwas zur Prüfung oder zu einem der Themen besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+      "expectedStateVersion": 13,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d53f0ea4-f646-5b03-83ce-25cafbb9c58c",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 16
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die Rückmeldung hilft mir. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Schön, dass du noch Zeit hast. Im Moment ist kein neues Lernziel aktiv. Du kannst aber einen Lernbereich als Schwerpunkt wählen, und ich suche dir darin das nächste Thema.\n\nDiese Bereiche stehen zur Wahl:\n\n1. **Klasse 10**: ein enger Bereich, zu dem auch das Thema gehörte, das du gerade abgeschlossen hast.\n2. **Sekundarstufe I**: der ganze Bereich für Sekundarstufe I.\n3. **Chemie**: das ganze Fach Chemie am Gymnasium. Im Curriculum steht es zweimal, mit einer gemeinsamen Wurzel und mit einem geplanten Lernbereich. Beides führt in dasselbe Fach.\n\nWelchen Bereich möchtest du? Wenn du keine besondere Vorliebe hast, würde ich **Klasse 10** nehmen, weil das direkt an das anschließt, was du gerade gelernt hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Klasse 10**, so wie du es empfiehlst. Das schließt direkt an das an, was ich gerade gelernt habe.",
+   "coach": [
+    "Der Schwerpunkt **Klasse 10** ist gesetzt. Du hast hier schon 5 von 59 Zielen erreicht. Jetzt kannst du dein nächstes Thema wählen:\n\n**Moleküle und Bindungen** (schließen am nächsten an das an, was du gerade gelernt hast)\n1. Orbitalmodell und Valenzstrichschreibweise anwenden\n2. Molekülgeometrien mit dem EPA-Modell erklären\n3. Bindungstypen sicher erläutern\n4. Molekulare und ionogene Verbindungen unterscheiden\n5. Chemische Informationen in geeignete Darstellungen überführen\n6. *Was bleibt von der Kette?* (Prüfung: Bindigkeit eines unbekannten Atoms ableiten, Valenzstrichformeln eines Moleküls und eines verwandten Ions aufstellen)\n\n**Energie und Brennstoffe**\n7. Energieumsatz mit Bindungsänderungen erklären\n8. Kohlenstoffdioxid und Reaktionswärme von Brennstoffen vergleichen\n\n**Säuren und Basen**\n9. Säuren und Basen nach Arrhenius erklären\n10. Saure und basische Lösungen auf Teilchenebene deuten\n11. pH-Werte in Alltag, Technik und Biologie erörtern\n\n**Redoxreaktionen und Salze**\n12. Einfache Redoxgleichungen aus Teilgleichungen aufstellen\n13. Halogenide, Sulfate, Nitrate und Carbonate einordnen\n\n**Chemie und Gesellschaft**\n14. Chemische Anwendungen und ihre gesellschaftliche Bedeutung diskutieren\n\nWenn du direkt an die Valenzstrichformeln anknüpfen möchtest, passen **Molekülgeometrien mit dem EPA-Modell erklären** (Nr. 2) und **Orbitalmodell und Valenzstrichschreibweise anwenden** (Nr. 1) gut. Das EPA-Modell erklärt zum Beispiel, warum CH₃I tetraedrisch gebaut ist. Welches Thema möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e74f5301-70d3-5869-bd3d-79a5763a1718"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Molekülgeometrien mit dem EPA-Modell erklären**, so wie du es als nächsten Schritt nennst. Das passt gut zu CH₃I, weil ich dort schon den Tetraeder genannt habe, aber noch nicht erklären konnte, woher er kommt.",
+   "coach": [
+    "Visualization pair is new; render first.",
+    "Dein aktives Lernziel: Molekülgeometrien mit dem EPA-Modell erklären\n\nDu hast beim CH₃I schon den Tetraeder genannt. Jetzt geht es darum, woher er kommt. Der Gedanke dahinter ist einfach: **Elektronengruppen am mittleren Atom stoßen sich ab und gehen sich deshalb im Raum möglichst weit aus dem Weg.** Das ist das EPA-Modell. Wie das funktioniert, zeigt der Vergleich von CO₂ und H₂O:\n\n- **Zählen:** Du nimmst die Valenzstrichformel und zählst am mittleren Atom die Elektronengruppen. Jede Bindung zu einem Nachbarn ist eine Gruppe, auch eine Doppel- oder Dreifachbindung. Jedes freie Elektronenpaar ist ebenfalls eine eigene Gruppe.\n- **CO₂, O=C=O:** Das C hat 2 Gruppen und kein freies Paar. Die Gruppen zeigen in entgegengesetzte Richtungen, das Molekül ist gestreckt.\n- **H₂O:** Auf dem Papier siehst du nur 2 Bindungen. Am O sitzen aber noch 2 freie Paare, das sind 4 Gruppen. Vier Gruppen zeigen zu den Ecken eines Tetraeders. Nur an 2 Ecken sitzen H-Atome, die Atome liegen also im Winkel. Die freien Paare bestimmen die Form mit, sind aber selbst keine Atome.\n- **Drei Gruppen** zeigen in einer Ebene zu den Ecken eines Dreiecks.\n- **Zeichnen:** Eine Bindung nach vorn zeichnest du als Keil und eine nach hinten als gestrichelten Strich. Ein normaler Strich liegt in der Papierebene.\n\n**Aufgabe: Vier Striche am Kohlenstoffatom**\n\nBetrachte zwei Moleküle:\n- \\(\\mathrm{H{-}C{\\equiv}N}\\): Der Kohlenstoff hat eine Einfachbindung und eine Dreifachbindung.\n- Carbonyldifluorid \\(\\mathrm{COF_2}\\): Der Kohlenstoff ist mit beiden Fluoratomen einfach und mit dem Sauerstoff doppelt verbunden.\n\nStell dir zu beiden die Valenzstrichformel vor.\n\n1. Zähle jeweils am Kohlenstoffatom die bindenden Paare, die freien Paare und die Elektronengruppen.\n2. Erkläre mit dem EPA-Modell, wie die Atome jeweils im Raum liegen.\n3. Bei welchem der beiden Moleküle könntest du alle Atome auf einer geraden Schiene befestigen, ohne die Gestalt zu ändern? Begründe, warum die Zahl der Bindungsstriche dafür nicht reicht.\n\nProbier es zuerst selbst. Wenn dir ein Schritt unklar ist, erkläre ich ihn dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e74f5301-70d3-5869-bd3d-79a5763a1718"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "67cd332f-9db7-50e1-87f6-172ef3714300",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 2.1
+   }
+  }
+ ]
+}

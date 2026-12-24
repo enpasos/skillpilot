@@ -37,7 +37,7 @@ import {
   CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, DEFAULT_USAGE_LIMIT, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
   backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
   evidenceDirectoryOf, evidenceFileName, examPass, examProblems, examReview, examSnippets, forCourse, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation,
-  learnerContinues, mastered, namedGoalIds, programEnvironment, readCourse, readJson, recoveredCall, registeredFiles, researchNote, root, runBindings, schoolLabel, scoreStated, seededGoalIds,
+  learnerContinues, mastered, namedGoalIds, programEnvironment, readCourse, readJson, recordedScoreStated, recoveredCall, registeredFiles, researchNote, root, runBindings, schoolLabel, seededGoalIds,
   sha, turnContext, unique, usageMonitor, validateWalkthroughConfig, waitForLoad, writeState,
 } from './claude_block_walkthrough.mjs'
 
@@ -207,6 +207,8 @@ export function selectionPlan(course, chosen, focus) {
     rootUnitId: null, courseOpeningId: null, openings: [], blocks, decks, targetGoalIds, otherGoalIds: others.filter(id => !decks.includes(id)), taskIds,
     // Further exams on a goal of these blocks, wherever they stand in the view: doing one is work on the block.
     examIds: [...course.goals.values()].filter(goal => goal.examData && goal.requires?.some(id => targetGoalIds.includes(id))).map(goal => goal.id),
+    // The deck of a later folder also asks for its cards as soon as the goals of these cards are passed.
+    courseDecks: [...course.goals.values()].filter(goal => isDeck(goal)).map(goal => goal.id),
     parts: blocks.map(block => ({
       partId: block.unitId, title: block.title, openingId: null, blockIds: [block.unitId],
       pause: { unitId: block.unitId, label: block.label, afterGoals: Math.floor(block.goalIds.length / 2) },
@@ -390,7 +392,7 @@ export function evaluateWalk(run) {
   const latest = final ?? turns.at(-1)?.after ?? conversations.at(-1)?.before ?? null
   const done = mastered(latest)
 
-  const activations = goalActivations(turns, conversations)
+  const activations = goalActivations(turns, conversations, titles)
   for (const activation of activations.filter(entry => isOwn(entry.turn))) {
     const problem = choiceProblem(activation, autoPilot)
     if (problem) reasons.push(problem)
@@ -465,7 +467,7 @@ export function evaluateWalk(run) {
       presentedInTurn: review.presentation?.index ?? null, taskCoverage: review.presentation ? Number(review.coverage.toFixed(3)) : null,
       handedInTurn: review.handIn?.index ?? null, evaluatedInTurn: review.evaluated?.index ?? null, learnerMessagesBeforeHandIn: review.between.length, savedInTurn,
       evaluationReads: turns.reduce((sum, turn) => sum + (turn.tools ?? []).filter(tool => isCall(tool, EXAM_EVALUATION) && (tool.input?.goalId ?? before(turn)?.activeGoalId) === block.taskId).length, 0),
-      scoreStated: Boolean(review.evaluated && review.grading && scoreStated(review.grading, block.maxPoints, earned ?? undefined)),
+      scoreStated: recordedScoreStated(review, block, { savedInTurn, earned }),
       earlyEvaluation: review.early, solutionShown: review.leaked, judgementBeforeHandIn: review.judgementBeforeHandIn, scoreBeforeEvaluation: review.scoreBeforeEvaluation,
       verdictBeforeEvaluation: review.verdictBeforeEvaluation,
     }
@@ -577,7 +579,7 @@ export function evaluateWalk(run) {
     const errors = conversation.hygiene?.errors ?? []
     const failures = (conversation.hygiene?.failures ?? []).filter(failure => !(failure === 'tools-known' && mistyped.length)
       && !(failure === 'tools-no-unexpected-errors' && errors.length && errors.every(error => error.recovered))
-      && !(failure === 'backend-mastery-matches-tool-calls' && savedByTools(turns, conversation, plan.decks)))
+      && !(failure === 'backend-mastery-matches-tool-calls' && savedByTools(turns, conversation, plan.courseDecks ?? plan.decks)))
     for (const { turn, tool } of mistyped) findings.push(`connector: turn ${turn}: the coach mistyped the name of ${tool}; the host refused the call, and the coach repeated it correctly in the same turn`)
     if (failures.length) reasons.push(`conversation ${conversation.number}: ${failures.join(', ')}`)
     for (const note of conversation.hygiene?.notes ?? []) findings.push(`conversation ${conversation.number}: ${note}`)

@@ -352,8 +352,13 @@ Every evidence file states that layer and
   `stallTurns` turns of the walk (`leaveText`). The evidence names these
   tasks under `leftOpen`. A task that says itself that the performance stays
   open and asks for planning, prediction or evaluation is worked on in full.
-  An experiment with food is done at home and
-  reported with its readings. `--model` and `--learner-model` choose the
+  An experiment that the task allows at home, with food, household goods,
+  felt-tip pens or the phone as a light meter, is done there and reported with
+  its readings, also when it is part of an exam. The same holds for a free
+  program such as a molecular modeller in the browser. The learner model
+  imagines these readings; the evidence shows its words. After a passed closing task
+  the learner asks for a new topic when the coach offers only repetition.
+  `--model` and `--learner-model` choose the
   models of a walk. A host may answer single messages with another model than
   the one named, as Sonnet 5.6 did for learners in Chemistry. Such a turn is no
   evidence and ends the walk with an error. Chemistry therefore walks with
@@ -393,7 +398,10 @@ chooses, a connector error, or an `ERROR` in the backend log during the run.
 With AutoPilot on, the backend can offer a goal without naming a choice, for
 example when due unit cards hold back its choice of the closing task. The
 coach may then start the offered goal at the learner's request, but not on
-its own in the turn that saved the previous goal. The closing task counts as
+its own in the turn that saved the previous goal. A goal that the learner asks
+for by its title, or by its number in the coach's last list, is the learner's
+own choice in both modes, because another reachable goal stays selectable on
+request. The evidence names this choice. The closing task counts as
 shown when the coach writes its formulas in TeX or with the same Unicode
 symbols.
 
@@ -412,11 +420,14 @@ answer while each instructional goal is active before the coach saves it.
 A plain "weiter" alone cannot establish that work. The programs look for a
 declaration of a complete hand-in and mathematical work in the same message.
 Asking whether an answer is complete or announcing a later submission
-does not qualify.
+does not qualify. One plain declaration is enough when a message names the
+hand-in in its heading and again at the end.
 The reader still checks the substance of the solution. A truncated or overlong
 learner reply fails before it reaches the coach. A token or context cutoff
 also fails the coach turn. After the evaluation read, the score in the
-grading, the save and the exported pass must agree. The check distinguishes
+grading, the save and the exported pass must agree. An exam may be repeated:
+the last grading up to the save counts, a failed attempt keeps its own score,
+and the evidence lists the evaluation reads. The check distinguishes
 typeset decimal scores from individual deductions and pass marks. The pass
 must match the point scale, task, rubric and bilingual material of that block.
 

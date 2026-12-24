@@ -1,0 +1,820 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "40fc0606-2c84-5c51-9f91-fb846a35a5f0",
+ "label": "fighting-and-preventing-fires",
+ "title": "Brände löschen und verhüten",
+ "taskId": "b2014415-c226-51aa-ac77-4f5d38b0e17d",
+ "contentSha256": "sha256:e432c2b21af9331951811e662d7b9d55cb05543ac6eb074237d865ee34c50595",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:43c380606c8cfa2d98382f56eb82c14076fd33a0839d18fb63c0783c575cae24"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-43e72891",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "fighting-and-preventing-fires"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-43e72891/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:c4b6ce3f673c460d195c34d3d3572c4aac6d9938e44e8d0ce6081123219fe7e2",
+   "sha256": "sha256:64d31e52e1943040755f525e6c2cda0096d5e55905bc7fa1be29646619c4fa5b",
+   "bytes": 41759,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 9,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "350a394f-e0d4-5e42-8e9a-39da9df33518",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "350a394f-e0d4-5e42-8e9a-39da9df33518",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b2014415-c226-51aa-ac77-4f5d38b0e17d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d72d9ac5b9e67d015dd610cd9000e74f8fb91178260f51d0024c1e3b47594ca6",
+    "rubricRevision": "sha256:1057d8d2b833ba9ae1eef8580512b3821cf73bd48ce727e2df378e88c7898202",
+    "fingerprint": "sha256:164bd3c69abd8522e080e3808a9a52a0c9f7bbda11ade26f79def615467e37bf",
+    "passedAt": "2026-12-24T19:48:32.938878Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.966,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d72d9ac5b9e67d015dd610cd9000e74f8fb91178260f51d0024c1e3b47594ca6",
+    "rubricRevision": "sha256:1057d8d2b833ba9ae1eef8580512b3821cf73bd48ce727e2df378e88c7898202",
+    "fingerprint": "sha256:164bd3c69abd8522e080e3808a9a52a0c9f7bbda11ade26f79def615467e37bf",
+    "passedAt": "2026-12-24T19:48:32.938878Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+   "toTitle": "Energieprofile chemischer Reaktionen deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "350a394f-e0d4-5e42-8e9a-39da9df33518",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "b2014415-c226-51aa-ac77-4f5d38b0e17d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:46:25.817Z",
+   "endedAt": "2026-12-24T19:47:03.455Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:47:04.126Z",
+   "endedAt": "2026-12-24T19:49:14.330Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "350a394f-e0d4-5e42-8e9a-39da9df33518": "Wirkung geeigneter Löschmittel erklären",
+  "8576b82b-811a-5e13-b5dc-ec5d42030565": "Brandbedingungen und Brandschutz chemisch begründen",
+  "b2014415-c226-51aa-ac77-4f5d38b0e17d": "Funken am Bahndamm",
+  "542d88e9-4cd3-5f90-bd20-b50ab030d72a": "Energieprofile chemischer Reaktionen deuten",
+  "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed": "Welcher Film gehört zu welchem Blatt?"
+ },
+ "cost": {
+  "coachUsd": 0.6383,
+  "learnerUsd": 0.2244,
+  "totalUsd": 0.8627
+ },
+ "startedAt": "2026-12-24T19:46:25.817Z",
+ "finishedAt": "2026-12-24T19:49:14.330Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirkung geeigneter Löschmittel erklären\n\nBeim Braten fängt das Fett in einer Pfanne Feuer. Warum kann ein Deckel helfen, während Wasser den Brand noch gefährlicher macht?\n\nEin Feuer braucht drei Dinge: Brennstoff, Sauerstoff und genug Wärme (mindestens die Zündtemperatur). Fehlt eine davon, geht das Feuer aus. Jedes Löschmittel nimmt eine dieser Bedingungen weg.\n\n**Deine erste Aufgabe: „Zwei Flammen in einem Film“**\n\nIn einem Lehrfilm dreht eine Köchin am Gasherd den Gashahn zu. Die Flamme erlischt, obwohl der Brenner noch heiß ist. In einer zweiten Szene bedeckt die Feuerwehr eine brennende Benzinpfütze mit geeignetem Löschschaum. Über der Pfütze brennt der Benzindampf. Der Schaum hält Dampf zurück und nimmt Wärme auf.\n\n1. Erkläre mit den Brandbedingungen, warum die Gasflamme nach dem Zudrehen erlischt.\n2. Erkläre, auf welche zwei Arten der Schaum wirkt.\n3. Erkläre, warum eine Lücke in der Schaumdecke gefährlich sein kann, wenn das Benzin noch warm und eine Zündquelle in der Nähe ist.\n\nSchreib einfach, was dir einfällt. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir das Konzept zuerst mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "350a394f-e0d4-5e42-8e9a-39da9df33518",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8576b82b-811a-5e13-b5dc-ec5d42030565"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "350a394f-e0d4-5e42-8e9a-39da9df33518",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "350a394f-e0d4-5e42-8e9a-39da9df33518",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Beim Zudrehen des Gashahns kommt kein Gas mehr nach, also fehlt der Brennstoff. Der Brenner ist zwar noch heiß und Sauerstoff ist in der Luft da, aber ohne Brennstoff kann nichts mehr verbrennen. Deshalb erlischt die Flamme.\n\n2. Der Schaum wirkt auf zwei Arten: Erstens deckt er das Benzin ab und hält den Benzindampf zurück. Der Dampf kommt dann nicht mehr an den Sauerstoff, das ist Brennstoff und Sauerstoff trennen. Zweitens nimmt er Wärme auf, also kühlt er und die Temperatur sinkt unter die Zündtemperatur.\n\n3. Wenn die Schaumdecke eine Lücke hat, kann dort Benzindampf nach oben entweichen und mit dem Sauerstoff der Luft in Kontakt kommen. Das Benzin ist noch warm, also bildet sich weiter Dampf. Wenn dann eine Zündquelle in der Nähe ist, kann sich das Gemisch entzünden und das Feuer fängt wieder an. Dann sind alle drei Bedingungen wieder da.\n\nBeim Teil 3 bin ich mir nicht ganz sicher, ob das so stimmt.",
+   "coach": [
+    "Deine Antworten zu Teil 1 und 2 stimmen.\n\n- **Gasflamme:** Du hast richtig erkannt, dass der Brennstoff fehlt. Brenner und Luft allein halten die Flamme nicht am Brennen.\n- **Schaum:** Du hast beide Wirkungen genannt. Er trennt Benzindampf und Luft, und er kühlt unter die Zündtemperatur.\n\n**Teil 3 stimmt auch.** Durch die Lücke entweicht weiter Dampf aus dem noch warmen Benzin. Er trifft auf Luft, und eine Zündquelle kann das Gemisch entzünden. Dann sind wieder Brennstoff, Sauerstoff und Wärme beisammen. Du musst hier nicht unsicher sein.\n\nDamit ist **diese Aufgabe** erledigt. Dieses Lernziel ist aber noch nicht abgeschlossen. Du hast gezeigt, dass du Brandbedingungen bei Gas und Benzin deuten kannst. Es fehlt noch die Frage vom Anfang, der Fettbrand in der Pfanne.\n\n**Neue Aufgabe:**\nIn einer Pfanne brennt Bratfett. Eine Person will es mit Wasser löschen, eine andere will einen passenden Metalldeckel auflegen.\n\n1. Erkläre, was passiert, wenn Wasser auf das brennende Fett kommt, und warum das gefährlich ist.\n2. Erkläre, warum der Deckel das Feuer löscht, obwohl das Fett noch heiß ist. Sag auch, warum der Deckel draufbleiben muss, bis alles kalt ist.\n3. Vergleiche mit brennendem Holz: Warum hilft Wasser dort, und welche Brandbedingung wird dabei unterbrochen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "350a394f-e0d4-5e42-8e9a-39da9df33518",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Wenn Wasser auf das brennende Fett kommt, sinkt es wegen der höheren Dichte des Wassers nach unten, weil Fett leichter ist als Wasser. Das Fett ist weit über 100 °C heiß, deshalb verdampft das Wasser schlagartig. Dabei dehnt es sich stark aus (aus 1 Liter Wasser wird sehr viel Dampf). Der Dampf reißt das brennende Fett mit und schleudert es als Tröpfchen nach oben und zur Seite. So entsteht eine Fettexplosion mit einer großen Stichflamme. Das ist gefährlich, weil sich das Feuer ausbreitet und man schwere Verbrennungen bekommen kann.\n\n2. Der Deckel trennt das Fett von der Luft. Dadurch kommt kein Sauerstoff mehr an das brennende Fett, und die Flamme erlischt. Das Fett ist zwar noch heiß, aber ohne Sauerstoff kann es nicht brennen. Der Deckel muss draufbleiben, bis alles kalt ist, weil das Fett sonst noch über der Zündtemperatur sein kann. Hebt man den Deckel zu früh ab, kommt wieder Luft dazu, und das Fett kann sich von selbst neu entzünden.\n\n3. Bei brennendem Holz hilft Wasser, weil es kühlt. Das Wasser nimmt viel Wärme auf und verdampft, dadurch sinkt die Temperatur des Holzes unter die Zündtemperatur. Es wird also die Brandbedingung Wärme unterbrochen. Anders als beim Fett ist das Holz fest und nicht so heiß wie das Bratfett, deshalb gibt es keine Explosion. Außerdem sinkt das Wasser nicht unter den Brennstoff und verdampft nicht schlagartig.\n\nRechenweg gibt es hier nicht, aber ich habe meine Antworten kurz geprüft: Bei jeder Aufgabe habe ich geschaut, welche der drei Bedingungen (Brennstoff, Sauerstoff, Wärme) wegfällt.",
+   "coach": [
+    "Das Lernziel „Wirkung geeigneter Löschmittel erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du allein gezeigt:\n- **Brennstoff entziehen:** Die Gasflamme erlischt, weil der Brennstoff fehlt, obwohl Brenner und Luft noch da sind.\n- **Schaum:** Er trennt Benzindampf und Luft und kühlt unter die Zündtemperatur. Eine Lücke ist gefährlich, weil dort Dampf, Luft und eine Zündquelle zusammenkommen.\n- **Fettbrand:** Wasser sinkt unter das Fett und verdampft schlagartig. Der Dampf schleudert brennende Tröpfchen heraus. Der Deckel nimmt den Sauerstoff weg und muss draufbleiben, bis alles kalt ist.\n- **Holzbrand:** Wasser hilft, weil es kühlt und die Wärme unter die Zündtemperatur sinkt.\n\nNur eine Kleinigkeit: Beim Holz ist der Unterschied zum Fett nicht, dass das Holz „nicht so heiß“ ist. Entscheidend ist, dass das Wasser nicht unter den Brennstoff sinkt und nicht schlagartig verdampft.\n\nAls Nächstes steht das Lernziel „Brandbedingungen und Brandschutz chemisch begründen“ an. Dort geht es um Modellversuche, zum Beispiel mit einer Kerze und einem Krug. Passt das für dich, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "350a394f-e0d4-5e42-8e9a-39da9df33518",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "350a394f-e0d4-5e42-8e9a-39da9df33518",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Fortschritt ist gespeichert. Ein frohes Weihnachtsfest dir!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Brandbedingungen und Brandschutz chemisch begründen\n\nStell dir eine Geburtstagskerze vor. Sie brennt weiter, obwohl das Streichholz längst aus ist. Die Papierserviette daneben fängt trotzdem kein Feuer. Dabei ist Papier auch ein Brennstoff, und die Luft liefert ihr genauso Sauerstoff wie der Kerze.\n\nAm Docht schmilzt Wachs, steigt flüssig hoch und verdampft. Der Wachsdampf reagiert mit Sauerstoff, und dabei wird Wärme frei. Ein Teil dieser Wärme verdampft weiteres Wachs und hält die Flamme am Brennen. Die Serviette wird weit weg von der Flamme nicht heiß genug. Ihr fehlt die Zündenergie. Unter einer Löschglocke über dem Teelicht fehlt dagegen der Sauerstoff, obwohl das Wachs noch da ist.\n\n**Zum Einstieg:** Was würdest du vermuten? Kann man eine Flamme schon dadurch löschen, dass man einen leeren Krug darüber kippt, als würde man Luft hineingießen? Und was ändert sich, wenn im Krug vorher Kohlenstoffdioxid entstanden ist? Das Gas ist dichter als Luft.\n\nSchreib mir gern deine erste Idee. Wenn dir das noch unklar ist, erkläre ich dir die Zusammenhänge Schritt für Schritt.\n\nDanach kommt eine Aufgabe zum Experimentieren mit einem Erwachsenen: „Was kommt aus dem Krug?“ Sie ist ein Versuch mit Teelicht, Natron und Essig. Dazu gehört eine Frage, warum bei einem Laternenumzug ein elektrisches Licht in einer Papierlaterne sicherer ist als eine Kerze."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass man die Flamme so löschen kann, wenn im Krug Kohlenstoffdioxid ist. Das Gas ist schwerer als Luft und fließt wie Wasser über die Flamme, dadurch kommt kein Sauerstoff mehr an die Kerze. Bei einem leeren Krug mit normaler Luft wird, glaube ich, nichts passieren, weil da ja genauso Sauerstoff drin ist.",
+   "coach": [
+    "Deine Vermutung stimmt im Kern.\n\n- **Kohlenstoffdioxid im Krug:** Das Gas ist dichter als Luft und fließt über die Flamme. Es verdrängt die Luft am Docht, und der Flamme fehlt der Sauerstoff. Das Wachs ist weiter da. Die Flamme erlischt also, weil der Sauerstoff fehlt. Brennstoff und Zündenergie sind noch vorhanden.\n- **Leerer Krug mit Luft:** Auch hier hast du recht. Die Luft darin enthält genauso viel Sauerstoff wie die Umgebung. Eine kleine Einschränkung: Die Bewegung selbst kann die Flamme kurz flackern lassen, weil Luft strömt. Sie sollte aber nicht dauerhaft ausgehen.\n\nDas ist bisher eine begründete Vorhersage. Ob sie stimmt, zeigt erst der Versuch. Der zweite Teil der Aufgabe fehlt noch.\n\n**Dein Auftrag:**\n1. Führe den Versuch „Was kommt aus dem Krug?“ mit einem Erwachsenen durch. Das Teelicht steht im offenen Glas auf einer feuerfesten Fläche. Der Erwachsene zündet an und kippt den Krug. Binde lange Haare zurück und räume Brennbares weg.\n2. Der erste Durchgang läuft mit dem leeren Krug. Danach kommen 5 g Natron und 50 mL Speiseessig in den offenen Krug. Sobald der Schaum zusammengefallen ist, folgt der zweite Durchgang. Schreib nach jedem Durchgang sofort auf, was du bei der Bewegung und an der Flamme siehst.\n3. Der Erwachsene löscht am Ende mit dem Kerzenlöscher. Nichts davon probieren, und die Mischung kommt mit viel Wasser in den Ausguss.\n\nSchick mir danach:\n- deine beiden Protokolle,\n- einen Vergleich der Durchgänge,\n- eine Erklärung der Gaswirkung mit den Brandbedingungen Brennstoff, Sauerstoff und Zündenergie,\n- eine Begründung, warum bei einem Laternenumzug ein elektrisches Licht in einer Papierlaterne sicherer ist als eine Kerze.\n\nKannst du den Versuch gerade nicht machen? Dann sag Bescheid. Wir überlegen dann gemeinsam, wie du die Auswertung mit eigenen Beobachtungen oder Daten angehen kannst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wir haben den Versuch mit meinem Vater gemacht. Haare zurückgebunden, Teelicht im Glas auf einer Keramikfliese, nichts Brennbares in der Nähe.\n\n**Protokoll Durchgang 1 (leerer Krug mit Luft)**\n- Mein Vater hat das Teelicht angezündet und den leeren Krug langsam über der Flamme gekippt, so als würde er etwas ausgießen.\n- Die Flamme hat kurz geflackert und sich leicht zur Seite gelegt. Sie ist nicht ausgegangen und brannte danach normal weiter.\n- Beim zweiten Versuch hat er den Krug schneller gekippt. Da ist die Flamme für einen Moment fast ausgegangen und dann wieder größer geworden.\n\n**Protokoll Durchgang 2 (Natron und Essig)**\n- Ich habe 5 g Natron in den Krug gegeben und 50 mL Essig dazugegossen. Es hat stark geschäumt und gezischt.\n- Das ging schiefgegangen: Beim ersten Mal haben wir nicht lange genug gewartet. Der Schaum war noch nicht zusammengefallen und ist beim Kippen fast übergelaufen. Wir haben das Teelicht neu angezündet und gewartet, bis nur noch wenige Bläschen aufstiegen.\n- Beim zweiten Anlauf hat mein Vater den Krug ruhig gekippt, ohne dass Flüssigkeit herauslief. Die Flamme wurde sofort kleiner, ist nach etwa 1 bis 2 Sekunden ausgegangen und hat einen dünnen Rauchfaden gebildet. Das Wachs war noch flüssig.\n- Als wir es ein drittes Mal versucht haben, ging die Flamme erst nach ungefähr 3 Sekunden aus. Der Krug war wohl schon etwas leerer. Das ist nur eine Vermutung, ich habe es nicht gemessen.\n- Am Ende hat mein Vater das Teelicht mit dem Kerzenlöscher gelöscht. Die Mischung kam mit viel Wasser in den Ausguss.\n\n**Vergleich**\n- Mit Luft im Krug ist die Flamme nie dauerhaft ausgegangen. Es gab nur Flackern durch die Luftbewegung.\n- Mit dem Gas aus der Reaktion ist die Flamme jedes Mal ausgegangen, auch wenn sie unterschiedlich lange gebraucht hat.\n- Meine Vorhersage hat gestimmt. Der Unterschied liegt also am Gas im Krug und nicht an der Kippbewegung.\n\n**Erklärung mit den Brandbedingungen**\n- Reaktion: NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂.\n- Grobe Rechnung: 5 g Natron sind etwa 0,06 mol. Im Essig sind bei etwa 5 % ungefähr 2,5 g Essigsäure, also etwa 0,04 mol. Die Essigsäure reicht also weniger weit, und es entsteht höchstens etwa 0,04 mol CO₂. Das sind grob 1 Liter Gas.\n- Kohlenstoffdioxid ist dichter als Luft und bleibt im Krug. Beim Kippen fließt es über die Flamme und verdrängt die Luft am Docht.\n- Brennstoff (Wachsdampf) und Zündenergie (die Flamme war noch heiß) waren weiter da. Es fehlte nur der Sauerstoff, und deshalb ist die Flamme ausgegangen. Eine der drei Brandbedingungen reicht also schon, um zu löschen.\n\n**Laternenumzug**\n- Eine Kerze in einer Papierlaterne liefert Zündenergie, und das Papier ist ein Brennstoff. Sauerstoff aus der Luft ist auch da. Wenn die Laterne wackelt oder die Flamme das Papier berührt, sind alle drei Bedingungen erfüllt, und die Laterne kann brennen.\n- Ein elektrisches Licht wird lange nicht so heiß, dass Papier zündet. Es fehlt also die Zündenergie, und das Papier kann nicht Feuer fangen, obwohl Brennstoff und Sauerstoff da sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Brandbedingungen und Brandschutz chemisch begründen“ ist gemeistert und gespeichert. Das war eine sehr gute Arbeit.\n\n- **Versuch:** Du hast beide Durchgänge selbst protokolliert und sauber verglichen. Dabei hast du auch das Missgeschick mit dem Schaum und die unterschiedlichen Löschzeiten festgehalten. Das macht ein gutes Protokoll aus. Sehr gut ist auch, dass du das Flackern bei der Kippbewegung von echtem Löschen unterschieden hast.\n- **Erklärung:** Du hast die Wirkung des Gases mit den Brandbedingungen begründet. Brennstoff und Zündenergie waren da, nur der Sauerstoff fehlte. Deine Rechnung stimmt. Die Essigsäure begrenzt die Menge, und es entsteht etwa 1 L CO₂.\n- **Laternenumzug:** Dein Argument stimmt. Beim elektrischen Licht fehlt die Zündenergie für das Papier.\n\nAls Nächstes steht eine Prüfung an: „Funken am Bahndamm“. Es ist eine schriftliche Prüfung mit Aufgaben zu einem Böschungsbrand, einem Schaltkasten und einem Teelicht-Versuch. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher gebe ich keine Hinweise.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zum Versuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8576b82b-811a-5e13-b5dc-ec5d42030565",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2014415-c226-51aa-ac77-4f5d38b0e17d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2014415-c226-51aa-ac77-4f5d38b0e17d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Funken am Bahndamm“. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher prüfe oder bespreche ich keine Teilaufgabe und gebe keine Hinweise. Du kannst maximal **20 Punkte** erreichen.\n\n**A · Am Gleis.**\nIn einem erfundenen Einsatzbericht steht, dass heiße Funken von einer Zugbremse ins trockene Gras flogen. Als der Zug längst weg war, brannten immer neue Halme.\n- Erkläre vom ersten Funken an, wie sich das Feuer ausbreitete. Woher kam der Sauerstoff?\n- Für einen kleinen Abschnitt fehlt im Bericht der Name des Löschmittels. Die Feuerwehr löschte diesen Abschnitt entweder durch Kühlen mit einem Gel oder durch Verdrängen der Luft mit einem Gas. Beim Erlöschen lag noch reichlich brennbares Gras da. Direkt an den Halmen war die ganze Zeit genug Sauerstoff zum Brennen. Welches Mittel passt dazu? Begründe deine Wahl. Was hätte sich beim anderen Mittel am Sauerstoffangebot geändert?\n- Künftig soll ein breiter Kiesstreifen ohne Bewuchs das Gras am Gleis von einer Wiese trennen. Begründe, wie das die Wiese schützt und wo der Schutz bei starkem Wind an seine Grenze kommt.\n\n**B · Am Schaltkasten.**\nNeben dem Gleis brennt auch ein elektrischer Schaltkasten. Er steht noch unter Spannung. Leitungswasser kann Strom leiten. Prüfe diesen erfundenen Vorschlag: „Wasser nimmt beim Erwärmen viel Wärme auf. Es eignet sich deshalb für jeden Brand, auch hier.“\n- Was stimmt daran?\n- Darfst du hier mit Wasser löschen? Begründe mit der Gefahr, die der Vorschlag übersieht.\n- Nenne eine sichere Reaktion für dich.\n\n**C · Wie lange brennt die Flamme?**\nVergleiche an einem Teelicht im Glas zwei unterschiedlich große, ähnlich geformte, hitzefeste Glasgefäße, die sich darüberstülpen lassen.\n- Mach das nur mit einem Erwachsenen auf einer ebenen, feuerfesten Fläche, weit weg von Brennbarem. Binde lange Haare zurück.\n- Der Erwachsene zündet an und stülpt jeweils ein Gefäß über die ruhig brennende Flamme. Der Rand liegt ringsum auf, das Glas berührt die Flamme nicht.\n- Lasst alles vor dem Anfassen und vor dem zweiten Durchgang abkühlen. Hebt das kalte Teelicht für später auf.\n- Miss selbst vom Aufsetzen bis zum Erlöschen. Gib deine ursprünglichen Notizen mit Gefäßgröße, Zeit und Beobachtung je Durchgang ab.\n- Wie erklärst du die Zeiten mit der Luftmenge und dem Sauerstoffverbrauch? Nutze bei unklaren Ergebnissen für die Erklärung die Beispieldaten.\n- Nenne eine Bedingung, die du zum Vergleichen gleich hältst.\n\n*Beispieldaten für die Auswertung, falls nötig:* Unter dem kleinen Gefäß flackert die Flamme und erlischt nach 9 s, unter dem großen nach 21 s. Ohne eigenes Protokoll bleibt die Durchführung offen.\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2014415-c226-51aa-ac77-4f5d38b0e17d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Wir haben Teil C mit meinem Vater gemacht (Keramikfliese, Haare zurückgebunden, nichts Brennbares in der Nähe). Hier ist meine Abgabe.\n\n**A · Am Gleis**\n\n**Ausbreitung des Feuers:**\n- Der heiße Funke liefert die Zündenergie. Das trockene Gras ist der Brennstoff. Es hat wenig Wasser und viele dünne Halme mit großer Oberfläche, deshalb erhitzt es sich schnell.\n- Der Sauerstoff kommt aus der umgebenden Luft. Der Wind bringt ständig neue Luft nach.\n- Der Funke bringt einen Halm über seine Zündtemperatur. Der Halm reagiert mit Sauerstoff, und dabei wird Wärme frei. Diese Wärme erhitzt die Nachbarhalme durch Strahlung und aufsteigende heiße Luft, bis auch sie zünden. So wandert das Feuer weiter.\n- Auch als der Zug weg war, blieb Glut zurück. Sie hat Wärme geliefert und neue Halme entzündet, solange Brennstoff und Luft da waren.\n\n**Löschmittel:**\n- Es passt das Kühlen mit dem Gel.\n- Direkt an den Halmen war die ganze Zeit genug Sauerstoff da. Die Flammen sind also nicht erloschen, weil der Sauerstoff fehlte. Es muss die Temperatur unter die Zündtemperatur gesunken sein. Das Gel haftet an den Halmen, und das Wasser darin nimmt Wärme auf und verdampft.\n- Das Sauerstoffangebot hat sich dabei nicht geändert.\n- Beim Gas (Verdrängen) hätte der Sauerstoffanteil am Brandherd sinken müssen. Dann wäre die Flamme wegen fehlenden Sauerstoffs erloschen.\n\n**Kiesstreifen:**\n- Kies brennt nicht, im Streifen gibt es also keinen Brennstoff. Die Flammen können nicht von Halm zu Halm weiterwandern. Die Wärme muss eine größere Strecke überbrücken und reicht dann meist nicht, um die Wiese über die Zündtemperatur zu erhitzen.\n- Bei starkem Wind kommt der Schutz an seine Grenze. Der Wind drückt die Flammen schräg nach vorn und trägt Funken und glühende Teile über den Streifen. Landen sie in der Wiese, fehlt dort nichts: Brennstoff, Sauerstoff und Zündenergie sind dann alle da.\n\n**B · Am Schaltkasten**\n\n- **Was stimmt:** Wasser nimmt beim Erwärmen und vor allem beim Verdampfen viel Wärme auf. Es kühlt den Brennstoff unter die Zündtemperatur. Bei vielen Bränden ist das ein gutes Löschmittel.\n- **Darf ich mit Wasser löschen?** Nein. Der Schaltkasten steht noch unter Spannung. Leitungswasser leitet Strom, und der Strom kann über den Wasserstrahl zu mir fließen. Ich könnte einen Stromschlag bekommen. Das übersieht der Vorschlag, wenn er „jeden Brand“ sagt.\n- **Sichere Reaktion:** Ich gehe weg und halte Abstand. Ich rufe die Feuerwehr (112) und sage, dass ein Schaltkasten unter Spannung brennt. Ich warne andere Leute, nicht näher zu kommen.\n\n**C · Wie lange brennt die Flamme?**\n\n**Protokoll (meine Notizen):**\n- Kleines Gefäß: Marmeladenglas, ca. 0,3 L. Großes Gefäß: Einmachglas, ca. 1 L.\n- Durchgang 1, kleines Glas: Die Flamme wurde kleiner, flackerte und ging nach etwa 10 s aus.\n- Durchgang 2, großes Glas: Beim ersten Mal lag der Rand schief auf. Die Flamme brannte viel zu lange weiter, deshalb haben wir den Durchgang verworfen und nach dem Abkühlen neu gemacht. Beim neuen Versuch ging die Flamme nach etwa 24 s aus. Sie wurde vorher kleiner und flackerte.\n- Wiederholung: klein etwa 9 s, groß etwa 22 s.\n- Die Zeiten habe ich mit der Handystoppuhr gemessen. Sie sind nur auf ein bis zwei Sekunden genau, weil das Ende der Flamme schwer zu sehen war.\n- Die Gläser waren nach dem Versuch heiß. Wir haben alles abkühlen lassen, bevor wir etwas angefasst haben. Das kalte Teelicht habe ich aufgehoben.\n\n**Erklärung:**\n- In beiden Gläsern ist am Anfang gleich viel Sauerstoff pro Liter Luft (etwa 21 %). Im großen Glas ist aber mehr Luft und damit mehr Sauerstoff insgesamt.\n- Die Flamme verbraucht beim Brennen Sauerstoff, und es entstehen Kohlenstoffdioxid und Wasserdampf. Im kleinen Glas sinkt der Sauerstoffanteil schneller. Wenn er zu niedrig ist, erlischt die Flamme. Brennstoff (Wachs) und Zündenergie sind dann noch da. Es fehlt nur der Sauerstoff.\n- Das große Glas hat etwa 3-mal so viel Luft, aber die Zeit ist nur etwa 2- bis 2,5-mal so lang. Die Flamme geht schon aus, bevor der ganze Sauerstoff verbraucht ist. Außerdem sammeln sich Kohlenstoffdioxid und heiße Gase im Glas.\n\n**Gleich gehaltene Bedingung:** Ich habe jedes Mal dasselbe Teelicht benutzt, das ruhig brannte, bevor das Glas aufgesetzt wurde. Die Flamme war also immer etwa gleich groß.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Funken am Bahndamm“ mit **20 von 20 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| A1 Ausbreitung | 4/4 | Du bist von der Zündenergie des Funkens über den Brennstoff und die frei werdende Wärme bis zur Zündung der Nachbarhalme gegangen. Als Sauerstoffquelle hast du die Luft genannt. |\n| A2 Löschmittel | 4/4 | Du hast aus dem verbliebenen Brennstoff und dem ausreichenden Sauerstoff auf das Kühlen mit dem Gel geschlossen. Beim Gas hast du den örtlichen Sauerstoffmangel richtig vorhergesagt. |\n| A3 Kiesstreifen | 4/4 | Du hast mit der Lücke zwischen den Brennstoffen begründet. Außerdem hast du erklärt, wie Wind Funken und Glut über den Streifen trägt. |\n| B Schaltkasten | 4/4 | Du hast erkannt, dass die Kühlwirkung stimmt. Wegen der Stromschlaggefahr lehnst du Wasser ab. Deine sichere Reaktion (Abstand, 112, andere warnen) passt. |\n| C Teelicht | 4/4 | Dein eigenes Protokoll enthielt Gefäßgröße, Zeit und Beobachtung je Durchgang. Dazu kamen der verworfene Durchgang und die Messunsicherheit. Du hast richtig gefolgert, dass die Flamme schon vor dem restlosen Verbrauch des Sauerstoffs erlischt. Als gleich gehaltene Bedingung hast du dasselbe Teelicht genannt. |\n\nEin Vergleich mit der Musterlösung: Die Lösung stimmt in allen Kernpunkten mit deiner überein. Dein Protokoll ist sogar ausführlicher. Mehr Luft heißt mehr Sauerstoff im Gefäß und damit eine längere Brenndauer. Ein Teelicht mit größerer Flamme würde mehr Sauerstoff pro Sekunde verbrauchen und den Vergleich verändern. Darum ist es wichtig, immer dasselbe Teelicht zu nehmen.\n\nBei den Zielen in diesem Bereich bist du damit durch. Im Moment ist kein weiteres Lernziel zur Auswahl veröffentlicht. Neue Lernziele oder Einstellungen findest du im Cockpit auf skillpilot.com. Hast du noch Fragen zur Prüfung oder zum Versuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b2014415-c226-51aa-ac77-4f5d38b0e17d"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b2014415-c226-51aa-ac77-4f5d38b0e17d",
+      "expectedStateVersion": 9,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b2014415-c226-51aa-ac77-4f5d38b0e17d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 24.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Erklärung zum Teelicht, das hilft mir. Eine kurze Frage habe ich noch: Warum geht die Flamme im großen Glas nicht proportional zur Luftmenge länger, obwohl dort etwa dreimal so viel Sauerstoff drin ist? Ich habe vermutet, dass sich Kohlenstoffdioxid und heiße Gase im Glas sammeln. Ist das als Erklärung ausreichend?\n\nDanach möchte ich heute gern weiterlernen. Auch wenn gerade kein Lernziel zur Auswahl steht, würde ich gern mit dem nächsten Thema anfangen. Gibt es etwas, womit ich weitermachen kann?",
+   "coach": [
+    "**Zu deiner Frage:** Ja, dein Gedanke ist richtig und reicht für diese Klassenstufe als Erklärung aus. Ich ergänze zwei Punkte:\n\n- **Die Flamme braucht eine Mindestmenge Sauerstoff.** Sie erlischt, sobald der Sauerstoffanteil an der Flamme unter einen Grenzwert sinkt. Das passiert schon deutlich vor dem restlosen Verbrauch. Nutzbar ist also nur ein Teil des Sauerstoffs. Das erklärt, warum sich die Zeit nicht einfach mit der Luftmenge vervielfacht.\n- **Die Gase im Glas bremsen die Flamme.** Kohlenstoffdioxid und Wasserdampf verdünnen den Sauerstoff. Die heißen Gase steigen außerdem nach oben, und frische Luft erreicht die Flamme schlechter. Im großen Glas wirkt das länger, aber nicht im gleichen Maß.\n\nEin weiterer Grund ist, dass die Flamme im Verlauf kleiner wird. Dann verbraucht sie langsamer weiter, und die Zeit lässt sich nicht einfach hochrechnen. Deine Messung (etwa 9 s und etwa 22 s) passt gut zu diesem Bild.\n\n**Zum Weiterlernen:** Im Moment ist kein einzelnes Lernziel direkt zur Auswahl veröffentlicht. Der Bereich „Brände löschen und verhüten“ ist abgeschlossen. Du kannst aber einen breiteren Lernbereich wählen, damit ich dir daraus das nächste Ziel heraussuche. Zur Auswahl stehen:\n\n1. **Feuer und Brandschutz**: passt thematisch am besten und hat noch offene Ziele, zum Beispiel „Energieprofile von Katalyse und Erwärmung unterscheiden“.\n2. **Klasse 8**\n3. **Sekundarstufe I**\n4. **Chemie** (gesamtes Fach)\n\nSag mir einfach, welchen Bereich du möchtest. Ich würde mit „Feuer und Brandschutz“ anfangen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ergibt jetzt Sinn: Die Flamme braucht eine Mindestmenge Sauerstoff und erlischt schon vor dem restlosen Verbrauch. Außerdem wird sie kleiner und verbraucht dadurch langsamer weiter.\n\nIch möchte gern weiterlernen und wähle „Feuer und Brandschutz“, so wie du es empfohlen hast. Wir können mit dem Ziel „Energieprofile von Katalyse und Erwärmung unterscheiden“ anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Energieprofile chemischer Reaktionen deuten\n\nIch habe den Bereich „Feuer und Brandschutz“ eingestellt. Das Ziel heißt im Curriculum „Energieprofile chemischer Reaktionen deuten“. Es führt zu dem Thema „Energieprofile von Katalyse und Erwärmung unterscheiden“ hin, das du genannt hast. Dafür baust du jetzt die Grundlage auf.\n\n**Der Ausgangspunkt:** Am Lagerfeuer gibt Holz beim Brennen Energie ab. Trotzdem muss man es erst anzünden. Das Energieprofil zeigt genau das. Nach rechts verfolgst du den Reaktionsweg, nach oben trägst du die Energie auf. Zwischen Edukten und Produkten liegt ein Energieberg. Der Anstieg zum Gipfel ist die Aktivierungsenergie E_A. Das ist die Energie, die für den Start nötig ist.\n\n**Ein Modell mit erfundenen Werten für eine Portion:**\n- Die Edukte liegen bei 0 kJ.\n- Die Linie steigt bis zum Gipfel bei 50 kJ und fällt dann auf −90 kJ. Dort enden die Produkte waagerecht.\n- Der Anstieg beträgt 50 kJ, also ist E_A = 50 kJ.\n- Die Energieänderung ΔE ist Endwert minus Startwert: −90 kJ − 0 kJ = −90 kJ. Das ist negativ, die Reaktion ist also exotherm. Das gilt auch, obwohl die Linie zuerst bergauf geht.\n\nEin **Katalysator** ermöglicht einen Weg über einen niedrigeren Gipfel. Die zweite Linie hätte ihren Gipfel zum Beispiel bei 20 kJ. Sie startet und endet auf denselben Höhen wie die erste, also ist auch ΔE gleich.\n\n**Deine Aufgabe „Ein Knick im Zeichenblatt“:** Auf einem gefalteten Blatt fehlt die Mitte eines Energieprofils.\n- Links stehen die Edukte bei 12 kJ und rechts die Produkte bei 46 kJ.\n- Am Rand stehen zwei Gipfelhöhen, 78 kJ und 58 kJ. Das sind Modellwerte für dieselbe Portion mit und ohne Katalysator.\n\n1. Zeichne beide Linien in ein beschriftetes Diagramm und ordne sie zu. Du kannst auch genau beschreiben, wie man sie zeichnet.\n2. Wie groß ist jeweils die Aktivierungsenergie?\n3. Ein Schüler misst vom höheren Gipfel bis zum Ende und hält diesen Abstand für die insgesamt abgegebene Energie. Prüfe mit einer Rechnung, ob die Reaktion insgesamt Energie abgibt oder aufnimmt.\n\nWenn dir der Einstieg noch unklar ist, sag Bescheid. Dann erkläre ich es dir zuerst genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:eb8394a2-808a-5138-a963-1bf5f57c5747"
+      ],
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "55ddee1a-3aaa-5fb3-bf33-e08e637eb8ed"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "542d88e9-4cd3-5f90-bd20-b50ab030d72a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 2.8
+   }
+  }
+ ]
+}

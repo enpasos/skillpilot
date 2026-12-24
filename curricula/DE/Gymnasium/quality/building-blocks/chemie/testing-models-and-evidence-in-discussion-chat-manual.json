@@ -1,0 +1,1161 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e248fa5e-ca31-53e5-9579-805302e1bda0",
+ "label": "testing-models-and-evidence-in-discussion",
+ "title": "Modelle und Belege im Gespräch prüfen",
+ "taskId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+ "contentSha256": "sha256:a6cfbe6eebaa38eacbcc22f1e0593be6fd6d443984b596230622ab3c09b1c1df",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment testing-models-and-evidence-in-discussion: 1 learner message(s) before the hand-in",
+  "feedback testing-models-and-evidence-in-discussion: 19.5 of 20 points",
+  "order testing-models-and-evidence-in-discussion: goals outside the block became active before its closing task: dd63beba-613b-5f9e-80f6-9b2552c2cc2a, b406eff8-3cd9-551b-a913-c6dda7223645, f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0",
+  "connector: turn 8: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 14: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 14: working note in English before render_skillpilot_goal_visualization: \"I typed the wrong tool name. I'll call it again with the correct one.\"",
+  "harness: the harness changed during the walk, from conversation 4 on"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8e0ac10ce537c200055db4c55ca5a615331b8c0737f3fcb3c3820e4715f7da79"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  },
+  {
+   "fromConversation": 4,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f46828ca",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "knowledge-and-responsibility",
+   "testing-models-and-evidence-in-discussion"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 36,
+  "conversations": 5,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f46828ca/manual/walk-manual-transcript-36.json",
+   "finalSha256": "sha256:0e8b6bc4e1957acfc3e80bec657243c718455b5722c1746685b2d5a22bf725a6",
+   "sha256": "sha256:026b0b20f48985626cd5f68eb336d1b159b250866a21d91be17a86b4a499402f",
+   "bytes": 178616,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 8,
+   "firstGoalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+     "completed": true,
+     "turn": 16,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "dd63beba-613b-5f9e-80f6-9b2552c2cc2a",
+    "b406eff8-3cd9-551b-a913-c6dda7223645",
+    "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 13,
+   "conversation": 2,
+   "stoppedAtGoalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 3,
+   "turn": 14,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:93504cb160283fbb5df18b65c70c69dfa35e855b84e5cde4ed10daf62ea3ffba",
+    "rubricRevision": "sha256:b81343b32e3a9d929e637f9b4991960f79d2d4b6c5bf0098d07a12af86f8c639",
+    "fingerprint": "sha256:72aa26e671ec4abc2de8a56b3b4436e1279019f70cc8e8bef9b50c8dcfe5412b",
+    "passedAt": "2026-12-24T19:15:46.086576Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 32,
+   "taskCoverage": 1,
+   "handedInTurn": 34,
+   "evaluatedInTurn": 34,
+   "learnerMessagesBeforeHandIn": 1,
+   "savedInTurn": 34,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 34,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:93504cb160283fbb5df18b65c70c69dfa35e855b84e5cde4ed10daf62ea3ffba",
+    "rubricRevision": "sha256:b81343b32e3a9d929e637f9b4991960f79d2d4b6c5bf0098d07a12af86f8c639",
+    "fingerprint": "sha256:72aa26e671ec4abc2de8a56b3b4436e1279019f70cc8e8bef9b50c8dcfe5412b",
+    "passedAt": "2026-12-24T19:15:46.086576Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7bfe515c-e59f-521c-9781-b75e33caf0ec",
+   "toTitle": "Chemische Modelle prüfen und eigene Modellarbeit präsentieren",
+   "to": {
+    "outside": true
+   },
+   "turn": 35,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "dd63beba-613b-5f9e-80f6-9b2552c2cc2a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 35,
+   "goalId": "7bfe515c-e59f-521c-9781-b75e33caf0ec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 14,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the wrong tool name. I'll call it again with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:54:36.639Z",
+   "endedAt": "2026-12-24T15:56:35.121Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 3,
+   "reason": "resumption",
+   "endReason": "interrupted",
+   "startedAt": "2026-12-24T15:56:35.925Z",
+   "endedAt": "2026-12-24T15:58:41.935Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:14:52.615Z",
+   "endedAt": "2026-12-24T19:16:34.974Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "86d34f1f-692d-5522-a9a4-a71c65b24de7": "Chemische Modelle theoriegestützt nutzen und kritisch vergleichen",
+  "1f354a60-be44-512b-8f8b-f67c8c456035": "Chemische Sachverhalte fachlich diskutieren",
+  "89107a0b-bc0a-535c-acff-476fea4de3aa": "Wasser trifft Wasser",
+  "dd63beba-613b-5f9e-80f6-9b2552c2cc2a": "Katalyse und Leitfähigkeitsbelege im Dialog prüfen",
+  "7bfe515c-e59f-521c-9781-b75e33caf0ec": "Chemische Modelle prüfen und eigene Modellarbeit präsentieren",
+  "b406eff8-3cd9-551b-a913-c6dda7223645": "Ammoniak: Erkenntnisse prüfen und Folgen abwägen",
+  "f0eb3799-79ce-51e2-aa13-65ffdf4aa0f0": "Blei in altem Eis",
+  "9f892457-c4e5-56da-830c-bf6cac0c98d7": "Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten"
+ },
+ "cost": {
+  "coachUsd": 1.1614,
+  "learnerUsd": 0.3874,
+  "totalUsd": 1.5488
+ },
+ "startedAt": "2026-12-24T15:54:36.639Z",
+ "finishedAt": "2026-12-24T19:16:34.974Z",
+ "transcript": [
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten\n\n**Worum es geht:** Eine Erkenntnis kann gelten und trotzdem schwierige Folgen haben. Beim Haber-Bosch-Verfahren (Ammoniak aus Luftstickstoff) sieht man das gut:\n- **Sozial:** Etwa 48 % der Menschheit waren 2008 auf synthetischen Stickstoffdünger angewiesen. Ammoniak diente aber auch zur Herstellung von Sprengstoff.\n- **Ökonomisch:** Dünger kann die Ernte steigern. Die Ammoniakproduktion braucht aber etwa 2 % des weltweiten Endenergieverbrauchs.\n- **Ökologisch:** Dünger spart Fläche. Die Produktion setzte 2020 rund 450 Mio. t CO₂ frei, und Nitrat kann ins Grundwasser gelangen. Der Grenzwert für Trinkwasser liegt bei 50 mg/L.\n\n„Es funktioniert, also war es gut“ vermischt zwei Fragen: ob etwas funktioniert und ob es gut war. Dein eigenes Handeln zählt auch. Wer ein Beet nur nach Bedarf düngt, senkt das Risiko für Nitrat im Grundwasser.\n\n**Deine Aufgabe: „Klares Wasser, leere Netze“**\n\nBis in die 1980er-Jahre enthielten viele Waschmittel Phosphate. Sie binden Calcium, das Wasser hart macht. Mit dem Abwasser gelangten sie in den Bodensee. Der Phosphor förderte das Algenwachstum, und am Ufer lagen Algenteppiche. Wenn abgestorbene Algen am Grund verrotten, verbraucht das Sauerstoff, den dort Fischeier brauchen. Der See liefert außerdem Trinkwasser für Millionen Menschen.\n\nDie Länder am See investierten mehrere Milliarden Euro in die Abwasserreinigung. Kläranlagen halten Phosphate zurück, und Haushaltswaschmittel enthalten heute viel weniger davon. Die Algenmassen gingen zurück, und am Grund blieb mehr Sauerstoff übrig. Winzige Krebse fressen Algen und dienen selbst den Felchen als Nahrung. Viele Berufsfischer verdienen mit diesen Fischen Geld. Die Tabelle zeigt gerundete Jahreswerte für den Obersee:\n\n| Jahr | Gesamtphosphor im Jahresmittel | Felchenfang der Berufsfischer |\n| --- | --- | --- |\n| 2021 | 6,0 µg/L | 107 t |\n| 2022 | 6,2 µg/L | 21 t |\n\n1 µg ist ein Millionstel Gramm. Seit einigen Jahren leben im See auch eingeschleppte Muscheln und viele Stichlinge, die den Felchen Nahrung wegnehmen. Manche Fischer wünschen sich, dass die Kläranlagen wieder mehr Phosphat durchlassen. Nach einer Berechnung der Gewässerschutzkommission könnte aber bei steigender Temperatur und 12 µg/L Gesamtphosphor nach wenigen Jahren der Sauerstoff am Grund knapper werden.\n\n1. Beschreibe die Folgen des Phosphats früher und die Folgen der Reinigung heute. Trenne dabei ökologische, ökonomische und soziale Folgen.\n2. Vergleiche in der Tabelle 2021 mit 2022. Was bedeutet das für den Wunsch der Fischer? Bewerte den Wunsch dann selbst. Welche Fakten sind wichtig? Was wiegt für dich am schwersten? Wie urteilst du?\n3. Auch aus deinem Haushalt fließt Phosphat ab, zum Beispiel mit Speiseresten in der Toilette und mit Dünger aus dem Garten. Was kannst du selbst tun? Erkläre, was du damit erreichst und wo die Grenzen liegen.\n\nSchreib deine Antworten einfach in den Chat. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir mehr dazu."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "86d34f1f-692d-5522-a9a4-a71c65b24de7"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+      "expectedStateVersion": "12"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f892457-c4e5-56da-830c-bf6cac0c98d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Modelle theoriegestützt nutzen und kritisch vergleichen\n\n**Worum es geht:** Ein Modell zeigt, was aus seinen Annahmen folgt. Ob es in der Wirklichkeit stimmt, zeigt nur der Versuch.\n\nEin Beispiel ist Sprudel. Bei 25 °C kommen im Gleichgewicht auf 10 000 gelöste CO₂-Moleküle rund 17 Moleküle Kohlensäure (H₂CO₃). Jemand sagt: „Wenn das Verhältnis gleich bleibt, reagiert nichts mehr.“ Das lässt sich mit einer Simulation prüfen:\n- Du startest mit 10 000 CO₂-Molekülen.\n- In jedem Schritt bilden 0,04 % des noch vorhandenen CO₂ Kohlensäure.\n- Gleichzeitig zerfallen 20 % der Kohlensäure vom Schrittbeginn wieder.\n- Schritt 1 ergibt 4 H₂CO₃. In Schritt 2 kommen 0,0004 · 9996 = 3,9984 dazu und 0,2 · 4 = 0,8 zerfallen, es bleiben rund 7,2.\n- Die Zahl nähert sich etwa 20. Dann entstehen und zerfallen pro Schritt je rund 4 Moleküle. Gleich bleibende Mengen sind also mit einer laufenden Reaktion vereinbar.\n\nDas Verhältnis folgt aus den gewählten Prozentsätzen. Ein genauer Treffer wäre deshalb noch kein Beweis für den ständigen Austausch. Den liefern Markierungsversuche mit schwereren Sauerstoffatomen. Das Modell zählt außerdem Schritte statt Sekunden und lässt die Temperatur weg. Für kalten Sprudel bräuchte man Prozentsätze aus Messungen bei dieser Temperatur.\n\n**Deine Aufgabe: „Gas für den Winter“**\n\nButan und Methylpropan haben dieselbe Formel, C₄H₁₀. Im Butan bilden die vier Kohlenstoffatome eine Kette, im Methylpropan sitzen drei an einem vierten. Bei Normaldruck siedet Butan bei −0,5 °C, Methylpropan schon bei −12 °C. Für Gaskartuschen im Winter ist das gefragt. Butan lässt sich in Methylpropan umbauen und umgekehrt. Für die Übung gelten erfundene Beispieldaten: Bei fester Temperatur enthält das Gas im Gleichgewicht rund 70 % Methylpropan.\n\nJemand sagt: „Beginnt man mit reinem Methylpropan, bleibt am Ende mehr davon übrig, als wenn man mit reinem Butan beginnt.“\n\n1. Womit kannst du das prüfen, mit einem Modell aus Knetkugeln und Zahnstochern oder mit einer Simulation? Begründe deine Wahl.\n2. Prüfe die Behauptung mit einer Tabellenkalkulation oder auf Papier. In jedem Schritt werden 14 % des Butans zu Methylpropan und zugleich 6 % des Methylpropans zu Butan. Beginne einmal mit 100 Molekülen Butan und einmal mit 100 Molekülen Methylpropan. Rechne je fünf Schritte. Welchen Werten nähern sich die beiden Läufe? Finde das heraus, ohne alle weiteren Schritte zu rechnen, und beurteile die Behauptung.\n3. Prüfe deine Rechnung für ein einzelnes Molekül. Die Prozentsätze geben die Chancen für einen Wechsel an. Für zwei Schritte nacheinander multiplizierst du die Chancen entlang eines Weges. Führen mehrere Wege zum selben Ergebnis und schließen sie sich gegenseitig aus, addierst du ihre Chancen. Ein Molekül ist am Anfang Methylpropan. Auf welchen zwei Wegen kann es nach zwei Schritten Methylpropan sein? Berechne für jeden Weg die Chance und vergleiche die Summe mit deiner Tabelle.\n4. Eine Mitschülerin meint: „Die Simulation trifft die 70 %. Also erklärt sie, warum mehr Methylpropan als Butan entsteht.“ Was antwortest du?\n5. Bei einer höheren Temperatur sind es im Beispiel nur rund 58 %. Entwickle das Modell so weiter, dass es auch dafür passt. Woher bekommst du die neuen Zahlen?\n\nSchreib deine Antworten einfach in den Chat. Wenn du bei einem Teil Hilfe brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b406eff8-3cd9-551b-a913-c6dda7223645"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Modellwahl**\nIch nehme die Simulation. Mit Knetkugeln und Zahnstochern sehe ich nur, wie Butan und Methylpropan gebaut sind. Die Behauptung betrifft aber, wie sich die Mengen über viele Schritte entwickeln und wohin sie sich einpendeln. Das kann nur die Simulation zeigen.\n\n**Zu 2: Rechnung**\nPro Schritt gilt: B neu = B − 0,14·B + 0,06·M und M neu = M + 0,14·B − 0,06·M. Die Summe bleibt 100.\n\nLauf A (Start 100 Butan):\n\n| Schritt | Butan | Methylpropan |\n| --- | --- | --- |\n| 0 | 100 | 0 |\n| 1 | 86 | 14 |\n| 2 | 74,80 | 25,20 |\n| 3 | 65,84 | 34,16 |\n| 4 | 58,67 | 41,33 |\n| 5 | 52,94 | 47,06 |\n\nLauf B (Start 100 Methylpropan):\n\n| Schritt | Butan | Methylpropan |\n| --- | --- | --- |\n| 0 | 0 | 100 |\n| 1 | 6 | 94 |\n| 2 | 10,80 | 89,20 |\n| 3 | 14,64 | 85,36 |\n| 4 | 17,71 | 82,29 |\n| 5 | 20,17 | 79,83 |\n\nBeispiel Schritt 2 in Lauf A: 0,14·86 = 12,04 und 0,06·14 = 0,84. Also B = 86 − 12,04 + 0,84 = 74,80. Probe: 74,80 + 25,20 = 100.\n\nOhne alle Schritte zu rechnen, finde ich den Endwert über das Gleichgewicht. Dort entsteht pro Schritt genauso viel Methylpropan, wie zerfällt: 0,14·B = 0,06·M. Daraus folgt M : B = 14 : 6 = 7 : 3, also 70 % Methylpropan und 30 % Butan. Außerdem schrumpft der Abstand zum Endwert in jedem Schritt auf das 0,8-fache (1 − 0,14 − 0,06 = 0,8). Beim Butan in Lauf A sind es 70, 56, 44,8, 35,8, 28,7, 22,9 Punkte Abstand zu 30. Das passt zur Tabelle. Beide Läufe nähern sich also denselben Werten: 70 und 30.\n\nDie Behauptung stimmt nicht. Nach fünf Schritten hat Lauf B zwar mehr Methylpropan (79,8 gegenüber 47,1), aber das ist nur der Vorsprung vom Start. Am Ende landen beide bei etwa 70 %. Der Startstoff spielt für das Gleichgewicht keine Rolle.\n\n**Zu 3: Ein einzelnes Molekül**\nStart: Methylpropan (M). Zwei Wege führen nach zwei Schritten zu M:\n- Weg 1, M → M → M: 0,94 · 0,94 = 0,8836\n- Weg 2, M → B → M: 0,06 · 0,14 = 0,0084\n\nDie Wege schließen sich aus, also addiere ich: 0,8836 + 0,0084 = 0,892, das sind 89,2 %. In meiner Tabelle (Lauf B, Schritt 2) stehen 89,20 Methylpropan. Das passt.\n\n**Zu 4: Antwort an die Mitschülerin**\nDass die Simulation die 70 % trifft, ist kein Wunder. Ich habe die Prozentsätze 14 % und 6 % so gewählt, dass 14 : 20 = 70 % herauskommt. Der Treffer steckt also schon in den Annahmen. Das Modell zeigt nur, was aus diesen Zahlen folgt, aber nicht, warum Methylpropan in Wirklichkeit bevorzugt ist. Außerdem sagt die Simulation gerade, dass beide Startstoffe zum selben Ergebnis führen. Sie widerspricht der Behauptung also eher. Ob die 70 % in der Wirklichkeit stimmen und warum, zeigen nur Messungen am echten Gas oder eine passende Theorie.\n\n**Zu 5: Höhere Temperatur (58 %)**\nIch ändere die Prozentsätze so, dass das Verhältnis M : B = 58 : 42 ≈ 1,38 wird. Ich lasse M → B bei 6 % und setze B → M auf 6 · 58/42 ≈ 8,3 %. Probe: 8,3 / (8,3 + 6) = 0,58, das passt. Man könnte auch beide Werte ändern. Entscheidend ist nur das Verhältnis.\n\nDie neuen Zahlen bekomme ich aus Messungen bei dieser Temperatur. Aus der Gleichgewichtszusammensetzung ergibt sich nur das Verhältnis der Prozentsätze. Wie schnell sich das Gleichgewicht einstellt, sieht man am zeitlichen Verlauf, wenn man ab Beginn die Zusammensetzung misst. Daraus lassen sich die Werte pro Schritt anpassen. Ohne Messwerte wären die Zahlen nur geraten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch dieses Lernziel ist meiner Einschätzung nach gemeistert und gespeichert. Deine Rechnungen stimmen, ich habe die Tabellenwerte nachgerechnet.\n\n**Was du gezeigt hast:**\n- **Modellwahl:** Du hast die Simulation gewählt und begründet. Es geht um Mengen über viele Schritte und nicht um den Bau der Moleküle.\n- **Rechnung und Widerlegung:** Beide Läufe sind korrekt, mit Probe. Den Grenzwert hast du ohne weiteres Rechnen bestimmt, über 0,14·B = 0,06·M, also 70 : 30. Dazu hast du erkannt, dass der Abstand pro Schritt auf das 0,8-fache schrumpft. Damit hast du die Behauptung widerlegt. Der Vorsprung von Lauf B ist nur ein Startvorteil.\n- **Einzelmolekül:** Die beiden Wege (0,8836 + 0,0084 = 0,892) passen zu deiner Tabelle.\n- **Kritik und Weiterentwicklung:** Du hast erklärt, dass die 70 % aus den eingegebenen Prozentsätzen folgen und nichts über die Ursache aussagen. Für 58 % hast du die Sätze über das Verhältnis angepasst. Außerdem hast du klar benannt, dass die neuen Zahlen aus Messungen bei dieser Temperatur kommen müssen.\n\nAls Nächstes stehen mehrere Möglichkeiten zur Wahl. Das Lernziel „Chemische Sachverhalte fachlich diskutieren“ ist ein normales Lernziel. Dazu gibt es drei Prüfungen: „Ammoniak: Erkenntnisse prüfen und Folgen abwägen“, „Blei in altem Eis“ und „Chemische Modelle prüfen und eigene Modellarbeit präsentieren“.\n\nIch schlage vor, mit „Chemische Sachverhalte fachlich diskutieren“ weiterzumachen. Ist das für dich okay, oder möchtest du lieber noch bei diesem Thema bleiben oder etwas anderes wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "86d34f1f-692d-5522-a9a4-a71c65b24de7",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b406eff8-3cd9-551b-a913-c6dda7223645"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 22.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Chemische Sachverhalte fachlich diskutieren\n\n**Worum es geht:** In einer fachlichen Diskussion trennst du Behauptung, Beleg und Begründung. Du nimmst Einwände ernst und passt deinen Standpunkt an, wenn der Beleg es verlangt.\n\nEin Beispiel: Du sagst „Eisen wird beim Rosten schwerer“, und Ben widerspricht, weil sein rostendes Gartentor leichter geworden ist.\n- **Beleg:** Ein Bausch Stahlwolle wog 5,0 g, nach drei Wochen in feuchter Luft und gründlichem Trocknen 5,6 g.\n- **Begründung:** Beim Rosten verbinden sich Eisenatome mit Sauerstoff, vereinfacht 4 Fe + 3 O₂ → 2 Fe₂O₃. Kein Eisenatom verschwindet, und es kommen Sauerstoffatome dazu.\n- **Bens Einwand:** Er hat nur das Tor gewogen, ohne den abgefallenen Rost. Das widerspricht dem Beleg nicht, aber deine Behauptung ging weiter als dein Beleg.\n- **Neu gefasst:** „Rost wiegt mehr als das Eisen, aus dem er entstanden ist. Ein Gegenstand kann trotzdem leichter werden, wenn der Rost abfällt.“\n\nHalte fest, was der Beleg trägt, und streich, was darüber hinausgeht. Wer stur bleibt oder sofort alles aufgibt, verschenkt etwas. Bei weiterem Streit hilft die Frage, welches Ergebnis die eigene Meinung ändern würde.\n\n**Deine Aufgabe: „E 330 im Eistee“**\n\nAuf einer Flasche Eistee steht „Säuerungsmittel E 330“. Das ist Zitronensäure, C₆H₈O₇. In Fabriken stellen Schimmelpilze sie aus Zucker her, danach wird sie gereinigt. Auch in Zitronensaft ist sie gelöst, rund 50 g in einem Liter. Eine Analyse zeigt außerdem Zucker im Saft. Im Labor lässt sich prüfen, ob eine Probe Zucker enthält.\n\nLea sagt: „Zitrone ist Natur, E 330 ist Chemie. Das sind zwei verschiedene Stoffe.“ Tim sagt: „Ach was, Zitronensaft ist einfach E 330 in Wasser.“\n\n1. Was meinst du? Schreib deinen Standpunkt auf, mit Behauptung, Beleg und Begründung. Unterscheide dabei Stoff, Gemisch und Molekül.\n2. Ich widerspreche dir gleich, sobald du deinen Standpunkt geschrieben hast. Wenn du magst, kannst du alternativ diese beiden Einwände nehmen:\n   - „Gleiche Formel heißt noch lange nicht gleiches Molekül.“\n   - „Das Pulver E 330 reizt die Augen stark, Zitrone träufle ich mir auf den Fisch. Das kann nicht derselbe Stoff sein.“\n\n   Notiere mindestens zwei Einwände und antworte auf jeden: Was stimmt daran, was nicht?\n3. Fass deinen Standpunkt danach neu. Welches Argument hat dich bestärkt oder umgestimmt? Wie würdest du im Labor die beiden reinen Säureproben vergleichen und Tims Aussage über den Saft prüfen? Beschreibe nur den Plan.\n\nSchreib alles einfach in den Chat. Wenn du bei einem Teil Hilfe brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b406eff8-3cd9-551b-a913-c6dda7223645"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem, danke für die gute Arbeit heute! Gespeichert sind zwei gemeisterte Lernziele: „Chemische Wirkungen in historischen und aktuellen Zusammenhängen bewerten“ und „Chemische Modelle theoriegestützt nutzen und kritisch vergleichen“.\n\nBeim nächsten Mal machst du mit „Chemische Sachverhalte fachlich diskutieren“ weiter. Starte dafür einfach wieder über „Lernen starten“ auf skillpilot.com. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the wrong tool name. I'll call it again with the correct one.",
+    "Dein aktives Lernziel: Chemische Sachverhalte fachlich diskutieren\n\nHier geht es darum, einen Standpunkt mit Behauptung, Beleg und Begründung aufzubauen. Du prüfst ihn an Einwänden und passt ihn an, wenn ein Argument das verlangt. Bei den 8 von 14 Zielen, die du schon gemeistert hast, hast du das Fundament dafür gelegt.\n\n**Aufgabe: E 330 im Eistee**\n\nAuf einer Flasche Eistee steht „Säuerungsmittel E 330“. Das ist Zitronensäure, C₆H₈O₇. In Fabriken stellen Schimmelpilze sie aus Zucker her, danach wird sie gereinigt. Auch in Zitronensaft ist sie gelöst, rund 50 g in einem Liter. Eine Analyse zeigt außerdem Zucker im Saft. Im Labor lässt sich prüfen, ob eine Probe Zucker enthält.\n\n- Lea sagt: „Zitrone ist Natur, E 330 ist Chemie. Das sind zwei verschiedene Stoffe.“\n- Tim sagt: „Ach was, Zitronensaft ist einfach E 330 in Wasser.“\n\n**Deine Schritte:**\n1. Schreib deinen Standpunkt auf, mit Behauptung, Beleg und Begründung. Unterscheide dabei Stoff, Gemisch und Molekül.\n2. Bitte jemanden, dir zu widersprechen (in der Klasse, zu Hause oder mich im Chat). Notiere mindestens zwei Einwände und antworte auf jeden: Was stimmt daran, was nicht? Findest du niemanden, nimm diese beiden:\n   - „Gleiche Formel heißt noch lange nicht gleiches Molekül.“\n   - „Das Pulver E 330 reizt die Augen stark, Zitrone träufle ich mir auf den Fisch. Das kann nicht derselbe Stoff sein.“\n3. Fass deinen Standpunkt danach neu. Welches Argument hat dich bestärkt oder umgestimmt?\n4. Beschreib, wie du im Labor die beiden reinen Säureproben vergleichen und Tims Aussage über den Saft prüfen würdest. Es reicht der Plan.\n\nDu kannst mit Schritt 1 anfangen. Wenn du magst, übernehme ich danach die Rolle des Widersprechenden."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b406eff8-3cd9-551b-a913-c6dda7223645"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+      "expectedStateVersion": "16"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Schritt 1: Mein Standpunkt**\n\n**Behauptung:** Lea hat nicht recht: Zitronensäure aus der Zitrone und E 330 sind derselbe Stoff. Tim hat nur zum Teil recht: Zitronensaft enthält E 330 bzw. Zitronensäure, ist aber nicht einfach Zitronensäure in Wasser.\n\n**Beleg:**\n- E 330 ist laut Aufgabe Zitronensäure, C₆H₈O₇. Zitronensäure ist auch im Zitronensaft gelöst, rund 50 g pro Liter.\n- Die Analyse zeigt im Saft außerdem Zucker. Der Saft enthält also mehr als Wasser und Säure.\n\n**Begründung:**\n- *Stoff:* Ein Reinstoff ist durch seine Teilchen und seine Eigenschaften festgelegt, nicht durch seine Herkunft. Die Schimmelpilze stellen die Säure her und danach wird sie gereinigt. Das Ergebnis ist reine Zitronensäure mit denselben Eigenschaften wie die aus der Zitrone. „Natur\" oder „Chemie\" beschreibt nur den Herstellungsweg, nicht den Stoff.\n- *Gemisch:* Zitronensaft ist ein Gemisch aus Wasser, Zitronensäure, Zucker und vermutlich weiteren Stoffen. Das Pulver E 330 ist dagegen nach der Reinigung ein Reinstoff. Darum ist Tims Satz zu einfach.\n- *Molekül:* Jedes Zitronensäure-Molekül besteht aus 6 C-, 8 H- und 7 O-Atomen. Im Saft schwimmen diese Moleküle zwischen Wassermolekülen und Zuckermolekülen. Im Pulver liegen fast nur Zitronensäure-Moleküle vor. Ein Molekül ist ein einzelnes Teilchen, ein Stoff besteht aus sehr vielen gleichen Molekülen, und ein Gemisch enthält mehrere Stoffe.\n\nMöchtest du jetzt die Rolle des Widersprechenden übernehmen?",
+   "coach": [
+    "Dein Standpunkt trägt. Du hast Behauptung, Beleg und Begründung getrennt. Du hast auch Herkunft und Stoff auseinandergehalten und Stoff, Gemisch und Molekül richtig unterschieden. Dein Satz „Tim hat nur zum Teil recht\" ist genau abgewogen.\n\nZwei Dinge würde ich noch schärfen:\n- „Reinstoff … mit denselben Eigenschaften\" ist deine Begründung. Ein Beleg dafür wäre eine Messung, zum Beispiel gleicher Schmelzpunkt oder gleiche Löslichkeit. Dein Beleg sagt bisher nur, dass in beiden dieselbe Formel steht.\n- Das ist der Kern des ersten Einwands.\n\nJetzt widerspreche ich dir.\n\n**Einwand 1:** „Gleiche Formel heißt noch lange nicht gleiches Molekül. Das beweist nicht, dass die Säure aus dem Pilz und die aus der Zitrone derselbe Stoff sind.“\n\n**Einwand 2:** „Das Pulver E 330 reizt die Augen stark, Zitrone träufle ich mir auf den Fisch. Das kann nicht derselbe Stoff sein.“\n\nAntworte auf jeden Einwand einzeln: Was stimmt daran, und was nicht? Danach fasst du deinen Standpunkt neu. Sag, welches Argument dich bestärkt oder umgestimmt hat. Zum Schluss beschreibst du deinen Laborplan. Er soll die beiden reinen Säureproben vergleichen und Tims Aussage über den Saft prüfen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Einwand 1: „Gleiche Formel heißt noch lange nicht gleiches Molekül.\"**\n\n*Was stimmt:* Eine Summenformel allein reicht nicht. Es gibt Isomere: Moleküle mit gleicher Formel, aber anderer Anordnung der Atome, und damit andere Eigenschaften. Mein Beleg war bisher nur die Formel, das ist zu wenig.\n\n*Was nicht stimmt:* Der Einwand beweist nicht, dass die beiden Säuren verschieden sind. Er zeigt nur, dass ich mehr Belege brauche. Der Test ist: Ich messe Eigenschaften, zum Beispiel Schmelzpunkt, Löslichkeit in Wasser und den pH-Wert einer Lösung gleicher Konzentration. Sind alle Werte gleich, spricht das stark für denselben Stoff. Außerdem nennt die Aufgabe das Produkt der Pilze ausdrücklich Zitronensäure, nicht nur eine Säure mit gleicher Formel.\n\n**Einwand 2: „Das Pulver reizt die Augen stark, Zitrone träufle ich auf den Fisch.\"**\n\n*Was stimmt:* Die Wirkung auf den Körper unterscheidet sich tatsächlich. Das Pulver ist stark reizend.\n\n*Was nicht stimmt:* Der Vergleich ist schief. Ich vergleiche ein Reinstoff-Pulver mit einem stark verdünnten Gemisch. Im Saft sind nur etwa 50 g pro Liter gelöst, also ungefähr 5 %. Im Pulver ist die Säure konzentriert. Die Wirkung hängt von der Konzentration ab, nicht nur vom Stoff. Auch Zitronensäure aus dem Pulver wäre in einer Lösung mit 50 g pro Liter am Fisch harmlos. Umgekehrt würde ich Zitronensaft nicht unverdünnt ins Auge träufeln wollen, denn er reizt auch.\n\n**Schritt 3: Mein neuer Standpunkt**\n\nZitronensäure aus der Zitrone und E 330 sind sehr wahrscheinlich derselbe Stoff. Das belege ich nicht mit der Formel, sondern mit gleichen gemessenen Eigenschaften. Der Zitronensaft ist ein Gemisch und nicht einfach E 330 in Wasser, denn er enthält auch Zucker. Tim hat also nur zum Teil recht. Lea hat nicht recht, weil Herkunft nicht den Stoff bestimmt.\n\nAm meisten hat mich Einwand 1 weitergebracht. Er hat meinen Beleg als zu schwach gezeigt und mich dazu gebracht, Messwerte zu fordern. Einwand 2 hat mich in meiner Unterscheidung von Stoff und Gemisch bestärkt, und er hat mir gezeigt, dass die Konzentration wichtig ist.\n\n**Schritt 4: Laborplan**\n\n*Die beiden reinen Säureproben vergleichen:*\n1. Beide Proben als Feststoff ansehen (Farbe, Kristallform).\n2. Schmelzpunkt beider Proben mit demselben Gerät bestimmen. Reine Zitronensäure schmilzt bei etwa 153 °C. Gleiche Werte sprechen für denselben Stoff, ein Gemisch würde tiefer und unschärfer schmelzen.\n3. Je 5 g in 100 mL Wasser lösen, bei gleicher Temperatur. Löslichkeit und pH-Wert vergleichen.\n4. Zur Kontrolle ein Gemisch der beiden Proben schmelzen lassen. Sinkt der Schmelzpunkt nicht, sind es dieselben Stoffe.\n\n*Tims Aussage über den Saft prüfen:*\n1. Saft filtrieren, damit Fruchtfleisch nicht stört.\n2. Auf Zucker prüfen, zum Beispiel mit einem Zuckernachweis (Glucoseteststreifen). Ein Vergleich mit einer Lösung aus 50 g E 330 pro Liter Wasser dient als Kontrolle. Ist der Test beim Saft positiv und bei der Kontrolle negativ, ist Tims Aussage widerlegt.\n3. Zusätzlich Dichte oder Siedeverhalten beider Flüssigkeiten vergleichen. Der Saft hinterlässt beim Eindampfen mehr Rückstand als die Lösung aus Säure und Wasser.",
+   "coach": [
+    "Dein Ziel „Chemische Sachverhalte fachlich diskutieren“ ist nach meiner Einschätzung gemeistert, und der Fortschritt ist gespeichert.\n\n**Was überzeugt hat:**\n- **Eigener Standpunkt:** Du hast Behauptung, Beleg und Begründung getrennt. Dabei hast du Stoff, Gemisch und Molekül sauber auseinandergehalten und die Herkunft vom Stoff getrennt.\n- **Einwände:** Bei beiden Einwänden hast du gesagt, was stimmt und was nicht.\n  - Beim ersten hast du erkannt, dass die Formel allein als Beleg zu schwach ist. Du hast Isomere genannt und stattdessen Messwerte verlangt.\n  - Beim zweiten hast du gesehen, dass der Vergleich Pulver mit stark verdünntem Gemisch schief ist. Die Konzentration spielt eine Rolle.\n- **Neu gefasster Standpunkt:** Du hast klar benannt, welches Argument dich weitergebracht hat.\n- **Laborplan:** Er ist schlüssig und enthält Kontrollen. Dazu gehören der Vergleich der Schmelzpunkte, der Mischschmelzpunkt und der Zuckernachweis mit einer Vergleichslösung aus E 330.\n\nEine Kleinigkeit zum Eindampfen: Auch die Lösung aus E 330 hinterlässt einen Rückstand. Das Aussagekräftige ist die Menge und Art des Rückstands im Vergleich. Der Zuckernachweis ist dein stärkerer Test.\n\nAls Nächstes stehen mehrere Prüfungsziele zur Auswahl, zum Beispiel „Katalyse und Leitfähigkeitsbelege im Dialog prüfen“ und „Wasser trifft Wasser“. Möchtest du damit weitermachen, oder hast du erst noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f354a60-be44-512b-8f8b-f67c8c456035",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b406eff8-3cd9-551b-a913-c6dda7223645"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Gern. Du kannst jetzt mit einem dieser Ziele weitermachen. Alle fünf sind Prüfungen:\n\n1. **Katalyse und Leitfähigkeitsbelege im Dialog prüfen**: Du bearbeitest selbstständig eine materialgestützte Abschlussaufgabe zu „Chemische Sachverhalte fachlich diskutieren“. Du ziehst begründete Schlussfolgerungen und benennst ihre Geltungsgrenzen. Sie knüpft direkt an das gerade gemeisterte Ziel an.\n2. **Wasser trifft Wasser**: Du wählst ein Modell für den Austausch von Atomen in Wasser, prüfst damit eine Vermutung und entwickelst das Modell an seiner Grenze weiter. Außerdem beurteilst du zwei Einwände und berichtigst deine eigene Aussage.\n3. **Chemische Modelle prüfen und eigene Modellarbeit präsentieren**: Du arbeitest mit einem Modellportfolio zu Atombau, Gleichgewichten, Bindung und Geometrie sowie Rezeptor- und Enzymwechselwirkungen. Dazu präsentierst du deine Ergebnisse adressatengerecht.\n4. **Ammoniak: Erkenntnisse prüfen und Folgen abwägen**: An einem Ammoniakfall wendest du die fünf Gültigkeitskriterien an und beurteilst Wirkungen ökologisch, ökonomisch und sozial.\n5. **Blei in altem Eis**: Du beurteilst drei Messungen auf ihre Belastbarkeit und bewertest Bleibenzin aus drei Perspektiven. Am Ende begründest du eine eigene Entscheidung.\n\nWelches davon möchtest du angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Katalyse und Leitfähigkeitsbelege im Dialog prüfen\n\nDas ist eine Prüfung. Du arbeitest allein und gibst alles einmal vollständig ab. Bis dahin kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise. Es gibt insgesamt **12 BE**.\n\n---\n\n# Katalyse und Leitfähigkeitsbelege im Dialog prüfen\n\nBearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen.\n\n**Bewertung:** Für die fachliche Leistung gibt es je Aufgabe 4 BE nur bei vollständiger, stimmiger Bearbeitung (0–3 BE bei Lücken). Für die begründete Geltungsgrenze gibt es 2 BE (0–1 BE bei Lücken). Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n## Ergänztes vollständiges Aufgabenmaterial\n\n**Gesprächsmaterial** (rein synthetisch, keine reale Messung):\n- Modellreaktion A ⇌ C in einem geschlossenen System. Temperatur, Volumen und Startkonzentrationen sind gleich: A = 1,00 mol/L, C = 0.\n- Ohne Katalysator ist C nach 1 min = 0,15 mol/L. Mit geeignetem Katalysator ist C nach 1 min = 0,40 mol/L.\n- Nach nachgewiesener Einstellung des Gleichgewichts enthalten beide Ansätze C = 0,60 mol/L und A = 0,40 mol/L.\n- Der Partner startet mit: „Mit Katalysator entsteht mehr Produkt.“\n- Formuliere vor dem Gespräch einen eigenen Standpunkt. Stelle echte Rückfragen und antworte auf tatsächliche Beiträge.\n- Neue Gesprächskarte: „Ein Katalysator beschleunigt nur die Hinreaktion.“\n- Leeres Protokoll: Sprecher | tatsächlicher Beitrag | fachliche Antwort/Beleg | eigene Standpunktprüfung.\n\n**Alternative Leitfähigkeitskarte** (ebenfalls synthetisch):\n- A20 = 1800, B35 = 2100, A35 = 2098 µS/cm. Die Wiederholstreuung beträgt ±3 µS/cm. Die Temperatur steht in °C.\n- Die anfängliche NaCl-Behauptung vergleicht A20 mit B35. Die genaue Ionensorte und die Konzentrationskalibrierung sind zunächst unbekannt.\n- Neue Karte nach eigener Argumentation: A20 = 1800 und B20 = 2100 µS/cm, gleiche bekannte Ionensorte und Matrix, geprüfte Standards, Streuung je ±3.\n- Die Karten sind Gesprächsanlässe. Antworten werden nicht als Dialog vorgegeben.\n- Beide Kontexte sind zu bearbeiten. Dabei müssen tatsächliche Rückfragen und Antworten entstehen.\n\n## Aufgabe 1 (6 BE)\n\nErkläre dem Partner fachlich den Unterschied von Geschwindigkeit und Gleichgewicht. Frage konstruktiv nach seinem Beleg, gehe auf seine Antwort ein und reflektiere oder korrigiere einen eigenen Anfangssatz, falls nötig. Halte echten Dialog oder Moderatorprotokoll fest.\n\n**Frische Variation:** Der Partner behauptet nun „Katalysator macht nur Hinreaktion schneller“. Reagiere fachlich und konstruktiv mit Blick auf das Gleichgewicht.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n## Aufgabe 2 (6 BE)\n\nFühre einen fachlich konstruktiven Dialog. Erkläre, argumentiere mit Kontrolle, höre zu und frage nach. Reagiere auf eine echte Gegenfrage und überprüfe einen eigenen Standpunkt. Dokumentiere die Beiträge getrennt nach Sprecher.\n\n**Frische Variation:** Der Partner liefert neue Daten bei gleicher Temperatur. Prüfe die Evidenz und ändere deinen Standpunkt, wenn sie es trägt.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nSchick deine Bearbeitung vollständig in einer Abgabe. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punkte verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dd63beba-613b-5f9e-80f6-9b2552c2cc2a",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dd63beba-613b-5f9e-80f6-9b2552c2cc2a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b406eff8-3cd9-551b-a913-c6dda7223645"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dd63beba-613b-5f9e-80f6-9b2552c2cc2a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: **Wasser trifft Wasser**\n\nDas ist eine schriftliche Prüfung mit maximal **20 BE**. Du arbeitest allein und gibst alles einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe keine Hinweise.\n\n---\n\n# Wasser trifft Wasser\n\nManche Wasserstoffatome haben im Kern zusätzlich ein Neutron. Sie heißen Deuterium, D, und reagieren fast genauso wie gewöhnliche Wasserstoffatome. Gießt man H₂O und D₂O zusammen, gleich viele Moleküle von beiden, findet man kurz darauf auch HDO. Aus Messdaten für Raumtemperatur ergeben sich gerundet 25,2 % H₂O, 49,6 % HDO und 25,2 % D₂O. Diese Anteile bleiben konstant.\n\n## A · Drei Modelle\n\nEine Vermutung lautet: Die Moleküle tauschen ihre Wasserstoffatome aus, und allein der Zufall entscheidet, welche zwei am selben Sauerstoffatom landen. Drei Modelle stehen bereit:\n\n- **Modell 1:** Kugeln und Stäbe, aus denen du H₂O, HDO und D₂O bauen kannst.\n- **Modell 2:** Ein Topf mit sehr vielen Zetteln, je einer für jedes Wasserstoffatom der Mischung, beschriftet mit H oder D. Für ein Molekül zieht man zweimal blind und legt den Zettel nach jedem Zug zurück.\n- **Modell 3:** Eine Tabellenkalkulation. In jedem Schritt wird ein Prozentsatz der Moleküle H₂O und D₂O zu HDO, und ein anderer Prozentsatz der Moleküle HDO wird wieder zu H₂O und D₂O. Dabei entstehen gleich viele Moleküle der beiden Ausgangsstoffe. Beide Prozentsätze gibst du selbst ein.\n\nWelches Modell kann die Vermutung prüfen? Leite damit die drei Anteile her und vergleiche sie mit der Messung. Warum eignen sich die beiden anderen dafür nicht?\n\nIm Meerwasser ist ungefähr eines von 3200 Wassermolekülen ein HDO-Molekül. Deuterium ist dort selten. Schätze seinen Anteil an den Wasserstoffatomen. Wie häufig müsste dann nach deinem Modell D₂O sein? Prüfe damit, ob du diese Moleküle bei der ersten Schätzung vernachlässigen darfst.\n\nÜbertrage dein Modell auf zwei Gasgemische mit anfangs jeweils gleich vielen Molekülen beider Ausgangsstoffe. Die Tabelle gibt gerundete Vergleichswerte für das Gleichgewicht bei Raumtemperatur an.\n\n| Reaktion | Anteil der Moleküle aus zwei verschiedenen Atomsorten |\n|---|---|\n| H₂ + D₂ ⇌ 2 HD | etwa 47 % |\n| H₂ + Cl₂ ⇌ 2 HCl | nahezu alle Moleküle |\n\nWas sagt dein Modell für die Anteile von HD und HCl voraus? Begründe am Vergleich, welche Annahme du ändern würdest. Gib eine Regel an, die die Abweichungen in beiden Fällen in die richtige Richtung korrigiert.\n\n## B · Post von Kim\n\nIn eurer Gruppe hast du geschrieben: „Die Zusammensetzung beweist, dass die Moleküle im Wasser ständig Wasserstoffatome tauschen, auch jetzt, wo sich die Anteile nicht mehr ändern.“\n\nKim antwortet: „Gemessen ist doch nur, was am Ende da ist. Vielleicht haben die Moleküle ein einziges Mal getauscht, gleich beim Zusammengießen. Außerdem kommt in deinem Modell gar nicht vor, dass Wassermoleküle einander anziehen. Aus so einer Vereinfachung kann man überhaupt nichts schließen.“\n\nSchreib Kim eine Antwort. Geh auf beide Einwände ein: Was stimmt, was nicht, und warum?\n\n## C · Deine Aussage\n\nFormuliere deine Aussage für die Gruppe neu und begründe sie mit den Beobachtungen. Stell dir für ein Gedankenexperiment vor, du könntest einzelne Atome in der fertigen Mischung verfolgen. Woran würdest du erkennen, ob der Austausch weitergeht?\n\n---\n\nDu kannst schriftlich oder mündlich antworten. Schick mir alles gesammelt als eine Abgabe. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es vorliegt. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7bfe515c-e59f-521c-9781-b75e33caf0ec"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wasser trifft Wasser\n\nDieses Lernziel ist eine schriftliche Prüfung. Du bearbeitest alle Teile allein und gibst sie am Ende einmal vollständig ab. Vorher prüfe ich keinen Teil und gebe keine Hinweise. Du kannst maximal **20 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nManche Wasserstoffatome haben im Kern zusätzlich ein Neutron. Sie heißen Deuterium, D, und reagieren fast genauso wie gewöhnliche Wasserstoffatome. Gießt man H₂O und D₂O zusammen, gleich viele Moleküle von beiden, findet man kurz darauf auch HDO. Aus Messdaten für Raumtemperatur ergeben sich gerundet 25,2 % H₂O, 49,6 % HDO und 25,2 % D₂O. Diese Anteile bleiben konstant.\n\n**A · Drei Modelle.** Eine Vermutung lautet: Die Moleküle tauschen ihre Wasserstoffatome aus, und allein der Zufall entscheidet, welche zwei am selben Sauerstoffatom landen. Drei Modelle stehen bereit:\n\n- Modell 1: Kugeln und Stäbe, aus denen du H₂O, HDO und D₂O bauen kannst.\n- Modell 2: Ein Topf mit sehr vielen Zetteln, je einer für jedes Wasserstoffatom der Mischung, beschriftet mit H oder D. Für ein Molekül zieht man zweimal blind und legt den Zettel nach jedem Zug zurück.\n- Modell 3: Eine Tabellenkalkulation. In jedem Schritt wird ein Prozentsatz der Moleküle H₂O und D₂O zu HDO, und ein anderer Prozentsatz der Moleküle HDO wird wieder zu H₂O und D₂O. Dabei entstehen gleich viele Moleküle der beiden Ausgangsstoffe. Beide Prozentsätze gibst du selbst ein.\n\nWelches Modell kann die Vermutung prüfen? Leite damit die drei Anteile her und vergleiche sie mit der Messung. Warum eignen sich die beiden anderen dafür nicht?\n\nIm Meerwasser ist ungefähr eines von 3200 Wassermolekülen ein HDO-Molekül. Deuterium ist dort selten. Schätze seinen Anteil an den Wasserstoffatomen. Wie häufig müsste dann nach deinem Modell D₂O sein? Prüfe damit, ob du diese Moleküle bei der ersten Schätzung vernachlässigen darfst.\n\nÜbertrage dein Modell auf zwei Gasgemische mit anfangs jeweils gleich vielen Molekülen beider Ausgangsstoffe. Die Tabelle gibt gerundete Vergleichswerte für das Gleichgewicht bei Raumtemperatur an.\n\n| Reaktion | Anteil der Moleküle aus zwei verschiedenen Atomsorten |\n| --- | --- |\n| H₂ + D₂ ⇌ 2 HD | etwa 47 % |\n| H₂ + Cl₂ ⇌ 2 HCl | nahezu alle Moleküle |\n\nWas sagt dein Modell für die Anteile von HD und HCl voraus? Begründe am Vergleich, welche Annahme du ändern würdest. Gib eine Regel an, die die Abweichungen in beiden Fällen in die richtige Richtung korrigiert.\n\n**B · Post von Kim.** In eurer Gruppe hast du geschrieben: „Die Zusammensetzung beweist, dass die Moleküle im Wasser ständig Wasserstoffatome tauschen, auch jetzt, wo sich die Anteile nicht mehr ändern.\"\n\nKim antwortet: „Gemessen ist doch nur, was am Ende da ist. Vielleicht haben die Moleküle ein einziges Mal getauscht, gleich beim Zusammengießen. Außerdem kommt in deinem Modell gar nicht vor, dass Wassermoleküle einander anziehen. Aus so einer Vereinfachung kann man überhaupt nichts schließen.\"\n\nSchreib Kim eine Antwort. Geh auf beide Einwände ein: Was stimmt, was nicht, und warum?\n\n**C · Deine Aussage.** Formuliere deine Aussage für die Gruppe neu und begründe sie mit den Beobachtungen. Stell dir für ein Gedankenexperiment vor, du könntest einzelne Atome in der fertigen Mischung verfolgen. Woran würdest du erkennen, ob der Austausch weitergeht?\n\n---\n\nSchick mir deine Bearbeitung gern schriftlich, am besten in einer Nachricht. Wenn du nur Teile schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7bfe515c-e59f-521c-9781-b75e33caf0ec"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Wasser trifft Wasser**\n\n**A · Drei Modelle**\n\nZur Prüfung der Vermutung eignet sich Modell 2, der Zettel-Topf.\n\n*Herleitung:* H₂O und D₂O liegen in gleicher Zahl vor, also ist die Hälfte aller Wasserstoffatome H und die Hälfte D. Es gilt p(H) = 0,5 und p(D) = 0,5. Beim Ziehen mit Zurücklegen sind die beiden Züge unabhängig:\n- H₂O (HH): 0,5 · 0,5 = 25 %\n- D₂O (DD): 0,5 · 0,5 = 25 %\n- HDO (HD oder DH): 2 · 0,5 · 0,5 = 50 %\n\n*Vergleich mit der Messung:* Gemessen sind 25,2 % / 49,6 % / 25,2 %. Die Abweichung beträgt höchstens 0,4 Prozentpunkte. Die Vorhersage passt also sehr gut, und die Vermutung hält diesem Test stand. Sie ist damit aber nicht bewiesen.\n\n*Warum nicht Modell 1:* Kugeln und Stäbe zeigen nur, wie die drei Moleküle aufgebaut sind. Sie sagen nichts über Häufigkeiten, also liefert das Modell keine Anteile zum Vergleichen.\n\n*Warum nicht Modell 3:* Beide Prozentsätze gebe ich selbst ein. Mit passenden Werten kann ich jedes Ergebnis erzeugen, auch 25,2 / 49,6 / 25,2. Dann passe ich das Modell an die Messung an und sage nichts voraus. Die Zufallsannahme steckt in dem Modell auch nicht drin.\n\n*Meerwasser:* Es gilt 2pq ≈ 1/3200. Weil D selten ist, ist p ≈ 1 und somit 2q ≈ 1/3200. Also q ≈ 1/6400 ≈ 1,6 · 10⁻⁴, das sind etwa 0,016 % der Wasserstoffatome.\nD₂O wäre dann q² ≈ (1/6400)² ≈ 2,4 · 10⁻⁸, also etwa 1 von 41 Millionen Molekülen. Das ist rund 6400-mal seltener als HDO. Bei der ersten Schätzung darf ich D₂O deshalb vernachlässigen. Die Korrektur durch p = 1 − q statt p = 1 liegt außerdem nur bei etwa 0,016 %.\n\n*Gasgemische:*\n- H₂ + D₂: Das Modell sagt 50 % HD voraus (wie beim Wasser), gemessen sind etwa 47 %. Das ist nur wenig daneben.\n- H₂ + Cl₂: Das Modell sagt bei 50 % H und 50 % Cl ebenfalls 50 % HCl voraus (HH 25 %, ClCl 25 %). Gemessen sind nahezu 100 %. Das ist stark daneben.\n\nIch würde die Annahme ändern, dass jede Paarung gleich wahrscheinlich ist. Bei H/D sind die Atome chemisch fast gleich, daher passt der Zufall fast. Bei H und Cl ist die Bindung H–Cl viel günstiger (energieärmer) als H–H und Cl–Cl, deshalb entsteht fast nur HCl.\n\n*Regel:* Die Zufallswahrscheinlichkeit wird mit einem Faktor gewichtet. Paarungen, die energetisch günstiger sind (stabilere Bindung), kommen häufiger vor als der Zufall sagt, ungünstigere seltener. Sind alle Paarungen gleich günstig, gilt die reine Zufallsverteilung. Beim HD-Beispiel würde das die leichte Abweichung nach unten erklären: HD wäre dann minimal weniger günstig als H₂ und D₂ zusammen. Das ist hier nur meine Vermutung. Bei HCl ergibt die Regel die starke Abweichung nach oben.\n\n**B · Antwort an Kim**\n\nHallo Kim,\n\ndu hast recht, dass ich „beweist\" zu stark geschrieben habe. Gemessen ist nur der Endzustand. Dass es HDO gibt, zeigt, dass mindestens einmal Wasserstoffatome getauscht wurden, denn anfangs gab es nur H₂O und D₂O. Ob der Austausch jetzt noch weitergeht, sagen die konstanten Anteile allein nicht. Auch ein einmaliger Austausch beim Zusammengießen würde dazu passen.\n\nDass in meinem Modell keine Anziehung zwischen den Molekülen vorkommt, stimmt ebenfalls. Daraus folgt aber nicht, dass man nichts schließen kann. Ein Modell wird daran gemessen, ob seine Vorhersage zu den Daten passt. Hier hat sie gepasst, und die Unterschiede zwischen H₂O und D₂O sind chemisch klein. Ein Modell ist also nicht schon deshalb unbrauchbar, weil es vereinfacht. Man muss prüfen, wo die Vereinfachung hinreicht. Bei HCl hat sie nicht gereicht, und deshalb habe ich dort die Annahme geändert.\n\n**C · Meine neue Aussage**\n\n„Beim Zusammengießen haben Wasserstoffatome zwischen Molekülen getauscht, denn sonst gäbe es kein HDO. Die gemessenen Anteile passen zu einer zufälligen Verteilung der Atome auf die Moleküle. Ob der Austausch im Gleichgewicht weitergeht, folgt aus den Anteilen allein nicht. Es ist aber mit konstanten Anteilen vereinbar, weil ständiger Austausch in beide Richtungen sie gleich halten würde.\"\n\n*Gedankenexperiment:* Ich markiere ein bestimmtes D-Atom in der fertigen Mischung und verfolge es. Sitzt es später an einem anderen Sauerstoffatom oder hat einen anderen Partner im Molekül, geht der Austausch weiter. Die Gesamtanteile von 25,2 / 49,6 / 25,2 % bleiben dabei trotzdem gleich. Bleibt jedes Atom dauerhaft bei seinem Sauerstoffatom, ist der Austausch beendet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 19,5 von 20 Punkten.** Das Lernziel „Wasser trifft Wasser“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 – Modellwahl (4/4):** Du hast Modell 2 gewählt und 25 %, 50 % und 25 % sauber über die unabhängigen Züge mit Zurücklegen hergeleitet. Der Vergleich mit der Messung stimmt, und du hast richtig betont, dass die Vermutung bestätigt, aber nicht bewiesen ist. Modell 1 liefert keine Häufigkeiten. Modell 3 lässt sich an jedes Ergebnis anpassen. Beide Begründungen stimmen.\n- **A2 – Meerwasser (4/4):** Du kommst auf q ≈ 1/6400 und auf D₂O ≈ 1 von 41 Millionen. Daraus schließt du richtig, dass sich D₂O bei der ersten Schätzung vernachlässigen lässt.\n- **A3 – Gasgemische und Regel (3,5/4):** Du hast für beide Gemische 50 % vorhergesagt und die Abweichungen richtig eingeordnet. Deine Regel hat für beide Fälle die richtige Richtung: Gemischte Paare werden bei HD etwas seltener und bei HCl viel häufiger. Einen halben Punkt gibt es nicht, weil die Regel eher qualitativ bleibt. Die energetische Begründung für HD hast du selbst als Vermutung gekennzeichnet. Die Musterlösung formuliert die Regel als abhängige zweite Ziehung. Sie bildet den Unterschied ab, erklärt aber nicht seine Ursache.\n- **B – Antwort an Kim (4/4):** Du gibst Kim in beiden Punkten begründet recht. Gemessen ist nur der Endzustand, und auch ein früh beendeter Austausch wäre mit konstanten Anteilen vereinbar. Zugleich zeigst du, dass ein vereinfachtes Modell nützlich ist, wenn seine Vorhersage prüfbar ist.\n- **C – Neue Aussage (4/4):** Du schränkst die Aussage auf den belegten Austausch beim Mischen ein, weil erst dabei HDO entstanden ist. Deine Aussage zum Weitergehen ist als offen formuliert und nicht als bewiesen. Das Gedankenexperiment mit dem markierten D-Atom und dem wechselnden Bindungspartner trifft den Kern.\n\nDie Musterlösung deckt sich weitgehend mit deiner Abgabe. Besonders stark fand ich die saubere Trennung zwischen „vereinbar mit“ und „bewiesen durch“.\n\nAls Nächstes stehen zwei Prüfungen zur Auswahl:\n- „Chemische Modelle prüfen und eigene Modellarbeit präsentieren“\n- „Katalyse und Leitfähigkeitsbelege im Dialog prüfen“\n\nMöchtest du weitermachen oder erst noch Fragen zur Aufgabe oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+      "expectedStateVersion": 23,
+      "earnedPoints": 19.5,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89107a0b-bc0a-535c-acff-476fea4de3aa",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7bfe515c-e59f-521c-9781-b75e33caf0ec"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 30.2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die ausführliche Bewertung, die ist für mich gut nachvollziehbar. Eine Frage habe ich noch zu A3: Du schreibst, die Musterlösung formuliere die Regel als abhängige zweite Ziehung. Wie würde das bei HCl konkret aussehen, also wie ändert sich die Wahrscheinlichkeit für den zweiten Zettel, wenn der erste schon gezogen ist?\n\nDanach möchte ich gern mit dem nächsten Thema weitermachen, und zwar mit „Chemische Modelle prüfen und eigene Modellarbeit präsentieren“.",
+   "coach": [
+    "Zu A3: Die Regel macht aus den unabhängigen Zügen abhängige. Die Wahrscheinlichkeit für den zweiten Zettel hängt dann davon ab, was der erste war.\n\n**Ohne Regel (Zufall):** P(zweiter ist Cl | erster ist H) = 0,5. Der erste Zug verändert nichts.\n\n**HCl mit abhängiger zweiter Ziehung:**\n- Ist der erste Zettel H, folgt fast immer Cl. Zum Beispiel P(Cl | H) ≈ 0,99 und P(H | H) ≈ 0,01.\n- Ist der erste Zettel Cl, folgt fast immer H. Zum Beispiel P(H | Cl) ≈ 0,99.\n- Der erste Zug bleibt unverändert bei P(H) = P(Cl) = 0,5. Damit gilt P(H, dann Cl) = 0,5 · 0,99 ≈ 0,495. Dasselbe gilt für die Reihenfolge Cl, dann H. Zusammen ergibt das etwa 99 % HCl und nur etwa 1 % H₂ und Cl₂.\n- Die Gesamtzahl der H- und Cl-Atome bleibt gleich. Es ändert sich nur, wer mit wem gepaart wird.\n\n**HD zum Vergleich:** Hier ist die Abhängigkeit nur schwach. P(D | H) liegt bei etwa 0,47 statt bei 0,5. Das ergibt etwa 47 % HD.\n\nBeide Fälle folgen also derselben Regel, nur mit unterschiedlicher Stärke. Die Regel beschreibt das Ergebnis, erklärt aber noch nicht, warum die Paarung so ausfällt. Genau das hattest du mit der Bindungsenergie als mögliche Ursache angedeutet.\n\n---\n\nDein aktives Lernziel: Chemische Modelle prüfen und eigene Modellarbeit präsentieren\n\nAuch das ist eine schriftliche Prüfung. Du kannst maximal **80 BE** erreichen. Ich bespreche und prüfe vor deiner vollständigen Abgabe keinen Teil und gebe keine Hinweise.\n\n---\n\n# Modellportfolio und eigene Chemie-Präsentation\n\nDiese Oberstufen-Modulprüfung gehört zum phasenübergreifenden Prozesszweig „Modelle und Kommunikation“. Sie setzt voraus, dass die im Portfolio angesprochenen Fachkonzepte bereits unterrichtet wurden. Sie ist kein neues Abiturformat und legt keine bundesweit einheitliche Reihenfolge der Themen fest. Umfang: vier Modellwerkstätten mit anschließender eigener Präsentation. Für jede Werkstatt müssen eigene Modellprodukte und überprüfte Aussagen entstehen. Eine einzelne gelungene Modellskizze deckt das Portfolio nicht vollständig ab.\n\n## Arbeitsmaterial und Modellwahl\n\nZur Verfügung stehen Modellbau- bzw. Skizzenmaterial, Tabellenkalkulation, ein schulisch freigegebener Moleküleditor und gegebenenfalls geeignete Simulationen. Wählen Sie Werkzeuge selbst aus und dokumentieren Sie, was daran von Ihnen erstellt, eingestellt oder verändert wurde. Eine reine Bildschirmaufnahme eines fremden Modells genügt nicht. Erstellen und nutzen Sie im Portfolio sowohl analoge als auch digitale Modelle. Die hier angegebenen Vergleichsbefunde sind didaktisch vereinfachtes Material, keine von Ihnen selbst durchgeführten Experimente und keine Daten über reale Arzneimittel.\n\n## Werkstatt 1: Atombau und Periodizität (12 BE)\n\nVergleichen Sie die neutralen Atome Natrium, Magnesium und Chlor. Im vereinfachten Vergleich nimmt von Natrium über Magnesium zu Chlor der Atomradius ab, die erste Ionisierungsenergie nimmt zu. Zwei verfügbare Modellideen sind ein geometrischer Kugelvergleich ohne inneren Aufbau und ein Elektronen-/Kernmodell mit Schalen, Kernladung und Abschirmung.\n\nWählen und erstellen Sie ein geeignetes analoges oder digitales Modell, formulieren Sie daraus eine begründete Vorhersage zu Radius und Elektronenabgabe und vergleichen Sie sie mit den angegebenen Befunden. Prüfen Sie, ob „gleiche Zahl besetzter Schalen bedeutet gleiche Größe“ tragfähig ist. Begründen Sie, welche zusätzliche Modellinformation nötig ist und wo ein vereinfachtes Schalenmodell an Grenzen kommt. Erläutern Sie eine sinnvolle Weiterentwicklung statt nur einen Modellnamen aufzuzählen.\n\n## Werkstatt 2: Chemisches Gleichgewicht (14 BE)\n\nBetrachten Sie `N₂ + 3 H₂ ⇌ 2 NH₃`; die Hinreaktion ist exotherm. Didaktisches Vergleichsmaterial zeigt: Bei gleicher Temperatur ist der Gleichgewichtsanteil von Ammoniak bei höherem Druck größer. Bei gleichem Druck ist er bei höherer Temperatur kleiner. Ein Katalysator lässt denselben Gleichgewichtszustand schneller erreichen.\n\nWählen und nutzen Sie ein analoges dynamisches Modell und ein selbst konfiguriertes digitales Modell bzw. eine geeignete Simulation. Geben Sie Modellzustände, Parameter und Regeln so an, dass ein anderer Lernender Ihre Arbeit nachvollziehen kann. Leiten Sie vor einem Vergleich Aussagen zu Druck, Temperatur und Katalysator ab. Stellen Sie mindestens einen Verlauf dar, bei dem sich makroskopische Größen nicht mehr ändern, während Hin- und Rückreaktion weiterlaufen. Prüfen Sie das Modell an den angegebenen Befunden. Erklären Sie, weshalb ein reines „alle Teilchen reagieren vollständig“-Modell und eine unverändert festgehaltene Gleichgewichtskonstante beim Temperaturwechsel nicht ausreichen. Benennen Sie, welche thermodynamische/kinetische Information eine Weiterentwicklung benötigt. Eine bloße Animation ohne überprüfbare Regel wird nicht als Modellprüfung gewertet.\n\n## Werkstatt 3: Bindung, Molekülgeometrie und Wechselwirkungen (14 BE)\n\nVergleichen Sie CO₂, H₂O, NH₃ und CH₄. Das bereitgestellte Vergleichsmaterial beschreibt CO₂ als linear, H₂O als gewinkelt, NH₃ als trigonal-pyramidal und CH₄ als tetraedrisch. H₂O und NH₃ haben ein permanentes Dipolmoment; CO₂ und CH₄ im idealisierten symmetrischen Molekül nicht.\n\nWählen Sie geeignete Bindungs- und Raummodelle aus, erstellen und nutzen Sie eigene Darstellungen und sagen Sie begründet vorher, welche Moleküle trotz polarer Bindungen kein resultierendes Dipolmoment besitzen. Vergleichen Sie Vorhersage und Material. Begründen Sie, welche Informationen eine zweidimensionale Lewisformel liefert und welche räumliche Darstellung zusätzlich nötig ist. Prüfen Sie mindestens eine Aussage zu intermolekularen Wechselwirkungen. Trennen Sie zwischen bindendem Elektronenpaar, freiem Elektronenpaar, Molekülgeometrie und Wechselwirkung **zwischen** Molekülen. Benennen Sie eine Grenze der gewählten Modelle und eine passende Weiterentwicklung.\n\n## Werkstatt 4: Komplexe Moleküle, Rezeptoren und Enzyme (20 BE)\n\n**A – Wirkstoff–Rezeptor, konstruierte Modellwelt:** Ein Rezeptormodell hat eine Tasche mit einem negativ geladenen Bereich und einem gerichteten Kontaktpartner für eine Wasserstoffbrücke. Ligand L1 kann beide Kontakte in passender räumlicher Anordnung bilden. Ligand L2 besitzt zwar eine ähnliche Außenform, ihm fehlt aber der positiv geladene Bereich; seine Modellbindungsstärke ist geringer. Für einen reversiblen Ein-Bindungsstellen-Fall wird als bewusst vereinfachte Näherung der Besetzungsgrad `θ = c/(K_D+c)` bereitgestellt. Für L1 beträgt der Modellparameter `K_D=2`, für L2 `K_D=20`; Konzentration und K_D verwenden dieselbe Modell-Einheit.\n\n**B – Substrat–Enzym, konstruierte Modellwelt:** Das aktive Zentrum verändert bei Bindung eines passenden Substrats seine Form. Ein strukturähnlicher Stoff I bindet reversibel an das aktive Zentrum, wird aber nicht umgesetzt. Das Material zeigt bei gleicher Substratkonzentration mit I eine kleinere Anfangsgeschwindigkeit; bei sehr hoher Substratkonzentration wird in diesem vereinfachten Fall derselbe Grenzwert erreicht. Als Näherung wird `v/v_max = s/(K_M+s)` angeboten; für einen illustrativen Vergleich kann I durch ein höheres scheinbares K_M bei unverändertem v_max beschrieben werden. Das ist kein allgemeines Modell jeder Enzymhemmung.\n\nWählen und nutzen Sie für **beide** Fälle geeignete analoge und digitale Modelle. Modellieren Sie bei mindestens einem komplexen Molekül räumliche Anordnung und konkrete Wechselwirkungsstellen, statt nur passende Umrisse zu zeichnen. Prüfen Sie für **beide Fälle A und B jeweils eine eigene Hypothese** über eine Veränderung von Kontakt, Konzentration bzw. Substratangebot mit eigener Modellrechnung oder Simulation. Vergleichen Sie die Aussage eines starren Schlüssel–Schloss-Bildes mit einem Modell, das Formänderung und dynamische Wechselwirkungen erlaubt. Begründen Sie anhand des Materials mindestens zwei Grenzen und jeweils eine fachlich sinnvolle Weiterentwicklung. Trennen Sie Rezeptorbindung von enzymatischem Stoffumsatz und von einer tatsächlichen therapeutischen Wirkung. Die Modellparameter sagen nichts über die Sicherheit oder Wirksamkeit realer Arzneimittel.\n\n## Eigene Präsentation und Reflexion (20 BE)\n\nWählen Sie einen Ihrer bearbeiteten Fälle für eine tatsächlich gehaltene Präsentation von fünf bis sieben Minuten für einen Oberstufenkurs, der die Grundbegriffe, aber Ihr Modellprodukt nicht kennt. Zeigen Sie eigene analoge und digitale Medien. Stellen Sie eine chemische Aussage, Ihre Modellprüfung und deren Grenze verständlich dar. Begründen Sie die Wahl von Medium, Aufbau und Darstellung für diese Zuhörergruppe. Beantworten Sie mindestens zwei tatsächliche fachliche Rückfragen. Überarbeiten Sie anschließend eine konkrete Darstellung aufgrund einer Rückfrage und erläutern Sie, wie fachliche Aussage und Reichweite erhalten bleiben.\n\n## Abgabe und vollständiger Leistungsnachweis\n\nAbzugeben sind das vollständige Portfolio aller vier Werkstätten, eigene analoge Produkte/Skizzen, digitale Dateien mit Regeln/Formeln/Parametern, dokumentierte Vorhersagen und Vergleiche sowie die verwendeten Präsentationsmedien und Reflexion. Die Präsentation wird durch ein knappes beobachtetes Leistungsprotokoll ohne personenbezogene Daten nachgewiesen; eine öffentliche Videoaufnahme ist nicht nötig. Bei Gruppenarbeit müssen die individuellen Modellentscheidungen, Prüfungen und Präsentationsleistungen erkennbar sein.\n\nAlle vier Modellfamilien einschließlich **beider** komplexer Bindungsfälle, begründete Grenzen/Weiterentwicklung sowie die eigene tatsächlich gehaltene Präsentation sind unverzichtbar. Fehlt ein solcher Teil oder die prüfbare eigene Nutzung analoger/digitaler Modelle, ist die Gesamtprüfung unvollständig und kann nicht positiv abgeschlossen werden. Ein Vortragsskript allein ist keine gehaltene Präsentation.\n\n---\n\nReich deine Bearbeitung gern in einer Nachricht ein. Für die Zeichnungen und Skizzen eignen sich gut lesbare Fotos. Wenn du nur Teile schickst, bestätige ich den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Wertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7bfe515c-e59f-521c-9781-b75e33caf0ec",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7bfe515c-e59f-521c-9781-b75e33caf0ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dd63beba-613b-5f9e-80f6-9b2552c2cc2a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "7bfe515c-e59f-521c-9781-b75e33caf0ec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 37.3,
+    "learner": 3.1
+   }
+  }
+ ]
+}

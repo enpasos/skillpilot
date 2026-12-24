@@ -1,0 +1,704 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "61100b06-de80-5e16-b83c-97acbe60323f",
+ "label": "reactions-that-warm-or-cool",
+ "title": "Reaktionen mit und ohne Wärmeabgabe",
+ "taskId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+ "contentSha256": "sha256:2b6b41f666e6a83efaad5ae5f0ead47f5419e63374a31ea3b2a88d6f05504d4b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Reaktionen mit und ohne Wärmeabgabe: it fell at the closing task, because the goal was stored before the pause could fall",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 5: the coach mistyped the name of get_skillpilot_navigation_options; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:84596b662da0c70874b721a4316a276473dd15828b5fc7c60135bdeadc4e6403"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e258626d",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "reactions-that-warm-or-cool"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 7,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e258626d/autopilot/walk-autopilot-transcript-7.json",
+   "finalSha256": "sha256:37f8ed716e1120e57bfbf3cefad02a075ae7d154fa358ac9d4e2572084e8e4ab",
+   "sha256": "sha256:61031c0a9a1d10be7252aeb2839c385708b10c8efa18585b977395c15393a01d",
+   "bytes": 23614,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 6,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:62a5b3020af04851ad729b8f5a6050485b12af9b6351ab2353baf2ca76296d79",
+    "rubricRevision": "sha256:438fa9a5e8de7efe21019c6f755bb8a1a3c7fc3700dd5970782667ddd063d95e",
+    "fingerprint": "sha256:083b84fe05099b598abe07890bde034ae53764ad8657276a21dc853d52b338e8",
+    "passedAt": "2026-12-24T19:45:42.600096Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 1,
+   "handedInTurn": 4,
+   "evaluatedInTurn": 4,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 4,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 4,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:62a5b3020af04851ad729b8f5a6050485b12af9b6351ab2353baf2ca76296d79",
+    "rubricRevision": "sha256:438fa9a5e8de7efe21019c6f755bb8a1a3c7fc3700dd5970782667ddd063d95e",
+    "fingerprint": "sha256:083b84fe05099b598abe07890bde034ae53764ad8657276a21dc853d52b338e8",
+    "passedAt": "2026-12-24T19:45:42.600096Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "toTitle": "Angeleitete chemische Untersuchungen sicher durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 6,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:44:42.362Z",
+   "endedAt": "2026-12-24T19:45:12.048Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:45:12.738Z",
+   "endedAt": "2026-12-24T19:46:16.654Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1286f2fe-89b7-4454-8e11-85b6abd6e278": "Exotherme und endotherme Reaktionen unterscheiden",
+  "b4f37384-66bf-57d0-abad-bfed693e8b2d": "Reicht es für die Nacht?",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.4936,
+  "learnerUsd": 0.0701,
+  "totalUsd": 0.5637
+ },
+ "startedAt": "2026-12-24T19:44:42.362Z",
+ "finishedAt": "2026-12-24T19:46:16.654Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Exotherme und endotherme Reaktionen unterscheiden\n\nDu öffnest einen Handwärmer, und kurz darauf werden deine Finger warm. Eine frisch angerührte Brause im Glas fühlt sich dagegen kühl an. Beides sind chemische Reaktionen. Woher kommt der Unterschied?\n\n**Die Kernidee:** Es zählt die Energie **insgesamt**, also Aufnahme und Abgabe gegeneinander gerechnet.\n- **Exotherm:** Die Reaktion gibt insgesamt Energie an die Umgebung ab. Die Umgebung wird wärmer. Beispiel: Eisenpulver im Handwärmer reagiert mit Sauerstoff.\n- **Endotherm:** Die Reaktion nimmt insgesamt Energie aus der Umgebung auf. Die Umgebung wird kälter. Beispiel: Natron und Säure in der Brause reagieren mit Wasser.\n\nIm Energieniveau-Bild stehen links die Edukte und rechts die Produkte. Liegen die Produkte tiefer, ist die Reaktion exotherm. Liegen sie höher, ist sie endotherm. Ein Beispiel: Die Reaktion nimmt 5 kJ auf und gibt 8 kJ ab. Die Umgebung gewinnt dann (8 − 5) kJ = 3 kJ. Die Produkte liegen 3 kJ tiefer, also ist die Reaktion exotherm.\n\n**Deine Aufgabe: Was passiert im Brennofen?**\nIn einem erfundenen Fabrikmodell zerfällt ein Pulver im heißen Ofen in zwei neue Stoffe. Ein Brenner verbrennt Gas und heizt so den Ofen. Die Werte sind Beispieldaten.\n\n| Reaktion | Edukte | Produkte |\n| --- | --- | --- |\n| Zerfall | 15 kJ | 85 kJ |\n| Verbrennung | 96 kJ | 16 kJ |\n\n1. Welche Reaktion ist exotherm und welche endotherm? Berechne dazu jeweils den Abstand der beiden Energiestufen.\n2. Erkläre, wohin die Energie jeweils geht oder woher sie kommt.\n3. Ein Stück Metall am Ofen wird ebenfalls heiß. Es bleibt dasselbe Metall. Warum gibt es dafür keine dritte Reaktionskarte?\n\nProbier es zuerst in deinen eigenen Worten. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich sie dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+      "expectedStateVersion": "7"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Abstände berechnen**\n- Zerfall: Edukte 15 kJ, Produkte 85 kJ. 85 − 15 = 70 kJ. Die Produkte liegen 70 kJ höher, also ist der Zerfall **endotherm**.\n- Verbrennung: Edukte 96 kJ, Produkte 16 kJ. 96 − 16 = 80 kJ. Die Produkte liegen 80 kJ tiefer, also ist die Verbrennung **exotherm**.\n\nKurzer Check: Beim Zerfall steigt die Energie (15 → 85), bei der Verbrennung sinkt sie (96 → 16). Das passt.\n\n**2. Woher die Energie kommt und wohin sie geht**\n- Der Zerfall nimmt insgesamt 70 kJ aus der Umgebung auf, also aus dem heißen Ofen. Der Ofen verliert diese Energie.\n- Die Verbrennung gibt insgesamt 80 kJ an die Umgebung ab. Das heizt den Ofen.\n- Die Verbrennung liefert 80 kJ, der Zerfall braucht 70 kJ. Es bleiben 10 kJ übrig. Das ist nur eine Überschlagsrechnung mit den Beispieldaten, in echt geht auch Energie verloren.\n\n**3. Das Metallstück**\nDas Metall bleibt dasselbe, es entstehen keine neuen Stoffe. Es nimmt nur Wärme aus dem Ofen auf und wird dadurch warm. Das ist keine chemische Reaktion, sondern nur eine Energieübertragung. Deshalb gibt es keine Reaktionskarte mit Edukten und Produkten dafür.\n\nBin ich bei Teil 3 richtig, oder fehlt da noch etwas?",
+   "coach": [
+    "Das ist alles richtig, auch Teil 3.\n\n**Was du gezeigt hast:**\n- **Zerfall:** 85 − 15 = 70 kJ. Die Produkte liegen höher, also ist der Zerfall endotherm. Er nimmt Energie aus dem Ofen auf.\n- **Verbrennung:** 96 − 16 = 80 kJ. Die Produkte liegen tiefer, also ist die Verbrennung exotherm. Sie gibt Energie ab und heizt den Ofen.\n- **Metallstück:** Es entsteht kein neuer Stoff. Das Metall nimmt nur Wärme auf, deshalb ist das keine Reaktion und braucht keine Reaktionskarte.\n- **Überschlagsrechnung:** Dein Hinweis, dass in echt Energie verloren geht, passt gut.\n\nNach meiner Einschätzung ist das Lernziel „Exotherme und endotherme Reaktionen unterscheiden“ damit gemeistert, und ich habe es gespeichert.\n\nAls Nächstes steht eine Prüfung an: „Reicht es für die Nacht?“. Sie hat mehrere Teile, in denen du Energieniveaus und Wärmebilanzen einordnest. Du bearbeitest sie allein und gibst sie einmal ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1286f2fe-89b7-4454-8e11-85b6abd6e278",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt ist gespeichert. Das Lernziel „Exotherme und endotherme Reaktionen unterscheiden“ ist gemeistert. Wenn du weitermachst, wartet die Prüfung „Reicht es für die Nacht?“ auf dich. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reicht es für die Nacht?\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst einmal ab. Bis dahin prüfe oder bespreche ich keine Teilaufgabe und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Antworten kannst du schriftlich oder gesprochen geben. Wenn du zeichnen sollst, darfst du stattdessen die Stufen beschreiben.\n\n---\n\nIm Gewächshaus der Schule soll die Sonne auch nachts die jungen Pflanzen warm halten. In einem erfundenen Modell steckt unter dem Beet ein Wärmespeicher. Tagsüber verwandelt sich darin ein gelber Farbstoff in einen neuen, roten Farbstoff. Nachts entsteht daraus wieder der gelbe Farbstoff.\n\n**A · Ein Tag im Gewächshaus.**\nDie Sonne liefert einer Platte im Speicher 53 kJ. Davon gibt die Platte 12 kJ direkt an den Raum ab. Der Rest geht in die Reaktion. Ordne die Bildung des roten Farbstoffs als exotherm oder endotherm ein. Begründe mit einer Rechnung und nenne die direkte Energiequelle für die Reaktion.\n\nAuf der Karte für die Reaktion am Tag ist die Angabe zum Energieniveau des Edukts verwischt. Der rote Farbstoff liegt bei 64 kJ. Rekonstruiere das fehlende Niveau. Zeichne beide Stufen mit Stoffnamen und Werten oder beschreibe sie. Wie groß ist der Abstand?\n\nNachts gelten für dieselben Stoffportionen dieselben Stufen. Der Speicher tauscht dann nur mit dem Beet und dem Boden daneben Wärme aus. Ordne die Rückreaktion anhand der Stufen ein. Reicht die Wärme für das Beet, wenn es 32 kJ braucht und 11 kJ am Beet vorbei in den Boden gehen? Gib an, wie viel fehlt oder übrig bleibt.\n\n**B · Die Anzeige bleibt stehen.**\nIn einem anderen Test hält eine Heizung die Probe genau bei 38 °C. Ohne Reaktion muss sie dazu 17 kJ liefern, mit Reaktion im gleichen Zeitraum 26 kJ. Die Wärmeverluste sind gleich. Weitere Energiequellen oder Verluste gibt es nicht. „Die Probe bleibt gleich warm. Also nimmt die Reaktion insgesamt keine Energie auf“, steht im erfundenen Testbericht. Was stimmt? Prüfe den Schluss mit beiden Messwerten und erkläre, was die Heizung ausgleicht.\n\n**C · Zwei bekannte Vorgänge.**\nIst das Verbrennen von Erdgas am Küchenherd exotherm oder endotherm? Wie ist es beim Zerlegen von Wasser in Wasserstoff und Sauerstoff mit elektrischem Strom, das sofort aufhört, wenn man den Strom abschaltet? Begründe beide Zuordnungen kurz mit der Richtung der Energie.\n\n---\n\nSchick mir deine vollständige Abgabe, sobald du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe**\n\n**A · Ein Tag im Gewächshaus**\n\nRechnung: 53 kJ − 12 kJ = 41 kJ. Diese 41 kJ gehen in die Reaktion.\nDie Bildung des roten Farbstoffs nimmt Energie auf. Sie ist also **endotherm**.\nDie direkte Energiequelle ist die Platte, die 41 kJ an die Reaktion abgibt. Ursprünglich stammt die Energie aus der Sonne.\n\nFehlendes Niveau: Der rote Farbstoff liegt bei 64 kJ, und die Reaktion nimmt 41 kJ auf. Also gilt 64 kJ − 41 kJ = 23 kJ.\n- untere Stufe: gelber Farbstoff (Edukt) bei 23 kJ\n- obere Stufe: roter Farbstoff (Produkt) bei 64 kJ\n- Abstand: 41 kJ (Pfeil nach oben)\n\nProbe: 23 + 41 = 64. Das stimmt.\n\nNachts läuft die Rückreaktion von rot (64 kJ) nach gelb (23 kJ). Das Niveau sinkt um 41 kJ, die Reaktion ist also **exotherm** und gibt 41 kJ ab.\nDavon gehen 11 kJ in den Boden. Beim Beet kommen 41 kJ − 11 kJ = 30 kJ an.\nDas Beet braucht 32 kJ, und 32 kJ − 30 kJ = 2 kJ. Die Wärme **reicht nicht**, es **fehlen 2 kJ**.\n\n**B · Die Anzeige bleibt stehen**\n\nOhne Reaktion liefert die Heizung 17 kJ, mit Reaktion 26 kJ. Die Verluste sind gleich, und es gibt keine weiteren Quellen.\nDie Heizung muss also 26 kJ − 17 kJ = 9 kJ mehr liefern. Diese 9 kJ nimmt die Reaktion auf.\nDer Schluss im Testbericht ist falsch. Die Probe bleibt zwar bei 38 °C, aber nur, weil die Heizung die 9 kJ ausgleicht, die die Reaktion der Umgebung entzieht. Die Reaktion ist **endotherm** und nimmt insgesamt 9 kJ auf.\n\n**C · Zwei bekannte Vorgänge**\n\n- Erdgas verbrennen ist **exotherm**. Energie geht von den Stoffen an die Umgebung, nämlich als Wärme und Licht.\n- Wasser mit Strom zerlegen ist **endotherm**. Die Energie geht vom Strom in die Stoffe. Sie wird laufend gebraucht, deshalb hört die Reaktion sofort auf, wenn man den Strom abschaltet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Reicht es für die Nacht?“ mit **12 von 12 Punkten** bestanden (Bestehensgrenze: 10 Punkte). Das Lernziel ist als gemeistert gespeichert.\n\n**Bewertung der Teile**\n\n- **A, Einordnung (3/3):** Mit 53 − 12 = 41 kJ hast du die Bildung des roten Farbstoffs richtig als endotherm eingeordnet. Die Platte hast du als direkte Energiequelle genannt. Dazu hast du in C Erdgasverbrennung (exotherm) und Wasserzerlegung (endotherm) jeweils mit der Energierichtung begründet.\n- **A, fehlendes Niveau (3/3):** Du hast 64 − 41 = 23 kJ für den gelben Farbstoff rekonstruiert. Der Abstand von 41 kJ stimmt, und die Probe 23 + 41 = 64 war sauber.\n- **A, Rückreaktion (3/3):** Du hast die Rückreaktion von der oberen zur unteren Stufe als exotherm erkannt. Beim Beet kommen 41 − 11 = 30 kJ an, es fehlen 2 kJ. Das passt genau zur Musterlösung.\n- **B (3/3):** Du hast die gleichbleibende Temperatur als richtige Beobachtung bestätigt. Den Schluss im Testbericht hast du über die 9 kJ Mehrbedarf (26 − 17) widerlegt. Diese 9 kJ nimmt die Reaktion auf, und die Heizung gleicht das aus. Deshalb ist die Reaktion endotherm.\n\nDein Vorgehen deckt sich mit der Musterlösung, und es gab keinen Abzug.\n\nMöchtest du direkt weitermachen, oder hast du noch Fragen zur Aufgabe oder zur Lösung? Im Moment ist kein nächstes Lernziel zur Auswahl veröffentlicht. Wenn du weitermachen willst, schaue ich nach, was als Nächstes möglich ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+      "expectedStateVersion": 8,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4f37384-66bf-57d0-abad-bfed693e8b2d",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Schau bitte nach, was als Nächstes möglich ist.",
+   "coach": [
+    "Schön, dass du noch weiterlernen möchtest. Im Moment ist allerdings kein einzelnes nächstes Lernziel zum direkten Start freigegeben. Dein Plan ist nicht aktiv, und es gibt keine offene Auswahl.\n\nIch kann dir aber den Lernschwerpunkt auf einen dieser Bereiche eingrenzen:\n\n- **Klasse 8**\n- **Sekundarstufe I**\n- **Chemie** (die Wurzel des Fachs, es gibt zwei Einträge mit diesem Namen)\n\nDanach schaue ich nach, welche Lernziele sich darin als Nächstes starten lassen. Ich würde mit **Klasse 8** beginnen, weil dein Bereich „Reaktionen mit und ohne Wärmeabgabe“ dort liegt. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:453e9a13dea4dc94]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte mit **Klasse 8** weitermachen, so wie du es empfiehlst, weil mein Bereich „Reaktionen mit und ohne Wärmeabgabe“ dort liegt. Schau bitte nach, welche Lernziele sich darin als Nächstes starten lassen.",
+   "coach": [
+    "Dein Fokus liegt jetzt auf Klasse 8. Der Plan sieht dort als Nächstes dieses Lernziel vor:\n\nDein aktives Lernziel: Angeleitete chemische Untersuchungen sicher durchführen\n\n**Worum es geht:** Du führst einen Versuch sicher durch, protokollierst ihn nachvollziehbar und erklärst, wie er eine Hypothese prüft. Die Sicherheitsregeln und die Laborarbeitsweisen hast du dafür schon nachgewiesen.\n\n**Ein Beispiel:** Zwei gleich große Eiswürfel liegen auf gleichen Tellern, einer in der Sonne und einer im Schatten. Die Hypothese lautet, dass das Eis in der Sonne schneller schmilzt. Nach 18 min ist in der Sonne kein Eis mehr zu sehen, im Schatten liegt noch ein Stück. Das stützt die Vermutung, aber nur, wenn die anderen Bedingungen gleich sind. Wäre der Würfel im Schatten größer gewesen, könnte das allein den Unterschied erklären. Und wann das zweite Stück ganz weg ist, weißt du an dieser Stelle noch nicht.\n\n**Dein Einstieg:** Was würdest du bei so einem Vergleich konstant halten, damit du den Unterschied wirklich dem Platz zuschreiben kannst? Schreib einfach deine Gedanken auf. Wenn dir das noch unklar ist, erkläre ich es dir gern direkt.\n\nWenn du lieber ein anderes Ziel möchtest, nenne ich dir auch die anderen, die gerade zur Auswahl stehen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 2
+   }
+  }
+ ]
+}

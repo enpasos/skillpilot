@@ -1,0 +1,850 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "7b923ade-1acc-524f-9fb5-cc4e328bc158",
+ "label": "analysing-and-hardening-fats",
+ "title": "Fette untersuchen und härten",
+ "taskId": "2cc5ff0d-4552-5826-9c89-23ddddc499f3",
+ "contentSha256": "sha256:0db5e24dab60502c2c82e28ac16321c03b875293196b9fcb7f5f46661c3a0311",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order analysing-and-hardening-fats: goals outside the block became active before its closing task: 95cff878-b85e-53d8-84bc-132c8bf4cf71"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6a4833a3cef66d3e903e739c9d14bb401d4b493a4b7ba7d8ca691199b7f29b71"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-76eeadd8",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "analysing-and-hardening-fats"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-76eeadd8/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:f9262de066cbfcef6c00b1ec62074096e3979a0285d33f3059e2240717cb36cc",
+   "sha256": "sha256:1f8e58f25e8c2bff700fcf22fef6f02b29d5c9f95ccffd420ab66af56a5b0271",
+   "bytes": 79523,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 44,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "95cff878-b85e-53d8-84bc-132c8bf4cf71"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2cc5ff0d-4552-5826-9c89-23ddddc499f3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:94223806c3c42a4073d8184b8f57b270b420e1a71ae724d986a49b976d12ca19",
+    "rubricRevision": "sha256:3b1e941eb5e8997a171e5716b7fae52d42b39eb001857e897837bb5e59a7cea5",
+    "fingerprint": "sha256:7ccc357ac590cc6c8b253db6d648c3a97d5512b39f8bb5e8ea206f03cde17c84",
+    "passedAt": "2026-12-24T20:02:31.874040Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 0.973,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:94223806c3c42a4073d8184b8f57b270b420e1a71ae724d986a49b976d12ca19",
+    "rubricRevision": "sha256:3b1e941eb5e8997a171e5716b7fae52d42b39eb001857e897837bb5e59a7cea5",
+    "fingerprint": "sha256:7ccc357ac590cc6c8b253db6d648c3a97d5512b39f8bb5e8ea206f03cde17c84",
+    "passedAt": "2026-12-24T20:02:31.874040Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+   "toTitle": "Fettverwendung kriteriengeleitet bewerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "95cff878-b85e-53d8-84bc-132c8bf4cf71",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "2cc5ff0d-4552-5826-9c89-23ddddc499f3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:57:01.305Z",
+   "endedAt": "2026-12-24T19:58:01.504Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:58:02.786Z",
+   "endedAt": "2026-12-24T20:03:15.036Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "78621f85-a873-51ba-924a-2c9e077c5acb": "Fettkennzahlen strukturbezogen auswerten",
+  "17772924-46b6-5747-a77b-a8c6944d109d": "Fetthärtung als katalytische Addition erklären",
+  "2cc5ff0d-4552-5826-9c89-23ddddc499f3": "Das Fett in der Waffelfüllung",
+  "95cff878-b85e-53d8-84bc-132c8bf4cf71": "Fettkennzahlen und Hydrierung am Strukturmodell erklären",
+  "7371c82e-6668-5ddc-ba78-347113fcddf8": "Fettverwendung kriteriengeleitet bewerten",
+  "0959eef2-3c7d-5b33-a109-ddf332a5dbd9": "Pflanzenölkraftstoffe strukturbezogen einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.896,
+  "learnerUsd": 0.6165,
+  "totalUsd": 1.5125
+ },
+ "startedAt": "2026-12-24T19:57:01.305Z",
+ "finishedAt": "2026-12-24T20:03:15.036Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fettkennzahlen strukturbezogen auswerten\n\nEin Speiseöl riecht nach einiger Zeit ranzig, ein anderes bleibt frisch. Im Labor gehören zu jedem Öl zwei Zahlen. Was verraten sie über die Moleküle und über die Haltbarkeit?\n\n**Die Idee in Kürze**\n\nWir betrachten nur Triacylglyceride und rechnen zuerst mit einem einzigen Stoff. Trilinolein, C₅₇H₉₈O₆, hat drei Linolsäurereste mit je zwei C=C-Doppelbindungen. Es hat M = 879,4 g/mol.\n\n- **Verseifungszahl:** Sie gibt die mg KOH an, die je 1 g Fett nötig sind, um die Estergruppen zu spalten. Pro Estergruppe wird ein KOH verbraucht, hier also drei.\n 3 · 56,1 g = 168,3 g = 168 300 mg, geteilt durch 879,4 g ergibt **≈ 191 mg/g**.\n Leichtere Triester ergeben mehr Moleküle und damit mehr Estergruppen pro Gramm. Dann steigt die Verseifungszahl.\n- **Iodzahl:** Sie gibt die Gramm I₂ an, die rechnerisch an 100 g Fett addiert werden. Jede C=C-Doppelbindung nimmt ein I₂ auf. Die C=O-Bindungen der Ester zählen nicht mit.\n 6 · 253,8 g / 879,4 g · 100 g ≈ **173 g**.\n- **Grenzen:** Ein Wechsel von cis zu trans ändert weder Masse noch Doppelbindungszahl. Bei Gemischen erfährst du nur, wie viele Gruppen insgesamt auf eine bestimmte Fettmasse kommen. Die Struktur steht also nicht eindeutig fest.\n- **Haltbarkeit:** Mehrfach ungesättigte Reste reagieren meist leichter mit Luftsauerstoff. Eine hohe Iodzahl deutet daher oft auf ein anfälligeres Öl. Dabei können ranzig riechende Stoffe entstehen. Wie lange ein Öl frisch bleibt, hängt aber auch von Licht, Wärme und Luftzutritt ab.\n\n**Deine Aufgabe: Stimmt der Eintrag im Laborbuch?**\n\nIn einem erfundenen Laborbuch stehen zwei Messungen am selben Fett. Die Probe enthält nur Triacylglyceride. Rechne mit 56,1 g/mol für KOH und 253,8 g/mol für I₂.\n\n- Für 17,228 g Fett braucht man bei der Verseifung 3,366 g KOH.\n- Bei der Iodbestimmung entspricht das Ergebnis für dieselbe Fettmasse 5,076 g Iod.\n\n1. Wie groß sind Verseifungszahl und Iodzahl? Berechne aus den ursprünglichen Messwerten auch, wie viel Mol Fettmoleküle und wie viel Mol Doppelbindungen auf diese Portion kommen.\n2. Ein Eintrag nennt je Molekül einen Palmitinsäurerest, einen Ölsäurerest und einen Stearinsäurerest. Nur der Ölsäurerest hat eine Doppelbindung. Die molare Masse beträgt 861,4 g/mol. Passt der Eintrag zu beiden Messungen? Muss er stimmen? Prüfe, ob auch ein anders gebautes Molekül passen würde.\n3. Eine zweite Probe besteht aus Tripalmitin (drei gesättigte Reste, 807,3 g/mol). Welche Probe hat die höhere Verseifungszahl? Welche dürfte unter sonst gleichen Bedingungen leichter durch Luftsauerstoff verändert werden? Begründe beides und nenne eine Grenze deiner Vorhersage.\n\nFang gern mit Teil 1 an. Wenn du irgendwo unsicher bist, sag Bescheid, dann erkläre ich es dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "17772924-46b6-5747-a77b-a8c6944d109d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\n\nVerseifungszahl:\n3,366 g KOH = 3366 mg, geteilt durch 17,228 g Fett ergibt ≈ **195,4 mg/g**.\n\nIodzahl:\n5,076 g I₂ geteilt durch 17,228 g Fett ergibt 0,2946. Auf 100 g Fett umgerechnet sind das ≈ **29,5 g I₂ pro 100 g**.\n\nStoffmengen:\n- n(KOH) = 3,366 g / 56,1 g/mol = 0,0600 mol\n- Pro Triacylglycerid werden 3 KOH verbraucht, also n(Fett) = 0,0600 mol / 3 = **0,0200 mol**.\n- n(I₂) = 5,076 g / 253,8 g/mol = 0,0200 mol\n- Pro C=C wird ein I₂ addiert, also n(C=C) = **0,0200 mol**.\n\nKontrolle: Auf 0,0200 mol Moleküle kommen 0,0200 mol Doppelbindungen, das ist im Mittel 1 Doppelbindung pro Molekül. Die mittlere molare Masse ist 17,228 g / 0,0200 mol = 861,4 g/mol. Das ist derselbe Wert, den der Eintrag in Teil 2 nennt.\n\nIch habe Teil 1 gemacht. Bei Teil 2 würde ich gern erst überlegen, ob auch ein anders gebautes Molekül mit 861,4 g/mol und einer Doppelbindung passt. Ist das der richtige Ansatz?",
+   "coach": [
+    "Teil 1 stimmt vollständig. Ich habe jede Zahl nachgerechnet:\n\n- Verseifungszahl: 3366 mg / 17,228 g ≈ 195,4 mg/g\n- Iodzahl: ≈ 29,5 g I₂ pro 100 g\n- n(KOH) = 0,0600 mol, n(Fett) = 0,0200 mol, n(C=C) = 0,0200 mol\n\nDeine Kontrolle über 861,4 g/mol und eine Doppelbindung pro Molekül ist der Schlüssel zu Teil 2.\n\nJa, dein Ansatz für Teil 2 ist richtig. Gehe in zwei Schritten vor:\n\n1. **Prüfen:** Passt der Eintrag zu beiden Messungen, nämlich zur Molmasse und zur Zahl der Doppelbindungen?\n2. **Alternative suchen:** Das Gegenbeispiel muss ebenfalls zu beiden Messwerten passen. Überlege, was die Messwerte über die Struktur festlegen und was offen bleibt. Ein Hinweis dazu steht schon in der Einleitung: Was ändert sich bei cis/trans nicht? Was sagt ein Mittelwert über ein Gemisch?\n\nTeil 3 darfst du gleich mitnehmen. Bei der Begründung zählt die Zahl der Estergruppen je Gramm und die Zahl der C=C. Nenne außerdem eine Grenze deiner Vorhersage.\n\nSchreib deine Überlegungen zu Teil 2 und 3 auf. Dann schaue ich sie mir an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 2**\n\nPrüfung des Eintrags (Palmitin-, Öl- und Stearinsäurerest):\n- Molmasse: M(Glycerin) + Summe der drei Säuren − 3 H₂O. Mit M(Palmitinsäure) = 256,4, M(Ölsäure) = 282,5, M(Stearinsäure) = 284,5 g/mol und M(Glycerin) = 92,1 g/mol gilt: 92,1 + 823,4 − 3 · 18,0 = 861,4 g/mol. Das passt.\n- Doppelbindungen: Nur der Ölsäurerest hat eine C=C, also 1 pro Molekül. Das passt zu n(C=C)/n(Fett) = 0,0200/0,0200 = 1.\n- Damit sind beide Messungen mit dem Eintrag verträglich. Aus 861,4 g/mol folgt VZ = 168 300 / 861,4 ≈ 195,4 mg/g, und aus 1 C=C folgt IZ = 253,8 / 861,4 · 100 ≈ 29,5 g.\n\nMuss der Eintrag stimmen? Nein. Die Messungen legen nur die mittlere Molmasse und die mittlere Zahl der C=C je Molekül fest. Passende Alternativen:\n- Ein Stellungsisomer, bei dem der Ölsäurerest an einer anderen Position am Glycerin sitzt. Die Masse bleibt gleich.\n- Ein trans-Isomer der Ölsäure (Elaidinsäure). Masse und C=C-Zahl bleiben gleich.\n- Ein anderes Molekül, zum Beispiel Palmitinsäure (256,4) + Palmitoleinsäure (C16:1, 254,4) + Arachinsäure (C20:0, 312,5). Die Summe ist 823,3, also M ≈ 861,3 g/mol, mit 1 C=C.\n- Ein Gemisch, zum Beispiel je zur Hälfte Moleküle mit 0 und mit 2 C=C, wenn die mittlere Molmasse 861,4 g/mol beträgt. Dann ergibt sich im Mittel auch 1 C=C pro Molekül.\n\nDie Messwerte stützen den Eintrag also, beweisen ihn aber nicht.\n\n**Teil 3**\n\nVerseifungszahl von Tripalmitin: 3 · 56 100 mg / 807,3 g ≈ 208,5 mg/g. Das ist mehr als die 195,4 mg/g der ersten Probe.\nBegründung: Tripalmitin hat die kleinere Molmasse, also mehr Moleküle und damit mehr Estergruppen pro Gramm. Jede Estergruppe verbraucht ein KOH.\n\nLeichtere Veränderung durch Luftsauerstoff: Die erste Probe, denn sie hat im Mittel 1 C=C pro Molekül, Tripalmitin hat keine. An C=C-Stellen (besonders an den allylischen Positionen) greift Sauerstoff leichter an. Dabei können ranzig riechende Stoffe entstehen. Das passt zur Iodzahl von 29,5 gegenüber 0 bei Tripalmitin.\n\nGrenzen der Vorhersage:\n- Die Iodzahl zählt nur C=C insgesamt. Sie sagt nichts über Lage oder cis/trans und nichts darüber, ob ein Gemisch vorliegt.\n- Wie schnell ein Fett verdirbt, hängt auch von Licht, Wärme, Luftzutritt und möglichen Antioxidantien ab. Die Vorhersage gilt nur \"unter sonst gleichen Bedingungen\" und ist eine Tendenz, keine Zeitangabe.",
+   "coach": [
+    "Das Lernziel „Fettkennzahlen strukturbezogen auswerten“ ist gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Kennzahlen:** Du hast Verseifungszahl und Iodzahl mit den richtigen Einheiten und Bezugsmassen berechnet. Dazu kamen die Stoffmengen von Fett (0,0200 mol), KOH und C=C. Deine Kontrolle über die mittlere Molmasse von 861,4 g/mol war genau richtig.\n- **Eintrag prüfen:** Du hast den Eintrag mit Molmasse und Doppelbindungszahl nachgerechnet. Du hast erkannt, dass die Messwerte ihn stützen, aber nicht beweisen. Deine Alternativen waren ein Stellungsisomer, ein trans-Isomer, ein anderes Molekül mit gleicher Masse und ein Gemisch.\n- **Vergleich und Grenzen:** Tripalmitin hat die höhere Verseifungszahl, ≈ 208,5 mg/g. Das liegt an mehr Estergruppen je Gramm. Die ungesättigte Probe ist anfälliger für Sauerstoff. Du hast auch genannt, dass das nur eine Tendenz ist und von Licht, Wärme, Luftzutritt und Antioxidantien abhängt.\n\nDas nächste Thema wäre **„Fetthärtung als katalytische Addition erklären“**. Dabei geht es um die Hydrierung an Nickel, die Gleichungen und die Frage, warum gehärtetes Fett meist fester wird.\n\nMöchtest du direkt weitermachen? Oder hast du vorher noch Fragen zu den Fettkennzahlen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "78621f85-a873-51ba-924a-2c9e077c5acb",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 16.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, das ist völlig in Ordnung. Dein Fortschritt ist gespeichert. Das Ziel „Fettkennzahlen strukturbezogen auswerten“ bleibt gemeistert. Starte beim nächsten Mal einfach über „Lernen starten“ auf skillpilot.com. Bis bald und viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Fetthärtung als katalytische Addition erklären\n\nWillkommen zurück! Du hast die Voraussetzungen schon gesammelt: Fettstruktur, elektrophile Addition, molare Masse und Katalysatorwirkung.\n\n**Der Einstieg:** Margarine bleibt auf dem Brot liegen, Pflanzenöl läuft herunter. Bei der Fetthärtung wird Pflanzenöl mit Wasserstoff und einem Nickelkatalysator umgesetzt. Dabei wird –CH=CH– zu –CH₂–CH₂–.\n\nHier ist eine Aufgabe für dich:\n\n**Eine Probe für einen Lippenpflegestift**\n\nFür einen Pflegestift soll ein Öl nach dem Härten noch etwas weich sein. Im Modell besteht es aus Triacylglyceriden. Jedes Molekül hat die Formel C₄₉H₉₀O₆. Zwei Reste tragen je eine cis-Doppelbindung in der Kette. Der dritte ist gesättigt.\n\n1. Stell die Gleichung für die vollständige Hydrierung an Nickel auf. Erkläre, was dabei an der Oberfläche und was mit den Estergruppen geschieht.\n2. Im Modell reagieren nun drei Ausgangsmoleküle zusammen mit drei Wasserstoffmolekülen. Eines der Fettmoleküle bleibt unverändert. Wie viel Wasserstoff nehmen die beiden anderen jeweils auf? Schreibe die Gleichung für die drei Moleküle zusammen. Was bleibt im Mittel an Doppelbindungen in den Ketten übrig?\n3. Welche Probe dürfte bei gleicher Temperatur weicher sein, die vollständig gehärtete oder diese Mischung? Begründe. Erkläre auch, warum du weder die genaue Härte noch die gesundheitliche Verträglichkeit aus der Gleichung ablesen kannst.\n\nDu kannst mir zuerst auch deine Ideen schildern. Wenn dir etwas unklar ist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nGleichung: C₄₉H₉₀O₆ + 2 H₂ → C₄₉H₉₄O₆ (Ni-Katalysator)\nCheck: Das Molekül hat 5 Doppelbindungsäquivalente, nämlich 3 C=O der Ester und 2 C=C. Nach der Reaktion bleiben nur die 3 C=O, die Formel mit H₉₄ passt also.\n\nAn der Nickeloberfläche wird H₂ adsorbiert und in H-Atome gespalten. Auch die C=C-Doppelbindung lagert sich an die Oberfläche an. Die H-Atome werden nacheinander auf die beiden C-Atome übertragen, aus –CH=CH– wird –CH₂–CH₂–, und das Produkt löst sich wieder ab. Nickel wird dabei nicht verbraucht, es senkt nur die Aktivierungsenergie. Die Estergruppen bleiben unverändert. Die C=O-Bindungen werden unter diesen Bedingungen nicht hydriert, und das Glycerin-Gerüst wird nicht gespalten.\n\n**Zu 2:**\nEs gibt insgesamt 3 H₂ für die beiden reagierenden Moleküle. Eine mögliche Verteilung: Ein Molekül nimmt 2 H₂ auf (beide C=C gesättigt) und das andere 1 H₂ (eine C=C bleibt). Im Mittel sind das 1,5 H₂ pro reagierendem Molekül.\n\n3 C₄₉H₉₀O₆ + 3 H₂ → C₄₉H₉₄O₆ + C₄₉H₉₂O₆ + C₄₉H₉₀O₆\n\nVorher gab es 3 · 2 = 6 C=C, davon werden 3 hydriert. Es bleiben 3 C=C übrig, also im Mittel 1 C=C pro Molekül. Das Gemisch enthält Moleküle mit 0, 1 und 2 Doppelbindungen.\n\n**Zu 3:**\nDie Mischung dürfte bei gleicher Temperatur weicher sein. Die cis-Doppelbindungen knicken die Ketten, sodass sich die Moleküle schlechter dicht packen. Damit wirken weniger van-der-Waals-Kräfte, und der Schmelzbereich ist niedriger. Die vollständig gehärtete Probe hat gestreckte, gesättigte Ketten, die sich gut stapeln, und ist deshalb härter.\n\nDie Gleichung zeigt nur die Stöchiometrie, also wie viel H₂ verbraucht wird. Die genaue Härte lässt sich daraus nicht ablesen, denn sie hängt auch ab von:\n- der Kettenlänge,\n- der Lage der Doppelbindungen,\n- der Verteilung der Reste im Gemisch,\n- der Kristallform.\n\nAuch die Verträglichkeit steht nicht in der Gleichung. Am Nickel können Nebenreaktionen ablaufen, etwa cis-trans-Umlagerung oder Verschiebung der Doppelbindung. Dabei entstehen Trans-Fette, die in meiner vereinfachten Gleichung gar nicht vorkommen. Ob sie gesundheitlich problematisch sind, muss man mit Analysen und Studien klären, nicht mit der Reaktionsgleichung.",
+   "coach": [
+    "Sehr stark gelöst. Das Lernziel „Fetthärtung als katalytische Addition erklären“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n**Das hat überzeugt:**\n- **Bilanz:** Deine Gleichung C₄₉H₉₀O₆ + 2 H₂ → C₄₉H₉₄O₆ stimmt. Deine Kontrolle über die Doppelbindungsäquivalente war elegant.\n- **Mechanismus:** Du hast Adsorption, H-Übertragung und Ablösung beschrieben. Du hast erklärt, dass Nickel nicht verbraucht wird, und dass die Estergruppen und das Glycerin-Gerüst erhalten bleiben.\n- **Gemisch:** Die Verteilung 2 H₂ und 1 H₂, die Gesamtgleichung und der Mittelwert von 1 C=C pro Molekül sind richtig.\n- **Härte und Grenzen:** Du hast die Härte über Knicke und Packung begründet. Außerdem hast du gesehen, dass Kettenlänge, Verteilung und Kristallform die Härte mitbestimmen. Die Gesundheitswirkung folgt nicht aus der Stöchiometrie. Dein Hinweis auf cis-trans-Umlagerung ist ein guter Zusatz.\n\n**Wie es weitergeht:** Als Nächstes steht die Abschlussaufgabe „Fettkennzahlen und Hydrierung am Strukturmodell erklären“ an. Das ist eine schriftliche Prüfung mit vier Aufgaben und 24 BE. Du bearbeitest sie allein und gibst sie einmal komplett ab.\n\nMöchtest du direkt damit weitermachen, oder bleibst du noch für Fragen zur Fetthärtung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "17772924-46b6-5747-a77b-a8c6944d109d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "95cff878-b85e-53d8-84bc-132c8bf4cf71",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "95cff878-b85e-53d8-84bc-132c8bf4cf71",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 14.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe (2. Versuch): Fettkennzahlen und Hydrierung am Strukturmodell\n\n## Aufgabe 1\n\n**Herleitung:**\n- VZ: 1 mol Triacylglycerid (TAG) verbraucht 3 mol KOH, das sind 3 · 56,1 g = 168,3 g = 168 300 mg. VZ = 168 300 mg/mol : M in g/mol, Einheit mg KOH/g Fett.\n- IZ: 1 mol C=C bindet 1 mol I₂ (253,8 g). IZ = n(C=C) · 253,8 g/mol · 100 : M, Einheit g I₂/100 g Fett.\n\n**Rechnung:**\n- A: VZ = 168 300 : 885 = **190,2**. IZ = 3 · 253,8 · 100 : 885 = 76 140 : 885 = **86,0**.\n- B: VZ = 168 300 : 891 = **188,9**. IZ = **0**.\n- C: VZ = 168 300 : 639 = **263,4**. IZ = **0**.\n- D (100 g = 50 g A + 50 g C):\n  - n(A) = 50 : 885 = 0,0565 mol, n(C) = 50 : 639 = 0,0782 mol, zusammen 0,1347 mol TAG.\n  - n(KOH) = 3 · 0,1347 = 0,404 mol, mal 56,1 g/mol = 22,7 g pro 100 g. Daraus folgt **VZ ≈ 227 mg/g**. Kontrolle: 0,5 · 190,2 + 0,5 · 263,4 = 226,8.\n  - IZ = 0,0565 mol · 3 · 253,8 g/mol = 43,0 g pro 100 g, also **IZ = 43,0**.\n\n**Gegenüberstellung:** Alle drei Proben haben genau drei Estergruppen pro Molekül. Die VZ hängt daher nur von der Molmasse ab. Je kürzer die Reste, desto mehr Estergruppen pro Gramm und desto höher die VZ (C > A ≈ B). Die IZ zählt nur C=C pro Masse und sagt nichts über die Estergruppen. A und B haben fast gleiche VZ, aber IZ 86 gegenüber 0.\n\n**Gemisch:** D hat im Mittel M ≈ 742 g/mol (100 g : 0,1347 mol) und etwa 1,26 C=C pro Molekül. Das ist keine ganze Zahl, also gibt es kein einzelnes Molekül mit diesen Werten. Kennzahlen sind Mittelwerte über alle Moleküle. Dieselben Werte könnten auch andere Mischungen oder Moleküle mit gemischten Resten ergeben. Eine Struktur ist daraus nicht eindeutig bestimmbar.\n\n**Aussage „hohe VZ bedeutet viele Doppelbindungen“:** Sie ist falsch. C hat VZ 263 und keine C=C, A hat VZ 190 und drei C=C. Eine hohe VZ zeigt nur eine niedrige mittlere Molmasse, also kurze Reste.\n\n**Grenze:** Das gilt nur im idealen Modell mit reinen TAG. Freie Fettsäuren, Mono- und Diacylglyceride oder Unverseifbares würden die Werte verfälschen.\n\n## Aufgabe 2\n\n**Ableitung:**\n- U: VZ 190 entspricht M ≈ 886 g/mol, also Reste um C18. IZ 86 entspricht 86 · 886 : 25 380 ≈ 3,0 C=C pro Molekül. U ist stark ungesättigt.\n- S: VZ 189 entspricht M ≈ 890 g/mol, ebenfalls lange Reste. IZ 0 bedeutet gesättigt.\n- K: VZ 263 entspricht M ≈ 640 g/mol, also kurze Reste um C12. IZ 0 bedeutet gesättigt.\n- Relativ gilt: Die Ungesättigtheit ist bei U am höchsten, S und K haben keine. K hat die kürzesten Reste, U und S sind etwa gleich lang.\n\n**Bedingte Erwartung:** Mehr zugängliche C=C können die Oxidation begünstigen. Unter sonst gleichen Bedingungen erwarte ich bei U eher oxidative Veränderung als bei S und K. Eine Haltbarkeitsdauer oder ein Datum lässt sich daraus nicht ableiten.\n\n**U1/U2:** Die Kennzahlen sind gleich und unterscheiden die Proben nicht. Die Lagerung (dunkel, kühl, Schutzgas gegenüber offen, warm, Licht) ist der Unterschied. Ich erwarte bei U1 eine bessere Haltbarkeit, aber nur als begründete Erwartung, denn es gibt keine Messungen.\n\n**X (mit freien Fettsäuren):** Freie Fettsäuren verbrauchen ebenfalls KOH und können C=C tragen. Die VZ ist dann keine reine TAG-Größe mehr, und Molmasse oder Kettenlänge sind daraus nicht sicher ableitbar. Es fehlen die Säurezahl bzw. der Anteil freier Fettsäuren. Die IZ bleibt ein Maß für C=C pro Masse, ohne Zuordnung zu TAG oder Fettsäure.\n\n**Y (cis/trans unbekannt):** Die IZ zählt cis- und trans-C=C gleich. Über Geometrie, Packung und Schmelzbereich sagt sie nichts. Es fehlen Daten zur cis/trans-Verteilung, etwa aus IR oder GC.\n\n**Kontrollierter Vergleich (nur geplant, nicht durchgeführt):** Zwei Portionen derselben Probe U kommen in gleiche Gefäße, bei gleicher Temperatur und gleichem Sauerstoffzugang. Nur eine Variable ändert sich, zum Beispiel Licht gegenüber Dunkel. Zu festen Zeitpunkten wird mit demselben Verfahren die Peroxidzahl bestimmt, mit Wiederholungen.\n\n**Grenze:** IZ und VZ messen weder Oxidationsprodukte noch eine Haltbarkeitszeit. Sauerstoff, Licht, Temperatur, Antioxidantien und Verpackung entscheiden zusätzlich.\n\n## Aufgabe 3\n\n**Bilanz, Stoffmengenverhältnis TAG : H₂ : Produkt = 1 : 3 : 1.** Ich kann hier kein Foto einer Handzeichnung liefern. Deshalb gebe ich eine möglichst genaue Zeichnung als Textgrafik ab. Die addierten H-Atome sind fett und in eckigen Klammern markiert.\n\n```\nCH2–O–CO–(CH2)7–CH=CH–(CH2)7–CH3\n|\nCH –O–CO–(CH2)7–CH=CH–(CH2)7–CH3   + 3 H2  --Ni-->\n|\nCH2–O–CO–(CH2)7–CH=CH–(CH2)7–CH3\n\nCH2–O–CO–(CH2)7–CH2–CH2–(CH2)7–CH3\n|                  [H] [H]\nCH –O–CO–(CH2)7–CH2–CH2–(CH2)7–CH3\n|                  [H] [H]\nCH2–O–CO–(CH2)7–CH2–CH2–(CH2)7–CH3\n                   [H] [H]\n```\n\nPro C=C kommen 2 H dazu, pro TAG also 6 H (3 H₂). Die Estergruppen bleiben unverändert.\n\n**Struktur, Packung, Konsistenz:** Die cis-Doppelbindung knickt die Kette, die Moleküle packen sich schlecht, und es wirken wenige van-der-Waals-Kontakte. Der Schmelzbereich ist niedrig, das Öl ist flüssig. Nach der Sättigung sind die Ketten gestreckt und stapeln sich dicht. Die van-der-Waals-Kräfte summieren sich, der Schmelzbereich steigt, und das Fett ist fester.\n\n**Abgrenzung:**\n- Hydrierung: heterogen katalysiert. H₂ wird an der Nickeloberfläche adsorbiert und in H-Atome gespalten. Diese werden auf die C=C übertragen, und das Produkt desorbiert. Ni wird nicht verbraucht, die Estergruppen bleiben.\n- Esterhydrolyse: Sie braucht Wasser und Säure, Base oder Enzym. Die Esterbindung wird gespalten, es entstehen Glycerin und Fettsäuren bzw. deren Salze. Die C=C bleiben unverändert.\n- Ionische HX-Addition: elektrophile Addition in Lösung. H⁺ greift die C=C an, es entsteht ein Carbenium-Ion, dann greift X⁻ an. Es gibt keine Metalloberfläche und keine H-Atome.\n\n**Grenze:** Das Modell gilt für gleich lange cis-Reste. Reale Fette sind Gemische. Bei teilweiser Hydrierung bleiben C=C übrig, und es kann cis/trans-Isomerisierung auftreten. Dann ist der Schmelzbereich nicht einfach vorhersagbar.\n\n## Aufgabe 4\n\n**Ableitung:** Q hat 6 C=C pro TAG, davon werden 3 umgesetzt.\n- H₂-Verbrauch: 3 mol H₂ pro mol TAG (3 · 2,016 g ≈ 6 g pro mol).\n- Verbleibende C=C: 6 − 3 = **3 pro Molekül**.\n\n**Vergleich mit der vollständigen Hydrierung:**\n- Iodzahl: Die vollständig gehärtete Probe hat IZ = 0, Q teilgehärtet hat IZ > 0. Gegenüber Q vor der Reaktion halbiert sich die Zahl der C=C. Die Molmasse steigt aber um etwa 6 g/mol, und die IZ ist auf 100 g bezogen. Sie sinkt daher auf etwas **weniger als die Hälfte**. Ein exakter Wert braucht die Molmasse M, die hier fehlt.\n- Packung: Bleiben cis-C=C übrig, bleiben Knicke. Die Packung ist tendenziell besser als bei ungehärtetem Q und schlechter als bei vollständiger Sättigung.\n- Konsistenz: Tendenziell liegt der Schmelzbereich zwischen ungehärtetem und vollständig gehärtetem Q. Wie fest die Probe bei einer bestimmten Temperatur ist, folgt aus den Daten nicht.\n\n**Fehlende Angaben:**\n- Molmasse bzw. Kettenlänge, für absolute Kennzahlen\n- Verteilung der C=C auf Moleküle und Reste: im Mittel 3 heißt nicht, dass jedes Molekül 3 hat\n- cis oder trans bei den verbleibenden C=C\n- Lage der C=C\n- gemessener Schmelzbereich\n\n**Gesundheit:** Eine pauschale Aussage ist nicht möglich. Sie hängt vom Fettsäuremuster ab, vor allem vom trans-Anteil, und von der Gesamtaufnahme. Die Stöchiometrie liefert diese Angaben nicht.\n\n**Grenze:** Der Prozess ist ideal angenommen. In der Technik kann am Katalysator cis/trans-Isomerisierung oder Doppelbindungsverschiebung stattfinden. „3 C=C übrig“ bleibt dann rechnerisch richtig, aber Packung und Härte weichen vom Modell ab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 24 von 24 BE.** Die Prüfung „Fettkennzahlen und Hydrierung am Strukturmodell erklären“ ist gemeistert und gespeichert.\n\n| Aufgabe | Fachlich | Geltungsgrenze | Summe |\n|---|---|---|---|\n| 1 | 4/4 | 2/2 | 6/6 |\n| 2 | 4/4 | 2/2 | 6/6 |\n| 3 | 4/4 | 2/2 | 6/6 |\n| 4 | 4/4 | 2/2 | 6/6 |\n\n**Was überzeugt hat:**\n- **Aufgabe 1:** Alle Kennzahlen stimmen (A: 190,2 und 86,0; B: 188,9 und 0; C: 263,4 und 0; D: 226,8 und 43,0). Du hast sauber zwischen Estergruppen pro Masse (VZ) und C=C pro Masse (IZ) getrennt. Die Aussage „hohe VZ bedeutet viele C=C“ hast du mit C gegen A widerlegt.\n- **Aufgabe 2:** Die relativen Aussagen zu U, S und K, die nur bedingte Haltbarkeitserwartung ohne erfundenes Datum und die Grenzen bei X und Y waren stimmig. Der kontrollierte Vergleich war ebenfalls richtig, mit nur einer geänderten Variable und ausdrücklich nur geplant.\n- **Aufgabe 3:** Die Bilanz 1 : 3 : 1 mit markierten H-Atomen, der Bezug von Knick zu Packung und Konsistenz sowie die Abgrenzung zu Hydrolyse und HX-Addition waren vollständig.\n- **Aufgabe 4:** 3 H₂ und 3 verbleibende C=C sind richtig. Bei der Iodzahl hast du die Molmassenänderung beachtet und „etwas weniger als die Hälfte“ geschrieben. Die Konsistenz hast du nur als Tendenz formuliert und die fehlenden Angaben benannt.\n\n**Zwei Anmerkungen:**\n- Meine Rückmeldung zum ersten Versuch war an einer Stelle falsch. Ich hatte geschrieben, die IZ sinke auf „mehr als die Hälfte“. Richtig ist „weniger als die Hälfte“, so wie du es jetzt geschrieben hast. Die damalige Formulierung „halb so groß“ war nur ungenau, nicht falsch.\n- Deine Textgrafik in Aufgabe 3 hat alle Anforderungen erfüllt: Stoffmengenverhältnis, Strukturformeln und markierte addierte H-Atome. Ein Foto war dafür nicht zwingend nötig.\n\nAls Nächstes steht die Prüfung „Das Fett in der Waffelfüllung“ an. Sie verbindet Kennzahlen, Hydrierung, Haltbarkeit und Gesundheitsaussagen. Geht es damit weiter, oder möchtest du vorher noch etwas zu dieser Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "95cff878-b85e-53d8-84bc-132c8bf4cf71",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "95cff878-b85e-53d8-84bc-132c8bf4cf71",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 24
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "95cff878-b85e-53d8-84bc-132c8bf4cf71",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2cc5ff0d-4552-5826-9c89-23ddddc499f3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cc5ff0d-4552-5826-9c89-23ddddc499f3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.9,
+    "learner": 30.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Fett in der Waffelfüllung\n\nDas ist wieder eine schriftliche Prüfung mit insgesamt **20 BE**. Du arbeitest allein und gibst alles einmal komplett ab. Vorher prüfe oder kommentiere ich nichts und gebe keine Hinweise. Wenn eine Antwort eine Zeichnung braucht, gib sie als lesbares Foto ab.\n\n---\n\nFür eine Waffelfüllung soll ein Öl fester werden. Ein Labor untersucht das Fett nach der Härtung. Alle Daten sind Modellwerte. Die Proben enthalten ausschließlich Triacylglyceride. Für jede Estergruppe braucht man bei der Verseifung ein Hydroxid-Ion. Für jede C=C-Doppelbindung rechnet man mit einem Molekül I₂. Die molaren Massen betragen für KOH 56,1 g/mol und für I₂ 253,8 g/mol.\n\n## A · Was ist aus dem Öl geworden?\n\nZwei Proben stammen aus demselben gut durchmischten Fett.\n- Die erste wiegt 8,304 g. Sie verbraucht bei vollständiger Verseifung 1,683 g Kaliumhydroxid.\n- Die zweite wiegt 16,608 g. Das Ergebnis der Iodbestimmung entspricht 12,690 g Iod.\n\n**a)** Leite beide Kennzahlen mit Einheiten aus den Daten her. Zeige anhand der zugehörigen Stoffmengen für dieselbe Fettmasse, wie viele Doppelbindungen zwischen Kohlenstoffatomen im Mittel auf ein Fettmolekül kommen. Erkläre dabei, warum du von den Estergruppen auf die Molekülzahl schließen darfst. Gib auch die mittlere molare Masse des Fetts an.\n\n**b)** Vor der Härtung hatte jedes Molekül die Formel C₅₃H₉₂O₆ und fünf cis-Doppelbindungen in den Ketten. Die Härtung lief an festem Nickel ab. Betrachte ein Paar solcher Ausgangsmoleküle, das nach der Reaktion genau den berechneten Mittelwert erreicht. Wie viele der beiden Moleküle können dann vollständig hydriert sein? Belege jede mögliche Anzahl mit einer ausgeglichenen Gleichung für das Paar. Kennzeichne den Katalysator und beschreibe an einer reagierenden Stelle, wie er die Addition ermöglicht. Was geschieht mit den Esterbindungen?\n\n**c)** Die Füllung soll sich bei 22 °C schneiden lassen. Welche Änderung der Konsistenz gegenüber dem Ausgangsöl ist bei gleicher Temperatur zu erwarten? Begründe über den Bau der Ketten und ihre Packung. Wie sicher kannst du daraus auf die Schnittfestigkeit der Füllung schließen? Begründe dein Urteil. Beschreibe eine direkte Prüfung bei der geforderten Temperatur.\n\n## B · Die Lagerzeit\n\nBei zwei weiteren Fetten für Waffeln betragen die Iodzahlen für F 132 g und für G 66 g Iod je 100 g Fett. Der Unterschied geht im Modell auf einen höheren Anteil mehrfach ungesättigter Reste in F zurück. Die übrigen Reste sind in beiden Fetten gesättigt.\n\nIn einem erfundenen Prüfbericht heißt es: „G hat bei gleicher Fettmasse halb so viele Doppelbindungen zwischen Kohlenstoffatomen. Wird F nach sieben Wochen ranzig, hält G also vierzehn Wochen.“\n\nPrüfe beide Sätze anhand der Iodzahlen. Formuliere eine begründete Vorhersage zur Reaktion mit Luftsauerstoff. Nenne die Annahmen dafür und beschreibe eine Änderung der Lagerung, die den Vergleich verfälschen könnte.\n\n## C · Die Werbung für die Füllung\n\nDer Betrieb möchte mit einem gesundheitlichen Vorteil der Füllung aus A gegenüber einer Füllung mit dem Ausgangsöl werben. Prüfe, ob Verseifungszahl und Iodzahl des Fetts aus A dafür ausreichen. Gehe dabei darauf ein, was sie über den Anteil an trans-Doppelbindungen nach der Härtung verraten. Begründe das mit einer möglichen Veränderung an der Nickeloberfläche. Welche zusätzlichen Daten wären für das Gesundheitsurteil nötig?\n\n---\n\nSchick mir deine Bearbeitung gern in einem Rutsch. Wenn du nur einen Teil hast, sag mir, ob noch mehr folgt. Viel Erfolg!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2cc5ff0d-4552-5826-9c89-23ddddc499f3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Das Fett in der Waffelfüllung\n\n## A\n\n**a) Kennzahlen und Stoffmengen**\n\n- Verseifungszahl: VZ = m(KOH) : m(Fett) = 1683 mg : 8,304 g = **202,7 mg KOH/g**.\n- Iodzahl: IZ = m(I₂) : m(Fett) · 100 g = 12,690 g : 16,608 g · 100 = **76,4 g I₂/100 g**.\n\nStoffmengen für dieselbe Fettmasse, hier 16,608 g (das Fett ist gut durchmischt, die Kennzahlen gelten also für beide Proben):\n- Probe 1: n(KOH) = 1,683 g : 56,1 g/mol = 0,0300 mol. Für 16,608 g, also die doppelte Masse, sind das 0,0600 mol KOH.\n- Jedes Triacylglycerid (TAG) hat drei Estergruppen und verbraucht 3 OH⁻. Man darf also von den Estergruppen auf die Molekülzahl schließen: n(TAG) = n(KOH) : 3. Das gilt, weil die Proben nur TAG enthalten.\n- Für 16,608 g gilt also n(TAG) = 0,0600 : 3 = 0,0200 mol.\n- Probe 2: n(I₂) = 12,690 g : 253,8 g/mol = 0,0500 mol, also n(C=C) = 0,0500 mol.\n- C=C pro Molekül = 0,0500 : 0,0200 = **2,5**.\n- Mittlere molare Masse: M = 16,608 g : 0,0200 mol = **830,4 g/mol**. Kontrolle über Probe 1: 8,304 g : 0,0100 mol = 830,4 g/mol.\n\n**b) Hydrierung eines Paars**\n\nZuerst prüfe ich die Formel: C₅₃H₉₂O₆ hat (2·53 + 2 − 92) : 2 = 8 Doppelbindungsäquivalente, also 3 C=O und 5 C=C. Das passt.\n\n- Ein Paar hat 10 C=C. Im Mittel sind es 2,5 pro Molekül, also bleiben 5 C=C übrig und 5 werden hydriert. Das erfordert 5 H₂.\n- Höchstens **ein** Molekül kann vollständig hydriert sein. Wären beide vollständig hydriert, blieben 0 C=C. Mögliche Anzahlen sind **0 oder 1**.\n\n**1 Molekül vollständig hydriert** (das andere bleibt unverändert, hat also 5 C=C): \n\n2 C₅₃H₉₂O₆ + 5 H₂ →(Ni) C₅₃H₁₀₂O₆ + C₅₃H₉₂O₆\n\nH-Bilanz: 184 + 10 = 194 = 102 + 92. \n\n**0 Moleküle vollständig hydriert**, z. B. 2 und 3 C=C bleiben: \n\n2 C₅₃H₉₂O₆ + 5 H₂ →(Ni) C₅₃H₉₆O₆ + C₅₃H₉₈O₆\n\nH-Bilanz: 184 + 10 = 194 = 96 + 98. \n\nEine andere Verteilung wäre 1 und 4 C=C, also C₅₃H₉₄O₆ + C₅₃H₁₀₀O₆. Dann hat jedes Molekül 1 bis 4 C=C übrig.\n\n**Katalysator:** Nickel ist ein Feststoff (Ni(s)) und steht über dem Reaktionspfeil. Es ist heterogen, wird nicht verbraucht und senkt die Aktivierungsenergie.\n\nAn einer reagierenden Stelle läuft Folgendes ab:\n1. H₂ wird an der Ni-Oberfläche adsorbiert und in H-Atome gespalten.\n2. Die C=C-Gruppe lagert sich ebenfalls an die Oberfläche an.\n3. Die H-Atome werden nacheinander auf die beiden C-Atome übertragen. Aus –CH=CH– wird –CH₂–CH₂–.\n4. Das Produkt desorbiert.\n\nDie **Esterbindungen** bleiben unverändert. Das C=O und das Glycerin-Gerüst werden nicht hydriert oder gespalten.\n\n**c) Konsistenz bei 22 °C**\n\n- **Erwartung:** Die Füllung ist gegenüber dem Ausgangsöl fester. Der Schmelzbereich liegt höher, weil weniger C=C vorliegen (von 5 auf im Mittel 2,5 pro Molekül).\n- **Begründung:** Cis-Doppelbindungen knicken die Ketten, deshalb packen sich die Moleküle schlecht und es wirken wenige van-der-Waals-Kontakte. Gesättigte Ketten sind gestreckt, stapeln sich dicht, und die van-der-Waals-Kräfte summieren sich.\n- **Sicherheit:** Mäßig bis gering. Im Mittel bleiben 2,5 C=C pro Molekül übrig, die Härtung ist also nur teilweise. Das Fett ist ein Gemisch mit unbekannter Verteilung. Ob bei 22 °C genug Festfett vorliegt, hängt vom Festfettanteil, von der Kristallform und von cis/trans ab. Diese Angaben stehen nicht in den Kennzahlen. Dazu kommt, dass trans-Ketten gerade sind und den Schmelzbereich stärker erhöhen als cis-Ketten.\n- **Direkte Prüfung:** Ich temperiere Proben der Füllung und des Ausgangsöls ausreichend lange bei genau 22 °C. Dann messe ich bei 22 °C die Schnitt- oder Eindringkraft mit einem Penetrometer (Kegel mit definierter Last und Zeit). Ich wiederhole die Messung mehrmals, mit Referenzprobe. Alternativ kann man den Festfettanteil bei 22 °C per NMR bestimmen.\n\n## B\n\n**Satz 1:** „G hat bei gleicher Fettmasse halb so viele C=C.“ Das ist **richtig**. Die IZ gibt die gebundene Iodmenge pro 100 g an, also die C=C pro Masse. Wegen 66 = 132 : 2 hat G bei gleicher Masse halb so viele C=C wie F.\n\n**Satz 2:** „Also hält G vierzehn Wochen.“ Das ist **nicht gedeckt**. Die IZ zählt nur C=C und keine Zeit. Die Autoxidation ist eine Radikalkette, die vor allem an bisallylischen CH₂-Gruppen der mehrfach ungesättigten Reste beginnt. Sie hängt nicht linear von der Zahl der C=C ab. Eine Verdopplung der Haltbarkeit folgt daraus nicht, es könnte mehr oder weniger sein. Ein lineares Verhältnis ist unbegründet.\n\n**Vorhersage:** F reagiert unter gleichen Bedingungen schneller mit O₂ als G. Zuerst entstehen Hydroperoxide, dann Aldehyde und kurzkettige Säuren, die den ranzigen Geruch verursachen. G sollte später ranzig werden, aber die Dauer lässt sich nicht berechnen.\n\n**Annahmen:** gleiche Temperatur, gleicher Licht- und Sauerstoffzugang, gleiche Oberfläche und Verpackung, gleiche Antioxidantien (z. B. Tocopherole) und keine Metallspuren, gleicher Ausgangszustand (Peroxidzahl, keine freien Fettsäuren).\n\n**Verfälschende Änderung:** Wird G zum Beispiel warm, offen oder im Licht gelagert und F dunkel und kühl, ist der Vergleich wertlos. Das Gleiche gilt, wenn nur eines der Fette Antioxidantien enthält.\n\n## C\n\n**Reichen VZ und IZ für ein Gesundheitsurteil?** Nein.\n- Die VZ gibt nur die mittlere molare Masse an, also die Kettenlänge, und sagt über Gesundheit nichts.\n- Die IZ zählt C=C pro Masse, aber **cis und trans gleich**. Der trans-Anteil nach der Härtung ist daraus nicht ablesbar.\n\n**Warum kann trans entstehen?** An der Nickeloberfläche kann sich nur ein H-Atom an die C=C addieren. Dieser halbhydrierte Zustand ist umkehrbar. Das H-Atom kann wieder abgespalten werden, bevor das zweite ankommt. Weil um die jetzige C–C-Einfachbindung Rotation möglich ist, bildet sich die C=C als trans-Isomer zurück. Es kann auch die Lage der Doppelbindung wechseln. Die Zahl der C=C und damit die IZ bleiben dabei gleich.\n\nEin höherer trans-Anteil kann den möglichen Vorteil gegenüber dem Ausgangsöl zunichtemachen. Zudem enthält die Füllung mehr gesättigte Ketten, und die Härtung hat mehrfach ungesättigte Anteile verringert.\n\n**Zusätzlich nötige Daten:**\n- das Fettsäuremuster (z. B. per GC): Anteile gesättigt, einfach und mehrfach ungesättigt\n- der trans-Anteil (IR oder GC)\n- das Fettsäuremuster des Ausgangsöls als Vergleich\n- die Verzehrmenge und der Kontext der Ernährung\n- Studien- und Referenzdaten zu den gesundheitlichen Wirkungen\n\nOhne diese Daten ist keine Werbeaussage über einen gesundheitlichen Vorteil begründet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 20 von 20 BE.** Die Prüfung „Das Fett in der Waffelfüllung“ ist in meiner Einschätzung gemeistert und gespeichert. Damit hast du alle vier Ziele dieses Abschnitts erreicht.\n\n| Teil | BE |\n|---|---|\n| A1: Kennzahlen und Stoffmengen | 4/4 |\n| A2: Hydrierung des Paars | 4/4 |\n| A3: Konsistenz bei 22 °C | 4/4 |\n| B: Lagerzeit | 4/4 |\n| C: Werbeaussage | 4/4 |\n\n**Was überzeugt hat:**\n- **A1:** VZ = 202,7 mg/g und IZ = 76,4 g/100 g stimmen. Dein Schluss von den Estergruppen auf die Molekülzahl (n(TAG) = n(KOH) : 3, weil nur Triacylglyceride vorliegen) war sauber begründet. Das Ergebnis, 2,5 C=C pro Molekül bei M = 830,4 g/mol, hast du über beide Proben gegengeprüft.\n- **A2:** Du hast die Formel C₅₃H₉₂O₆ über die Doppelbindungsäquivalente kontrolliert. Du hast erkannt, dass höchstens ein Molekül vollständig hydriert sein kann. Beide Fälle hast du mit ausgeglichenen Gleichungen belegt und die H-Bilanz geprüft. Die Rolle des Nickels und die erhaltenen Estergruppen waren korrekt beschrieben.\n- **A3:** Du hast die Konsistenz über Knicke und Packung begründet und die Schnittfestigkeit als unsicher eingestuft. Die direkte Prüfung bei genau 22 °C mit Wiederholung und Referenzprobe passte.\n- **B:** Du hast erkannt, dass Satz 1 stimmt, Satz 2 aber nicht folgt, weil die IZ nur C=C zählt und keine Zeit. Vorhersage, Annahmen und die verfälschende Lagerung waren sauber getrennt.\n- **C:** Du hast den cis-trans-Wechsel am halbhydrierten Zustand an der Nickeloberfläche erklärt. Dabei ändern sich VZ und IZ nicht. Außerdem hast du sinnvolle zusätzliche Daten benannt, etwa das Fettsäuremuster, den trans-Anteil und Wirkungsdaten.\n\nDie Musterlösung deckt sich mit deiner Abgabe. Sie ergänzt nur einen Gedanken: Auch bei gleicher IZ kann G schneller ranzig werden, wenn es offen und F luftdicht gelagert wird. Dein Verweis auf gleiche Lagerbedingungen hat das schon abgedeckt.\n\nAktuell steht kein weiteres Lernziel in diesem Bereich bereit. Wie möchtest du abschließen? Ich kann dir zeigen, welche Optionen der Server für dein Personal Curriculum veröffentlicht, oder wir hören hier auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2cc5ff0d-4552-5826-9c89-23ddddc499f3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2cc5ff0d-4552-5826-9c89-23ddddc499f3",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2cc5ff0d-4552-5826-9c89-23ddddc499f3",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.6,
+    "learner": 38
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Rückmeldung! Eine kurze Frage vorher: Bei Teil A2 hast du mir die Verteilung mit 1 und 4 verbleibenden C=C nicht extra bewertet. Gilt für das Paar jede Verteilung der 5 übrigen C=C auf die zwei Moleküle als richtig, solange die Summe stimmt?\n\nIch möchte heute noch gern weiterlernen und mit dem nächsten Thema anfangen. Zeig mir gern die Optionen, die für mein Personal Curriculum veröffentlicht sind.",
+   "coach": [
+    "**Zu deiner Frage:** Ja. Für das Paar zählt jede Verteilung der 5 verbleibenden C=C, solange die Summe stimmt und kein Molekül mehr als 5 C=C hat oder weniger als 0. Es gibt genau drei Möglichkeiten:\n\n- **0 und 5:** Ein Molekül ist vollständig hydriert, das andere unverändert. Das ist der einzige Fall mit einem vollständig hydrierten Molekül.\n- **1 und 4:** Beide sind teilweise hydriert. Deine Gleichung mit C₅₃H₉₄O₆ + C₅₃H₁₀₀O₆ ist richtig.\n- **2 und 3:** Beide sind teilweise hydriert, wie in deiner Gleichung mit C₅₃H₉₆O₆ + C₅₃H₉₈O₆.\n\nAlle drei haben dieselbe Gesamtmasse, dieselbe Zahl an Estergruppen und im Mittel 2,5 C=C pro Molekül. Die Kennzahlen können sie deshalb nicht unterscheiden. Dein Beispiel 1 und 4 hat deine Antwort also nur ergänzt. Es wurde nicht gesondert bewertet, weil für die volle Punktzahl schon beide Fälle (0 oder 1 vollständig hydriertes Molekül) genügten.\n\n**Optionen für dein Personal Curriculum:**\n\nDer Server veröffentlicht diese Lernbereiche als Fokus:\n1. **Fette und Kraftstoffe**: dein aktueller Bereich. Er enthält noch weitere Ziele wie „Die letzte Fähre am Abend“, „Was verrät das Gas aus dem Schilf?“, „Zwei Proben aus einer Ölmühle“, „Zwei Pumpen für die Baumwollfelder“ und „Übung: BTL-Kraftstoffe über Fischer–Tropsch erklären“.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (die gemeinsame Wurzel, mit dem gesamten Chemie-Curriculum)\n5. **Chemie** (der geplante Lernbereich aus der Curriculum-Ansicht)\n\nFür den nahtlosen Anschluss an das, was du gerade gemacht hast, würde ich **Fette und Kraftstoffe** wählen. Dort geht es mit den nächsten offenen Zielen weiter.\n\nWelche Option möchtest du? Dann setze ich den Fokus entsprechend."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, damit ist meine Frage zu A2 geklärt. Ich wähle **Fette und Kraftstoffe**, so wie du es als nächsten Schritt empfiehlst. Ich möchte gern mit dem nächsten offenen Ziel dort weiterlernen.",
+   "coach": [
+    "Dein aktives Lernziel: Fettverwendung kriteriengeleitet bewerten\n\nDein Fokus liegt jetzt auf „Fette und Kraftstoffe“.\n\n**Der Einstieg:** Aus derselben Ernte kann eine Ölmühle Salatöl liefern oder Öl für eine Maschine. Wäre es Verschwendung, mit einem Speiseöl ein Lager zu schmieren, in dem sich eine Welle dreht? Die Antwort hängt davon ab, was das Öl jeweils leisten soll. Dazu kommen die Frage, was es ersetzt, und die Frage, was sein Anbau verdrängt. Das Ziel ist, Fettverwendung mit chemischen Eigenschaften und Nachhaltigkeitskriterien zu bewerten.\n\nHier ist eine Aufgabe für dich:\n\n**Was wird aus dem Frittieröl?**\n\nEine Mensa gibt gebrauchtes Frittieröl ab. Es eignet sich nicht mehr für Lebensmittel. Eine Seifenfabrik kann daraus ebenso gute Seife machen wie aus frischem Speiseöl. Die folgenden Daten sind erfunden. Von 800 kg gebrauchtem Frittieröl bleiben nach dem Reinigen 80 % übrig. Jedes Kilogramm davon ersetzt ein Kilogramm frisches Öl. Die Reinigung braucht zusätzlich 150 kWh Strom. Eine Kilowattstunde ist eine Einheit für Energie.\n\n1. Wie viel frisches Öl spart die Fabrik? Wie viel Energie würde diese Menge als Lebensmittel liefern? (Als Lebensmittel liefert Fett rund 37 kJ Energie je Gramm.)\n2. Das frische Öl enthält viele mehrfach ungesättigte Reste. Was spricht bei langer Lagerung an der Luft dagegen, es als Vorrat für die Küche zu kaufen?\n3. Welchen Rohstoff würdest du für die Seife wählen? Wäge bei gleicher Seifenmenge den Strombedarf gegen die Nutzung als Lebensmittel ab. Welche Information über den Strom wäre für dein Urteil wichtig?\n\nDu kannst zuerst deine Ideen schildern. Wenn dir etwas unklar ist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:42e4456a-65c9-50c8-8dea-9730227f169b"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0959eef2-3c7d-5b33-a109-ddf332a5dbd9"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "7371c82e-6668-5ddc-ba78-347113fcddf8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 2.9
+   }
+  }
+ ]
+}

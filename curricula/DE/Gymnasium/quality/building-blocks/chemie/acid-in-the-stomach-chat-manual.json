@@ -1,0 +1,1352 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "e073aa6a-1f71-5290-bcef-6f7b17f0b2e9",
+ "label": "acid-in-the-stomach",
+ "title": "Säure im Magen",
+ "taskId": "aa0f1553-62e1-524f-b202-db0634543d54",
+ "contentSha256": "sha256:69bdfd71cfc986122babd3725a21aea19c549533bc496cd1b8e7686d7310b9f8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback acid-in-the-stomach: 11 of 12 points",
+  "order acid-in-the-stomach: goals outside the block became active before its closing task: 02889be3-b333-5362-860a-4ef9b3dedc05"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a93231e545a8ff244677327c84db518bb4ab8a0fc6c9524e259639a963783607"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-07a16a60",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "acid-in-the-stomach"
+  ],
+  "leftOpen": [
+   "Antazida und Verdauungshilfen chemisch unterscheiden"
+  ],
+  "status": "complete",
+  "turns": 18,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-07a16a60/manual/walk-manual-transcript-18.json",
+   "finalSha256": "sha256:24ec1e7bf81043aa7b30b366cbd668899e76fc8ee708398de8f78b03efbf39de",
+   "sha256": "sha256:29a88705449aa04fc91fcbd08cdf51a9f09878da24000798ed9d7da7daf979e2",
+   "bytes": 97187,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5f151e8c-a62e-5e8c-979d-dcf4eb025873",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "02889be3-b333-5362-860a-4ef9b3dedc05"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "aa0f1553-62e1-524f-b202-db0634543d54",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e5483f35342692926e67095b12ab063e18a0651c1fae65e56db9f2acf0be274e",
+    "rubricRevision": "sha256:bcae545510f9e75c5a6a867ff3a039d673b8a0638f9057a773bffdc2f021507c",
+    "fingerprint": "sha256:2a179f6fbff2a336916e587ecc7f9a1ea07aade8a3b3eb5c23c83e163eccfd21",
+    "passedAt": "2026-12-24T20:16:38.683919Z"
+   },
+   "earnedPoints": 11,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 11,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e5483f35342692926e67095b12ab063e18a0651c1fae65e56db9f2acf0be274e",
+    "rubricRevision": "sha256:bcae545510f9e75c5a6a867ff3a039d673b8a0638f9057a773bffdc2f021507c",
+    "fingerprint": "sha256:2a179f6fbff2a336916e587ecc7f9a1ea07aade8a3b3eb5c23c83e163eccfd21",
+    "passedAt": "2026-12-24T20:16:38.683919Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+   "toTitle": "Schmerzmittelwirkstoffe chemisch einordnen",
+   "to": {
+    "outside": true
+   },
+   "turn": 17,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "5f151e8c-a62e-5e8c-979d-dcf4eb025873",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "02889be3-b333-5362-860a-4ef9b3dedc05",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "aa0f1553-62e1-524f-b202-db0634543d54",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 17,
+   "goalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:10:12.940Z",
+   "endedAt": "2026-12-24T20:11:21.577Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:11:22.899Z",
+   "endedAt": "2026-12-24T20:17:46.795Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00": "Magensäurebildung und Protonenpumpen-Hemmer erklären",
+  "126c56ef-25ac-57b6-84df-111b79d01b8d": "Antazida und Sodbrennen chemisch bewerten",
+  "5f151e8c-a62e-5e8c-979d-dcf4eb025873": "Verdauungshilfsmittel chemisch beurteilen",
+  "aa0f1553-62e1-524f-b202-db0634543d54": "Was bleibt nach dem Flüssigkeitswechsel?",
+  "02889be3-b333-5362-860a-4ef9b3dedc05": "Antazida und Verdauungshilfen chemisch unterscheiden",
+  "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528": "Schmerzmittelwirkstoffe chemisch einordnen"
+ },
+ "cost": {
+  "coachUsd": 1.3763,
+  "learnerUsd": 0.8782,
+  "totalUsd": 2.2545
+ },
+ "startedAt": "2026-12-24T20:10:12.940Z",
+ "finishedAt": "2026-12-24T20:17:46.795Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du bist bei „Säure im Magen“ und hast noch kein aktives Lernziel. Diese zwei Ziele stehen gerade zur Auswahl:\n\n1. **Magensäurebildung und Protonenpumpen-Hemmer erklären**: Du beschreibst chemisch, wie Magensäure entsteht. Daran erklärst du, wie Protonenpumpen-Hemmer wirken und wie sich das von der Neutralisation vorhandener Säure unterscheidet.\n2. **Verdauungshilfsmittel chemisch beurteilen**: Du recherchierst Wirkung und Einsatz von Verdauungsenzymen, Entschäumern, Präbiotika und Probiotika. Dann bewertest du sie chemisch begründet.\n\nDas erste Ziel passt als Einstieg gut, weil es die Grundlage für das Thema legt. Mit welchem möchtest du weitermachen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Magensäurebildung und Protonenpumpen-Hemmer erklären\n\nAuf dem Beipackzettel gegen Sodbrennen steht „Protonenpumpen-Hemmer“. Was hat eine Pumpe mit dem Brennen hinter dem Brustbein zu tun? Das klären wir jetzt. Die Neutralisation auf Teilchenebene kennst du schon.\n\n**Einstiegsfrage:** Wie entsteht deiner Meinung nach die Salzsäure im Magen? Verfolge dazu ein CO₂-Molekül in einer Belegzelle der Magenwand. Welche Teilchen entstehen, und wohin gehen sie? Schreib einfach auf, was du schon weißt. Wenn du unsicher bist, erkläre ich es dir gern mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f151e8c-a62e-5e8c-979d-dcf4eb025873"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das CO₂ in der Zelle mit Wasser zu Kohlensäure (H₂CO₃) reagiert, die dann in H⁺ und HCO₃⁻ zerfällt. Das H⁺ wird, glaube ich, über die Protonenpumpe in den Magen gepumpt und das HCO₃⁻ geht ins Blut. Woher das Cl⁻ kommt, weiß ich nicht genau, vielleicht kommt es auch aus dem Blut. Stimmt das so ungefähr?",
+   "coach": [
+    "Ja, das stimmt im Kern, und du hast schon fast alles. Dein Ansatz mit CO₂ → H₂CO₃ → H⁺ + HCO₃⁻ ist richtig. Auch die Zuordnung ist richtig: H⁺ geht über die Protonenpumpe in den Magen, HCO₃⁻ geht ins Blut.\n\n**Was noch fehlt:**\n- **Cl⁻:** Du hast es richtig vermutet. Es stammt aus dem Blut. Das HCO₃⁻ verlässt die Zelle zum Blut hin, und im Tausch kommt ein Cl⁻ in die Zelle. Von dort gelangt es durch einen eigenen Kanal in den Magen.\n- **Kalium:** Die Pumpe befördert H⁺ nicht allein. Sie tauscht es gegen ein K⁺, das dabei in die Zelle gelangt.\n- **Salzsäure:** Im Magensaft nimmt Wasser das H⁺ als Oxonium-Ion (H₃O⁺) auf. Zusammen mit dem Cl⁻ ergibt das Salzsäure.\n- **Energie:** Im leeren Magen ist der pH-Wert etwa 1,4, in der Zelle etwa 7,4. Das ist ein Faktor von 10⁶ bei den Oxonium-Ionen. Die Pumpe arbeitet gegen diesen Unterschied und braucht dafür Energie.\n\n**Aufgabe zum Anwenden:**\n\nIn einem vereinfachten Modell schließen sich die Kanäle, durch die Kalium-Ionen immer wieder auf die Magenseite zurückkommen. Auf der Magenseite sind noch **17 Kalium-Ionen**. Jede Pumpe tauscht ein Proton gegen ein Kalium-Ion. Weitere Wege für Kalium gibt es im Modell nicht. Alle anderen Teilchen sind reichlich vorhanden.\n\n1. Wie viele Protonen können die Pumpen noch nach außen befördern? Begründe das. Erkläre auch, woher die Protonen kommen und wie auf der Magenseite Salzsäure entsteht.\n2. Der Magensaft ist immer noch sauer, als die Pumpen stehen bleiben. Was geschieht, wenn sich die Kanäle wieder öffnen? Vergleiche mit einer zweiten Zelle, in der ein Hemmer alle Pumpen fest blockiert hat.\n3. Welches Mittel kann in beiden Fällen schon vorhandene Säure neutralisieren? Erkläre seine Wirkung auf die Oxonium-Ionen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Protonen nach außen**\nJede Pumpe tauscht ein H⁺ gegen ein K⁺. Mit 17 K⁺-Ionen auf der Magenseite können also höchstens 17 Protonen nach außen gepumpt werden. Danach fehlt der Tauschpartner, und die Pumpen stehen still.\n\nDie Protonen kommen aus der Zelle: CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻. Das HCO₃⁻ geht ins Blut, im Tausch kommt Cl⁻ in die Zelle und durch den Cl⁻-Kanal in den Magen. Im Magen nimmt Wasser das H⁺ auf: H⁺ + H₂O → H₃O⁺. Zusammen mit Cl⁻ liegt dann Salzsäure vor (H₃O⁺ + Cl⁻).\n\nKontrolle: 17 K⁺ ergeben 17 H⁺, dazu 17 Cl⁻. Die Ladungen gleichen sich aus.\n\n**2. Kanäle öffnen sich wieder**\nIn der ersten Zelle gelangt K⁺ wieder auf die Magenseite zurück. Damit haben die Pumpen wieder Tauschpartner und arbeiten weiter. Es entsteht weiter Salzsäure, der pH-Wert sinkt weiter, solange Energie da ist.\n\nIn der zweiten Zelle ist die Pumpe durch den Hemmer fest blockiert. Auch wenn K⁺ da ist, wird kein H⁺ mehr nach außen gepumpt. Es entsteht keine neue Salzsäure. Die schon vorhandene Säure bleibt aber zunächst bestehen und wird nur nach und nach durch den Weitertransport des Mageninhalts weniger.\n\n**3. Neutralisation**\nEine Base wie Natriumhydrogencarbonat (NaHCO₃) oder Magnesiumhydroxid kann in beiden Fällen vorhandene Säure neutralisieren. Beispiel: HCO₃⁻ + H₃O⁺ → H₂CO₃ + H₂O, und H₂CO₃ zerfällt zu CO₂ + H₂O. Die Oxonium-Ionen werden dabei verbraucht, der pH-Wert steigt.\n\nDer Unterschied: Das Antazidum neutralisiert nur die Säure, die schon da ist. Der Protonenpumpen-Hemmer verhindert, dass neue Säure entsteht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das war eine sehr gute Abgabe. Deiner Einschätzung nach ist das Lernziel damit gemeistert und gespeichert. Das hast du allein gezeigt:\n\n- **Säurebildung:** Du hast die Kette CO₂ → H₂CO₃ → H⁺ + HCO₃⁻ richtig erklärt. Dazu kommen der Cl⁻/HCO₃⁻-Austausch und die Bildung von H₃O⁺ und Cl⁻ im Magen.\n- **17 Protonen:** Du hast die Grenze sauber begründet. Die Pumpe tauscht H⁺ gegen K⁺, und ohne Kalium-Rückweg fehlt der Tauschpartner. Deine Ladungskontrolle (17 H⁺ und 17 Cl⁻) war ein schöner Zusatz.\n- **Hemmer und Antazidum:** Du hast die freie und die gehemmte Pumpe unterschieden. Ein Antazidum wie HCO₃⁻ verbraucht vorhandene H₃O⁺-Ionen, der Hemmer stoppt den Nachschub.\n\nAls Nächstes bietet sich **„Antazida und Sodbrennen chemisch bewerten“** an. Dort geht es um Wirkung, Nebenwirkungen und die Wirkprinzipien verschiedener Antazida. Das knüpft direkt an deine letzte Antwort an. Alternativ gibt es „Verdauungshilfsmittel chemisch beurteilen“.\n\nIst es für dich in Ordnung, mit dem Antazida-Thema weiterzumachen? Oder möchtest du noch bei Fragen zur Protonenpumpe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2fac2f0e-bccc-5511-b9fb-cc1bc3aeed00",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "126c56ef-25ac-57b6-84df-111b79d01b8d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Antazida und Sodbrennen chemisch bewerten\n\nNach einem Mittel gegen Sodbrennen muss man oft aufstoßen. Kann das Gas gerade dann entstehen, wenn das Mittel die Säure bindet? Das hängt vom Wirkstoff ab.\n\n**Kurze Erklärung**\n- **Mit Carbonat:** Jedes CO₃²⁻ nimmt bei genug Säure nacheinander zwei Protonen auf. Dabei entstehen erst HCO₃⁻, dann H₂CO₃ und schließlich CO₂ und Wasser. Das CO₂ kann als Gas entweichen.\n  CO₃²⁻ + 2 H₃O⁺ → CO₂ + 3 H₂O\n- **Mit Hydroxid:** Jedes OH⁻ nimmt ein Proton auf, es entsteht kein Gas.\n  OH⁻ + H₃O⁺ → 2 H₂O\n- **Mit Oxid:** O²⁻ kann sogar zwei Protonen aufnehmen, bis Wasser entsteht.\n- **Blasen sind ein schlechtes Maß:** Entscheidend ist, wie viele Oxonium-Ionen verbraucht werden, nicht wie viele Bläschen entstehen.\n- **Packungsbeilage:** Eine Gleichung erklärt eine mögliche Ursache für eine Nebenwirkung. Wie oft sie auftritt, kannst du daran nicht ablesen.\n\n**Aufgabe: Zwei Pulver ohne Bläschen**\n\nFür ein Lernspiel stehen zwei Pulver zur Wahl. Jede Karte steht für so viele Ionen jeder Sorte, wie die Formel auf der Karte angibt. Auf dem Tisch liegen **elf Karten MgO** und **neun Karten Al(OH)₃**. Im Spiel reagiert jeweils ein Pulver vollständig mit überschüssiger Salzsäure.\n\n1. **Recherche:** Schau bei MedlinePlus unter [Magnesium Oxide](https://medlineplus.gov/druginfo/meds/a601074.html) und [Aluminum Hydroxide](https://medlineplus.gov/druginfo/meds/a699048.html) nach. Werden beide Stoffe gegen Sodbrennen eingesetzt? Wie kann sich jeder auf den Stuhlgang auswirken? Gib deine Fundstellen an.\n2. **Gleichungen:** Stelle für jedes Pulver die Reaktionsgleichung mit Oxonium-Ionen auf. Wie viele Oxonium-Ionen verbraucht jeder Kartensatz? Woran erkennst du, dass bei beiden kein CO₂ entsteht?\n3. **Bedingungen:** Ein Kartensatz soll mindestens **25** Oxonium-Ionen verbrauchen. Zugleich soll sein Text keine Verstopfung als Nebenwirkung nennen. Kann ein Satz beide Bedingungen erfüllen? Begründe das.\n4. **Darm:** Erkläre, wie die Wirkung des Magnesiumsalzes im Darm zu deiner Recherche passt. Gelöste Salzteilchen, die im Darm bleiben, halten dort Wasser zurück."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f151e8c-a62e-5e8c-979d-dcf4eb025873"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Die Aufgabe „Zwei Pulver ohne Bläschen“ bleibt offen, und wir können später dort weitermachen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Antazida und Sodbrennen chemisch bewerten\n\nNach einem Mittel gegen Sodbrennen muss man oft aufstoßen. Kann das Gas gerade dadurch entstehen, dass das Mittel die Säure bindet? Ja, aber nur bei manchen Wirkstoffen.\n\n**Kurz erklärt**\n- Ein Antazidum nimmt im Magensaft Protonen auf.\n- Carbonat nimmt zwei Protonen auf: CO₃²⁻ + 2 H₃O⁺ → CO₂ + 3 H₂O. Dabei entsteht Gas, und das erklärt das Aufstoßen.\n- Hydroxid nimmt ein Proton auf: OH⁻ + H₃O⁺ → 2 H₂O. Dabei entsteht kein Gas.\n- Ein Oxid-Ion, O²⁻, nimmt zwei Protonen auf, bis Wasser entsteht.\n\n**Mini-Beispiel (erfundene Zahlen):** Zwei Proben enthalten je 23 Oxonium-Ionen im Überschuss. Die eine hat 7 Carbonat-Ionen, die andere 14 Hydroxid-Ionen.\n- Beide verbrauchen 14 Oxonium-Ionen, übrig bleiben jeweils 9.\n- Nur die Carbonat-Probe setzt 7 CO₂ frei.\n- Für die Säureabschwächung sind beide gleich gut. Die Zahl der Bläschen ist also ein schlechtes Maß für die Wirkung.\n\n**Deine Aufgabe: „Zwei Pulver ohne Bläschen“**\nAuf dem Tisch liegen elf Karten mit MgO und neun Karten mit Al(OH)₃. Jede Karte steht für so viele Ionen jeder Sorte, wie die Formel angibt. Jedes Pulver reagiert vollständig mit überschüssiger Salzsäure.\n\n1. Recherchiere bei MedlinePlus ([Magnesium Oxide](https://medlineplus.gov/druginfo/meds/a601074.html) und [Aluminum Hydroxide](https://medlineplus.gov/druginfo/meds/a699048.html)). Werden beide Stoffe gegen Sodbrennen eingesetzt? Wie kann sich jeder auf den Stuhlgang auswirken? Gib die Fundstellen an.\n2. Stelle für jedes Pulver die Reaktionsgleichung mit Oxonium-Ionen auf. Wie viele Oxonium-Ionen verbraucht jeder Kartensatz? Woran erkennst du, dass bei beiden kein CO₂ entsteht?\n3. Ein Kartensatz soll mindestens 25 Oxonium-Ionen verbrauchen. Der zugehörige Text soll zugleich keine Verstopfung als Nebenwirkung nennen. Kann ein Satz beide Bedingungen erfüllen? Begründe deine Antwort. Erkläre auch, wie die Wirkung des Magnesiumsalzes im Darm zu deiner Recherche passt. Gelöste Salzteilchen, die im Darm bleiben, halten dort Wasser zurück.\n\nProbier es gern zuerst selbst. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f151e8c-a62e-5e8c-979d-dcf4eb025873"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Antworten:\n\n**1. Recherche (beide Seiten gelesen)**\n- Magnesiumoxid: *Magnesium Oxide: MedlinePlus Drug Information*. Herausgeber ist MedlinePlus (U.S. National Library of Medicine, NIH). Der Text stammt laut Seite von AHFS/ASHP. Ein einzelner Autor wird nicht genannt. Stand: 20.06.2024. Adresse: https://medlineplus.gov/druginfo/meds/a601074.html\n  - Es wird gegen Sodbrennen und saures Aufstoßen eingesetzt.\n  - Es wirkt auch als Abführmittel. Als Nebenwirkung nennt die Seite Krämpfe und Durchfall. Verstopfung nennt sie nicht.\n- Aluminiumhydroxid: *Aluminum Hydroxide: MedlinePlus Drug Information*. Herausgeber und Textquelle sind wie oben, ebenfalls ohne einzelnen Autor. Stand: 15.01.2018. Adresse: https://medlineplus.gov/druginfo/meds/a699048.html\n  - Es wird gegen Sodbrennen, sauren Magen und Schmerzen bei Magengeschwüren eingesetzt.\n  - Als mögliche Nebenwirkung wird Verstopfung genannt. Durchfall steht nicht im Text.\n\n**2. Reaktionsgleichungen**\n- MgO: O²⁻ + 2 H₃O⁺ → 3 H₂O. Vollständig: MgO + 2 H₃O⁺ → Mg²⁺ + 3 H₂O.\n  - 11 Karten × 2 = **22 H₃O⁺** verbraucht.\n- Al(OH)₃: Al(OH)₃ + 3 H₃O⁺ → Al³⁺ + 6 H₂O. Jede Formel hat 3 OH⁻, und jedes OH⁻ nimmt 1 H₃O⁺ auf.\n  - 9 Karten × 3 = **27 H₃O⁺** verbraucht.\n- Kein CO₂: In beiden Gleichungen kommt kein Kohlenstoff vor. Auf der rechten Seite stehen nur Wasser und Metall-Ionen. Es gibt also kein Carbonat und kein Gas.\n\n**3. Beide Bedingungen gleichzeitig?**\n- Mindestens 25 H₃O⁺ schafft nur Al(OH)₃ mit 27. MgO schafft nur 22.\n- Der Text zu Al(OH)₃ nennt aber Verstopfung. Der Text zu MgO nennt keine Verstopfung, aber MgO verbraucht zu wenig Säure.\n- Also **kann kein Satz beide Bedingungen erfüllen**. Der Satz mit genug Säureverbrauch hat die Verstopfung als Nebenwirkung. Der Satz ohne Verstopfung verbraucht zu wenig Säure.\n- Zum Darm: Das Mg²⁺ aus dem MgO bleibt als gelöstes Salzteilchen im Darm und wird nicht ganz aufgenommen. Es hält dort Wasser zurück. Der Stuhl wird dadurch weicher und flüssiger. Das passt zu Abführwirkung und Durchfall in der Recherche.\n- Beim Aluminiumsalz habe ich in der Quelle keine solche Erklärung gefunden. Ich vermute nur, dass es dort anders ist, weil Verstopfung genannt wird.",
+   "coach": [
+    "Alle drei Kriterien sind erfüllt, deshalb speichere ich jetzt.",
+    "Sehr gut gemacht! Meiner Einschätzung nach hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast**\n- **Recherche:** Du hast beide MedlinePlus-Seiten sauber belegt. MgO wird bei Sodbrennen eingesetzt und kann Durchfall oder Krämpfe auslösen. Al(OH)₃ wird ebenfalls bei Sodbrennen eingesetzt, und als Nebenwirkung wird Verstopfung genannt.\n- **Gleichungen:**\n  - MgO + 2 H₃O⁺ → Mg²⁺ + 3 H₂O ergibt 22 verbrauchte Oxonium-Ionen.\n  - Al(OH)₃ + 3 H₃O⁺ → Al³⁺ + 6 H₂O ergibt 27 verbrauchte Oxonium-Ionen.\n  - Du hast richtig erkannt, dass kein Kohlenstoff vorkommt und deshalb kein CO₂ entstehen kann.\n- **Begründung:** Du hast gezeigt, dass kein Kartensatz beide Bedingungen erfüllt. Nur Al(OH)₃ erreicht mindestens 25, nennt aber Verstopfung. Mit MgO ohne Verstopfung bleibst du bei 22.\n- **Darm:** Du hast die Abführwirkung von Magnesiumsalzen mit dem Wasserrückhalt durch gelöste Teilchen erklärt. Dass du für das Aluminiumsalz nur eine Vermutung hattest und sie als solche gekennzeichnet hast, war ebenfalls richtig.\n\nWie weiter? Das nächste Thema wäre **„Verdauungshilfsmittel chemisch beurteilen“**. Dabei geht es um Verdauungsenzyme, Entschäumer, Präbiotika und Probiotika. Passt es dir, damit weiterzumachen, oder möchtest du noch bei den Antazida bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "126c56ef-25ac-57b6-84df-111b79d01b8d",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5f151e8c-a62e-5e8c-979d-dcf4eb025873"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebFetch",
+     "target": "https://medlineplus.gov/druginfo/meds/a601074.html",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://medlineplus.gov/druginfo/meds/a699048.html",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verdauungshilfsmittel chemisch beurteilen\n\nEine Kapsel mit Verdauungsenzymen öffnet sich schon im Magen. Die Körnchen darin haben trotzdem noch einen eigenen Überzug. Warum gleich zwei Hüllen?\n\n**Kurz erklärt**\n- **Enzyme und Säure:** Amylase spaltet Stärke mit Wasser in kürzere Zuckerketten. Dafür muss die Stärke ins aktive Zentrum passen. Magensäure kann die Form des Enzyms verändern, dann passt die Stärke nicht mehr.\n- **Die zwei Hüllen:** Die äußere Hülle gibt die Körnchen frei. Der innere Überzug schützt die Enzyme vor der Säure und löst sich erst im weniger sauren Dünndarm auf. Laktase kann Amylase nicht ersetzen, weil ihr aktives Zentrum nur zu Milchzucker passt.\n- **Entschäumer (Simeticon):** Das Silikonöl lässt die dünnen Häute zwischen den Bläschen reißen. Die Blasen fließen zusammen, und das Gas kann leichter entweichen. Chemisch wird es dabei nicht verbraucht.\n- **Präbiotikum und Probiotikum:**\n  - Ein Präbiotikum wie Inulin ist Nahrung für bestimmte Darmbakterien. Unsere Enzyme spalten es nicht. Beim Abbau durch Bakterien kann auch Gas entstehen.\n  - Probiotika sind lebende Mikroorganismen, die in ausreichender Menge einen belegten Nutzen haben. Welche Wirkung belegt ist, hängt vom Stamm ab.\n- **Vorsicht bei Studien:** Eine Studie kann zeigen, dass mehr Stärke gespalten wird. Ob das Völlegefühl nachlässt, steht aber nur dort, wo die Menschen dazu befragt wurden. Dafür lohnt der Blick in „Methoden“ und „Ergebnisse“.\n\n**Deine Aufgabe: „Was steckt im Beutel?“**\nEin erfundenes Etikett nennt als Zutaten „Fructooligosaccharide und lebende Kulturen des Stamms LGG“. Fructooligosaccharide sind kurze Zuckerketten, die unsere Verdauungsenzyme nicht spalten können. Auf einem zweiten Beutel fehlt LGG in der Zutatenliste. Sonst sind beide gleich.\n\n1. Recherchiere im [Fachtext des Office of Dietary Supplements zu Probiotika](https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/), was sich hinter LGG verbirgt und welche Rolle die Zuckerketten spielen. Welche Variante enthält ein Präbiotikum, welche auch einen probiotischen Stamm? Belege deine Antworten mit den Abschnitten.\n2. Lies im selben Text nach, was Studien zu LGG und Durchfall bei Kindern während einer Antibiotika-Behandlung ergaben. Gib die Fundstelle an. Begründe, ob sich dieser Befund auf den Beutel ohne LGG übertragen lässt.\n3. Ein erfundener Vergleich zeigt für zwei Gruppen mit je 60 Kindern: Mit dem ersten Beutel bekamen sechs Kinder Durchfall, mit dem zweiten zehn.\n   - Um wie viele Fälle unterscheiden sich die Gruppen?\n   - Jemand schreibt den Unterschied den Zuckerketten zu. Was müsste man bei sonst gleichen Bedingungen vergleichen, um deren Beitrag im ersten Beutel zu prüfen?\n\nLeg gern los. Wenn etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5f151e8c-a62e-5e8c-979d-dcf4eb025873",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5f151e8c-a62e-5e8c-979d-dcf4eb025873",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5f151e8c-a62e-5e8c-979d-dcf4eb025873",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5f151e8c-a62e-5e8c-979d-dcf4eb025873",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorab:** Die ODS-Seite selbst ließ sich bei mir nicht öffnen, denn der Abruf wurde mit „403 Forbidden“ abgelehnt. Ich kenne nur, was die Suchmaschine aus dieser Seite als Auszug zeigte. Die Abschnittsüberschriften konnte ich deshalb nicht prüfen. Autor und Datum der Seite habe ich nicht gesehen. Das fehlt also in meinen Angaben.\n\n**Quelle:** *Probiotics – Health Professional Fact Sheet*, Office of Dietary Supplements (NIH), https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/\n\n**1. LGG und Zuckerketten**\n- LGG steht in der Gattungs-Tabelle für *Lacticaseibacillus* (früher *Lactobacillus*) *rhamnosus* GG. Das ist also ein Bakterienstamm.\n- Der Beutel mit „lebenden Kulturen des Stamms LGG“ enthält auch einen probiotischen Stamm. Beide Zutaten, FOS und LGG, enthält also dieser erste Beutel. Er hat damit ein Präbiotikum (die Zuckerketten) und ein Probiotikum (LGG).\n- Der zweite Beutel enthält nur die Fructooligosaccharide, also nur das Präbiotikum. Das folgt aus der Aufgabe, denn unsere Enzyme spalten FOS nicht. Als Nahrung für Darmbakterien sind sie ein Präbiotikum.\n- Was der ODS-Text über Präbiotika sagt, konnte ich nicht belegen. In den Auszügen fand ich dazu nichts. Die Zuordnung stützt sich auf das, was du erklärt hast.\n\n**2. LGG und Durchfall bei Kindern unter Antibiotika**\n- Laut Auszug aus dem Abschnitt zu Antibiotika-assoziiertem Durchfall senkten 1 bis 2 × 10¹⁰ KBE LGG pro Tag das Risiko bei Kindern um 71 %. Die beste Dosis ist unklar. Ein Beginn innerhalb von 2 Tagen nach der ersten Antibiotika-Dosis wirkt besser. Der Effekt war nur bei Kindern statistisch signifikant, nicht bei Erwachsenen.\n- **Übertragbar auf den Beutel ohne LGG? Nein.** Der Befund gilt für den Stamm LGG in einer bestimmten Dosis. Die Wirkung hängt vom Stamm ab. Der zweite Beutel enthält nur FOS und keinen Stamm, und die Studien prüften FOS nicht. Ob FOS allein hilft, sagt der Befund nicht.\n\n**3. Vergleich mit je 60 Kindern**\n- Unterschied: 10 − 6 = **4 Fälle**. Das sind 6/60 = 10 % gegen 10/60 ≈ 16,7 %, also etwa 6,7 Prozentpunkte weniger.\n- Beide Beutel enthalten FOS und unterscheiden sich nur durch LGG. Dieser Vergleich zeigt also einen möglichen Beitrag von LGG, nicht den der Zuckerketten.\n- Um den Beitrag der Zuckerketten im ersten Beutel zu prüfen, müsste man bei sonst gleichen Bedingungen vergleichen: Beutel mit FOS + LGG gegen Beutel nur mit LGG und ohne FOS. Die Kinder sollten zufällig verteilt werden, Dosis und Beginn sollten gleich sein, und die Beutel sollten gleich aussehen. Dann erklärt der Unterschied zwischen den Gruppen den Beitrag der FOS.\n\nDas ist meine vollständige Abgabe.\n\nSources:\n- [Probiotics – Health Professional Fact Sheet (ODS)](https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/)",
+   "coach": [
+    "Stark gemacht! Meiner Einschätzung nach hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast**\n- **Quellenarbeit:** Du hast offen gesagt, dass du die ODS-Seite wegen „403 Forbidden“ nicht öffnen konntest und nur Auszüge kanntest. Du hast auch markiert, was du nicht belegen konntest, nämlich die Aussage zu den Präbiotika. Genau so geht man mit Quellen verantwortungsvoll um.\n- **Zuordnung:** LGG ist ein Bakterienstamm (*Lacticaseibacillus rhamnosus* GG), also ein Probiotikum. FOS sind Nahrung für Darmbakterien, also ein Präbiotikum. Beutel 1 enthält beides, Beutel 2 nur FOS.\n- **Belegter Befund:** LGG senkte bei Kindern unter Antibiotika das Durchfallrisiko. Du hast begründet, warum der Befund nicht auf den Beutel ohne LGG übertragbar ist: Die Wirkung gilt für einen Stamm in einer bestimmten Dosis, und FOS allein wurde nicht geprüft.\n- **Rechnung und Versuchsplan:** Der Unterschied beträgt 4 Fälle (10 % gegen etwa 16,7 %). Der Vergleich der beiden Beutel zeigt nur einen möglichen Beitrag von LGG. Für den Beitrag der Zuckerketten brauchst du FOS + LGG gegen nur LGG, mit zufälliger Verteilung, gleicher Dosis und gleichem Beginn.\n\n**Wie weiter?** Das nächste Thema im Curriculum ist eine Abschlussprüfung: **„Antazida und Verdauungshilfen chemisch unterscheiden“**. Dabei bearbeitest du eine materialgestützte Aufgabe zu Antazida und Verdauungshilfsmitteln selbstständig, mit begründeten Schlussfolgerungen und benannten Geltungsgrenzen. Daneben ist auch **„Was bleibt nach dem Flüssigkeitswechsel?“** als Prüfung verfügbar. Ist es für dich okay, weiterzugehen, oder möchtest du vorher noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5f151e8c-a62e-5e8c-979d-dcf4eb025873",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5f151e8c-a62e-5e8c-979d-dcf4eb025873",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "02889be3-b333-5362-860a-4ef9b3dedc05"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebFetch",
+     "target": "https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "ODS Probiotics Fact Sheet for Health Professionals Lactobacillus rhamnosus GG antibiotic-associated diarrhea children prebiotics",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 26.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Antazida und Verdauungshilfen chemisch unterscheiden\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vor der Abgabe prüfe oder bespreche ich keine Teile und gebe keine Hinweise. Die Höchstpunktzahl ist **24 BE**.\n\n# Antazida und Verdauungshilfen chemisch unterscheiden\nBearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Insgesamt 24 BE. Bestanden bei 24/24 BE: Alle dargestellten wesentlichen Aspekte müssen gezeigt werden. Für die fachliche Leistung je Aufgabe gibt es 4 BE nur bei vollständiger stimmiger Bearbeitung (0–3 BE bei Lücken), für die begründete Geltungsgrenze 2 BE (0–1 BE bei Lücken). Fehlende praktische Durchführung oder echte Gesprächsbeiträge können nicht durch Papierleistungen ausgeglichen werden.\n\n## Aufgabe 1 (6 BE)\n**Daten und Bedingungen:**\nChemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Getrennte Recherche:\n- DailyMed CaCO₃-Label, Active ingredient/Purpose: https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=667ffb59-9bff-45a7-89f0-ccfa0d841909\n- Hersteller-SmPC Rennie Deflatine, 2/4.8/5.1: https://www.medicines.org.uk/emc/product/13858/smpc\n- NHS „Antacids“, Funktionsweise/Nebenwirkungen: https://www.nhs.uk/medicines/antacids/\n\nDas echte Kombinationspräparat enthält Calciumcarbonat, Magnesiumcarbonat und Simeticon, NICHT die folgende Modellportion Magnesiumhydroxid. Das SmPC nennt mögliche unerwünschte Wirkungen, ohne daraus eine Häufigkeit für diese Modellversuche abzuleiten. NHS nennt unter anderem Blähungen sowie veränderten Stuhlgang. Diese Berichte sind keine gemessenen Folgen der Rechenportionen.\n\nErfundene chemische Modellportionen: 500 mg CaCO₃, M = 100.09 g/mol; 300 mg Mg(OH)₂, M = 58.32 g/mol. Alle reaktive Substanz ist vollständig zugänglich; H⁺ liegt im Überschuss vor. Carbonat setzt bei Neutralisation CO₂ frei, Hydroxid nicht. Alginatbarriere und PPI-Pumpenhemmung sind getrennte Prinzipien; NCI Omeprazole: https://www.cancer.gov/publications/dictionaries/cancer-drug/def/omeprazole.\n\n**Aufgaben:**\n1. Bilanziere beide Neutralisationen mit H⁺ und berechne je Modellportion die maximale H⁺-Kapazität.\n2. Recherchiere CaCO₃ im DailyMed-Label und mögliche Nebenwirkungen in SmPC 4.8/NHS. Dokumentiere Quellenorte, berechne das Modell-CO₂ und unterscheide chemische Erklärung, berichtete Möglichkeit und nicht bestimmte Häufigkeit.\n3. Vergleiche Neutralisation, Alginatbarriere und PPI als chemische Möglichkeiten. Bewerte, ob die berechnete Kapazität die beste Behandlung festlegt.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n## Aufgabe 2 (6 BE)\n**Daten und Bedingungen:**\nChemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Getrennte Recherche: dieselben drei Quellen wie in Aufgabe 1 (DailyMed CaCO₃-Label, Hersteller-SmPC Rennie Deflatine 2/4.8/5.1, NHS „Antacids“). Das echte Kombinationspräparat enthält Calciumcarbonat, Magnesiumcarbonat und Simeticon, NICHT die folgende Modellportion Magnesiumhydroxid. Das SmPC nennt mögliche unerwünschte Wirkungen, ohne daraus eine Häufigkeit für diese Modellversuche abzuleiten. NHS nennt unter anderem Blähungen sowie veränderten Stuhlgang. Diese Berichte sind keine gemessenen Folgen der Rechenportionen.\n\nErfundene Portionen: 84.01 mg NaHCO₃ (M = 84.01 g/mol), 58.32 mg Mg(OH)₂ (M = 58.32 g/mol). Ein geschlossener idealer 0.1000-L-Raum enthält 5.00 mmol H⁺, kein Puffer, neuer Zufluss oder Volumeneffekt. Vollständige Reaktion; pH = −log₁₀(c(H⁺)/(1 mol/L)). NaHCO₃ liefert Na⁺ und CO₂, Mg(OH)₂ liefert Mg²⁺ ohne CO₂. Rechenportionen sind keine Einnahmeangaben. NCI Omeprazole (https://www.cancer.gov/publications/dictionaries/cancer-drug/def/omeprazole) dient für den Pumpenmechanismus.\n\n**Aufgaben:**\n1. Bilanziere NaHCO₃/H⁺ und Mg(OH)₂/H⁺. Berechne Rest-H⁺ und pH beider Modelle.\n2. Recherchiere die Zusammensetzungen von DailyMed-Präparat und Rennie Deflatine sowie eine mögliche Nebenwirkung mit Quellenort. Vergleiche mit den Modellportionen, bilanziere deren Ionen/CO₂ und bewerte „kein CO₂ heißt nebenwirkungsfrei“.\n3. Bewerte bei fortgesetztem Säurenachschub den Unterschied zwischen endlicher Antacidkapazität und Pumpenhemmung. Gib eine begrenzte chemische Schlussfolgerung.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n## Aufgabe 3 (6 BE)\n**Daten und Bedingungen:**\nChemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Getrennte Rechercheorte:\n- NIDDK, „Treatment“, Lactaseprodukte: https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/treatment\n- NIH ODS, „Introduction/Identification/Mechanisms“: https://ods.od.nih.gov/factsheets/Probiotics-HealthProfessional/\n- Hersteller-SmPC WindSetlers, Abschnitte 4.1 und 5.1: https://www.medicines.org.uk/emc/product/4929/smpc\n\nNIDDK betrifft Lactase/Lactose; Prä-/Probiotika werden im ODS-Dossier, die physikalische Entschäumung im Herstellertext behandelt. Diese Quellen sind keine Ergebnisse der folgenden erfundenen Versuche.\n\nModellsubstrate: Lactose = Galactose–O–Glucose, Triacylglycerin = Glycerin mit drei Fettsäureestern. Lactase hydrolysiert Lactose, Lipase passende Fett-Ester; Simeticon verändert Schaumgrenzflächen. Präbiotika sind selektiv genutzte mikrobielle Substrate; Probiotika sind lebende Mikroorganismen, deren Nutzen von konkretem Stamm, Bedingungen und Endpunkt abhängt. Synthetische Lactoseprobe: 10.0 mmol; aktive Lactase spaltet 8.00 mmol, die erhitzte inaktive Kontrolle 0.20 mmol. Kein klinischer Endpunkt.\n\n**Aufgaben:**\n1. Ordne Lactase, Lipase, Simeticon sowie Prä-/Probiotikum nach Wirkprinzip ein und formuliere die Lactosehydrolyse.\n2. Recherchiere den Lactase/Lactose-Zusammenhang bei NIDDK und die Abgrenzung von Prä-/Probiotika bei ODS. Protokolliere die tatsächlich benutzten Abschnitte und bewerte „jedes Probiotikum ersetzt Lactase“.\n3. Berechne Restlactose und Produkte im aktiven Modell. Vergleiche die Kontrolle und begrenze die Schlussfolgerung.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n## Aufgabe 4 (6 BE)\n**Daten und Bedingungen:**\nChemisches Unterrichtsmodell: keine persönlichen Behandlungs-, Dosierungs- oder Einnahmeempfehlungen; erfundene Modellwerte sind keine klinischen Befunde. Getrennte Rechercheorte: dieselben drei Quellen wie in Aufgabe 3 (NIDDK „Treatment“, NIH ODS „Introduction/Identification/Mechanisms“, SmPC WindSetlers 4.1 und 5.1). NIDDK betrifft Lactase/Lactose; Prä-/Probiotika werden im ODS-Dossier, die physikalische Entschäumung im Herstellertext behandelt. Diese Quellen sind keine Ergebnisse der folgenden erfundenen Versuche.\n\nModellsubstrate: Lactose = Galactose–O–Glucose, Triacylglycerin = Glycerin mit drei Fettsäureestern. Lactase hydrolysiert Lactose, Lipase passende Fett-Ester; Simeticon verändert Schaumgrenzflächen. Präbiotika sind selektiv genutzte mikrobielle Substrate; Probiotika sind lebende Mikroorganismen, deren Nutzen von konkretem Stamm, Bedingungen und Endpunkt abhängt.\n\nErfundene getrennte Versuche: 1.00 mmol Triacylglycerin; Lipase hydrolysiert unter passenden Bedingungen 0.60 mmol vollständig, Lactase 0.00 mmol. Schaum in gleicher wässriger Modellmatrix: nach 5 min 40 mm mit inaktivem Zusatz, 12 mm mit Entschäumer. Kein Fettabbau im Schaumversuch gemessen; Schaumhöhe ist kein klinischer Beschwerdeendpunkt.\n\n**Aufgaben:**\n1. Formuliere die vollständige Netto-Fetthydrolyse und erkläre, warum Lactase und Entschäumer keine austauschbaren Fettkatalysatoren sind.\n2. Recherchiere im WindSetlers-SmPC das Wirkprinzip und den angegebenen Anwendungsbereich. Gleiche mit NIDDK/ODS die Behauptung „Entschäumer oder beliebige Probiotika ersetzen Fettspaltung“ ab und dokumentiere Quellenorte.\n3. Berechne die Fettprodukte und die relative Schaumabnahme. Bewerte getrennt, was diese zwei Versuche zeigen.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n---\n\nGib deine Lösung gesammelt in einer Abgabe ab. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "02889be3-b333-5362-860a-4ef9b3dedc05",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "02889be3-b333-5362-860a-4ef9b3dedc05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "aa0f1553-62e1-524f-b202-db0634543d54"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "02889be3-b333-5362-860a-4ef9b3dedc05",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "2",
+   "coach": [
+    "Dein aktives Lernziel: Was bleibt nach dem Flüssigkeitswechsel?\n\nDas ist wieder eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vor der Abgabe prüfe oder bespreche ich keine Teile und gebe keine Hinweise. Die Höchstpunktzahl ist **12 BE**. Gib bei jeder Recherche die tatsächlich benutzten Fundstellen an.\n\n---\n\nFür eine Ausstellung über Verdauung prüfst du ein Modell und wählst Beispiele aus. Gib keine Einnahmeempfehlung.\n\n## A · Die Magenwand im Modell\n\nIn einer Animation ist das Kohlenstoffatom eines Kohlenstoffdioxidmoleküls farbig markiert. Das Molekül gelangt in eine Belegzelle. Kurz darauf verlässt das markierte Atom die Zelle in einem Ion in Richtung Blut. Gleichzeitig wird die Flüssigkeit auf der Magenseite saurer. Eine Anzeige zählt nur die Ladungen, die durch die Protonenpumpe gehen. Sie zieht die nach innen transportierte Ladung von der nach außen transportierten ab. Die Anzeige bleibt bei null.\n\nWie kann dabei Salzsäure entstehen? Verfolge das markierte Atom mit einer Reaktionsgleichung. Erkläre den Weg der beteiligten Ionen und damit auch den Anzeigewert. Begründe, warum die Pumpe trotzdem Energie braucht.\n\nDie Animation zeigt nun drei gleich große Kammern mit gleich vielen Belegzellen. Der Zähler zeigt den Überschuss an Oxonium-Ionen in der Flüssigkeit. Alle Zahlen sind erfundene Teilchenzahlen. Zu Beginn sind es in jeder Kammer 31. Nach dem ersten Durchgang wird die gesamte Flüssigkeit gegen das gleiche Volumen neutraler Kaliumchloridlösung ausgetauscht. Die Zellen bleiben. Beide Durchgänge dauern gleich lang.\n\n| Kammer | Ende des ersten Durchgangs | Ende des zweiten Durchgangs |\n| --- | --- | --- |\n| ohne Wirkstoff | 57 | 26 |\n| X | 39 | 26 |\n| Y | 39 | 8 |\n\nIn einer der beiden Kammern X und Y wirkt ein Antazidum, in der anderen ein Protonenpumpen-Hemmer. Es kommt kein Wirkstoff nach. Beim Wechsel verschwindet alles, was frei in der Flüssigkeit ist. Die Zahl der arbeitenden Pumpen bleibt in jeder Kammer über beide Durchgänge gleich. Jede arbeitende Pumpe fördert in beiden Durchgängen gleich viel. Andere Einflüsse gibt es im Modell nicht.\n\nWelches Mittel gehört zu X, welches zu Y? Erkläre, wie die Mittel wirken. Rekonstruiere aus dem zweiten Durchgang für jede Kammer, wie viele Oxonium-Ionen im ersten neu hinzukamen und wie viele verbraucht wurden. Erkläre den Gleichstand von X und Y am Ende des ersten Durchgangs und den Zählerstand direkt nach dem Wechsel, bevor der zweite Durchgang beginnt.\n\nFür ein Schaubild über Mittel gegen Sodbrennen suchst du ein Antazidum aus. Am wichtigsten ist, dass bei der Reaktion des Wirkstoffs kein Kohlenstoffdioxid entsteht. Außerdem soll die Tablette möglichst kein Sorbitol enthalten. Dieser Zusatz heißt auch Sorbit und kann den Stuhl weicher machen.\n\nVergleiche die Kautabletten mit Hydrotalcit und mit Magaldrat. Beide Wirkstoffe enthalten in ihren Schichten Magnesium-, Aluminium- und Hydroxid-Ionen. Hydrotalcit enthält außerdem Carbonat-Ionen, Magaldrat stattdessen Sulfat-Ionen, SO₄²⁻. Außer den genannten Ionen enthalten die Wirkstoffe im Modell nur Wasser. Betrachte für die Gasbildung nur ihre Reaktion mit überschüssiger Salzsäure.\n\nRecherchiere in den Fachinformationen [zu Hydrotalcit](https://www.fachinfo.de/fi/pdf/003027) und [zu Magaldrat](https://www.fachinfo.de/fi/pdf/005621/magaldrat-ratiopharm-800-mg-kautabletten). Wie bindet jeder Wirkstoff Magensäure? Prüfe anhand der sonstigen Bestandteile und der Nebenwirkungen beider Tabletten, ob der Verzicht auf Sorbitol weichen Stuhl ausschließt. Gib die Fundstellen an. Welche Tablette passt nach beiden Kriterien besser zur Ausstellung? Begründe mit der Protonenaufnahme und den Befunden. Was ändert sich, wenn der Verzicht auf Sorbitol Vorrang hat?\n\n## B · Nach dem Bohnengericht\n\nBohnen enthalten den Dreifachzucker Raffinose. Unsere eigenen Verdauungsenzyme können die endständige Galactose kaum abspalten. Darmbakterien können beim Abbau der Raffinose Gas bilden. Das Enzym Alpha-Galactosidase spaltet mit Wasser die Galactose ab. Übrig bleibt Saccharose. Beide Produkte kann der Mensch weiter verwerten.\n\nIm erfundenen Ausstellungstext steht: „Das Enzym kann den Darmbakterien einen Teil ihrer Nahrung entziehen. Wenn dann seltener Darmgas abgeht, tut der Bauch auch weniger weh.“\n\nPrüfe beide Sätze anhand der Spaltung und einer eigenen Recherche. Lies in der [Studie von Ganiats und anderen](https://pubmed.ncbi.nlm.nih.gov/7964541/) die Kurzfassung. „Flatulence events“ sind einzelne Gasabgänge. „Statistically significant“ heißt hier, dass bei gleicher Wirkung beider Mittel ein so großer oder größerer Unterschied nur selten durch Zufall zu erwarten wäre. Vergleiche die Befunde zu Gasabgängen und Schmerzen mit denen beim Scheinmittel ohne Enzym. Belege sie mit der Fundstelle. Wie würdest du den Text für diese Mahlzeit berichtigen? Nenne auch einen Unterschied zwischen der Auswertung über die gesamte Zeit und der für einzelne Stunden.\n\n---\n\nGib deine Lösung gesammelt in einer Abgabe ab. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "aa0f1553-62e1-524f-b202-db0634543d54",
+      "expectedStateVersion": 16,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aa0f1553-62e1-524f-b202-db0634543d54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "02889be3-b333-5362-860a-4ef9b3dedc05"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aa0f1553-62e1-524f-b202-db0634543d54",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das ist meine vollständige Abgabe der Prüfung.\n\n**Vorab zur Quellenarbeit**\n- Die beiden Fachinformationen (fachinfo.de/fi/pdf/003027 und /005621) konnte ich als PDF nicht auslesen. Den Volltext habe ich nicht gelesen. Ich kenne nur Auszüge aus Suchergebnissen. Abschnittsnummern kann ich deshalb nicht angeben, und was ich nicht sah, habe ich unten markiert.\n- Die PubMed-Seite (https://pubmed.ncbi.nlm.nih.gov/7964541/) wurde bei mir nur mit einem Cookie-Hinweis angezeigt. Die Kurzfassung kenne ich nur als Auszug aus der Suche. Das PDF im JFP-Archiv habe ich nicht geöffnet.\n- Bei den Fachinformationen fehlt mir der Autor. Beim Datum habe ich nur Teilangaben.\n\n## A · Die Magenwand im Modell\n\n**Weg des markierten Atoms**\n- In der Belegzelle gilt: CO₂ + 2 H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H₃O⁺. Zusammengefasst: CO₂ + 2 H₂O → HCO₃⁻ + H₃O⁺.\n- Das markierte C steckt danach im Hydrogencarbonat. HCO₃⁻ verlässt die Zelle zum Blut, vermutlich im Austausch gegen Cl⁻. Das Cl⁻ gelangt in die Zelle und weiter in den Magen.\n- Das H₃O⁺ (H⁺) wird über die Pumpe auf die Magenseite gebracht. Zusammen mit dem Cl⁻ ergibt das HCl.\n\n**Anzeigewert null**\n- Die Pumpe tauscht H⁺ nach außen gegen K⁺ nach innen, jeweils eine positive Ladung in jede Richtung. Ihre Nettoladung ist also null.\n- Das K⁺ verlässt die Zelle über Kanäle wieder, und das Cl⁻ folgt über einen Kanal. So bleibt die Anzeige bei null, obwohl die Flüssigkeit saurer wird.\n\n**Energie**\n- Das H⁺ wird gegen ein sehr großes Konzentrationsgefälle gefördert. Das ist Arbeit, auch wenn keine Nettoladung fließt. Die Pumpe braucht dafür ATP.\n\n**Kammern**\n- Ohne Wirkstoff: 31 + P = 57, also P = 26 neu gebildet. Es wird nichts verbraucht.\n- Zweiter Durchgang ohne Wirkstoff: Nach dem Wechsel steht der Zähler bei 0, denn alles frei Gelöste verschwindet und die KCl-Lösung ist neutral. Dann gilt 0 + 26 = 26.\n- **Y = PPI.** Sein zweiter Durchgang endet bei 8, also werden nur 8 pro Durchgang gebildet. Es sind weniger Pumpen aktiv. Der Hemmer bleibt an den Pumpen gebunden und wirkt nach dem Wechsel weiter, denn die Zahl arbeitender Pumpen bleibt gleich.\n  - Erster Durchgang: 31 + 8 = 39, nichts verbraucht.\n- **X = Antazidum.** Sein zweiter Durchgang endet bei 26, genau wie ohne Wirkstoff. Das Antazidum ist beim Wechsel verschwunden, die Pumpen arbeiten voll.\n  - Erster Durchgang: neu 26, verbraucht 18, denn 31 + 26 − 18 = 39.\n- Das Antazidum nimmt H⁺ auf, zum Beispiel OH⁻ + H₃O⁺ → 2 H₂O. Der PPI senkt die Bildung.\n- **Gleichstand 39:** Das ist Zufall der Zahlen. Das Antazidum verbraucht 18, und der PPI bildet 26 − 8 = 18 weniger. Gleicher Endwert heißt also nicht gleicher Mechanismus.\n- **Zähler direkt nach dem Wechsel:** In allen Kammern steht er auf 0. Die Flüssigkeit samt Oxonium-Ionen und freiem Wirkstoff ist ausgetauscht.\n\n**Hydrotalcit gegen Magaldrat**\n- Die folgenden Formeln stammen aus meinem Schulwissen, nicht aus den Fachinformationen.\n- **Hydrotalcit** ist etwa Mg₆Al₂(OH)₁₆CO₃.\n  - 16 OH⁻ nehmen 16 H⁺ auf, das CO₃²⁻ nimmt 2 H⁺ auf und gibt CO₂. Das sind 18 H⁺ je Formeleinheit.\n- **Magaldrat** ist etwa Al₅Mg₁₀(OH)₃₁(SO₄)₂.\n  - 31 OH⁻ nehmen 31 H⁺ auf. Sulfat setzt in Salzsäure kein Gas frei und nähme höchstens ein H⁺ zu HSO₄⁻ auf. Es entsteht kein CO₂.\n- **Fundstellen (nur Auszüge):**\n  - Magaldrat-ratiopharm 800 mg Kautabletten: laut Auszug aus der Fachinformation (Stand September 2021) 985 mg Sorbitol pro Kautablette. Die Nebenwirkungen habe ich nicht gesehen.\n  - Talcid Kautabletten (Hydrotalcit, Bayer Vital): laut Auszügen Mannitol, Maisstärke, Magnesiumstearat, Saccharin-Natrium und Aromen, kein Sorbitol.\n  - Nebenwirkungen Talcid: laut Auszug aus der Fachinformation (Oktober 2024) vor allem Überempfindlichkeit. Bei Langzeitgabe hoher Dosen und Niereninsuffizienz sind Hypermagnesiämie und Aluminiumanreicherung möglich. Das Beipackzettel-Auszug (BASG, Österreich) nennt weichen Stuhl, häufigeren Stuhl oder Durchfall bei hoher Dosierung. Das ist kein Fachinformationstext.\n- **Schließt der Verzicht auf Sorbitol weichen Stuhl aus?** Nein. Talcid enthält kein Sorbitol und nennt trotzdem weichen Stuhl bei hoher Dosis. Mg²⁺ kann im Darm Wasser zurückhalten. Mannitol im Hilfsstoff habe ich nicht weiter bewertet.\n- **Bessere Tablette nach beiden Kriterien:** Magaldrat. Das wichtigste Kriterium ist, dass bei der Reaktion kein CO₂ entsteht, und das trifft nur auf Magaldrat zu. Der Preis ist das Sorbitol (985 mg). Hydrotalcit erfüllt das Sorbitol-Kriterium, bildet aber CO₂.\n- **Wenn Sorbitolfreiheit Vorrang hat:** Dann passt Hydrotalcit besser, mit CO₃²⁻ + 2 H₃O⁺ → CO₂ + 3 H₂O. Dafür wird Gasbildung in Kauf genommen. Weicher Stuhl wäre auch dann nicht ausgeschlossen.\n- **Grenze:** Die Formeln sind idealisiert. Von den Fachinformationen habe ich nur Auszüge, die Magaldrat-Nebenwirkungen sah ich gar nicht. Es folgt keine Einnahmeempfehlung.\n\n## B · Nach dem Bohnengericht\n\n**Spaltung:** Raffinose + H₂O → Galactose + Saccharose (α-Galactosidase).\n\n**Satz 1: „Das Enzym kann den Darmbakterien einen Teil ihrer Nahrung entziehen.“**\n- Das ist chemisch plausibel. Die Galactose wird abgespalten, bevor Bakterien die Raffinose abbauen. Galactose und Saccharose kann der Mensch weiter verwerten. Weniger Substrat heißt weniger bakterielle Gärung.\n\n**Satz 2: „Wenn dann seltener Darmgas abgeht, tut der Bauch auch weniger weh.“**\n- Das wird durch die Studie nicht gestützt.\n\n**Studie (nur Auszug):**\n- Ganiats et al., *J Fam Pract* 1994;39(5):441–445 (Titel laut Suche: „Does Beano prevent gas?“). Es war eine doppelblinde Crossover-Studie mit 19 Personen und einem fleischlosen Chili.\n- Die Gasabgänge pro Stunde waren über die 6 Stunden mit dem Enzym signifikant seltener als mit dem Scheinmittel (p = 0,016).\n- Blähgefühl und Schmerz unterschieden sich nicht zwischen Enzym und Scheinmittel. Das habe ich nur aus der Suchzusammenfassung. Die Kurzfassung selbst konnte ich nicht lesen.\n\n**Berichtigter Text für diese Mahlzeit:** „Das Enzym spaltet Raffinose schon vor den Darmbakterien. In einer kleinen Studie gab es dadurch seltener Darmgas. Blähgefühl und Schmerzen unterschieden sich nicht vom Scheinmittel.“\n\n**Gesamtzeit gegen einzelne Stunden:**\n- Die Auswertung über alle 6 Stunden fasst alle Gasabgänge zusammen. Sie hat mehr Ereignisse und damit mehr Aussagekraft.\n- Einzelne Stunden haben weniger Ereignisse und sind schwerer zu belegen. Mit vielen Stunden wird auch häufiger zufällig etwas „signifikant“.\n- Welche einzelnen Stunden signifikant waren, konnte ich nicht belegen. Eine Zusammenfassung nannte die sechste Stunde, aber nicht geprüft.\n\n**Grenze:** Die Studie ist klein (19 Personen) und gilt für dieses eine Chili. Ob andere Mahlzeiten oder andere Menschen genauso reagieren, sagt sie nicht. Es folgt keine Einnahmeempfehlung.\n\nDas ist meine vollständige Abgabe.\n\nSources:\n- [Ganiats et al., PubMed 7964541](https://pubmed.ncbi.nlm.nih.gov/7964541/)\n- [JFP 1994 v39 i5, PDF-Archiv](https://cdn.mdedge.com/files/s3fs-public/jfp-archived-issues/1994-volume_38-39/JFP_1994-11_v39_i5_does-beano-prevent-gas-a-double-blind.pdf)\n- [Magaldrat-ratiopharm 800 mg Kautabletten, fachinfo.de](https://fachinfo.de/fi/pdf/005621/magaldrat-ratiopharm-800-mg-kautabletten)\n- [Talcid Kautabletten, fachinfo.de](https://www.fachinfo.de/fi/detail/003027/talcid-r-kautablette)\n- [Talcid Gebrauchsinformation, BASG](https://medikamente.basg.gv.at/documents/17898__DOTC_GEBR_INFO.pdf)",
+   "coach": [
+    "Bestanden: **11 von 12 BE**, die Bestehensgrenze lag bei 10. Meiner Einschätzung nach ist dieses Lernziel gemeistert, und das Ergebnis ist gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte |\n|---|---|\n| A · Salzsäurebildung und Pumpe | 3/3 |\n| A · Kammern X und Y | 3/3 |\n| A · Hydrotalcit gegen Magaldrat | ca. 2,5/3 |\n| B · Bohnengericht | ca. 2,5/3 |\n| **Gesamt** | **11/12** |\n\n**Was überzeugt hat**\n- **Salzsäurebildung:** Deine Gleichung CO₂ + 2 H₂O → HCO₃⁻ + H₃O⁺ verfolgt das markierte C bis ins Hydrogencarbonat. Der H⁺/K⁺-Austausch erklärt die Anzeige bei null. Den Weg des Chlorids und den ATP-Bedarf gegen das Gefälle hast du richtig begründet.\n- **Kammern:** Du hast Y als Pumpenhemmer und X als Antazidum erkannt. Die Zahlen stimmen: ohne Wirkstoff 26 neu gebildet, in X 18 verbraucht, in Y nur 8 gebildet. Der Gleichstand bei 39 und der Zählerstand 0 nach dem Wechsel waren ebenfalls richtig. Besonders gut: „Gleicher Endwert heißt nicht gleicher Mechanismus.“\n- **Tabletten:** Du hast Magaldrat gewählt, weil dabei kein CO₂ entsteht. Du hast gezeigt, dass Verzicht auf Sorbitol weichen Stuhl nicht ausschließt, und den Fall mit Vorrang für Sorbitolfreiheit (Hydrotalcit) benannt.\n- **Bohnengericht:** Die Spaltung Raffinose + H₂O → Galactose + Saccharose und die Bewertung beider Sätze stimmen. Satz 1 ist plausibel. Satz 2 ist durch die Studie nicht gestützt, weil sich Schmerzen nicht unterschieden. Dein berichtigter Text ist gut.\n- **Quellenarbeit:** Du hast wieder offen markiert, was du nur als Auszug kanntest.\n\n**Wo 0,5 BE fehlen**\n- **Tabletten:** Die Nebenwirkungen von Magaldrat (weicher Stuhl) hast du nicht aus der Fachinformation belegt. Den weichen Stuhl bei Hydrotalcit hast du dem Beipackzettel entnommen, nicht der Fachinformation.\n- **Bohnengericht:** Der Unterschied zwischen Gesamtzeit und einzelnen Stunden war im Prinzip richtig. Laut Musterlösung war einzeln nur die **fünfte** Stunde signifikant. Du hattest die sechste vermutet und selbst als ungeprüft markiert.\n\nNoch offen im Curriculum ist die Prüfung **„Antazida und Verdauungshilfen chemisch unterscheiden“**. Dort fehlten dir 2 BE, weil die ODS-Abschnitte nicht protokolliert waren. Möchtest du jetzt dort weitermachen, oder lieber später, wenn du die ODS-Seite lesen kannst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "aa0f1553-62e1-524f-b202-db0634543d54",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aa0f1553-62e1-524f-b202-db0634543d54",
+      "expectedStateVersion": 17,
+      "earnedPoints": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aa0f1553-62e1-524f-b202-db0634543d54",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "02889be3-b333-5362-860a-4ef9b3dedc05"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebFetch",
+     "target": "https://www.fachinfo.de/fi/pdf/003027",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.fachinfo.de/fi/pdf/005621/magaldrat-ratiopharm-800-mg-kautabletten",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://pubmed.ncbi.nlm.nih.gov/7964541/",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Ganiats alpha-galactosidase flatulence beans placebo abstract Journal of Family Practice 1994",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Magaldrat ratiopharm 800 mg Kautabletten Fachinformation sonstige Bestandteile Sorbitol Nebenwirkungen",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Talcid Kautabletten Hydrotalcit Fachinformation sonstige Bestandteile Sorbitol Nebenwirkungen weicher Stuhl",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24,
+    "learner": 62.9
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Eine kurze Frage dazu habe ich noch: Warum ist es unsicher, wenn nur eine einzelne Stunde (hier die fünfte) signifikant ist? Liegt das daran, dass man bei vielen Einzelstunden öfter zufällig ein „signifikantes“ Ergebnis findet?\n\nDie ODS-Seite kann ich im Moment weiterhin nicht öffnen, deshalb lasse ich wegen der fehlenden ODS-Abschnitte die Wiederholung der Prüfung „Antazida und Verdauungshilfen chemisch unterscheiden“ für später offen. Ich habe heute noch Zeit und möchte gern weiterlernen. Womit machen wir als Nächstes weiter?",
+   "coach": [
+    "**Zur Frage:** Ja, genau das ist der Grund. Die Fachbegriffe dafür sind Mehrfachtest und Multiplizitätsproblem.\n\n- Bei jedem einzelnen Test gilt: Wenn das Enzym gar nichts bewirkt, ist ein „signifikantes“ Ergebnis trotzdem möglich. Bei der üblichen Schwelle von 5 % passiert das in etwa 1 von 20 Fällen allein durch Zufall.\n- Prüft man sechs Einzelstunden, hat man sechs solche Chancen. Die Wahrscheinlichkeit, dass mindestens eine Stunde zufällig „auffällt“, liegt dann bei etwa 1 − 0,95⁶ ≈ 26 %, also deutlich über 5 %. Eine einzelne signifikante Stunde unter sechs ist daher ein schwächerer Beleg, als der p-Wert allein vermuten lässt.\n- Dazu kommt, dass pro Stunde weniger Gasabgänge zählen. Die Daten sind dünner und schwanken stärker.\n- Die Gesamtauswertung über alle sechs Stunden ist ein einziger Test mit mehr Ereignissen. Deshalb trägt sie die Aussage. Die einzelne Stunde ist höchstens ein Hinweis, dem man in einer neuen Studie gezielt nachgehen müsste.\n\n**Wie weiter?** Die Wiederholung der Prüfung „Antazida und Verdauungshilfen chemisch unterscheiden“ lassen wir für später offen. Im Moment ist kein einzelnes nächstes Lernziel automatisch ausgewählt. Du kannst aber einen Lernbereich wählen, an dem du weiterarbeiten möchtest:\n\n1. **Arzneimittel**\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (gesamtes Fach)\n\nSag mir einfach die Nummer. Dann schaue ich, welche Lernziele dort für dich als Nächstes möglich sind."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das leuchtet mir ein: Mit sechs Einzeltests hat man sechs Chancen auf einen Zufallstreffer, deshalb trägt die Gesamtauswertung die Aussage.\n\nIch nehme Nummer 1, **Arzneimittel**, weil das am besten zu dem passt, was wir bisher gemacht haben. Dort möchte ich gern weiterlernen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Arzneimittel**. Hier sind die Lernziele, die du als Nächstes starten kannst. Ich würde mit dem ersten anfangen, weil es direkt an das anknüpft, was du gerade gemacht hast. Dort geht es um Wirkstoffe, Quellen und Belege.\n\n1. **Schmerzmittelwirkstoffe chemisch einordnen** (empfohlen): Du ordnest Acetylsalicylsäure, Ibuprofen und Paracetamol anhand ihrer Strukturmerkmale ein und bewertest ihre Anwendung anhand eigener Recherche.\n2. **Wirkstoff-Isolierung als Stofftrennung erklären:** Du erklärst an einem Naturstoff, wie ein Wirkstoff aus einem Gemisch isoliert wird.\n3. **Wirkstoffforschung mit Analyse, Synthese und Molecular Modelling erklären:** Du ordnest die Beiträge und Grenzen dieser Verfahren einer Forschungsfrage zu.\n4. **Qualitätskontrolle von Arzneimitteln an Belegen beurteilen:** Du beurteilst, welche Qualitätsaussagen Analytik, Herstellungspraxis und Arzneimittelgesetz stützen.\n5. **Wirkstoffentwicklung, Produktion und Vermarktung verknüpfen:** Du verfolgst den Weg von der Forschung bis zur Vermarktung.\n6. **Gesellschaftliche Folgen der Wirkstoffentwicklung historisch und aktuell bewerten:** Du wägst Wirksamkeit, Zugang, Kosten, Sicherheit und Resistenzen ab.\n\nAußerdem ist die Prüfung „Antazida und Verdauungshilfen chemisch unterscheiden“ weiter verfügbar. Die lassen wir wie besprochen für später offen.\n\nWelches Lernziel möchtest du starten? Wenn du einfach „1“ schreibst, beginne ich mit den Schmerzmittelwirkstoffen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:cf5f5dab-4d6c-5bde-afbe-a2c2874ce772"
+      ],
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "02889be3-b333-5362-860a-4ef9b3dedc05"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Schmerzmittelwirkstoffe chemisch einordnen**, weil du es als nächsten Schritt empfiehlst. Dort möchte ich gern weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Schmerzmittelwirkstoffe chemisch einordnen\n\nAuf zwei Packungen steht „gegen Kopfschmerzen“. In der einen steckt Ibuprofen, in der anderen Paracetamol. Hemmen beide auch Entzündungen?\n\n**Kurz erklärt**\n- **Packungsbeilage:** Unter „Was … enthält“ steht der Wirkstoff, der die gewünschte Wirkung hervorruft. Daneben stehen Hilfsstoffe, zum Beispiel Stärke, damit die Tablette zerfällt.\n- **Ibuprofen:** Der Ring trägt gegenüber voneinander −CH₂−CH(CH₃)₂ und −CH(CH₃)−COOH.\n  - Die Carboxygruppe macht es zur Carbonsäure.\n  - Nach der Protonenabgabe ist −COO⁻ stabilisiert, weil sich die negative Ladung auf beide Sauerstoffatome verteilt.\n  - Der große Kohlenwasserstoffrest ist unpolar.\n- **Paracetamol:** HO−C₆H₄−NH−C(=O)−CH₃.\n  - Die Gruppe −NH−C(=O)− ist ein Amid, denn am Carbonylkohlenstoff hängt direkt ein Stickstoffatom.\n  - Die Hydroxygruppe sitzt am Ring und ist phenolisch. Sie gibt ihr Proton viel schwerer ab als eine Carbonsäure.\n- **Acetylsalicylsäure (ASS):** CH₃−C(=O)−O−C₆H₄−COOH.\n  - Die Gruppe −C(=O)−O− am Ring ist ein Ester, denn ein Sauerstoffatom verbindet den Carbonylkohlenstoff mit dem Ring.\n  - Daneben bleibt eine freie Carboxygruppe.\n- **Wichtig:** Ob ein Stoff Entzündungen hemmt, liest du an keiner dieser Gruppen sicher ab. Laut [Gesundheitsinformation.de](https://www.gesundheitsinformation.de/rezeptfreie-schmerzmittel-sicher-anwenden.html) lindern beide Mittel Schmerzen, Entzündungen hemmt aber nur Ibuprofen in nennenswertem Maß. Befragungen zeigen außerdem nur, wie verbreitet ein Mittel ist, nicht ob es hilft. Dafür braucht es Studien, die Wirkung und Nebenwirkungen vergleichen.\n\n**Deine Aufgabe: „Zwei Wirkstoffe unter einem Namen“**\nEine Schülerzeitung stellt rezeptfreie Schmerzmittel vor.\n\n1. **Recherche:** Recherchiere in der [Packungsbeilage von Synofen](https://www.ratiopharm.de/produkte/details/synofen-pzn-18218509/) und im [Bericht von forsa für die hkk](https://assets.hkk.de/fileadmin/dateien/allgemeines_uebergeordnet/reports/gesundheitsreports/2025/20250602_forsa-hkk-studie_schmerzmittel.pdf).\n   - Nenne beide Wirkstoffe, einen Hilfsstoff und die vorgesehene Anwendung.\n   - Welcher Anteil der Befragten mit körperlichen Schmerzen hat deswegen im erfragten Zeitraum mindestens einmal ein rezeptfreies Schmerzmittel genommen? Nenne auch den Zeitraum.\n   - Gib jeweils Quelle und Fundstelle an.\n2. **Zwei Entwürfe:** Beide zeigen ein Molekül mit der richtigen Summenformel. Stimmen auch die Bindungen?\n   - Auf Karte K für Paracetamol stehen sich am Ring −NH₂ und −O−C(=O)−CH₃ gegenüber.\n   - Karte L für Ibuprofen zeigt als sauerstoffhaltige Seitenkette −CH₂−C(=O)−O−CH₃.\n   - Vergleiche die Gruppen am Carbonylkohlenstoff und berichtige beide Entwürfe. Zeige durch Abzählen, warum die Summenformeln den Fehler nicht verraten.\n3. **Satz prüfen:** Prüfe den erfundenen Satz „Beide Wirkstoffe lindern Schmerzen, also ist die Kombination für alle Erwachsenen die bessere Wahl.“\n   - Nutze zusätzlich den [Artikel über rezeptfreie Schmerzmittel](https://www.gesundheitsinformation.de/rezeptfreie-schmerzmittel-sicher-anwenden.html).\n   - Erkläre, wie die Wirkung von Ibuprofen mit Magenbeschwerden zusammenhängen kann.\n   - Was trägt die Befragung zur Abwägung von Nutzen und Risiken bei?\n   - Formuliere den Text neu, ohne zur Einnahme zu raten.\n\nLeg gern los. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "02889be3-b333-5362-860a-4ef9b3dedc05"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "f71a2c0a-3a6a-5b23-9fb4-1b57cfb68528",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.3,
+    "learner": 2.1
+   }
+  }
+ ]
+}

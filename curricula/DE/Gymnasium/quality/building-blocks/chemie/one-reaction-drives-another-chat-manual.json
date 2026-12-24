@@ -1,0 +1,877 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "71fcb777-fb69-54a5-8be9-8429d6ccf08c",
+ "label": "one-reaction-drives-another",
+ "title": "Eine Reaktion treibt die andere an",
+ "taskId": "b8a016a3-918e-5372-9f09-4faeb3cdfa31",
+ "contentSha256": "sha256:3deb10d081fa245315aca4af4719a9fb3efb285620d0ccf724fc46a61bfb966b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback one-reaction-drives-another: 11.5 of 12 points"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:8d211e23b8422c8346b7ca2484f9d91b2af8a597c623174a16b99e3ae8d3f486"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e5124582",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "one-reaction-drives-another"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e5124582/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:7e8fc050cad66553302e655ddb4e990d4f5a585216625e01ee6c98da867fed8f",
+   "sha256": "sha256:3c16525df2c1e4445f5872c749088663dc18e65de399cdb501317445266a1f9b",
+   "bytes": 39401,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b8a016a3-918e-5372-9f09-4faeb3cdfa31",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:146d3d6d674eb0d56595682511821dd65b0b9ed5059a6de1a688c6f017602f99",
+    "rubricRevision": "sha256:4fa2a1c6f822d5b9641e0e591fe99ddd0f4c2b7e7ccd7068b68af322b88613c7",
+    "fingerprint": "sha256:98bf27dedb3fd61309afb2e1e74a63e21b30a37f17f2610fe2beafb20fa17a2d",
+    "passedAt": "2026-12-24T19:15:45.151757Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.94,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:146d3d6d674eb0d56595682511821dd65b0b9ed5059a6de1a688c6f017602f99",
+    "rubricRevision": "sha256:4fa2a1c6f822d5b9641e0e591fe99ddd0f4c2b7e7ccd7068b68af322b88613c7",
+    "fingerprint": "sha256:98bf27dedb3fd61309afb2e1e74a63e21b30a37f17f2610fe2beafb20fa17a2d",
+    "passedAt": "2026-12-24T19:15:45.151757Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+   "toTitle": "Reaktionsentropien berechnen (LK)",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "b8a016a3-918e-5372-9f09-4faeb3cdfa31",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:13:37.338Z",
+   "endedAt": "2026-12-24T19:14:04.552Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:14:05.765Z",
+   "endedAt": "2026-12-24T19:16:44.293Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e": "Energetische Kopplung endergoner und exergoner Reaktionen erklären",
+  "b8a016a3-918e-5372-9f09-4faeb3cdfa31": "Gehirn und Titanwerk",
+  "5169bb6b-f065-5798-8164-9b4521e44ae8": "Reaktionsentropien berechnen (LK)",
+  "b8e0570f-9004-51de-8ce0-14299b64834e": "Das Schiff, das vom warmen Meer lebt"
+ },
+ "cost": {
+  "coachUsd": 0.7836,
+  "learnerUsd": 0.231,
+  "totalUsd": 1.0146
+ },
+ "startedAt": "2026-12-24T19:13:37.338Z",
+ "finishedAt": "2026-12-24T19:16:44.293Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energetische Kopplung endergoner und exergoner Reaktionen erklären\n\n**Einstieg:** Nach dem Essen nehmen Muskelzellen Glucose auf. Damit sie in der Zelle bleibt, hängt die Zelle eine Phosphatgruppe daran. Dieser Schritt ist allein endergonisch:\n\nGlucose + HPO₄²⁻ → Glucose-6-phosphat²⁻ + H₂O, Δ_rG = +13,8 kJ/mol\n\nEr läuft also nicht von selbst ab. Du hast bereits die Gibbs-Helmholtz-Gleichung qualitativ angewendet. Darauf bauen wir auf.\n\n**Deine erste Idee:** Wozu braucht die Zelle hier ATP? Wie könnte ein Vorgang mit Δ_rG > 0 trotzdem ablaufen? Schreib mir einfach, was du vermutest. Wenn du unsicher bist, erkläre ich es dir gern Schritt für Schritt an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Zelle die endergonische Reaktion mit einer zweiten Reaktion koppelt, die stark exergonisch ist. Das ist wahrscheinlich die Spaltung von ATP zu ADP und Phosphat. Die Summe beider Δ_rG-Werte wäre dann negativ, sodass der Gesamtvorgang freiwillig abläuft. Ich bin mir aber nicht sicher, wie die Kopplung konkret funktioniert, also ob beide Reaktionen gleichzeitig ablaufen oder ob die Phosphatgruppe direkt übertragen wird.",
+   "coach": [
+    "Das ist ein guter Ansatz, und deine Vermutung stimmt weitgehend.\n\n**Was stimmt:** Die Zelle koppelt die Phosphorylierung der Glucose (+13,8 kJ/mol) mit der ATP-Spaltung (−30,5 kJ/mol). Die Summe ergibt:\n\nGlucose + ATP⁴⁻ → Glucose-6-phosphat²⁻ + ADP³⁻ + H⁺, Δ_rG = −16,7 kJ/mol\n\nDas rechnest du wie beim Satz von Hess. Wasser und freies Phosphat kürzen sich heraus.\n\n**Deine offene Frage:** Beide Reaktionen laufen nicht einfach nebeneinander ab. Die Phosphatgruppe wird direkt übertragen.\n\n- Würde ATP nur mit Wasser reagieren, entstünde freies Phosphat. Die frei werdende Wärme ginge an die Umgebung. Sie würde die Glucose nicht phosphorylieren.\n- Ein Enzym hält ATP und Glucose so zusammen, dass ATP die Phosphatgruppe direkt auf ein Sauerstoffatom der Glucose überträgt.\n- Diese Gruppe ist der **gemeinsame Weg** beider Teilvorgänge. Nur über ihn wirkt der exergonische Anteil auf den endergonischen.\n\n**Was bedeuten die −16,7 kJ/mol?** Energie bleibt erhalten, aber Entropie entsteht. Bei konstantem T und p gilt:\n\nS_gen = −Δ_rG / T = 16 700 J/mol / 298 K ≈ 56 J/(mol·K)\n\nOhne diesen Überschuss gäbe es keine bevorzugte Richtung.\n\n**Jetzt bist du dran.** Beim Sprint reicht der ATP-Vorrat nur für wenige Sekunden. Kreatinphosphat bildet ATP nach. Bei 25 °C (≈ 298 K) gilt, jeweils mit Wasser:\n\n| Reaktion | Δ_rG |\n| --- | --- |\n| Kreatinphosphat → Kreatin + Phosphat | −43,1 kJ/mol |\n| ATP → ADP + Phosphat | −30,5 kJ/mol |\n\nEin Muskelenzym setzt Kreatinphosphat mit ADP zu Kreatin und ATP um. Wasser ist daran nicht beteiligt.\n\n1. Welche Reaktionen koppelt das Enzym, was verbindet sie, und wie groß ist Δ_rG für beide zusammen?\n2. Im zweiten Fall reagiert Kreatinphosphat nur mit Wasser, und die Umgebung nimmt die Wärme auf. Warum treibt das die Bildung von ATP aus ADP und Phosphat nicht an?\n3. Berechne für beide Fälle die Entropie, die je Mol Kreatinphosphat erzeugt wird. Warum unterscheiden sich die Werte, und was gewinnt der Muskel durch die Kopplung?\n\nNimm dir Zeit. Du kannst mir deine Gedanken auch Schritt für Schritt schreiben."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du kannst dann einfach bei dieser Aufgabe weitermachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Energetische Kopplung endergoner und exergoner Reaktionen erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Muskelzellen nehmen nach dem Essen Glucose auf. Damit sie in der Zelle bleibt, hängt die Zelle eine Phosphatgruppe an. Diese Reaktion ist allein endergonisch, mit Δ_rG = +13,8 kJ/mol, und läuft deshalb nicht von selbst ab. Die Hydrolyse von ATP ist exergonisch, mit Δ_rG = −30,5 kJ/mol. Ein Enzym hält ATP und Glucose so zusammen, dass die Phosphatgruppe direkt übertragen wird. Die gemeinsame Phosphatgruppe ist der gemeinsame Weg. Für beide zusammen gilt Δ_rG = −16,7 kJ/mol. Der Überschuss ist erzeugte Entropie: S_gen = −Δ_rG/T.\n\n**Kurze Einstiegsfrage:** Warum reicht es nicht, wenn ATP einfach neben der Glucose in Wasser reagiert und die Wärme frei wird? Erkläre es in eigenen Worten. Wenn dir der Zusammenhang noch unklar ist, sag es, dann erkläre ich ihn dir an einem Beispiel.\n\n**Aufgabe: „Die ersten Sekunden im Sprint“**\n\nBeim Sprint reicht der ATP-Vorrat eines Muskels nur für wenige Sekunden. Kreatinphosphat hilft, ATP nachzubilden. Vergleiche zwei Fälle unter den Bedingungen der Lektion bei 25 °C, also rund 298 K.\n\n| Reaktion mit Wasser | Δ_rG |\n| --- | --- |\n| Kreatinphosphat wird zu Kreatin und Phosphat | −43,1 kJ/mol |\n| ATP wird zu ADP und Phosphat | −30,5 kJ/mol |\n\nEin Enzym im Muskel setzt Kreatinphosphat mit ADP zu Kreatin und ATP um. Wasser ist daran nicht beteiligt.\n\n1. Welche Reaktionen koppelt das Enzym, was verbindet sie, und wie groß ist Δ_rG für beide zusammen?\n2. Im zweiten Fall reagiert Kreatinphosphat nur mit Wasser. Die Umgebung nimmt die frei werdende Wärme auf. Warum treibt das die Bildung von ATP aus ADP und freiem Phosphat nicht an?\n3. Berechne für beide Fälle, wie viel Entropie je Mol Kreatinphosphat erzeugt wird. Warum unterscheiden sich die Werte, und was gewinnt der Muskel durch die Kopplung?\n\nDu kannst direkt mit der Einstiegsfrage oder mit der Aufgabe starten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Einstiegsfrage:** Wenn ATP nur neben der Glucose in Wasser hydrolysiert, geht die Energie als Wärme an die Umgebung. Glucose und ATP haben dann keinen gemeinsamen Zwischenschritt, also wird nichts auf die Glucose übertragen. Die Glucose-Phosphorylierung bleibt endergonisch und läuft nicht von selbst.\n\n**Aufgabe**\n\n**1. Gekoppelte Reaktionen**\n- Kreatinphosphat + H₂O → Kreatin + Pi, Δ_rG = −43,1 kJ/mol\n- ADP + Pi → ATP + H₂O, Δ_rG = +30,5 kJ/mol (das ist die Umkehrung der ATP-Hydrolyse, also −(−30,5))\n\nVerbunden sind sie durch die Phosphatgruppe. Das Enzym überträgt sie direkt von Kreatinphosphat auf ADP.\nGesamt: Kreatinphosphat + ADP → Kreatin + ATP\nΔ_rG = −43,1 + 30,5 = **−12,6 kJ/mol**, also exergonisch.\n\n**2. Nur Reaktion mit Wasser**\nDann gibt es keinen gemeinsamen Weg. Das Phosphat wird frei, und die Energie wird als Wärme in der Umgebung verteilt. Diese ungeordnete Wärme kann nicht gezielt ADP + Pi zu ATP machen. Die Bildung von ATP aus ADP und freiem Pi bleibt mit +30,5 kJ/mol endergonisch und läuft nicht von selbst. Nur ein direkter Phosphattransfer koppelt die beiden Reaktionen.\n\n**3. Erzeugte Entropie**, S_gen = −Δ_rG/T mit T = 298 K\n- Gekoppelt: 12 600 J/mol ÷ 298 K ≈ **42,3 J/(mol·K)**\n- Nur mit Wasser: 43 100 J/mol ÷ 298 K ≈ **144,6 J/(mol·K)**\n\nProbe: Die Differenz ist 144,6 − 42,3 = 102,3 J/(mol·K). Das entspricht 30 500 ÷ 298 ≈ 102,3, also genau dem Anteil der ATP-Bildung.\n\nDie Werte unterscheiden sich, weil im gekoppelten Fall 30,5 kJ/mol nicht als Wärme verloren gehen, sondern zur Bildung von ATP dienen. Nur der Rest von 12,6 kJ/mol wird dissipiert. Der Muskel gewinnt durch die Kopplung also ATP, das er sofort für die Kontraktion nutzen kann. Ohne Kopplung würde die ganze Energie als Wärme verpuffen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das passt, und es ist vollständig. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- **Einstiegsfrage:** Du hast richtig begründet, dass reine ATP-Hydrolyse neben der Glucose nichts überträgt. Es fehlt der gemeinsame Zwischenschritt, deshalb bleibt die Phosphorylierung endergonisch.\n- **Teil 1:** Die Phosphatgruppe verbindet beide Reaktionen, und Δ_rG = −43,1 + 30,5 = −12,6 kJ/mol stimmt.\n- **Teil 2:** Frei werdende Wärme baut kein ATP auf, weil ohne direkten Phosphattransfer nichts auf ADP übergeht.\n- **Teil 3:** Mit S_gen ≈ 42 und ≈ 145 J/(mol·K) hast du richtig gerechnet. Der kleinere Wert kommt daher, dass 30,5 kJ/mol in den ATP-Aufbau fließen und nur der Rest dissipiert wird. Deine Probe über die Differenz von ≈ 102 J/(mol·K) war ein schöner Zusatz.\n\nAls Nächstes steht im Personal Curriculum die Prüfung **„Gehirn und Titanwerk“** an. Sie wird zuerst nur angeboten und startet nicht automatisch. Ist es für dich in Ordnung, damit weiterzumachen? Oder möchtest du noch beim ATP-Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bef4c8eb-1d80-50fb-88cd-3a9904e38b4e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b8a016a3-918e-5372-9f09-4faeb3cdfa31"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 14.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gehirn und Titanwerk\n\nDas ist eine Prüfung. Du arbeitest allein und gibst einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Maximal sind **12 Punkte** erreichbar. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Dann wird es so bewertet, wie es ist.\n\n---\n\nFür Teil A gelten angenommene Werte bei Körpertemperatur, 310 K. Rechne wie in der Lektion bei konstantem Druck und konstanter Temperatur ohne weitere Arbeit außer Volumenarbeit.\n\n**A · Im Gehirn.** Zu viele Ammonium-Ionen stören die Nervenzellen. Andere Zellen im Gehirn binden den Stickstoff dieser Ionen an Glutamat. Dabei entsteht Glutamin. Die Gleichung zeigt nur die Gruppe, die reagiert. R ist der unveränderte Rest.\n\nR–COO⁻ + NH₄⁺ → R–CO–NH₂ + H₂O  Δ_rG = +14,2 kJ/mol\n\nDas Enzym dafür benötigt ATP. Neben Glutamin entstehen ADP und freies Phosphat. Prüfe zwei Vorschläge. Im ersten überträgt ATP seine letzte Phosphatgruppe zunächst auf Wasser, im zweiten auf Glutamat. Erst danach wird der Stickstoff eingebaut.\n\nIn einem vereinfachten Versuch markiert man beide Sauerstoffatome der Gruppe COO⁻ im Glutamat. Dazu nimmt man schwerere Sauerstoffatome, die man in den Produkten wiederfinden kann. Alle anderen Sauerstoffatome sind unmarkiert. Nimm an, dass die Atome nur durch die beschriebenen Reaktionen ihren Platz wechseln. Am Ende sitzt eine Markierung im Glutamin und die andere im freien Phosphat. Im Wasser ist keine. Freies Phosphat, HPO₄²⁻, enthält vier Sauerstoffatome. Die Gruppe aus ATP bringt drei davon mit.\n\nErkläre anhand der Markierungen, wie die beiden Reaktionen über einen gemeinsamen Stoff gekoppelt sind. Welche Markierung würdest du beim anderen Vorschlag im freien Phosphat erwarten und warum? Antworte in Worten oder mit Teilgleichungen.\n\nFür die Reaktion von ATP mit Wasser nehmen wir bei den Konzentrationen in unserem Modell Δ_rG = −45,8 kJ/mol an. Auch andere Stoffe geben bei der Reaktion mit Wasser eine Phosphatgruppe ab.\n\n| Stoff | Δ_rG der Reaktion mit Wasser |\n| --- | --- |\n| Phosphoenolpyruvat | −61,9 kJ/mol |\n| 1,3-Bisphosphoglycerat | −49,4 kJ/mol |\n| Glucose-1-phosphat | −20,9 kJ/mol |\n| Glycerin-3-phosphat | −9,2 kJ/mol |\n\nEine Studentin hält den großen Überschuss bei der Reaktion mit ATP für Verschwendung. Sie denkt sich ein Enzym aus, das auf demselben Weg Glucose-1-phosphat statt ATP nutzt. Berechne für beide Wege Δ_rG und die erzeugte Entropie je Mol Glutamin. Erkläre, was der Überschuss für System und Umgebung zusammen bedeutet. Bei knappem Ammonium steigt Δ_rG im Modell auf beiden Wegen um 10,0 kJ/mol. Prüfe rechnerisch, welcher Weg dann noch freiwillig ablaufen kann, und beurteile die Aussage der Studentin.\n\nAuch beim Aufbau von ATP sind zwei Reaktionen gekoppelt. Einer der Stoffe aus der Tabelle überträgt eine Phosphatgruppe direkt auf ADP. Je Mol ATP entstehen bei 310 K rund 52 J/(mol·K) Entropie. Welcher Stoff ist es? Belege deine Wahl rechnerisch. Welche Stoffe der Tabelle reichen unter diesen Bedingungen energetisch nicht für den Aufbau von ATP aus? Begründe.\n\n**B · Im Titanwerk.** In einem ersten Schritt zur Gewinnung von Titan reagiert Chlor mit heißem Titandioxid und Koks. Wir betrachten den Kohlenstoff im Koks und nur den Fall, dass daraus Kohlenstoffdioxid entsteht. Für die Rechnung zerlegen wir den Vorgang in zwei Reaktionen. Die Werte gelten bei 1000 °C für die Standardzustände, also mit jedem Gas bei 1 bar.\n\nTiO₂ + 2 Cl₂ → TiCl₄ + O₂  Δ_rG° = +104 kJ/mol\n\nC + O₂ → CO₂  Δ_rG° = −396 kJ/mol\n\nIm folgenden Beispiel meint Emil: „Der Koks treibt die erste Reaktion an. Er verbrennt und gibt Wärme ab, und diese Wärme ist die Kopplung. Heizt man den Ofen mit Strom auf 1000 °C, braucht man keinen Koks mehr.\" Was stimmt daran, was nicht? Erkläre die Rolle des Kohlenstoffs und belege dein Urteil mit den Werten für die erste und die gesamte Reaktion. Berechne dazu Δ_rG° für beide zusammen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b8a016a3-918e-5372-9f09-4faeb3cdfa31",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8a016a3-918e-5372-9f09-4faeb3cdfa31",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8a016a3-918e-5372-9f09-4faeb3cdfa31",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfung „Gehirn und Titanwerk“, meine Abgabe**\n\n## A · Im Gehirn\n\n**Kopplung über die Markierungen**\n\nDer zweite Vorschlag (Phosphat auf Glutamat) passt zu den Markierungen. Der gemeinsame Stoff ist das Glutamylphosphat, ein Acylphosphat.\n\n- Teilreaktion 1: R–COO⁻ + ATP → R–CO–O–PO₃²⁻ + ADP. Ein markiertes O sitzt jetzt als Brücke zwischen C und P.\n- Teilreaktion 2: R–CO–O–PO₃²⁻ + NH₄⁺ → R–CO–NH₂ + HPO₄²⁻ + H⁺. Die C–O-Bindung zur Phosphatgruppe wird gespalten, und das markierte O bleibt am Phosphor.\n- Das Phosphat enthält dann die drei O der ATP-Gruppe und das markierte O, also genau eine Markierung. Das andere markierte O ist die C=O-Gruppe des Glutamins. Im Wasser ist keine Markierung.\n\nBeim ersten Vorschlag (ATP + H₂O → ADP + Pi, ohne Zwischenstoff) würde ich im freien Phosphat keine Markierung erwarten. Seine vier O stammen dann aus den drei O der ATP-Gruppe und einem O des Wassers, alle unmarkiert. Die zweite Markierung würde im Wasser landen, das bei der Amidbildung entsteht. Das passt nicht zum Befund und zeigt, dass ATP und Glutamat keinen gemeinsamen Stoff haben.\n\n**Rechnung (310 K)**\n\n- ATP-Weg: Δ_rG = +14,2 − 45,8 = **−31,6 kJ/mol**. S_gen = 31 600 / 310 ≈ **102 J/(mol·K)**.\n- Glucose-1-phosphat-Weg: Δ_rG = +14,2 − 20,9 = **−6,7 kJ/mol**. S_gen = 6 700 / 310 ≈ **21,6 J/(mol·K)**.\n\nDer Überschuss ist erzeugte Entropie. Für System und Umgebung zusammen gilt S_gen > 0, deshalb läuft die Reaktion freiwillig ab. Je größer der Überschuss, desto mehr Entropie wird erzeugt und desto stärker ist der Antrieb.\n\n**Knappes Ammonium (+10,0 kJ/mol)**\n\n- ATP-Weg: −31,6 + 10,0 = −21,6 kJ/mol. Er läuft weiter, mit S_gen ≈ 69,7 J/(mol·K).\n- Glucose-1-phosphat-Weg: −6,7 + 10,0 = **+3,3 kJ/mol**. Er ist endergonisch, S_gen wäre negativ (≈ −10,6 J/(mol·K)), und er läuft nicht.\n\n**Beurteilung:** Die Studentin hat teilweise recht, denn der Überschuss wird dissipiert und erzeugt Entropie. Er ist aber keine Verschwendung, sondern eine Reserve. Dank ihm läuft die Synthese auch bei ungünstigen Konzentrationen weiter, und die Reaktion ist praktisch einseitig. Ihr Enzym würde bei knappem Ammonium ausfallen, und gerade dann soll das Gehirn Ammonium entgiften.\n\n**ATP-Aufbau**\n\nAus 52 J/(mol·K) folgt Δ_rG(gesamt) = −52 · 310 ≈ −16,1 kJ/mol. ADP + Pi → ATP + H₂O hat +45,8 kJ/mol, also muss der Donor Δ_rG = −16,1 − 45,8 = −61,9 kJ/mol haben. Das ist **Phosphoenolpyruvat**.\n\nProbe: −61,9 + 45,8 = −16,1 kJ/mol, und 16 100 / 310 ≈ 52 J/(mol·K). ✓\n\nEin Donor reicht nur, wenn sein Δ_rG negativer als −45,8 kJ/mol ist, sonst bleibt die Summe positiv.\n\n- Phosphoenolpyruvat (−61,9) reicht.\n- 1,3-Bisphosphoglycerat (−49,4) reicht knapp, denn die Summe ist −3,6 kJ/mol.\n- **Glucose-1-phosphat** (−20,9) reicht nicht, die Summe ist +24,9 kJ/mol.\n- **Glycerin-3-phosphat** (−9,2) reicht nicht, die Summe ist +36,6 kJ/mol.\n\n## B · Im Titanwerk\n\nGesamtreaktion: TiO₂ + 2 Cl₂ + C → TiCl₄ + CO₂\n\nΔ_rG° = +104 + (−396) = **−292 kJ/mol**\n\n**Zu Emil:**\n\n- **Falsch:** Die Kopplung läuft nicht über Wärme. Der gemeinsame Stoff ist O₂. Die erste Reaktion erzeugt O₂, und der Kohlenstoff verbraucht es zu CO₂. Das ist die Kopplung, so wie das Phosphat bei ATP.\n- **Falsch:** Strom statt Koks geht nicht. Die +104 kJ/mol gelten schon bei 1000 °C. Das Heizen auf diese Temperatur ändert daran nichts, die Reaktion bliebe endergonisch.\n- **Richtig:** Koks ist nötig und treibt die Reaktion an. Er tut das aber als Reaktionspartner (Stoffumsatz), nicht als bloße Wärmequelle.\n\nDie Gesamtreaktion hat −292 kJ/mol, das entspricht S_gen ≈ 292 000 / 1273 ≈ 229 J/(mol·K).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 11,5 von 12 Punkten. Bestanden** (Grenze: 10 Punkte). Nach meiner Einschätzung ist „Gehirn und Titanwerk“ gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1, Kopplung über die Markierungen (3/3):** Du hast das Glutamylphosphat als gemeinsamen Stoff herausgearbeitet und beide Teilgleichungen angegeben. Die Markierung im freien Phosphat hast du richtig zugeordnet. Beim ersten Vorschlag hast du richtig auf unmarkiertes Phosphat geschlossen.\n- **A2, Überschuss und Entropie (3/3):** Die Werte −31,6 und −6,7 kJ/mol sowie rund 102 und 22 J/(mol·K) stimmen. Du hast den Überschuss als Entropieerzeugung von System und Umgebung gedeutet. Bei knappem Ammonium zeigt dein Vergleich −21,6 gegenüber +3,3 kJ/mol. Damit hast du die Studentin sachlich eingeordnet.\n- **A3, Rückwärtsfrage (3/3):** Aus 52 J/(mol·K) hast du −16,1 kJ/mol und damit Phosphoenolpyruvat abgeleitet. Glucose-1-phosphat (+24,9) und Glycerin-3-phosphat (+36,6) hast du richtig ausgeschlossen.\n- **B, Titanwerk (2,5/3):** Der Kern stimmt. Der Koks wirkt als Reaktionspartner und ist durch Heizen allein nicht zu ersetzen. Mit +104 und −292 kJ/mol hast du das belegt. Es fehlte ein halber Punkt, weil du Emils Aussage zur Wärmeabgabe nicht ausdrücklich bestätigt hast. Die Verbrennungswärme stimmt, sie ist nur nicht die Kopplung.\n\nEin Hinweis zur Musterlösung: Du hast O₂ als gemeinsamen Stoff genannt. Die Musterlösung sagt dazu vorsichtiger, dass sich aus den Zahlen nicht ablesen lässt, ob zwischendurch freier Sauerstoff entsteht. Rechnerisch kommst du trotzdem zum selben Ergebnis, die Summe fällt auf −292 kJ/mol.\n\nDamit sind beide Ziele in diesem Abschnitt gemeistert. Aktuell ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du hier abschließen, oder soll ich schauen, was als Nächstes möglich ist?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b8a016a3-918e-5372-9f09-4faeb3cdfa31"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8a016a3-918e-5372-9f09-4faeb3cdfa31",
+      "expectedStateVersion": 12,
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8a016a3-918e-5372-9f09-4faeb3cdfa31",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 28.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung. Eine Frage zu Teil B habe ich noch: Emils Aussage, dass der Koks verbrennt und Wärme abgibt, stimmt ja als Tatsache. Reicht es für die volle Punktzahl, wenn ich dazuschreibe, dass die Wärme nur ein Nebeneffekt ist und die Kopplung über den gemeinsamen Stoff läuft? Und danke für den Hinweis zu O₂. Dann hätte ich besser geschrieben, dass sich die Kopplung rechnerisch wie ein gemeinsamer Stoff verhält.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Bitte schau, was als Nächstes möglich ist, und wir fangen mit dem nächsten Thema an.",
+   "coach": [
+    "**Zu Teil B:** Ja, mit diesem Zusatz hättest du das Detailkriterium voll erfüllt. Die Wärme ist ein Nebeneffekt der Verbrennung. Die Kopplung läuft über den gemeinsamen Stoff, und dieser Stoff ist hier der Sauerstoff, den der Kohlenstoff aufnimmt. Deine Formulierung, dass sich die Kopplung „rechnerisch wie ein gemeinsamer Stoff verhält“, ist auch genauer als meine Musterlösung. Die Δ_rG°-Werte addieren sich nämlich unabhängig davon, ob zwischendurch freies O₂ entsteht. An deinem Ergebnis ändert das nichts: 11,5 Punkte bleiben die Wertung für diesen Versuch, und bestanden ist die Prüfung ohnehin.\n\n**Wie es weitergehen kann:** Im Moment ist kein einzelnes nächstes Lernziel automatisch ausgewählt. Dein Lernplan ist ausgeschaltet, und die Liste der startbaren Ziele ist leer. Ich darf kein Thema selbst auswählen. Du kannst aber einen Lernbereich als Schwerpunkt festlegen. Veröffentlicht sind diese:\n\n1. **Was von selbst abläuft**\n2. **Halbjahr Q2**\n3. **Sekundarstufe II**\n4. **Chemie** (die gemeinsame Wurzel)\n\n„Was von selbst abläuft“ ist der Bereich, in dem du gerade gearbeitet hast. Dort stehen laut deinem Curriculum noch „Das Schiff, das vom warmen Meer lebt“ und „Nickel im Gasstrom“ als Prüfungen aus. Ob daraus ein Lernziel zum Start bereitsteht, zeigt sich erst nach der Wahl.\n\nWelchen Bereich möchtest du? Dann setze ich den Schwerpunkt und schaue, was zum Start bereitsteht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle den Bereich **Was von selbst abläuft**, den du als den Bereich nennst, in dem ich gerade gearbeitet habe. Bitte setze dort den Schwerpunkt und schau, was zum Start bereitsteht. Danach fangen wir gern mit dem nächsten Thema an.",
+   "coach": [
+    "Der Schwerpunkt **Was von selbst abläuft** ist gesetzt. Zum Start stehen zwei Ziele bereit:\n\n1. **Reaktionsentropien berechnen (LK)** ist ein normales Lernziel. Du berechnest Standard-Reaktionsentropien aus tabellierten molaren Standardentropien. Dann vergleichst du T·Δ_rS⁰ mit Δ_rH⁰ und erklärst damit, warum auch endotherme Vorgänge freiwillig ablaufen können.\n2. **Das Schiff, das vom warmen Meer lebt** ist eine Prüfung. Du berechnest die Grenze einer Maschine, die im Kreis arbeitet, und deutest Energieverlust und -verbrauch. Du schätzt Entropieänderungen ab, schließt auf ein Reaktionsprodukt und prüfst einen fremden Vorschlag.\n\nIch würde mit Ziel 1 beginnen. Es baut auf deinem Entropie-Verständnis auf und ist eine gute Vorbereitung auf die Prüfung. Du kannst aber auch gleich die Prüfung wählen.\n\nMit welchem möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:6528c95a-1e46-5f50-859a-a30f2a1fbfed"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8e0570f-9004-51de-8ce0-14299b64834e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Reaktionsentropien berechnen (LK)**, weil du es als Vorbereitung auf die Prüfung empfiehlst. Bitte starte damit.",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsentropien berechnen (LK)\n\n**Die Ausgangsfrage:** In manchen Sofortkühlbeuteln löst sich Ammoniumnitrat in Wasser, und der Beutel wird kalt. Das Lösen ist endotherm. Reicht die Entropiezunahme trotzdem, damit es freiwillig abläuft?\n\n**Das Werkzeug:** Die molare Standardentropie S⁰ gilt für 1 Mol im Standardzustand. Gase rechnest du dabei mit je 1 bar. Die Temperatur gibst du extra an, hier 25 °C. Auch Elemente haben positive Entropien. Die Einheit ist J/(mol·K). Für die Reaktionsentropie gilt: Summe der Produkte minus Summe der Edukte, wobei die Zahlen vor den Formeln mitzählen.\n\nN₂(g) + 3 H₂(g) → 2 NH₃(g) mit S⁰ = 191,6 / 130,7 / 192,8 J/(mol·K):\n\nΔ_rS⁰ = (2·192,8 − 191,6 − 3·130,7) J/(mol·K) = −198,1 J/(mol·K)\n\nDas Vorzeichen passt, denn aus vier Gasteilchen werden zwei.\n\n**Das Salz:** NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq) mit Δ_rH⁰ = +25,7 kJ/mol.\n\n- Δ_rS⁰ = (113,4 + 146,4 − 151,1) J/(mol·K) = +108,7 J/(mol·K)\n- T·Δ_rS⁰ = 298 K · 108,7 J/(mol·K) ≈ 32 393 J/mol ≈ 32,4 kJ/mol\n\nDas ist mehr als 25,7 kJ/mol. Also ist Δ_rG⁰ negativ, und „endotherm heißt unmöglich“ ist falsch. Vergleiche aber erst nach dem Umrechnen von J in kJ.\n\n**Deine Aufgabe: „Warum Brause kalt wird“**\n\nBrausepulver enthält Natriumhydrogencarbonat und eine feste Säure. In Wasser liefert die Säure Oxonium-Ionen. Es sprudelt, und die Brause wird kälter:\n\nNaHCO₃(s) + H₃O⁺(aq) → Na⁺(aq) + CO₂(g) + 2 H₂O(l)\n\nBei 25 °C ist Δ_rH⁰ = +31,4 kJ/mol. Für das Oxonium-Ion zählt hier der Wert eines gelösten Protons (vereinbarungsgemäß null) plus der Wert für ein Wassermolekül.\n\n| Stoff | S⁰ in J/(mol·K) |\n| --- | --- |\n| NaHCO₃(s) | 101,7 |\n| H₃O⁺(aq) | 70,0 |\n| Na⁺(aq) | 59,0 |\n| CO₂(g) | 213,8 |\n| H₂O(l) | 70,0 |\n\n1. Welches Vorzeichen erwartest du für Δ_rS⁰? Begründe es, bevor du rechnest, und berechne dann den Wert.\n2. Erkläre mit deinem Wert, warum die Reaktion im Standardzustand freiwillig ablaufen kann, obwohl sie Wärme aufnimmt.\n3. Wasserfreies Calciumchlorid löst sich ebenfalls freiwillig in Wasser. Auch im Standardzustand ist das Lösen exergonisch. Dabei ist Δ_rS⁰ = −48,5 J/(mol·K), denn die Ionen schränken die Bewegung vieler Wassermoleküle ein. Wird die Lösung warm oder kalt? Begründe mit der Gibbs-Helmholtz-Gleichung.\n\nLeg gern los. Wenn dir ein Schritt unklar ist, sag Bescheid, dann erkläre ich ihn dir an einem weiteren Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b8e0570f-9004-51de-8ce0-14299b64834e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "5169bb6b-f065-5798-8164-9b4521e44ae8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 2.2
+   }
+  }
+ ]
+}

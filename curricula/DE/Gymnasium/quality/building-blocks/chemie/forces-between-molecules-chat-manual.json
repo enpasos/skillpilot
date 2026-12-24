@@ -1,0 +1,999 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "469ae3c5-a46d-5c1b-aa09-c8331e2c1f44",
+ "label": "forces-between-molecules",
+ "title": "Kräfte zwischen Molekülen",
+ "taskId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+ "contentSha256": "sha256:1ffca6699c273df45e376e7318df8a560dfc1f477edcbba429087ee91320ff7f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment forces-between-molecules: 2 learner message(s) before the hand-in",
+  "pause Kräfte zwischen Molekülen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:f5810a677c019acdfef81c7b9b5b96d3923f1a45552d547cf3716613ffa012e0"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-968cedad",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "forces-between-molecules"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-968cedad/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:a11c0f577469ff66c066ea3daffa4cb7bb65efc973a6a0075ae6da1cd7af68b3",
+   "sha256": "sha256:22c6a25da12216f96458338fe9f01362d3f9c557655bd733faa2c17fdaec53c1",
+   "bytes": 36137,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 25,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ef020d8b945d250b95f46724e12b02e623e88b668469ddaaa5aac83088cfb44",
+    "rubricRevision": "sha256:bd69a78cc284d42c8a871d57afde645d5758d1ca3af8686c7eb1ef0d8a269c87",
+    "fingerprint": "sha256:7291feb073bd5bf4a208642efbd2751a87a7e98187d32a5386e15300fa166395",
+    "passedAt": "2026-12-24T19:28:42.148974Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 3,
+   "taskCoverage": 0.982,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ef020d8b945d250b95f46724e12b02e623e88b668469ddaaa5aac83088cfb44",
+    "rubricRevision": "sha256:bd69a78cc284d42c8a871d57afde645d5758d1ca3af8686c7eb1ef0d8a269c87",
+    "fingerprint": "sha256:7291feb073bd5bf4a208642efbd2751a87a7e98187d32a5386e15300fa166395",
+    "passedAt": "2026-12-24T19:28:42.148974Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+   "toTitle": "Eigenschaften von Wasser strukturbezogen erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:27:12.561Z",
+   "endedAt": "2026-12-24T19:28:13.285Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:28:13.980Z",
+   "endedAt": "2026-12-24T19:29:36.546Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e": "Intermolekulare Kräfte vergleichen",
+  "9fa82cb1-08fc-55e9-b34a-281eff06151c": "Die fehlenden Siedetemperaturen",
+  "7a36f2a2-a97e-5a0b-a6e1-a80f72137640": "Eigenschaften von Wasser strukturbezogen erklären",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "9b56d01e-c2d7-51d8-b78e-237592c1ed20": "Einfache Bindungswinkel mit dem EPA-Modell erklären"
+ },
+ "cost": {
+  "coachUsd": 0.7592,
+  "learnerUsd": 0.1373,
+  "totalUsd": 0.8965
+ },
+ "startedAt": "2026-12-24T19:27:12.561Z",
+ "finishedAt": "2026-12-24T19:29:36.546Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Intermolekulare Kräfte vergleichen\n\nAus dem Wasserhahn kommt eine Flüssigkeit, aus der Gasleitung vor allem Methan. Ein Wassermolekül ist kaum schwerer als ein Methanmolekül. Warum ist Methan bei Raumtemperatur trotzdem ein Gas?\n\nBeide Moleküle haben 10 Elektronen. Der Unterschied liegt in den Kräften *zwischen* den Molekülen. Es gibt vier Arten:\n\n- **Van-der-Waals-Kräfte (Dispersion):** Sie wirken zwischen allen Teilchen. Die Elektronen häufen sich kurz auf einer Seite, und das verschiebt auch die Elektronen im Nachbarn. So entstehen kurzzeitige Teilladungen, die sich anziehen. Bei ähnlichem Bau sind sie meist stärker, wenn mehr Elektronen da sind.\n- **Dipolkräfte:** Bei Molekülen wie HCl bleiben die Pole dauerhaft bestehen. Das negative Ende des einen Moleküls zieht das positive Ende des Nachbarn an.\n- **Wasserstoffbrücken:** Ein Wasserstoffatom an N, O oder F wird vom freien Elektronenpaar eines N-, O- oder F-Atoms im Nachbarmolekül angezogen. Diese Kräfte sind besonders stark.\n- **Ion-Dipol-Wechselwirkung:** Neben einem Na⁺-Ion dreht Wasser seine negative Sauerstoffseite zum Ion.\n\nBeim Sieden reißt nicht die O–H-Bindung. Die Moleküle trennen sich voneinander. Weil Wasser Wasserstoffbrücken bildet, siedet es bei 100 °C. Methan hat nur schwache Dispersionskräfte und siedet schon bei −161,5 °C.\n\n**Deine Aufgabe: „Ein Atom und eine Pyramide\"**\n\nEin Neonatom und ein Ammoniakmolekül NH₃ haben je 10 Elektronen. Im Ammoniak sitzt das Stickstoffatom an der Spitze einer flachen Pyramide. Es trägt eine negative Teilladung und ein freies Elektronenpaar. Die Wasserstoffatome sind etwas positiv.\n\n1. Warum ziehen sich sogar zwei Neonatome an?\n2. Erkläre mit den zusätzlichen Kräften zwischen Ammoniakmolekülen, warum Neon bei Normaldruck bei −246 °C siedet und Ammoniak erst bei −33 °C.\n3. In einem Modell ersetzt du eines von zwei Ammoniakmolekülen durch ein Kalium-Ion K⁺. Welche Seite des anderen Moleküls zeigt bevorzugt zum Ion? Erkläre, wie sich diese Anziehung von einer Wasserstoffbrücke unterscheidet.\n\nSchreib einfach deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, erkläre ich gern noch etwas genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Auch Neonatome haben Elektronen, die sich zufällig kurz auf einer Seite häufen. Dadurch entsteht ein kurzzeitiger Dipol, der im Nachbaratom wieder einen Dipol hervorruft. Die kurzzeitigen Teilladungen ziehen sich an. Das sind die Van-der-Waals-Kräfte (Dispersion).\n\n2. Neon hat nur diese schwachen Dispersionskräfte. Ammoniak hat bei gleicher Elektronenzahl (10) ähnlich starke Dispersionskräfte, aber zusätzlich Dipolkräfte, weil das Molekül dauerhaft Pole hat (N negativ, H positiv). Außerdem bildet es Wasserstoffbrücken: Ein H am N wird vom freien Elektronenpaar des N im Nachbarmolekül angezogen. Diese Kräfte sind stark, deshalb braucht man mehr Energie, um die Moleküle zu trennen, und Ammoniak siedet erst bei −33 °C. Neon siedet schon bei −246 °C, weil die Atome sich leicht voneinander lösen.\n\n3. Zum K⁺-Ion zeigt bevorzugt die negative Seite des Ammoniakmoleküls, also das N mit dem freien Elektronenpaar. Das ist eine Ion-Dipol-Wechselwirkung. Der Unterschied zur Wasserstoffbrücke: Bei der Ion-Dipol-Wechselwirkung zieht eine volle Ladung (K⁺) den Dipol an. Bei der Wasserstoffbrücke ziehen sich zwei Moleküle mit Teilladungen an, und es muss ein H an N, O oder F beteiligt sein, das zum freien Elektronenpaar des Nachbarn zeigt. Beim Ion ist keine H-Brücke nötig, das Ion hat keine Teilladung, sondern eine ganze.\n\nIst das so richtig?",
+   "coach": [
+    "Ja, das ist richtig. Dein Lernziel „Intermolekulare Kräfte vergleichen“ ist nach meiner Einschätzung erreicht und gespeichert.\n\n**Was du gezeigt hast:**\n- **Teil 1:** Du hast die Anziehung zwischen Neonatomen richtig erklärt. Die Elektronen häufen sich zufällig kurz auf einer Seite, das ergibt einen kurzzeitigen Dipol, und dieser löst im Nachbarn einen Dipol aus.\n- **Teil 2:** Du hast den höheren Siedepunkt von Ammoniak richtig begründet. Die Dispersionskräfte sind bei gleicher Elektronenzahl ähnlich stark. Dazu kommen Dipolkräfte und Wasserstoffbrücken, und die Moleküle zu trennen kostet deshalb mehr Energie.\n- **Teil 3:** Du hast die N-Seite mit dem freien Elektronenpaar zum K⁺ ausgerichtet. Du hast auch den Unterschied zur Wasserstoffbrücke sauber benannt: Beim Ion zieht eine volle Ladung den Dipol an. Bei der Wasserstoffbrücke ist ein H an N, O oder F beteiligt.\n\nAußerdem warten 1 Karteikarte zu dieser Einheit auf dich. Danach käme als Nächstes die Prüfung „Die fehlenden Siedetemperaturen“.\n\nMöchtest du mit den Karteikarten weitermachen, oder bleibst du noch bei diesem Thema und hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb7537dd-d11b-50e9-a6d7-51a78e96fc4e",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9fa82cb1-08fc-55e9-b34a-281eff06151c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarte zu „Kräfte zwischen Molekülen“ ist bereit. Du siehst sie im Kartenbereich und kannst sie dort bearbeiten und bewerten.\n\nSag mir Bescheid, wenn du fertig bist. Dann geht es mit der Prüfung „Die fehlenden Siedetemperaturen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "469ae3c5-a46d-5c1b-aa09-c8331e2c1f44",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Karteikarte fertig bewertet. Ich bin bereit für die Prüfung „Die fehlenden Siedetemperaturen“.",
+   "coach": [
+    "Ich lade zuerst den aktuellen Stand, weil sich durch die Kartenbewertung etwas geändert hat.",
+    "Dein aktives Lernziel: Die fehlenden Siedetemperaturen\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**A · Drei Karten für eine Ausstellung**\n\nAuf jeder Karte fehlt die Siedetemperatur bei Normaldruck. Die losen Schilder tragen die Werte −89 °C, −78 °C und 65 °C.\n\n| Stoff | Bau | Elektronen je Molekül |\n| --- | --- | --- |\n| Fluormethan | CH₃–F, Dipol | 18 |\n| Methanol | CH₃–O–H, Dipol | 18 |\n| Ethan | CH₃–CH₃, unpolar | 18 |\n\nNimm für diesen Vergleich bei allen drei Stoffen ähnlich starke Van-der-Waals-Kräfte an.\n\n1. Welcher Molekülbau erklärt den großen Sprung zum höchsten Wert? Beschreibe an zwei Molekülen genau, wo die besonders starke Anziehung wirkt und was beim Sieden daraus wird. Gib die Formel der Moleküle im Dampf an.\n2. Fluor zieht Bindungselektronen stärker an als Kohlenstoff. Wie verteilst du die beiden übrigen Schilder? Begründe die Reihenfolge mit der Anziehung zwischen den Molekülen. Welche Enden zweier Dipolmoleküle liegen dabei günstig zueinander?\n3. Ein Modell zeigt ein Bromid-Ion Br⁻ zwischen Methanolmolekülen. Wie würdest du ein benachbartes Molekül ausrichten? Erkläre das mit den Ladungen. Wie heißt allgemein die Anziehung zwischen einem Ion und einem polaren Molekül?\n\n**B · Eine Regel für den Ausstellungstext**\n\n„Je stärker der Dipol, desto höher siedet der Stoff“, steht im Entwurf. „Auch in einem Dipol kann sich die Elektronenverteilung kurz ändern.“\n\nPrüfe beide Sätze. Erkläre die Reihenfolge der Siedetemperaturen mit der Zahl der Elektronen und damit, wie leicht sie sich verschieben lassen.\n\n| Stoff | Dipol im Vergleich | Elektronen je Molekül | Elektronen verschiebbar | siedet bei Normaldruck |\n| --- | --- | --- | --- | --- |\n| Bromwasserstoff HBr | stärker | 36 | schwerer | −67 °C |\n| Iodwasserstoff HI | schwächer | 54 | leichter | −35 °C |\n\n---\n\nSchick deine vollständige Lösung gern in einer Nachricht. Wenn du nur einen Teil abschickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Du kannst auch abgeben, was du bis dahin hast, und es wird so bewertet, wie es ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9fa82cb1-08fc-55e9-b34a-281eff06151c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Du hast heute das Lernziel „Intermolekulare Kräfte vergleichen“ gemeistert und die Karteikarte bewertet. Die Prüfung „Die fehlenden Siedetemperaturen“ bleibt offen. Du kannst sie später noch einmal von vorn bearbeiten, ohne Punktabzug.\n\nBis zum nächsten Mal! Wenn du weitermachen willst, starte auf skillpilot.com einfach wieder über „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Siedetemperaturen\n\nDas ist eine Prüfung. Du arbeitest allein an der ganzen Aufgabe und gibst sie einmal komplett ab. Vorher prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**A · Drei Karten für eine Ausstellung.** Auf jeder Karte fehlt die Siedetemperatur bei Normaldruck. Die losen Schilder tragen die Werte −89 °C, −78 °C und 65 °C.\n\n| Stoff | Bau | Elektronen je Molekül |\n| --- | --- | --- |\n| Fluormethan | CH₃–F, Dipol | 18 |\n| Methanol | CH₃–O–H, Dipol | 18 |\n| Ethan | CH₃–CH₃, unpolar | 18 |\n\nNimm für diesen Vergleich bei allen drei Stoffen ähnlich starke Van-der-Waals-Kräfte an.\n\n1. Welcher Molekülbau erklärt den großen Sprung zum höchsten Wert? Beschreibe an zwei Molekülen genau, wo die besonders starke Anziehung wirkt und was beim Sieden daraus wird. Gib die Formel der Moleküle im Dampf an.\n2. Fluor zieht Bindungselektronen stärker an als Kohlenstoff. Wie verteilst du die beiden übrigen Schilder? Begründe die Reihenfolge mit der Anziehung zwischen den Molekülen. Welche Enden zweier Dipolmoleküle liegen dabei günstig zueinander?\n3. Ein Modell zeigt ein Bromid-Ion Br⁻ zwischen Methanolmolekülen. Wie würdest du ein benachbartes Molekül ausrichten? Erkläre das mit den Ladungen. Wie heißt allgemein die Anziehung zwischen einem Ion und einem polaren Molekül?\n\n**B · Eine Regel für den Ausstellungstext.** „Je stärker der Dipol, desto höher siedet der Stoff“, steht im Entwurf. „Auch in einem Dipol kann sich die Elektronenverteilung kurz ändern.“\n\nPrüfe beide Sätze. Erkläre die Reihenfolge der Siedetemperaturen mit der Zahl der Elektronen und damit, wie leicht sie sich verschieben lassen.\n\n| Stoff | Dipol im Vergleich | Elektronen je Molekül | Elektronen verschiebbar | siedet bei Normaldruck |\n| --- | --- | --- | --- | --- |\n| Bromwasserstoff HBr | stärker | 36 | schwerer | −67 °C |\n| Iodwasserstoff HI | schwächer | 54 | leichter | −35 °C |\n\n---\n\nDu kannst schriftlich oder mündlich antworten. Schick mir deine Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1.** Den größten Sprung zu 65 °C erklärt der Bau von Methanol: Es hat eine O–H-Gruppe. Dort sitzt Wasserstoff an Sauerstoff, und dadurch entstehen Wasserstoffbrückenbindungen. Das H-Atom des einen Methanolmoleküls (δ+) zieht das freie Elektronenpaar am O-Atom (δ−) des Nachbarmoleküls an: O–H···O. Beim Sieden werden diese Brücken zwischen den Molekülen gelöst. Die Moleküle gehen einzeln in den Dampf über, die Moleküle selbst bleiben ganz. Formel im Dampf: CH₃OH (die Bindungen im Molekül bleiben erhalten).\n\n**A2.** Fluormethan hat einen Dipol, Ethan ist unpolar. Bei ähnlich starken Van-der-Waals-Kräften kommt bei Fluormethan die Dipol-Dipol-Anziehung dazu. Diese Moleküle halten also stärker zusammen und brauchen mehr Energie zum Trennen.\n- Ethan: −89 °C\n- Fluormethan: −78 °C\n- Methanol: 65 °C\n\nGünstig liegen sich entgegengesetzt geladene Enden gegenüber: Das δ+-Ende (am C, bei CH₃F) des einen Moleküls liegt neben dem δ−-Ende (am F) des anderen.\n\n**A3.** Br⁻ ist negativ geladen. Daher richte ich das benachbarte Methanolmolekül mit seinem δ+-Ende, dem H der O–H-Gruppe, zum Br⁻. Das δ−-Ende (O) zeigt dann vom Ion weg. Entgegengesetzte Ladungen ziehen sich an. Diese Anziehung zwischen einem Ion und einem polaren Molekül heißt Ion-Dipol-Anziehung (Ion-Dipol-Kraft).\n\n**B.** Satz 1: „Je stärker der Dipol, desto höher siedet der Stoff\" stimmt nicht allgemein. HBr hat den stärkeren Dipol, siedet aber mit −67 °C tiefer als HI mit −35 °C, das den schwächeren Dipol hat. Satz 2: „Auch in einem Dipol kann sich die Elektronenverteilung kurz ändern\" stimmt. Auch in Dipolmolekülen entstehen kurzzeitige (temporäre) Dipole, also Van-der-Waals-Kräfte.\n\nErklärung: HI hat 54 Elektronen, HBr nur 36. Je mehr Elektronen ein Molekül hat, desto leichter lassen sie sich verschieben, weil sie weiter vom Kern entfernt sind und schwächer gehalten werden. So entstehen leichter kurzzeitige Dipole. Die Van-der-Waals-Kräfte sind bei HI daher stärker als bei HBr. Dieser Effekt ist hier größer als der Vorteil des stärkeren Dipols bei HBr. Deshalb ist die Reihenfolge −67 °C (HBr) < −35 °C (HI). Der Satz im Entwurf müsste lauten: Die Siedetemperatur hängt vom Dipol und von der Zahl der verschiebbaren Elektronen ab, und bei ähnlichem Bau kann Letzteres überwiegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut: Du hast die volle Punktzahl erreicht (**12 von 12**, Bestehensgrenze 10). Die Prüfung „Die fehlenden Siedetemperaturen“ ist bestanden und als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 (3/3):** Du hast Methanol dem höchsten Wert (65 °C) zugeordnet. Die Wasserstoffbrücke O–H···O hast du genau beschrieben. Du hast auch betont, dass beim Sieden nur die Brücken zwischen den Molekülen gelöst werden und die Bindungen im Molekül bleiben. Die Dampfformel CH₃OH stimmt.\n- **A2 (3/3):** Ethan (−89 °C) und Fluormethan (−78 °C) hast du richtig verteilt. Du hast die zusätzliche Dipol-Dipol-Anziehung bei Fluormethan begründet. Das δ−-Ende am F hast du als negativen Pol genannt und als günstig zum δ+-Ende des Nachbarn beschrieben.\n- **A3 (3/3):** Am Br⁻ zeigt das H der O–H-Gruppe (δ+) zum Ion, das O zeigt weg. Die Kraft hast du richtig als Ion-Dipol-Wechselwirkung benannt.\n- **B (3/3):** Den ersten Satz hast du mit HBr und HI widerlegt. Den zweiten Satz (temporäre Dipole auch bei Dipolmolekülen) hast du bestätigt. Du hast erklärt, dass die 54 Elektronen von HI leichter verschiebbar sind. Dadurch sind die Van-der-Waals-Kräfte stärker und überwiegen den schwächeren Dipol. Deine verbesserte Formulierung für den Ausstellungstext ist auch inhaltlich sauber.\n\n**Vergleich mit der Musterlösung:** Deine Lösung deckt sich mit der Musterlösung. Ein Zusatz von dir ist fachlich passend: Bei Fluormethan sitzen alle H-Atome am Kohlenstoff. Deshalb bildet es keine Wasserstoffbrücken, obwohl Fluor stark elektronegativ ist. Das kannst du bei Bedarf noch ergänzen.\n\nIm Moment ist kein weiteres Lernziel aktiv. Möchtest du weitermachen oder noch Fragen zur Aufgabe oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9fa82cb1-08fc-55e9-b34a-281eff06151c",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe keine offene Frage dazu und möchte gern heute noch weiterlernen. Können wir mit dem nächsten Thema anfangen?",
+   "coach": [
+    "Im Moment ist kein nächstes Lernziel freigegeben. In deinem aktuellen Lernbereich sind beide Ziele gemeistert (2 von 2). Dein Personal Curriculum enthält aber noch viel mehr. Ich habe deshalb nachgesehen, welche Bereiche du als Schwerpunkt wählen kannst:\n\n- **Wasser verstehen**\n- **Klasse 10**\n- **Sekundarstufe I**\n- **Chemie** (als gemeinsame Wurzel für das ganze Fach)\n\nWähl einen Bereich, dann setze ich den Schwerpunkt dorthin und wir starten mit dem ersten passenden Lernziel. „Wasser verstehen“ liegt thematisch am nächsten an der bestandenen Prüfung. Welchen möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Wasser verstehen“, weil du das als thematisch nächsten Schritt nennst. Damit können wir direkt weitermachen.",
+   "coach": [
+    "Dein Schwerpunkt ist jetzt „Wasser verstehen“. In diesem Bereich hast du 4 von 11 Zielen gemeistert.\n\n**Zuerst die Lernkarten:** In diesem Bereich sind 2 Lernkarten fällig. Möchtest du sie zuerst durchgehen?\n\n**Danach kannst du eines dieser Ziele wählen:**\n\n1. **Eigenschaften von Wasser strukturbezogen erklären:** Du erklärst besondere Eigenschaften von Wasser mit dem Bau des Moleküls und den Wasserstoffbrücken. Das knüpft direkt an deine Prüfung an.\n2. **Einfache Bindungswinkel mit dem EPA-Modell erklären:** Du ordnest Molekülgestalten Bindungswinkel zu. Du begründest, wie freie Elektronenpaare die Winkel verändern.\n3. **Lösen von Salzen energetisch erklären:** Du beschreibst das Lösen auf Teilchenebene. Aus Gitterenergie und Hydratationsenergie berechnest du die Energiebilanz.\n4. **Wohin gehören die Fluoratome?** Das ist eine Prüfung. Du deutest zwei Darstellungen der Elektronenverteilung und schließt aus der Polarität auf die Lage der Atome.\n\nIch empfehle Nr. 1. Sag mir, ob du erst die Karten möchtest und mit welchem Ziel es danach weitergeht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:dc1bb7df-77b2-57d3-89ea-28fdf909a0de"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, gern gehe ich zuerst die zwei Lernkarten durch. Danach möchte ich mit deiner Empfehlung weitermachen, also mit dem Ziel „Eigenschaften von Wasser strukturbezogen erklären“.",
+   "coach": [
+    "Die Lernkarten sind bereit. Du bewertest sie direkt in der Kartenansicht, und die Karteninhalte erscheinen nur dort. Sag mir einfach Bescheid, wenn du fertig bist. Dann gehen wir mit „Eigenschaften von Wasser strukturbezogen erklären“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "dc1bb7df-77b2-57d3-89ea-28fdf909a0de",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den zwei Lernkarten fertig. Jetzt möchte ich mit dem Ziel „Eigenschaften von Wasser strukturbezogen erklären“ weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Eigenschaften von Wasser strukturbezogen erklären\n\nEine Eisdecke schwimmt oben auf einem See, obwohl Eis fest ist. Luftblasen sind nicht der Grund, denn auch ein blasenfreies Eisstück schwimmt. Kannst du dir schon vorstellen, woran es liegt? Wenn du magst, schreib mir kurz deine erste Idee. Du kannst auch sagen, dass dir der Ansatz noch fehlt, dann erkläre ich ihn dir.\n\nEin paar Fakten dazu:\n\n- Ein Kubikzentimeter Eis wiegt bei 0 °C rund 0,917 g. Dasselbe Volumen flüssiges Wasser wiegt fast 1 g. Eis hat also die kleinere Dichte (Masse je Volumen).\n- Beim Gefrieren werden die Moleküle nicht größer. Sie ordnen sich neu.\n- Ein Wassermolekül ist gewinkelt. Es hat zwei leicht positive H-Atome und am leicht negativen O-Atom zwei freie Elektronenpaare. Über Wasserstoffbrücken kann es im Eis vier Nachbarn in verschiedenen Richtungen festhalten. So entsteht ein weites Gitter mit Lücken.\n\nWie würdest du damit erklären, warum Eis schwimmt? Und was passiert deiner Meinung nach beim Schmelzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9b56d01e-c2d7-51d8-b78e-237592c1ed20"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "7a36f2a2-a97e-5a0b-a6e1-a80f72137640",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

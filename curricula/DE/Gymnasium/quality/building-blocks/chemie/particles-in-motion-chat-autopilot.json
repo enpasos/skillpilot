@@ -1,0 +1,967 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "81f33a81-f1f6-505a-b39a-e1a5e5280f10",
+ "label": "particles-in-motion",
+ "title": "Teilchen in Bewegung",
+ "taskId": "d1254b6e-175c-5464-96f4-be2143ee85de",
+ "contentSha256": "sha256:ea7a686be93a4f871751141a53702ad7ba95e479c9c1e6605d68ba7bdda0b8f2",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5912c9dfd85c5ece9e72d9ba1fadf727d4899b5c266b92e6e80cbeebdfe368f7"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ab811ef5",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "particles-in-motion"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-ab811ef5/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:c6d77566d212b1218570d78d27877d029ceccee3e167a30eb90a8519c222ad61",
+   "sha256": "sha256:9d65b26a4e445200faa5b970acc613ba58ffd62fda8f643be2288d853de682c3",
+   "bytes": 41663,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 6,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d1254b6e-175c-5464-96f4-be2143ee85de",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b762a637e8aa0ee2fecfa9fd1cc95951c7aa8f5ad555cadd9339f37a36298515",
+    "rubricRevision": "sha256:5a53b0a9b54f78729086d159a43935d132b1daa5ae4f79adc60bb0b02bae445d",
+    "fingerprint": "sha256:6b97b69bfe39335a4cd8ffc425beb8a2eccebe55e8aa19a756f67b27b882c3f4",
+    "passedAt": "2026-12-24T19:43:44.028182Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:b762a637e8aa0ee2fecfa9fd1cc95951c7aa8f5ad555cadd9339f37a36298515",
+    "rubricRevision": "sha256:5a53b0a9b54f78729086d159a43935d132b1daa5ae4f79adc60bb0b02bae445d",
+    "fingerprint": "sha256:6b97b69bfe39335a4cd8ffc425beb8a2eccebe55e8aa19a756f67b27b882c3f4",
+    "passedAt": "2026-12-24T19:43:44.028182Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "toTitle": "Angeleitete chemische Untersuchungen sicher durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "d1254b6e-175c-5464-96f4-be2143ee85de",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:41:40.418Z",
+   "endedAt": "2026-12-24T19:42:12.144Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:42:12.803Z",
+   "endedAt": "2026-12-24T19:44:21.379Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf": "Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten",
+  "5338b54c-68bc-5892-907c-e025351ffde6": "Lösungsvorgänge mit dem Teilchenmodell beschreiben",
+  "78109f6d-c415-52c4-8314-07c0dd888a80": "Zwischen Stoffebene und Teilchenebene wechseln",
+  "d1254b6e-175c-5464-96f4-be2143ee85de": "Der rote Fleck im Öl",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen",
+  "9e656697-fc05-5aa9-9aca-871af2e89eb7": "Gefahrstoffkennzeichnungen deuten"
+ },
+ "cost": {
+  "coachUsd": 0.7065,
+  "learnerUsd": 0.2249,
+  "totalUsd": 0.9314
+ },
+ "startedAt": "2026-12-24T19:41:40.418Z",
+ "finishedAt": "2026-12-24T19:44:21.379Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten\n\nJemand schält am Fenster eine Orange. Kurz darauf riechst du sie an der Tür, obwohl du keinen Luftzug spürst. Wie kommt der Duft zu dir?\n\nSchreib mir deine erste Idee dazu, auch wenn du dir unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir gern Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5338b54c-68bc-5892-907c-e025351ffde6"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+      "expectedStateVersion": "7"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die Teilchen von der Orange fliegen irgendwie durch die Luft zu mir. Die Duftstoffe bewegen sich wohl von allein und vermischen sich mit den Luftteilchen, bis sie bei meiner Nase ankommen.",
+   "coach": [
+    "Das ist ein guter Ansatz. Die Duftteilchen lösen sich aus der Schale, bewegen sich von selbst und vermischen sich mit der Luft. Zwei Punkte kannst du noch schärfen:\n\n1. **Sie fliegen nicht gezielt zu dir.** Alle Teilchen, Duft- wie Luftteilchen, bewegen sich ständig und ungeordnet. Sie stoßen dauernd zusammen und ändern dabei die Richtung. Ein Duftteilchen kommt deshalb trotz hoher Geschwindigkeit oft nur ein kleines Stück vom Fleck.\n2. **Warum der Duft sich trotzdem verteilt:** Am Anfang sind bei der Orange viele Duftteilchen und weiter weg kaum welche. Durch Zufall wandern mehr Teilchen aus dem dichten Bereich hinaus als zurück. So gleicht sich die Verteilung von selbst aus. Dieses Durchmischen heißt **Diffusion**. Auch bei gleichmäßiger Verteilung hören die Teilchen nicht auf, sich zu bewegen.\n\nIn ruhiger Luft würde das quer durch ein Zimmer sehr lange dauern. Dass du die Orange nach wenigen Minuten riechst, liegt meist auch an einer Luftströmung.\n\nDazu gibt es noch ein zweites Phänomen. Unter dem Mikroskop sieht man in verdünnter Milch winzige Fetttröpfchen zittern. Ein Tröpfchen besteht selbst aus vielen Teilchen, und Wasserteilchen stoßen von allen Seiten dagegen. Mal trifft es von der einen Seite mehr, mal von der anderen. Dieses unregelmäßige Zittern heißt **Brownsche Bewegung**.\n\nJetzt bist du dran:\n\nEin Trickfilm zeigt einen ruhenden Tropfen Teichwasser unter dem Mikroskop. Winzige Tonkörnchen darin zittern hin und her. Zwischen den Wasserteilchen bewegen sich Sauerstoffteilchen. Ein Messgerät vergleicht gleich große Bereiche. Anfangs zeigt es am Rand mehr Sauerstoff als in der Mitte. Später misst es überall gleich viel. In dieser Zeit kommt kein Sauerstoff hinzu und keiner geht verloren.\n\n1. Wie kommt der Sauerstoff bis in die Mitte? Erkläre auch das Zittern der Körnchen und benenne beide Vorgänge.\n2. Jemand hält den Film an, sobald die Messwerte überall gleich sind. Was würden die Tonkörnchen in der Fortsetzung tun? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Sauerstoff und Zittern der Körnchen**\n\nDer Sauerstoff kommt durch **Diffusion** in die Mitte. Alle Teilchen (Sauerstoff und Wasser) bewegen sich ständig ungeordnet und stoßen dauernd zusammen. Am Rand sind anfangs mehr Sauerstoffteilchen als in der Mitte. Durch Zufall wandern deshalb mehr Teilchen vom Rand zur Mitte als zurück. So gleicht sich die Verteilung aus, bis überall gleich viel da ist.\n\nDas Zittern der Tonkörnchen ist die **Brownsche Bewegung**. Ein Körnchen besteht aus sehr vielen Teilchen und ist viel größer als ein Wasserteilchen. Die Wasserteilchen stoßen von allen Seiten dagegen. Mal treffen von einer Seite mehr Stöße, mal von der anderen. Dadurch wird das Körnchen unregelmäßig hin und her geschubst.\n\n**2. Fortsetzung des Films**\n\nDie Tonkörnchen würden weiter zittern. Auch wenn der Sauerstoff überall gleich verteilt ist, hören die Wasserteilchen nicht auf, sich zu bewegen. Sie stoßen weiter ungleichmäßig gegen die Körnchen. Gleiche Verteilung heißt also nur, dass im Mittel gleich viele Teilchen hin- und herwandern, nicht dass Ruhe herrscht.\n\nKurze Kontrolle: Der Sauerstoff wird nicht verbraucht oder neu gebildet, er verteilt sich nur um. Das passt zur Aufgabe.",
+   "coach": [
+    "Sehr gut, das Ziel „Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\nDas hast du selbstständig gezeigt:\n- **Diffusion:** Du hast den Ausgleich der Sauerstoffwerte mit der ungeordneten Bewegung aller Teilchen erklärt. Mehr Teilchen wandern vom dichten Rand zur Mitte als zurück.\n- **Brownsche Bewegung:** Du hast das Zittern der Körnchen mit ungleichen Stößen der Wasserteilchen von allen Seiten begründet.\n- **Dauerhafte Bewegung:** Du hast erkannt, dass die Körnchen auch bei gleichen Messwerten weiter zittern. Gleiche Verteilung heißt nicht, dass die Teilchen ruhen.\n\nAls Nächstes steht „Lösungsvorgänge mit dem Teilchenmodell beschreiben“ an. Dabei geht es darum, was beim Lösen von Zucker oder Salz in Wasser auf Teilchenebene passiert. Passt das für dich, oder möchtest du noch bei Diffusion und Brownscher Bewegung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+      "expectedStateVersion": 7
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Bis zum nächsten Mal, und schöne Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lösungsvorgänge mit dem Teilchenmodell beschreiben\n\nStell dir vor: Ein Stück Zucker liegt in einem Glas Wasser. Du rührst um, und bald ist das Wasser wieder klar. Vom Zucker ist nichts mehr zu sehen. Wo ist er geblieben?\n\nDu kennst schon das Teilchenmodell der Aggregatzustände. Darauf bauen wir auf. Was vermutest du? Beschreib einfach in eigenen Worten, was deiner Meinung nach auf Teilchenebene passiert. Wenn du unsicher bist, erkläre ich es dir gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78109f6d-c415-52c4-8314-07c0dd888a80"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, der Zucker zerfällt in ganz kleine Teilchen, die sich zwischen die Wasserteilchen schieben und sich dort gleichmäßig verteilen. Deshalb sieht man ihn nicht mehr, aber er ist noch da, weil das Wasser dann süß schmeckt.",
+   "coach": [
+    "Das ist ein guter Anfang. Du hast zwei wichtige Dinge erkannt:\n\n- Die Zuckerteilchen verteilen sich gleichmäßig zwischen den Wasserteilchen.\n- Der Zucker ist nicht verschwunden. Dass das Wasser süß schmeckt, ist ein guter Beleg dafür.\n\nZwei Punkte fehlen noch. Der erste ist das *Wie*. Die Zuckerteilchen „zerfallen“ nicht von selbst. Am Rand des Stücks stoßen die beweglichen Wasserteilchen an die Zuckerteilchen. Sie ziehen einzelne davon heraus und schieben sich dazwischen. Dann kommen sie an die nächste Schicht, und das Stück wird kleiner. Der zweite Punkt ist die Abgrenzung. Der Zucker ist nicht „geschmolzen“. Geschmolzen wäre flüssiger Zucker. Hier sind Zuckerteilchen und Wasserteilchen vermischt, und das Gemisch heißt Lösung.\n\nJetzt bist du dran. Hier ist eine neue Aufgabe:\n\n**Zwei Portionen für die Salzteigwerkstatt**\nFür Salzteig werden 10 g Kochsalz in 120 g Wasser eingerührt. Bald sind keine Körner mehr zu sehen. Nichts geht verloren.\n\n1. Beschreibe im Teilchenmodell, wie aus einem Salzkorn ein Teil der klaren Lösung wird.\n2. Warum wäre „geschmolzen“ hier falsch?\n3. Die gut gemischte Lösung wird nach Masse genau halbiert. Wie viel Kochsalz steckt in jeder Portion? Begründe mit der Verteilung der Teilchen.\n\nSchreib mir deine Antwort, wie du sie selbst formulieren würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Teilchenebene:** Die Wasserteilchen sind beweglich und stoßen am Rand des Salzkorns an die Salzteilchen. Sie lösen einzelne Salzteilchen heraus und schieben sich dazwischen. Dann kommen sie an die nächste Schicht, und das Korn wird kleiner, bis keins mehr da ist. Die Salzteilchen verteilen sich gleichmäßig zwischen den Wasserteilchen. So entsteht die klare Lösung.\n\n**2. Warum nicht „geschmolzen“:** Geschmolzen wäre reines Salz, das flüssig geworden ist. Hier sind die Salzteilchen aber mit den Wasserteilchen vermischt. Es ist also eine Lösung und kein flüssiges Salz. Außerdem hat sich nichts erhitzt, das Salz ist einfach im Wasser verteilt.\n\n**3. Halbieren:**\nGesamtmasse: 10 g + 120 g = 130 g\nJede Portion: 130 g : 2 = 65 g\nSalz pro Portion: 10 g : 2 = 5 g\nProbe: 5 g Salz + 60 g Wasser = 65 g, das passt.\nBegründung: Die Salzteilchen sind gleichmäßig zwischen den Wasserteilchen verteilt. Deshalb steckt in jeder Hälfte gleich viel Salz, nämlich die Hälfte der Salzteilchen, also 5 g.",
+   "coach": [
+    "Das war sehr gut, und ich habe das Ziel gespeichert. Aus meiner Sicht hast du „Lösungsvorgänge mit dem Teilchenmodell beschreiben“ damit gemeistert.\n\n- **Ablösen:** Du hast genau beschrieben, wie die beweglichen Wasserteilchen am Rand des Korns Salzteilchen herauslösen und sich dazwischenschieben.\n- **Lösung statt Schmelzen:** Du hast die klare Lösung mit einzeln verteilten Salzteilchen erklärt. Dass es kein flüssiges Salz ist, hast du richtig begründet.\n- **Masse:** Du hast richtig gerechnet: 5 g Salz pro Portion. Die Probe mit 5 g + 60 g = 65 g war eine gute Idee. Auch deine Begründung mit der gleichmäßigen Verteilung der Teilchen stimmt.\n\nAls Nächstes käme „Zwischen Stoffebene und Teilchenebene wechseln“. Dabei erklärst du Beobachtungen, etwa eine beschlagene Flasche, mit dem Verhalten der Teilchen und leitest es auch umgekehrt ab. Passt es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5338b54c-68bc-5892-907c-e025351ffde6",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwischen Stoffebene und Teilchenebene wechseln\n\nDu holst eine kalte, dicht verschlossene Flasche aus dem Kühlschrank. Zuerst ist sie außen trocken. Kurz darauf ist sie beschlagen. Woher kommt das Wasser auf der Flasche?\n\nEs gibt zwei Ebenen:\n- **Stoffebene:** Das ist alles, was man sehen, riechen oder messen kann. Hier sind es viele kleine Tropfen außen auf der Flasche.\n- **Teilchenebene:** Hier stellst du dir vor, was die winzigen Teilchen tun.\n\nVersuch es zuerst selbst:\n1. Was siehst du auf der Stoffebene? Beschreib nur, was du beobachtest.\n2. Erkläre die Tropfen auf der Teilchenebene. Woher stammen die Wasserteilchen, und wie liegen und bewegen sie sich in der Luft und im Tropfen?\n\nWenn du unsicher bist, sag Bescheid. Dann erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stoffebene:** Die Flasche war außen erst trocken. Nach kurzer Zeit sind viele kleine Wassertropfen auf ihr zu sehen, sie ist beschlagen. Die Flasche ist dicht verschlossen, das Wasser kann also nicht von innen kommen.\n\n**2. Teilchenebene:** In der Luft sind Wasserteilchen als Wasserdampf. Sie sind weit voneinander entfernt, unsichtbar und bewegen sich schnell und ungeordnet durch den Raum. Treffen sie auf die kalte Flaschenwand, werden sie langsamer, weil sie Energie abgeben. Dann können sie sich nicht mehr voneinander lösen und rücken zusammen. Sie kondensieren. Im Tropfen liegen die Wasserteilchen dicht beieinander, aber ungeordnet. Sie bewegen sich noch und gleiten aneinander vorbei. So sammeln sich viele Teilchen zu sichtbaren Tropfen.\n\nDas Wasser stammt also aus der Luft und nicht aus der Flasche.",
+   "coach": [
+    "Das ist richtig und gut begründet. Auf der Stoffebene hast du nur beschrieben, was man sieht. Dass die Flasche dicht ist und das Wasser deshalb nicht von innen kommen kann, ist ein schöner Gedanke. Auf der Teilchenebene stimmen Abstand, Bewegung und Kondensieren, und die Herkunft des Wassers aus der Luft hast du richtig gefolgert.\n\nDu hast bisher von der Beobachtung zu den Teilchen erklärt. Jetzt probierst du den Weg in beide Richtungen aus, auch von den Teilchen zur Beobachtung.\n\n**Ein Stern aus Eis**\nDu legst einen Eisstern aus einer Form auf einen Teller. In diesem Beispiel sind nach 15 min die Spitzen rund und am Rand steht Wasser.\n\n1. Erkläre diese Beobachtung auf Teilchenebene.\n2. Später haben alle Wasserteilchen des Sterns ihre festen Plätze verlassen. Sie bleiben dicht beieinander und wechseln die Nachbarn. Was siehst du jetzt auf dem Teller?\n3. Im Heft steht der erfundene Satz: „Die Teilchen verlieren ihre Sternform.“ Wie würdest du ihn verbessern?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Teilchenebene:** Im Eisstern liegen die Wasserteilchen dicht beieinander auf festen Plätzen und schwingen nur um diese Plätze. Auf dem warmen Teller und aus der Raumluft nehmen sie Energie auf und schwingen stärker. An den Spitzen und am Rand ist der Stern am dünnsten, dort lösen sich zuerst Teilchen von ihren festen Plätzen. Sie wechseln die Nachbarn und können aneinander vorbeigleiten. Das Eis schmilzt, die Spitzen werden rund, und am Rand steht flüssiges Wasser.\n\n**2. Später:** Alle Teilchen haben ihre festen Plätze verlassen, bleiben aber dicht beieinander. Auf dem Teller sehe ich also keinen Stern mehr, sondern eine Pfütze aus flüssigem Wasser. Sie hat keine eigene Form, sondern breitet sich auf dem Teller aus. Die Menge bleibt gleich, es ist nichts verloren gegangen.\n\n**3. Verbesserter Satz:** Die Teilchen selbst haben keine Sternform. Die Form entsteht nur durch die feste, regelmäßige Anordnung vieler Teilchen im Eis. Besser wäre: „Beim Schmelzen verlassen die Teilchen ihre festen Plätze im Eis. Dadurch verschwindet die Sternform des Eisstücks, aber die Teilchen selbst bleiben gleich.“\n\nZur Probe: Die Anzahl der Teilchen und die Masse sind vorher und nachher gleich, nur die Anordnung und die Beweglichkeit ändern sich.",
+   "coach": [
+    "Das war wieder sehr gut. Ich habe das Ziel „Zwischen Stoffebene und Teilchenebene wechseln“ gespeichert. Aus meiner Sicht hast du es gemeistert.\n\n- **Von der Beobachtung zu den Teilchen:** Du hast die runden Spitzen und das Wasser am Rand damit erklärt, dass sich die Teilchen stärker bewegen und ihre Plätze verlassen.\n- **Von den Teilchen zur Beobachtung:** Aus „dicht beieinander, Nachbarn wechseln“ hast du richtig eine Pfütze ohne feste Form abgeleitet.\n- **Stoff oder Teilchen:** Du hast gesehen, dass die Sternform zum Eisstück als Ganzem gehört und nicht zu einzelnen Teilchen. Dein verbesserter Satz stimmt.\n\nAls Nächstes steht eine Prüfung an: „Der rote Fleck im Öl“. Sie funktioniert wie eine Klassenarbeit. Du bekommst alle Teile auf einmal, bearbeitest sie allein und gibst am Ende einmal ab. Währenddessen gibt es keine Hinweise. Dabei geht es um das Lösen eines Farbstoffs in Öl, die Ausbreitung der Teilchen und das Zittern winziger Körnchen.\n\nIst es für dich in Ordnung, damit weiterzumachen? Oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "78109f6d-c415-52c4-8314-07c0dd888a80",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d1254b6e-175c-5464-96f4-be2143ee85de",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1254b6e-175c-5464-96f4-be2143ee85de",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der rote Fleck im Öl\n\nDas ist eine Prüfung mit **insgesamt 20 Punkten**. Bearbeite alles allein und gib am Ende einmal alles zusammen ab. Vorher kann ich keinen Teil prüfen, bestätigen oder besprechen und gebe auch keine Hinweise. Du kannst schriftlich oder mündlich antworten. Zeichnungen sind nicht verlangt.\n\n---\n\n**A · Ein Film für die Schulklasse.**\nEin Trickfilm zeigt einen kleinen roten Kristall in einer flachen Rinne. Der Kristall ist ein festes Stück Farbstoff. Seine Unterseite klebt dicht am Boden. Ein farbloses Öl füllt die Rinne. Der Farbstoff ist in diesem Öl gut löslich. Das Öl strömt nicht.\n\nDer Kristall wird kleiner. Schreibe den Sprechertext für diese Szene.\n- Wie löst sich der Kristall im Teilchenmodell?\n- Warum beginnt das Lösen an der freien Oberseite, aber nicht an der verklebten Unterseite?\n- Ein Zuschauer sagt: „Der Farbstoff verschwindet. Er schmilzt einfach im Öl.“ Erkläre, warum beides nicht stimmt.\n\nSpäter ist kein Kristall mehr zu sehen. Das Öl ist links blassrot und rechts kräftig rot. Im Modell stehen insgesamt 48 Punkte für den Farbstoff. Beide Hälften der Rinne sind gleich groß und gleich tief. Der Film zeigt für jede Hälfte nur einen Farbton. Je mehr Farbstoff in einer Hälfte ist, desto kräftiger ist ihr Rot.\n- Welche Verteilung passt zu dieser Szene? Begründe deine Wahl auch mit der blassen Seite.\n- Was sähe man bei Verteilung P?\n\n| Modell | links | rechts |\n| --- | --- | --- |\n| P | 24 | 24 |\n| Q | 0 | 48 |\n| R | 12 | 36 |\n\nEine andere Szene beginnt mit 13 Punkten links und 35 rechts. Dann wechseln 8 Punkte von rechts nach links und 4 von links nach rechts.\n- Wie viele Punkte sind jetzt in jeder Hälfte? Zeige deine Rechnung.\n- Wie kann sich der Farbunterschied durch Diffusion ausgleichen, obwohl Punkte in beide Richtungen wechseln? Erkläre das mit der Bewegung der Teilchen.\n\n**B · Die Tonspur.**\nIm erfundenen Film hörst du diese Erklärung: „Das Öl nimmt die Form der Rinne an. Daran erkenne ich, dass jedes einzelne Ölteilchen flüssig ist.“\n- Was kannst du davon als Beobachtung stehen lassen?\n- Ersetze den Schluss durch eine Erklärung auf Teilchenebene.\n\n**C · Unter dem Mikroskop.**\nIn einer anderen Probe desselben Öls schweben winzige feste Rußkörnchen. Zwei Nachbarn zittern mal auseinander, mal aufeinander zu. Das Öl strömt auch hier nicht.\n- Benenne die Bewegung und erkläre, wie die verschiedenen Richtungen zustande kommen.\n- Was genau siehst du dabei durch das Mikroskop?\n\n---\n\nSchick mir deine Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d1254b6e-175c-5464-96f4-be2143ee85de",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Sprechertext**\n\n*Lösen im Teilchenmodell:* Der Kristall besteht aus Farbstoffteilchen, die dicht auf festen Plätzen sitzen. Die beweglichen Ölteilchen stoßen an der freien Oberfläche an die Farbstoffteilchen. Sie lösen einzelne davon heraus und schieben sich dazwischen. Dann kommen sie an die nächste Schicht, und der Kristall wird kleiner. Die herausgelösten Farbstoffteilchen verteilen sich zwischen den Ölteilchen. Es entsteht eine Lösung.\n\n*Oberseite und Unterseite:* Oben können die Ölteilchen an die Farbstoffteilchen stoßen. Unten klebt der Kristall dicht am Boden, dort kommen keine Ölteilchen heran. Ohne Stöße werden dort keine Teilchen herausgelöst.\n\n*Zuschauer:* „Verschwindet“ stimmt nicht, denn die Farbstoffteilchen sind noch da, nur einzeln zwischen den Ölteilchen verteilt. Man sieht es an der roten Farbe des Öls. „Schmilzt“ stimmt nicht, denn Schmelzen wäre flüssiger Farbstoff ohne Öl. Hier sind Farbstoff- und Ölteilchen vermischt.\n\n*Verteilung:* R (12 links, 36 rechts) passt. Links ist das Rot blass, also wenig Farbstoff, aber nicht null, sonst wäre das Öl links farblos. Rechts ist es kräftig, also mehr Farbstoff. Q scheidet aus, weil links dann farblos wäre (0 Punkte). Bei P (24/24) sähe man beide Hälften gleich rot, also keinen Unterschied.\n\n*Zweite Szene:* Start: 13 links, 35 rechts (zusammen 48).\nLinks: 13 + 8 − 4 = 17\nRechts: 35 − 8 + 4 = 31\nProbe: 17 + 31 = 48, passt.\n\n*Diffusion:* Die Teilchen bewegen sich ständig und ungeordnet, in beide Richtungen. Rechts sind mehr Farbstoffteilchen, also wechseln von dort mehr nach links (8) als von links nach rechts (4). Netto wandern Teilchen von rechts nach links, und der Unterschied wird kleiner. Wenn beide Seiten gleich viele haben, wechseln gleich viele in beide Richtungen, und die Farbe bleibt gleichmäßig. Die Teilchen bewegen sich dann weiter, aber es gibt keinen Unterschied mehr.\n\n**B · Tonspur**\n\n*Beobachtung:* Stehen lassen kann ich: „Das Öl nimmt die Form der Rinne an.“ Das sieht man.\n\n*Teilchenebene:* Der Schluss auf „jedes einzelne Teilchen ist flüssig“ ist falsch. Flüssigkeit ist eine Eigenschaft des ganzen Stoffes. Besser: Die Ölteilchen liegen dicht beieinander, haben aber keine festen Plätze. Sie wechseln ihre Nachbarn und gleiten aneinander vorbei. Deshalb passt sich das Öl der Rinne an.\n\n**C · Mikroskop**\n\n*Bewegung:* Das ist die Brownsche Bewegung. Die Ölteilchen sind unsichtbar klein und bewegen sich ständig ungeordnet. Sie stoßen von allen Seiten an die Rußkörnchen. Mal treffen von einer Seite mehr oder stärkere Stöße als von der anderen, dann wird das Körnchen in diese Richtung geschoben. Weil das zufällig wechselt, zittert jedes Körnchen in wechselnde Richtungen. Bei zwei Nachbarn ist das unabhängig, deshalb zittern sie mal auseinander, mal aufeinander zu.\n\n*Was ich sehe:* Ich sehe nur die Rußkörnchen zittern. Die Ölteilchen sehe ich nicht, ihre Bewegung erschließe ich aus dem Zittern. Das Öl strömt nicht, also kommt das Zittern nicht von einer Strömung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Der rote Fleck im Öl“ bestanden, mit **20 von 20 Punkten**. Die Bestehensgrenze lag bei 17 Punkten. Ich habe das Ergebnis gespeichert, und in meiner Bewertung ist das Ziel gemeistert.\n\n**Bewertung der einzelnen Teile**\n\n- **A, Lösen (4 von 4):** Du hast das Herauslösen der Farbstoffteilchen durch die Ölteilchen richtig beschrieben. Oben haben die Ölteilchen Kontakt zum Kristall, unten klebt er am Boden. Du hast begründet, warum der Farbstoff weder verschwindet noch schmilzt.\n- **A, Verteilung (4 von 4):** R passt. Links ist das Rot blass, aber nicht farblos. Deshalb muss dort noch etwas Farbstoff sein. Das schließt Q aus. Bei P sähe man beide Hälften gleich rot.\n- **A, Diffusion (4 von 4):** Die Rechnung stimmt: 13 + 8 − 4 = 17 links und 35 − 8 + 4 = 31 rechts. Du hast auch erklärt, dass alle Teilchen ungeordnet in beide Richtungen wechseln. Weil es rechts mehr Farbstoffteilchen gibt, wandern netto mehr nach links, bis der Unterschied verschwindet. Die Teilchen bewegen sich danach weiter.\n- **B, Tonspur (4 von 4):** Die Anpassung an die Rinne hast du als Beobachtung stehen lassen. „Flüssig“ hast du dem Stoff als Ganzem zugeordnet, nicht dem einzelnen Teilchen. Die Ölteilchen gleiten dicht beieinander aneinander vorbei.\n- **C, Mikroskop (4 von 4):** Du hast die Brownsche Bewegung benannt und die zufällig ungleichen Stöße der unsichtbaren Ölteilchen erklärt. Du hast auch unterschieden, was man sieht (die Rußkörnchen) und was man nur erschließt (die Ölteilchen).\n\nZum Vergleich mit der Musterlösung: Du hast alle Kernpunkte getroffen. Die Brownsche Bewegung ist in der Musterlösung noch etwas knapper gefasst als bei dir.\n\nDamit sind alle vier Ziele dieses Abschnitts „Teilchen in Bewegung“ gemeistert. Im Moment gibt es kein aktives Lernziel mehr. Ein Lernplan ist nicht eingerichtet, den kannst du auf skillpilot.com unter „Kurse planen“ einrichten.\n\nMöchtest du für heute Schluss machen, oder soll ich schauen, was als Nächstes ansteht?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d1254b6e-175c-5464-96f4-be2143ee85de",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d1254b6e-175c-5464-96f4-be2143ee85de",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d1254b6e-175c-5464-96f4-be2143ee85de",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das freut mich! Ich habe heute noch Zeit und möchte gern weiterlernen. Schau bitte, was als Nächstes ansteht, dann fange ich mit dem nächsten Thema an.",
+   "coach": [
+    "Ich habe nachgesehen. Im Moment ist kein nächstes Lernziel automatisch ausgewählt. Der Abschnitt „Teilchen in Bewegung“ ist komplett gemeistert. Danach wählst du den Bereich selbst, in dem es weitergeht. Zur Auswahl stehen:\n\n- **Klasse 8**\n- **Sekundarstufe I**\n- **Chemie**, das ganze Fach. Chemie wird hier zweimal als Bereich angeboten.\n\nMein Vorschlag ist **Klasse 8**. Das ist der Bereich, in dem du gerade lernst, und er ist enger gefasst als die anderen. Welchen Bereich möchtest du nehmen? Sobald du gewählt hast, setze ich ihn als Fokus und wir starten mit dem nächsten Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deinen Vorschlag: **Klasse 8**. Dann können wir direkt mit dem nächsten Thema starten.",
+   "coach": [
+    "Dein aktives Lernziel: Angeleitete chemische Untersuchungen sicher durchführen\n\nDer Fokus steht auf Klasse 8. Jetzt geht es ums Experimentieren: einen Versuch sicher durchführen, sauber protokollieren und erklären, wie er eine Vermutung prüft.\n\nEin Beispiel: Auf dem Frühstückstisch liegen zwei gleich große Eiswürfel auf zwei gleichen Tellern. Ein Teller steht in der Sonne, der andere im Schatten. Die Vermutung (Hypothese) lautet: Das Eis schmilzt in der Sonne schneller. Das prüft man fair, wenn alles andere gleich ist: gleiche Würfel, gleiche Teller, gleicher Start. Nur der Platz unterscheidet sich.\n\nJetzt bist du dran, mit einem Versuch, den du zu Hause machen kannst.\n\n**Wann ist das letzte Korn weg?**\nPrüfe die Hypothese, dass fester Zucker beim Rühren schneller verschwindet.\n\n*Durchführung:*\n- Stell zwei gleiche, durchsichtige Trinkgläser sicher in die Tischmitte.\n- Fülle in jedes Glas 200 mL Wasser aus demselben Krug bei Zimmertemperatur.\n- Nimm zwei gleich große Stücke Würfelzucker aus derselben Packung, je etwa 3 g.\n- Teste die Gläser nacheinander. Starte die Stoppuhr, sobald der Würfel im Wasser ist.\n- Lass das erste Glas ruhig stehen.\n- Rühre im zweiten Glas gleichmäßig und vorsichtig mit einem Löffel, ohne den Würfel zu zerdrücken.\n- Stoppe, wenn kein fester Zucker mehr zu sehen ist. Siehst du nach 10 min noch Körner, brich den Versuch für dieses Glas ab.\n- Koste nichts. Gieß das Zuckerwasser in den Ausguss und spüle alles nach.\n\n*Deine Abgabe ist ein Rohprotokoll:*\n- Schreib für jedes Glas sofort auf, wann und wie du angefangen hast.\n- Halte fest, was in beiden Gläsern gleich war.\n- Notiere beim Stoppen die Zeit und was du siehst.\n\n*Außerdem beantwortest du:*\n1. Warum prüft der Vergleich die Hypothese?\n2. Was weißt du über die Zeiten, wenn beim Abbruch nur in einem Glas noch Körner liegen? Und wenn in beiden noch welche liegen?\n\nFalls der Versuch zu Hause nicht klappt, gibt es Beispieldaten. Ohne Rühren liegen nach 10 min noch Körner am Boden. Mit Rühren ist nach 74 s kein Korn mehr zu sehen. Diese Daten ersetzen dein eigenes Protokoll aber nicht. Melde dich einfach, wenn du sie brauchst.\n\nSchick mir dein Protokoll und deine Antworten, sobald du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e656697-fc05-5aa9-9aca-871af2e89eb7"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e81a4aed-9695-533e-8eb7-7a0c714346ea",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 2.2
+   }
+  }
+ ]
+}

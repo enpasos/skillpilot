@@ -1,0 +1,1055 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "691b623b-9b9e-5190-80b4-14e85f4306d6",
+ "label": "textile-fibres-from-wood",
+ "title": "Textilfasern aus Holz",
+ "taskId": "21dec582-86c8-5e35-a3d7-e7d153dc9dc0",
+ "contentSha256": "sha256:0bf3313bc75f99484ca5311cc74418ce50f10244da9f3d54475be8e95cce76e2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order textile-fibres-from-wood: goals outside the block became active before its closing task: 7513bc49-807b-5bae-9a8e-1587ac2340a5",
+  "connector: turn 3: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 6: working note before get_skillpilot_coach_context: \"Ratings change state; reload context first.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6924800a5ca5f3adcb6a809690719604d9856e1e7f206d6072d8a4c1caadc5c6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-9008a723",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "textile-fibres-from-wood"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 16,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-9008a723/manual/walk-manual-transcript-16.json",
+   "finalSha256": "sha256:ac7df700badb9840c973d75c50135e6388f4ee5fa74b6c5a41b1c942c3e5df9a",
+   "sha256": "sha256:550f46c66f00c6732a0f853252d9cc9f1a35e4fbd8ece747aa81d17bd9a171b0",
+   "bytes": 49985,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": [
+    "7513bc49-807b-5bae-9a8e-1587ac2340a5"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "21dec582-86c8-5e35-a3d7-e7d153dc9dc0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:358801c02afca873251dfe3691e68332115b4146a515ad7c4bf0b4326da53d1d",
+    "rubricRevision": "sha256:79dab8812e98ddac74a2771aac329f0af087a1aeac53633e10f3cb9a933d9b2e",
+    "fingerprint": "sha256:faef96bcb74f41d33438a984910056dcb7a8c0d1beebb1f39ec4c3557c33f939",
+    "passedAt": "2026-12-24T20:04:53.453980Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 1,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:358801c02afca873251dfe3691e68332115b4146a515ad7c4bf0b4326da53d1d",
+    "rubricRevision": "sha256:79dab8812e98ddac74a2771aac329f0af087a1aeac53633e10f3cb9a933d9b2e",
+    "fingerprint": "sha256:faef96bcb74f41d33438a984910056dcb7a8c0d1beebb1f39ec4c3557c33f939",
+    "passedAt": "2026-12-24T20:04:53.453980Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+   "toTitle": "Biokunststoffe erläutern",
+   "to": {
+    "outside": true
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "7513bc49-807b-5bae-9a8e-1587ac2340a5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "21dec582-86c8-5e35-a3d7-e7d153dc9dc0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 6,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Ratings change state; reload context first."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:01:51.392Z",
+   "endedAt": "2026-12-24T20:02:24.727Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:02:26.018Z",
+   "endedAt": "2026-12-24T20:05:46.617Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known",
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7": "Viskose und Cellulosederivate als Textilfasern erklären",
+  "21dec582-86c8-5e35-a3d7-e7d153dc9dc0": "Bänder für den Festzug",
+  "7513bc49-807b-5bae-9a8e-1587ac2340a5": "Viskose und Celluloseacetat: Stoffidentität abrufen",
+  "0278a515-8990-5a1c-8a1b-a03382a144a3": "Biokunststoffe erläutern",
+  "6fa55d29-9d79-5b80-92f2-01f9bb64ef35": "Biobasierte PLA-Proben kontrolliert untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.9467,
+  "learnerUsd": 0.2857,
+  "totalUsd": 1.2324
+ },
+ "startedAt": "2026-12-24T20:01:51.392Z",
+ "finishedAt": "2026-12-24T20:05:46.617Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Viskose und Cellulosederivate als Textilfasern erklären\n\nDein Schal glänzt wie Seide, und auf dem Etikett steht „Viskose aus Buchenholz“. Wie wird aus Holz ein seidiger Stoff? Und warum nimmt Viskose mehr Feuchtigkeit auf als Celluloseacetat?\n\nZum Einstieg: Was weißt du schon darüber, wie man aus Cellulose einen Faden herstellt? Schreib mir einfach deine erste Idee. Wenn das Thema neu für dich ist, erkläre ich es dir gern Schritt für Schritt an einem Beispiel.\n\nDanach kommt diese Aufgabe, \"Ein Garn für den Waschhandschuh\":\n\nEine Weberei prüft Lyocell und gewöhnliche Viskose für Waschhandschuhe. Beide Garne reißen trocken bei derselben Zugkraft von 20 N. Nass hält das Lyocellgarn noch 84 % dieser Kraft aus, das Viskosegarn 54 %. Das sind Beispieldaten. In diesem Lyocellgarn liegen mehr Ketten dicht und parallel nebeneinander.\n\n1. Wie gelangen die Ketten bei beiden Verfahren in Lösung und wieder in den Faden? Erkläre, warum die fertigen Garne chemisch so ähnlich sind.\n2. Welches Garn wählst du, wenn der Handschuh nasses Auswringen aushalten soll? Berechne die Reißkräfte im nassen Zustand. Erkläre den Unterschied damit, was Wasser zwischen den Ketten verändert.\n3. Für die Zierkante kommt ein Acetatgarn infrage. Im Modell tragen je fünf Bausteine zusammen zwölf Estergruppen.\n   - Wie viele freie Hydroxygruppen bleiben je fünf Bausteine?\n   - Welche Masse Garn entsteht aus 5,40 g Cellulose ohne Verluste? Rechne trocken und ohne Kettenenden.\n   - Ein Baustein C₆H₁₀O₅ wiegt 162 u. Der Massenzuwachs je Estergruppe ist derselbe wie bei einer Veresterung mit Essigsäure (60 u) unter Abgabe von Wasser (18 u).\n\nDu kannst gern mit deiner Idee oder mit Teil 1 anfangen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Cellulose ist ja ein Riesenmolekül aus Glucosebausteinen und schmilzt nicht, also muss man sie erst irgendwie auflösen, zum Beispiel bei der Viskose mit Natronlauge und Schwefelkohlenstoff, und die Lösung dann durch feine Düsen in ein Fällbad pressen, wo wieder Cellulose als Faden entsteht. Warum Viskose mehr Wasser aufnimmt als Celluloseacetat, vermute ich wegen der freien OH-Gruppen, die beim Acetat zum Teil verestert sind, ganz sicher bin ich da aber nicht.",
+   "coach": [
+    "Das ist ein guter Start, und deine Vermutung stimmt im Kern. Ich ergänze, was noch fehlt, und danach bist du dran.\n\n**Was schon stimmt**\n- Cellulose schmilzt nicht und löst sich nicht in Wasser. Die vielen Wasserstoffbrücken zwischen den Ketten halten sie zusammen. Deshalb braucht man ein Zwischenprodukt oder ein besonderes Lösemittel.\n- Bei der Viskose entsteht mit Natronlauge und Kohlenstoffdisulfid (CS₂, bei dir „Schwefelkohlenstoff\") das Cellulosexanthat. Es ist in Natronlauge löslich. Man presst es durch Düsen in ein Säurebad.\n\n**Was noch fehlt**\n1. **Im Säurebad entstehen die OH-Gruppen wieder.** Der Faden besteht dann aus regenerierter Cellulose, also wieder aus Cellulose und nicht aus einem neuen Stoff. Das erklärt, warum Viskose chemisch nahe an Holz-Cellulose liegt.\n2. **Lyocell geht einen anderen Weg.** Die Cellulose wird direkt gelöst, ohne die OH-Gruppen zu verändern. Im Wasserbad fallen die Ketten wieder aus.\n3. **Celluloseacetat ist ein Cellulosederivat.** Hier verestert man OH-Gruppen: aus –OH wird –O–C(=O)–CH₃. Man löst das Acetat in einem organischen Lösemittel und presst es in warme Luft. Das Lösemittel verdunstet, und die Estergruppen bleiben im Faden. Es entstehen keine OH-Gruppen neu.\n4. **Zur Wasseraufnahme:** Du hast die freien OH-Gruppen richtig genannt. Beim Acetat fehlt außerdem der Wasserstoff der OH-Gruppe, und der unpolare Teil wird größer. Viskose hat mehr freie OH-Gruppen, ihre Ketten liegen weniger geordnet, und Wasser kommt leichter an die Gruppen heran. Wasser ersetzt dann Wasserstoffbrücken zwischen den Ketten. Im Beispiel nehmen 100 g trockene Viskose etwa 12–14 g Wasser auf, Acetat nur etwa 6–7 g.\n\n**Deine Aufgabe**\nBearbeite jetzt „Ein Garn für den Waschhandschuh“ selbstständig, am besten alle drei Teile. Rechne dabei bitte mit.\n- **Teil 1:** Verfolge für Lyocell und Viskose, wie die Ketten in Lösung gehen und wieder in den Faden kommen. Begründe, warum die fertigen Garne chemisch so ähnlich sind.\n- **Teil 2:** Berechne die nassen Reißkräfte und wähle ein Garn für das Auswringen. Begründe die Wahl mit der Kettenordnung und den Wasserstoffbrücken.\n- **Teil 3:** Bestimme die freien OH-Gruppen je fünf Bausteine und die Garnmasse aus 5,40 g Cellulose. Leite beides aus den bleibenden Estergruppen her.\n\nDu kannst die Teile auch nacheinander schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Du hast schon einen guten Ansatz. Die Aufgabe „Ein Garn für den Waschhandschuh“ wartet dann auf dich, wenn du weitermachst. Bis dahin, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Viskose und Cellulosederivate als Textilfasern erklären\n\nDein Schal glänzt wie Seide. Auf dem Etikett steht „Viskose aus Buchenholz“. Wie wird aus Holz ein seidiger Stoff?\n\n**Kurz erklärt:**\n- Aus Holz gewinnt man zuerst Zellstoff, also Cellulose. Die langen Ketten tragen an jedem Glucosebaustein drei freie OH-Gruppen. Viele Wasserstoffbrücken halten sie zusammen, und Wasser allein löst sie nicht.\n- **Viskose:** Natronlauge und Kohlenstoffdisulfid verändern einen Teil der OH-Gruppen. Es entsteht Cellulosexanthat, und das löst sich in Natronlauge. Man presst die Lösung durch Düsen in ein Säurebad. Dort entstehen die OH-Gruppen wieder, und die Cellulose fällt als Faden aus. Man nennt sie *regenerierte Cellulose*.\n- **Lyocell:** Man löst die Cellulose direkt, ohne die OH-Gruppen zu verändern. In einem Wasserbad fällt sie wieder aus.\n- **Celluloseacetat:** Hier verestert man OH-Gruppen zu –O–C(=O)–CH₃. Das ist ein Cellulosederivat. Man löst es in einem organischen Lösemittel und presst es in warme Luft. Das Lösemittel verdunstet, und die Estergruppen bleiben im Faden.\n- **Feuchtigkeit:** Bei 65 % Luftfeuchte nehmen 100 g Viskose etwa 12–14 g Wasser auf, Acetat nur etwa 6–7 g. Viskose hat mehr freie OH-Gruppen. Beim Acetat fehlt der OH-Wasserstoff, und der unpolare Teil ist größer.\n\n**Deine Aufgabe: „Ein Garn für den Waschhandschuh“**\n\nEine Weberei prüft Lyocell und gewöhnliche Viskose für Waschhandschuhe. Beide Garne reißen trocken bei derselben Zugkraft von 20 N. Nass hält das Lyocellgarn noch 84 % dieser Kraft aus, das Viskosegarn 54 %. Das sind Beispieldaten. Im Lyocellgarn liegen mehr Ketten dicht und parallel nebeneinander.\n\n1. Wie gelangen die Ketten bei beiden Verfahren in Lösung und wieder in den Faden? Erkläre, warum die fertigen Garne chemisch so ähnlich sind.\n2. Welches Garn wählst du, wenn der Handschuh nasses Auswringen aushalten soll? Berechne die nassen Reißkräfte. Erkläre den Unterschied damit, was Wasser zwischen den Ketten verändert.\n3. Für die Zierkante kommt ein Acetatgarn infrage. Im Modell tragen je fünf Bausteine zusammen zwölf Estergruppen.\n   - Wie viele freie OH-Gruppen bleiben je fünf Bausteine?\n   - Welche Masse Garn entsteht aus 5,40 g Cellulose ohne Verluste?\n   - Rechne trocken und ohne Kettenenden. Ein Baustein C₆H₁₀O₅ wiegt 162 u. Der Massenzuwachs je Estergruppe ist derselbe wie bei einer Veresterung mit Essigsäure (60 u) unter Abgabe von Wasser (18 u).\n\nVersuch es gern zuerst allein. Wenn du irgendwo hängst, sag Bescheid, dann erkläre ich den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Viskose: Die Cellulose reagiert mit Natronlauge und CS₂ zu Cellulosexanthat. Das löst sich in Natronlauge. Im Säurebad entstehen die OH-Gruppen wieder, und die Cellulose fällt als Faden aus. Lyocell: Die Cellulose wird direkt gelöst, ohne die OH-Gruppen zu verändern, und fällt im Wasserbad wieder aus. Beide Garne bestehen am Ende aus regenerierter Cellulose mit denselben Glucosebausteinen und freien OH-Gruppen. Sie unterscheiden sich nur in der Anordnung der Ketten, nicht in der Chemie.\n\n**2.** Nasse Reißkraft:\n- Lyocell: 0,84 · 20 N = 16,8 N\n- Viskose: 0,54 · 20 N = 10,8 N\n\nIch wähle Lyocell, weil es nass deutlich mehr aushält. Wasser dringt in die weniger geordneten Bereiche ein und bildet Wasserstoffbrücken zu den OH-Gruppen. Dadurch ersetzt es einen Teil der Wasserstoffbrücken zwischen den Ketten, die Faser quillt, und die Ketten lassen sich leichter gegeneinander verschieben. Im Lyocell liegen mehr Ketten dicht und parallel. Dort bleiben mehr Brücken zwischen den Ketten erhalten, und es dringt weniger Wasser ein. Deshalb verliert Lyocell weniger Kraft.\n\n**3.**\n- Freie OH-Gruppen: Fünf Bausteine haben 5 · 3 = 15 OH-Gruppen. Davon sind 12 verestert, also bleiben 3 frei.\n- Massenzuwachs je Estergruppe: 60 u − 18 u = 42 u (Acetyl ersetzt H: 43 − 1).\n- Masse je fünf Bausteine: 5 · 162 u = 810 u, plus 12 · 42 u = 504 u, ergibt 1314 u.\n- Stoffmenge: n(Baustein) = 5,40 g : 162 g/mol = 0,0333 mol. Das sind 0,0333 mol · 12/5 = 0,0800 mol Estergruppen.\n- Massenzuwachs: 0,0800 mol · 42 g/mol = 3,36 g\n- Garnmasse: 5,40 g + 3,36 g = 8,76 g\n\nKontrolle: 5,40 g · 1314/810 = 8,76 g. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gemacht. Meiner Einschätzung nach hast du das Lernziel „Viskose und Cellulosederivate als Textilfasern erklären“ gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Herstellung:** Du hast beide Wege vollständig verfolgt. Bei Viskose geht es über Xanthat und das Säurebad zurück zur Cellulose, bei Lyocell über direktes Lösen und das Wasserbad. Du hast richtig begründet, warum beide Garne chemisch fast gleich sind. Sie bestehen aus regenerierter Cellulose und unterscheiden sich nur in der Kettenordnung.\n- **Eigenschaften:** Du hast die nassen Reißkräfte richtig berechnet (16,8 N und 10,8 N) und Lyocell gewählt. Deine Begründung über Wasser, Wasserstoffbrücken und die dichter gepackten parallelen Ketten passt.\n- **Acetat:** Du hast 3 freie OH-Gruppen bestimmt und die Garnmasse von 8,76 g auf zwei Wegen hergeleitet, einmal über die Stoffmenge und einmal als Kontrolle über das Massenverhältnis.\n\nAls Nächstes ist **1 Lernkarte** zu dieser Einheit fällig. Danach käme als Vorschlag „Viskose und Celluloseacetat: Stoffidentität abrufen“. Möchtest du so weitermachen, oder bleibst du noch bei diesem Thema und hast Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f57d53b0-5bdf-5998-81f4-8bfb2fc5bde7",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7513bc49-807b-5bae-9a8e-1587ac2340a5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist bereit. Du findest sie im Lernkarten-Bereich. Dort kannst du sie bearbeiten und bewerten.\n\nSag mir danach einfach Bescheid, wenn du fertig bist. Dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "7513bc49-807b-5bae-9a8e-1587ac2340a5",
+      "practiceScopeId": "691b623b-9b9e-5190-80b4-14e85f4306d6",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ratings change state; reload context first.",
+    "Die Lernkarte ist erledigt. Jetzt kannst du zwischen zwei Zielen wählen:\n\n1. **Viskose und Celluloseacetat: Stoffidentität abrufen.** Das ist ein kurzes Gedächtnisziel. Du rufst die Unterscheidung zwischen regenerierter Cellulose und einem dauerhaft veränderten Cellulosederivat mit der Lernkarte ab. Das würde ich zuerst empfehlen.\n2. **Bänder für den Festzug.** Das ist die Prüfungsaufgabe zu dieser Einheit. Du rekonstruierst zwei Wege vom Zellstoff zum Faden, erschließt die Zahl der Estergruppen und begründest die Garnwahl zum Färben und beim Reißen nasser Fäden. Sie baut direkt auf dem auf, was du gerade gezeigt hast.\n\nWelches möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7513bc49-807b-5bae-9a8e-1587ac2340a5"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Viskose und Celluloseacetat: Stoffidentität abrufen\n\nBei diesem Ziel geht es darum, die Unterscheidung zwischen regenerierter Cellulose (Viskose) und einem dauerhaft veränderten Cellulosederivat (Celluloseacetat) sicher abzurufen. Du kennst sie schon, denn du hast sie eben in der Aufgabe angewendet.\n\nDu hast zwei Möglichkeiten:\n\n1. **Karteikarten lernen.** Du übst im Cockpit mit fälligen Karten und Wiederholung.\n2. **Mit Lerncoach prüfen.** Das ist eine harte Abfrage ohne Hilfestellung. Hier erbringst du den Nachweis für dieses Ziel.\n\nWelche Variante möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7513bc49-807b-5bae-9a8e-1587ac2340a5",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "7513bc49-807b-5bae-9a8e-1587ac2340a5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21dec582-86c8-5e35-a3d7-e7d153dc9dc0"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7513bc49-807b-5bae-9a8e-1587ac2340a5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bänder für den Festzug\n\n**Prüfung (maximal 12 Punkte).** Du arbeitest allein und gibst alles einmal ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\nFür einen Festzug sollen Schriftzüge auf gewebten Bändern auch nach dem Waschen gut zu lesen sein. Eine Färberei hat zwei Garne aus Bambuszellstoff zur Wahl. Hier sind die erfundenen Lieferangaben.\n\n| Garn | Vor der Düse | Nach der Düse |\n| --- | --- | --- |\n| R | Natronlauge und Kohlenstoffdisulfid kommen zum Einsatz. | Der Strahl läuft durch ein Säurebad. |\n| T | Fast alle Hydroxygruppen der Cellulose reagieren zu Estern der Essigsäure. Ein Lösemittel nimmt den Stoff auf. | Das Lösemittel verdunstet. |\n\n**A · Die Schrift auf dem Band.**\n\nErkläre für die Färberei, wie auf beiden Wegen aus wasserunlöslicher Cellulose ein fester Faden wird. Vergleiche dazu die Gruppen an der Kette in der Lösung und im Faden. Welches Garn ist Viskose, welches ein Cellulosederivat? Gib die veränderte Stelle im fertigen Derivat als Halbstrukturformel an.\n\nAus 81,00 g reiner Cellulose wurden 143,58 g Garn T. Hätten alle Hydroxygruppen reagiert, wären es 144,00 g geworden. Die Massen gelten im Rechenmodell als exakt und beziehen sich auf trockene Stoffe ohne Zusätze. Jede Veresterung bringt gleich viel Masse hinzu. Kein Baustein ging verloren. Vernachlässige die Kettenenden. Wie viele Gruppen je Baustein wurden im Mittel verestert? Zeig deinen Weg von den Grammangaben zum einzelnen Baustein. Gib eine mögliche Verteilung der Estergruppen auf fünfzig Bausteine an.\n\nIm Modell bleibt jedes Farbstoffmolekül, das mit einer freien Hydroxygruppe reagiert, beim Waschen fest gebunden. Die übrigen werden ausgewaschen. Für den Schriftzug müssen im Mittel mindestens 13 Farbstoffmoleküle je 400 Bausteine fest gebunden sein. Jedes gebundene Molekül belegt genau eine eigene Gruppe. Bei R reagieren unter den gewählten Bedingungen 1,25 % der freien Hydroxygruppen mit dem Farbstoff. Für T fehlt dieser Messwert. Welches Garn wählst du? Begründe mit einer Rechnung für R und einer Obergrenze für T. Warum ist eine solche Obergrenze noch keine Vorhersage für die tatsächliche Färbung?\n\n**B · Im Regen.**\n\nFür die Fransen gibt es zwei weitere Garne aus reiner Cellulose. Bei F liegen die Ketten über weite Strecken dicht und regelmäßig nebeneinander, bei G nur auf kurzen Stücken. Trocken reißt F bei 24 N und G bei 36 N. Die Kraft ist in Newton angegeben. Nass bleiben bei F 78 % der trockenen Reißkraft erhalten, bei G 58 %.\n\nIm erfundenen Prüfbericht steht: „F verliert im Regen den kleineren Anteil seiner Reißkraft. Also hält F nass mehr Zug aus.“ Prüfe beide Sätze rechnerisch. Wie lässt sich der unterschiedliche Anteil mit den Wasserstoffbrücken erklären?\n\nSchick deine vollständige Abgabe, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "21dec582-86c8-5e35-a3d7-e7d153dc9dc0",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21dec582-86c8-5e35-a3d7-e7d153dc9dc0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21dec582-86c8-5e35-a3d7-e7d153dc9dc0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Bänder für den Festzug**\n\n**A · Die Schrift auf dem Band**\n\n*Vom wasserunlöslichen Stoff zum Faden:*\nCellulose löst sich in Wasser nicht, weil die vielen OH-Gruppen die Ketten durch Wasserstoffbrücken fest zusammenhalten. Man muss die Gruppen an der Kette also verändern, damit sie sich lösen lässt.\n\n- **Garn R ist Viskose.** Natronlauge und CS₂ verwandeln einen Teil der OH-Gruppen in Xanthatgruppen (–O–C(=S)–S⁻ Na⁺). In dieser Lösung trägt die Kette also Xanthatgruppen. Im Säurebad entstehen die OH-Gruppen wieder, die Ketten lagern sich über Wasserstoffbrücken zusammen und fallen als Faden aus. Im Faden sind die OH-Gruppen frei (regenerierte Cellulose).\n- **Garn T ist das Cellulosederivat (Celluloseacetat).** In der Lösung tragen die Ketten Estergruppen statt der OH-Gruppen. Diese Gruppen verhindern die Wasserstoffbrücken zwischen den Ketten, sodass sich der Stoff in einem organischen Lösemittel löst. Beim Verdunsten des Lösemittels lagern sich die Ketten zum Faden zusammen. Die Estergruppen bleiben dauerhaft erhalten.\n- Veränderte Stelle im Derivat: **–O–C(=O)–CH₃**\n\n*Rechnung zu T:*\n- n(Bausteine) = 81,00 g : 162 g/mol = 0,5000 mol\n- Massenzuwachs je Estergruppe: 60 u − 18 u = 42 u, also 42 g/mol\n- Zuwachs bei vollständiger Veresterung: 144,00 g − 81,00 g = 63,00 g. Das sind 63,00 g : 42 g/mol = 1,500 mol Estergruppen, also 3 je Baustein. Das passt.\n- Tatsächlicher Zuwachs: 143,58 g − 81,00 g = 62,58 g\n- n(Estergruppen) = 62,58 g : 42 g/mol = 1,490 mol\n- Je Baustein: 1,490 mol : 0,5000 mol = **2,98 Estergruppen**. Damit bleiben im Mittel 0,02 OH-Gruppen je Baustein frei.\n- Mögliche Verteilung auf 50 Bausteine: 50 · 2,98 = 149 Estergruppen. Das gelingt mit 49 Bausteinen mit 3 Estergruppen und 1 Baustein mit 2 Estergruppen (147 + 2 = 149).\n\n*Garnwahl:*\n- **R:** 400 Bausteine haben 400 · 3 = 1200 freie OH-Gruppen. Davon reagieren 1,25 %, also 1200 · 0,0125 = **15 Farbstoffmoleküle**. Das sind mehr als 13, also reicht R.\n- **T:** 400 Bausteine haben 400 · 0,02 = **8 freie OH-Gruppen**. Selbst wenn jede mit Farbstoff reagiert, sind das höchstens 8, also weniger als 13. T genügt nicht.\n- **Ich wähle R.**\n- Die Obergrenze ist keine Vorhersage, weil sie nur sagt, was höchstens möglich ist. Wie viele der 8 Gruppen wirklich reagieren, hängt vom unbekannten Umsatz ab. Der kann viel kleiner sein, etwa weil der Farbstoff die Gruppen schlecht erreicht. Außerdem ist 2,98 nur ein Mittelwert. Für T reicht die Obergrenze aber, um das Garn auszuschließen.\n\n**B · Im Regen**\n\n- Nasse Reißkraft F: 0,78 · 24 N = **18,72 N**\n- Nasse Reißkraft G: 0,58 · 36 N = **20,88 N**\n- **Satz 1** stimmt. F verliert 22 %, G verliert 42 %. Der Anteil, den F verliert, ist kleiner.\n- **Satz 2** ist falsch. G hält nass mit 20,88 N mehr aus als F mit 18,72 N. Ein kleinerer prozentualer Verlust sagt nichts über die absolute Kraft, denn G startet trocken höher. Der Schluss „also“ ist daher nicht zulässig.\n- **Erklärung mit Wasserstoffbrücken:** Bei F liegen die Ketten über weite Strecken dicht und regelmäßig nebeneinander. Dort halten viele Wasserstoffbrücken die Ketten zusammen, und Wasser dringt kaum ein. Bei G gibt es mehr ungeordnete Bereiche. Dort dringt Wasser ein und bildet Wasserstoffbrücken zu den OH-Gruppen. Es ersetzt damit Brücken zwischen den Ketten, die Faser quillt, und die Ketten lassen sich leichter gegeneinander verschieben. Deshalb verliert G prozentual mehr Kraft.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung **„Bänder für den Festzug“** mit **12 von 12 Punkten** bestanden. Meiner Einschätzung nach ist das Ziel damit gemeistert, und es ist gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n**Bewertung der Teile**\n- **A1, Spinnverfahren (3/3):** Du hast R als Viskose und T als Celluloseacetat erkannt. Du hast die Gruppen an der Kette von der Lösung bis zum Faden verfolgt: Xanthat und dann wieder OH bei R, Ester von Anfang bis Ende bei T. Die Halbstrukturformel –O–C(=O)–CH₃ war richtig.\n- **A2, Rückwärtsrechnung (3/3):** Du hast aus dem Massenzuwachs (62,58 g von 63,00 g) 2,98 Estergruppen je Baustein hergeleitet. Der Rechenweg war nachvollziehbar, und deine Verteilung (49 × 3 und 1 × 2 = 149) passt.\n- **A3, Garnwahl (3/3):** Du hast für R 15 gebundene Farbstoffmoleküle berechnet und für T höchstens 8. Du hast R gewählt. Außerdem hast du richtig erklärt, warum die Obergrenze keine Vorhersage ist.\n- **B, Im Regen (3/3):** Du hast 18,72 N und 20,88 N berechnet. Satz 1 stimmt, Satz 2 ist falsch, weil der Prozentanteil sich auf verschiedene Ausgangswerte bezieht. Deine Erklärung mit den Wasserstoffbrücken passt zur Musterlösung.\n\nDamit sind alle drei Ziele dieser Einheit „Textilfasern aus Holz“ gemeistert. Im Moment ist kein weiteres Ziel direkt offen. Ein nächster Schritt ergibt sich erst, wenn du dein Lernumfeld im Cockpit auf skillpilot.com erweiterst oder einen anderen Bereich wählst.\n\nHast du noch Fragen zur Aufgabe oder zur Musterlösung, oder möchtest du hier abschließen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "21dec582-86c8-5e35-a3d7-e7d153dc9dc0"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "21dec582-86c8-5e35-a3d7-e7d153dc9dc0",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "21dec582-86c8-5e35-a3d7-e7d153dc9dc0",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 19.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe noch eine Frage: Bei A3 habe ich für T nur die Obergrenze von 8 Farbstoffmolekülen berechnet. Hätte ich zusätzlich angeben sollen, welcher Umsatz bei T mindestens nötig wäre, um die 13 Moleküle zu erreichen? Das wäre ja mehr als 100 %, also unmöglich.\n\nDanach möchte ich gern heute noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zu deiner Frage:** Nein, das war nicht nötig. Deine Begründung hat für die volle Punktzahl gereicht. Die Aufgabe verlangt eine Obergrenze für T, und die hast du mit höchstens 8 gegenüber 13 geliefert.\n\nDein Gedanke ist trotzdem eine gute, gleichwertige Alternative. Es sind 13 von 8 möglichen Gruppen nötig, also mehr als 100 % Umsatz. Das ist unmöglich, denn jedes gebundene Molekül belegt genau eine eigene Gruppe. Diese Rechnung sagt dasselbe wie deine Obergrenze, nur umgekehrt. Sie zeigt sogar, wie weit T verfehlt: Es fehlen mehr als 5 Moleküle, selbst bei perfektem Umsatz.\n\nFür R wäre die gleiche Frage übrigens interessant. Dort braucht man nur 13 von 1200 Gruppen, also etwa 1,08 % Umsatz, und die gemessenen 1,25 % liegen darüber.\n\n**Weiterlernen:** In dieser Einheit ist alles gemeistert, und im Moment ist kein Ziel direkt offen. Du kannst aber einen Lernbereich als Schwerpunkt wählen, und ich leite daraus das nächste Ziel ab. Diese Bereiche stehen zur Wahl:\n\n1. **Besondere Kunststoffe.** Dazu gehört auch die Einheit „Textilfasern aus Holz“. Hier geht es etwa um Silikone, Kunststoffsynthesen und Polymerwerkstoffe. Das liegt thematisch am nächsten.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie**, das ganze Fach\n\nWelchen Bereich möchtest du? Ich würde mit „Besondere Kunststoffe“ weitermachen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, die Rechnung mit dem nötigen Umsatz leuchtet mir ein. Ich möchte gern weiterlernen und wähle **Besondere Kunststoffe**.",
+   "coach": [
+    "Der Schwerpunkt „Besondere Kunststoffe“ ist gesetzt. Du kannst jetzt mit einem dieser Ziele beginnen:\n\n1. **Biokunststoffe erläutern.** Du beschreibst, wie aus Zucker über Milchsäure PLA entsteht, wie seine Ketten gebaut sind und wofür es sich eignet. Das ist der nächste natürliche Schritt nach den Cellulosefasern.\n2. **Biobasierte PLA-Proben kontrolliert untersuchen.** Du planst einen kontrollierten Vergleich und wertest ihn aus.\n3. **Copolymere verstehen**\n4. **Synthetischen Kautschuk und Vulkanisation erklären**\n5. **Leitfähige Kunststoffe über konjugierte Systeme erklären**\n6. **Alkoholmonomere durch nukleophile Substitution erklären**\n7. **Reaktionsbedingungen der Kunststoffsynthesen vergleichen**\n8. **Kunststoff-Verarbeitungsverfahren beschreiben**\n9. **Herstellung und Struktur von Silikonen für Polymervergleiche erklären**\n10. **Siliconöle, Siliconharze und Siliconkautschuke strukturbezogen erklären**\n11. **Nanoskalige Silikonoberflächen materialgestützt beurteilen**\n\nIch empfehle **„Biokunststoffe erläutern“**, denn es knüpft an Zucker, Cellulose und Ester an. Mit welchem Ziel möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:d6dd187f-70d8-543e-8915-bf4f0ddca20b"
+      ],
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0278a515-8990-5a1c-8a1b-a03382a144a3"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Biokunststoffe erläutern**, so wie du es empfiehlst. Das knüpft gut an Zucker, Cellulose und Ester an, und ich möchte gern damit anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Biokunststoffe erläutern\n\nDurch das Fenster einer Nudelschachtel siehst du die gelben Spiralen. Auch das klare Fenster kann aus einer Pflanze stammen. Wie wird aus Zucker eine feste Folie?\n\n**Kurz erklärt**\n- **Monomer:** Milchsäurebakterien vergären Zucker zu Milchsäure, HO–CH(CH₃)–COOH. Links sitzt eine alkoholische OH-Gruppe, rechts eine Carboxygruppe. Deshalb kann Milchsäure mit sich selbst reagieren.\n- **Direkte Polykondensation:** Die Carboxygruppe des einen Moleküls verestert mit der OH-Gruppe des nächsten. Dabei wird jeweils ein Wassermolekül frei. Für vier Moleküle gilt: 4 HO–CH(CH₃)–COOH → H–[O–CH(CH₃)–CO]₄–OH + 3 H₂O. Man muss das Wasser ständig entfernen, sonst spaltet es die Esterbindungen wieder und die Ketten bleiben kurz.\n- **Technischer Umweg:** Aus kurzen Ketten gewinnt man Dilactid, einen Ring aus zwei Milchsäurebausteinen. Ein Katalysator öffnet die Ringe, und die Bausteine verknüpfen sich zu langen Ketten, ohne dass weiteres Wasser frei wird. Das Ergebnis ist Polymilchsäure (PLA).\n- **Eigenschaften:** Gewöhnliches PLA ist bei Zimmertemperatur steif und kann durchsichtig sein. Es eignet sich für Sichtfenster und Becher für kalte Getränke. Bei etwa 55–60 °C werden Kettenabschnitte in den ungeordneten Bereichen beweglich, und die Folie kann nachgeben. Die regelmäßig gepackten Bereiche schmelzen erst bei etwa 150–180 °C. „Weich“ heißt also nicht gleich „geschmolzen“.\n\n**Aufgabe: „Zwei Fäden für die Vitrine“**\n\nFür ein Mustertuch werden zwei Polyesterfäden geprüft. Einer besteht aus PLA. Nach vollständiger Hydrolyse in saurer Lösung findet das Labor als organisches Produkt bei X nur HO–CH₂–CH₂–COOH, bei Y nur CH₃–CH(OH)–COOH.\n\n1. Welcher Faden besteht aus PLA? Leite für beide Fäden die Einheit ab, die sich in der Kette wiederholt. Warum reicht es nicht, die Atome zu zählen?\n2. In einem Modell verbinden sich 27 Moleküle der passenden Säure durch direkte Polykondensation zu drei offenen Ketten. Kein Säuremolekül bleibt unverknüpft. Wie viele Wassermoleküle entstehen? Musst du dazu die Länge jeder Kette kennen?\n3. Das Tuch soll als durchsichtiger Vorhang vor einer kühlen Vitrine dienen. Was spricht bei gewöhnlichem PLA dafür, und was müsste man am gewebten Tuch noch prüfen?\n\nVersuch es gern zuerst allein. Wenn du irgendwo hängst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6fa55d29-9d79-5b80-92f2-01f9bb64ef35"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 2.2
+   }
+  }
+ ]
+}

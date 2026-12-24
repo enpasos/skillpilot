@@ -1,0 +1,1215 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "8b87b3d1-97fc-52da-be7a-4a64479c1df7",
+ "label": "from-data-to-mechanism",
+ "title": "Vom Messwert zum Mechanismus",
+ "taskId": "b21664b0-898c-5945-832c-d5fb8181305f",
+ "contentSha256": "sha256:9a5390b49f70f64dd2b97ad360e43ae5e341a4807c0e46c31d84e7b9e9c70e5b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order from-data-to-mechanism: goals outside the block became active before its closing task: 5b5ece8f-1559-547b-a1d1-3b5511446c70",
+  "turn 5: working note before get_skillpilot_coach_context: \"Reload context first.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ca01336b01b8627581ffdc5bc289da5fee06f4fb98735d92f192db103c7b30f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:27ea952915763f44d653927185359b85a5360e724a8e75b69e789634bd88f792",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-6a99a1d2",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "from-data-to-mechanism"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 17,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-6a99a1d2/manual/walk-manual-transcript-17.json",
+   "finalSha256": "sha256:f40dc89d36214d4eac207223d3f354209c61f12bad0acc2bf2c49d5364e939bd",
+   "sha256": "sha256:e109dfbc77fd413fc1666816119fdbb2be50f6e36840954b3ed2989d43d8aef0",
+   "bytes": 62738,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 38,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 2
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "5b5ece8f-1559-547b-a1d1-3b5511446c70"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 6,
+   "conversation": 1,
+   "stoppedAtGoalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 7,
+   "newLearningSession": true,
+   "resumedAtGoalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b21664b0-898c-5945-832c-d5fb8181305f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:916bc70fbc19cbcb1a9fd3d537d831bfc1a720145d221dcdccd85d7fc87b7e60",
+    "rubricRevision": "sha256:6cf288e65602c430ab1798a0ae23dd45c1a967b3a543cec80c78ff91390084c3",
+    "fingerprint": "sha256:7c890be3dd8cd85aea7fdf2bcaa1fb58333229bc8c53ef069336bc6d023b7096",
+    "passedAt": "2026-12-24T20:27:37.382267Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 12,
+   "taskCoverage": 1,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:916bc70fbc19cbcb1a9fd3d537d831bfc1a720145d221dcdccd85d7fc87b7e60",
+    "rubricRevision": "sha256:6cf288e65602c430ab1798a0ae23dd45c1a967b3a543cec80c78ff91390084c3",
+    "fingerprint": "sha256:7c890be3dd8cd85aea7fdf2bcaa1fb58333229bc8c53ef069336bc6d023b7096",
+    "passedAt": "2026-12-24T20:27:37.382267Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+   "toTitle": "Boltzmann-Verteilung deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 16,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 2,
+   "goalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 5,
+   "goalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "5b5ece8f-1559-547b-a1d1-3b5511446c70",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 12,
+   "goalId": "b21664b0-898c-5945-832c-d5fb8181305f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "get_skillpilot_coach_context",
+   "text": "Reload context first."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:23:25.387Z",
+   "endedAt": "2026-12-24T20:24:53.376Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:24:54.676Z",
+   "endedAt": "2026-12-24T20:28:45.958Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7": "Arrhenius-Beziehung anwenden",
+  "13838147-c26d-54ca-b9be-5f2f0b8e9de5": "Kinetische Mechanismen deuten",
+  "b21664b0-898c-5945-832c-d5fb8181305f": "Zweimal derselbe Messwert",
+  "5b5ece8f-1559-547b-a1d1-3b5511446c70": "Prüfung: Kinetikmodelle und Arrhenius",
+  "d4720a9a-65e2-5661-aaaa-c393d144419a": "Boltzmann-Verteilung deuten",
+  "1f2021c0-c633-5240-ae97-e58ecc9d48ca": "Lernkarten - Gleichgewichte und Elektrochemie",
+  "16f0dc69-6da8-5751-a00e-abbc1c882dbc": "Katalyseformen vergleichen"
+ },
+ "cost": {
+  "coachUsd": 1.1245,
+  "learnerUsd": 0.3959,
+  "totalUsd": 1.5204
+ },
+ "startedAt": "2026-12-24T20:23:25.387Z",
+ "finishedAt": "2026-12-24T20:28:45.958Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! Du lernst gerade Chemie (Leistungskurs, Sekundarstufe II). Aktuell stehen zwei Ziele zur Auswahl:\n\n1. **Arrhenius-Beziehung anwenden**: Du ermittelst aus der Temperaturabhängigkeit von Geschwindigkeitskonstanten die Aktivierungsenergie und deutest sie unter den angegebenen Modellannahmen.\n2. **Kinetische Mechanismen deuten**: Du leitest mögliche mehrstufige Reaktionsmechanismen aus Geschwindigkeitsgesetzen ab. Du begründest, warum sie zu diesen Gesetzen passen, und erläuterst die Grenzen dieser Ableitung.\n\nWelches möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Render required next.",
+    "Dein aktives Lernziel: Arrhenius-Beziehung anwenden\n\n**Worum es geht:** Nachts bildet sich über der Stadt N₂O₅, in der Wärme zerfällt es schnell wieder. Wie hoch ist die Energiehürde für den Zerfall? Die Geschwindigkeitskonstante hängt von der Temperatur ab:\n\nk = A · e^(−E_A/(R·T))\n\nWenn du ln k gegen 1/T aufträgst, erhältst du eine Gerade mit der Steigung −E_A/R. Mit zwei Messungen bei verschiedenen Temperaturen gilt:\n\nE_A = R · ln(k₂/k₁) / (1/T₁ − 1/T₂)\n\nDabei gilt:\n- Setze T immer in Kelvin ein, nie in °C.\n- A und E_A gelten im betrachteten Bereich als konstant.\n- Beispiel N₂O₅: k steigt von 3,46·10⁻⁵ 1/s bei 298 K auf 4,98·10⁻⁴ 1/s bei 318 K. Daraus folgt E_A ≈ 105 kJ/mol.\n\n**Deine Aufgabe: Wie schnell verliert der Duftstoff seinen Geruch?**\n\nEin Duftstoff D reagiert in einem Modell mit einem zweiten Stoff F. Die Produkte sind geruchlos. Es gilt v = k·c(D)·c(F). In beiden Proben sind anfangs 0,020 mol/L D und 0,045 mol/L F gelöst. Bei 285 K verschwindet D anfangs mit 1,08·10⁻⁵ mol/(L·s), bei 305 K mit 3,78·10⁻⁵ mol/(L·s). A und E_A sind in diesem Bereich konstant. Nimm R = 8,314 J/(mol·K).\n\n1. Bestimme die Reaktionsordnung und beide Geschwindigkeitskonstanten mit Einheit.\n2. Berechne die Steigung im Diagramm von ln k gegen 1/T und daraus die Aktivierungsenergie.\n3. Bei einem anderen Duftstoff steigt k im selben Bereich auf das Siebenfache. Das Gesetz hat dieselbe Form, und A und E_A bleiben konstant. Wie unterscheiden sich die beiden Geraden in ihrer Steigung? Kannst du entscheiden, welcher Duftstoff sich bei der tieferen Temperatur schneller umsetzt, wenn die Konzentrationen gleich sind? Begründe beide Antworten.\n\nVersuch es gern zuerst allein. Wenn du an einer Stelle nicht weiterkommst, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "13838147-c26d-54ca-b9be-5f2f0b8e9de5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1:** Die Reaktion ist 1. Ordnung in D und 1. Ordnung in F, die Gesamtordnung ist also 2.\n\nk = v / (c(D)·c(F)), mit c(D)·c(F) = 0,020 · 0,045 = 9,0·10⁻⁴ mol²/L²\n\n- k₁ (285 K) = 1,08·10⁻⁵ / 9,0·10⁻⁴ = 0,012 L/(mol·s)\n- k₂ (305 K) = 3,78·10⁻⁵ / 9,0·10⁻⁴ = 0,042 L/(mol·s)\n\nEinheitenprüfung: (mol/(L·s)) / (mol²/L²) = L/(mol·s). ✓\n\n**Teil 2:**\n- ln(k₂/k₁) = ln(3,5) = 1,253\n- 1/T₁ − 1/T₂ = 1/285 − 1/305 = 20/(285·305) = 2,301·10⁻⁴ 1/K\n- Steigung = Δln k / Δ(1/T) = 1,253 / (1/305 − 1/285) = 1,253 / (−2,301·10⁻⁴) ≈ −5,45·10³ K\n- E_A = −Steigung · R = 5445 K · 8,314 J/(mol·K) ≈ 45,3 kJ/mol\n\nPrüfung: Eine Verdopplung von k pro 10 K entspräche etwa 50 kJ/mol. Hier steigt k um den Faktor 3,5 auf 20 K, also etwa Faktor 1,9 pro 10 K. 45 kJ/mol passt dazu. ✓\n\n**Teil 3:**\n- Steigung des anderen Duftstoffs: ln 7 = 1,946, also Steigung = −1,946 / 2,301·10⁻⁴ ≈ −8,45·10³ K. Das entspricht E_A ≈ 70,4 kJ/mol.\n- Die Gerade des anderen Duftstoffs ist steiler, also stärker negativ (−8,45·10³ K gegenüber −5,45·10³ K). Seine Aktivierungsenergie ist größer. Das Verhältnis der Steigungen ist ln 7 / ln 3,5 ≈ 1,55.\n- Ob er bei der tieferen Temperatur schneller reagiert, kann ich nicht entscheiden. Die Steigung sagt nur, wie stark k mit T wächst, nicht wie groß k absolut ist. Das hängt auch vom Vorfaktor A ab (der Achsenabschnitt ln A), und A kennen wir für den zweiten Stoff nicht. Bei 285 K könnte er trotz höherer E_A durch ein größeres A schneller oder langsamer sein. Außerdem fehlt k bei einer der Temperaturen. Wir kennen nur das Verhältnis k₂/k₁ = 7. Bei gleichen Konzentrationen würde der Vergleich von v genau dem Vergleich von k entsprechen, und der ist mit den Angaben nicht möglich.",
+   "coach": [
+    "Sehr gut gelöst! Nach meiner Einschätzung hast du das Ziel **Arrhenius-Beziehung anwenden** gemeistert. Es ist gespeichert.\n\n- **Teil 1:** Die Ordnung (2) und beide k-Werte (0,012 und 0,042 L/(mol·s)) stimmen. Die Einheitenprüfung war sauber.\n- **Teil 2:** Mit der Steigung von etwa −5,45·10³ K und E_A ≈ 45 kJ/mol rechnest du richtig. Deine Plausibilitätsprüfung über den Faktor pro 10 K war genau der richtige Reflex.\n- **Teil 3:** Du erkennst, dass der andere Duftstoff die steilere Gerade und die größere Aktivierungsenergie hat (E_A etwa 70 kJ/mol). Du siehst auch, dass sich der Vergleich bei der tieferen Temperatur nicht entscheiden lässt, weil der absolute k-Wert, also A bzw. der Achsenabschnitt, fehlt. Das ist die Kernidee.\n\nEs sind jetzt außerdem **1 Karteikarte** dieser Einheit fällig. Möchtest du erst diese wiederholen und danach mit dem nächsten Thema **Kinetische Mechanismen deuten** weitermachen? Oder möchtest du lieber noch beim Arrhenius-Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e62c6c58-b688-59c3-8ac5-2cfc26ac22d7",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "13838147-c26d-54ca-b9be-5f2f0b8e9de5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 12.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarte ist bereit. Sie öffnet sich im Lernkarten-Bereich. Bewerte sie dort, und sag mir danach Bescheid, wenn du fertig bist. Dann machen wir mit **Kinetische Mechanismen deuten** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1f2021c0-c633-5240-ae97-e58ecc9d48ca",
+      "practiceScopeId": "8b87b3d1-97fc-52da-be7a-4a64479c1df7",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Karteikarte geübt und bewertet. Ich bin fertig, lass uns mit **Kinetische Mechanismen deuten** weitermachen.",
+   "coach": [
+    "Reload context first.",
+    "Dein aktives Lernziel: Kinetische Mechanismen deuten\n\n**Die Ausgangsfrage:** Im Abgas reagieren NO₂ und CO miteinander. Verdoppelt man nur c(CO), entsteht trotzdem gleich viel CO₂ pro Sekunde. Verdoppelt man c(NO₂), vervierfacht sich die Geschwindigkeit. Das Gesetz lautet also v = k·c(NO₂)². Wie kann CO mitreagieren und trotzdem das Tempo nicht bestimmen?\n\n**Die Idee, ein möglicher Mechanismus:**\n1. Langsam: 2 NO₂ → NO + NO₃. Hier stoßen zwei NO₂ zusammen. Das erklärt das Quadrat.\n2. Schnell: NO₃ + CO → NO₂ + CO₂\n\nAddierst du beide Schritte und streichst, was auf beiden Seiten steht (NO₃ und ein NO₂), bleibt die Gesamtgleichung NO₂ + CO → NO + CO₂. Der langsame Schritt gibt das Tempo vor, und CO kommt erst danach ins Spiel.\n\n**Wichtige Regeln:**\n- Nur bei einem **Elementarschritt**, der in einem Zug abläuft, liest du die Exponenten direkt an den Zahlen vor den Ausgangsteilchen ab.\n- Stellt sich vor dem langsamen Schritt schnell ein Gleichgewicht ein, ersetzt du die Konzentration des Zwischenprodukts näherungsweise über das Massenwirkungsgesetz, z. B. c(PQ) = K_c·c(P)·c(Q). Dann steckt K_c in der gemessenen Konstanten k. Verschiebt sich das Gleichgewicht beim Erwärmen, beeinflusst das auch die daraus berechnete Aktivierungsenergie.\n- Das gemessene Gesetz kann Mechanismen ausschließen, die ein anderes Gesetz liefern. Einen passenden Weg beweist es aber nie allein, denn andere Schritte können zum selben Gesetz führen.\n\n**Deine Aufgabe: Sauerstoff bremst den Ozonzerfall**\n\nOzon zerfällt nach 2 O₃ → 3 O₂. Im betrachteten Bereich gilt v = k·c(O₃)²/c(O₂). Dabei zählt v die Formelumsätze pro Volumen und Zeit, pro Umsatz verschwinden also zwei Ozonmoleküle.\n\n1. Warum könnte der Sauerstoff im Nenner stehen? Nimm an, dass sich zuerst schnell das Gleichgewicht O₃ ⇌ O₂ + O einstellt. Drücke c(O) durch die beiden Molekülkonzentrationen aus. Mit welchem Molekül muss ein solches Atom im langsamen Schritt zusammenstoßen, damit das Gesetz passt? Zeig durch Einsetzen, dass das Gesetz passt, und addiere die Schritte.\n2. Wie ändert sich bei gleicher Temperatur die Geschwindigkeit, wenn man beide Molekülkonzentrationen verdreifacht? Könnte ein einziger Elementarschritt gemäß der Gesamtgleichung das ebenfalls erklären?\n3. Modelldaten: Bei einer höheren Temperatur ist K_c für den ersten Schritt 64-mal so groß. Die Konstante k_s des langsamen Schritts ist doppelt so groß. Wie stark wächst k? Erkläre, was das für die Zuordnung einer aus k berechneten Aktivierungsenergie bedeutet und wie sicher der vorgeschlagene Weg ist.\n\nLeg gern los. Wenn du bei einem Schritt hängst, helfe ich dir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "13838147-c26d-54ca-b9be-5f2f0b8e9de5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das Ziel **Arrhenius-Beziehung anwenden** ist gespeichert. Bei **Kinetische Mechanismen deuten** ist noch nichts bewertet. Beim nächsten Mal steigst du dort wieder ein.\n\nBis bald, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kinetische Mechanismen deuten\n\nWillkommen zurück! Wir machen mit der Frage weiter, was ein Geschwindigkeitsgesetz über den Reaktionsweg verrät.\n\n**Einstieg:** Im Abgas reagieren NO₂ und CO miteinander. Verdoppelt man nur c(CO), ändert sich die Anfangsgeschwindigkeit nicht. Verdoppelt man c(NO₂), vervierfacht sie sich, also gilt v = k·c(NO₂)². Ein möglicher Mechanismus besteht aus zwei Schritten:\n\n1. 2 NO₂ → NO + NO₃ (langsam)\n2. NO₃ + CO → NO₂ + CO₂ (schnell)\n\nDer langsame Schritt gibt das Tempo vor. Deshalb taucht CO nicht im Gesetz auf. Wichtig ist auch: Das Gesetz schließt manche Wege aus, aber es beweist nie einen einzelnen Weg.\n\n**Deine Aufgabe: Sauerstoff bremst den Ozonzerfall**\n\nOzon zerfällt nach 2 O₃ → 3 O₂. Im betrachteten Bereich gilt v = k·c(O₃)²/c(O₂). Dabei zählt v die Formelumsätze pro Volumen und Zeit. Für jeden Umsatz verschwinden also zwei Ozonmoleküle.\n\n1. Warum könnte der Sauerstoff im Nenner stehen? Nimm an, dass sich zuerst schnell das Gleichgewicht O₃ ⇌ O₂ + O einstellt. Drücke c(O) durch die Molekülkonzentrationen aus. Mit welchem Molekül muss ein O-Atom im langsamen Schritt zusammenstoßen, damit das Gesetz passt? Zeige durch Einsetzen, dass das Gesetz passt, und addiere die Schritte.\n2. Wie ändert sich bei gleicher Temperatur die Geschwindigkeit, wenn man beide Konzentrationen verdreifacht? Könnte ein einziger Elementarschritt gemäß der Gesamtgleichung das ebenfalls erklären?\n3. Bei einer höheren Temperatur ist K_c für den ersten Schritt 64-mal so groß. Die Geschwindigkeitskonstante k_s des langsamen Schritts ist doppelt so groß. Wie stark wächst k? Was bedeutet das für die Zuordnung einer aus k berechneten Aktivierungsenergie? Wie sicher ist der vorgeschlagene Weg?\n\nProbier es gern in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir diesen Schritt zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1**\nDas schnelle Vorgleichgewicht ist O₃ ⇌ O₂ + O mit K_c = c(O₂)·c(O)/c(O₃).\nUmgestellt gilt c(O) = K_c·c(O₃)/c(O₂).\n\nDas O-Atom muss im langsamen Schritt mit einem O₃-Molekül zusammenstoßen: O + O₃ → 2 O₂ (langsam).\nEinsetzen: v = k_s·c(O)·c(O₃) = k_s·K_c·c(O₃)²/c(O₂). Das passt zum Gesetz mit k = k_s·K_c. Der Sauerstoff steht im Nenner, weil er das Vorgleichgewicht nach links drückt. Dadurch gibt es weniger O-Atome.\n\nAddition der Schritte:\nO₃ ⇌ O₂ + O\nO + O₃ → 2 O₂\nSumme: 2 O₃ + O → 3 O₂ + O. Das O-Atom kürzt sich als Zwischenprodukt heraus, übrig bleibt 2 O₃ → 3 O₂. Das stimmt mit der Gesamtgleichung überein.\n\n**Teil 2**\nWenn man beide Konzentrationen verdreifacht, gilt v₂/v₁ = (3²)/(3) = 9/3 = 3. Die Geschwindigkeit wird also dreimal so groß.\n\nEin einziger Elementarschritt 2 O₃ → 3 O₂ würde v = k·c(O₃)² ergeben, also ohne O₂ im Gesetz. Dann wäre der Faktor 3² = 9 statt 3. Ein O₂ im Nenner (negative Ordnung) kann ein Elementarschritt gemäß der Gleichung nicht liefern. Er erklärt die Beobachtung deshalb nicht.\n\n**Teil 3**\nDa k = k_s·K_c ist, wächst k um den Faktor 2·64 = 128.\n\nEine aus k berechnete (scheinbare) Aktivierungsenergie gehört nicht zu einem einzelnen Schritt. Sie ist eine Kombination: E_A,scheinbar = E_A(langsamer Schritt) + ΔH des Vorgleichgewichts. Weil K_c mit der Temperatur steigt, ist der erste Schritt endotherm (ΔH > 0). Die scheinbare E_A ist dann größer als die des langsamen Schritts allein. Ich darf sie also nicht einfach dem langsamen Schritt zuordnen.\n\nSicherheit: Der Mechanismus ist mit dem Gesetz verträglich, aber nicht bewiesen. Andere Mechanismen könnten dasselbe Gesetz liefern, und das Gesetz kann nur Wege ausschließen.",
+   "coach": [
+    "Sehr stark gelöst. Dieses Lernziel („Kinetische Mechanismen deuten“) ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du allein gezeigt hast:**\n- **Mechanismus herleiten:** Du hast aus dem Vorgleichgewicht c(O) = K_c·c(O₃)/c(O₂) und dem fehlenden Faktor den langsamen Schritt O + O₃ → 2 O₂ abgeleitet. Die Schritte ergeben addiert die Gesamtgleichung, und das O-Atom kürzt sich als Zwischenprodukt heraus.\n- **Gesetz bestätigen und Alternative ausschließen:** Durch Einsetzen erhältst du k = k_s·K_c. Bei Verdreifachung beider Konzentrationen wächst v um den Faktor 3. Ein direkter Stoß ergäbe 9 und hätte kein O₂ im Nenner, ist also ausgeschlossen.\n- **Grenzen der Deutung:** Der Faktor 128 = 2·64 stimmt. Die scheinbare Aktivierungsenergie setzt sich aus E_A des langsamen Schritts und ΔH des Vorgleichgewichts zusammen. Ein passender Mechanismus ist außerdem nie bewiesen.\n\nAls Nächstes stehen zwei Prüfungen zur Auswahl: „Prüfung: Kinetikmodelle und Arrhenius“ und „Zweimal derselbe Messwert“. Möchtest du weitermachen, oder bleibst du lieber noch bei Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13838147-c26d-54ca-b9be-5f2f0b8e9de5",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5b5ece8f-1559-547b-a1d1-3b5511446c70"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es stehen zwei Prüfungen zur Auswahl:\n\n1. **Prüfung: Kinetikmodelle und Arrhenius.** Du wertest vollständig bereitgestellte Modellfälle selbstständig aus, begründest sie fachlich und beurteilst geänderte Bedingungen samt ihren Aussagegrenzen.\n2. **Zweimal derselbe Messwert.** Du bestimmst aus zwei Messwerten eine Aktivierungsenergie, entwickelst einen passenden Mechanismus und prüfst, welche Schlüsse die Messwerte zulassen.\n\nBeide sind Prüfungen. Du bearbeitest sie allein und gibst einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\nWelche möchtest du angehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich nehme „Prüfung: Kinetikmodelle und Arrhenius“, weil sie mit bereitgestellten Modellfällen auskommt und ohne Labor geht.",
+   "coach": [
+    "Dein aktives Lernziel: Prüfung: Kinetikmodelle und Arrhenius\n\nDie Prüfung läuft wie eine Klausur. Du bearbeitest alles allein und gibst einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Es sind **maximal 16 Punkte** erreichbar.\n\n---\n\n**Bearbeite alle folgenden Teile selbstständig.** Alle angegebenen Zahlen und Diagramme sind Unterrichtsmodelle, ausgenommen Daten, die ausdrücklich selbst zu erheben sind.\n\n## Teil 1\n\nDatenmodell 2 NO + O₂ → 2 NO₂ bei 25 °C; v = ½ d[NO₂]/dt.\nAnfangsdaten [NO]/[O₂] in mol/L → v in mol/(L·s):\n- 0,10 / 0,10 → 2,0·10⁻⁴\n- 0,20 / 0,10 → 8,0·10⁻⁴\n- 0,10 / 0,20 → 4,0·10⁻⁴\n\nEs werden keine Elementarschritte oder Zwischenprodukte vorgegeben. Mechanismen sind selbst als hypothetische, atom- und ladungserhaltende Modelle zu entwerfen und mit ausdrücklich genannten kinetischen Näherungen zu prüfen. Damit wird kein realer NO-Mechanismus bewiesen. Kein Umgang mit NO-Gas.\n\nLeite das empirische Geschwindigkeitsgesetz und k mit Einheiten her. Entwirf selbst zwei unterschiedliche mögliche mehrstufige Mechanismushypothesen aus diesem Gesetz und der Nettoreaktion, einschließlich der Zusammensetzung ihrer Zwischenprodukte und der benötigten Näherungen. Zeige für jede Hypothese durch Summierung und Zwischenproduktelimination die Vereinbarkeit mit Nettoreaktion und Gesetz. Erkläre gegebenenfalls den geschwindigkeitsbestimmenden Schritt (GBS), die fehlende Eindeutigkeit und eine zusätzliche unterscheidende Beobachtung. Andere chemisch konsistente Vorschläge als die Musterlösung sind zulässig.\n\n**Frischer Transfer:** Ein anderer Bedingungsbereich zeigt Sättigung bezüglich O₂. Prüfe für deine selbst entworfenen Hypothesen, ob sie unter den jeweils genannten Näherungen diesen Verlauf vorhersagen können und welche Annahme gegebenenfalls neu geprüft werden muss. Ein Modell, das nur im untersuchten Anfangsbereich linear in O₂ ist, darf nicht ohne Prüfung global extrapoliert werden.\n\n## Teil 2\n\nSynthetischer linearer Fit: ln[k/(1 s⁻¹)] = 18,0 − 6000 K/T im Bereich 290–330 K. R = 8,314 J/(mol·K). Bei 360 K weicht ein Messpunkt stark ab; die Ursache ist unbekannt.\n\nBestimme E_a aus der Steigung im Diagramm ln(k) gegen 1/T und berechne k bei 300 K. Deute die Grenzen des Fits und unterscheide davon K(T).\n\n**Separater Transfer:** Frisch: lineare Steigung −4500 K bei gleichem R. Wie groß ist E_a? Ist sie durch Umkehrung der Diagrammachse unverändert ablesbar?\n\n---\n\nDu kannst schriftlich oder gesprochen antworten. Sende am besten alle Teile in einer Nachricht. Wenn du nur einen Teil schickst, frage ich nach, ob noch mehr folgt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5b5ece8f-1559-547b-a1d1-3b5511446c70",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b5ece8f-1559-547b-a1d1-3b5511446c70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b21664b0-898c-5945-832c-d5fb8181305f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b5ece8f-1559-547b-a1d1-3b5511446c70",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zweimal derselbe Messwert\n\nDas ist wieder eine Prüfung mit allen Teilen auf einmal. Du arbeitest allein und gibst einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Es sind **maximal 20 Punkte** erreichbar.\n\n---\n\nIn einem erfundenen Laborbericht geht es um eine Tinte. Zwei farblose Teilchen bilden einen blauen Farbstoff. Die Buchstaben stehen für neutrale Bausteine, die bei der Reaktion ganz bleiben. Alle Werte sind Modelldaten.\n\nX + Y → XY\n\nFür die Bildung des Farbstoffs gilt nach vielen Messungen v = k·c(X)²·c(Y). Die Tabelle zeigt zwei der Messungen. Angegeben sind die Konzentrationen der freien Teilchen zu Beginn der Farbbildung.\n\n| Temperatur | c(X) in mol/L | c(Y) in mol/L | v in mol/(L·s) |\n|---|---|---|---|\n| 18 °C | 0,030 | 0,040 | 9,0·10⁻⁶ |\n| 38 °C | 0,015 | 0,032 | 9,0·10⁻⁶ |\n\n**A · Die blaue Tinte**\nWelche Aktivierungsenergie ergibt sich trotz der gleichen Anfangsgeschwindigkeiten? Zeig deinen Weg über beide Werte von k mit Einheit. Nimm im untersuchten Bereich einen konstanten Vorfaktor und eine konstante Aktivierungsenergie an. Nutze R = 8,314 J/(mol·K).\n\nWie könnte die Reaktion ablaufen? Leite aus den Potenzen einen Weg aus zwei Schritten ab. Zuerst bilden zwei Teilchen im schnellen Gleichgewicht ein farbloses Paar. Dann stößt das Paar im langsamen Elementarschritt mit einem freien Teilchen zusammen. Schreib beide Gleichungen auf und zeig durch Kürzen, wie die Gesamtgleichung entsteht.\n\nPrüfe deinen Vorschlag rechnerisch. Wie ergibt sich aus dem Gesetz des langsamen Schritts das gemessene Gesetz? Verwende das Massenwirkungsgesetz und gib die Einheit der Gleichgewichtskonstanten an.\n\n**B · Eine andere Tinte**\nHier ordnen sich die Atome eines Moleküls um. Die farblose Form M wird zur roten Form N. Für das Verschwinden von M gilt v = b·c(M). Hier steht b für die Geschwindigkeitskonstante. Der Bericht enthält folgende Vermutung:\n\n> „Erst entsteht langsam aus einem Molekül M die Zwischenform Z, daraus schnell N. Der erste Schritt liefert genau das gemessene Gesetz. Also muss es Z geben.\"\n\nBegründe, welcher Exponent zum ersten Schritt passt. Prüfe den Schluss auf die Zwischenform. Belege dein Urteil mit einem anderen Weg samt Geschwindigkeitsgesetz. Behandle die einzelnen Schritte als Elementarschritte ohne Rückreaktion.\n\n**C · Zurück zur blauen Tinte**\nEine zweite Methode erfasst nur den langsamen Schritt deines Modells. Seine Geschwindigkeitskonstante wächst zwischen den beiden Temperaturen auf das Zehnfache. Auch für ihn gelten die Arrhenius-Annahmen aus A. Wie ist die Aktivierungsenergie aus A jetzt zu deuten? Begründe mit den beiden Wachstumsfaktoren, wie das schnelle Gleichgewicht den Wert beeinflusst. Um welchen Faktor ändert sich seine Gleichgewichtskonstante für die Paarbildung?\n\n---\n\nDu kannst schriftlich oder gesprochen antworten. Sende am besten alle Teile in einer Nachricht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b21664b0-898c-5945-832c-d5fb8181305f",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b21664b0-898c-5945-832c-d5fb8181305f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b21664b0-898c-5945-832c-d5fb8181305f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die blaue Tinte**\n\n*k aus beiden Messungen* (k = v / (c(X)²·c(Y)))\n- 18 °C: c(X)²·c(Y) = 0,030²·0,040 = 3,6·10⁻⁵ mol³/L³. Damit ist k₁ = 9,0·10⁻⁶ / 3,6·10⁻⁵ = **0,25 L²/(mol²·s)**.\n- 38 °C: c(X)²·c(Y) = 0,015²·0,032 = 7,2·10⁻⁶ mol³/L³. Damit ist k₂ = 9,0·10⁻⁶ / 7,2·10⁻⁶ = **1,25 L²/(mol²·s)**.\n- Die gleichen Anfangsgeschwindigkeiten täuschen also: k wächst um den Faktor 5. Bei 38 °C ist nur c(X)² viermal kleiner und c(Y) etwas kleiner.\n\n*Aktivierungsenergie*\n- T₁ = 291,15 K und T₂ = 311,15 K.\n- 1/T₁ = 3,4347·10⁻³ K⁻¹ und 1/T₂ = 3,2139·10⁻³ K⁻¹. Die Differenz ist 2,208·10⁻⁴ K⁻¹.\n- ln(k₂/k₁) = ln 5 = 1,609.\n- E_a = R·ln(k₂/k₁) / (1/T₁ − 1/T₂) = 8,314 · 1,609 / 2,208·10⁻⁴ ≈ 6,06·10⁴ J/mol, also **E_a ≈ 60,6 kJ/mol**.\n- Kontrolle: Bei 20 K Unterschied ist ein Faktor 5 in k plausibel.\n\n*Mechanismus*\n1. 2 X ⇌ X₂ (schnell, farbloses Paar)\n2. X₂ + Y → XY + X (langsam, Elementarschritt)\n\nSumme: 2 X + X₂ + Y → X₂ + XY + X. Auf beiden Seiten kürzen sich X₂ und ein X weg. Übrig bleibt X + Y → XY, also die Gesamtgleichung.\n\n*Rechnerische Prüfung*\n- Langsamer Schritt: v = k_s·c(X₂)·c(Y).\n- Vorgleichgewicht: K = c(X₂)/c(X)², also c(X₂) = K·c(X)².\n- Einsetzen: v = k_s·K·c(X)²·c(Y). Das ist das gemessene Gesetz mit k = k_s·K.\n- Einheit von K: (mol/L)/(mol/L)² = **L/mol**.\n- Einheit von k_s: L/(mol·s). Das Produkt ergibt L²/(mol²·s) und passt zu k.\n- Das zeigt nur, dass der Mechanismus mit dem Gesetz verträglich ist. Bewiesen ist er damit nicht.\n\n**B · Eine andere Tinte**\n\n*Exponent*\n- Der erste Schritt M → Z ist ein Elementarschritt mit nur einem Molekül M. Deshalb ist v = b·c(M) mit Exponent 1, also erster Ordnung.\n\n*Prüfung des Schlusses*\n- Das gemessene Gesetz ist mit dem Zwischenprodukt Z verträglich, es beweist Z aber nicht.\n- Gegenbeispiel: ein einziger Elementarschritt M → N. Er ist unimolekular und liefert v = b·c(M), also genau das gleiche Gesetz.\n- Mit Z gilt: Der langsame Schritt M → Z gibt das Tempo vor, und Z → N läuft schnell. Daher ist v = k₁·c(M), was ebenfalls passt.\n- Beide Wege liefern dasselbe Gesetz. Das Gesetz kann Wege ausschließen, aber den Schluss „also muss es Z geben\" trägt es nicht. Dafür bräuchte man eine zusätzliche Beobachtung, etwa einen spektroskopischen Nachweis von Z.\n\n**C · Zurück zur blauen Tinte**\n\n*Faktoren*\n- Es gilt k = k_s·K. Insgesamt wächst k um den Faktor 5, und k_s wächst um den Faktor 10.\n- Damit ist K₂/K₁ = 5/10 = **0,5**. Die Gleichgewichtskonstante der Paarbildung halbiert sich also bei der Erwärmung.\n- Weil K mit der Temperatur sinkt, ist die Paarbildung exotherm (ΔH < 0).\n\n*Deutung der E_a aus A*\n- Die 60,6 kJ/mol sind eine scheinbare Aktivierungsenergie. Sie ist die Summe aus E_a des langsamen Schritts und ΔH der Paarbildung: E_a,scheinbar = E_a,s + ΔH.\n- Das Gleichgewicht senkt den Wert, weil ΔH negativ ist.\n- E_a,s = ln 10 / ln 5 · 60,6 kJ/mol = 1,431 · 60,6 ≈ 86,7 kJ/mol.\n- ΔH = 60,6 − 86,7 ≈ −26,1 kJ/mol.\n- Kontrolle: R·ln(0,5)/(2,208·10⁻⁴ K⁻¹) = −26,1 kJ/mol. Das stimmt.\n- Die 60,6 kJ/mol dürfen also nicht als Barriere des langsamen Schritts gelesen werden. Dessen Barriere ist mit ≈ 87 kJ/mol deutlich höher.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten, bestanden** (Bestehensgrenze: 17). Nach meiner Einschätzung ist die Prüfung „Zweimal derselbe Messwert“ damit gemeistert und gespeichert.\n\n| Teil | Was du gezeigt hast | Punkte |\n|---|---|---|\n| A1 | k₁ = 0,25 und k₂ = 1,25 L²/(mol²·s), Rechnung in Kelvin, E_a ≈ 60,6 kJ/mol | 4/4 |\n| A2 | Mechanismus 2 X ⇌ X₂ und X₂ + Y → XY + X, beim Addieren X₂ und ein X gekürzt | 4/4 |\n| A3 | c(X₂) = K·c(X)² eingesetzt, v = k_s·K·c(X)²·c(Y), Einheit von K: L/mol | 4/4 |\n| B | Exponent 1 für den unimolekularen Schritt, Gegenweg M → N mit demselben Gesetz, also keine Beweiskraft für Z | 4/4 |\n| C | K₂/K₁ = 5/10 = 0,5, E_a als scheinbare Größe gedeutet | 4/4 |\n\nIn Teil C bist du über die Musterlösung hinausgegangen. Du hast E_a,s ≈ 86,7 kJ/mol und ΔH ≈ −26,1 kJ/mol berechnet und mit der van-’t-Hoff-Beziehung gegengeprüft. Auch bei Teil A hast du sauber gearbeitet: Der Hinweis, dass gleiche Anfangsgeschwindigkeiten bei verschiedenen Konzentrationen täuschen können, steht fast wortgleich in der Musterlösung.\n\nDamit sind alle vier Ziele dieses Abschnitts gemeistert. Aktuell ist kein weiteres Ziel direkt zum Start freigegeben. Weitere Lerninhalte und die Planung richtest du im SkillPilot-Cockpit auf skillpilot.com ein. Möchtest du noch Fragen zur Lösung besprechen, oder machen wir hier einen Schlusspunkt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b21664b0-898c-5945-832c-d5fb8181305f"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b21664b0-898c-5945-832c-d5fb8181305f",
+      "expectedStateVersion": 17,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b21664b0-898c-5945-832c-d5fb8181305f",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 22.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Eine Frage hätte ich noch: In Teil C habe ich E_a,s über das Verhältnis der Logarithmen (ln 10 / ln 5) berechnet. Ist dieser Weg bei konstantem Vorfaktor sauber, oder wäre es besser, E_a,s direkt mit der Arrhenius-Gleichung aus dem Faktor 10 und der Temperaturdifferenz anzusetzen?\n\nDanach würde ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "**Zu deiner Frage:** Beide Wege sind mathematisch gleichwertig, und deiner ist sauber. Aus der Arrhenius-Gleichung folgt für zwei Temperaturen\n\nE_a = R · ln(k₂/k₁) / (1/T₁ − 1/T₂).\n\nDas gilt für die Gesamtreaktion und genauso für den langsamen Schritt. Beide Male stehen R und die Temperaturdifferenz 1/T₁ − 1/T₂ im Nenner und sind identisch. Beim Verhältnis kürzen sie sich heraus:\n\nE_a,s / E_a,app = ln(k_s,2/k_s,1) / ln(k₂/k₁) = ln 10 / ln 5.\n\nDie Annahme eines konstanten Vorfaktors steckt schon in der Zweipunktformel. Sie ist für jede Konstante einzeln nötig, also für k_s und für k = k_s·K. Das Verhältnis braucht keine zusätzliche Voraussetzung.\n\nDer direkte Weg liefert dasselbe: 8,314 · ln 10 / 2,208·10⁻⁴ K⁻¹ ≈ 86,7 kJ/mol. Er ist etwas robuster, weil du keinen gerundeten Zwischenwert (60,6 kJ/mol) weiterverwendest. Das Verhältnis ist dafür eleganter und zeigt die Struktur: Der Faktor 10 gegenüber 5 ergibt E_a,s ≈ 1,43·E_a,app. Für den Wert in einer Klausur würde ich den direkten Weg zusätzlich als Gegenprobe rechnen.\n\nDie Zerlegung E_a,app = E_a,s + ΔH setzt voraus, dass auch ΔH im Temperaturbereich als konstant gilt. Das ist dieselbe Modellannahme wie bei van ’t Hoff.\n\n---\n\n**Zum Weiterlernen:** Dein bisheriger Lernbereich ist abgeschlossen, und es ist aktuell kein Ziel automatisch vorgeschlagen. Ich kann dir diese Lernbereiche als Schwerpunkt anbieten:\n\n1. **Reaktionswege erforschen.** Hier warten noch „Das fehlende Etikett am Gasfilter“, „Ein Stück fehlt am Eiweiß“ und „Prüfung: Boltzmann/Statistik“.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II** (gesamter Leistungskurs)\n4. **Chemie** (gesamtes Fach)\n\nWelchen Bereich möchtest du als Nächstes angehen? Mein Vorschlag ist der erste, weil er thematisch direkt an die Kinetik anschließt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das beantwortet meine Frage: Der direkte Weg als Gegenprobe ist ein guter Tipp, den nehme ich mit.\n\nIch möchte gern weiterlernen und wähle „Reaktionswege erforschen“, weil du ihn empfiehlst und er direkt an die Kinetik anschließt.",
+   "coach": [
+    "Dein Fokus liegt jetzt auf „Reaktionswege erforschen“. Dort stehen drei Lernziele zur Auswahl:\n\n1. **Boltzmann-Verteilung deuten.** Du vergleichst die Energieverteilung der Teilchen bei zwei Temperaturen. Du erklärst mit dem Anteil der Teilchen oberhalb der Aktivierungsenergie, warum schon eine geringe Erwärmung oder ein Katalysator eine Reaktion deutlich beschleunigt.\n2. **Katalyseformen vergleichen.** Du vergleichst homogene und heterogene Katalyse sowie Enzymkatalyse anhand ihrer Reaktionswege und der Absenkung der Aktivierungsbarrieren. Dabei unterscheidest du Phasenlage und Enzymspezifität.\n3. **Autokatalysen untersuchen (LK).** Du analysierst den Verlauf einer autokatalytischen Reaktion, zum Beispiel Oxalsäure mit Permanganat.\n\nIch würde mit **Boltzmann-Verteilung deuten** beginnen. Es knüpft direkt an deine Arrhenius-Arbeit an, denn es erklärt anschaulich, warum k mit der Temperatur so stark wächst. Außerdem gehört dazu die Prüfung „Boltzmann/Statistik“ in diesem Bereich.\n\nMit welchem Lernziel möchtest du starten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:8b25165a-d9b7-526b-ac84-bd35278c3b5b"
+      ],
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d4720a9a-65e2-5661-aaaa-c393d144419a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich starte mit „Boltzmann-Verteilung deuten“, weil du es empfiehlst und es direkt an die Arrhenius-Arbeit anknüpft. Ich bin gespannt, wie der Anteil der Teilchen oberhalb der Aktivierungsenergie erklärt, warum k mit der Temperatur so stark wächst.",
+   "coach": [
+    "Dein aktives Lernziel: Boltzmann-Verteilung deuten\n\nDu hast schon gesehen, wie stark k mit T wächst. Jetzt geht es darum, *warum* das so ist.\n\n**Die Grundidee:** Ein Knicklicht leuchtet im warmen Zimmer heller, weil die Reaktion im Innern schneller läuft. Viele Reaktionen laufen bei zehn Grad mehr etwa doppelt so schnell. Die Maxwell-Boltzmann-Verteilung zeigt, wie sich die Bewegungsenergie auf die Teilchen verteilt:\n\n- Die Kurve beginnt bei null, steigt steil an und läuft nach rechts langsam aus. Die Fläche steht für 100 % der Teilchen.\n- Beim Erwärmen wird die Kurve breiter, der Gipfel liegt niedriger und weiter rechts. Links vom Schnittpunkt liegt die warme Kurve tiefer, rechts höher. Was rechts an Fläche dazukommt, fehlt links.\n- Bei der Aktivierungsenergie E_A zählt nur die kleine Fläche rechts der Linie. Ein Beispiel mit E_A = 50 kJ/mol: Bei 295 K haben im Mittel 7,31 von einer Milliarde Teilchen genug Energie, bei 305 K schon 14,03. Die mittlere Energie wächst nur um etwa 3,4 %, die kleine Fläche aber auf das 1,92-Fache. So kann die Reaktion fast doppelt so schnell laufen.\n- Ein Katalysator lässt die Kurve stehen. Er rückt die Schwelle nach links, und die Fläche rechts davon wächst.\n- Grob schätzt du den Temperatureffekt mit dem Boltzmann-Faktor f = e^(−E_A/(R·T)) mit R = 0,008314 kJ/(mol·K). Er gibt aber nicht die Fläche rechts der Schwelle an.\n\n**Deine Aufgabe: Ein Gas soll sich schon bei niedriger Temperatur umwandeln**\n\nIn einem Modell für eine Gasreaktion liegt die Schwelle ohne Katalysator bei 28 kJ/mol, mit Katalysator bei 24 kJ/mol. Die Tabelle gibt an, wie viele von einer Million Teilchen jeweils mindestens die angegebene Energie haben. Die Zahlen sind aus den Flächen unter den Kurven berechnet und gerundet.\n\n| Temperatur | ab 24 kJ/mol | ab 28 kJ/mol |\n|---|---|---|\n| 350 K | 897 | 243 |\n| 360 K | 1114 | 314 |\n\n1. Beschreibe für beide Temperaturen die Kurven in einem gemeinsamen Diagramm. Wie verändern sich beim Erwärmen der Gipfel, die Breite und die Flächen links und rechts vom Schnittpunkt? Warum kann die wärmere Kurve nicht überall höher liegen?\n2. Ausgangspunkt ist das kühlere Gas ohne Katalysator. Du kannst es entweder erwärmen oder bei gleicher Temperatur einen Katalysator einsetzen. Welche Änderung vergrößert den Anteil mit genug Energie stärker? Berechne beide Verhältnisse zum Ausgangswert. Wie viele Teilchen pro Million liegen bei jeder der beiden Temperaturen zwischen den Schwellen?\n3. Ein Schüler addiert in der wärmeren Probe beide Tabelleneinträge, um alle Teilchen mit genug Energie für den katalysierten Weg zu zählen. Erkläre seinen Fehler. Warum liefert auch die richtige Zahl noch nicht die Zahl der Reaktionen pro Sekunde?\n\nLeg gern los, in eigenen Worten und auch mit einer Skizze oder Beschreibung. Wenn dir bei einem Teil der Einstieg fehlt, sag Bescheid. Dann erkläre ich dir diesen Schritt zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+      "expectedStateVersion": 19
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "16f0dc69-6da8-5751-a00e-abbc1c882dbc"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+      "expectedStateVersion": 20
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d4720a9a-65e2-5661-aaaa-c393d144419a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.6,
+    "learner": 2.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,923 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "be60ecfc-047c-5872-9cfb-9eb566d4f016",
+ "label": "calculating-equilibria-with-gases",
+ "title": "Gleichgewichte mit Gasen berechnen",
+ "taskId": "c10cbf5b-c23a-568a-886f-845d4643a34e",
+ "contentSha256": "sha256:faf293132f271b0ec97892bfac7ad01346e756e7c1898685fb98bfd938e592c6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback calculating-equilibria-with-gases: 19.5 of 20 points",
+  "order calculating-equilibria-with-gases: goals outside the block became active before its closing task: 1f7dd7c3-29f0-50aa-a404-6884896409c4",
+  "connector: turn 0: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 12: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 9: working note before set_skillpilot_mastery: \"12/12. Mastery schreiben; stateVersion 10.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ce27d469b605e855740b1060ec4e2991179d52182dc323cfdc808dc87a0ba016"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-a93d4ddc",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "calculating-equilibria-with-gases"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-a93d4ddc/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:e0f05794f7ee2a38f797048b292dd53f28bea2d70a7aa7de5b6baf2c6b1f9d5e",
+   "sha256": "sha256:3fcf62cc442190321dda2fcd0629456f36f21eaca55a933f9011f80c47f8b96f",
+   "bytes": 56317,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 37,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "1f7dd7c3-29f0-50aa-a404-6884896409c4"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c10cbf5b-c23a-568a-886f-845d4643a34e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:17c0cce7849130c9a566f9f039342d011399bc7d589d7959d296468916c91221",
+    "rubricRevision": "sha256:1cb407582694841b8fa9c6ad26da621463a1cbe923016320e489f35f5872a1a9",
+    "fingerprint": "sha256:5372ba3943c4a27700a2004a852a91468ca5ee88e7f6a7e10aa2501b5abd48f8",
+    "passedAt": "2026-12-24T20:29:36.930308Z"
+   },
+   "earnedPoints": 19.5,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19.5,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 19.5,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:17c0cce7849130c9a566f9f039342d011399bc7d589d7959d296468916c91221",
+    "rubricRevision": "sha256:1cb407582694841b8fa9c6ad26da621463a1cbe923016320e489f35f5872a1a9",
+    "fingerprint": "sha256:5372ba3943c4a27700a2004a852a91468ca5ee88e7f6a7e10aa2501b5abd48f8",
+    "passedAt": "2026-12-24T20:29:36.930308Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+   "toTitle": "Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "1f7dd7c3-29f0-50aa-a404-6884896409c4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "c10cbf5b-c23a-568a-886f-845d4643a34e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 9,
+   "kind": "workingNote",
+   "language": "unknown",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "12/12. Mastery schreiben; stateVersion 10."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:25:48.385Z",
+   "endedAt": "2026-12-24T20:26:34.706Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:26:37.100Z",
+   "endedAt": "2026-12-24T20:30:21.141Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a8ddb351-3501-5b6d-a908-c82a5d2f14d4": "Gleichgewichtskonstanten für Drücke und Konzentrationen umrechnen",
+  "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd": "Van’t-Hoff-Gleichung nutzen",
+  "c10cbf5b-c23a-568a-886f-845d4643a34e": "Zwei Einträge für Schwefeltrioxid",
+  "1f7dd7c3-29f0-50aa-a404-6884896409c4": "Prüfung: Gasgleichgewichte und Temperatur",
+  "a0f6ba09-f072-5887-a797-fa369453c62a": "Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen",
+  "1a51362e-fd84-5964-89b5-b435772c2149": "Mehrfachgleichgewichte"
+ },
+ "cost": {
+  "coachUsd": 0.8203,
+  "learnerUsd": 0.3895,
+  "totalUsd": 1.2098
+ },
+ "startedAt": "2026-12-24T20:25:48.385Z",
+ "finishedAt": "2026-12-24T20:30:21.141Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Der Name war falsch; ich nutze den registrierten.",
+    "Dein aktives Lernziel: Gleichgewichtskonstanten für Drücke und Konzentrationen umrechnen\n\nStell dir Hirschhornsalz im Lebkuchenteig vor. Festes Ammoniumhydrogencarbonat zerfällt in drei Gase:\n\nNH₄HCO₃(s) ⇌ NH₃(g) + CO₂(g) + H₂O(g)\n\nEin Labor gibt für dieses Gleichgewicht ein K_p an, ein anderes ein K_c. Die Zahlen liegen weit auseinander, und trotzdem haben beide recht. Wie kann das sein?\n\nDu kannst gern mit deiner eigenen Idee beginnen. Wenn dir das Thema neu ist, erkläre ich es dir Schritt für Schritt an diesem Beispiel.\n\nHier ein Tipp für den Start: Überlege, wie man aus der idealen Gasgleichung pV = nRT einen Zusammenhang zwischen dem Partialdruck pᵢ und der Konzentration cᵢ bekommt.\n\nWas fällt dir dazu ein, oder soll ich es dir erklären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, man stellt pV = nRT nach p um: pᵢ = (nᵢ/V)·R·T, und nᵢ/V ist ja die Konzentration, also pᵢ = cᵢ·R·T. Wenn man das in K_p einsetzt, kommt wohl für jedes Gas ein Faktor RT dazu, dadurch unterscheiden sich K_p und K_c je nach Temperatur und Anzahl der Gasmoleküle. Stimmt das so ungefähr?",
+   "coach": [
+    "Ja, das stimmt, und es ist schon der Kern. Ich präzisiere zwei Punkte.\n\n**Was du richtig hast:** Aus pV = nRT folgt pᵢ = (nᵢ/V)·R·T = cᵢ·R·T. Setzt du das in K_p ein, kommt für jedes Gas im Bruch ein Faktor RT dazu.\n\n**Zwei Feinheiten:**\n1. K_p und K_c* sind dimensionslos, weil man durch die Standardwerte teilt (p° = 1 bar, c° = 1 mol/L). Der Faktor ist deshalb RTc°/p°. Mit R = 0,08314 L·bar/(mol·K) ist er bei 320 K gleich 26,6048, eine reine Zahl.\n2. Der Faktor tritt nicht „je nach Anzahl der Moleküle“ auf, sondern in der Potenz Δν. Δν ist die Summe der Koeffizienten der gasförmigen Produkte minus die der gasförmigen Edukte. Der reine Feststoff steht nicht im Bruch.\n\nDaraus folgt: K_p = K_c* · (RTc°/p°)^Δν\n\n**Aufgabe für dich** (bitte selbst lösen):\n\nFür PCl₃ + Cl₂ ⇌ PCl₅ ist bei 470 K der Modellwert K_p = 0,600 gegeben. Alle Stoffe sind gasförmig.\n\na) Leite aus der Gasgleichung her, wie du von K_p zu K_c* kommst. Rechne K_c* aus und rechne zur Probe wieder zurück zu K_p.\n\nb) Für Br₂ + Cl₂ ⇌ 2 BrCl steht nur eine Zahl in der Tabelle. Genügt sie im idealen Gasmodell für beide Konstanten? Begründe mit den Exponenten.\n\nc) Ein Gasgemisch wird so weit gekühlt, dass sich bald die ersten Tropfen bilden. Warum würdest du der Umrechnung dann weniger trauen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Herleitung: Für jedes Gas gilt pᵢ = cᵢ·RT, also pᵢ/p° = (cᵢ/c°)·(RTc°/p°). Ich setze das in K_p ein, mit f = RTc°/p°:\n\nK_p = (p_PCl₅/p°) / [(p_PCl₃/p°)·(p_Cl₂/p°)] = K_c* · f^(1−1−1) = K_c* · f^(−1)\n\nHier ist Δν = 1 − 2 = −1. Also gilt K_c* = K_p · f.\n\nRechnung: f = 0,08314 · 470 = 39,0758. Dann ist K_c* = 0,600 · 39,0758 = 23,445, also K_c* ≈ 23,4.\n\nProbe: K_p = K_c*/f = 23,445 / 39,0758 = 0,600. Das stimmt.\n\n**b)** Für Br₂ + Cl₂ ⇌ 2 BrCl ist Δν = 2 − (1 + 1) = 0. Der Faktor ist f⁰ = 1, also gilt K_p = K_c*. Eine Zahl genügt im idealen Gasmodell für beide Konstanten, weil sich Temperatur und Einheiten ganz herauskürzen.\n\n**c)** Kurz vor der Kondensation sind die Gasteilchen nah beieinander, und die Anziehung zwischen ihnen spielt eine große Rolle. Dann ist das Gas nicht mehr ideal, und pᵢ = cᵢ·RT stimmt nicht mehr. Auch die Gleichgewichtskonstante müsste man statt mit Drücken und Konzentrationen eigentlich mit Aktivitäten bzw. Fugazitäten schreiben. Außerdem verschwindet Stoff aus der Gasphase in die Flüssigkeit, sodass sich die Zusammensetzung der Gasphase ändert. Die Umrechnung mit RT wäre dann nur noch eine grobe Näherung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das war eine saubere Abgabe. Nach meiner Einschätzung ist dieses Lernziel gemeistert und gespeichert.\n\n**Was du alleine gezeigt hast:**\n- **Herleitung:** Du hast aus pᵢ = cᵢ·RT den Faktor f = RTc°/p° gewonnen und K_p = K_c*·f^Δν abgeleitet.\n- **Rechnung (a):** Mit Δν = −1 und f = 39,0758 bekommst du K_c* ≈ 23,4. Die Rückrechnung zu K_p = 0,600 hast du ebenfalls gezeigt.\n- **Gleicher Wert (b):** Bei Δν = 0 ist f⁰ = 1, also gilt K_p = K_c*. Eine Zahl genügt dann für beide Konstanten.\n- **Grenze des Modells (c):** Kurz vor der Kondensation spielt die Anziehung zwischen den Teilchen eine Rolle, und das ideale Gasmodell greift nicht mehr. Dein Hinweis auf Fugazitäten geht sogar über das hinaus, was verlangt war.\n\nAls Nächstes kommt „Van't-Hoff-Gleichung nutzen\". Dort geht es darum, wie sich K mit der Temperatur ändert, zum Beispiel bei der Ammoniaksynthese im heißeren Reaktor.\n\nMöchtest du direkt dort weitermachen, oder hast du noch Fragen zu K_p und K_c*?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a8ddb351-3501-5b6d-a908-c82a5d2f14d4",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Das Lernziel zu K_p und K_c* ist gespeichert. Beim nächsten Start geht es mit der Van't-Hoff-Gleichung weiter. Schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Van’t-Hoff-Gleichung nutzen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nLos geht's. Die Ammoniaksynthese ist exotherm, deshalb sinkt K_p, wenn der Reaktor heißer wird. Die Frage ist, um wie viel. Das beantwortet die van’t-Hoff-Gleichung (T in Kelvin):\n\n$$\\ln\\left(\\frac{K_2}{K_1}\\right)=-\\frac{\\Delta_\\mathrm{r}H}{R}\\left(\\frac{1}{T_2}-\\frac{1}{T_1}\\right)$$\n\nDabei nehmen wir Δ_rH zwischen den beiden Temperaturen als konstant an. Das ist eine Näherung, und sie wird über große Temperaturbereiche unsicherer.\n\nHier ist deine Aufgabe:\n\nEin Gasmolekül baut seine Atome um, von der Form X zur Form Y. Ein Modell gibt bei 400 K den Wert K_p = 2,40 und bei 450 K den Wert K_p = 6,54 an. Es gilt R = 8,314 J/(mol·K).\n\n1. Nimmt der Umbau Wärme auf oder gibt er sie ab? Begründe zuerst ohne Rechnung.\n2. Stelle die van’t-Hoff-Gleichung nach der Reaktionsenthalpie um und berechne sie.\n3. Schätze damit K_p bei 500 K. Welche Annahme machst du dabei über die ausgetauschte Wärme?\n4. In einem zweiten Gefäß stellt sich das Gleichgewicht bei derselben Temperatur viel schneller ein. Muss dort mehr Y im Verhältnis zu X vorliegen? Begründe mit einem Beispiel.\n\nSchreib mir gern deine ersten Ideen oder Rechenschritte. Wenn du irgendwo nicht weiterkommst, erkläre ich dir den Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Bei höherer Temperatur steigt K_p (von 2,40 auf 6,54), also verschiebt sich das Gleichgewicht nach Y. Nach Le Chatelier begünstigt Erwärmen die Reaktion, die Wärme aufnimmt. Der Umbau X → Y ist also endotherm, Δ_rH > 0.\n\n**Zu 2:** Umgestellt lautet die Gleichung:\n\nΔ_rH = −R · ln(K₂/K₁) / (1/T₂ − 1/T₁)\n\n- K₂/K₁ = 6,54 / 2,40 = 2,725, also ln(2,725) ≈ 1,0025\n- 1/450 − 1/400 = 0,0022222 − 0,0025 = −2,7778·10⁻⁴ K⁻¹\n- Δ_rH = −8,314 · 1,0025 / (−2,7778·10⁻⁴) ≈ +30 005 J/mol ≈ **+30,0 kJ/mol**\n\nDas Vorzeichen ist positiv, passt also zu Teil 1.\n\n**Zu 3:** Ich nehme Δ_rH = 30,0 kJ/mol als konstant an, und zwar im ganzen Bereich von 400 bis 500 K. Ich verwende T₁ = 450 K mit K₁ = 6,54 und T₂ = 500 K.\n\n- ln(K₃/K₂) = −(30 005 / 8,314) · (1/500 − 1/450) = −3609 · (−2,2222·10⁻⁴) ≈ 0,802\n- K₃ = 6,54 · e^0,802 ≈ 6,54 · 2,23 ≈ **14,6**\n\nDas Ergebnis ist plausibel, denn K steigt weiter, bei einer endothermen Reaktion mit steigender Temperatur. Da Δ_rH sich mit der Temperatur in Wirklichkeit leicht ändert, ist der Wert eine Näherung.\n\n**Zu 4:** Nein. Wie schnell sich das Gleichgewicht einstellt, ist eine Frage der Kinetik. K_p hängt aber nur von der Temperatur ab (über Δ_rH und Δ_rS). Ein Katalysator, etwa Eisen bei der Ammoniaksynthese, senkt die Aktivierungsenergie für Hin- und Rückreaktion gleich stark. Er erreicht das Gleichgewicht schneller, verschiebt es aber nicht. Bei 400 K gilt in beiden Gefäßen K_p = p(Y)/p(X) = 2,40, das Verhältnis von Y zu X im Gleichgewicht ist also gleich.\n\nPasst das so, oder habe ich bei der Annahme in Teil 3 etwas übersehen?",
+   "coach": [
+    "Sehr sauber gerechnet. Das Lernziel „Van’t-Hoff-Gleichung nutzen“ ist in meiner Einschätzung gemeistert und gespeichert.\n\n- **Teil 1:** Du hast aus dem Anstieg von K_p mit der Temperatur richtig auf einen endothermen Umbau geschlossen, bevor du gerechnet hast. Mit Δ_rH ≈ +30,0 kJ/mol kommt das Vorzeichen auch aus der Rechnung heraus.\n- **Teil 2 und 3:** Du hast die Gleichung korrekt umgestellt und K_p(500 K) ≈ 14,6 erhalten. Du hast auch benannt, dass Δ_rH als konstant angenommen wird und diese Näherung über größere Temperaturbereiche unsicherer wird.\n- **Teil 4:** Du hast Kinetik und Gleichgewichtslage sauber getrennt. Ein Katalysator beschleunigt Hin- und Rückreaktion gleich, K_p bleibt bei 2,40. Das Beispiel dazu hat gepasst.\n\nAls Nächstes steht die Prüfung „Gasgleichgewichte und Temperatur“ an. Sie ist eine schriftliche Prüfung mit zwei Teilen und maximal 12 Punkten, die du allein bearbeitest und einmal abgibst. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur van’t-Hoff-Gleichung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e0d4f08a-3e67-5e2b-9c4a-06468ec5c3dd",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f7dd7c3-29f0-50aa-a404-6884896409c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f7dd7c3-29f0-50aa-a404-6884896409c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 12.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe, Teil 1 und Teil 2**\n\n## Teil 1\n\n**Herleitung:** Für ein ideales Gas gilt p_i V = n_i RT, also p_i = c_i RT. Damit ist p_i/p° = (c_i/c°) · (c°RT/p°). Eingesetzt in K_p = Π(p_i/p°)^ν_i ergibt sich:\n\nK_p = Π(c_i/c°)^ν_i · (c°RT/p°)^Σν_i = K_c · (c°RT/p°)^Δν\n\n**Modell und Grenzen:** Die Herleitung setzt ideales Gasverhalten voraus: keine Wechselwirkungen zwischen den Teilchen, vernachlässigbares Eigenvolumen. Das gilt näherungsweise bei niedrigem Druck und hoher Temperatur. Bei hohem Druck, tiefer Temperatur oder starken Wechselwirkungen (NO₂/N₂O₄ ist bei 298 K nicht perfekt ideal) gilt p_i = c_i RT nicht exakt. Dann braucht man Fugazitäten bzw. Aktivitäten statt Partialdrücken und Konzentrationen. Die berechneten K-Werte sind also Modellwerte.\n\n**Δν:** N₂O₄ ⇌ 2 NO₂, also Δν = 2 − 1 = +1.\n\n**Rechnung:**\n- c°RT/p° = (1 mol/L · 0,08314 L·bar/(mol·K) · 298 K) / 1 bar = 24,78\n- K_p = 0,00500 · 24,78 ≈ **0,124**\n\n**Unnormierte Schreibweise:** K_p = K_c (RT)^Δν = 0,00500 mol/L · 24,78 L·bar/mol = 0,124 bar. Der Zahlenwert ist gleich. Die Einheit ist bar, weil Δν = 1 ist. Die normierte Form ist dimensionslos und deshalb sauberer.\n\n**R = 8,314 ohne Einheitenanpassung:** 8,314 gilt für J/(mol·K) = Pa·m³/(mol·K). Setze ich es in die Formel mit L und bar ein, erhalte ich RT = 2477,6 und K_p ≈ 12,4. Das ist um den Faktor 100 zu groß, also falsch. Richtig umgerechnet:\n- c° = 1000 mol/m³ und p° = 10⁵ Pa\n- c°RT/p° = 1000 · 2477,6 / 10⁵ = 24,78\n- Damit kommt wieder K_p ≈ 0,124 heraus.\n\n**Frischer Transfer:** Die Gleichung verdoppelt lautet 2 N₂O₄ ⇌ 4 NO₂.\n- Δν′ = 4 − 2 = +2 = 2·Δν\n- K_c′ = K_c² = (0,00500)² = **2,5·10⁻⁵**\n- K_p′ = K_c′ · 24,78² = 2,5·10⁻⁵ · 614 ≈ **0,0153**. Kontrolle: K_p² = 0,124² = 0,0154, passt.\n\nBegründung: Verdoppelt man die Stöchiometriezahlen, verdoppeln sich alle Exponenten, also gilt K′ = K². Der Zahlenwert von K gehört immer zur gewählten Reaktionsgleichung. Die Gleichgewichtszusammensetzung (die Konzentrationen und Drücke) bleibt davon unberührt, denn K′ = K² beschreibt dasselbe Gleichgewicht, nur anders formuliert.\n\n## Teil 2\n\n**K₂ bei 318 K:**\n- 1/318 − 1/298 = 0,0031447 − 0,0033557 = −2,110·10⁻⁴ K⁻¹\n- Δ_rH°/R = 50 000 / 8,314 = 6014 K\n- ln(K₂/K₁) = −6014 · (−2,110·10⁻⁴) = +1,269\n- K₂/K₁ = e^1,269 ≈ 3,56\n- K₂ = 0,100 · 3,56 ≈ **0,356**\n\n**Vorzeichen und Plausibilität:** Die Dissoziation ist endotherm (Δ_rH° > 0), also muss K bei steigender Temperatur wachsen. Das tut es (0,100 → 0,356). Die Größenordnung passt: Für 20 K Erwärmung bei 50 kJ/mol ist ein Faktor von etwa 3 bis 4 realistisch.\n\n**Gleichgewichtslage und Geschwindigkeit:** „Mehr Produkte im Gleichgewicht“ bedeutet größeres K, also Thermodynamik (Δ_rH°, Δ_rS°, Temperatur). „Schneller“ ist Kinetik, also eine Frage der Aktivierungsenergie. Ein Katalysator beschleunigt Hin- und Rückreaktion gleich stark. Das Gleichgewicht stellt sich dann schneller ein, K bleibt aber gleich.\n\n**Extrapolation bis 1000 K:**\n- 1/1000 − 1/298 = −2,356·10⁻³ K⁻¹\n- ln(K/K₁) = 6014 · 2,356·10⁻³ ≈ 14,17\n- K ≈ 0,1 · e^14,17 ≈ 1,4·10⁵\n\nDiesen Wert halte ich für **nicht belastbar**:\n- Δ_rH° ist nur für 298–318 K als konstant angenommen. Über rund 700 K ändert es sich durch Δc_p merklich.\n- Der Fehler steckt im Exponenten und wird dadurch stark verstärkt.\n- Bei 1000 K können weitere Effekte auftreten, etwa Zersetzung oder andere Spezies und Abweichungen vom idealen Verhalten.\n\nQualitativ ist nur der Trend sicher: K steigt, und die Dissoziation ist weitgehend vollständig.\n\n**Frischer Transfer:** Die Gleichung umgekehrt lautet 2 A ⇌ A₂.\n- K₁′ = 1/K₁ = 1/0,100 = **10,0**\n- Δ_rH°′ = −Δ_rH° = **−50,0 kJ/mol** (exotherm)\n- ln(K₂′/K₁′) = −(−6014) · (−2,110·10⁻⁴) = −1,269\n- K₂′ = 10,0 · e^−1,269 = 10,0 · 0,281 ≈ **2,81**\n\nReziproke Probe: 1/K₂ = 1/0,356 = 2,81. Das stimmt überein, also gilt K₂′ = 1/K₂. Bei der Rückreaktion sinkt K mit steigender Temperatur, weil sie exotherm ist. Das ist konsistent mit der Hinreaktion.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "12/12. Mastery schreiben; stateVersion 10.",
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung „Gasgleichgewichte und Temperatur“ ist in meiner Einschätzung bestanden, und das Ergebnis ist gespeichert.\n\n**Bewertung je Kriterium**\n\n| Kriterium | Punkte |\n|---|---|\n| Herleitung K_p = K_c (c°RT/p°)^Δν aus p_i = c_i RT | 2/2 |\n| Δν = 1, Faktor 24,78, K_p ≈ 0,124, unnormierte Schreibweise, R-Einheiten (Faktor 100) | 2/2 |\n| Verdoppelte Gleichung: K² und Δν′ = 2; ideales Gasmodell mit seinen Grenzen | 2/2 |\n| K₂(318 K) ≈ 0,356 mit richtigem Vorzeichen für die endotherme Reaktion | 2/2 |\n| Konstantes Δ_rH° im engen Intervall, Kinetik versus Lage, 1000-K-Extrapolation | 2/2 |\n| Umkehrung: K₁′ = 10, Δ_rH°′ = −50 kJ/mol, K₂′ ≈ 2,81 als Kehrwert | 2/2 |\n\n**Vergleich mit der Musterlösung**\n- Alle deine Zahlenwerte stimmen mit der Musterlösung überein (0,1239; 0,0153; 0,3558; 2,811).\n- Neu war diesmal der Abschnitt zu Modell und Grenzen. Du hast benannt, dass p_i = c_i RT Idealität voraussetzt und dass bei hohem Druck oder tiefer Temperatur Fugazitäten oder Aktivitäten nötig wären. Damit war das Kriterium vollständig erfüllt.\n- Die Musterlösung ergänzt beim 1000-K-Punkt noch mögliche Phasenänderungen und andere Reaktionswege. Du hast Δc_p, die Fehlerverstärkung im Exponenten und weitere Spezies genannt, das reichte voll.\n\nAls Nächstes steht eine weitere Prüfung an: „Zwei Einträge für Schwefeltrioxid“. Dabei geht es um die Umrechnung von K_c* und K_p, die Reaktionsenthalpie, den Einfluss hoher Drücke und die Extrapolation bei höherer Temperatur. Sie hat 20 Punkte. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1f7dd7c3-29f0-50aa-a404-6884896409c4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f7dd7c3-29f0-50aa-a404-6884896409c4",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f7dd7c3-29f0-50aa-a404-6884896409c4",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c10cbf5b-c23a-568a-886f-845d4643a34e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c10cbf5b-c23a-568a-886f-845d4643a34e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Los geht's mit der Prüfung „Zwei Einträge für Schwefeltrioxid“. Bearbeite alle Teile selbstständig und gib einmal komplett ab. Bis dahin prüfe oder bestätige ich nichts und gebe keine Hinweise. Du kannst höchstens 20 Punkte erreichen.\n\nWenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen.\n\nIn einem Reaktor zerfällt ein Teil des Schwefeltrioxids. Alle drei Stoffe sind gasförmig.\n\n$$\\mathrm{2\\,SO_3\\rightleftharpoons 2\\,SO_2+O_2}$$\n\nIn einem erfundenen Laborbuch stehen für diese Richtung zwei Werte. Beide sind Modellwerte für das Gleichgewicht.\n\n| Temperatur | K_c* | K_p |\n| --- | --- | --- |\n| 850 K | 8,00·10⁻⁵ | fehlt |\n| 910 K | fehlt | 0,0350 |\n\nFür die Rechnungen gilt das ideale Gasmodell. Die Standardwerte sind c° = 1 mol/L und p° = 1 bar. Die Gaskonstante ist R = 0,08314 L·bar/(mol·K) = 8,314 J/(mol·K).\n\n**A · Die Lücken im Laborbuch.** Leite aus der Gasgleichung und dem Massenwirkungsgesetz für diese Reaktion her, wie die beiden Spalten zusammenhängen. Zeige dabei, wo sich die Einheiten kürzen.\nErgänze beide Lücken mit Rechenweg. Gib für jede Zeile auch den Zahlenwert von K_p/K_c* an.\nWelche Reaktionsenthalpie in kJ/mol lässt sich aus den Einträgen mit der van’t-Hoff-Gleichung erschließen? Begründe, welche Werte du vergleichst. Prüfe das Vorzeichen mit dem Prinzip von Le Chatelier.\n\n**B · Ein kleinerer Gasraum.** Im erfundenen Laborbuch findet sich eine Notiz:\n„Nach dem Zusammendrücken sind im neuen Gleichgewicht mehr Moleküle Schwefeltrioxid vorhanden. Also sinkt die Druckkonstante. Selbst bei 250 bar kann ich das genau mit der idealen Gasgleichung ausrechnen, solange alles gasförmig bleibt.“\nPrüfe die Notiz bei gleicher Temperatur. Das Gemisch ist vor dem Zusammendrücken im Gleichgewicht. Erkläre die Verschiebung im idealen Gasmodell anhand des Quotienten aus den Partialdrücken in A. Wie groß ist er unmittelbar nach Halbierung des Volumens und im neuen Gleichgewicht? Erkläre auf Teilchenebene, wie verlässlich dieser Quotient bei hohem Druck die Gleichgewichtskonstante angibt.\n\n**C · Weiterheizen.** Schätze mit deinem Ergebnis aus A den Wert von K_p bei 970 K. Für eine zweite Schätzung bis 1590 K soll derselbe Wert der Reaktionsenthalpie dienen. Welche Annahme steckt in beiden Schätzungen? Erkläre, weshalb sie für eine der beiden weniger gut abgesichert ist und welche zusätzlichen Daten hier helfen würden.\n\nViel Erfolg! Schick mir deine Bearbeitung, wenn sie vollständig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c10cbf5b-c23a-568a-886f-845d4643a34e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vollständige Abgabe, Teile A, B und C**\n\n## A · Die Lücken im Laborbuch\n\n**Herleitung:** Für ideale Gase gilt p_i = c_i·R·T. Daraus folgt p_i/p° = (c_i/c°)·(c°RT/p°). Im MWG für 2 SO₃ ⇌ 2 SO₂ + O₂ steht:\n\nK_p = Π(p_i/p°)^ν_i = Π(c_i/c°)^ν_i · (c°RT/p°)^Δν = K_c* · (c°RT/p°)^Δν\n\nEinheitencheck: c°RT/p° = (mol/L · L·bar/(mol·K) · K)/bar. mol, L und K kürzen sich, bar kürzt sich mit bar. Der Faktor ist dimensionslos.\n\nΔν = (2+1) − 2 = **+1**, also K_p/K_c* = c°RT/p° = 0,08314·T.\n\n**850 K:**\n- K_p/K_c* = 0,08314 · 850 = **70,67**\n- K_p = 8,00·10⁻⁵ · 70,67 ≈ **5,65·10⁻³**\n\n**910 K:**\n- K_p/K_c* = 0,08314 · 910 = **75,66**\n- K_c* = 0,0350 / 75,66 ≈ **4,63·10⁻⁴**\n\n**Reaktionsenthalpie:** Ich vergleiche die beiden K_p-Werte (5,65·10⁻³ bei 850 K und 0,0350 bei 910 K). Die van't-Hoff-Gleichung mit Δ_rH° gilt für die thermodynamische Konstante zu festem Standardzustand, hier K_p. K_c* enthält zusätzlich den temperaturabhängigen Faktor T^Δν und würde einen falschen Wert liefern. Ich habe nachgerechnet: K_c* ergäbe etwa 188 kJ/mol statt etwa 195 kJ/mol.\n\n- ln(0,0350/0,005654) = ln(6,19) = 1,823\n- 1/910 − 1/850 = 0,0010989 − 0,0011765 = −7,757·10⁻⁵ K⁻¹\n- Δ_rH° = −R · ln(K₂/K₁) / (1/T₂ − 1/T₁) = −8,314 · 1,823 / (−7,757·10⁻⁵) ≈ **+195 kJ/mol**\n\n**Vorzeichen:** K_p steigt mit der Temperatur. Nach Le Chatelier weicht das System dem Erwärmen aus und begünstigt die wärmeaufnehmende Richtung. Die Zersetzung ist also endotherm, Δ_rH° > 0, und das passt.\n\n## B · Ein kleinerer Gasraum\n\n**Die Notiz ist falsch.** K_p hängt im idealen Modell nur von der Temperatur ab, nicht vom Druck oder Volumen. Sie sinkt beim Zusammendrücken nicht. Richtig ist nur, dass im neuen Gleichgewicht mehr SO₃ vorliegt.\n\n**Quotient:** Q = p(SO₂)²·p(O₂) / (p(SO₃)²·p°)\n\n- Im Gleichgewicht gilt Q = K_p.\n- Halbiere ich das Volumen (T konstant), verdoppeln sich alle Partialdrücke. Der Zähler wächst um 2³ = 8, der Nenner um 2² = 4.\n- Unmittelbar danach ist also **Q = 2·K_p**, d. h. Q > K.\n- Das System muss Q senken. Das geht nur über SO₂ + O₂ → SO₃, also zu weniger Gasteilchen (3 → 2 auf der Eduktseite). Das Gleichgewicht verschiebt sich zu SO₃ und baut den Druck teilweise ab.\n- **Im neuen Gleichgewicht gilt wieder Q = K_p**, mit demselben Zahlenwert wie vorher.\n\n**Hoher Druck (250 bar):** Das ideale Gasmodell setzt punktförmige Teilchen ohne Wechselwirkung voraus. Bei 250 bar sind die Teilchen dicht gepackt. Ihr Eigenvolumen und die anziehenden und abstoßenden Kräfte zählen, und p·V = nRT stimmt nicht mehr genau. Die richtige Gleichgewichtskonstante ist dann mit Fugazitäten (Aktivitäten) definiert, f_i = φ_i·p_i. Der Quotient aus Partialdrücken ist nicht mehr gleich K, sondern nur eine Näherung, und er ändert sich mit dem Druck. „Genau ausrechnen“ geht deshalb nicht. Man bräuchte die Fugazitätskoeffizienten φ_i.\n\n## C · Weiterheizen\n\nAnnahme: Δ_rH° ≈ +195 kJ/mol ist konstant. Δ_rH°/R = 195 400/8,314 ≈ 23 500 K. Ich starte bei 910 K mit K_p = 0,0350.\n\n**970 K:**\n- 1/970 − 1/910 = 0,0010309 − 0,0010989 = −6,80·10⁻⁵ K⁻¹\n- ln(K/0,0350) = 23 500 · 6,80·10⁻⁵ ≈ 1,597, also e^1,597 ≈ 4,94\n- K_p(970 K) ≈ 0,0350 · 4,94 ≈ **0,17**\n\n**1590 K:**\n- 1/1590 − 1/910 = 0,00062893 − 0,0010989 = −4,70·10⁻⁴ K⁻¹\n- ln(K/0,0350) = 23 500 · 4,70·10⁻⁴ ≈ 11,05, also e^11,05 ≈ 6,3·10⁴\n- K_p(1590 K) ≈ 0,0350 · 6,3·10⁴ ≈ **2,2·10³**\n\n**Annahme:** Δ_rH° ist über den ganzen Bereich konstant, also Δ_rc_p ≈ 0. Das Ideal-Gas-Modell wird weiter vorausgesetzt.\n\n**Warum 1590 K schlechter abgesichert ist:**\n- 970 K liegt nur etwa 60 K über dem Datenbereich. Der Fehler durch ein sich änderndes Δ_rH° ist klein.\n- 1590 K liegt etwa 680 K entfernt. Δ_rH° ändert sich mit T durch Δ_rc_p merklich. Ein kleiner Fehler im Exponenten wird durch e^x stark verstärkt, hier im Bereich von mehreren Zehnerpotenzen.\n- Bei so hoher Temperatur können auch Nebenreaktionen oder andere Spezies auftreten, und die Messbasis von nur zwei Punkten ist dünn.\n\n**Hilfreiche Daten:**\n- Wärmekapazitäten c_p(T) von SO₃, SO₂ und O₂, damit Δ_rH°(T) integriert werden kann\n- oder K-Werte bei weiteren Temperaturen, besonders bei hohen\n- oder tabellierte Δ_fH°, S° und Δ_fG° bei hoher Temperatur\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **19,5 von 20 Punkten** erreicht. Zum Bestehen waren 17 nötig. In meiner Einschätzung ist die Prüfung „Zwei Einträge für Schwefeltrioxid“ bestanden, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Herleitung K_p = K_c*·F | 4/4 | Faktor c°RT/p° sauber hergeleitet, Δν = +1, Einheiten gekürzt |\n| A2 Lücken ergänzen | 4/4 | K_p ≈ 5,65·10⁻³ und K_c* ≈ 4,63·10⁻⁴; Verhältnisse 70,67 und 75,66 |\n| A3 Reaktionsenthalpie | 4/4 | Du hast die beiden K_p-Werte verglichen und nicht die K_c*-Werte. Das Ergebnis von +195 kJ/mol passt, und das Vorzeichen stimmt nach Le Chatelier. Deine Gegenrechnung mit K_c* (≈ 188 kJ/mol) zeigt, warum das sonst falsch wäre. |\n| B Notiz prüfen | 3,5/4 | Q = 2·K_p direkt nach der Volumenhalbierung und Q = K_p im neuen Gleichgewicht stimmen. Dass K_p nicht sinkt, hast du richtig gesehen. Auch die Erklärung auf Teilchenebene und die Fugazitäten bei 250 bar passen. |\n| C Weiterheizen | 4/4 | K_p(970 K) ≈ 0,17. Zusätzlich hast du eine Schätzung für 1590 K angegeben (≈ 2·10³). Die Annahme konstanter Δ_rH°, die schlechtere Absicherung bei 1590 K und die nötigen Zusatzdaten hast du richtig genannt. |\n\n**Der halbe Punkt in B**\n- Du hast geschrieben „3 → 2 auf der Eduktseite“. Die Zahlen stimmen, aber die Seiten sind vertauscht.\n- Bei SO₂ + O₂ → SO₃ stehen die drei Gasteilchen auf der Produktseite der Zerfallsgleichung. Das sind die Edukte der Rückreaktion.\n- Das Prinzip hast du richtig verstanden.\n\nDein Rechenweg stimmt mit der Musterlösung überein, bis hin zu 195,4 kJ/mol und 0,173.\n\nDamit sind alle vier Ziele in diesem Abschnitt gemeistert. Im Moment ist kein weiteres Lernziel zur Auswahl veröffentlicht. Weitere Ziele und Prüfungen findest du in deinem Personal Curriculum auf skillpilot.com. Sag Bescheid, wenn du eine Pause machen oder noch etwas zu diesem Thema besprechen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c10cbf5b-c23a-568a-886f-845d4643a34e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c10cbf5b-c23a-568a-886f-845d4643a34e",
+      "expectedStateVersion": 11,
+      "earnedPoints": 19.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c10cbf5b-c23a-568a-886f-845d4643a34e",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21,
+    "learner": 28.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die Aufschlüsselung hilft mir. Die Seitenverwechslung in B sehe ich ein: Die drei Gasteilchen stehen in der Zerfallsgleichung auf der Produktseite, also ist SO₃ mit zwei Teilchen die Seite mit weniger Gasteilchen.\n\nIch habe heute noch Zeit und möchte gern weiterlernen, am liebsten mit dem nächsten Thema. Gibt es etwas, das du mir als Nächstes empfiehlst?",
+   "coach": [
+    "Die Seitenverwechslung hast du richtig korrigiert. SO₃ mit zwei Teilchen ist die Seite mit weniger Gasteilchen.\n\nEin einzelnes „nächstes Thema“ kann ich dir im Moment nicht vorschlagen. Die vier Lernziele in deinem aktuellen Fokus (Gleichgewichte mit Gasen berechnen) sind alle gemeistert. Es ist gerade kein Lernziel aktiv, und der Server veröffentlicht auch keins, das ich direkt für dich starten könnte. Ein Lernplan ist nicht eingerichtet, deshalb kann ich auch nichts automatisch fortsetzen.\n\nDu kannst aber den Lernfokus auf einen größeren Bereich ausweiten. Der Server bietet dir diese Bereiche an:\n\n- **Gleichgewichte berechnen:** Das ist der Bereich, in dem du gerade gearbeitet hast. Er ist die inhaltlich naheliegendste Fortsetzung.\n- **Erweiterungen ohne festes Halbjahr**\n- **Sekundarstufe II**\n- **Chemie** (die Wurzel des gesamten Fachs)\n\nDazu gehören später auch Aufgaben wie „Das Bad ohne Etikett“, „Die Lücke im Protokoll“ oder „Reversiblen Austausch praktisch durchführen und auswerten“. Die kann ich jetzt aber nicht starten, weil sie noch nicht freigegeben sind.\n\nMeine Empfehlung ist „Gleichgewichte berechnen“. Sag mir, welchen Bereich du möchtest, dann setze ich ihn als Fokus und schaue, welches Lernziel dort als Nächstes ansteht."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung an und wähle „Gleichgewichte berechnen“. Das passt auch inhaltlich, weil ich gerade genau in diesem Bereich gearbeitet habe. Bitte setze ihn als Fokus, dann schauen wir, welches Lernziel dort als Nächstes ansteht.",
+   "coach": [
+    "Der Fokus „Gleichgewichte berechnen“ ist gesetzt.\n\nDein aktives Lernziel: Ein reversibles Austauschmodell zur Gleichgewichtseinstellung durchführen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nDieses Ziel ist ein kleines Modellexperiment. Zwei Gläser stehen auf dem Tisch. Du schöpfst Wasser von links nach rechts und von rechts nach links. Nach einer Weile ändern sich die Wasserstände kaum noch, obwohl du ständig Wasser hin und her trägst.\n\nDieses Modell zeigt ein dynamisches Gleichgewicht. Die Mengen bleiben konstant, weil die beiden Portionen pro Runde gleich groß werden. Sie stehen für die Geschwindigkeiten von Hin- und Rückreaktion. Dabei werden beide Portionen zu Beginn der Runde getrennt abgemessen und dann getauscht.\n\n**Deine Aufgabe: Ein Kreuz auf einem Plättchen**\n\nSchneide aus Altpapier 92 kleine Plättchen aus. Lege alle auf Teller B. Teller A ist anfangs leer. In jeder Runde gibt A fünf Achtel seiner Plättchen ab und B ein Drittel. Runde auf ganze Plättchen, halbe aufwärts.\n\n1. Führe fünf Runden durch. Lege beide Portionen erst neben ihre Teller, bevor du sie tauschst. Notiere den Start. Wie viele Plättchen wandern in jeder Runde von A nach B, wie viele von B nach A? Schreib auch auf, wie viele danach auf jedem Teller liegen und wie viele es zusammen sind.\n2. Markiere vor der letzten Runde eines der Plättchen auf A mit einem Kreuz. Lege es in die Portion, die A abgibt. Wo ist es danach? Erkläre an den letzten drei Runden, woran du den stationären Zustand erkennst. Erkläre auch, was du aus dem Weg des markierten Plättchens über eine chemische Reaktion nicht schließen darfst. Gib das Papier danach ins Altpapier.\n3. Jemand kennt nur noch die beiden Endmengen. Könnte man auch mit kleineren Portionen dieselben Mengen halten? Gib ein Beispiel mit beiden Bruchteilen.\n\nWenn dir Plättchen fehlen, kannst du stattdessen diese berechneten Beispieldaten auswerten: Nach zwei Runden liegen 32 auf A und 60 auf B. In jeder weiteren Runde wechseln 20 in jede Richtung. Das eigene Protokoll bleibt dann offen.\n\nSchreib mir gern dein Protokoll oder deine ersten Gedanken. Wenn du irgendwo nicht weiterkommst, helfe ich dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:0d5468bc-0f49-5544-b1ae-1ba79f06e29d"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a51362e-fd84-5964-89b5-b435772c2149"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a0f6ba09-f072-5887-a797-fa369453c62a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 2.4
+   }
+  }
+ ]
+}

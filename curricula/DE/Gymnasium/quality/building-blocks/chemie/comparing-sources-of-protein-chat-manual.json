@@ -1,0 +1,922 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "a1d900d8-4cc1-5009-8e11-d1d4557cbb8a",
+ "label": "comparing-sources-of-protein",
+ "title": "Proteinquellen vergleichen",
+ "taskId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+ "contentSha256": "sha256:1aea39254c25a5cbd66484561b9983b66a694235d1be3809c69842cb52759783",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment comparing-sources-of-protein: 2 learner message(s) before the hand-in",
+  "pause Proteinquellen vergleichen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b2a74df9150df4561590e8b87af77d408b0dc2c73e5c8285fe834507e18bf5b6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8888ca4c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "comparing-sources-of-protein"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-8888ca4c/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:61cc8d145298629f38ed962d747bd817528a139f8038c3dc28bba8b79ce05483",
+   "sha256": "sha256:57b31918af0a3b83452e2f57184f6dee6a52616dc59e94604e9843d8d7cc3ad4",
+   "bytes": 40576,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 4,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "64a5bb87-358d-5a22-958a-f66ba5521cd5",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "64a5bb87-358d-5a22-958a-f66ba5521cd5",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5b59245e0009869f45bfe7fa95e390543eb24acf55aa5071ea6fdc67ccb941c6",
+    "rubricRevision": "sha256:db71d83bdce9bd6be94d7c9eb8bd1ce65afbb574912228623b62a2ca9749b71c",
+    "fingerprint": "sha256:c8261f705fd62798b332bc8db5d7520853c79010d7f1d6fc92eb02d189b80146",
+    "passedAt": "2026-12-24T20:07:04.199645Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 1,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5b59245e0009869f45bfe7fa95e390543eb24acf55aa5071ea6fdc67ccb941c6",
+    "rubricRevision": "sha256:db71d83bdce9bd6be94d7c9eb8bd1ce65afbb574912228623b62a2ca9749b71c",
+    "fingerprint": "sha256:c8261f705fd62798b332bc8db5d7520853c79010d7f1d6fc92eb02d189b80146",
+    "passedAt": "2026-12-24T20:07:04.199645Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+   "toTitle": "Massenanteile berechnen und deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "64a5bb87-358d-5a22-958a-f66ba5521cd5",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:03:56.364Z",
+   "endedAt": "2026-12-24T20:05:10.029Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:05:11.239Z",
+   "endedAt": "2026-12-24T20:08:15.126Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "64a5bb87-358d-5a22-958a-f66ba5521cd5": "Proteinquellen nachhaltig und quellenkritisch bewerten",
+  "2661162a-f88b-5109-8655-51b9a7b6a18f": "Was darf die zweite Packung kosten?",
+  "4aeced1e-15cd-58df-83f7-68e2531c2d32": "Massenanteile berechnen und deuten",
+  "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f": "Lebensmittelzusammensetzung recherchieren und kategorisieren"
+ },
+ "cost": {
+  "coachUsd": 0.7389,
+  "learnerUsd": 0.3414,
+  "totalUsd": 1.0803
+ },
+ "startedAt": "2026-12-24T20:03:56.364Z",
+ "finishedAt": "2026-12-24T20:08:15.126Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Proteinquellen nachhaltig und quellenkritisch bewerten\n\nStell dir vor, du stehst im Laden: Linsen oder Rindfleisch, welche Eiweißquelle ist besser? Die Antwort hängt davon ab, was du vergleichst und was dir wichtig ist.\n\n**Drei Gedanken zum Einstieg**\n\n1. **Gleiche Eiweißmenge vergleichen, nicht gleiche Warenmenge.** 100 g trockene Linsen enthalten etwa 24 g Eiweiß. Nach dem Kochen nehmen sie Wasser auf. Aus 100 g werden dann etwa 265 g, und in 100 g gekochten Linsen stecken nur noch etwa 9 g Eiweiß (24 g : 265 · 100). Ein Wert für trockene Ware darf also nicht auf gekochte übertragen werden.\n2. **Preis und Klima auf 100 g Eiweiß umrechnen.** Beispiel Preis: 500 g trockene Linsen enthalten 120 g Eiweiß. Kosten sie 1,80 €, sind das 1,80 € · 100 : 120 = 1,50 € je 100 g Eiweiß. Beispiel Klima (ifeu 2020): Linsen verursachen etwa 0,5 kg CO₂-Äquivalente je 100 g Eiweiß, Rindfleisch etwa 6,5 kg.\n3. **Zahlen sind nicht alles.** Die Klimastudie sagt nichts über die Haltung der Tiere auf einem bestimmten Hof. Wie du Klima, Preis und Tierwohl gewichtest, ist ein Werturteil. Bei jeder Quelle solltest du außerdem fragen, wer dich wovon überzeugen will, woher die Zahlen stammen und ob sie zu deiner Frage passen.\n\n**Deine Aufgabe: Ein Blick ins Kühlregal**\n\nVergleiche tiefgekühlte Erbsen und frisches Hähnchenbrustfilet ohne Knochen.\n\n- Such dir selbst im Laden oder online je ein Angebot. Notiere Preis, Packungsmasse und Eiweiß je 100 g der gekauften Ware.\n- Gib für beide Quellen Anbieter, Titel, Datum des Besuchs oder Abrufs und Adresse an. Prüfe, wie zuverlässig die Angaben sind und was der Anbieter erreichen will.\n- Was kosten jeweils 100 g Eiweiß? Welchen Preis müsste die Packung mit dem teureren Eiweiß haben, damit beide Angebote je Gramm Eiweiß gleichauf liegen? Bei Gleichstand zeige, dass kein Rabatt nötig ist. Runde erst die Ergebnisse auf Cent.\n- Das ifeu nennt in seinem Bericht von 2020 für Deutschland je Kilogramm Ware 1,2 kg CO₂-Äquivalente für gefrorene Erbsen und 5,5 kg für Hähnchen im Durchschnitt. Rechne beides mit deinen Eiweißangaben auf je 100 g Eiweiß um. Wie gut passen diese Daten zu deinen Angeboten?\n- Begründe eine Wahl nach Preis, Klima und Tierwohl. Welche Information zur Haltung fehlt dir?\n\nDu kannst dir gern erst eine Frage zum Beispiel stellen oder direkt mit deinen Angeboten starten. Schreib mir, was du gefunden hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "64a5bb87-358d-5a22-958a-f66ba5521cd5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "64a5bb87-358d-5a22-958a-f66ba5521cd5",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64a5bb87-358d-5a22-958a-f66ba5521cd5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "64a5bb87-358d-5a22-958a-f66ba5521cd5",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64a5bb87-358d-5a22-958a-f66ba5521cd5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Angebote (Besuch im Supermarkt, 24.12.2026)**\n\n- Erbsen: Tiefkühl-Gartenerbsen, Eigenmarke des Supermarkts, 750 g, 1,79 €, Eiweiß 6,0 g je 100 g.\n- Hähnchen: frisches Hähnchenbrustfilet ohne Knochen, Eigenmarke, 400 g, 4,80 €, Eiweiß 23 g je 100 g.\n- Quelle: Preisschild und Nährwerttabelle auf der Packung im Markt bei mir im Ort. Eine Internetadresse habe ich nicht.\n- Zuverlässigkeit: Die Nährwerttabelle ist vorgeschrieben und daher ziemlich verlässlich, kann aber gerundet sein. Der Preis gilt nur für diesen Tag und kann ein Angebot sein. Der Händler will verkaufen. Das erklärt Werbung wie \"aus der Region\", ändert aber nichts an den Pflichtangaben.\n\n**Preis je 100 g Eiweiß**\n\n- Erbsen: 750 g · 6,0/100 = 45 g Eiweiß. 1,79 € · 100 : 45 = 3,978 €, also **3,98 €**.\n- Hähnchen: 400 g · 23/100 = 92 g Eiweiß. 4,80 € · 100 : 92 = 5,217 €, also **5,22 €**.\n- Das Hähnchen ist das teurere Eiweiß.\n- Gleichstand: Die 92 g Eiweiß in der Hähnchenpackung dürften 3,978 € je 100 g kosten, also 3,978 · 0,92 = 3,66 €.\n- Die Hähnchenpackung müsste 3,66 € kosten. Das sind 4,80 € − 3,66 € = 1,14 € weniger, etwa 24 % Rabatt.\n- Probe: 3,66 € · 100 : 92 = 3,98 €. Das stimmt mit den Erbsen überein.\n\n**Klima je 100 g Eiweiß**\n\n- Erbsen: 100 g Eiweiß stecken in 100 : 6,0 = 16,7 · 100 g = 1,667 kg Ware. 1,667 kg · 1,2 kg CO₂-Äq./kg ≈ **2,0 kg CO₂-Äq.**\n- Hähnchen: 100 g Eiweiß stecken in 100 : 23 = 4,35 kg Ware. 4,35 kg · 5,5 kg CO₂-Äq./kg ≈ **23,9 kg CO₂-Äq.**\n- Das Hähnchen verursacht etwa 12-mal so viel.\n- Die Erbsendaten passen gut, weil die Ware gefroren ist. Beim Hähnchen ist der ifeu-Wert ein Durchschnitt über alle Hähnchenprodukte. Er gilt nicht für genau dieses Filet, und bei Filet ohne Knochen ist der Wert je kg vermutlich eher höher. Außerdem weiß ich nicht, ob der Wert für rohe Ware gilt und wie Kühlung und Transport eingerechnet sind. Die Größenordnung ist trotzdem sicher.\n\n**Meine Wahl**\n\nIch nehme die Erbsen. Sie sind je 100 g Eiweiß billiger (3,98 € gegen 5,22 €) und haben deutlich weniger CO₂-Äquivalente (etwa 2 kg gegen 24 kg). Beim Tierwohl gibt es bei Erbsen kein direktes Problem. Dass ich Preis und Klima so stark gewichte, ist mein Werturteil. Wer mehr Wert auf andere Aminosäuren oder Geschmack legt, kann anders entscheiden.\n\nBeim Hähnchen fehlt mir die Information zur Haltung. Auf meiner Packung stand keine Haltungsform. Ich bräuchte die Haltungsstufe, Platz pro Tier, Mastdauer und Herkunft des Betriebs. Ohne diese Angaben kann ich das Tierwohl nicht bewerten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Proteinquellen nachhaltig und quellenkritisch bewerten“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Quellen geprüft:** Du hast zwei eigene Angebote mit Anbieter, Datum und Fundort dokumentiert. Dabei hast du richtig gesehen, dass die Nährwerttabelle Pflicht und damit verlässlicher ist als Werbeaussagen. Du hast auch bemerkt, dass der Preis nur an diesem Tag gilt und der Händler verkaufen will.\n- **Gleiche Eiweißmengen verglichen:** Du kommst auf 3,98 € für Erbsen und 5,22 € für Hähnchen je 100 g Eiweiß. Den Gleichstandspreis von 3,66 € für die Hähnchenpackung hast du mit einer Gegenprobe bestätigt. Beim Klima kommst du auf etwa 2 kg gegen 24 kg CO₂-Äquivalente je 100 g Eiweiß.\n- **Daten kritisch eingeordnet:** Du hast erkannt, dass der ifeu-Wert für Hähnchen ein Durchschnitt ist und nicht genau dein Filet beschreibt.\n- **Begründet entschieden:** Deine Wahl begründest du mit Preis, Klima und Tierwohl. Die Gewichtung hast du ausdrücklich als Werturteil benannt. Außerdem hast du genau benannt, welche Haltungsangaben dir fehlen.\n\nAls Nächstes steht im Curriculum die Prüfung „Was darf die zweite Packung kosten?“ an. Passt das für dich, oder möchtest du vorher noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "64a5bb87-358d-5a22-958a-f66ba5521cd5",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "64a5bb87-358d-5a22-958a-f66ba5521cd5",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2661162a-f88b-5109-8655-51b9a7b6a18f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was darf die zweite Packung kosten?\n\nDas ist eine Prüfung (Klausurform, maximal **12 Punkte**). Du bearbeitest alles allein und gibst einmal ab. Vor der Abgabe kann ich nichts prüfen, bestätigen oder Hinweise geben. Du kannst mir deine Antworten schriftlich schicken, und bei Bedarf in mehreren Nachrichten. Sag mir dann bitte, wenn du fertig bist.\n\n---\n\n**Aufgabe**\n\nDie Schulküche vergleicht zwei erfundene Angebote. Beide Angaben zum Eiweiß gelten für die Ware beim Einkauf. Tofu wird aus Sojabohnen hergestellt.\n\n| Ware | Inhalt | Eiweißanteil | Preis |\n| --- | --- | --- | --- |\n| Tofu | 300 g | 15 % | 2,43 EUR |\n| Schweinefleisch ohne Knochen | 450 g | 20 % | 4,32 EUR |\n\n**A · Der Einkauf.**\nDie Küche will mit Tofu so viel Eiweiß einkaufen wie mit einer Packung Fleisch. Nur die zweite Packung Tofu gibt es billiger.\n\n- Wie viel darf diese zweite Packung höchstens kosten, wenn die Küche insgesamt nicht mehr als für das Fleisch ausgeben will? Zeige den Rechenweg.\n- Wie viel mehr oder weniger zahlt die Küche für diese Eiweißmenge vor dem Rabatt mit Tofu?\n\nSuche selbst zwei echte Quellen verschiedener Herausgeber.\n\n- Finde in einer davon vergleichbare Zahlen zum Flächenbedarf oder zur Süßwasserentnahme für beide Waren bei gleicher Eiweißmenge.\n- Suche in der anderen einen Befund dazu, wie die Haltung das Wohl von Schweinen beeinflusst.\n- Halte die Belege mit Verfasser, Titel, Datum und Adresse fest.\n\nPrüfe beide Quellen.\n\n- Woran erkennst du, ob die Angaben fachlich stimmen und verlässlich sind?\n- Was will der Herausgeber erreichen?\n- Was wurde wie untersucht, und welchen Schluss lassen die Daten für diesen Einkauf tatsächlich zu?\n- Nenne in jeder Quelle die Stelle, an der du nachgesehen hast.\n\nWelche Ware würdest du vor dem Rabatt wählen?\n\n- Wäge mit deinen Belegen die Umweltfolgen und das Tierwohl gegen den Preis ab.\n- Begründe, was für dich am schwersten wiegt.\n- Welche zusätzliche Auskunft würdest du vom Lieferanten einholen?\n\n**B · Mehr Eiweiß nach dem Quellen?**\nIn einer erfundenen Anzeige für getrocknete Sojastückchen liest du dieses Versprechen:\n\n> „Aus 80 g werden mit Wasser 240 g. Dreimal so viel auf der Waage, dreimal so viel Eiweiß für dein Geld!“\n\nLaut Etikett enthalten die trockenen Stückchen 48 % Eiweiß, die gequollenen 16 %. Es kommt nur Wasser hinzu, nichts wird abgegossen.\n\n- Prüfe beide Teile des Versprechens mit einer Rechnung.\n- Formuliere eine sachlich richtige Zeile für die Anzeige.\n\n---\n\nWenn du nicht weiterkommst, kannst du abgeben, was du hast. Es wird dann so bewertet, wie es ist. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Heute hast du das Lernziel zu den Proteinquellen gemeistert. Die Prüfung „Was darf die zweite Packung kosten?“ bleibt offen, und du kannst sie jederzeit neu beginnen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Was darf die zweite Packung kosten?\n\nDas ist eine Prüfungsaufgabe, wie eine Klausur. Du bearbeitest alles allein und gibst am Ende **einmal** alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder kommentieren und gebe auch keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Die Höchstpunktzahl beträgt **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nDie Schulküche vergleicht zwei erfundene Angebote. Beide Angaben zum Eiweiß gelten für die Ware beim Einkauf. Tofu wird aus Sojabohnen hergestellt.\n\n| Ware | Inhalt | Eiweißanteil | Preis |\n| --- | --- | --- | --- |\n| Tofu | \\(300\\,\\mathrm{g}\\) | \\(15\\,\\%\\) | \\(2{,}43\\,\\mathrm{EUR}\\) |\n| Schweinefleisch ohne Knochen | \\(450\\,\\mathrm{g}\\) | \\(20\\,\\%\\) | \\(4{,}32\\,\\mathrm{EUR}\\) |\n\n**A · Der Einkauf.**\nDie Küche will mit Tofu so viel Eiweiß einkaufen wie mit einer Packung Fleisch. Nur die zweite Packung Tofu gibt es billiger. Wie viel darf diese zweite Packung höchstens kosten, wenn die Küche insgesamt nicht mehr als für das Fleisch ausgeben will? Zeige den Rechenweg. Wie viel mehr oder weniger zahlt die Küche für diese Eiweißmenge vor dem Rabatt mit Tofu?\n\nSuche selbst zwei echte Quellen verschiedener Herausgeber.\n- Finde in einer davon vergleichbare Zahlen zum Flächenbedarf oder zur Süßwasserentnahme für beide Waren bei gleicher Eiweißmenge.\n- Suche in der anderen einen Befund dazu, wie die Haltung das Wohl von Schweinen beeinflusst.\n- Halte die Belege mit Verfasser, Titel, Datum und Adresse fest.\n\nPrüfe beide Quellen. Woran erkennst du, ob die Angaben fachlich stimmen und verlässlich sind? Was will der Herausgeber erreichen? Was wurde wie untersucht, und welchen Schluss lassen die Daten für diesen Einkauf tatsächlich zu? Nenne in jeder Quelle die Stelle, an der du nachgesehen hast.\n\nWelche Ware würdest du vor dem Rabatt wählen? Wäge mit deinen Belegen die Umweltfolgen und das Tierwohl gegen den Preis ab. Begründe, was für dich am schwersten wiegt. Welche zusätzliche Auskunft würdest du vom Lieferanten einholen?\n\n**B · Mehr Eiweiß nach dem Quellen?**\nIn einer erfundenen Anzeige für getrocknete Sojastückchen liest du dieses Versprechen:\n\n„Aus \\(80\\,\\mathrm{g}\\) werden mit Wasser \\(240\\,\\mathrm{g}\\). Dreimal so viel auf der Waage, dreimal so viel Eiweiß für dein Geld!“\n\nLaut Etikett enthalten die trockenen Stückchen \\(48\\,\\%\\) Eiweiß, die gequollenen \\(16\\,\\%\\). Es kommt nur Wasser hinzu, nichts wird abgegossen.\n\nPrüfe beide Teile des Versprechens mit einer Rechnung. Formuliere eine sachlich richtige Zeile für die Anzeige.\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Schreib dazu, dass es die ganze Abgabe ist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das ist meine vollständige Abgabe.\n\n**A · Der Einkauf**\n\n*Rechenweg*\n- Eiweiß pro Tofupackung: 300 g · 0,15 = 45 g.\n- Eiweiß pro Fleischpackung: 450 g · 0,20 = 90 g.\n- Für 90 g Eiweiß aus Tofu brauche ich 90 g : 45 g = 2 Packungen Tofu, also 600 g.\n- Das Fleisch kostet 4,32 EUR. Die erste Tofupackung kostet 2,43 EUR.\n- Höchstpreis der zweiten Packung: 4,32 EUR − 2,43 EUR = **1,89 EUR**.\n- Vor dem Rabatt kosten 2 Packungen Tofu 2 · 2,43 EUR = 4,86 EUR.\n- Differenz: 4,86 EUR − 4,32 EUR = **0,54 EUR**. Mit Tofu zahlt die Küche vor dem Rabatt 0,54 EUR mehr.\n- Probe: 2,43 EUR + 1,89 EUR = 4,32 EUR. Das passt.\n\n*Quellen*\n1. Our World in Data (Betreuung: Hannah Ritchie): „Land use per 100 grams of protein\". Die Daten stammen von Poore & Nemecek 2018 in *Science* 360(6392), S. 987–992. Die Seite wurde zuletzt am 8. Oktober 2019 aktualisiert, das Referenzjahr ist 2010.\n   Adresse: https://ourworldindata.org/grapher/land-use-per-gram-of-protein-by-food-type\n   Die Zahlen habe ich aus der CSV-Datei der Seite gelesen: https://ourworldindata.org/grapher/land-use-protein-poore.csv\n   Dort stehen **Tofu 2,2 m²** und **Schweinefleisch 10,73 m²** pro 100 g Protein.\n2. EFSA (Europäische Behörde für Lebensmittelsicherheit), Gremium für Tiergesundheit und Tierschutz: „Welfare of pigs on farm\", laienverständliche Zusammenfassung vom 22. Juli 2022. Einzelne Autoren nennt die Seite nicht.\n   Adresse: https://www.efsa.europa.eu/ga/node/16903\n   Die ganze Stellungnahme (EFSA Journal 2022;20(8):7421) konnte ich nicht öffnen, sie war gesperrt (Fehler 403). Gelesen habe ich nur die Zusammenfassung.\n\nBei Our World in Data fand ich die Wasserwerte nicht auf der Seite selbst. Ich nutze deshalb nur den Flächenbedarf und keine Zahlen, die ich nicht selbst gelesen habe. Mehrere PDFs von Landesbehörden konnte ich nicht lesen, weil nur der Rohdatenstrom ankam. Ich nutze sie nicht.\n\n*Flächenbedarf für 90 g Eiweiß*\n- Tofu: 2,2 m² · 0,9 = 1,98 m², also etwa 2 m².\n- Schwein: 10,73 m² · 0,9 ≈ 9,7 m².\n- Schweinefleisch braucht damit etwa das Fünffache an Fläche (9,7 : 1,98 ≈ 4,9).\n\n*Prüfung der Quellen*\n- **Our World in Data**\n  - Woran ich Verlässlichkeit erkenne: Die Seite nennt eine Originalstudie in einer Fachzeitschrift. Das ist eine Metaanalyse von 570 Studien mit rund 38 700 Betrieben in 119 Ländern. Auch Referenzjahr und Aktualisierungsdatum stehen dabei.\n   - Was der Herausgeber will: Die Seite will Daten verständlich aufbereiten und informieren. Es ist eine Forschungs- und Bildungsplattform, die nichts verkauft. Sie hat aber eine erkennbar umweltbezogene Perspektive.\n   - Was untersucht wurde: globale Mittelwerte über sehr viele Betriebe. Die Seite zeigt weder Streuung noch Unsicherheit.\n   - Was die Daten für den Einkauf zulassen: Sie zeigen die Größenordnung. Sie sagen aber nichts über diesen Lieferanten, diesen Tofu oder dieses Fleisch.\n   - Wo ich nachgesehen habe: im Abschnitt „About this data\" mit den Angaben zu Methode, Referenzjahr und Aktualisierung, und in der CSV-Datei.\n- **EFSA**\n  - Woran ich Verlässlichkeit erkenne: Der Herausgeber ist eine EU-Behörde mit einem Expertengremium. Quelle, Methode und Einschränkungen stehen offen dabei.\n  - Was der Herausgeber will: Er berät die EU-Politik wissenschaftlich, zum Beispiel zum Verzicht auf Schwanzkupieren. Er verkauft nichts.\n  - Was untersucht wurde: Das Gremium wertete Literatur, frühere EFSA-Ergebnisse und eine Konsultation aus. Es gab Expertenurteile ab. Die Literatursuche war auf Englisch beschränkt. Für quantitative Schlüsse waren die Daten knapp.\n  - Befund: Ein geringes Platzangebot, viel Spaltenboden, schlechte Luft und fehlendes Beschäftigungsmaterial erhöhen das Risiko für Schwanzbeißen. Beschäftigungsmaterial wie langes Stroh senkt es. Die Haltung beeinflusst das Wohl der Schweine also deutlich.\n  - Was die Daten für den Einkauf zulassen: Sie sagen, worauf es bei der Haltung ankommt. Wie die Schweine unseres Lieferanten gehalten wurden, sagen sie nicht.\n  - Wo ich nachgesehen habe: in den Abschnitten zu Beschäftigungsmaterial, Schwanzbeißen und Methode der Zusammenfassung.\n\n*Meine Wahl vor dem Rabatt*\nIch würde Tofu wählen, auch wenn er vor dem Rabatt 0,54 EUR mehr kostet. Das sind 0,54 : 4,32 = 12,5 % Aufpreis. Dafür braucht Tofu laut den Mittelwerten etwa ein Fünftel der Fläche. Bei Schweinen hängt das Wohl stark von der Haltung ab. Bei einem Fleischangebot ohne Angabe zur Haltung weiß ich das nicht.\nAm schwersten wiegt für mich der Flächenbedarf. Er ist mit Zahlen belegt und der Unterschied ist groß. Das Tierwohl gewichte ich nur etwas geringer. Sicher beurteilen kann ich es erst, wenn ich weiß, wie dieses Fleisch erzeugt wurde. Der Mehrpreis von 0,54 EUR ist dagegen klein.\n\n*Zusätzliche Auskunft vom Lieferanten*\n- Bei den Schweinen: Haltungsform, Platz pro Tier, Beschäftigungsmaterial, ob die Schwänze kupiert wurden, und Herkunft des Futters.\n- Beim Tofu: Herkunft der Sojabohnen. Es geht darum, ob sie aus Europa kommen oder aus Gebieten, für die Wald gerodet wurde.\n\n**B · Mehr Eiweiß nach dem Quellen?**\n\n*Rechnung*\n- Trocken: 80 g · 0,48 = 38,4 g Eiweiß.\n- Gequollen: 240 g · 0,16 = 38,4 g Eiweiß.\n- Erster Teil: Aus 80 g werden 240 g. Das ist das Dreifache auf der Waage und stimmt.\n- Zweiter Teil: Das Eiweiß ist gleich geblieben (38,4 g). Es ist nur auf dreimal so viel Gewicht verteilt, deshalb sinkt der Anteil von 48 % auf 16 % (48 % : 3 = 16 %). Das Wasser enthält kein Eiweiß. „Dreimal so viel Eiweiß\" ist **falsch**.\n- Probe: Wasser = 240 g − 80 g = 160 g. Es kommt nur Wasser hinzu, also bleibt die Eiweißmenge gleich.\n\n*Sachlich richtige Zeile für die Anzeige*\n„Aus 80 g trockenen Sojastückchen werden mit Wasser 240 g. Das Gewicht verdreifacht sich, die Eiweißmenge bleibt gleich bei 38 g. Gequollen sind es 16 g Eiweiß pro 100 g statt 48 g.\"\n\nDas war meine ganze Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Die Prüfung ist bestanden, und das Lernziel „Was darf die zweite Packung kosten?“ ist als gemeistert gespeichert.\n\n**A · Der Einkauf (9 von 9 Punkten)**\n- **Höchstpreis und Aufpreis (3 von 3):** Dein Rechenweg stimmt. Das Fleisch liefert 90 g Eiweiß, eine Packung Tofu 45 g, also brauchst du zwei Packungen. Die zweite darf höchstens 1,89 EUR kosten. Vor dem Rabatt zahlt die Küche mit Tofu 0,54 EUR mehr. Die Probe, die du dazugeschrieben hast, ist ein guter Abschluss.\n- **Quellen prüfen (3 von 3):**\n  - Du hast zwei Herausgeber mit Titel, Datum, Adresse und Fundstelle genannt.\n  - Du hast für beide beurteilt, was sie erreichen wollen, wie sie untersucht haben und was sich daraus für diesen Einkauf folgern lässt.\n  - Besonders gut ist, dass du offen gesagt hast, was du nicht lesen konntest: die gesperrte EFSA-Stellungnahme und die Wasserwerte. Du hast nur Zahlen verwendet, die du selbst gesehen hast.\n- **Abwägen (3 von 3):**\n  - Du hast den Aufpreis von 12,5 % mit dem rund fünffachen Flächenbedarf und dem Befund zur Schweinehaltung verglichen.\n  - Du hast begründet, dass für dich der Flächenbedarf am schwersten wiegt.\n  - Deine Fragen an den Lieferanten sind konkret, zum Beispiel zu Platz pro Tier, Beschäftigungsmaterial und Herkunft der Sojabohnen.\n\n**B · Sojastückchen (3 von 3 Punkten)**\n- Du hast mit 38,4 g Eiweiß vor und nach dem Quellen gezeigt, dass sich nur das Gewicht verdreifacht. Die Eiweißmenge bleibt gleich, und der Anteil sinkt deshalb von 48 % auf 16 %.\n- Deine Anzeigenzeile ist sachlich richtig.\n\nDie Musterlösung geht genauso vor und kommt zu denselben Ergebnissen. Dein Abgleich der Mittelwerte auf 90 g Eiweiß (etwa 2 m² gegen 9,7 m²) war eine sinnvolle Ergänzung.\n\nMöchtest du jetzt weitermachen, oder hast du noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2661162a-f88b-5109-8655-51b9a7b6a18f",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "land use per 100g protein tofu pig meat freshwater withdrawals per 100g protein Our World in Data",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Haltung Schweine Tierwohl Studie Stroh Beschäftigung Schwanzbeißen Haltungssystem Befund",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://ourworldindata.org/grapher/land-use-per-gram-of-protein-by-food-type",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.ml.niedersachsen.de/download/201417/[opaque:c4af124ae76a4f34].pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://ourworldindata.org/grapher/land-use-protein-poore.csv",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.landwirtschaft.sachsen.de/download/MeyerZukStall_Fachinfo.pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://ourworldindata.org/grapher/freshwater-withdrawals-per-100g-protein-poore.csv",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "EFSA scientific opinion welfare of pigs farming systems tail biting enrichment material findings",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://efsa.europa.eu/en/efsajournal/pub/7421",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://ourworldindata.org/grapher/water-use-protein-poore",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://efsa.onlinelibrary.wiley.com/doi/10.2903/j.efsa.2022.7421",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://ourworldindata.org/grapher/water-use-per-100g-protein-poore.csv",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.efsa.europa.eu/ga/node/16903",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://ourworldindata.org/grapher/freshwater-withdrawals-per-100g-protein",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 91.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung, die Punkte und die Rückmeldung. Ich habe dazu keine offene Frage mehr. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Dein Lernplan ist aktuell nicht aktiv, und es ist gerade kein Lernziel offen. Deshalb wähle ich das nächste Thema nicht für dich aus. Du kannst zwischen diesen Lernbereichen wählen:\n\n1. **Lebensmittel**: der Bereich, zu dem auch die gerade bestandene Prüfung gehört.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie**: der gesamte Fachbereich, in zwei veröffentlichten Varianten.\n\nWelchen Bereich möchtest du als Nächstes angehen? Wenn du keine Vorliebe hast, wäre „Lebensmittel“ naheliegend, weil du dort gerade im Thema bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Lebensmittel**, weil du das als nächsten Schritt nennst und ich dort gerade im Thema bin. Ich möchte dort gern weiterlernen.",
+   "coach": [
+    "Im Bereich **Lebensmittel** kannst du jetzt mit diesen Lernzielen beginnen:\n\n1. **Lebensmittelzusammensetzung recherchieren und kategorisieren**: Du recherchierst die Zusammensetzung von Lebensmitteln und ordnest sie nach chemisch begründeten Kriterien.\n2. **Massenanteile berechnen und deuten**: Du berechnest den Massenanteil eines Stoffes aus den Massen der Bestandteile. Das bereitet das Kursziel „Stoffgemische qualitativ und quantitativ analysieren“ vor.\n3. **Neutralisation auf Teilchenebene erklären**: Du erklärst Neutralisationen, etwa bei Antazida. Das bereitet das Kursziel „Verdauungssäfte chemisch erklären“ vor.\n4. **Konservierungsmethoden vergleichen**: Du vergleichst historische und moderne Verfahren der Konservierung und ihre Risiken.\n5. **Ascorbinsäure nachweisen**: Du führst einen Nachweis durch und erklärst die Farbänderung und die antioxidative Wirkung.\n6. **Vorgegebenen Paraben-Ester quantitativ bestimmen (LK)**: Du wählst ein Verfahren, planst Kontrollproben und bestimmst den Gehalt aus Messdaten.\n\nMein Vorschlag ist **Massenanteile berechnen und deuten**. Du hast diese Rechnung in der Prüfung gerade angewendet, und sie ist die Vorbereitung für die quantitativen Ziele, zum Beispiel Nr. 6. Es kommt aber ganz auf deine Interessen an.\n\nWelches Lernziel möchtest du angehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:9d7e36c2-31f8-5679-bac5-658e463194ff"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 7
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Massenanteile berechnen und deuten**, weil du das als nächsten Schritt vorschlägst. Ich möchte damit gern weiterlernen.",
+   "coach": [
+    "Dein aktives Lernziel: Massenanteile berechnen und deuten\n\n**Worum es geht:** Wie viel Kochsalz steckt in einem halben Kilogramm Kochsalzlösung, wie sie im Krankenhaus verwendet wird? Auf dem Infusionsbeutel steht, dass in 100 mL Lösung 0,9 g Kochsalz sind. Für den Überschlag nehmen wir an, dass 100 mL Lösung etwa 100 g wiegen.\n\n**Der Massenanteil** sagt dir, welcher Teil der gesamten Masse auf einen Stoff entfällt:\n\nMassenanteil = Masse des Stoffes : Masse des ganzen Gemisches\n\nBei einer Lösung zählt der gelöste Stoff zur Gesamtmasse dazu.\n\n**Vergleich:**\n- 20 g Kochsalz und 80 g Wasser wiegen zusammen 100 g. Der Massenanteil ist 20 g : 100 g = 20 %.\n- Bei 20 g Kochsalz und 100 g Wasser sind es 120 g. Der Massenanteil ist 20 g : 120 g ≈ 16,7 %.\n- Wer nur durch die Wassermasse teilt, vergisst das Kochsalz auf der Waage.\n\n**Zurück zum Krankenhaus:** 0,9 g Kochsalz auf rund 100 g Lösung ergeben etwa 0,9 %. Ein halbes Kilogramm sind 500 g, also das Fünffache. Darin stecken etwa 4,5 g Kochsalz und rund 495,5 g Wasser.\n\nDas ist eine Rechenaufgabe. Die Lösung im Tropf am Krankenhausbett ist keimfrei. Eine selbst gemischte Lösung gehört nie in Wunden oder Augen.\n\n**Jetzt bist du dran, Aufgabe „Honig im Fruchtjoghurt“:**\nEin Beispielrezept für Fruchtjoghurt nennt 136 g Naturjoghurt, 40 g Fruchtmus und 24 g Honig. Alles ist gleichmäßig verrührt. Rechne nur mit dem Rezept.\n\n1. Wie groß ist der Massenanteil von Honig?\n2. Wie viel Honig steckt in einem Löffel mit 25 g der Mischung?\n3. Das Rezept soll mehr Portionen ergeben. Die Honigmenge bleibt gleich. Wie viel Naturjoghurt muss zur gesamten ursprünglichen Mischung dazu, damit der Honig noch 4 % der Masse ausmacht?\n\nSchreib mir deinen Rechenweg mit auf. Wenn du vorher eine Frage zum Massenanteil hast, stell sie gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9fa7d857-451a-5c1b-b6f4-d4ff97d7f39f"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4aeced1e-15cd-58df-83f7-68e2531c2d32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 7.1
+   }
+  }
+ ]
+}

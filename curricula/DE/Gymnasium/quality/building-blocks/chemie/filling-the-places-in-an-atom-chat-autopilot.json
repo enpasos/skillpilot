@@ -1,0 +1,1033 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "8a2b17a1-1a40-5f78-9f44-d88b8eb0a896",
+ "label": "filling-the-places-in-an-atom",
+ "title": "Plätze im Atom vergeben",
+ "taskId": "cdf93826-b189-5193-8d09-caf733b762f5",
+ "contentSha256": "sha256:eef10d98e8d32bdf8a98311a77441e269c6d82d1a27d19cba0440db01d93924b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order filling-the-places-in-an-atom: goals outside the block became active before its closing task: 2c00a9c4-b290-5e7a-8997-445dee0e2821"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7e60dd322a52a6f66a3dc006d236bc680f3dc62608d4f07eeef51e4b9c44a52c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-37630446",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "filling-the-places-in-an-atom"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 15,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-37630446/autopilot/walk-autopilot-transcript-15.json",
+   "finalSha256": "sha256:e6707f68bdc8af1346369f6afc5c9a19b64af0091c842b0e040522525586bd8f",
+   "sha256": "sha256:2bf7bfef17281b002a1fbcf7e58801e6fab3380be771aff750e858691398ac58",
+   "bytes": 57737,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 20,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "2c00a9c4-b290-5e7a-8997-445dee0e2821"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cdf93826-b189-5193-8d09-caf733b762f5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:04973ee22ba0f918031689eea417dd9b54d9d3ee0b40dea89d6988d35e0091ee",
+    "rubricRevision": "sha256:ea922073c1b56d0115ed76f74b2f653d7c26300fb87058dd638e001e29f3a0b9",
+    "fingerprint": "sha256:3b459d04ae711539ebd7896dda21a5aca56474cfe7a10eb2d9580baa01d0bbbe",
+    "passedAt": "2026-12-24T19:53:06.351324Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 0.984,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:04973ee22ba0f918031689eea417dd9b54d9d3ee0b40dea89d6988d35e0091ee",
+    "rubricRevision": "sha256:ea922073c1b56d0115ed76f74b2f653d7c26300fb87058dd638e001e29f3a0b9",
+    "fingerprint": "sha256:3b459d04ae711539ebd7896dda21a5aca56474cfe7a10eb2d9580baa01d0bbbe",
+    "passedAt": "2026-12-24T19:53:06.351324Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "toTitle": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 14,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "2c00a9c4-b290-5e7a-8997-445dee0e2821",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "cdf93826-b189-5193-8d09-caf733b762f5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 14,
+   "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:49:06.769Z",
+   "endedAt": "2026-12-24T19:50:12.191Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:50:13.527Z",
+   "endedAt": "2026-12-24T19:53:50.028Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3bc48951-025c-5144-99b1-924db611a5f9": "Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen",
+  "a138d7bf-163a-59e0-a50a-8438ef4f5168": "Ionenladungen von Nebengruppenelementen orbitalenergetisch begründen",
+  "cdf93826-b189-5193-8d09-caf733b762f5": "Die Lücken in der fünften Zeile",
+  "2c00a9c4-b290-5e7a-8997-445dee0e2821": "Eisen- und Kupfer-Ionen im Orbitalmodell beurteilen",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung"
+ },
+ "cost": {
+  "coachUsd": 1.0104,
+  "learnerUsd": 0.4232,
+  "totalUsd": 1.4336
+ },
+ "startedAt": "2026-12-24T19:49:06.769Z",
+ "finishedAt": "2026-12-24T19:53:50.028Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Willkommen zurück! In dieser Einheit ist eine Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht üben. Sag mir danach einfach Bescheid, dann machen wir mit deinem aktuellen Lernziel weiter: „Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "8a2b17a1-1a40-5f78-9f44-d88b8eb0a896",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "3bc48951-025c-5144-99b1-924db611a5f9",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die Lernkarte geübt und bewertet. Ich bin bereit für das Lernziel „Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen“, wie geht es weiter?",
+   "coach": [
+    "Dein aktives Lernziel: Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen\n\nEine alte Straßenlampe mit Natriumdampf leuchtet gelb. Im Spektrum siehst du bei genauem Hinsehen zwei Linien, bei 589,0 nm und bei 589,6 nm. Beide gehören zum Übergang von 3p nach 3s. Die Linien unterscheiden sich nur um etwa 0,002 eV, aber sie lassen sich trennen.\n\nDer Spin ist die vierte Quantenzahl und erklärt diese Aufspaltung. Das Elektron wirkt wie ein winziger Magnet, und m_s kann +½ oder −½ sein. Mit der Bahnbewegung in 3p kann der Spin auf zwei Arten zusammenwirken. Daraus ergeben sich zwei dicht benachbarte Energien. Zwei Linien bedeuten aber nicht zwei Orbitale: Für p gilt m_l = −1, 0, +1, also drei Orbitale.\n\nAus dem Pauli-Prinzip folgt, dass zwei Elektronen nie in allen vier Quantenzahlen übereinstimmen dürfen. In ein Orbital passen deshalb nur zwei Elektronen, und sie haben entgegengesetzten Spin. Damit ergeben s, p, d und f die Zahlen 2, 6, 10 und 14 für die Spalten der Blöcke. Beim Befüllen gilt das Aufbauprinzip: erst die energetisch tiefsten Plätze, also 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p und so weiter. Nach der Hundschen Regel besetzt du gleichwertige Orbitale erst einzeln mit gleichem Spin. Schwefel (16 Elektronen) hat 1s² 2s² 2p⁶ 3s² 3p⁴. In 3p stehen drei Pfeile nach oben und ein vierter nach unten.\n\n**Deine Aufgabe** (bitte selbstständig lösen):\n\n1. Beim Kalium gehören die Linien bei 766,5 nm und 769,9 nm beide zum Übergang von 4p auf dasselbe Niveau in 4s.\n   - Berechne die Lichtenergien mit 1240 eV·nm geteilt durch die Wellenlänge. Runde erst auf drei Nachkommastellen, dann auf eine.\n   - Warum könnte jemand in der groben Tabelle die Aufspaltung übersehen?\n   - Wie erklärt der Spin die Aufspaltung hier und bei der Natrium-Doppellinie? Ordne jeder Linie einen Wert von m_s zu, wenn du kannst.\n2. Brom hat die Ordnungszahl 35. Bis einschließlich 3p sind 18 Elektronen untergebracht.\n   - Wo steht Brom im p-Block? Begründe mit Aufbauprinzip und Hundscher Regel.\n   - Gib für beide Elektronen eines Paars in 4p die vier Quantenzahlen an.\n   - Wie lässt der Spin nach dem Pauli-Prinzip Platz für ein zweites Elektron im selben Orbital? Warum passt kein drittes hinein? Folgt das schon aus der Doppellinie?\n3. Wie ändert sich die Zahl der ungepaarten Elektronen, wenn ein Bromatom ein Elektron aufnimmt? Begründe.\n\nSchreib mir gern auch Teillösungen oder Fragen, wenn du irgendwo hängst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\nRechnung (E = 1240 eV·nm / λ):\n- 766,5 nm: 1240 / 766,5 = 1,61774 eV, gerundet auf 3 Stellen 1,618 eV\n- 769,9 nm: 1240 / 769,9 = 1,61060 eV, gerundet auf 3 Stellen 1,611 eV\n- Der Unterschied beträgt etwa 0,007 eV.\n- Auf eine Nachkommastelle gerundet sind beide Werte 1,6 eV, der Unterschied ist dann 0.\n\nWarum man die Aufspaltung übersehen kann: Die Aufspaltung (etwa 0,007 eV) ist viel kleiner als die Rundungsstufe von 0,1 eV. In einer groben Tabelle oder einem groben Schema liegen beide Linien deshalb auf demselben Wert und sehen wie eine einzige aus.\n\nErklärung mit dem Spin: Das 4p-Elektron hat Bahnbewegung (l = 1). Der Spin kann sich mit ihr auf zwei Arten koppeln, parallel oder antiparallel. Das ergibt zwei dicht benachbarte Energien im 4p-Niveau. Das 4s-Niveau (l = 0) hat keine Bahnbewegung und spaltet daher nicht auf. Es gibt also zwei Übergänge, 4p(a) → 4s und 4p(b) → 4s, und damit zwei Linien. Bei Natrium ist es genauso mit 3p → 3s.\n\nZuordnung: Die kürzere Wellenlänge (766,5 nm) hat die größere Energie. Ich ordne ihr den Zustand mit m_s = +½ zu und der Linie bei 769,9 nm den mit m_s = −½. Ich bin mir nicht sicher, ob diese Zuordnung stimmt, denn m_s allein legt die Kopplung nicht eindeutig fest. Wichtig ist, dass es zwei Spinorientierungen gibt.\n\n**Aufgabe 2**\n\nElektronenkonfiguration: Nach 3p (18 Elektronen) kommt 4s² (20), dann 3d¹⁰ (30), dann 4p⁵ (35).\nBrom = [Ar] 4s² 3d¹⁰ 4p⁵.\n- Brom steht in Periode 4, im p-Block, in der 7. Hauptgruppe, also in der 5. von 6 p-Spalten.\n- Nach der Hundschen Regel werden die drei 4p-Orbitale zuerst einzeln besetzt, dann paart sich:\n  ↑↓ ↑↓ ↑\n- Das sind zwei Paare und ein ungepaartes Elektron.\n\nQuantenzahlen eines Paars im ersten 4p-Orbital:\n- Elektron 1: n = 4, l = 1, m_l = −1, m_s = +½\n- Elektron 2: n = 4, l = 1, m_l = −1, m_s = −½\n\nPauli-Prinzip: Zwei Elektronen im selben Orbital haben dieselben n, l und m_l. Sie dürfen sich nur im Spin unterscheiden. Weil m_s nur zwei Werte hat (+½ und −½), passen genau zwei Elektronen hinein. Ein drittes würde in allen vier Quantenzahlen mit einem der beiden übereinstimmen, das ist verboten.\n\nFolgt das schon aus der Doppellinie? Nein. Die Doppellinie zeigt nur, dass es zwei Spinzustände gibt und dass sie sich energetisch leicht unterscheiden. Dass nie mehr als zwei Elektronen in ein Orbital passen, ist eine eigene Regel, nämlich das Pauli-Prinzip. Außerdem sind zwei Linien nicht zwei Orbitale, denn p hat drei Orbitale.\n\n**Aufgabe 3**\n\nEin Bromatom hat 1 ungepaartes Elektron (4p⁵). Nimmt es ein Elektron auf, wird daraus Br⁻ mit 4p⁶. Das Elektron füllt das einzige halb besetzte 4p-Orbital und paart sich dort mit entgegengesetztem Spin. Dann sind alle drei 4p-Orbitale doppelt besetzt, es gibt 0 ungepaarte Elektronen. Die Zahl sinkt also von 1 auf 0. Br⁻ hat dieselbe Konfiguration wie Krypton.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Quantenzahlen und Besetzungsregeln zur PSE-Anordnung nutzen“ ist gespeichert. Nach meiner Einschätzung hast du es gemeistert.\n\n**Aufgabe 1**\n- Deine Energien (1,618 eV und 1,611 eV) stimmen. Auch dein Rundungsargument passt: Der Unterschied von etwa 0,007 eV verschwindet bei einer Nachkommastelle.\n- Du hast die Aufspaltung richtig auf die Kopplung von Spin und Bahnbewegung im 4p-Niveau zurückgeführt. 4s hat l = 0 und spaltet deshalb nicht auf.\n- Dass du die Zuordnung der m_s-Werte zu den Linien nur vorsichtig angegeben hast, war ebenfalls richtig. Der Spin legt nur fest, dass es zwei Einstellungen gibt. Welche Linie zu welchem Vorzeichen gehört, ergibt sich daraus nicht.\n\n**Aufgabe 2**\n- Du hast Brom über die Füllfolge als [Ar] 4s² 3d¹⁰ 4p⁵ eingeordnet. Es steht in Periode 4 an der 5. von 6 Stellen im p-Block, mit einem ungepaarten Elektron.\n- Die Quantenzahlen des Paars in 4p sind korrekt, und die Pauli-Begründung stimmt.\n- Du hast auch sauber getrennt, dass die Doppellinie zwei Spinzustände zeigt. Die Grenze von zwei Elektronen pro Orbital kommt dagegen allein aus dem Pauli-Prinzip.\n\n**Aufgabe 3**\n- Beim Übergang von Br zu Br⁻ sinkt die Zahl der ungepaarten Elektronen von 1 auf 0. Br⁻ hat die Krypton-Konfiguration.\n\nDas nächste Thema wäre „Ionenladungen von Nebengruppenelementen orbitalenergetisch begründen“. Es geht um die Frage, warum Eisen zwei verschiedene Ionen bildet, Natrium aber nur eines. Außerdem ist wieder eine Lernkarte dieser Einheit fällig, die wir zuerst üben könnten.\n\nPasst das für dich, oder möchtest du noch beim aktuellen Ziel bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3bc48951-025c-5144-99b1-924db611a5f9",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 21.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für das heutige Lernen! Dein Fortschritt ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor wir mit dem neuen Lernziel weitermachen: In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie jetzt in der Kartenansicht durchgehen. Sag mir einfach Bescheid, wenn du fertig bist, dann geht es mit dem aktiven Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "8a2b17a1-1a40-5f78-9f44-d88b8eb0a896",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Lernkarte fertig und habe sie bewertet. Wir können mit dem aktiven Lernziel weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: Ionenladungen von Nebengruppenelementen orbitalenergetisch begründen\n\nLos geht's mit einer Frage. Auf zwei Gläsern im Chemieraum steht „Eisen(II)-chlorid“ und „Eisen(III)-chlorid“. Eisen bildet also zwei verschiedene Ionen, Natrium im Kochsalz aber nur eines.\n\nHast du schon eine Idee, woran das liegen könnte? Denk dabei an die Energie, die man braucht, um einem Atom ein Elektron nach dem anderen zu entziehen. Und wenn du lieber zuerst eine Erklärung mit einem Beispiel hören möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass bei Eisen die 4s- und die 3d-Elektronen energetisch sehr nah beieinander liegen. Deshalb kann Eisen erst die zwei 4s-Elektronen abgeben (Fe²⁺) und mit etwas mehr Energie auch noch ein 3d-Elektron (Fe³⁺). Bei Natrium kommt nach dem 3s-Elektron direkt die Neon-Edelgasschale, und die ist energetisch viel tiefer, deshalb gibt es nur Na⁺.",
+   "coach": [
+    "Das ist ein guter Ansatz, und er trägt schon viel.\n\n**Was stimmt:**\n- Bei Eisen geben zuerst die beiden 4s-Elektronen ab. Das ergibt Fe²⁺ mit [Ar] 3d⁶.\n- Bei Natrium folgt auf das 3s-Elektron die volle Neon-Schale darunter. Sie liegt energetisch viel tiefer, deshalb gibt es nur Na⁺. Ein Elektron daraus zu lösen kostet 47,3 eV, das 3s-Elektron nur 5,1 eV.\n\n**Was ich schärfen möchte:**\n- Bei Eisen ist die erste Ladung nicht der Knackpunkt. Wichtig ist, was die dritte Abgabe leicht macht. Fe²⁺ hat [Ar] 3d⁶, also ein Elektronenpaar und vier einzelne Elektronen in den fünf 3d-Orbitalen. Für 30,7 eV löst du ein Elektron aus dem Paar. Dann bleibt 3d⁵. Jedes Orbital trägt genau ein Elektron mit parallelem Spin, und keines muss sich ein Orbital teilen. Das ist die günstige halb besetzte Unterstufe. Die Frage ist also, warum bei Fe³⁺ gerade dieser Zustand entsteht, und nicht nur, dass 3d und 4s nah beieinander liegen.\n- Es gibt noch einen zweiten Beitrag, den du nicht erwähnt hast: die Umgebung. Wenn sich Wassermoleküle anlagern oder die Ionen ein Kristallgitter bilden, wird Energie frei. Das kann eine Ladung begünstigen, auch wenn die Elektronenkonfiguration allein sie nicht erklärt.\n\n**Aufgabe zum Selbstrechnen und Erklären:**\nEin freies Zinkatom hat 30 Elektronen. Die ersten drei Abgaben kosten der Reihe nach 9,4 eV, 18,0 eV und 39,7 eV. In einer Modellrechnung stehen insgesamt 45 eV für diese Schritte zur Verfügung.\n\n1. Welche höchste Ladung kannst du damit erreichen? Wie viel Energie fehlt bis zur nächsten Ladung? Belege es mit den Kosten der einzelnen Schritte.\n2. Erkläre mit den Orbitalen, warum die so erreichte Ladung bei Zink häufig ist und der nächste Schritt besonders viel Energie kostet. Wie viele Paare müsstest du auflösen, um von diesem Ion aus die Besetzung von Argon zu erreichen?\n3. Ein Modell für ein Salz berücksichtigt nur die drei angegebenen Energien. Welche Energie fehlt zum Beispiel noch? Warum kannst du aus der Rechnung allein keine Ladung für alle Salze vorschreiben?\n\nNimm dir Zeit und schreib mir deinen Lösungsweg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösungsweg**\n\n**1. Höchste erreichbare Ladung**\nIch addiere die Kosten schrittweise:\n- Zn → Zn⁺: 9,4 eV\n- Zn⁺ → Zn²⁺: 9,4 + 18,0 = 27,4 eV\n- Zn²⁺ → Zn³⁺: 27,4 + 39,7 = 67,1 eV\n\nMit 45 eV komme ich bis Zn²⁺, denn 27,4 eV ≤ 45 eV < 67,1 eV. Für Zn³⁺ fehlen 67,1 − 45 = 22,1 eV. Kontrolle: 45 − 27,4 = 17,6 eV bleiben übrig, der dritte Schritt kostet 39,7 eV, und 39,7 − 17,6 = 22,1 eV.\n\n**2. Erklärung mit den Orbitalen**\nZn hat [Ar] 3d¹⁰ 4s². Die beiden 4s-Elektronen werden zuerst abgegeben, das ergibt Zn²⁺ mit [Ar] 3d¹⁰. Dann sind alle fünf 3d-Orbitale voll besetzt, jedes mit einem Elektronenpaar. Diese abgeschlossene Unterschale ist besonders stabil, und deshalb ist Zn²⁺ häufig.\n\nFür die dritte Abgabe müsste ich ein Elektron aus dieser vollen 3d-Unterschale lösen. Danach wäre 3d⁹ nicht mehr abgeschlossen. Außerdem ist das 3d-Elektron stärker an den Kern gebunden als die 4s-Elektronen. Deshalb springt die Energie von 18,0 eV auf 39,7 eV.\n\nUm von Zn²⁺ aus die Besetzung von Argon zu erreichen, müsste ich alle zehn 3d-Elektronen entfernen, denn Argon hat kein 3d. Das sind 5 Paare, also 10 Elektronen.\n\n**3. Was im Modell fehlt**\nEs fehlen zum Beispiel die Gitterenergie, die beim Bilden des Kristallgitters frei wird, und die Hydratationsenergie, wenn sich Wassermoleküle anlagern. Außerdem fehlt die Energie, die man braucht, um das feste Zink in einzelne Atome zu überführen (Sublimationsenergie).\n\nIch kann aus der Rechnung allein keine Ladung für alle Salze vorschreiben, weil diese Energien vom Partner abhängen, also von der Ladung und Größe des Anions oder vom Lösungsmittel. Eine höhere Ionenladung gibt mehr Gitter- oder Hydratationsenergie ab. Ob das die höheren Ionisierungsenergien ausgleicht, entscheidet die Gesamtbilanz im jeweiligen Stoff. Bei Zink reicht es offenbar nie für Zn³⁺, bei Eisen für Fe³⁺ aber schon.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Deine Abgabe ist stark.\n\n**Zu Aufgabe 1:** Die Rechnung stimmt. Du kommst auf Zn²⁺ und auf 22,1 eV, die bis Zn³⁺ fehlen. Die Kontrolle über den dritten Schritt war sauber.\n\n**Zu Aufgabe 2:** Du hast die Elektronenkonfiguration von Zn²⁺ ([Ar] 3d¹⁰) richtig begründet und die 5 Paare gezählt. Ein kleiner Hinweis zur Formulierung: Der Sprung von 18,0 eV auf 39,7 eV kommt vor allem daher, dass die dritte Abgabe die abgeschlossene 3d-Unterstufe angreift. Das ist der Kern deiner Erklärung, und der stimmt.\n\n**Zu Aufgabe 3:** Du hast Gitter- und Hydratationsenergie genannt und erklärt, warum sie vom Partner abhängen. Auch die Sublimationsenergie ist ein guter Zusatz.\n\nDamit hast du die volle Unterstufe und den Umgebungseinfluss gezeigt. Offen ist noch ein Teil des Lernziels, den du bisher nicht selbst gezeigt hast: der Energievorteil einer **halb besetzten** d-Unterstufe, und zwar zusammen mit einem Fall, in dem er nicht ausreicht. Die halbe Besetzung bei Fe³⁺ habe ich dir vorhin erklärt, deshalb zählt sie noch nicht als dein Nachweis.\n\n**Nächste Aufgabe:**\nMangan hat die Konfiguration [Ar] 3d⁵4s².\n\n1. Gib die Konfiguration von Mn²⁺ an und beschreibe die Besetzung der fünf 3d-Orbitale (Elektronen, Spins). Warum ist Mn²⁺ eine besonders häufige Ladung?\n2. Fe²⁺ ([Ar] 3d⁶) lässt sich leicht zu Fe³⁺ oxidieren. Begründe das mit den Besetzungen beider Ionen.\n3. Trotzdem ist Fe²⁺ in vielen Salzen und in Wasser sehr beständig. Welchen Einfluss, der nicht von der d-Besetzung kommt, kannst du dafür anführen? Und was folgt daraus für die Aussage „halb besetzt heißt immer bevorzugt“?\n\nSchreib mir wieder deinen Lösungsweg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösungsweg**\n\n**1. Mn²⁺**\nMn: [Ar] 3d⁵4s². Die beiden 4s-Elektronen werden zuerst abgegeben, also Mn²⁺: [Ar] 3d⁵.\nBesetzung: Jedes der fünf 3d-Orbitale trägt genau ein Elektron, alle mit parallelem Spin (↑↑↑↑↑). Es gibt kein Elektronenpaar, also keine Paarungsabstoßung. Diese halb besetzte Unterschale ist energetisch günstig, und ein weiteres Elektron zu entfernen (Mn³⁺) würde sie aufbrechen und mehr Energie kosten. Deshalb ist Mn²⁺ sehr häufig.\n\n**2. Fe²⁺ → Fe³⁺**\nFe²⁺ ist [Ar] 3d⁶: ein Orbital ist doppelt besetzt, vier einfach. Entfernt man ein Elektron aus dem Paar, bleibt Fe³⁺ mit [Ar] 3d⁵. Dann ist jedes Orbital einfach besetzt, parallele Spins, keine Paarungsabstoßung mehr. Der Energiegewinn durch die halb besetzte Unterschale macht die Abgabe vergleichsweise leicht (30,7 eV, im Vergleich zu Zn²⁺ → Zn³⁺ mit 39,7 eV).\n\n**3. Einfluss der Umgebung**\nFe²⁺ ist trotzdem in Wasser und vielen Salzen beständig, weil Hydratations- und Gitterenergie ins Spiel kommen. Fe²⁺ wird als Aquakomplex stabilisiert, und je nach Anion und Lösungsmittel kann die frei werdende Energie bei Fe²⁺ die Gesamtbilanz so beeinflussen, dass die Oxidation nicht oder nur langsam abläuft. Fe³⁺ hat zwar mehr Hydratationsenergie (höhere Ladung, kleineres Ion), aber ob das die Ionisierungsenergie ausgleicht, hängt vom Milieu ab (z. B. pH, Sauerstoff, Anion).\n\nDaraus folgt: „Halb besetzt heißt immer bevorzugt“ stimmt nicht. Die halbe Besetzung ist nur ein Beitrag zur Energie. Bei Fe³⁺ hilft sie, aber Umgebungseffekte können Fe²⁺ trotzdem stabiler machen. Bei Mn ist Mn²⁺ bevorzugt, aber Mn³⁺, Mn⁴⁺ und Mn⁷⁺ kommen in anderen Verbindungen auch vor.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Ionenladungen von Nebengruppenelementen orbitalenergetisch begründen“ ist gemeistert und gespeichert.\n\n**Was du selbstständig gezeigt hast:**\n- **Zink:** Du hast die Ladung über die schrittweise Energiebilanz belegt und die Rechnung kontrolliert. Du hast Zn²⁺ mit der vollen 3d-Unterstufe erklärt und die 5 Paare bis zur Argonbesetzung gezählt.\n- **Mangan und Eisen:** Du hast Mn²⁺ als halb besetztes 3d⁵ mit parallelen Spins beschrieben. Du hast erklärt, warum Fe²⁺ zu Fe³⁺ oxidiert werden kann, nämlich weil dabei ein Elektron aus dem Paar wegfällt.\n- **Geltungsgrenzen:** Du hast Hydratations-, Gitter- und Sublimationsenergie als Beiträge genannt, die vom Milieu abhängen. Deshalb gilt „halb oder voll besetzt ist immer bevorzugt“ nicht allgemein.\n\nAls Nächstes steht eine Abschlussaufgabe zu diesem Baustein an: **Eisen- und Kupfer-Ionen im Orbitalmodell beurteilen**. Sie wird wie eine schriftliche Prüfung gestellt. Du bearbeitest alles allein und gibst einmal ab, ohne Hinweise vorher.\n\nIst es für dich in Ordnung, wenn wir damit weitermachen, oder möchtest du vorher noch Fragen zum bisherigen Stoff klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a138d7bf-163a-59e0-a50a-8438ef4f5168",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2c00a9c4-b290-5e7a-8997-445dee0e2821",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2c00a9c4-b290-5e7a-8997-445dee0e2821",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1: Fe-Ionen**\n\n**Konfigurationen:**\nFe: [Ar] 3d⁶4s². Im Modell werden die 4s-Elektronen zuerst entfernt.\n- Fe²⁺: [Ar] 3d⁶ (beide 4s-Elektronen abgegeben)\n- Fe³⁺: [Ar] 3d⁵ (ein 3d-Elektron zusätzlich abgegeben)\n\n**d⁵-Beitrag zu Fe³⁺:**\nIn Fe²⁺ (3d⁶) ist ein 3d-Orbital doppelt besetzt, vier sind einfach besetzt. Das Elektronenpaar erfährt Paarungsabstoßung. Wird ein Elektron aus diesem Paar entfernt, bleibt 3d⁵. Dann trägt jedes der fünf Orbitale genau ein Elektron mit parallelem Spin, und es gibt keine Paarungsabstoßung mehr. Diese halb besetzte Unterschale ist energetisch günstig. Das senkt die Energie, die für den dritten Schritt nötig ist (30,7 eV), und trägt so dazu bei, dass Fe³⁺ häufig auftritt.\n\nFe²⁺ ist damit nicht unmöglich. Es entsteht schon nach der Abgabe der beiden 4s-Elektronen und ist ein ebenfalls häufiges, stabiles Ion. Die d⁵-Konfiguration ist nur ein Beitrag zur Energiebilanz, kein Verbot für Fe²⁺.\n\n**Grenze der Schlussfolgerung:**\nDas Orbitalmodell betrachtet nur die Elektronenkonfiguration des einzelnen Ions. Ohne festgelegtes Lösemittel und ohne Partner-Anion kann ich Hydratations- und Gitterenergie nicht einbeziehen. Welche Stufe in einem konkreten Stoff überwiegt, lässt sich deshalb aus d⁵ allein nicht vorhersagen.\n\n**Aufgabe 2: Cu-Ionen**\n\n**Konfigurationen:**\nCu: [Ar] 3d¹⁰4s¹.\n- Cu⁺: [Ar] 3d¹⁰. Das 4s-Elektron wird abgegeben, und alle fünf 3d-Orbitale sind voll besetzt, jedes mit einem Elektronenpaar. Diese abgeschlossene Unterschale trägt zur Stabilität von Cu⁺ bei.\n- Cu²⁺: [Ar] 3d⁹. Ein 3d-Elektron fehlt, ein Orbital ist nur einfach besetzt (ein ungepaartes Elektron). Die volle Unterschale ist aufgebrochen.\n\n**Widerlegung von „voll besetzt ist immer die einzig stabile Stufe“:**\nWäre die volle d¹⁰-Besetzung immer allein maßgeblich, dürfte Cu²⁺ (d⁹) nicht auftreten. Laut Vorgabe treten aber beide Stufen auf. Im wässrigen Beispiel reagiert Cu⁺ sogar zu Cu²⁺ und Cu. Dort ist also die d⁹-Stufe trotz aufgebrochener Unterschale begünstigt. Der Grund liegt in der Umgebung: Das kleinere, höher geladene Cu²⁺ wird in Wasser stärker hydratisiert, und die frei werdende Hydratationsenergie kann den Verlust der vollen d¹⁰-Schale überkompensieren. Mit anderen Liganden kann dagegen Cu⁺ stabilisiert werden. Die volle Unterschale ist also nur ein Beitrag unter mehreren.\n\n**Bilanz der Reaktion 2 Cu⁺ → Cu²⁺ + Cu:**\n- Ladung links: 2 · (+1) = +2. Rechts: +2 + 0 = +2. Die Ladung stimmt.\n- Atome: links 2 Cu, rechts 1 Cu²⁺ + 1 Cu = 2 Cu. Das stimmt auch.\n- Elektronen: Ein Cu⁺ gibt ein Elektron ab (Oxidation, Cu⁺ → Cu²⁺ + e⁻). Das andere nimmt es auf (Reduktion, Cu⁺ + e⁻ → Cu). Es ist eine Disproportionierung, denn dieselbe Stufe wird oxidiert und reduziert.\n\n**Grenze der Schlussfolgerung:**\nDie Aussage gilt nur für das vorgegebene wässrige Beispiel, das eine Fallinformation und keine Messung ist. Daraus folgt nicht, dass Cu⁺ in jedem Milieu zerfällt. Mit anderen Liganden oder in Feststoffen kann Cu⁺ beständig sein. Zahlenwerte für die Energien fehlen hier, deshalb kann ich nur qualitativ argumentieren und keine Energiebilanz berechnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 BE, bestanden.** Nach meiner Bewertung ist die Abschlussaufgabe „Eisen- und Kupfer-Ionen im Orbitalmodell beurteilen“ damit gemeistert und gespeichert.\n\n**Aufgabe 1 (6 BE)**\n- **Fachliche Leistung (4 von 4 BE):** Du hast Fe²⁺ ([Ar]3d⁶) und Fe³⁺ ([Ar]3d⁵) richtig abgeleitet. Den d⁵-Beitrag hast du über das aufgelöste Elektronenpaar und die fünf einfach besetzten Orbitale mit parallelem Spin erklärt. Fe²⁺ hast du ausdrücklich nicht ausgeschlossen.\n- **Geltungsgrenze (2 von 2 BE):** Du hast benannt, dass d⁵ allein ohne Lösemittel und Partner-Anion keine Stufe vorhersagt. Die Musterlösung formuliert die Grenze etwas anders: Eine weitere Ionisierung kostet immer Energie, „halb besetzt“ ist keine kostenlose Abgabe. Deine Fassung ist fachlich gleichwertig. Du hast die 30,7 eV für den dritten Schritt außerdem selbst genannt.\n\n**Aufgabe 2 (6 BE)**\n- **Fachliche Leistung (4 von 4 BE):** Cu⁺ ([Ar]3d¹⁰) und Cu²⁺ ([Ar]3d⁹) stimmen. Die Aussage „voll besetzt ist immer die einzig stabile Stufe“ hast du mit der Hydratation widerlegt. Die Bilanz von 2 Cu⁺ → Cu²⁺ + Cu hast du über Ladung, Atome und Elektronen geprüft und als Disproportionierung eingeordnet.\n- **Geltungsgrenze (2 von 2 BE):** Du hast festgehalten, dass die Aussage nur für das vorgegebene wässrige Beispiel gilt und andere Liganden Cu⁺ stabilisieren können. Das deckt sich mit der Musterlösung: Der Konfigurationsbeitrag sagt ohne Bedingungen keine Reaktionsrichtung voraus.\n\n**Rückblick auf die Musterlösung:** Sie enthält keinen Punkt, den du nicht abgedeckt hast. Deine Antwort geht sogar etwas weiter, weil du die Rolle des Milieus (pH, Sauerstoff, Anion) angesprochen hast.\n\nAls Nächstes steht das Lernziel **„Die Lücken in der fünften Zeile“** an. Auch das ist eine Prüfungsaufgabe. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Aufgabe oder zur Musterlösung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2c00a9c4-b290-5e7a-8997-445dee0e2821"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c00a9c4-b290-5e7a-8997-445dee0e2821",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c00a9c4-b290-5e7a-8997-445dee0e2821",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cdf93826-b189-5193-8d09-caf733b762f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdf93826-b189-5193-8d09-caf733b762f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die nächste Prüfungsaufgabe. Bearbeite sie bitte selbstständig und gib sie einmal vollständig ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu Teilen. Insgesamt sind 12 BE erreichbar.\n\n# Die Lücken in der fünften Zeile\n\nDu ergänzt ein Kartenspiel zum Periodensystem. Jede Karte der fünften Periode soll einen Befund zum Atombau zeigen. Einige Karten sind unvollständig.\n\n**A · Vom Licht zum Platz in der Zeile.**\n\nDie erste Karte gehört zu Rubidium. Zu zwei Linien gehören die Lichtenergien 0,8402 eV und 0,8107 eV. Bei beiden Übergängen sendet das Atom Licht aus. Sie beginnen auf genau demselben Energieniveau in 4d und enden in 5p.\n- Was folgt daraus für die Energie in 5p?\n- Welche Rolle spielt der Spin hier und bei der Natrium-Doppellinie für die Aufspaltung bei gleichem n und l?\n- Lässt sich jeder Linie ein Wert von mₛ zuordnen?\n- Zu welcher Linie gehört der tiefere Endzustand, und wie weit liegen die Endzustände energetisch auseinander?\n\nAm Ende der vorigen Zeile steht Krypton (Kr). Sein Atom hat 36 Elektronen.\n- In welchem Block steht Antimon mit der Ordnungszahl 51, und an welcher Stelle darin? Gehe von Krypton aus.\n- Der Spin, auf den die Natrium-Doppellinie hinweist, spielt auch bei der Besetzung eine Rolle. Warum passen nach Pauli genau zwei Elektronen in ein Orbital? Begründe mit allen vier Quantenzahlen. Reicht die Doppellinie allein als Beleg?\n- Leite die Blockbreiten der fünften Periode aus der Zahl der Plätze je Orbital und den Werten von mₗ her.\n- Bestimme auf dieselbe Weise die Breite des f-Blocks. Er fehlt in der fünften Periode. In welchen Perioden kommt er vor, und zwischen welchen Blöcken liegt er?\n- Zeige mit Aufbauprinzip und Hundscher Regel, warum Antimon in der fünften Periode innerhalb seines Blocks die meisten ungepaarten Elektronen hat. Gib für die ungepaarten Elektronen je einen möglichen Satz von vier Quantenzahlen an.\n\nZwei Karten gehören zu Silber (Ag, Ordnungszahl 47) und Cadmium (Cd, 48). Auf beiden steht, dass das häufige Ion 46 Elektronen hat, alle gepaart. Nur eines der beiden Atome weicht vom einfachen Schema ab. Es hat schon im neutralen Zustand eine volle 4d-Unterstufe und nur ein Elektron in 5s. Auf Karte X steht zusätzlich, dass schon die zweite Elektronenabgabe die volle 4d-Unterstufe aufbricht.\n- Zu welchem Metall gehört X?\n- Rekonstruiere aus den Atomen die beiden Ionen mit Ladung und Besetzung.\n- Begründe die Zuordnung mit der zweiten Abgabe.\n- Was macht die gemeinsame Besetzung günstig, und warum passen dazu verschiedene Ladungen?\n- Gib auch die Besetzung des anderen Metalls nach nur einer Abgabe an.\n\n**B · Eine Karte aus einer anderen Zeile.**\n\nMangan hat die Ordnungszahl 25. Für das Atom gilt das einfache Füllschema. Das dritte Elektron kostet beim freien Ion 33,7 eV, das zweite 15,6 eV. Ein erfundener Kartentext lautet: „Die Besetzung des häufigen Mn²⁺ ist besonders günstig. Darum muss die Angabe MnF₃ falsch sein.“ Tatsächlich kennt man diesen Feststoff. Jedes Fluorid-Ion trägt eine negative Elementarladung.\n- Prüfe den Text im Ionenmodell.\n- Begründe den richtigen Teil anhand der Orbitale.\n- Warum widerspricht der Feststoff trotz der Kosten für das dritte Elektron keiner Besetzungsregel?\n- Leite aus der Ladungsbilanz die Besetzung des Mangan-Ions im Ionenmodell ab.\n- Beziehe die Energie beim Aufbau des Kristalls ein.\n- Um wie viel mehr kostet die dritte Abgabe als die zweite?\n\nDu kannst in Schrift oder Sprache antworten. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdf93826-b189-5193-8d09-caf733b762f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Die Lücken in der fünften Zeile\n\n## A · Vom Licht zum Platz in der Zeile\n\n**Rubidium-Linien**\n\nBeide Linien beginnen auf demselben 4d-Niveau und enden in 5p. Die Photonenenergie ist E(4d) − E(5p). Weil E(4d) gleich ist, müssen die Endzustände verschieden sein, wenn die Photonenenergien verschieden sind.\n\n- **Energie in 5p:** 5p hat keine einheitliche Energie. Es spaltet in zwei dicht benachbarte Niveaus auf.\n- **Rolle des Spins:** Bei l ≥ 1 koppelt der Bahndrehimpuls mit dem Spin (Spin-Bahn-Kopplung). Der Gesamtdrehimpuls j = l ± ½ hat dann zwei Werte mit etwas verschiedener Energie. Das gilt für 5p bei Rubidium, und bei Natrium ist 3p genauso aufgespalten (Na-Doppellinie 3p → 3s). Bei gleichem n und l kommt die Aufspaltung also vom Spin. Der s-Zustand (l = 0) spaltet nicht auf.\n- **Zuordnung von mₛ:** Nein. Jede Linie gehört zu einem Niveau mit festem j (½ oder 3/2), nicht zu einem einzelnen mₛ. Ohne äußeres Feld ist mₛ keine gute Quantenzahl, und in jedem j-Niveau stecken Anteile beider Spinrichtungen.\n- **Tieferer Endzustand:** Bei gleichem Start gehört die größere Photonenenergie zum tieferen Endzustand. Das ist die Linie mit 0,8402 eV.\n- **Abstand der Endzustände:** 0,8402 eV − 0,8107 eV = 0,0295 eV, also etwa 29,5 meV.\n\n**Antimon, Z = 51**\n\nVon Kr (36 e⁻) kommen 15 Elektronen dazu: 5s² (→ 38), 4d¹⁰ (→ 48), 5p³ (→ 51). Sb steht also im p-Block, in Gruppe 15 an dritter Stelle von sechs (5p³).\n\n**Pauli und Spin**\n\nIn einem Orbital sind n, l und mₗ festgelegt. Die vierte Quantenzahl mₛ hat nur die Werte +½ und −½. Ein drittes Elektron müsste in allen vier Quantenzahlen mit einem der beiden übereinstimmen, und das verbietet das Pauli-Prinzip. Deshalb passen genau 2 Elektronen in ein Orbital. Die Doppellinie allein reicht als Beleg nicht. Sie zeigt nur, dass es zwei Spinzustände gibt. Dass nie mehr als zwei Elektronen pro Orbital vorkommen, zeigen erst die Besetzung und der Bau des Periodensystems (Periodenlängen 2, 8, 18 ...).\n\n**Blockbreiten**\n\n- s: l = 0, mₗ = 0, also 1 Orbital und damit 2 Plätze.\n- p: l = 1, mₗ = −1, 0, +1, also 3 Orbitale und 6 Plätze.\n- d: l = 2, mₗ = −2 bis +2, also 5 Orbitale und 10 Plätze.\n- Fünfte Periode: 2 + 10 + 6 = 18 Elemente (Rb bis Xe).\n- f: l = 3, mₗ = −3 bis +3, also 7 Orbitale und 14 Plätze. Der f-Block kommt in der 6. und 7. Periode vor (Lanthanoide und Actinoide). Er liegt zwischen s-Block und d-Block.\n\n**Antimon und ungepaarte Elektronen**\n\nDas Aufbauprinzip füllt 5s² und 4d¹⁰, danach 5p. Die Hundsche Regel verteilt die drei 5p-Elektronen auf die drei p-Orbitale, jeweils einfach und mit parallelem Spin. Sb hat also 3 ungepaarte Elektronen. Im p-Block der 5. Periode haben In 1, Sn 2, Sb 3, Te 2, I 1 und Xe 0, also hat Sb die meisten. Mögliche Quantenzahlsätze (n, l, mₗ, mₛ):\n- (5, 1, −1, +½)\n- (5, 1, 0, +½)\n- (5, 1, +1, +½)\n\n**Silber und Cadmium**\n\n- Das abweichende Atom ist Silber: [Kr]4d¹⁰5s¹ statt [Kr]4d⁹5s². Cadmium ist [Kr]4d¹⁰5s².\n- **Ionen mit 46 Elektronen:** Ag⁺ = [Kr]4d¹⁰ (47 − 1 = 46) und Cd²⁺ = [Kr]4d¹⁰ (48 − 2 = 46).\n- **Zuordnung von X:** X ist Silber. Ag gibt zuerst das 5s-Elektron ab (Ag⁺, 4d¹⁰). Schon die zweite Abgabe müsste aus der vollen 4d-Unterstufe kommen. Bei Cd gehen dagegen die ersten beiden Abgaben aus 5s, erst die dritte bricht 4d¹⁰ auf.\n- **Günstige Besetzung:** 4d¹⁰ ist abgeschlossen. Alle fünf Orbitale sind mit Paaren besetzt, und Kr-Rumpf plus 4d¹⁰ hat keine ungepaarten Elektronen. Die Ladungen sind verschieden, weil die Atome 47 bzw. 48 Elektronen haben. Um auf 46 Elektronen zu kommen, gibt Ag eins ab und Cd zwei. Die Ladung ist Z − 46.\n- **Cd nach einer Abgabe:** Cd⁺ = [Kr]4d¹⁰5s¹.\n\n## B · Mangan\n\n**Prüfung des Kartentextes**\n\n- **Richtiger Teil:** Mn²⁺ ist [Ar]3d⁵. Jedes der fünf 3d-Orbitale trägt ein Elektron mit parallelem Spin, es gibt keine Paarungsabstoßung. Diese halb besetzte Unterstufe ist günstig. Das zeigen auch die Energien: Die dritte Abgabe bricht sie auf und kostet deutlich mehr.\n- **Falscher Teil:** Der Schluss „darum muss MnF₃ falsch sein“ ist falsch. Eine günstige Besetzung ist nur ein Beitrag zur Energie und kein Verbot für andere Ladungen. Der Feststoff MnF₃ existiert tatsächlich.\n\n**Ladungsbilanz:** Drei F⁻ tragen insgesamt −3. Mangan hat also +3 und die Besetzung Mn³⁺ = [Ar]3d⁴. Vier Orbitale sind einfach besetzt, das fünfte ist leer. Das widerspricht keiner Besetzungsregel (Aufbau, Hund und Pauli sind erfüllt), es ist nur energetisch weniger günstig als d⁵.\n\n**Energie beim Kristallaufbau:** Beim Bilden des Gitters wird Gitterenergie frei. Sie ist bei der höheren Ladung Mn³⁺ (zusammen mit drei F⁻) größer, weil die Anziehung stärker ist. Diese Energie kann die höheren Kosten der dritten Abgabe ausgleichen. Die Gesamtbilanz entscheidet, nicht die d-Besetzung allein.\n\n**Mehrkosten der dritten Abgabe:** 33,7 eV − 15,6 eV = 18,1 eV. Sie kostet 18,1 eV mehr als die zweite.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 BE, bestanden.** Nach meiner Bewertung ist „Die Lücken in der fünften Zeile“ gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **Rubidium-Linien (3 von 3 BE):** Du hast die zwei Endniveaus in 5p richtig mit der Spin-Bahn-Kopplung erklärt, genau wie bei der Natrium-Doppellinie. Die Linien hast du nicht einzelnen Orbitalen oder einem Wert von mₛ zugeordnet. Die energiereichere Linie (0,8402 eV) gehört zum tieferen Endzustand. Der Abstand der Endzustände beträgt 0,0295 eV.\n- **Antimon, Pauli und Blockbreiten (3 von 3 BE):** Du hast Sb mit 5s², 4d¹⁰ und 5p³ an dritter Stelle des p-Blocks eingeordnet. Die drei ungepaarten Elektronen hast du mit Hund begründet und mit je einem Satz von vier Quantenzahlen belegt. Die zwei Plätze je Orbital hast du über die vier Quantenzahlen hergeleitet. Die Blockbreiten 2, 6 und 10 hast du aus den Werten von mₗ abgeleitet. Beim f-Block hast du die 14 Spalten, die 6. und 7. Periode und die Lage zwischen s- und d-Block richtig angegeben.\n- **Silber und Cadmium (3 von 3 BE):** X ist Silber. Du hast begründet, dass bei Ag⁺ schon die zweite Abgabe die volle 4d-Unterstufe angreift. Bei Cd entsteht erst durch die zweite Abgabe Cd²⁺ mit derselben Besetzung. Die Zwischenstufe Cd⁺ ([Kr]4d¹⁰5s¹) hast du angegeben.\n- **Mangan (3 von 3 BE):** Du hast den richtigen Teil (Mn²⁺ mit halb besetztem 3d⁵) vom falschen Schluss getrennt. Aus der Ladungsbilanz hast du Mn³⁺ mit 3d⁴ abgeleitet, und du hast erklärt, dass die Gitterenergie die höheren Kosten ausgleichen kann. Die Mehrkosten betragen 18,1 eV.\n\n**Vergleich mit der Musterlösung:** Dein Weg deckt sich in allen Punkten mit der Musterlösung. Bei den Orbitalen und Quantenzahlen war deine Begründung vollständig.\n\nDamit sind alle 5 Lernziele dieses Bausteins gemeistert. Im aktuellen Kontext ist kein weiteres Lernziel zur Auswahl veröffentlicht. Möchtest du jetzt eine Pause machen? Oder soll ich nachsehen, welche Möglichkeiten es für das Weiterlernen gibt, zum Beispiel einen anderen Baustein oder eine Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cdf93826-b189-5193-8d09-caf733b762f5"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cdf93826-b189-5193-8d09-caf733b762f5",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cdf93826-b189-5193-8d09-caf733b762f5",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20,
+    "learner": 35.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Bei den Rubidium-Linien hast du gesagt, ich hätte die Linien nicht einzelnen Orbitalen zugeordnet. Meinst du damit, dass man bei Spin-Bahn-Kopplung nur j als Quantenzahl nutzen darf und nicht mₛ? Das möchte ich sicher verstanden haben.\n\nDanach möchte ich heute gern noch weiterlernen und mit dem nächsten Thema anfangen. Magst du mir die Möglichkeiten zeigen, zum Beispiel einen anderen Baustein?",
+   "coach": [
+    "**Zu deiner Frage:** Fast, aber so streng ist es nicht gemeint.\n\n- Mit Spin-Bahn-Kopplung ist j (j = l ± ½) die gute Quantenzahl. Bahndrehimpuls und Spin sind dann gekoppelt. Die Energieniveaus tragen die Quantenzahl j, im Fall von 5p also j = ½ und j = 3/2. Sie liegen etwas auseinander, bei dir 0,0295 eV.\n- mₛ ist dann keine gute Quantenzahl, weil in jedem j-Niveau Anteile beider Spinrichtungen stecken. Der Wert ist nicht scharf festgelegt. Darum lässt sich keine Linie einem festen mₛ zuordnen.\n- Es ist keine Verbotsregel. In der einfachen Orbitalbeschreibung (n, l, mₗ, mₛ) ohne Kopplung ist mₛ weiterhin nützlich, etwa bei Pauli und Hund. Deshalb konntest du die Quantenzahlsätze für Antimon so angeben.\n- Mit „nicht einem Orbital zuordnen“ meinte ich: Die beiden Linien entsprechen nicht zwei verschiedenen 5p-Orbitalen (z. B. mₗ = 0 und ±1) und auch nicht den zwei Spinrichtungen. Sie entstehen, weil sich die gesamte 5p-Unterstufe durch die Kopplung in zwei Energieniveaus aufspaltet.\n\n**Möglichkeiten zum Weiterlernen:** Ein Lernziel ist im Moment nicht offen. Du kannst aber einen Lernbereich wählen. Diese Bereiche sind veröffentlicht:\n\n1. **Vom Elektron zur Bindung**: Hier gibt es noch offene Teile, zum Beispiel „Ein Schnitt fehlt“, „N₂- und O₂-Bindungen aus MO-Schemata erschließen“, „Quantenbefunde und Orbitalüberlappung selbstständig erklären“, „Zu welchem Ion gehört die Karte?“ und „Zwei Aufnahmen ohne Beschriftung“. Er schließt thematisch an das an, was du gerade gelernt hast.\n2. **Erweiterungen ohne festes Halbjahr**: zum Beispiel „Campingseife in hartem Wasser“ oder „Das Fett in der Waffelfüllung“.\n3. **Sekundarstufe II**: das ganze Spektrum der Oberstufe.\n4. **Chemie**: der gemeinsame Einstieg für das gesamte Fach.\n\nIch würde mit **„Vom Elektron zur Bindung“** weitermachen. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, jetzt ist mir der Unterschied klar: Bei der Spin-Bahn-Kopplung ist j die gute Quantenzahl, und mₛ nutze ich nur in der einfachen Orbitalbeschreibung, etwa bei Pauli und Hund.\n\nIch möchte gern mit dem Bereich **Vom Elektron zur Bindung** weitermachen, so wie du es empfiehlst.",
+   "coach": [
+    "Dein aktives Lernziel: Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n\nIm Video eines Tischtennisspiels kannst du Bild für Bild die Bahn des Balls nachzeichnen. Warum lässt sich für ein Elektron im Atom keine solche Bahn zeichnen?\n\nHast du dazu schon eine Idee? Du kannst auch einfach sagen, was du über die Heisenbergsche Unbestimmtheitsrelation weißt. Wenn du lieber zuerst eine Erklärung mit einem Beispiel hören möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:fa01aca3-d55c-507f-a8d2-c851666e2c2f"
+      ],
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 2.5
+   }
+  }
+ ]
+}

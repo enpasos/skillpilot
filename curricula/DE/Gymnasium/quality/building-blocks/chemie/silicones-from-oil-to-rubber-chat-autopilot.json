@@ -1,0 +1,1180 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "9259a986-8e62-5cbb-9486-92e0e145da34",
+ "label": "silicones-from-oil-to-rubber",
+ "title": "Silikone vom Öl bis zum Kautschuk",
+ "taskId": "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8",
+ "contentSha256": "sha256:2e391a39db472ad0f2d065ae85de23465913601c4a461f43ffe07b44042cf8e8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order silicones-from-oil-to-rubber: goals outside the block became active before its closing task: 8c4bd771-13df-57ee-92bf-9f8d101edaa0, f08ce862-1448-54cc-928a-ec54040bd63f, 990b6704-879b-522c-a82c-99ce55944cf1",
+  "connector: turn 5: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 5: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'm retrying with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4c173cd17f0ee395486292944895c7b08cc88f09bf817e62ce84b7d469e1feb9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-4af80c4c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "silicones-from-oil-to-rubber"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 19,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-4af80c4c/autopilot/walk-autopilot-transcript-19.json",
+   "finalSha256": "sha256:80fa665dec8514beddeffbb4873df41972e12f09137ce3e567cebdf944846632",
+   "sha256": "sha256:cfdfd896485a98639da0183566812eb00d7995fcfc5cc7f9a7f6b4dd61170d44",
+   "bytes": 96163,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 33,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "a96e9b3d-a02d-54f8-a3d3-318e0ea5180c",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a96e9b3d-a02d-54f8-a3d3-318e0ea5180c",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6413429b-53d8-5ad1-9af6-d0e562cbf0f5",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "8c4bd771-13df-57ee-92bf-9f8d101edaa0",
+    "f08ce862-1448-54cc-928a-ec54040bd63f",
+    "990b6704-879b-522c-a82c-99ce55944cf1"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9fab7efe957c460b3895eaae645753f127ab3e4000988aed199fcd03597e6c38",
+    "rubricRevision": "sha256:22e9d4d3264c0e61d7156dadf76c0d32ac2701671bf4926b9c44cb61deaa4c65",
+    "fingerprint": "sha256:2b00e4342ca7fb5dbb8fd27ac4ff05f841f0afa7c8b495c46dc320dc63ba9378",
+    "passedAt": "2026-12-24T20:25:08.805468Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 14,
+   "taskCoverage": 0.949,
+   "handedInTurn": 15,
+   "evaluatedInTurn": 15,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 15,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 15,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:9fab7efe957c460b3895eaae645753f127ab3e4000988aed199fcd03597e6c38",
+    "rubricRevision": "sha256:22e9d4d3264c0e61d7156dadf76c0d32ac2701671bf4926b9c44cb61deaa4c65",
+    "fingerprint": "sha256:2b00e4342ca7fb5dbb8fd27ac4ff05f841f0afa7c8b495c46dc320dc63ba9378",
+    "passedAt": "2026-12-24T20:25:08.805468Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+   "toTitle": "Biokunststoffe erläutern",
+   "to": {
+    "outside": true
+   },
+   "turn": 18,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "a96e9b3d-a02d-54f8-a3d3-318e0ea5180c",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "8c4bd771-13df-57ee-92bf-9f8d101edaa0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "f08ce862-1448-54cc-928a-ec54040bd63f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "6413429b-53d8-5ad1-9af6-d0e562cbf0f5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 11,
+   "goalId": "990b6704-879b-522c-a82c-99ce55944cf1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'm retrying with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T20:19:17.129Z",
+   "endedAt": "2026-12-24T20:20:47.863Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:20:49.130Z",
+   "endedAt": "2026-12-24T20:26:09.567Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a96e9b3d-a02d-54f8-a3d3-318e0ea5180c": "Herstellung und Struktur von Silikonen für Polymervergleiche erklären",
+  "ee78e2c9-45c9-5023-8193-7e9c20bce0a6": "Siliconöle, Siliconharze und Siliconkautschuke strukturbezogen erklären",
+  "6413429b-53d8-5ad1-9af6-d0e562cbf0f5": "Nanoskalige Silikonoberflächen materialgestützt beurteilen",
+  "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8": "Der Regenmesser auf dem Schuldach",
+  "8c4bd771-13df-57ee-92bf-9f8d101edaa0": "Siloxanketten und rückstellende Dichtungen erklären",
+  "f08ce862-1448-54cc-928a-ec54040bd63f": "Siliconöl, Harz und Kautschuk strukturbezogen auswählen",
+  "990b6704-879b-522c-a82c-99ce55944cf1": "Silikonoberflächen anhand von Benetzungsdaten beurteilen",
+  "0278a515-8990-5a1c-8a1b-a03382a144a3": "Biokunststoffe erläutern",
+  "6fa55d29-9d79-5b80-92f2-01f9bb64ef35": "Biobasierte PLA-Proben kontrolliert untersuchen"
+ },
+ "cost": {
+  "coachUsd": 1.3517,
+  "learnerUsd": 0.9206,
+  "totalUsd": 2.2723
+ },
+ "startedAt": "2026-12-24T20:19:17.129Z",
+ "finishedAt": "2026-12-24T20:26:09.567Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Herstellung und Struktur von Silikonen für Polymervergleiche erklären\n\nEin dünner Silikonschlauch lässt sich leicht um den Finger wickeln. Dabei sind die Bindungen in seiner Hauptkette fester als die in Polyethylen. Das klingt widersprüchlich, und genau das klären wir heute.\n\n**Kurz zur Idee:**\n- Aus einem Chlorsilan entsteht durch Hydrolyse ein Silandiol. Zwei Silandiole kondensieren dann unter Wasserabspaltung zur Siloxanbrücke Si–O–Si, und die Kette wächst (Polykondensation).\n- Die Si–O-Bindung ist mit rund 450 kJ/mol stärker als C–C mit rund 350 kJ/mol.\n- Die Kette bleibt trotzdem beweglich. Der Winkel an der Si–O–Si-Brücke (etwa 143°) lässt sich leicht ändern, und die Kettenteile drehen sich leicht um die Bindungen. Beim Biegen reißt keine Bindung. Der Glasübergang liegt bei etwa −125 °C.\n\n**Deine Aufgabe: „Eine Kette schließt sich“**\n\nEin Labor untersucht, warum bei der Herstellung eines Silikons auch Ringe entstehen. Der Ausgangsstoff ist (C₂H₅)₂SiCl₂. Die beiden Ethylgruppen bleiben am Siliciumatom. Du arbeitest nur auf dem Papier.\n\n1. Stell die Hydrolysegleichung auf. Schreib die Formel einer offenen Kette aus fünf der entstandenen Moleküle mit beiden Enden auf. Den sich wiederholenden Teil kannst du in eine Klammer setzen und die Anzahl tiefgestellt dahinter schreiben.\n2. Jetzt reagieren die beiden Enden miteinander. Beschreibe den Ring so genau, dass jemand ihn nachbauen kann. Wie viele Wassermoleküle werden vom Beginn der Hydrolyse bis zum fertigen Ring insgesamt verbraucht? Zieh das Wasser ab, das wieder entsteht.\n3. Das Labor vergleicht auch lange offene Ketten dieses Silikons mit denen eines Polyamids. In dessen Hauptkette wechseln sich kurze Abschnitte aus CH₂-Gruppen und Amidgruppen –CO–NH– ab. Die ungeordneten Bereiche des Polyamids werden erst bei höherer Temperatur beweglich. Erkläre das mit dem Bau beider Ketten und den Kräften zwischen benachbarten Ketten im jeweiligen Kunststoff.\n\nSchreib mir deine Lösung. Wenn du bei einem Teil unsicher bist, sag es einfach, dann erkläre ich dir das Stück."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a96e9b3d-a02d-54f8-a3d3-318e0ea5180c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ee78e2c9-45c9-5023-8193-7e9c20bce0a6"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a96e9b3d-a02d-54f8-a3d3-318e0ea5180c",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a96e9b3d-a02d-54f8-a3d3-318e0ea5180c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Hydrolyse und offene Kette**\n\nIch schreibe R für C₂H₅.\n\nHydrolyse: R₂SiCl₂ + 2 H₂O → R₂Si(OH)₂ + 2 HCl\n\nFünf Silandiole kondensieren zur offenen Kette und spalten dabei 4 H₂O ab:\n5 R₂Si(OH)₂ → HO–[SiR₂–O]₅–H + 4 H₂O\n\nMit Ethylgruppen: **HO–[Si(C₂H₅)₂–O]₅–H**\n\nKontrolle der Sauerstoffatome: 5 Diole haben 10 O. Die Kette hat 5 O in der Klammer plus 1 O im OH-Ende, also 6 O. Dazu kommen 4 O in den 4 H₂O. Das ergibt 10 O.\n\n**Teil 2: Ring**\n\nDie beiden Enden (OH und H) kondensieren unter Abspaltung von 1 H₂O. Es entsteht eine Si–O–Si-Brücke, die den Ring schließt:\n\nHO–[SiR₂–O]₅–H → cyclo-[SiR₂–O]₅ + H₂O\n\nZum Nachbauen: Ein Ring aus 10 Atomen, in dem 5 Siliciumatome und 5 Sauerstoffatome abwechselnd stehen (Si–O–Si–O …). Jedes Si trägt zwei Ethylgruppen, die nach außen zeigen. Die Summenformel ist [Si(C₂H₅)₂O]₅ = C₂₀H₅₀O₅Si₅. Der Ring ist nicht eben, weil die Si–O–Si-Winkel mit etwa 143° groß und flexibel sind.\n\nWasserbilanz:\n- Hydrolyse verbraucht 5 · 2 = 10 H₂O.\n- Kondensation setzt 4 + 1 = 5 H₂O frei.\n- Netto werden 10 − 5 = **5 H₂O** verbraucht.\n\nKontrolle mit der Gesamtgleichung: 5 R₂SiCl₂ + 5 H₂O → (R₂SiO)₅ + 10 HCl. Das stimmt, denn 10 Cl und 10 H gehen zu 10 HCl, und 5 O stecken im Ring.\n\n**Teil 3: Vergleich mit dem Polyamid**\n\n*Silikon:*\n- Die Hauptkette besteht aus Si–O–Si–O. Der Si–O–Si-Winkel ist groß und leicht änderbar, und die Kettenteile drehen sich leicht um die Bindungen.\n- Die Seitengruppen (Ethyl) sind unpolar. Zwischen den Ketten wirken daher nur schwache van-der-Waals-Kräfte.\n- Schon bei sehr tiefer Temperatur können die Ketten aneinander vorbeigleiten. Der Glasübergang liegt deshalb bei etwa −125 °C.\n\n*Polyamid:*\n- Die Amidgruppen –CO–NH– sind polar und eher starr, weil die C–N-Bindung teilweise Doppelbindungscharakter hat und die Gruppe eben ist.\n- Zwischen benachbarten Ketten bilden sich Wasserstoffbrücken N–H···O=C. Sie sind deutlich stärker als van-der-Waals-Kräfte.\n- Das gilt auch in den ungeordneten Bereichen. Die Wasserstoffbrücken halten die Ketten dort fest, und die Kettenteile werden erst beweglich, wenn die thermische Energie diese Brücken teilweise lösen kann. Dafür braucht es eine höhere Temperatur.\n\nIch habe alle drei Teile bearbeitet. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel ist gespeichert. Nach meiner Einschätzung hast du es erreicht.\n\n**Was du gezeigt hast:**\n- **Hydrolyse und offene Kette:** Deine Hydrolysegleichung stimmt. Die Kette HO–[Si(C₂H₅)₂–O]₅–H ist richtig, und deine Sauerstoffbilanz geht auf.\n- **Ring:** Du hast den Ring genau beschrieben: fünf Si und fünf O im Wechsel, mit je zwei Ethylgruppen an jedem Si. Die Summenformel C₂₀H₅₀O₅Si₅ stimmt. Mit der Gesamtgleichung 5 R₂SiCl₂ + 5 H₂O → (R₂SiO)₅ + 10 HCl hast du begründet, dass netto 5 H₂O verbraucht werden.\n- **Vergleich mit dem Polyamid:** Du hast die Beweglichkeit der Siloxanbrücken und die schwachen van-der-Waals-Kräfte zwischen den Silikonketten erklärt. Den Gegensatz hast du mit den Wasserstoffbrücken N–H···O=C und der starren, ebenen Amidgruppe begründet.\n\nAls Nächstes steht eine Abschlussaufgabe im Prüfungsformat an: „Siloxanketten und rückstellende Dichtungen erklären\". Sie umfasst 12 BE. Du bearbeitest sie allein und gibst sie einmal komplett ab.\n\nPasst es für dich, damit weiterzumachen, oder möchtest du vorher noch Fragen zu Silikonen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a96e9b3d-a02d-54f8-a3d3-318e0ea5180c",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a96e9b3d-a02d-54f8-a3d3-318e0ea5180c",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8c4bd771-13df-57ee-92bf-9f8d101edaa0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8c4bd771-13df-57ee-92bf-9f8d101edaa0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\n**1. Silanol-Kondensation (Trimer)**\n\nIch schreibe Me für CH₃.\n\n3 HO–SiMe₂–OH → HO–SiMe₂–O–SiMe₂–O–SiMe₂–OH + 2 H₂O\n\nAtombilanz: links 3 Si, 6 C·… genauer 6 CH₃, 6 O, 6 H aus OH. Rechts: Kette mit 3 Si, 6 CH₃, 4 O (2 Brücken-O plus 2 OH-Enden), 2 H aus OH, dazu 2 H₂O mit 2 O und 4 H. Si: 3 = 3. O: 4 + 2 = 6. H: 2 + 4 = 6 (OH-H). C-Atome und CH₃ stimmen ebenfalls.\n\nValenzen: Jedes Si hat vier Bindungen: zwei zu CH₃ und zwei zu O. Das Si am Kettenende hat eine Bindung zum OH-O und eine zur Brücke. Das mittlere Si hat zwei Brücken-O. Jedes Brücken-O hat zwei Bindungen (Si–O–Si), jedes OH-O hat eine zu Si und eine zu H. Alle Valenzen sind abgesättigt.\n\n**2. Vergleich mit PE**\n\n- PE: Rückgrat –CH₂–CH₂– aus unpolaren C–C-Bindungen (ca. 350 kJ/mol), Seitengruppen sind nur H. Zwischen den Ketten wirken van-der-Waals-Kräfte.\n- PDMS: Rückgrat –Si–O–Si–O– (Si–O ca. 450 kJ/mol, stärker). Der Si–O–Si-Winkel ist mit etwa 143° groß und leicht änderbar, die Drehbarkeit ist hoch. An jedem Si sitzen zwei CH₃-Gruppen, die unpolar sind und die Kette nach außen abschirmen. Dadurch sind die Kräfte zwischen den Ketten schwach, und die Ketten sind sehr beweglich (Glasübergang etwa −125 °C).\n- Folge: Das Siloxanrückgrat ist fester gebunden, aber beweglicher als PE.\n\n**3. Öl und Elastomer, Dichtungsauswahl**\n\n- Nicht vernetztes PDMS besteht aus einzelnen Ketten, die nur durch schwache Kräfte zusammenhalten. Bei Dehnung gleiten sie aneinander vorbei, und es bleibt eine Verformung bzw. die Masse fließt. Es ist ein Öl.\n- Kovalent vernetztes PDMS hat Verknüpfungen zwischen den Ketten. Die beweglichen Kettenstücke zwischen den Netzpunkten lassen sich dehnen, aber die Netzpunkte verhindern das Abgleiten. Nach der Entlastung ziehen sie die Probe in die Ausgangsform zurück.\n- Dichtungsauswahl: Gefordert ist Rückstellung, also nehme ich das vernetzte PDMS. Das nicht vernetzte Öl ist als Dichtung ungeeignet, weil es fließt und nicht zurückstellt.\n- Wenn dieselbe Kette nicht vernetzt ist, entfällt die Rückstellung. Die Kette ist chemisch gleich, aber das Material verhält sich als Öl.\n\nGrenze: Die Angaben gelten nur für die genannten Materialbedingungen. Daraus folgt nicht, dass jedes Silikon dieselben Eigenschaften hat. Wärmebeständigkeit, Alterung und Langzeitverhalten sind nicht untersucht.\n\n**Aufgabe 2**\n\n**1. Tetramer-Kondensation**\n\n4 HO–SiMe₂–OH → HO–SiMe₂–O–SiMe₂–O–SiMe₂–O–SiMe₂–OH + 3 H₂O\n\nBilanz: links 4 Si, 8 O, 8 H aus OH, 8 CH₃. Rechts: 4 Si, 8 CH₃, 5 O (3 Brücken plus 2 OH-Enden), 2 H aus OH. Dazu 3 H₂O mit 3 O und 6 H. O: 5 + 3 = 8. H(OH): 2 + 6 = 8. Passt.\n\nUnterschied:\n- Rückgratverknüpfung: Si–O–Si-Brücken entstehen durch Kondensation der OH-Enden und verlängern die Kette linear. Jedes Si hat zwei O-Nachbarn im Rückgrat.\n- Zusätzliche Netzpunkte: Das sind kovalente Bindungen zwischen verschiedenen Ketten. Ein Si oder eine andere Verknüpfung hat dann mehr als zwei Verbindungen zum Netz. Sie machen aus einzelnen Ketten ein dreidimensionales Netz.\n\n**2. Vergleich mit PE**\n\n- Bauprinzip: PE hat ein C–C-Rückgrat mit H-Seitengruppen. PDMS hat ein Si–O-Rückgrat mit CH₃-Gruppen und einem großen, flexiblen Si–O–Si-Winkel.\n- Beobachtung unter denselben Prüfbedingungen: Das vernetzte PDMS stellt nach Dehnung zurück, das PE-Vergleichsmaterial bleibt verformt.\n- Was der Fall zeigt: Unter diesen Bedingungen verhält sich die vernetzte PDMS-Probe elastisch, die PE-Probe bleibend verformt. Das passt zu einem Netz mit beweglichen Kettenstücken.\n- Was die Rückgratbezeichnung allein nicht beweist: Die Namen „Si–O-Rückgrat\" oder „C–C-Rückgrat\" sagen nichts darüber, ob ein Material zurückstellt. Dafür zählen auch die Vernetzung, die Temperatur und die Prüfbedingungen. Die bleibende Verformung des PE ist an die gegebene Probe gebunden, denn PE kann auch vernetzt sein.\n\n**3. Geänderte Rückstellung und Beurteilung**\n\n- Ohne Netzpunkte gleiten die Ketten bei Dehnung aneinander vorbei, es bleibt eine Verformung. Mit kovalenten Netzpunkten halten die Ketten zusammen. Beim Dehnen strecken sich die Kettenstücke zwischen den Netzpunkten, beim Entlasten bringen die Netzpunkte die Ketten in die Ausgangslage zurück. Deshalb ändert sich die Rückstellung durch die Vernetzung, nicht durch die Kettenchemie allein.\n- Beurteilung der Aussage „Das Silikon stellt hier zurück, also ist jedes Silikon für jede Beanspruchung besser als PE\": Die Aussage ist nicht haltbar. Sie verallgemeinert von einem Fall auf alle Silikone und alle Beanspruchungen. Das nicht vernetzte Silikon ist ein Öl und stellt nicht zurück. Außerdem wurden Wärmebeständigkeit und Langzeitverhalten nicht untersucht, und für andere Beanspruchungen kann PE besser sein.\n- Grenze: Die Schlussfolgerung gilt nur für die gegebenen Proben bei den angegebenen Prüfbedingungen. Über andere Temperaturen, Alterung oder andere Silikone sagt sie nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 BE, bestanden.** Nach meiner Einschätzung ist das Lernziel „Siloxanketten und rückstellende Dichtungen erklären\" gemeistert und gespeichert.\n\n**Aufgabe 1 (6 von 6 BE)**\n- **Fachliche Leistung (4 BE):**\n  - Das Trimer HO–SiMe₂–O–SiMe₂–O–SiMe₂–OH mit 2 H₂O stimmt.\n  - Deine Bilanz und die Valenzprüfung stimmen ebenfalls: Si hat vier, Brücken-O zwei und OH-O eine Bindung zu Si und eine zu H.\n  - Du hast das Si–O-Rückgrat vom C–C-Rückgrat des PE getrennt und die Seitengruppen für sich betrachtet.\n  - Gleitende Ölketten und kovalente Netzpunkte hast du sauber gegenübergestellt. Das vernetzte PDMS wählst du als Dichtung.\n- **Geltungsgrenze (2 BE):** Du hast klar gesagt, dass nicht jedes Silikon dieselben Eigenschaften hat. Du hast auch festgehalten, dass Wärmebeständigkeit und Langzeitverhalten nicht untersucht wurden.\n\n**Aufgabe 2 (6 von 6 BE)**\n- **Fachliche Leistung (4 BE):**\n  - Das Tetramer mit 3 H₂O und deine Bilanz stimmen.\n  - Rückgratverknüpfung und zusätzliche Netzpunkte hast du richtig unterschieden.\n  - Beim Fallvergleich hast du bemerkt, dass das Rückgratwort allein nichts beweist.\n  - Die Aussage „jedes Silikon ist für jede Beanspruchung besser als PE\" hast du zu Recht abgelehnt.\n- **Geltungsgrenze (2 BE):** Du hast die Schlussfolgerung auf die gegebenen Proben und Prüfbedingungen begrenzt.\n\n**Zur Musterlösung:** Sie stimmt in allen Kernpunkten mit deiner Abgabe überein: Trimer und Tetramer, Si–O mit Methylgruppen gegenüber PE-C–C, Netzpunkte gegen Gleiten, keine pauschale Rangfolge. Dein Hinweis, dass PE auch vernetzt sein kann, ist eine gute Ergänzung.\n\nAls Nächstes folgt das Lernziel „Siliconöle, Siliconharze und Siliconkautschuke strukturbezogen erklären\". Dabei geht es um Funktionalität der Bausteine, Kettenlänge und Vernetzungsgrad. Ist das für dich in Ordnung, oder möchtest du vorher noch Fragen zur Aufgabe oder zur Lösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8c4bd771-13df-57ee-92bf-9f8d101edaa0"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8c4bd771-13df-57ee-92bf-9f8d101edaa0",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8c4bd771-13df-57ee-92bf-9f8d101edaa0",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 17.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Dein Fortschritt ist gespeichert. Beim nächsten Mal machst du mit „Siliconöle, Siliconharze und Siliconkautschuke strukturbezogen erklären\" weiter. Wenn du dann wieder lernen willst, starte auf skillpilot.com eine neue Lernsitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'm retrying with the correct one.",
+    "Dein aktives Lernziel: Siliconöle, Siliconharze und Siliconkautschuke strukturbezogen erklären\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Du drückst von unten gegen eine Silikonbackform, und der Kuchen löst sich. Warum bleibt die Form im heißen Ofen biegsam, ohne zu zerfließen? Die Antwort liegt in der **Funktionalität** der Bausteine. Sie sagt, wie viele Verknüpfungsstellen ein Baustein hat.\n\n| Ausgangsstoff | Verknüpfungen | Platz im Produkt |\n| --- | --- | --- |\n| (CH₃)₃SiCl | eine | Kettenende |\n| (CH₃)₂SiCl₂ | zwei | Kettenglied |\n| CH₃SiCl₃ | drei | Verzweigung |\n\nDurch Hydrolyse wird aus jedem Chloratom eine OH-Gruppe. Je zwei OH-Gruppen bilden unter Wasserabgabe eine Si–O–Si-Brücke.\n\n**Aufgabe: Ein Stempel für gewölbte Tassen**\n\nEine Werkstatt druckt Bilder auf Tassen. Der Stempel soll sich der Wölbung anpassen und danach wieder seine alte Form annehmen. Im Getriebe der Maschine fließt ein Silikonöl. Lässt sich daraus auch der Stempel herstellen?\n\n1. Das Modell für das Öl enthält 480 innere Kettenglieder und 20 Endstücke. Jedes Endstück trägt drei Methylgruppen am Siliciumatom. Alle Ketten sind offen und unverzweigt, an beiden Enden sitzt je ein Endstück. Die inneren Glieder tragen je zwei Methylgruppen.\n   - Wie viele innere Glieder hat eine Kette im Mittel?\n   - Was ändert sich, wenn du bei gleicher Zahl innerer Glieder nur halb so viele Endstücke verwendest?\n   - Erkläre, warum die Ketten in beiden Ölen gleiten können.\n2. Ein Mitarbeiter schlägt vor, das fertige Öl mit CH₃Si(OH)₃ zu vernetzen.\n   - Prüfe den Vorschlag.\n   - Wie könntest du die Kettenenden für eine solche Vernetzung verändern?\n   - Betrachte nur die Kondensation von Hydroxygruppen am Siliciumatom.\n3. Für Stempel und Griff kannst du jeweils aus langen Ketten mit reaktionsfähigen Enden und zwei kleinen Bausteinen wählen. X ist (CH₃)₂Si(OH)₂, Y ist CH₃Si(OH)₃.\n   - Entwirf einen Weg zum elastischen Stempel und einen zum harten Harz für seinen Griff.\n   - Erkläre, ob X allein zur Vernetzung genügt.\n\nDu kannst gern mit deiner ersten Idee anfangen. Wenn dir etwas unklar ist, erkläre ich dir den Teil zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6413429b-53d8-5ad1-9af6-d0e562cbf0f5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee zu Teil 1: Jede Kette braucht zwei Endstücke, also sind es 20 : 2 = 10 Ketten, und 480 : 10 = 48 innere Glieder pro Kette im Mittel. Bei nur 10 Endstücken wären es 5 Ketten mit je 96 Gliedern, also doppelt so lange Ketten und vermutlich ein zähflüssigeres Öl. Für den Stempel brauche ich wohl Verknüpfungsstellen zwischen den Ketten, also einen Baustein mit Funktionalität 3, aber das muss ich noch genauer durchdenken.",
+   "coach": [
+    "Deine Rechnung in Teil 1 stimmt.\n\n- **Kettenlänge:** 20 : 2 = 10 Ketten, also 480 : 10 = 48 innere Glieder pro Kette im Mittel.\n- **Halbe Endstückzahl:** 5 Ketten mit je 96 Gliedern. Die Ketten sind doppelt so lang.\n- **Zähflüssigkeit:** Dein Schluss auf ein zähflüssigeres Öl passt. Längere Ketten verhaken sich stärker miteinander.\n\nDein Ansatz für den Stempel ist auch richtig: Du brauchst Verknüpfungsstellen zwischen den Ketten, und ein dreifunktioneller Baustein liefert sie.\n\n**Noch offen aus Teil 1:** Warum können die Ketten in beiden Ölen gleiten? Denk daran, ob sie untereinander verbunden sind.\n\n**Ein Hinweis für Teil 2:** Prüfe, was am Ende der Ölketten sitzt. Jedes Endstück trägt drei Methylgruppen. Kann an dieser Stelle noch eine Kondensation mit einer OH-Gruppe von CH₃Si(OH)₃ stattfinden?\n\nAls Nächstes brauche ich von dir:\n1. Warum gleiten die Ketten?\n2. Teil 2: Prüfe den Vorschlag und gib passende Kettenenden an.\n3. Teil 3: Wie baust du Stempel und Griff mit X und Y, und reicht X allein zur Vernetzung?\n\nDu kannst dir für Teil 3 Zeit nehmen und die Teile einzeln beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Warum gleiten die Ketten?**\nDie Ketten sind offen und unverzweigt und untereinander nicht durch Si–O–Si-Brücken verbunden. Zwischen ihnen wirken nur schwache van-der-Waals-Kräfte, weil die Methylgruppen außen unpolar sind. Die Si–O–Si-Kette selbst ist gut drehbar und beweglich. Das gilt für beide Öle, die Ketten mit 48 und die mit 96 inneren Gliedern. Die längeren Ketten gleiten nur zäher, weil sie sich stärker verhaken.\n\n**Zu 2: Vorschlag prüfen**\nDas Endstück (CH₃)₃Si–O– hat keine OH-Gruppe, nur drei Methylgruppen am Silicium. Eine Kondensation Si–OH + HO–Si braucht aber OH-Gruppen auf beiden Seiten. Das Öl kann also nicht mit CH₃Si(OH)₃ reagieren. Das Y würde höchstens mit sich selbst kondensieren. Der Vorschlag funktioniert so nicht.\n\nIch würde die Kettenenden verändern. Dafür lasse ich beim Aufbau das Endstück (CH₃)₃SiCl weg und hydrolysiere (CH₃)₂SiCl₂, sodass die Ketten Enden der Form –Si(CH₃)₂–OH haben. Diese OH-Enden kondensieren dann mit den OH-Gruppen von CH₃Si(OH)₃:\n≡Si–OH + HO–Si≡ → ≡Si–O–Si≡ + H₂O\nY hat drei OH-Gruppen und kann daher drei Ketten verknüpfen. So entsteht ein Netz.\n\n**Zu 3: Stempel und Griff**\n- **Stempel (elastisch):** Ich nehme lange Ketten mit OH-Enden und gebe nur wenig Y als Vernetzer zu. Die Verknüpfungspunkte liegen dann weit auseinander, und es entsteht ein weitmaschiges Netz. Die Kettenstücke dazwischen bleiben beweglich und lassen sich dehnen. Nach dem Dehnen ziehen die Verknüpfungspunkte die Ketten wieder in die alte Lage zurück. Das ist ein Silikonkautschuk.\n- **Griff (hart):** Ich nehme viel Y, evtl. mit wenig X, oder kurze Ketten. Die Verzweigungsstellen liegen dann dicht beieinander, und es entsteht ein engmaschiges, dreidimensionales Netz. Die Ketten können nicht mehr aneinander vorbeigleiten, und das Ergebnis ist ein hartes Siliconharz.\n- **Reicht X allein?** Nein. X hat nur zwei OH-Gruppen, ist also zweifunktionell. Es verlängert Ketten, kann sie aber nicht verzweigen oder vernetzen. Daraus entsteht nur ein Öl. Für ein Netz braucht man mindestens einen dreifunktionellen Baustein wie Y.",
+   "coach": [
+    "Das Lernziel „Siliconöle, Siliconharze und Siliconkautschuke strukturbezogen erklären“ ist gemeistert und gespeichert.\n\nDu hast alle drei Teile der Aufgabe selbstständig und richtig gelöst:\n- **Kettenlängen:** Du hast mit Endstücken gerechnet (10 Ketten mit je 48 inneren Gliedern, bei halber Endstückzahl 5 Ketten mit je 96) und erklärt, warum die Ketten gleiten. Sie sind nicht vernetzt, und zwischen ihnen wirken nur schwache van-der-Waals-Kräfte.\n- **Vorschlag prüfen:** Du hast erkannt, dass das (CH₃)₃Si-Endstück keine OH-Gruppe hat. Dein Gegenvorschlag mit –Si(CH₃)₂–OH-Enden passt, denn die lassen sich mit CH₃Si(OH)₃ kondensieren.\n- **Stempel und Griff:** Du hast beides aus der Funktionalität hergeleitet. Wenig Y gibt ein weitmaschiges, elastisches Netz, viel Y ein engmaschiges, hartes Harz. X ist zweifunktionell und reicht allein nicht zur Vernetzung.\n\nWie geht es weiter? Das nächste Ziel ist eine schriftliche Abschlussprüfung (12 BE) zu diesem Thema. Du bearbeitest sie allein und gibst sie einmal komplett ab. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zu den Silikonen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ee78e2c9-45c9-5023-8193-7e9c20bce0a6",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f08ce862-1448-54cc-928a-ec54040bd63f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f08ce862-1448-54cc-928a-ec54040bd63f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 13.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\n*Herstellung mit dem Modell:*\n- A: Hauptsächlich D, dazu wenig M. Hydrolyse zu Me₂Si(OH)₂ und Me₃SiOH, dann Kondensation. M sitzt als Endgruppe und stoppt das Kettenwachstum. Es entstehen lineare, endbegrenzte Ketten ohne Vernetzung.\n- B: Hoher T-Anteil mit D. Hydrolyse zu MeSi(OH)₃ und Me₂Si(OH)₂, dann Kondensation in drei Richtungen. Es entsteht ein dichtes Netzwerk.\n- C: Viel D mit langen Ketten und wenig T. Die T-Einheiten verknüpfen die Ketten nur selten, also ein weitmaschiges Netz.\n\n*Hydrolyse von D (ausgeglichen):*\nMe₂SiCl₂ + 2 H₂O → Me₂Si(OH)₂ + 2 HCl\n(Bilanz: Si 1/1, C 2/2, Cl 2/2, O 2/2, H 4+... links 4 H, rechts 2+2 = 4 H ✓)\n\n*Lokale Silanol-Kondensation:*\n≡Si–OH + HO–Si≡ → ≡Si–O–Si≡ + H₂O\n\n*Funktionalität:*\nM hat eine hydrolysierbare Gruppe und kann nur ein Kettenende bilden. D hat zwei und ist ein Kettenglied. T hat drei und ist eine Verzweigung bzw. ein Vernetzungspunkt.\n\n*Zuordnung:*\n- A = Siliconöl, Anwendung: fließender Schmierfilm. Die Ketten sind nicht verbunden, nur schwache van-der-Waals-Kräfte wirken, deshalb gleiten sie.\n- B = Siliconharz, Anwendung: harte Beschichtung. Dichtes 3D-Netz, nichts kann aneinander vorbeigleiten.\n- C = Siliconkautschuk, Anwendung: elastische Dichtung. Bewegliche Si–O-Ketten zwischen wenigen Vernetzungspunkten, die sich dehnen und zurückstellen.\n\n*Transfer:* Nein, die Eignung bleibt nicht automatisch gleich. Mit deutlich mehr T bei gleicher Kettenlänge werden die Maschen enger, die Kettenstücke zwischen den Knoten kürzer und weniger beweglich. Das Material wird härter und weniger dehnbar, also eher harzartig. Als weiche Dichtung wäre es vermutlich schlechter geeignet.\n*Grenze:* Das gilt nur für dieses Modell und die genannten Qualitäten. Wo genau der Übergang von Kautschuk zu Harz liegt, ist ohne Zahlenwerte nicht bestimmbar.\n\n**Aufgabe 2**\n\n*Hydrolyse von MeSi(OEt)₃:*\nMeSi(OEt)₃ + 3 H₂O → MeSi(OH)₃ + 3 EtOH\n(Bilanz: 3 OEt werden zu 3 OH, 3 EtOH frei; H links 3·2 = 6 + 3·5 = 15 ... Ethoxy-H und Wasser-H ergeben rechts 3 + 3·6 = 21 H + 3 (Me) = 24; links 3 + 15 + 6 = 24 ✓)\n\n*Lokale Kondensation:* ≡Si–OH + HO–Si≡ → ≡Si–O–Si≡ + H₂O\n\n*Ansätze:*\n- O: Me₂Si(OEt)₂ ist difunktionell (Kettenglied), Me₃SiOEt monofunktionell (Endgruppe). Ergebnis: endbegrenzte, unvernetzte Ketten, also ein Siliconöl. Die Ketten gleiten, daher ein Dämpfungsfluid.\n- H: MeSi(OEt)₃ ist trifunktionell. Hoher Anteil gibt ein dichtes 3D-Netz, also ein Siliconharz, hart und als Schutzlack geeignet.\n- K: Lange HO–[SiMe₂–O]ₙ–H-Ketten haben OH-Enden. Wenig MeSi(OEt)₃ wird durch Feuchtigkeit zu MeSi(OH)₃ hydrolysiert und verknüpft die Kettenenden. Es entsteht ein weitmaschiges Netz, also ein Siliconkautschuk, elastisch und für Fugenmasse geeignet.\n\n*Trockener Einsatz von K:* Die Hydrolyse der Si–OEt-Gruppen braucht Wasser. Ohne Feuchtigkeit entstehen keine Si–OH-Gruppen am Vernetzer, die Vernetzung läuft nicht oder nur sehr langsam. K bleibt dann ein zähflüssiges Gemisch und härtet nicht aus, ist also als Fugenmasse unbrauchbar. Vergleich: O ist unvernetzt und soll fließen, es braucht keine Härtung. H braucht für die Vernetzung ebenfalls Wasser (die Hydrolyse), nur die Hydrolyse ist in der Herstellung vorgesehen und nicht der Auftrag. Bei K ist das Problem, dass die Härtung erst beim Auftrag stattfindet.\n\n*Behauptung:* „Jedes Silicon braucht Luftfeuchtigkeit und jedes Siliconharz ist für jede Temperatur geeignet.“ Beide Teile sind zu pauschal.\n- Erster Teil falsch: Ein Siliconöl wie O muss nicht aushärten und braucht im Gebrauch keine Luftfeuchtigkeit. Nur feuchtehärtende Kondensationssysteme wie K sind darauf angewiesen.\n- Zweiter Teil: Die Materialien enthalten keine Temperaturangaben. Daraus lässt sich nicht ableiten, dass ein Harz für jede Temperatur taugt. Eine solche Allaussage ist nicht belegt und unwahrscheinlich, da jedes Material Grenzen hat.\n\n*Grenze:* Das gilt nur im Rahmen des Modells. Zu Cure-Zeit und Temperaturbeständigkeit gibt es keine Zahlen, daher sind nur qualitative Aussagen möglich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Die Prüfung ist bestanden: **12 von 12 BE**. Nach meiner Bewertung ist das Ziel „Siliconöl, Harz und Kautschuk strukturbezogen auswählen“ gemeistert und gespeichert.\n\n**Aufgabe 1 (6 von 6 BE)**\n- **Fachliche Leistung (4 von 4):** Du hast die ausgeglichene Hydrolyse Me₂SiCl₂ + 2 H₂O → Me₂Si(OH)₂ + 2 HCl und die Silanol-Kondensation korrekt formuliert. Du hast A, B und C über die M/D/T-Funktionalität als Öl, Harz und Kautschuk zugeordnet und die Anwendungen begründet. Im Transfer hast du richtig erkannt, dass mehr T-Vernetzer die Maschen verengt. Die Eignung als weiche Dichtung bleibt dann nicht automatisch erhalten.\n- **Geltungsgrenze (2 von 2):** Du hast die Aussage auf dieses Modell und die genannten Qualitäten begrenzt. Außerdem hast du festgehalten, dass der Übergang von Kautschuk zu Harz ohne Zahlenwerte nicht bestimmbar ist.\n\n**Aufgabe 2 (6 von 6 BE)**\n- **Fachliche Leistung (4 von 4):** Hydrolyse von MeSi(OEt)₃ und Kondensation waren richtig. O, H und K hast du über Funktionalität und Struktur als Öl, Harz und Kautschuk eingeordnet. Beim trockenen Einsatz von K hast du erkannt, dass die Hydrolyse des Vernetzers fehlt und die Aushärtung ausbleibt oder gehemmt ist.\n- **Geltungsgrenze (2 von 2):** Du hast die Behauptung zu Feuchtigkeit und Temperatur zerlegt. Feuchte brauchen nur feuchtehärtende Systeme wie K, ein Öl wie O nicht. Zur Temperatur gibt das Material keine Daten, also folgt keine Freigabe für jede Temperatur.\n\n**Vergleich mit der Musterlösung:** Dein Ergebnis deckt sich inhaltlich damit. Du hättest zusätzlich andere Härtungswege erwähnen können, etwa additionshärtende Systeme, die keine Feuchte brauchen. Das war aber nicht nötig.\n\nAls Nächstes steht das Ziel „Nanoskalige Silikonoberflächen materialgestützt beurteilen“ an. Dabei geht es um Kontaktwinkel, Abrollwinkel und den Unterschied zwischen Schichtdicke und Partikelgröße. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f08ce862-1448-54cc-928a-ec54040bd63f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f08ce862-1448-54cc-928a-ec54040bd63f",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f08ce862-1448-54cc-928a-ec54040bd63f",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6413429b-53d8-5ad1-9af6-d0e562cbf0f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6413429b-53d8-5ad1-9af6-d0e562cbf0f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nanoskalige Silikonoberflächen materialgestützt beurteilen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Auf einer frisch gespülten Glasscheibe verläuft ein Wassertropfen. Auf einer zweiten, mit Silikon behandelten Scheibe wölbt er sich hoch auf, obwohl beide gleich aussehen. Wie wenig Silikon reicht dafür? Die Silikonkette wechselt Si und O ab, und die unpolaren CH₃-Gruppen zeigen nach außen. Wasser kann mit ihnen keine Wasserstoffbrücken bilden und breitet sich daher weniger aus.\n\nDiese Begriffe brauchst du für die Aufgabe:\n- **Kontaktwinkel:** der Winkel im Tropfen zwischen Fläche und Tangente am Tropfenrand. Je größer er ist, desto weniger benetzt Wasser die Fläche. Auf glattem Silikon sind etwa 105° bis 110° typisch.\n- **Abrollwinkel:** die Neigung, bei der sich der Tropfen in Bewegung setzt. Je kleiner er ist, desto leichter läuft er ab.\n- **Rauigkeit:** Winkel weit über 120° erfordern gewöhnlich eine raue Oberfläche. Der Tropfen liegt dann auf winzigen Spitzen, und dazwischen bleibt Luft.\n- **Schichtdicke:** 0,1 mL Silikon auf 1 m² ergeben 10⁻⁷ m³ : 1 m² = 100 nm. Das ist nur die Dicke des Films. Ob darin einzelne Partikel stecken, sagt diese Zahl nicht.\n\n**Aufgabe: Ein Tropfen auf dem Kohlrabiblatt**\n\nVergleiche eine glatte Stelle auf der Rückseite einer Silikonbackform, den ebenen Boden eines umgedrehten kleinen Glastellers und die Oberseite eines Kohlrabiblatts.\n\n*Durchführung:*\n1. Lege ein kleines Brett flach auf ein Tablett und die Probe auf das Brett. Sichere die Probe mit Klebeband am Rand, damit sie flach liegt und beim Kippen nicht rutscht.\n2. Setze mit demselben Trinkhalm jeweils einen möglichst gleich großen Tropfen Wasser auf die trockene Fläche. Dazu tauchst du das untere Ende kurz ins Wasser und hältst das obere mit dem Finger zu. Hebe den Finger über der Probe kurz an.\n3. Fotografiere jeden Tropfen von der Seite auf Höhe der Fläche. Vergrößere das Foto und schätze den Kontaktwinkel mit einem Geodreieck. Lege das Handy dann zur Seite.\n4. Stell für den Abrollwinkel das Geodreieck senkrecht neben das Brett. Die lange Seite liegt flach auf dem Tablett, und ihr Mittelpunkt liegt an der Kante, um die du das Brett kippst.\n5. Halte die Probe fest und hebe eine Seite des Bretts langsam an. Sobald der Tropfen läuft, lies an der Unterkante des Bretts den Winkel zum Tablett ab.\n6. Notiere für jede Fläche sofort die Tropfenform, beide Winkel und Schwierigkeiten beim Ablesen. Bleibt ein Tropfen sitzen, notiere die größte geprüfte Neigung.\n7. Wisch das Wasser auf. Entsorge das Klebeband im Restmüll, spül Form und Teller ab und gib das Blatt in den Biomüll.\n\nHalte deine Beobachtungen in einem eigenen **Rohprotokoll** fest. Fehlt eine Probe oder misslingt die Messung, nutze für die Auswertung diese Beispieldaten. Sie ersetzen das Rohprotokoll nicht.\n\n| Fläche | Form | Kontaktwinkel | Abrollwinkel |\n| --- | --- | --- | --- |\n| Silikon | gewölbt | etwa 110° | etwa 35° |\n| Glas | flach | etwa 30° | bis 50° keine Bewegung |\n| Blatt | fast kugelig, Rand schwer zu erkennen | etwa 145° | etwa 10° |\n\n*Auswertung:*\n1. Auf welcher Fläche breitet sich das Wasser am wenigsten aus? Wo läuft es zuerst los? Gib an, falls die Messungen keine eindeutige Reihenfolge erlauben. Was kannst du aus dem Vergleich von Blatt und Silikon über die Ursache schließen?\n2. Ein Labor bildet die feinen Erhebungen des Blatts in Silikon nach. Glatte und geprägte Probe tragen außen dieselben Methylgruppen. Die Kontaktwinkel betragen im Modell 109° und 149°. Welchen Einfluss kannst du damit prüfen, der zu Hause offenbleibt?\n3. Auf der glatten Probe sind 0,03 mL Silikon als gleichmäßiger Film auf 0,5 m² zurückgeblieben. Was daran liegt nachweislich im Nanometerbereich? Belege deine Antwort mit einer Rechnung. Was weißt du damit über die Größe möglicher Partikel und die Höhe der Erhebungen auf der geprägten Probe?\n\nLeg gern mit dem Versuch los und schick mir dein Rohprotokoll. Wenn du nicht experimentieren kannst, nutze die Beispieldaten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6413429b-53d8-5ad1-9af6-d0e562cbf0f5",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6413429b-53d8-5ad1-9af6-d0e562cbf0f5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rohprotokoll (zu Hause)**\n\nAufbau: Brett auf Tablett, Probe mit Klebeband gesichert, derselbe Trinkhalm für alle Tropfen. Fotos von der Seite, Kontaktwinkel mit Geodreieck auf dem vergrößerten Foto geschätzt.\n\n| Fläche | Tropfenform | Kontaktwinkel | Abrollwinkel | Schwierigkeiten |\n| --- | --- | --- | --- | --- |\n| Silikonform (Rückseite) | gewölbt, Kappe | ca. 105° | ca. 40° | Tropfen blieb erst haften, rutschte dann ruckartig |\n| Glasteller (Boden) | flach, verlaufen | ca. 35° | bis 50° keine Bewegung (größte geprüfte Neigung) | Rand schwer zu sehen, weil Glas durchsichtig ist |\n| Kohlrabiblatt | fast kugelig | ca. 140° | ca. 12° | Tropfen rollte beim ersten Versuch schon beim Aufsetzen weg. Ich habe das Blatt dann stärker festgeklebt. Der Rand war auf dem Foto unscharf. |\n\nAllgemein: Die Tropfengröße schwankte etwas, weil ich sie nur nach Gefühl dosiert habe. Der Kontaktwinkel hat nach meiner Schätzung etwa ±5° bis 10° Unsicherheit, der Abrollwinkel etwa ±5°. Ich habe nur einen Tropfen pro Fläche gemessen.\n\n**Auswertung 1**\n\n- **Geringste Ausbreitung:** Auf dem Blatt (ca. 140°), danach Silikon (ca. 105°), dann Glas (ca. 35°). Die Abstände sind viel größer als meine Messunsicherheit, die Reihenfolge ist also eindeutig.\n- **Zuerst losgelaufen:** Der Tropfen auf dem Blatt (ca. 12°), dann der auf Silikon (ca. 40°). Auf Glas ist er bis 50° nicht gelaufen. Auch das ist eindeutig.\n- **Ursache aus dem Vergleich Blatt–Silikon:**\n  - Glattes Silikon liegt bei etwa 105° bis 110° und trägt außen unpolare CH₃-Gruppen. Das Blatt liegt deutlich darüber, und Winkel weit über 120° erfordern gewöhnlich eine raue Oberfläche.\n  - Das spricht dafür, dass beim Blatt neben der unpolaren Oberfläche auch die Rauigkeit beiträgt. Der Tropfen liegt dann auf Spitzen, dazwischen ist Luft.\n  - Bewiesen ist das nicht. Das Blatt hat auch eine andere Chemie (z. B. Wachs), und ich habe nur je einen Tropfen gemessen.\n\n**Auswertung 2**\n\n- Glatte und geprägte Probe tragen außen dieselben Methylgruppen, die Chemie ist also gleich. Der Kontaktwinkel steigt trotzdem von 109° auf 149°, also um 40°.\n- Damit kann ich den Einfluss der Oberflächenstruktur (Rauigkeit) allein prüfen. Der Unterschied muss von der Struktur kommen, nicht von der Chemie.\n- Zu Hause bleibt das offen, weil ich Struktur und Chemie beim Blatt nicht trennen kann. Ich habe keine geprägte Silikonprobe mit gleicher Chemie.\n- Grenze: Das gilt für dieses Modell mit einem Wertepaar. Wie fein die Erhebungen sein müssen, sagt es nicht.\n\n**Auswertung 3**\n\nRechnung:\n- 0,03 mL = 3·10⁻² · 10⁻⁶ m³ = 3·10⁻⁸ m³\n- Dicke = 3·10⁻⁸ m³ : 0,5 m² = 6·10⁻⁸ m = 60 nm\n\nProbe: 60 nm · 0,5 m² = 6·10⁻⁸ m · 0,5 m² = 3·10⁻⁸ m³ ✓\n\n- **Nachweislich im Nanometerbereich:** Nur die mittlere Dicke des Films, etwa 60 nm. Das ist ein Rechenwert aus Volumen und Fläche.\n- **Partikelgröße:** Darüber weiß ich nichts. Die Zahl sagt nicht, ob im Film Partikel stecken. Selbst bei gleichmäßiger Verteilung wären Partikel nur dann kleiner als etwa 60 nm, wenn der Film wirklich überall gleich dick ist. Das ist eine Annahme, keine Messung.\n- **Erhebungen der geprägten Probe:** Die Rechnung gilt für die glatte Probe. Zur Höhe der Erhebungen auf der geprägten Probe sagt sie nichts. Dafür bräuchte man eine eigene Messung der Struktur, etwa ein Mikroskopbild.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Nach meiner Bewertung ist das Ziel „Nanoskalige Silikonoberflächen materialgestützt beurteilen“ gemeistert und gespeichert.\n\nDu hast alle drei Teile selbstständig und sauber bearbeitet:\n- **Rohprotokoll:** Du hast Tropfenformen, Winkel, Messunsicherheiten (±5–10° beim Kontaktwinkel, ±5° beim Abrollwinkel) und Ableseprobleme dokumentiert. Dass du nur einen Tropfen pro Fläche gemessen hast, hast du als Grenze genannt. Benetzung (Kontaktwinkel) und Ablauf (Abrollwinkel) hast du getrennt verglichen. Beide Reihenfolgen, Blatt vor Silikon vor Glas, hast du als eindeutig eingestuft, weil die Abstände größer sind als deine Messunsicherheit.\n- **Blatt und Silikon:** Du hast sauber zwischen dem Vergleich Blatt–Silikon und dem Vergleich bei gleicher Chemie unterschieden. Beim Blatt ist die Rauigkeit nur ein möglicher Beitrag, denn die Chemie ist dort auch anders. Bei der geprägten Probe bleibt die Chemie gleich, daher lässt sich der Einfluss der Struktur allein prüfen (109° auf 149°).\n- **Schichtdicke:** Die Rechnung 0,03 mL : 0,5 m² = 3·10⁻⁸ m³ : 0,5 m² = 60 nm war richtig, und du hast sie mit einer Probe kontrolliert. Du hast klar festgehalten, dass 60 nm nur die mittlere Filmdicke ist. Partikelgröße und Höhe der Erhebungen auf der geprägten Probe folgen daraus nicht.\n\nAls Nächstes steht wieder eine schriftliche Abschlussprüfung (12 BE) an, diesmal zu Silikonoberflächen und Benetzungsdaten. Du bearbeitest sie allein und gibst sie einmal komplett ab. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zu den Kontaktwinkeln und Schichtdicken?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6413429b-53d8-5ad1-9af6-d0e562cbf0f5",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6413429b-53d8-5ad1-9af6-d0e562cbf0f5",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "990b6704-879b-522c-a82c-99ce55944cf1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "990b6704-879b-522c-a82c-99ce55944cf1",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe 1**\n\n*1. Bedeutung von Silikonen, Hinweise auf Wasserabweisung und bewegliche Tropfen*\n- Chemisch: Die Si–O–Si-Kette trägt nach außen unpolare CH₃-Gruppen. Wasser kann mit ihnen keine Wasserstoffbrücken bilden, daher benetzt es schlecht. Das erklärt 105° auf der glatten Fläche.\n- Strukturell: Bei gleicher Silikonchemie steigt der Winkel durch die Nanostruktur auf 155°, und der Abrollwinkel sinkt von 35° auf 5°. Winkel weit über 120° erfordern gewöhnlich eine raue Oberfläche. Der Tropfen liegt auf Spitzen, dazwischen bleibt Luft, die Kontaktfläche ist klein, und der Tropfen kann bei geringer Neigung wegrollen.\n- Die Silikonschicht ist damit eine mögliche Basis für wasserabweisende Oberflächen. Aus dem Blatt folgt aber nur, dass Chemie und Struktur zusammen wirken.\n\n*2. Vergleich*\n- Glatt: 105°, 35°. Wasserabweisend, aber der Tropfen braucht eine starke Neigung.\n- Nanostrukturiert: 155°, 5°. Am wenigsten benetzt, Tropfen am beweglichsten.\n- Hydrophile Kontrolle: 25°. Wasser breitet sich aus.\n- Alle drei Schichten sind 40 nm dick, aber die Benetzung ist völlig verschieden (25°, 105°, 155°). Die Schichtdicke allein trägt das Urteil also nicht. Entscheidend sind die Chemie (CH₃ außen oder nicht) und die Struktur (glatt oder nanostrukturiert).\n\n*3. Prüfung der Aussage*\n- Gestützt: Die mittlere Schichtdicke beträgt 40 nm. Die Silikonchemie mit Nanostruktur gibt 155° und 5°. Daraus folgt, dass Wasser dort schwach benetzt und Tropfen leicht beweglich sind.\n- Nicht gestützt: „40 nm Dicke beweist 40 nm Partikel.“ Die Dicke ist nur eine Filmdicke aus Volumen und Fläche. Eine Partikelmessung liegt nicht vor. Ein Film kann 40 nm dick sein, ohne dass Partikel darin stecken, oder er enthält Partikel mit ganz anderer Größe.\n- Nicht gestützt: „dauerhaft selbstreinigend“. Schmutzabtrag und Abriebfestigkeit sind nicht gemessen. Wasserabweisung und bewegliche Tropfen sind nur Hinweise auf Selbstreinigung, kein Beleg, und „dauerhaft“ sagt nichts über die Haltbarkeit.\n- Nötig wäre eine Beobachtung, z. B. Schmutz auf die Fläche geben, Tropfen darüber rollen lassen und prüfen, ob der Schmutz abgetragen wird. Danach wiederholt nach Abrieb messen. Für die Partikelgröße bräuchte man eine eigene Messung, etwa ein Mikroskopbild.\n- Grenze: Die Aussagen gelten nur für dieses idealisierte Materialblatt mit einer Probe je Fläche. Ohne Schmutz- und Abriebtest bleibt die Selbstreinigung offen.\n\n**Aufgabe 2**\n\n*1. Bedeutung und Größenangaben*\n- Die methylhaltige Siloxanoberfläche macht die Fläche unpolar und wasserabweisend. In Zustand A (155°, 5°) könnte sie für Anwendungen taugen, bei denen Wasser abperlen soll.\n- 80 nm ist die Schichtdicke, also eine mittlere Filmdicke aus Volumen und Fläche. 45 nm ist ein unabhängig angegebener Partikeldurchmesser von Probe C. Das sind zwei verschiedene Größen. Aus 80 nm folgt kein Partikeldurchmesser, und aus 45 nm folgt keine Schichtdicke. Beide wurden nicht auseinander berechnet. Ein 45-nm-Partikel passt rechnerisch in einen 80-nm-Film, bewiesen ist aber nur, was gemessen wurde.\n\n*2. A und B bei gleicher Chemie*\n- Die Chemie ist gleich, der Kontaktwinkel ändert sich nur von 155° auf 150°, der Abrollwinkel aber von 5° auf 40°. Die Struktur beeinflusst also stark, wie beweglich Tropfen sind, auch wenn sich die Chemie nicht ändert.\n- Die Aussage „B hat immer noch einen großen Kontaktwinkel, also rollen Tropfen so leicht ab wie bei A“ ist falsch. Der Kontaktwinkel beschreibt die Benetzung, der Abrollwinkel die Beweglichkeit. Beide sind nicht dasselbe. B rollt erst bei etwa 40° Neigung, A schon bei 5°. Ein großer Kontaktwinkel allein garantiert keine leichte Beweglichkeit.\n- Grenze: Das gilt nur für diese zwei idealisierten Werte. Warum sich der Abrollwinkel so stark ändert, sagt das Blatt nicht. Denkbar wäre, dass die Tropfen in B stärker in die Struktur eindringen und haften, belegt ist das nicht.\n\n*3. Selbstreinigung und Anwendungsurteil*\n- Weder A noch B ist als dauerhaft selbstreinigend belegt. Es wird kein Schmutzabtrag und kein Langzeittest berichtet. A hat gute Voraussetzungen (155°, 5°), B deutlich weniger (40°).\n- Begrenztes Urteil: A ist ein geeigneter Kandidat für eine wasserabweisende Oberfläche mit beweglichen Tropfen. Als dauerhaft selbstreinigend darf man sie nicht einstufen.\n- Nötige Beobachtung: Schmutzpartikel auf A und B aufbringen, Wassertropfen darüber rollen lassen und prüfen, wie viel Schmutz abgetragen wird. Danach wiederholt, nach Reiben oder Abrieb, ob die Winkel gleich bleiben.\n- Grenze: Die Schlüsse gelten nur für dieses Modell. Ohne Schmutz- und Langzeitdaten bleibt „dauerhaft“ offen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Die Prüfung ist bestanden: **12 von 12 BE**. Nach meiner Bewertung ist das Ziel „Silikonoberflächen anhand von Benetzungsdaten beurteilen“ gemeistert und gespeichert.\n\n**Aufgabe 1 (6 von 6 BE)**\n- **Fachliche Leistung (4 von 4):** Du hast die unpolaren CH₃-Gruppen als Ursache der Wasserabweisung genannt. Bei gleicher Chemie zeigen 105°/35° gegenüber 155°/5°, dass die Struktur mitwirkt. Mit der hydrophilen Kontrolle (25° bei gleicher Dicke) hast du belegt, dass die Schichtdicke allein das Urteil nicht trägt. Du hast klar getrennt: 40 nm ist eine Schichtdicke und keine gemessene Partikelgröße. „Dauerhaft selbstreinigend“ ist ohne Schmutz- und Abriebtest nicht belegt.\n- **Geltungsgrenze (2 von 2):** Du hast die Aussagen auf dieses idealisierte Blatt begrenzt. Als nötige Beobachtung hast du einen Schmutzabtragstest mit Wiederholung nach Abrieb genannt.\n\n**Aufgabe 2 (6 von 6 BE)**\n- **Fachliche Leistung (4 von 4):** 80 nm (Schichtdicke) und 45 nm (separat angegebener Partikeldurchmesser von Probe C) hast du sauber getrennt. Bei A und B ist die Chemie gleich, aber 5° und 40° Abrollwinkel zeigen den Einfluss der Struktur. Die Aussage „großer Kontaktwinkel, also leichtes Abrollen“ hast du richtig widerlegt: Kontaktwinkel beschreibt die Benetzung, Abrollwinkel die Beweglichkeit.\n- **Geltungsgrenze (2 von 2):** Dein Anwendungsurteil ist begrenzt: A ist ein guter Kandidat für bewegliche Tropfen, selbstreinigend ist keine der Proben belegt. Dafür hast du eine konkrete Beobachtung genannt, nämlich Schmutzabtrag vor und nach Belastung.\n\n**Vergleich mit der Musterlösung:** Dein Ergebnis deckt sich inhaltlich mit der Musterlösung. Du hast sogar mehr Grenzen benannt als gefordert, etwa dass der Grund für den Abrollwinkelunterschied zwischen A und B im Blatt nicht steht.\n\nAls Nächstes steht die Abschlussprüfung „Der Regenmesser auf dem Schuldach“ an. Sie ist umfangreicher (20 BE) und verbindet die Themen der Einheit: Herstellung einer Silikonkette, Glasübergänge, drei Rezepturen und Benetzungsdaten. Du bearbeitest sie wieder allein und gibst sie einmal komplett ab. Möchtest du damit weitermachen, oder bleibst du noch bei Fragen zu den Silikonoberflächen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "990b6704-879b-522c-a82c-99ce55944cf1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "990b6704-879b-522c-a82c-99ce55944cf1",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "990b6704-879b-522c-a82c-99ce55944cf1",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Das ist die Abschlussprüfung der Einheit (maximal 20 BE). Bearbeite alle Teile allein und gib sie einmal komplett ab. Vor der Abgabe kann ich keinen Teil prüfen oder besprechen und gebe keine Hinweise. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet.\n\n## Der Regenmesser auf dem Schuldach\n\nEin Regenmesser leitet Wasser über eine schräge Platte in einen kleinen Kippbecher. Ist der Becher voll, kippt er um. Ein Zähler erfasst jede Bewegung. Deine Schule prüft einen Entwurf für das Gerät. Alle Zahlen sind Modelldaten.\n\n### A · Die Teile im Gehäuse\n\n**Die Kette.** Ein Labor baut aus CH₃Si(C₂H₅)Cl₂ offene Ketten. C₂H₅ ist eine Ethylgruppe. Beide Kohlenwasserstoffreste bleiben am Siliciumatom. Betrachte auf dem Papier eine Kette aus 180 Molekülen des Ausgangsstoffs. Es entstehen keine Ringe.\n- Wie sieht die Kette mit beiden Enden aus? Leite die Formel über die Gleichung der Hydrolyse und die Kondensation her. Du darfst gleiche Glieder in eine Klammer setzen.\n- Berechne den Wasserverbrauch nach Abzug des zurückgewonnenen Wassers.\n- Wie viele Wassermoleküle müssen im Modell anfangs bereitstehen, wenn die Hydrolyse vor der ersten Kondensation abgeschlossen sein soll? Reicht dafür der berechnete Verbrauch?\n\n**Die Lasche.** Für eine biegsame Lasche am Deckel prüft das Labor zwei gleich weitmaschig vernetzte Proben.\n- S enthält die langen Ketten aus dem ersten Schritt.\n- K hat eine Hauptkette aus Kohlenstoffatomen. An vielen davon sitzt seitlich ein sperriger, starrer Ring.\n- Die Glasübergänge liegen in unbekannter Reihenfolge bei −102 °C und +12 °C. Beide Proben bleiben ungeordnet.\n- Bei −18 °C gibt S leicht nach und federt zurück, K ist steif.\n\nErkläre den Unterschied trotz gleicher Maschenweite mit dem Bau beider Ketten und den passenden Glasübergängen. Begründe auch deine Vorhersage für K bei +28 °C.\n\n**Die drei Proben.** Das Labor hat drei Proben für verschiedene Stellen im Gerät hergestellt. Die drei Produkte sind bei der Einsatztemperatur ein fließfähiges Öl, ein elastischer Kautschuk und ein hartes Harz.\n- Das Öl soll in den Lagerspalt am Becher fließen.\n- Der Kautschuk soll die Taste zurückstellen.\n- Das Harz soll die Spule des Zählers festhalten.\n- Auf den Etiketten fehlen die Formeln der Zusätze und die Einsatzorte.\n\n| Probe | Ketten je Modellportion | Siliciumatome je Kette vor der Zugabe | Moleküle des Zusatzes |\n| --- | --- | --- | --- |\n| P | 36 | 180 | 24 |\n| Q | 36 | 180 | 72 |\n| R | 36 | 1 | 24 |\n\n- In allen drei Proben stammen die Ketten aus demselben Chlorsilan wie im ersten Schritt. Bei R ist jede „Kette“ erst das einzelne Molekül nach der Hydrolyse.\n- Als Zusatz diente jeweils entweder (C₂H₅)₃SiCl oder C₂H₅SiCl₃.\n- Nach der Hydrolyse des Zusatzes sind im Modell nur Verknüpfungen zwischen Zusatzmolekülen und Kettenenden möglich. Auf beiden Seiten reagieren alle verfügbaren Stellen.\n- Wo ein Zusatz Ketten miteinander verknüpft, entsteht im Modell ein durchgehendes Netz.\n\nWie müssen die Etiketten lauten?\n- Bestimme aus der Zahl der Enden, wie viele Stellen jedes Zusatzmolekül zum Verknüpfen braucht. Leite daraus seine Formel vor der Hydrolyse ab.\n- Begründe den Einsatzort jeder Probe vom Bau des Produkts her.\n- Warum reicht die Zahl der Zusatzmoleküle allein für die Zuordnung nicht aus?\n\n### B · Die schräge Platte\n\nDie Platte ist zum Becher hin um 16° gegen die Waagerechte geneigt. Ein Labor prüft gleich große Wassertropfen. Auf der waagerechten Platte misst es den Kontaktwinkel in der Richtung, in die das Wasser später fließen soll. Dann kippt es die Platte, bis der Tropfen losläuft.\n\nAlle beschichteten Platten tragen denselben Silikonfilm. Auf den beiden gerillten Platten folgt er den gleich geformten Rillen. Er ist überall 63 nm dick und trägt außen vorwiegend Methylgruppen.\n\n| Oberfläche | Kontaktwinkel | Tropfen läuft los ab |\n| --- | --- | --- |\n| glatt, ohne Film, viele freie Hydroxygruppen | 37° | 52° |\n| glatt, mit Film | 107° | 31° |\n| mit Film, Rillen quer zum Gefälle | 146° | 29° |\n| mit Film, Rillen längs zum Gefälle | 138° | 9° |\n\nIm erfundenen Prüfbericht heißt es: „Der Silikonfilm erhöht auf der glatten Platte den Kontaktwinkel.“ Weiter: „Die 63 nm großen Silikonpartikel im Film erklären alle Unterschiede zwischen den Kontaktwinkeln.“\n\n- Berichtige den Prüfbericht. Was belegt die Größenangabe?\n- Erkläre anhand der Vergleichsmessungen, wie die äußeren Gruppen und die Form der Oberfläche die Kontaktwinkel beeinflussen.\n- Nenne einen möglichen Grund für den Anstieg an den Rillen.\n\n### C · Der Einbau\n\nIm Bericht heißt es weiter: „Bei der Platte mit dem größten Kontaktwinkel gelangt am meisten Wasser in den Becher.“\n- Prüfe diese Folgerung.\n- Welche Platte empfiehlst du für die getesteten Tropfen? Begründe deine Wahl mit beiden Winkelarten und der vorgesehenen Neigung.\n- Wie würdest du die aufgefangene Wassermenge fair vergleichen?\n\nGib deine vollständige Bearbeitung in einer Nachricht ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Die Teile im Gehäuse**\n\n**Die Kette**\n\nHydrolyse: CH₃(C₂H₅)SiCl₂ + 2 H₂O → CH₃(C₂H₅)Si(OH)₂ + 2 HCl\nBilanz: links Si 1, Cl 2, O 2, H 4 und rechts Si 1, O 2, H 2+2 = 4, Cl 2 (in HCl). ✓\n\nKondensation: Je zwei OH-Gruppen bilden Si–O–Si und H₂O. Bei n = 180 Silanediolmolekülen entstehen 179 Si–O–Si-Brücken und 179 H₂O:\n180 CH₃(C₂H₅)Si(OH)₂ → HO–[Si(CH₃)(C₂H₅)–O]₁₈₀–H + 179 H₂O\n\nDie Kette trägt also an einem Ende eine OH-Gruppe und am anderen ein H-Atom. Beide Enden sind Si–OH bzw. O–H, es gibt keine Ringe.\n\nWasserverbrauch netto: Hydrolyse 2 · 180 = 360 H₂O, zurückgewonnen werden 179 H₂O aus der Kondensation. Netto sind das 360 − 179 = **181 H₂O** (allgemein n + 1). Das Wasser des Endes „HO–…–H\" stammt aus der Hydrolyse und bleibt in der Kette gebunden.\n\nAnfangs bereitstehen müssen **360** Wassermoleküle, weil die Hydrolyse vor der ersten Kondensation abgeschlossen sein soll. Das zurückgewonnene Wasser entsteht erst bei der Kondensation und steht dann noch nicht zur Verfügung. Der Nettoverbrauch von 181 reicht dafür **nicht**.\n\n**Die Lasche**\n\n- S hat eine Si–O–Si-Hauptkette mit kleinen, unpolaren Seitengruppen (Methyl, Ethyl). Die Kette ist sehr leicht drehbar, denn die Si–O-Bindungen sind lang, der Si–O–Si-Winkel ist weit und die Drehbarrieren sind gering. Das ergibt den **tiefen** Glasübergang von **−102 °C**.\n- K hat eine C-Hauptkette mit sperrigen, starren Ringen. Die Ringe behindern die Drehung, die Kette ist steif. Das ergibt den **höheren** Glasübergang von **+12 °C**.\n- Bei −18 °C liegt S weit über seinem Glasübergang. Die Kettenstücke zwischen den Knoten sind beweglich, die Probe ist gummielastisch und federt zurück. K liegt unter +12 °C und damit unterhalb des Glasübergangs. Die Ketten sind eingefroren, K ist glasartig steif. Die Maschenweite ist gleich, entscheidend ist also die Beweglichkeit der Ketten.\n- **K bei +28 °C:** Das liegt 16 K über dem Glasübergang. Ich sage voraus, dass K dort weich und gummielastisch ist, weil die Kettenstücke zwischen den Knoten jetzt beweglich sind und das Netz zurückfedert. Grenze: Der Übergang ist nicht scharf, 16 K Abstand sind nicht viel, und K ist dann wohl weniger weich als S. Das gilt nur im Modell.\n\n**Die drei Proben**\n\nJede offene Kette hat 2 Enden, also gibt es 36 · 2 = 72 Enden.\n\n- **Q:** 72 Zusatzmoleküle für 72 Enden, also 72 : 72 = **1 Stelle** je Molekül. Die Formel ist (C₂H₅)₃SiCl, nach der Hydrolyse (C₂H₅)₃SiOH. Jedes Ende wird abgeschlossen, es gibt keine Verknüpfung zwischen den Ketten, kein Netz. Das ergibt das **Öl** für den **Lagerspalt**, weil die Ketten aneinander gleiten.\n- **P:** 72 Enden : 24 Zusatzmoleküle = **3 Stellen** je Molekül. Die Formel ist C₂H₅SiCl₃, nach der Hydrolyse C₂H₅Si(OH)₃. Jedes Zusatzmolekül verknüpft drei Ketten, und die Ketten sind lang (180 Si). Das ergibt ein **weitmaschiges Netz** und damit den **Kautschuk** für die **Taste**: Die beweglichen Kettenstücke zwischen den Knoten dehnen sich und stellen zurück.\n- **R:** 72 Enden : 24 Zusatzmoleküle = **3 Stellen**, also ebenfalls C₂H₅SiCl₃. Die „Ketten\" sind nur einzelne Si-Einheiten, die Knoten liegen dicht beieinander. Das ergibt ein **engmaschiges, starres Netz** und damit das **Harz** für die **Spule**, weil nichts mehr aneinander vorbeigleiten kann.\n\nDie Zahl der Zusatzmoleküle allein reicht nicht aus. P und R haben beide 24 Zusatzmoleküle und denselben Zusatz, aber ihre Netze sind verschieden, nämlich weit- bzw. engmaschig. Entscheidend sind zusätzlich die Kettenlänge (180 Si bzw. 1 Si) und die Zahl der Enden. Daraus ergibt sich erst, wie viele Stellen ein Molekül braucht und wie das Netz gebaut ist.\n\n**Teil B: Die schräge Platte**\n\n**Prüfbericht berichtigen**\n\n- Satz 1 stimmt als Messung: 37° → 107°. Die Ursache ist aber nicht der Film an sich, sondern seine äußeren Gruppen. Die Methylgruppen ersetzen die freien Hydroxygruppen, die Wasserstoffbrücken zum Wasser bilden können. Belegt ist das mit einer Messung pro Fläche.\n- Satz 2 ist nicht gestützt. 63 nm ist die **Schichtdicke** (Volumen : Fläche) und belegt nur die mittlere Filmdicke. Partikel wurden nicht gemessen. Außerdem erklären Partikel nicht alle Unterschiede. Bei gleichem Film unterscheiden sich glatt (107°) und gerillt (146°/138°). Dieser Unterschied kommt von der **Form der Oberfläche**.\n\n**Einfluss von Gruppen und Form**\n\n- **Chemie:** Glatt ohne Film (OH, 37°) gegen glatt mit Film (CH₃, 107°) ergibt +70°. Die unpolaren Methylgruppen können keine Wasserstoffbrücken bilden, Wasser benetzt schlecht.\n- **Form:** Beim gleichen Film steigt der Winkel von 107° auf 146° (quer) bzw. 138° (längs), also um 39° bzw. 31°. Der Tropfen liegt auf den Erhebungen, in den Rillen bleibt Luft, und die Kontaktfläche zum Festkörper ist kleiner.\n- **Abrollwinkel:** Er sinkt von 52° (ohne Film) auf 31° (glatt mit Film). Quer bleibt er mit 29° fast gleich, obwohl der Kontaktwinkel am größten ist. Längs sinkt er auf 9°. Ein großer Kontaktwinkel bedeutet also nicht automatisch leichtes Ablaufen. Es kommt auch auf die Richtung der Rillen an.\n\n**Möglicher Grund für den Anstieg an den Rillen:** Luft ist in den Rillen eingeschlossen. Wasser berührt nur die Kanten, die Kontaktfläche schrumpft, und der Tropfen wölbt sich höher. Grenze: Dass Luft eingeschlossen ist, wurde nicht gemessen. Auch der Unterschied 146° gegen 138° (8°) ist ohne Angabe der Messunsicherheit nicht sicher.\n\n**Teil C: Der Einbau**\n\n**Folgerung prüfen:** Die Platte mit dem größten Kontaktwinkel (quer, 146°) läuft erst bei 29° los. Die Platte ist aber nur um **16°** geneigt, 29° > 16°. Der Tropfen bleibt dort haften, und es gelangt kein Wasser in den Becher. Die Folgerung ist falsch.\n\nPrüfung aller Platten bei 16°:\n- ohne Film: 52° > 16°, bleibt\n- glatt mit Film: 31° > 16°, bleibt\n- quer: 29° > 16°, bleibt\n- längs: 9° < 16°, **läuft**\n\n**Empfehlung:** die **Platte mit Film und Rillen längs zum Gefälle**. Der Kontaktwinkel ist mit 138° hoch, und der Abrollwinkel von 9° liegt unter der Neigung von 16°. Nur hier setzt sich der Tropfen im Gerät in Bewegung.\n\n**Fairer Vergleich der Wassermenge:**\n- gleich große Platten, gleiche Neigung (16°) und gleicher Auftreffpunkt\n- gleiche Tropfenzahl und gleiches Tropfenvolumen\n- jede Platte mehrfach messen, Mittelwert und Streuung angeben\n- aufgefangenes Wasser im Becher abwiegen oder im Messzylinder messen und auf die eingesetzte Menge beziehen\n- Verluste durch Haften und Verdunsten mit einer Kontrolle erfassen\n\nGrenze: Die Daten sind Modellwerte für einzelne Tropfen. Starkregen, Wind, Schmutz und Abrieb sind nicht getestet, und für Dauerbetrieb sagt das nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Die Prüfung ist bestanden: **20 von 20 BE**. Nach meiner Bewertung ist das Ziel „Der Regenmesser auf dem Schuldach“ gemeistert und gespeichert. Damit sind alle 7 Ziele dieser Einheit „Silikone vom Öl bis zum Kautschuk“ geschafft.\n\n**Teil A, Kette (4 von 4):** Deine Herleitung HO–[Si(CH₃)(C₂H₅)–O]₁₈₀–H aus Hydrolyse und Kondensation war richtig. Den Nettoverbrauch von 181 H₂O hast du sauber vom nötigen Anfangsvorrat von 360 H₂O unterschieden. Die 360 Moleküle müssen bereitstehen, weil das Wasser aus der Kondensation erst danach frei wird.\n\n**Teil A, Lasche (4 von 4):** Du hast −102 °C der beweglichen Siloxankette zugeordnet. Die Si–O–Si-Winkel sind weit, und die Drehbarrieren sind gering. +12 °C gehört zur Kohlenstoffkette mit den starren Ringen. Bei −18 °C ist S gummielastisch, K liegt unter seinem Glasübergang und ist steif. Für K bei +28 °C hast du gummielastisches Verhalten vorhergesagt und die Grenze genannt, dass der Abstand von 16 K nicht groß ist.\n\n**Teil A, Proben (4 von 4):** Aus den 72 Enden hast du die Etiketten hergeleitet:\n- Q: eine Stelle, also (C₂H₅)₃SiCl, ergibt das Öl für den Lagerspalt.\n- P: drei Stellen, also C₂H₅SiCl₃, ergibt den Kautschuk für die Taste.\n- R: ebenfalls C₂H₅SiCl₃, mit kurzen Stücken zwischen den Knoten, ergibt das Harz für die Spule.\n\nMit P und R hast du auch richtig begründet, warum die Zahl der Zusatzmoleküle allein nicht reicht.\n\n**Teil B (4 von 4):** Du hast 63 nm als reine Schichtdicke eingeordnet und die Partikelbehauptung zurückgewiesen. Die äußeren Gruppen (OH gegen CH₃) erklären den Anstieg von 37° auf 107°. Die Rillen erhöhen den Winkel bei gleicher Chemie weiter. Als möglichen Grund hast du eingeschlossene Luft genannt und dazu angemerkt, dass sie nicht gemessen wurde.\n\n**Teil C (4 von 4):** Du hast die Folgerung am Vergleich der Abrollwinkel mit der Neigung von 16° geprüft. Nur die Längsrillen (9°) laufen im Gerät los, während 29° quer, 31° glatt und 52° ohne Film darüber liegen. Dein Vorschlag für den fairen Mengenvergleich war vollständig: gleiche Neigung, gleiches Tropfenvolumen, Mehrfachmessung und Kontrolle der Verluste.\n\nDas deckt sich mit der Musterlösung. Du hast zusätzlich die Messunsicherheit des Unterschieds 146° gegen 138° angesprochen.\n\nDer Kontext zeigt gerade kein weiteres Ziel an, das automatisch an die Reihe kommt. Möchtest du nun auf skillpilot.com im Cockpit dein nächstes Lernziel oder Fach wählen, oder gibt es zu den Silikonen noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8",
+      "expectedStateVersion": 14,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bbd3f6f5-bdf2-59b2-8a4b-c7b80985a9b8",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 39.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe heute noch Zeit und möchte gern weiterlernen. Eine kurze Frage vorher: Bei der Lasche hast du bestätigt, dass K bei +28 °C gummielastisch ist. Wäre K dort im Vergleich zu S trotzdem steifer, weil der Abstand zum Glasübergang nur 16 K beträgt, oder hängt das nur von der Maschenweite ab? Danach würde ich gern mit einem neuen Thema weitermachen.",
+   "coach": [
+    "Ja, K wäre bei +28 °C vermutlich steifer als S. Das liegt an zwei getrennten Einflüssen:\n\n- **Maschenweite:** Sie bestimmt, wie steif das Netz im gummielastischen Plateau ist. Je enger die Maschen, desto steifer. Bei gleicher Maschenweite wäre dieser Anteil bei S und K ähnlich.\n- **Abstand zum Glasübergang:** Er bestimmt, ob eine Probe dieses Plateau schon erreicht hat. Direkt über dem Glasübergang sind die Kettenstücke erst teilweise beweglich. Die Probe ist dann zäh und lederartig, gibt langsam nach und federt verzögert zurück. Das Plateau erreicht sie meist erst einige zehn Kelvin darüber. S liegt bei +28 °C etwa 130 K über seinem Glasübergang. K liegt nur 16 K darüber und damit wahrscheinlich noch im Übergangsbereich.\n\nDeine Einschätzung aus der Abgabe war also gut: K ist bei +28 °C gummielastisch, aber weniger weich als S. Genau beziffern lässt sich das mit den Modelldaten nicht. Wie breit der Übergangsbereich ist, hängt vom Material ab, und dazu stehen keine Zahlen in der Aufgabe.\n\nDein Cockpit zeigt im Moment kein automatisch nächstes Ziel an. Sag mir einfach kurz „weiter“, dann lade ich den aktuellen Stand und suche das nächste passende Thema für dich heraus."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das beantwortet meine Frage: Maschenweite bestimmt die Steifigkeit im Plateau, der Abstand zum Glasübergang, ob K dieses Plateau schon erreicht hat. Dann ist K bei +28 °C gummielastisch, aber noch etwas steifer als S. Ich habe heute noch Zeit und möchte gern weiterlernen. Weiter.",
+   "coach": [
+    "Die Silikon-Einheit ist komplett, und das System schlägt kein automatisches Folgeziel vor. Du kannst dir aber selbst einen Lernbereich aussuchen. Zur Auswahl stehen:\n\n1. **Besondere Kunststoffe**: der Bereich, zu dem auch die Silikone gehören. Hier warten zum Beispiel „Bänder für den Festzug“ und „Eine dichte Zeltnaht“.\n2. **Erweiterungen ohne festes Halbjahr**: ein breiter Bereich mit vielen Themen, zum Beispiel Antazida, Ascorbinsäure oder Campingseife.\n3. **Sekundarstufe II**: der gesamte Oberstufenbereich.\n4. **Chemie**: das gesamte Fach, ohne Eingrenzung.\n\nDa du gerade in der Polymerchemie bist, würde ich dir **Besondere Kunststoffe** empfehlen. Dort baust du direkt auf Kettenbau, Vernetzung und Glasübergang auf. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Besondere Kunststoffe**, so wie du es empfiehlst. Dort kann ich direkt auf Kettenbau, Vernetzung und Glasübergang aufbauen. Ich würde gern mit dem ersten Thema anfangen, zum Beispiel „Bänder für den Festzug“.",
+   "coach": [
+    "Der Bereich **Besondere Kunststoffe** ist eingestellt. „Bänder für den Festzug“ ist eine Prüfung, die erst später dran ist. Als Einstieg schlägt das System ein Lernziel mit Vorbereitung vor.\n\nDein aktives Lernziel: Biokunststoffe erläutern\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Durch das Fenster einer Nudelschachtel siehst du die gelben Spiralen. Auch das klare Fenster kann aus einer Pflanze stammen. Wie wird aus Zucker eine feste Folie?\n\n- **Monomer:** Milchsäurebakterien vergären Zucker zu Milchsäure, HO–CH(CH₃)–COOH. Links sitzt eine alkoholische OH-Gruppe, rechts eine Carboxygruppe, daher kann Milchsäure mit sich selbst reagieren.\n- **Direkte Polykondensation:** Die COOH-Gruppe eines Moleküls verbindet sich mit der OH-Gruppe des nächsten. Es entsteht eine Estergruppe, und ein Wassermolekül wird frei. Für vier Moleküle gilt:\n\n  4 HO–CH(CH₃)–COOH → H–[O–CH(CH₃)–CO]₄–OH + 3 H₂O\n\n  Man muss das Wasser ständig entfernen, sonst spaltet es Esterbindungen und die Ketten bleiben kurz.\n- **Umweg in der Fabrik:** Aus kurzen Ketten gewinnt man Ringe aus je zwei Milchsäurebausteinen, das Dilactid. Mit einem Katalysator öffnen sich die Ringe und verknüpfen sich zu langen Ketten, ohne dass weiteres Wasser frei wird. Das Produkt ist Polymilchsäure (PLA).\n- **Eigenschaften:** Gewöhnliches PLA ist bei Zimmertemperatur steif und kann durchsichtig sein. Der Glasübergang liegt bei etwa 55 °C bis 60 °C. Die regelmäßig gepackten Bereiche schmelzen erst bei etwa 150 °C bis 180 °C. Wenn Kettenabschnitte beweglich werden, gibt die Folie schon unterhalb der Schmelze nach.\n\n**Aufgabe: Zwei Fäden für die Vitrine**\n\nFür ein Mustertuch werden zwei Polyesterfäden geprüft. Einer besteht aus PLA. Nach vollständiger Hydrolyse in saurer Lösung findet das Labor als organisches Produkt bei Faden X nur HO–CH₂–CH₂–COOH, bei Faden Y nur CH₃–CH(OH)–COOH.\n\n1. Welcher Faden besteht aus PLA? Leite für beide Fäden die Einheit ab, die sich in der Kette wiederholt. Warum reicht es nicht, die Atome zu zählen?\n2. In einem Modell verbinden sich 27 Moleküle der passenden Säure durch direkte Polykondensation zu drei offenen Ketten. Kein Säuremolekül bleibt unverknüpft. Wie viele Wassermoleküle entstehen? Musst du dazu die Länge jeder Kette kennen?\n3. Das Tuch soll als durchsichtiger Vorhang vor einer kühlen Vitrine dienen. Was spricht bei gewöhnlichem PLA dafür, und was müsste man am gewebten Tuch noch prüfen?\n\nFang gern mit deiner ersten Idee an, auch wenn du bei einem Teil noch unsicher bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:d6dd187f-70d8-543e-8915-bf4f0ddca20b"
+      ],
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6fa55d29-9d79-5b80-92f2-01f9bb64ef35"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0278a515-8990-5a1c-8a1b-a03382a144a3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.9,
+    "learner": 2.1
+   }
+  }
+ ]
+}

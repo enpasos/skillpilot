@@ -1,0 +1,1037 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "f4e56130-30f3-5df3-aa0f-e87f551de5c9",
+ "label": "why-iron-rusts",
+ "title": "Warum Eisen rostet",
+ "taskId": "8847510c-2277-5392-9271-07a0779e54c2",
+ "contentSha256": "sha256:e069be466efb41e79542f54b243bca045ec045ee6ff9193db4c2f4242e9c1df4",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 4: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 4: working note in English before render_skillpilot_goal_visualization: \"I typed the tool name wrong, so I'm calling it again with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendBuild": "d29bbbf09e3ac4508b8c8e3657e526501ff4ed93",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cf94701a4a0a5b6f1f560395bb4d71031ec4045dd0b15cc5aa6e0abf8eb56d80"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-057cfaef",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "why-iron-rusts"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-057cfaef/manual/walk-manual-transcript-11.json",
+   "finalSha256": "sha256:03e9be4cebb76ce139abf649697fa3f19ae5a75add0e066c836f334e993fd518",
+   "sha256": "sha256:73bb415fe49af68f49acdb5d0ee4798261bab78b5a610447910e8e07e47d4685",
+   "bytes": 44815,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 32,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0908b3a2-9937-57de-8bfb-35a6de54aa1f",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0908b3a2-9937-57de-8bfb-35a6de54aa1f",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8847510c-2277-5392-9271-07a0779e54c2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b8a174caaaf656b763c6d85eccb86ed4ccd0a5e9eed30480e8dc92334dab51e8",
+    "rubricRevision": "sha256:e5d4f1a83888e72f20add9269bb7634d4db37a8655df678878f449845d807fb6",
+    "fingerprint": "sha256:a9b0b9c1a6164122ed022bc0f42c083009836f7eaa3d973ec1e418d2d5903450",
+    "passedAt": "2026-12-24T19:21:19.488615Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.991,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b8a174caaaf656b763c6d85eccb86ed4ccd0a5e9eed30480e8dc92334dab51e8",
+    "rubricRevision": "sha256:e5d4f1a83888e72f20add9269bb7634d4db37a8655df678878f449845d807fb6",
+    "fingerprint": "sha256:a9b0b9c1a6164122ed022bc0f42c083009836f7eaa3d973ec1e418d2d5903450",
+    "passedAt": "2026-12-24T19:21:19.488615Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+   "toTitle": "Passiven und aktiven Korrosionsschutz bewerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0908b3a2-9937-57de-8bfb-35a6de54aa1f",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "8847510c-2277-5392-9271-07a0779e54c2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 4,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I typed the tool name wrong, so I'm calling it again with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:18:58.293Z",
+   "endedAt": "2026-12-24T19:20:01.299Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:20:02.110Z",
+   "endedAt": "2026-12-24T19:22:05.653Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0908b3a2-9937-57de-8bfb-35a6de54aa1f": "Sauerstoff- und Säurekorrosion auf Teilchenebene erklären",
+  "642d5ea5-b62f-50c8-b0bd-cf132619725f": "Korrosion verstehen",
+  "8847510c-2277-5392-9271-07a0779e54c2": "Die Rinnen am Brunnen",
+  "94a62b39-d4a2-5882-99d1-6886ead07726": "Passiven und aktiven Korrosionsschutz bewerten",
+  "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3": "Kontaktkorrosion erklären"
+ },
+ "cost": {
+  "coachUsd": 0.8639,
+  "learnerUsd": 0.2245,
+  "totalUsd": 1.0884
+ },
+ "startedAt": "2026-12-24T19:18:58.293Z",
+ "finishedAt": "2026-12-24T19:22:05.653Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sauerstoff- und Säurekorrosion auf Teilchenebene erklären\n\nDu kennst galvanische Elemente und den Unterschied zwischen Redox- und Säure-Base-Reaktionen. Darauf bauen wir jetzt auf.\n\n**Einstieg:** Nach einer Fahrt durch Schneematsch klebt Salzwasser am Auto. Wo ein Stein den Lack bis aufs Eisen abgeschlagen hat, rostet das Blech schneller als nach einem Regenschauer. Verbraucht sich dabei das Streusalz?\n\nStell dir einen Tropfen auf blankem Eisen vor. Am dünnen Rand kommt leicht Sauerstoff aus der Luft ans Blech. Unter der dicken Mitte wird er knapp. Dadurch kann auf demselben Blech ein **Lokalelement** entstehen, also eine kleine galvanische Zelle:\n\n- **Anode (Mitte):** Eisen ist der Donator und wird oxidiert. Fe → Fe²⁺ + 2 e⁻\n- **Elektronenweg:** Das Blech selbst ist der Draht. Die Elektronen fließen zum Rand.\n- **Kathode (Rand):** Gelöster Sauerstoff ist der Akzeptor und wird reduziert. O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻\n- **Weiter:** Fe²⁺ + 2 OH⁻ → Fe(OH)₂. Mit weiterem Sauerstoff wird daraus brauner Rost, vereinfacht 4 Fe + 3 O₂ + 2 H₂O → 4 FeO(OH).\n\n**Säurekorrosion:** Auch ohne Sauerstoff geht Eisen verloren, zum Beispiel in verdünnter Salzsäure. Die Oxidation bleibt gleich. An der Kathode nehmen aber Oxonium-Ionen die Elektronen auf: 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O. Pro Eisenatom entsteht ein H₂-Molekül.\n\n**Und das Streusalz?** Es ist kein Akzeptor und wird in den Teilreaktionen nicht verbraucht. Die beweglichen Ionen machen den Wasserfilm leitfähiger. So kann mehr Strom fließen, und in derselben Zeit geht mehr Eisen in Lösung.\n\n**Deine Aufgabe: Zwei Proben vom selben Draht**\nIm Fachraum liegt ein Stück Eisendraht in neutralem Wasser mit gelöstem Sauerstoff. Ein zweites liegt in verdünnter Schwefelsäure ohne Sauerstoff. Nur am zweiten Draht steigen Gasblasen auf. Beide werden dünner.\n\n1. Erkläre für beide Drähte, wie ein Lokalelement auf dem Draht arbeiten kann. Beschreibe die Wege der Ladungsträger, gib die Teilgleichungen an und nenne jeweils Donator und Akzeptor.\n2. Im Modell gehen an jedem Draht sechs Eisenatome als Eisen(II)-Ionen in Lösung. Wie viele Moleküle Sauerstoff oder Wasserstoff werden dabei jeweils verbraucht oder gebildet? Zähle auch gelöste Moleküle mit. Betrachte nur die Reaktionen an den Elektroden.\n3. Am ersten Draht entsteht später brauner Rost. Warum reicht deine Rechnung für den gesamten Sauerstoffverbrauch bis dahin nicht aus?\n\nSchreib mir gern deine Überlegungen. Wenn du an einer Stelle unsicher bist, sag es, dann erkläre ich genau diesen Punkt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0908b3a2-9937-57de-8bfb-35a6de54aa1f"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0908b3a2-9937-57de-8bfb-35a6de54aa1f",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0908b3a2-9937-57de-8bfb-35a6de54aa1f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0908b3a2-9937-57de-8bfb-35a6de54aa1f",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0908b3a2-9937-57de-8bfb-35a6de54aa1f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1: Lokalelement an beiden Drähten**\n\n*Draht 1 (neutrales Wasser mit O₂):*\n- Anode (Stelle mit wenig O₂): Fe → Fe²⁺ + 2 e⁻. Eisen ist der Donator.\n- Die Elektronen fließen durch den Draht selbst zu Stellen mit mehr O₂, etwa nahe der Oberfläche oder am Rand. Im Wasser wandern die Ionen: Fe²⁺ zur Kathode hin, OH⁻ zur Anode hin. Das schließt den Stromkreis.\n- Kathode: O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻. Sauerstoff ist der Akzeptor.\n\n*Draht 2 (verdünnte Schwefelsäure, kein O₂):*\n- Anode: Fe → Fe²⁺ + 2 e⁻. Eisen ist wieder der Donator.\n- Die Elektronen fließen durch den Draht zu einer Stelle, an der H₃O⁺ sie aufnehmen kann, zum Beispiel an Verunreinigungen. Im Wasser wandern Ionen (H₃O⁺ zur Kathode, SO₄²⁻ zur Anode).\n- Kathode: 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O. H₃O⁺ ist der Akzeptor. Das H₂ erklärt die Gasblasen.\n\n**Zu 2: Rechnung für 6 Fe-Atome**\n\nAnode an beiden Drähten: 6 Fe → 6 Fe²⁺ + 12 e⁻. Es werden also 12 Elektronen abgegeben.\n\n*Draht 1:* Pro O₂ werden 4 e⁻ aufgenommen, also 12 e⁻ : 4 = **3 O₂-Moleküle** verbraucht. Dazu kommen 6 H₂O verbraucht und 12 OH⁻ gebildet.\nProbe: 3 · 4 e⁻ = 12 e⁻ ✓.\n\n*Draht 2:* Pro H₂ werden 2 e⁻ aufgenommen, also 12 e⁻ : 2 = **6 H₂-Moleküle** gebildet. Dazu kommen 12 H₃O⁺ verbraucht und 12 H₂O gebildet.\nProbe: 6 · 2 e⁻ = 12 e⁻ ✓.\n\n**Zu 3: Warum reicht die Rechnung nicht?**\n\nMeine Rechnung betrachtet nur die Elektrodenreaktionen und endet bei Fe(OH)₂, also bei Eisen(II). Brauner Rost FeO(OH) enthält aber Eisen(III). Fe²⁺ wird dafür in einer weiteren Reaktion durch gelösten Sauerstoff zu Fe³⁺ oxidiert, zum Beispiel:\n4 Fe(OH)₂ + O₂ → 4 FeO(OH) + 2 H₂O\n(Atombilanz: links Fe 4, O 10, H 8; rechts Fe 4, O 10, H 8 ✓).\n\nDieser Sauerstoff kommt zu den 3 O₂ aus Aufgabe 2 noch dazu. Für 6 Fe sind das 1,5 O₂ mehr, insgesamt also 4,5 O₂. Das passt zur Gesamtgleichung 4 Fe + 3 O₂ + 2 H₂O → 4 FeO(OH), denn 6/4 · 3 = 4,5 ✓.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das hast du sauber gelöst. Nach meiner Einschätzung ist dieses Lernziel (Sauerstoff- und Säurekorrosion auf Teilchenebene erklären) gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Lokalelemente:** Du hast bei beiden Drähten Anode und Kathode richtig zugeordnet. Eisen ist jeweils der Donator. Der Akzeptor ist O₂ beim ersten Draht und H₃O⁺ beim zweiten. Auch die Ladungswege stimmen: Die Elektronen fließen im Metall. Im Wasser wandern die Kationen zur Kathode und die Anionen zur Anode.\n- **Elektronenbilanz:** Aus 12 Elektronen ergeben sich 3 O₂-Moleküle, die verbraucht werden, und 6 H₂-Moleküle, die entstehen. Deine Probe über die Elektronen hat das bestätigt.\n- **Rostbildung:** Du hast erkannt, dass die Elektrodenreaktionen bei Fe(OH)₂ enden. Zum braunen FeO(OH) gehört eine weitere Oxidation durch O₂. Deine Atombilanz dazu stimmt. Mit insgesamt 4,5 O₂ für 6 Fe passt es zur Gesamtgleichung.\n\nDas nächste Thema wäre **„Korrosion verstehen\"**. Dabei erklärst du mit Lokalelementen, wo und warum ein Metall korrodiert und warum Schutzmaßnahmen wie dichte Überzüge und Opferanoden wirken.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0908b3a2-9937-57de-8bfb-35a6de54aa1f",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0908b3a2-9937-57de-8bfb-35a6de54aa1f",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "642d5ea5-b62f-50c8-b0bd-cf132619725f"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Korrosion verstehen\n\n**Einstieg:** Im Warmwasserspeicher hängt ein dicker Magnesiumstab. Nach einiger Zeit ist er so dünn, dass man ihn austauschen muss. Warum baut man ausgerechnet ein Metall ein, das sich im Wasser auflöst?\n\n**Die Ausgangslage:** Die Speicherwand besteht aus Stahl, den du wie Eisen behandeln kannst. Innen trägt sie eine Emaille-Schicht, einen glasartigen Überzug. Wo er dicht ist, kommen Wasser und gelöster Sauerstoff nicht an den Stahl.\n\n**Ein Stück Emaille platzt ab (ohne Stab):**\n- Schon auf dem winzigen Fleck kann ein Lokalelement entstehen. An einer Stelle gehen Eisenatome als Ionen ins Wasser.\n- Ihre Elektronen fließen durch den Stahl zu einer Nachbarstelle, wo Sauerstoff sie aufnimmt. Im Wasser wandern Ionen.\n- Die Wand verliert Eisen.\n- Rost schließt die Lücke nicht dicht. Er ist porös, deshalb kommen Wasser und Sauerstoff weiter ans Eisen. Unter der braunen Schicht kann die Wand immer dünner werden.\n\n**Mit Magnesiumstab:** Magnesium ist unedler als Eisen und gibt Elektronen leichter ab.\n\nMg → Mg²⁺ + 2 e⁻\n\n- Der Stab ist leitend mit der Stahlwand verbunden. Seine Elektronen gelangen durch das Metall bis zur blanken Stelle.\n- Dort nimmt Sauerstoff nun diese Elektronen auf. Bei ausreichender Versorgung wird die blanke Stelle zur Kathode, und kaum noch Eisenatome gehen in Lösung.\n- Der Stab ist die Anode. Weil er sich zum Schutz der Wand verbraucht, heißt er **Opferanode**.\n- Beide berühren dasselbe Wasser, in dem Ionen die Ladung ausgleichen. Auch die metallische Verbindung muss halten. Bricht sie, liefert selbst ein neuer Stab keine Elektronen mehr.\n\nBei der Wartung kommt es also auf zwei Dinge an: Wie viel Magnesium ist noch da, und leitet die Verbindung zum Stahl noch?\n\n**Deine Aufgabe: Ein Rohr unter der Wiese**\nEin Stahlrohr liegt in feuchter Erde. Das Wasser im Boden enthält Sauerstoff und gelöste Salze. Eine dichte Hülle schützt das Rohr. Beim Verlegen entstand ein Riss bis zum Stahl. Neben dem Rohr liegt ein blanker Magnesiumblock in derselben feuchten Erde. Ein Kabel soll ihn mit dem Stahl verbinden.\n\n1. Was kann am Riss passieren, solange das Kabel noch nicht angeschlossen ist? Erkläre auch, warum die übrige Außenwand geschützt ist.\n2. Nun liefert der Block über das Kabel genug Elektronen für die Reduktion von acht Sauerstoffmolekülen am Riss. Wie viele Magnesiumatome braucht er dafür mindestens? Erkläre, warum dabei weniger Eisen verloren geht.\n3. Jemand will auch den Block rundum wasserdicht einpacken, damit er länger hält. Was würde das für den Schutz am Riss bedeuten?\n\nSchreib mir deine Überlegungen. Wenn du irgendwo hängst, sag Bescheid, dann erkläre ich genau diesen Punkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Das Lernziel „Korrosion verstehen\" bleibt offen, und „Sauerstoff- und Säurekorrosion auf Teilchenebene erklären\" ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I typed the tool name wrong, so I'm calling it again with the correct one.",
+    "Dein aktives Lernziel: Korrosion verstehen\n\nKurz zur Einordnung: Du hast schon erklärt, wie Sauerstoff- und Säurekorrosion auf Teilchenebene ablaufen. Jetzt geht es darum, wo und warum ein Metall korrodiert und warum Schutzmaßnahmen wie dichte Überzüge und Opferanoden wirken.\n\n**Aufgabe: Ein Rohr unter der Wiese**\n\nEin Stahlrohr liegt in feuchter Erde. Das Wasser im Boden enthält Sauerstoff und gelöste Salze. Eine dichte Hülle schützt das Rohr. Beim Verlegen entstand ein Riss bis zum Stahl. Neben dem Rohr liegt ein blanker Magnesiumblock in derselben feuchten Erde. Ein Kabel soll ihn mit dem Stahl verbinden.\n\n1. Was kann am Riss passieren, solange das Kabel noch nicht angeschlossen ist? Erkläre auch, warum die übrige Außenwand geschützt ist.\n2. Nun liefert der Block über das Kabel genug Elektronen für die Reduktion von acht Sauerstoffmolekülen am Riss. Wie viele Magnesiumatome braucht er dafür mindestens? Erkläre, warum dabei weniger Eisen verloren geht.\n3. Jemand will auch den Block rundum wasserdicht einpacken, damit er länger hält. Was würde das für den Schutz am Riss bedeuten?\n\nSchreib gern, was dir einfällt. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+      "expectedStateVersion": "12"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Riss ohne Kabel**\nAm Riss liegt das Eisen frei und ist in Kontakt mit feuchter Erde, Sauerstoff und Salzen. Dort wird Eisen oxidiert: Fe → Fe²⁺ + 2 e⁻. Die Elektronen nimmt Sauerstoff auf: O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻. Aus Fe²⁺ und OH⁻ entsteht Eisenhydroxid, das später zu Rost wird. Das Rohr verliert also an der Rissstelle Eisen. Die übrige Außenwand ist geschützt, weil die dichte Hülle Wasser, Sauerstoff und Ionen vom Stahl fernhält. Dort kann nichts reagieren.\n\n**2. Magnesiumblock**\n- 1 O₂ nimmt 4 e⁻ auf, also brauchen 8 O₂ insgesamt 8 · 4 = 32 e⁻.\n- Mg → Mg²⁺ + 2 e⁻, jedes Mg-Atom liefert also 2 e⁻.\n- 32 e⁻ : 2 e⁻ pro Atom = 16 Mg-Atome.\n- Probe: 16 · 2 = 32 e⁻. Das passt.\n\nMindestens 16 Magnesiumatome sind nötig. Magnesium ist unedler als Eisen und gibt Elektronen leichter ab. Deshalb wird es anstelle des Eisens oxidiert und löst sich auf. Die Elektronen fließen über das Kabel zum Stahl, und der Sauerstoff nimmt sie dort auf. Das Eisen muss seine Elektronen nicht mehr abgeben und bleibt als Metall erhalten. Der Block wird geopfert (Opferanode).\n\n**3. Block wasserdicht verpacken**\nDann hätte der Block keinen Kontakt mehr zur feuchten Erde. Mg²⁺-Ionen könnten nicht in die Lösung gehen, und der Stromkreis über die Erde wäre unterbrochen. Magnesium könnte dann kaum noch oxidiert werden und keine Elektronen mehr liefern. Der Schutz am Riss würde wegfallen, und das Eisen würde dort wieder korrodieren. Der Block muss blank bleiben und mit der feuchten Erde in Kontakt stehen, sonst wirkt er nicht.",
+   "coach": [
+    "Sehr gut gemacht! Nach meiner Einschätzung ist „Korrosion verstehen“ damit gemeistert, und ich habe es gespeichert.\n\n**Was du gezeigt hast:**\n- **Riss und Hülle:** Du hast sauber unterschieden. Am Riss kommen Wasser und Sauerstoff an den Stahl, dort entsteht das Lokalelement mit Fe → Fe²⁺ + 2 e⁻ und der Sauerstoffreduktion. Unter der dichten Hülle kann nichts reagieren.\n- **Opferanode:** Du hast die Rechnung richtig gemacht: 8 O₂ · 4 e⁻ = 32 e⁻, und 32 : 2 = 16 Mg-Atome. Du hast auch erklärt, warum weniger Eisen verloren geht. Magnesium ist unedler und gibt die Elektronen anstelle des Eisens ab.\n- **Eingepackter Block:** Ohne Kontakt zum Bodenwasser können keine Mg²⁺-Ionen in Lösung gehen. Der Stromkreis ist unterbrochen, und der Schutz am Riss fällt weg.\n\nAls Nächstes steht eine Prüfung an: „Die Rinnen am Brunnen“. Dabei deutest du Spuren an einer Brunnenrinne, erschließt aus einer Teilchenbilanz die Flüssigkeit und erklärst, wie sich die Eisenteile schützen lassen.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei Korrosion bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "642d5ea5-b62f-50c8-b0bd-cf132619725f",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8847510c-2277-5392-9271-07a0779e54c2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Rinnen am Brunnen\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alles allein und gibst am Ende einmal komplett ab. Vorher bespreche oder bestätige ich keinen Teil und gebe keine Hinweise. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nIn einem Hofbrunnen läuft Wasser durch Rinnen aus Zink. Eine Werkstatt untersucht zwei Stücke aus derselben Rinne. Die folgenden Angaben sind Modelldaten. Betrachte nur den Beginn der Korrosion. Zink bildet dabei Zn²⁺-Ionen.\n\n**A · Spuren im Wasser**\n\nDas erste Stück liegt in neutralem Brunnenwasser, in dem Sauerstoff und etwas Kochsalz gelöst sind. An der Stelle P treten Zink-Ionen aus dem Blech aus. Etwas weiter rechts bei Q wird Sauerstoff verbraucht. Dazwischen bildet sich ein weißer Streifen aus Zinkhydroxid, Zn(OH)₂.\n\n1. Wie arbeiten P und Q als Lokalelement zusammen? Erkläre das mit beiden Teilgleichungen, den Rollen von Donator und Akzeptor und den Wegen der Ladungsträger. Ordne Anode und Kathode zu. Welche Rolle spielt das Salz im Stromkreis? Wird es in den Teilreaktionen verbraucht? Warum kann der weiße Streifen zwischen P und Q liegen? Gib auch die Gleichung für seine Bildung an.\n\n2. Das zweite Stück liegt entweder in frischem Brunnenwasser wie das erste oder in einer sauren Flüssigkeit ohne Sauerstoff. Betrachte für jede Flüssigkeit nur den jeweils passenden der beiden Korrosionsvorgänge aus der Lektion. Das Gefäß ist geschlossen. Im Modell zählt man alle Sauerstoff- und Wasserstoffmoleküle, auch die gelösten. Als 26 Zinkatome in Lösung gehen, ändert sich diese Gesamtzahl um 26. Ob sie zu- oder abnimmt, ist nicht vermerkt. Welche Flüssigkeit ist es? Prüfe beide Möglichkeiten mit den Teilgleichungen und der Zahl der übertragenen Elektronen. Welche Teilchen nehmen im ermittelten Fall die Elektronen auf und wie viele sind es?\n\n3. Unter den Rinnen liegen zwei getrennte Becken mit sauerstoffhaltigem Wasser. In jedem sitzt eine Klappe aus Eisen. Ein blanker Zinkblock im linken Becken ist durch Drähte mit beiden Klappen verbunden. Zink ist unedler als Eisen. Die Drähte sind die einzige Verbindung zwischen den Becken. Der Block reicht für beide Klappen aus, wenn der Stromkreis jeweils geschlossen ist. Welche Klappe kann der Block als Opferanode schützen? Begründe den Unterschied mit dem Weg der Ladung durch Metall und Wasser und der Reaktion, die dadurch an der Klappe zurückgeht. Wie ließe sich die andere Klappe schützen, ohne eine weitere Verbindung zwischen den Becken herzustellen?\n\n**B · Das Gitter über dem Abfluss**\n\nEin Eisengitter am Brunnen war den ganzen Sommer über trocken. Unter einer scheinbar geschlossenen braunen Rostschicht hat es in dieser Zeit kaum Eisen verloren. Im Herbst wird es wieder regelmäßig nass. „Im Sommer fehlte das Wasser zum Rosten“, heißt es in einem erfundenen Werkstattbericht. „Weil der Rost das ganze Gitter bedeckt, ist es auch im Herbst so gut geschützt wie mit einem dichten Anstrich.“\n\n4. Prüfe die beiden Sätze im Zitat. Erkläre am Bau der Schichten, ob man aus der Beobachtung im Sommer auf den Schutz im Herbst schließen kann.\n\n5. Ein Labor kann messen, wie dick das metallische Eisen unter dem Rost noch ist. Wie würdest du an zwei gleich großen, gleich verrosteten Stücken allein den Einfluss der Feuchtigkeit auf den Eisenverlust prüfen? Welche Messwerte würdest du vergleichen?\n\n---\n\nSchreib deine Antworten gern gesammelt auf. Wenn du fertig bist, gib sie einmal komplett ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8847510c-2277-5392-9271-07a0779e54c2",
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8847510c-2277-5392-9271-07a0779e54c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8847510c-2277-5392-9271-07a0779e54c2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A, Aufgabe 1: Lokalelement P und Q**\n\n- P (Anode, Oxidation): Zn → Zn²⁺ + 2 e⁻. Zink ist der Elektronendonator.\n- Q (Kathode, Reduktion): O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻. Sauerstoff ist der Elektronenakzeptor.\n- Gesamtgleichung (Elektronen ausgeglichen): 2 Zn + O₂ + 2 H₂O → 2 Zn²⁺ + 4 OH⁻.\n- Weg der Ladungsträger: Die Elektronen fließen im Metall von P nach Q. Im Wasser wandern Ionen. Zn²⁺ geht von P weg, OH⁻ entsteht an Q, und Na⁺ und Cl⁻ wandern mit. So ist der Stromkreis geschlossen.\n- Rolle des Salzes: Na⁺ und Cl⁻ machen das Wasser besser leitfähig, sie sind der Ladungstransport im Elektrolyten. In den Teilgleichungen kommen sie nicht vor und werden nicht verbraucht.\n- Der weiße Streifen liegt zwischen P und Q, weil Zn²⁺ von P und OH⁻ von Q aufeinander zu diffundieren. Sie treffen sich in der Mitte und fallen dort aus: Zn²⁺ + 2 OH⁻ → Zn(OH)₂.\n\n**Aufgabe 2: Welche Flüssigkeit?**\n\nDie Gesamtzahl der O₂- und H₂-Moleküle ändert sich um 26. 26 Zn geben 26 · 2 = 52 e⁻ ab.\n\n- Möglichkeit 1, neutral mit Sauerstoff: 1 O₂ nimmt 4 e⁻ auf. Das gibt 52 : 4 = 13 O₂, die verbraucht werden. Die Zahl ändert sich also um 13 (Abnahme). Das passt nicht zu 26.\n- Möglichkeit 2, sauer ohne Sauerstoff: 2 H₃O⁺ + 2 e⁻ → H₂ + 2 H₂O. 1 H₂ braucht 2 e⁻. Das gibt 52 : 2 = 26 H₂, die entstehen. Die Zahl nimmt um 26 zu. Das passt.\n\nProbe: 26 Zn · 2 = 52 e⁻ und 26 H₂ · 2 = 52 e⁻. Das stimmt.\n\nEs ist die saure Flüssigkeit. Die Elektronen nehmen die Oxoniumionen (H₃O⁺) auf, und zwar 52 Stück. Dabei entstehen 26 H₂.\n\n**Aufgabe 3: Opferanode für zwei Becken**\n\n- Die linke Klappe kann der Zinkblock schützen. Sie steht im selben Becken wie der Block, deshalb ist der Stromkreis geschlossen. Die Elektronen fließen durch den Draht vom Zink zum Eisen. Im Wasser wandern die Ionen zwischen Block und Klappe. Zink wird oxidiert (Zn → Zn²⁺ + 2 e⁻). Am Eisen läuft die Sauerstoffreduktion mit den Elektronen vom Zink. Die Reaktion Fe → Fe²⁺ + 2 e⁻ geht dadurch zurück.\n- Bei der rechten Klappe sind die Becken getrennt, und die Drähte sind die einzige Verbindung. Es gibt keinen Ionenweg durch das Wasser, der Stromkreis ist also nicht geschlossen. Es kann kein dauerhafter Strom fließen, und die Eisenoxidation geht dort nicht zurück.\n- Die rechte Klappe schütze ich mit einem eigenen Zinkblock in ihrem Becken. Er wird mit der Klappe durch einen Draht verbunden.\n\n**Teil B, Aufgabe 4: Das Zitat**\n\n- Satz 1 („Im Sommer fehlte das Wasser“): Das stimmt. Ohne Wasser gibt es keinen Elektrolyten, also keinen Ionentransport, und das Lokalelement kann nicht arbeiten. Deshalb ging kaum Eisen verloren.\n- Satz 2 („So gut geschützt wie mit einem Anstrich“): Das stimmt nicht. Rost ist porös und locker und hat Risse. Wasser, Sauerstoff und Ionen dringen hindurch, und die Rostschicht kann Wasser aufsaugen. Unter ihr liegt weiter metallisches Eisen, das dann korrodiert. Rost ist kein dichter Überzug wie ein Anstrich.\n- Schluss: Aus dem Sommer folgt nur, dass es trocken kaum korrodiert. Auf den Schutz im Herbst kann man daraus nicht schließen. Bei Nässe läuft die Korrosion unter dem Rost weiter.\n\n**Aufgabe 5: Versuchsplanung**\n\n- Ich nehme zwei gleich große, gleich verrostete Stücke. Das eine halte ich trocken, das andere befeuchte ich regelmäßig. Alles andere ist gleich: Zeit, Temperatur, Salzgehalt und Art der Befeuchtung. Nur die Feuchtigkeit wird verändert. Am besten nehme ich mehrere Paare, damit ein Zufall weniger ausmacht.\n- Messwerte: Ich messe vorher und nachher die Dicke des metallischen Eisens unter dem Rost, jeweils an mehreren Stellen. Der Eisenverlust ist die Differenz (Dicke vorher minus Dicke nachher). Ich vergleiche den Verlust im trockenen und im feuchten Stück. Ist er im feuchten Stück deutlich größer, hat die Feuchtigkeit den Einfluss.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die Rinnen am Brunnen“ mit **12 von 12 Punkten** bestanden (Bestehensgrenze: 10). Nach meiner Einschätzung ist das Lernziel damit gemeistert, und ich habe es gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1, Lokalelement (3/3):** Deine Teilgleichungen und die Rollen waren richtig. Zn → Zn²⁺ + 2 e⁻ läuft an der Anode P ab, die Sauerstoffreduktion an der Kathode Q. Die Elektronen fließen im Metall, die Ionen im Wasser. Du hast das Salz als Leitfähigkeitshelfer erkannt, der nicht verbraucht wird. Den weißen Streifen hast du mit dem Zusammentreffen von Zn²⁺ und OH⁻ samt Gleichung begründet.\n- **A2, Welche Flüssigkeit? (3/3):** Du hast beide Fälle durchgerechnet. Aus 52 Elektronen ergeben sich 13 verbrauchte O₂. Das passt nicht zur Änderung um 26. Mit 26 gebildeten H₂ passt es. Es war die saure Flüssigkeit, und 52 H₃O⁺ nehmen die Elektronen auf.\n- **A3, Opferanode (3/3):** Nur die linke Klappe ist geschützt, weil nur dort der Stromkreis über Draht und Wasser geschlossen ist. Für die rechte Klappe hast du einen eigenen Zinkblock in ihrem Becken vorgeschlagen, mit Draht zur Klappe.\n- **B, Rost als Schutz (3/3):** Der erste Satz stimmt: Im Sommer fehlte der Wasserfilm für den Ionentransport. Der zweite Schluss ist falsch, weil Rost porös ist und Wasser durchlässt. Deine Versuchsplanung war sauber: Nur die Feuchtigkeit ändert sich, und du vergleichst die Abnahme der Eisendicke vorher und nachher.\n\nAm Ende hast du die Eisendicke an mehreren Stellen und mit mehreren Paaren gemessen. Das ist ein Pluspunkt für die Aussagekraft.\n\nDamit sind alle Lernziele dieses Abschnitts abgehakt. Im Moment ist kein nächstes Lernziel direkt freigegeben. Möchtest du noch Fragen zur Prüfung oder zur Musterlösung besprechen, oder machen wir an dieser Stelle Schluss?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8847510c-2277-5392-9271-07a0779e54c2"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8847510c-2277-5392-9271-07a0779e54c2",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8847510c-2277-5392-9271-07a0779e54c2",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 21.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung! Ich habe keine offene Frage zur Prüfung, alles war für mich nachvollziehbar. Ich habe heute noch Zeit und möchte gern weiterlernen und mit dem nächsten Thema anfangen.",
+   "coach": [
+    "Schön, dass du weitermachen möchtest. Damit ist dein bisheriger Abschnitt „Warum Eisen rostet“ abgeschlossen. Im Moment ist kein einzelnes Lernziel direkt freigegeben. Du kannst als Nächstes einen Lernbereich wählen, auf den ich dann fokussiere:\n\n1. **Rost und Rostschutz**: der engste Bereich, in dem du gerade warst. Hier steht unter anderem noch die Prüfung „Reparatur im Wellenkanal“ aus.\n2. **Halbjahr Q3**: der gesamte Q3-Bereich, zum Beispiel mit Themen wie Batterien und Elektrochemie.\n3. **Sekundarstufe II**: der gesamte Oberstufenbereich.\n4. **Chemie**: das ganze Fach, in zwei veröffentlichten Varianten.\n\nIch würde mit **Rost und Rostschutz** weitermachen, weil es thematisch direkt anschließt. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Rost und Rostschutz**, so wie du es empfiehlst. Das passt direkt an das, was ich gerade gelernt habe.",
+   "coach": [
+    "Der Fokus liegt jetzt auf **Rost und Rostschutz**. Hier sind zwei Lernziele freigegeben, und du kannst frei wählen:\n\n1. **Passiven und aktiven Korrosionsschutz bewerten**: Du erklärst, wie Beschichtungen und dichte Schichten passiv schützen und wie eine Opferanode aktiv schützt. Danach bewertest du beide Schutzarten ökologisch und ökonomisch. Das baut direkt auf dem auf, was du gerade in der Prüfung gezeigt hast.\n2. **Kontaktkorrosion erklären**: Du deutest Kontaktkorrosion als Lokalelement zwischen unterschiedlichen Metallen, mit Anode, Kathode und Elektronenfluss.\n\nIch würde mit Nummer 1 starten, weil sie am besten an Opferanode und Überzüge anknüpft. Mit welchem möchtest du beginnen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:5badeabf-aa5e-5c0b-9a6d-e2d66b215714"
+      ],
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94a62b39-d4a2-5882-99d1-6886ead07726"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Passiven und aktiven Korrosionsschutz bewerten**, so wie du es empfiehlst. Das knüpft direkt an die Opferanode und die dichten Überzüge aus der Prüfung an.",
+   "coach": [
+    "Dein aktives Lernziel: Passiven und aktiven Korrosionsschutz bewerten\n\nIn diesem Ziel erklärst du, wie Schutzarten wirken, und bewertest sie danach ökologisch und ökonomisch. Das Schiff mit den grauen Zinkblöcken am Rumpf ist ein gutes Beispiel. Der Rumpf ist frisch gestrichen, und trotzdem hängt dort Zink. Du kennst schon den Kern aus der Prüfung: Eine Opferanode liefert Elektronen anstelle des Eisens. Neu ist der Vergleich mit dem Anstrich und die Bewertung.\n\n**Aufgabe: Ein Tor im Fluss**\n\nDas untere Ende eines Schleusentors aus Stahl liegt ständig in sauerstoffhaltigem Flusswasser. Der Anstrich bekommt immer wieder Kratzer bis zum Stahl. Zwei Angebote halten das Tor acht Jahre lang einsatzfähig. Dann wird es abgebaut. Alle Angaben sind Modelldaten.\n\n**Angebot 1 (nur Anstrich):** Der erste Anstrich kostet 1 000 €. Ohne weiteren Schutz muss man Schäden sofort ausbessern. Das kostet jährlich 360 € und hinterlässt jährlich 3 kg Farbabfall.\n\n**Angebot 2 (Anstrich und Magnesiumblöcke):** Unter Wasser sind Magnesiumblöcke leitend mit dem Tor verbunden. Der erste Anstrich kostet ebenfalls 1 000 €. Der erste Satz Blöcke kostet samt Einbau 640 €. Alle zwei Jahre braucht man bis zum Abbau einen neuen Satz für 460 €. Pro Satz gelangen in zwei Jahren 2 kg Magnesium als Ionen ins Wasser. Nun genügt es, die Kratzer gesammelt auszubessern. Das kostet jährlich 80 € und hinterlässt jährlich 1 kg Farbabfall.\n\n**Fragen**\n\n1. Warum kann die Reparatur eines tiefen Kratzers nur beim zweiten Angebot warten? Erkläre, wie Anstrich und Magnesium wirken.\n2. Vergleiche die Gesamtkosten, den Farbabfall und den Eintrag von Magnesium ins Wasser über acht Jahre. Den Farbabfall kann man sammeln.\n3. Welches Angebot wählst du? Begründe, welche Folge des Schutzverfahrens für dich den Ausschlag gibt.\n\nSchreib gern deine Gedanken dazu. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9f0d6d4c-f918-5a44-a9a2-7732c4e338f3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+      "expectedStateVersion": 17
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "94a62b39-d4a2-5882-99d1-6886ead07726",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 2.2
+   }
+  }
+ ]
+}

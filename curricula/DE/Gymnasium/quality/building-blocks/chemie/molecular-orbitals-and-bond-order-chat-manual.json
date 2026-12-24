@@ -1,0 +1,1132 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "ab81b7c3-b528-5787-9e0a-6cdca63b2d8e",
+ "label": "molecular-orbitals-and-bond-order",
+ "title": "Molekülorbitale und Bindungsordnung",
+ "taskId": "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e",
+ "contentSha256": "sha256:fb7eb7a9f31e4b03fbf8b98f99dae5bae1f8f7bddd7afee190aee4190c109d25",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order molecular-orbitals-and-bond-order: goals outside the block became active before its closing task: 8b7ac0a3-f893-5a7f-bad0-0b299c7fba6a",
+  "turn 1: working note in English before set_skillpilot_mastery: \"All three criteria are met, so I'm saving mastery now.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:98c7e8d1bbf3c29462e5f4906e13584cd247b2c5ba6686a0f33e37c84254a73d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3d9230ed",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "molecular-orbitals-and-bond-order"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-3d9230ed/manual/walk-manual-transcript-14.json",
+   "finalSha256": "sha256:34e13756c3054409cfaee0bdd64ebf0c0c1a48fbe723a544ac9c2e49ff8651ed",
+   "sha256": "sha256:314ae5aa79b698fa2be3b90b6ed3b5f7b93b1ebddca9b1de13aad876004308f1",
+   "bytes": 66437,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 26,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "386e28af-505a-5eb9-87fe-9c6946f10433",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "386e28af-505a-5eb9-87fe-9c6946f10433",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f85b4651-50ea-5b42-b193-3465c05257a7",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "8b7ac0a3-f893-5a7f-bad0-0b299c7fba6a"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5646ee2c767b01f4b98de0102043e2879698eb15d8fbdf7c27e82896a755b661",
+    "rubricRevision": "sha256:09b5c0920524e2ebfc2fa80434970bd299982b8759c82e209e9c785624bbdebe",
+    "fingerprint": "sha256:b4e1388f0bd15f65ec9d0445665b147aaa4cbf9e226a08cacafb84f2f8a1abe2",
+    "passedAt": "2026-12-24T19:54:25.722810Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 0.943,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5646ee2c767b01f4b98de0102043e2879698eb15d8fbdf7c27e82896a755b661",
+    "rubricRevision": "sha256:09b5c0920524e2ebfc2fa80434970bd299982b8759c82e209e9c785624bbdebe",
+    "fingerprint": "sha256:b4e1388f0bd15f65ec9d0445665b147aaa4cbf9e226a08cacafb84f2f8a1abe2",
+    "passedAt": "2026-12-24T19:54:25.722810Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d5542006-f219-5af4-a963-ec507cadbaab",
+   "toTitle": "Quantenbefunde und Orbitalüberlappung selbstständig erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "386e28af-505a-5eb9-87fe-9c6946f10433",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "f85b4651-50ea-5b42-b193-3465c05257a7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "8b7ac0a3-f893-5a7f-bad0-0b299c7fba6a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "d5542006-f219-5af4-a963-ec507cadbaab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 1,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All three criteria are met, so I'm saving mastery now."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:50:01.246Z",
+   "endedAt": "2026-12-24T19:51:02.848Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:51:04.280Z",
+   "endedAt": "2026-12-24T19:55:02.437Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "386e28af-505a-5eb9-87fe-9c6946f10433": "MO-Energieniveauschemata zur Molekülexistenz auswerten",
+  "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67": "MO-Schemata durch Linearkombination von Atomorbitalen erklären",
+  "f85b4651-50ea-5b42-b193-3465c05257a7": "Molekülorbital-Modelle anwenden",
+  "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e": "Zu welchem Ion gehört die Karte?",
+  "8b7ac0a3-f893-5a7f-bad0-0b299c7fba6a": "N₂- und O₂-Bindungen aus MO-Schemata erschließen",
+  "d5542006-f219-5af4-a963-ec507cadbaab": "Quantenbefunde und Orbitalüberlappung selbstständig erklären"
+ },
+ "cost": {
+  "coachUsd": 1.1094,
+  "learnerUsd": 0.3278,
+  "totalUsd": 1.4372
+ },
+ "startedAt": "2026-12-24T19:50:01.246Z",
+ "finishedAt": "2026-12-24T19:55:02.437Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: MO-Energieniveauschemata zur Molekülexistenz auswerten\n\n**Die Frage zum Einstieg:** Mit jedem Atemzug atmest du etwas Neon ein. Der Sauerstoff in der Luft liegt als O₂ vor, das Neon dagegen fast nur als einzelne Atome. Ein Neonatom hat sogar mehr Elektronen als ein Sauerstoffatom. Warum halten zwei Neonatome trotzdem nicht zusammen?\n\n**Die Idee:** Wie beim H₂ gibt es Molekülorbitale (MOs), die sich über beide Kerne erstrecken.\n- Ein Elektron in einem **bindenden** MO stärkt den Zusammenhalt.\n- Ein Elektron in einem **antibindenden** MO (im Schema mit Stern) schwächt ihn.\n- Du füllst die Orbitale im Grundzustand von unten nach oben. Jedes MO nimmt höchstens zwei Elektronen mit entgegengesetztem Spin auf. Gleich hohe Orbitale besetzt du nach der Hundschen Regel erst einzeln.\n- Die Zählung beschränkt sich auf die Valenzelektronen. Die inneren Elektronen heben sich auf.\n\n| Energie nach oben | O₂ | Ne₂ |\n| --- | --- | --- |\n| σ\\*2p | 0 | 2 |\n| π\\*2p | 1+1 | 2+2 |\n| π2p | 2+2 | 2+2 |\n| σ2p | 2 | 2 |\n| σ\\*2s | 2 | 2 |\n| σ2s | 2 | 2 |\n\n- **O₂:** 12 Valenzelektronen. Davon sind 2+2+4 = 8 bindend und 2+2 = 4 antibindend. Die bindenden überwiegen, also sagt das Modell ein gebundenes Molekül voraus.\n- **Ne₂:** 16 Valenzelektronen. Davon sind 8 bindend und 8 antibindend. Das hebt sich auf, also bleibt im Modell keine Bindung. Deshalb findest du in der Luft O₂, aber praktisch nur einzelne Neonatome.\n\n**Deine Aufgabe: Ein Paar im Lithiumdampf**\n\nIn Lithiumdampf gibt es neben einzelnen Atomen auch Li₂. Jedes Lithiumatom bringt ein Valenzelektron mit. Im Schema liegt σ2s ganz unten, darüber σ\\*2s. Alle weiteren Orbitale liegen höher und bleiben hier leer.\n\n1. Wie verteilen sich die Valenzelektronen im Grundzustand von Li₂? Erkläre mit der Besetzung, warum das Schema zu dem Befund passt.\n2. Licht kann dem Molekül ein Valenzelektron entreißen. Aus welchem Orbital stammt es hier? Sagt das Modell für das verbleibende Ion Li₂⁺ noch eine Bindung voraus?\n3. Was bleibt von der Bindung, wenn auch das letzte Valenzelektron verloren geht? Erkläre daran, warum die Frage „Gibt es ein Paar von Valenzelektronen?“ beim Ion nicht weiterhilft.\n\nSchreib mir gern deine Gedanken dazu. Wenn du bei einem Schritt unsicher bist, sag Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "386e28af-505a-5eb9-87fe-9c6946f10433"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "386e28af-505a-5eb9-87fe-9c6946f10433",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "386e28af-505a-5eb9-87fe-9c6946f10433",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "386e28af-505a-5eb9-87fe-9c6946f10433",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "386e28af-505a-5eb9-87fe-9c6946f10433",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Grundzustand von Li₂:**\nLi₂ hat 2 Valenzelektronen (1 + 1). Sie besetzen das unterste Orbital σ2s mit entgegengesetztem Spin: (σ2s)². σ\\*2s bleibt leer. Also: 2 bindende, 0 antibindende Elektronen. Die bindenden überwiegen, das Schema sagt ein gebundenes Molekül voraus. Das passt dazu, dass es in Lithiumdampf Li₂ gibt.\nBindungsordnung: (2 − 0)/2 = 1, also eine Einfachbindung.\n\n**2. Li₂⁺:**\nDas Elektron stammt aus dem höchsten besetzten Orbital, also aus σ2s, denn nur das ist besetzt. Li₂⁺ hat dann die Konfiguration (σ2s)¹: 1 bindendes, 0 antibindende Elektronen. Bindungsordnung (1 − 0)/2 = 0,5. Das Modell sagt also noch eine Bindung voraus, nur schwächer als in Li₂ (eine Halbbindung).\n\n**3. Verlust auch des letzten Valenzelektrons:**\nDann wäre es Li₂²⁺ mit 0 Valenzelektronen in den MOs. Bindende minus antibindende Elektronen ergibt 0, die Bindungsordnung ist 0. Das Modell sagt keine Bindung voraus. Die beiden Li⁺-Kerne (mit ihren inneren 1s-Elektronen) stoßen sich ab.\n\nZur Frage „Gibt es ein Paar von Valenzelektronen?\": Beim Li₂⁺ gibt es nur ein einzelnes Elektron in σ2s, also kein Elektronenpaar. Trotzdem ist das Ion gebunden (Bindungsordnung 0,5). Ein Paar ist also keine Voraussetzung für eine Bindung. Entscheidend ist, ob bindende Elektronen gegenüber antibindenden überwiegen. Beim Li₂²⁺ hilft die Frage auch nicht, weil es keine Valenzelektronen mehr gibt, die man paaren könnte.\n\nRechenprobe: Li₂ 2 Elektronen, Li₂⁺ 1 Elektron, Li₂²⁺ 0 Elektronen. Das passt zu 2 − 1 − 1 = 0.",
+   "coach": [
+    "All three criteria are met, so I'm saving mastery now.",
+    "Sehr sauber gelöst. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Was du gezeigt hast:**\n- **Li₂:** Die zwei Valenzelektronen sitzen in σ2s, und σ\\*2s bleibt leer. Daraus folgt Bindungsordnung 1, und das passt zum Li₂ im Dampf.\n- **Li₂⁺:** Das Elektron stammt aus σ2s, dem einzigen besetzten Orbital. Mit Bindungsordnung 0,5 bleibt das Ion gebunden.\n- **Li₂²⁺:** Ohne Valenzelektronen gibt es keine Bindung mehr. Die beiden Kerne stoßen sich ab.\n- **Das Paar:** Du hast richtig gefolgert, dass ein Elektronenpaar keine Voraussetzung für eine Bindung ist. Entscheidend ist, dass die bindenden die antibindenden Elektronen überwiegen.\n\nAls Nächstes schlägt das System vor, zu **„MO-Schemata durch Linearkombination von Atomorbitalen erklären“** zu gehen. Dort geht es darum, wie solche Energieniveauschemata überhaupt entstehen. Alternativ gibt es **„Molekülorbital-Modelle anwenden“**. Dabei interpretierst du MO-Diagramme von O₂ und N₂ und leitest die Bindungsordnung ab.\n\nPasst es für dich, weiterzugehen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "386e28af-505a-5eb9-87fe-9c6946f10433",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "386e28af-505a-5eb9-87fe-9c6946f10433",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: MO-Schemata durch Linearkombination von Atomorbitalen erklären\n\n**Einstieg:** Manche Kopfhörer dämpfen das Brummen im Bus, indem sie selbst Schall erzeugen. Wo ein Wellenberg auf ein Wellental trifft, heben sich die beiden auf. Wo passiert so etwas in einem Orbital des N₂-Moleküls?\n\n**Die Idee:** Aus zwei Atomorbitalen werden durch Summe und Differenz zwei Molekülorbitale. Dieses Zusammenrechnen mit festen Faktoren heißt Linearkombination. Für eine starke Mischung brauchen die Atomorbitale drei Dinge: ähnliche Energie, passende Symmetrie und genügend Überlappung.\n\nNimm an, an jedem Kern steht ein senkrechtes 2p-Orbital. Die obere Keule hat das Vorzeichen +, die untere −. Die Vorzeichen geben die Phase an.\n- **Summe:** Oben treffen zwei positive Beiträge aufeinander, unten zwei negative. Die Wellen verstärken sich. Durch das Betragsquadrat nimmt auch unten die Dichte zu. Mehr Dichte zwischen den Kernen begünstigt die Bindung. Das ist das bindende π2p-Orbital, und es liegt tiefer als die Ausgangsorbitale.\n- **Differenz:** Hier löschen sich die Beiträge genau auf halbem Weg aus. Quer zur Achse entsteht eine zusätzliche Knotenebene, in der die Dichte null ist. Das ist das höhere, antibindende π\\*2p-Orbital.\n- **Vorsicht:** In der waagerechten Ebene durch die Achse haben auch die bindenden π-Orbitale einen Knoten. Ein Knoten allein bedeutet also noch nicht „antibindend“.\n- **Entartung:** Die Hanteln können auch nach vorn und hinten zeigen. Deshalb gibt es zwei gleich hohe π2p- und zwei gleich hohe π\\*2p-Orbitale.\n- **σ-Orbitale:** Treffen die Keulen Kopf an Kopf entlang der Achse aufeinander, entstehen σ-Orbitale mit Dichte auf der Achse.\n\n**Deine Aufgabe: Überlappung oberhalb und unterhalb der Achse**\n\nZwei gleiche Atome der zweiten Periode liegen nebeneinander. Links betrachtest du ein kugelförmiges 2s-Orbital, rechts ein senkrecht stehendes 2p-Orbital. Beim Spiegeln an der waagerechten Ebene durch die Kernachse bleibt die linke Wellenfunktion gleich. Rechts ist die obere Keule positiv, die untere negativ. Nimm für diese Modellaufgabe an, die Energien lägen nahe beieinander.\n\nStell dir den Raum in winzige, gleich große Würfel unterteilt vor. Der Beitrag jedes Würfels zur Überlappung hängt vom Produkt der beiden Funktionswerte dort ab.\n\n1. Warum ergibt sich insgesamt keine wirksame Überlappung, obwohl sich die Orbitale oben und unten überlappen?\n2. Tausche rechts das 2p-Orbital gegen ein 2s-Orbital aus. In der Mitte treffen die äußeren Bereiche beider Kugeln mit gleichem Vorzeichen aufeinander. Erkläre mit Energie und Symmetrie der Atomorbitale, welche beiden Niveaus jetzt entstehen. Ordne ihnen Summe und Differenz zu und beschreibe die Dichte in der Mitte.\n3. Ein Zeichenprogramm vertauscht in beiden Atomorbitalen gleichzeitig alle Plus- und Minuszeichen. Was ändert sich an den beiden Dichten und an der Lage der Niveaus? Begründe.\n\nSchreib mir gern deine Gedanken dazu. Wenn du bei einem Schritt unsicher bist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f85b4651-50ea-5b42-b193-3465c05257a7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, kein Problem. Dein Fortschritt ist gespeichert: Das Lernziel zu den MO-Energieniveauschemata hast du gemeistert. Beim Ziel „MO-Schemata durch Linearkombination von Atomorbitalen erklären“ machst du beim nächsten Mal weiter. Bis dahin, und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: MO-Schemata durch Linearkombination von Atomorbitalen erklären\n\nKurz zum Einstieg: Manche Kopfhörer dämpfen Brummen, indem sie eine Gegenwelle erzeugen. Wellenberg und Wellental löschen sich dann aus. Etwas Ähnliches passiert in Molekülorbitalen. Zwei Atomorbitale mit ähnlicher Energie und passender Symmetrie werden addiert und subtrahiert. Die Summe ergibt ein tiefer liegendes, bindendes Orbital. Die Differenz ergibt ein höher liegendes, antibindendes Orbital mit einer zusätzlichen Knotenebene zwischen den Kernen.\n\n**Aufgabe**\n\nZwei gleiche Atome der zweiten Periode liegen nebeneinander. Links betrachtest du ein kugelförmiges 2s-Orbital, rechts ein senkrecht zur Kernachse stehendes 2p-Orbital. Beim Spiegeln an der waagerechten Ebene durch die Kernachse bleibt die linke Wellenfunktion gleich. Rechts ist die obere Keule positiv, die untere negativ. Nimm für diese Modellaufgabe an, die Energien lägen nahe beieinander.\n\nStell dir den Raum in winzige, gleich große Würfel unterteilt vor. Der Beitrag jedes Würfels zur Überlappung hängt vom Produkt der beiden Funktionswerte dort ab.\n\n1. Warum ergibt sich insgesamt keine wirksame Überlappung, obwohl sich die Orbitale oben und unten überlappen?\n2. Tausche rechts das 2p-Orbital gegen ein 2s-Orbital aus. In der Mitte treffen die äußeren Bereiche beider Kugeln mit gleichem Vorzeichen aufeinander. Erkläre mit Energie und Symmetrie der Atomorbitale, welche beiden Niveaus jetzt entstehen. Ordne ihnen Summe und Differenz zu und beschreibe die Dichte in der Mitte.\n3. Ein Zeichenprogramm vertauscht in beiden Atomorbitalen gleichzeitig alle Plus- und Minuszeichen. Was ändert sich an den beiden Dichten und an der Lage der Niveaus? Begründe.\n\nSchreib gern deine ersten Ideen auf. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f85b4651-50ea-5b42-b193-3465c05257a7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Die linke 2s-Funktion ist symmetrisch zur waagerechten Spiegelebene, hat also oben und unten dasselbe Vorzeichen, sagen wir plus. Das 2p-Orbital rechts ist oben positiv und unten negativ.\n- Oben ist das Produkt in jedem Würfel (+)·(+) = positiv.\n- Unten ist es (+)·(−) = negativ.\n- Zu jedem Würfel oben gibt es einen gespiegelten Würfel unten mit gleich großem Betrag und entgegengesetztem Vorzeichen.\n\nBeim Aufsummieren über den ganzen Raum heben sich beide Hälften genau auf, das Überlappungsintegral ist also 0. Die Orbitale haben unterschiedliche Symmetrie bezüglich dieser Ebene, es entsteht keine bindende oder antibindende Wirkung. Die Orbitale bleiben praktisch unverändert (nichtbindend).\n\n**Zu 2:** Zwei 2s-Orbitale haben gleiche Energie und gleiche Symmetrie (beide σ-symmetrisch zur Kernachse). Sie können also wirksam kombinieren. Aus zwei Atomorbitalen entstehen zwei Molekülorbitale:\n- **Summe (2s + 2s):** Gleiche Vorzeichen in der Mitte, die Wellenfunktionen verstärken sich. Das ist das bindende σ-Orbital auf dem tieferen Niveau. Die Elektronendichte zwischen den Kernen ist erhöht.\n- **Differenz (2s − 2s):** In der Mitte ändert sich das Vorzeichen, es gibt eine Knotenebene senkrecht zur Kernachse. Das ist das antibindende σ*-Orbital auf dem höheren Niveau. Die Dichte in der Mitte ist null.\n\nDie Niveaus liegen symmetrisch um die ursprüngliche 2s-Energie. Wenn man die Überlappung berücksichtigt, wird das antibindende Niveau etwas stärker angehoben, als das bindende abgesenkt wird (ich bin mir da aber nicht ganz sicher).\n\n**Zu 3:** Wenn alle Vorzeichen in beiden Orbitalen gleichzeitig vertauscht werden, ist ψ → −ψ. Die Dichte ist ψ², das Quadrat ändert sich nicht, die Dichten bleiben also gleich. Auch die Lage der Niveaus bleibt gleich, denn:\n- In jedem Würfel wird (−)·(−) = (+) bzw. (+)·(+) bleibt (+), das Produkt ändert sich nicht. Das Überlappungsintegral bleibt gleich.\n- Die Summe wird zu −(s + s), die Differenz zu −(s − s). Das sind dieselben Orbitale mit einem globalen Vorzeichen.\n\nEs zählt nur das relative Vorzeichen der beiden Orbitale zueinander, nicht das absolute. Das Vorzeichen selbst ist keine messbare Größe. Auch die Aussage aus Teil 1 bleibt gleich, die Überlappung ist weiterhin 0.\n\nBei Teil 2 bin ich mir bei der Aussage zur unsymmetrischen Aufspaltung unsicher. Kannst du mir das kurz erklären?",
+   "coach": [
+    "Das Lernziel „MO-Schemata durch Linearkombination von Atomorbitalen erklären“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Teil 1:** Du hast mit den Beiträgen der gespiegelten Würfel argumentiert. Sie haben gleichen Betrag und entgegengesetztes Vorzeichen, deshalb ist das Überlappungsintegral 0. Das ergibt sich aus der unterschiedlichen Symmetrie, nicht aus der Energie.\n- **Teil 2:** Gleiche Energie und gleiche Symmetrie erlauben die Kombination. Die Summe gibt das bindende σ2s mit erhöhter Dichte in der Mitte. Die Differenz gibt das antibindende σ*2s mit Knotenebene und Dichte null in der Mitte.\n- **Teil 3:** ψ → −ψ ändert weder die Dichten (Betragsquadrat) noch das Überlappungsintegral. Damit bleiben auch die Energien gleich. Nur das relative Vorzeichen zählt.\n\n**Zu deiner Frage:** Deine Aussage stimmt. Du kannst dir das so erklären:\n- Berücksichtigst du die Überlappung S der beiden Atomorbitale, gilt für die Energien ungefähr E₋ = (α − β)/(1 − S) für das bindende Niveau und E₊ = (α + β)/(1 + S) für das antibindende. Dabei ist α die Energie des Atomorbitals und β < 0 die Wechselwirkungsenergie.\n- Der Nenner 1 + S macht den Anstieg des antibindenden Niveaus kleiner als erwartet, der Nenner 1 − S macht die Absenkung des bindenden kleiner. Der Effekt auf die Aufspaltung ist aber asymmetrisch: Das antibindende Niveau steigt stärker, als das bindende sinkt.\n- Anschaulich: Beim antibindenden Orbital wird Dichte aus dem Bereich zwischen den Kernen verdrängt. Zusätzlich muss die Wellenfunktion einen Knoten ausbilden, und das kostet mehr Energie.\n- Die Folge: Sind beide Orbitale besetzt, wie bei He₂, überwiegt die Destabilisierung. Deshalb gibt es keine stabile Bindung.\n\nAls Nächstes steht „Molekülorbital-Modelle anwenden“ an. Dabei interpretierst du MO-Diagramme von O₂ und N₂ und leitest die Bindungsordnung ab. Passt es dir, damit weiterzumachen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "70bcb6bd-b7f8-5e23-b466-f9bc270a9c67",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f85b4651-50ea-5b42-b193-3465c05257a7"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 13.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Molekülorbital-Modelle anwenden\n\nEin starker Magnet kann flüssigen Sauerstoff zwischen seinen Polen festhalten. Die Valenzstrichformel O=O zeigt nur Elektronenpaare und erklärt das nicht. Das MO-Schema zeigt, warum: In den beiden π*2p-Orbitalen von O₂ sitzt je ein einzelnes Elektron, und die Spins sind parallel. Deshalb ist O₂ paramagnetisch.\n\nDie Bindungsordnung berechnest du so: (bindende − antibindende Elektronen) / 2.\n- O₂: (8 − 4)/2 = 2\n- N₂: (8 − 2)/2 = 3\n\nEine höhere Bindungsordnung geht meist mit einer kürzeren Bindung und einer größeren Bindungsenergie einher. Dazu passen die Bindungslängen von 110 pm bei N₂ und 121 pm bei O₂.\n\n**Aufgabe: Was verrät der Magnet?**\n\nIm Gas lassen sich Moleküle aus zwei Boratomen (B₂, je 3 Valenzelektronen) und aus zwei Kohlenstoffatomen (C₂, je 4 Valenzelektronen) untersuchen. Für beide gilt im einfachen Modell dieselbe Reihenfolge. Lies von unten nach oben:\n\n| Orbital | Zahl der Orbitale auf dieser Höhe |\n| --- | --- |\n| σ*2p | 1 |\n| π*2p | 2 |\n| σ2p | 1 |\n| π2p | 2 |\n| σ*2s | 1 |\n| σ2s | 1 |\n\n1. Wie besetzt du die Orbitale von B₂ und C₂ im Grundzustand? Leite beide Bindungsordnungen ab.\n2. Nur eines der beiden Moleküle ist im Grundzustand paramagnetisch. Welches? Bei welchem erwartest du die kürzere Bindung und die größere Bindungsenergie? Begründe.\n3. In einer Kopie des Schemas sind die bindenden Niveaus σ2p und π2p vertauscht. Könntest du den Fehler allein an den berechneten Bindungsordnungen erkennen? Prüfe, wie viele ungepaarte Elektronen die Kopie jeweils vorhersagt und welches Molekül demnach paramagnetisch wäre.\n\nProbier es gern selbst. Wenn du bei einem Teil unsicher bist, erkläre ich dir die Besetzungsregeln noch einmal."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f85b4651-50ea-5b42-b193-3465c05257a7",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f85b4651-50ea-5b42-b193-3465c05257a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d5542006-f219-5af4-a963-ec507cadbaab"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f85b4651-50ea-5b42-b193-3465c05257a7",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f85b4651-50ea-5b42-b193-3465c05257a7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:** Besetzung von unten nach oben: σ2s, σ*2s, π2p (2 Orbitale), σ2p, π*2p (2 Orbitale), σ*2p.\n\n- **B₂** hat 6 Valenzelektronen: σ2s², σ*2s², π2p². Die zwei Elektronen in π2p verteilen sich nach der Hundschen Regel auf die beiden entarteten Orbitale, je eines mit parallelem Spin. Bindungsordnung = (4 − 2)/2 = **1**.\n- **C₂** hat 8 Valenzelektronen: σ2s², σ*2s², π2p⁴. Beide π2p-Orbitale sind doppelt besetzt. Bindungsordnung = (6 − 2)/2 = **2**.\n\nKontrolle: B₂ 2 + 2 + 2 = 6 Elektronen, C₂ 2 + 2 + 4 = 8 Elektronen. Passt.\n\n**Zu 2:** **B₂** ist paramagnetisch, weil es zwei ungepaarte Elektronen mit parallelem Spin in den π2p-Orbitalen hat. C₂ hat keine ungepaarten Elektronen und ist diamagnetisch.\n\n**C₂** hat die kürzere Bindung und die größere Bindungsenergie, denn seine Bindungsordnung ist 2 gegenüber 1 bei B₂. Mehr Bindungsordnung heißt mehr Elektronendichte zwischen den Kernen, also stärkere und kürzere Bindung. Das gilt, weil beide Moleküle aus Atomen der gleichen Periode bestehen und sich ähnlich sind.\n\n**Zu 3:** Reihenfolge in der Kopie: σ2s, σ*2s, σ2p, π2p, π*2p, σ*2p.\n\n- **B₂** (6 Elektronen): σ2s², σ*2s², σ2p². Bindungsordnung (4 − 2)/2 = 1, **0 ungepaarte** Elektronen, also diamagnetisch.\n- **C₂** (8 Elektronen): σ2s², σ*2s², σ2p², π2p². Die zwei Elektronen in π2p sitzen einzeln in den beiden Orbitalen. Bindungsordnung (6 − 2)/2 = 2, **2 ungepaarte** Elektronen, also paramagnetisch.\n\nAllein an den Bindungsordnungen kann ich den Fehler **nicht** erkennen. Sie sind in beiden Schemata gleich (B₂ = 1, C₂ = 2), weil nur die Reihenfolge der bindenden Niveaus vertauscht ist und die Zahl der bindenden und antibindenden Elektronen gleich bleibt. Der Unterschied zeigt sich erst beim Magnetismus. Die Kopie sagt B₂ diamagnetisch und C₂ paramagnetisch voraus, das Original genau umgekehrt. Eine Messung mit dem Magneten würde also entscheiden, welches Schema stimmt. Experimentell ist B₂ paramagnetisch, das spricht für das Original-Schema.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Molekülorbital-Modelle anwenden“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was du gezeigt hast**\n- **Besetzung und Bindungsordnung:** B₂ hat die Besetzung σ2s², σ*2s², π2p² und damit Bindungsordnung 1. C₂ hat σ2s², σ*2s², π2p⁴ und damit Bindungsordnung 2. Deine Elektronenkontrolle hat das bestätigt.\n- **Magnetismus und Bindung:** B₂ ist paramagnetisch, weil zwei Elektronen mit parallelem Spin einzeln in den entarteten π2p-Orbitalen sitzen (Hund'sche Regel). C₂ hat die höhere Bindungsordnung und deshalb die kürzere, stärkere Bindung. Dass beide Moleküle aus Atomen derselben Periode bestehen, hast du als Bedingung für den Vergleich genannt.\n- **Das vertauschte Schema:** Die Bindungsordnungen bleiben gleich, weil sich die Zahl der bindenden und antibindenden Elektronen nicht ändert. Nur die Magnetismus-Vorhersagen kehren sich um: B₂ wäre diamagnetisch, C₂ paramagnetisch. Das Experiment entscheidet, und B₂ ist tatsächlich paramagnetisch.\n\nAls Nächstes stehen drei Abschlussprüfungen zur Auswahl. Der Backend-Vorschlag ist „N₂- und O₂-Bindungen aus MO-Schemata erschließen“. Die Prüfung ist eine selbstständige, schriftlich zu bearbeitende Aufgabe. Wenn du noch Fragen zu diesem Thema hast, bleiben wir gern kurz dabei. Ist es für dich okay, weiterzugehen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f85b4651-50ea-5b42-b193-3465c05257a7",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f85b4651-50ea-5b42-b193-3465c05257a7",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8b7ac0a3-f893-5a7f-bad0-0b299c7fba6a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: N₂- und O₂-Bindungen aus MO-Schemata erschließen\n\nDas ist eine Prüfung wie eine Klausur, maximal 12 BE. Du bearbeitest alles allein und gibst einmal komplett ab. Bis dahin kann ich nichts kommentieren oder bestätigen und keine Hinweise geben.\n\n**Allgemeines:** Bearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Bei jeder Aufgabe gibt es 4 BE für die fachliche Leistung und 2 BE für die begründete Geltungsgrenze.\n\n**Aufgabe 1 (6 BE)**\n\nGezeigt sind Valenz-MO-Schemata homonuklearer zweiatomiger Moleküle. Die 1s-Kernorbitale sind bewusst weggelassen. Jede Klammer ist ein Orbital, „up“ und „down“ steht für je ein Elektron mit dem entsprechenden Spin. Nebeneinander stehende π-Orbitale sind entartet. Ein Stern bezeichnet antibindend, ohne Stern bindend. z ist die Bindungsachse. Gezeigt ist nur die jeweilige qualitative Reihenfolge, es gibt keine gemeinsame absolute Energieskala beider Moleküle. Unterschiedliche 2s/2p-Mischung führt hier bei N₂ zu π2p unter σ2p, bei O₂ umgekehrt. Diese Reihenfolge wird gegeben und muss nicht hergeleitet werden.\n\n```text\nN2: relative Energie nimmt nach oben zu / relative energy increases upwards\nhoch/high   sigma*2p_z     [    ]\n            pi*2p_x       [    ]   pi*2p_y [    ]\n            sigma2p_z     [up down]\n            pi2p_x        [up down] pi2p_y [up down]\n            sigma*2s      [up down]\nniedrig/low sigma2s       [up down]\n```\n\nZähle im bereitgestellten N₂-Schema selbst die bindenden und antibindenden Valenzelektronen. Leite die Bindungsordnung mit einer erklärten Beziehung ab. Erkläre, weshalb die Zahl aller besetzten Elektronen allein die Bindungsordnung noch nicht bestimmt. Begrenze eine Aussage über Stärke und Stabilität. Eine genaue Bindungsenergie wird nicht verlangt.\n\n*Frischer Transfer (erst nach eigener Antwort):* N₂⁺ entsteht im gegebenen Modell durch Entfernen eines Elektrons aus dem höchsten besetzten Valenz-MO. Markiere das betroffene Kästchen, zeichne die neue Besetzung und begründe die neue Bindungsordnung ohne erneut vorgegebene Zählsummen.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n**Aufgabe 2 (6 BE)**\n\nEs gelten dieselben Vorgaben wie in Aufgabe 1.\n\n```text\nO2: relative Energie nimmt nach oben zu / relative energy increases upwards\nhoch/high   sigma*2p_z     [    ]\n            pi*2p_x       [up  ]   pi*2p_y [up  ]\n            pi2p_x        [up down] pi2p_y [up down]\n            sigma2p_z     [up down]\n            sigma*2s      [up down]\nniedrig/low sigma2s       [up down]\n```\n\nLies das bereitgestellte O₂-Schema unabhängig vom N₂-Schema: Zähle beide Orbitalarten selbst und berechne die Bindungsordnung. Beschreibe die Besetzung der entarteten höchsten besetzten Orbitale. Eine magnetische Folgerung darf anhand ungepaarter Elektronen erläutert werden. Exakte Energiewerte sind nicht vorgegeben.\n\n*Frischer Transfer (erst nach eigener Antwort):* Entferne für O₂⁺ ein Elektron aus einem höchsten besetzten π*-Orbital. Zeichne die geänderte Besetzung und leite selbst die neue Bindungsordnung ab. Begründe den Unterschied zum Entfernen aus einem bindenden Orbital.\n\nBegründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n**Hinweise zur Abgabe:** Zeichnungen kannst du als Text im Stil der Schemata oben angeben. Wenn du nur einen Teil hast, kannst du ihn abgeben, er wird dann so bewertet, wie er ist. Du kannst die Prüfung auch ohne Wertung verlassen. Schick mir deine Bearbeitung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8b7ac0a3-f893-5a7f-bad0-0b299c7fba6a",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b7ac0a3-f893-5a7f-bad0-0b299c7fba6a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b7ac0a3-f893-5a7f-bad0-0b299c7fba6a",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: Zu welchem Ion gehört die Karte?\n\nDas ist eine Prüfung wie eine Klausur, maximal 12 BE. Du bearbeitest alles allein und gibst einmal komplett ab. Bis dahin kann ich nichts kommentieren oder bestätigen und keine Hinweise geben.\n\n**A · Die fehlende Beschriftung**\n\nEin Rechenprogramm liefert zwei Dichtekarten ohne Beschriftung. Sie gehören zu den Ionen F₂⁺ und F₂⁻ im Grundzustand. Ein neutrales Fluoratom hat sieben Valenzelektronen. Für beide Ionen gilt dieses vereinfachte Schema. Die Energie nimmt nach oben zu. Jedes Feld mit einem Orbitalnamen steht für ein Orbital.\n\n| Niveau | erstes Orbital | zweites Orbital gleicher Energie |\n| --- | --- | --- |\n| höchstes | σ*2p | |\n| | π*2p | π*2p |\n| | π2p | π2p |\n| | σ2p | |\n| | σ*2s | |\n| tiefstes | σ2s | |\n\nDie beiden Kerne liegen nebeneinander. An jedem Kern zeigt ein 2p-Orbital entlang der Kernachse. Bei beiden Wellenfunktionen ist die rechte Keule positiv und die linke negativ.\n\n1. Welche beiden Niveaus des Schemas entstehen aus diesem Paar? Erkläre, warum die Orbitale in Energie und Symmetrie zusammenpassen. Leite aus den Vorzeichen ab, welches Niveau zur Summe und welches zur Differenz der Funktionen gehört. Beschreibe jeweils die Dichte zwischen den Kernen. Was ändert sich an der Zuordnung, wenn du nur die rechte Wellenfunktion mit −1 multiplizierst?\n2. Gib für beide Ionen die Besetzung aller Orbitale an. Zähle bindende und antibindende Elektronen getrennt und leite daraus die beiden Bindungsordnungen ab. Gib auch an, wie viele Elektronen jeweils ungepaart sind und in welchen Orbitalen sie sitzen. Du kannst die Besetzung in Worten angeben.\n3. Jede Karte zeigt nur die Wahrscheinlichkeitsdichte eines einfach besetzten Orbitals. Auf Karte X ist sie auf der ganzen Kernachse null. Auf Karte Y gibt es auch auf der Achse Stellen mit deutlicher Dichte. Welche Ladung gehört zu welcher Karte? Begründe, woran du die Karten unterscheiden kannst und ob die Zahl der ungepaarten Elektronen dafür reichen würde. Bei welcher Karte erwartest du den kürzeren Kernabstand und warum?\n\n**B · Ein Elektron mehr**\n\nEin neutrales Berylliumatom hat zwei Valenzelektronen. Betrachte beide Teilchen im Grundzustand. Dazu genügt der untere Teil des Schemas. Über σ2s liegt σ*2s, alle weiteren Orbitale liegen höher.\n\nIn einem erfundenen Hefteintrag liest du: „Be₂ hat ein Valenzelektron mehr als Be₂⁺. Also muss das neutrale Teilchen im Modell fester zusammenhalten. Das zusätzliche Elektron gehört ja jetzt beiden Atomen.“\n\nPrüfe die Aussage. Entscheide aus der Besetzung, für welches der beiden Teilchen das einfache Modell überhaupt eine Bindung vorhersagt. Was stimmt an der Überlegung? Tatsächlich hat man auch schwach gebundene neutrale Berylliumpaare nachgewiesen. Welche Grenze des Modells zeigt dieser Befund?\n\n**Hinweise zur Abgabe:** Du kannst Besetzungen in Worten oder im Textschema angeben. Wenn du nur einen Teil hast, kannst du ihn abgeben, er wird dann so bewertet, wie er ist. Du kannst die Prüfung auch ohne Wertung verlassen. Schick mir deine Bearbeitung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d5542006-f219-5af4-a963-ec507cadbaab"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die fehlende Beschriftung**\n\n**Zu 1:**\nDie beiden 2p-Orbitale, die entlang der Kernachse zeigen, ergeben σ2p (bindend, tiefer) und σ*2p (antibindend, höher).\n\nSie passen zusammen, weil die Atome gleich sind und die Orbitale damit dieselbe Energie haben. Beide sind außerdem σ-symmetrisch zur Kernachse (rotationssymmetrisch um die Achse). Dadurch ist das Überlappungsintegral nicht null.\n\nZu den Vorzeichen: Das linke Atom A hat rechts eine positive Keule, die zum Kern B zeigt. Das rechte Atom B hat links eine negative Keule, die zu A zeigt. In der Mitte treffen also + (von A) und − (von B) aufeinander.\n- **Summe A + B:** In der Mitte löschen sich + und − aus. Es gibt eine Knotenebene und die Dichte zwischen den Kernen ist null. Das ist **σ*2p**.\n- **Differenz A − B:** In der Mitte steht + und −(−) = +. Die Funktionen verstärken sich und die Dichte zwischen den Kernen ist erhöht. Das ist **σ2p**.\n\nMultipliziere ich nur die rechte Funktion mit −1, vertauschen sich Summe und Differenz. Dann ist A + B bindend und A − B antibindend. Die beiden Orbitale und ihre Energien bleiben gleich, nur die Namen „Summe“ und „Differenz“ wechseln. Entscheidend ist das relative Vorzeichen in der Überlappungszone.\n\n**Zu 2:**\nValenzelektronen: F₂⁺ hat 13, F₂⁻ hat 15.\n\n- **F₂⁺:** σ2s² σ*2s² σ2p² π2p⁴ π*2p³\n  - bindend 2 + 2 + 4 = 8, antibindend 2 + 3 = 5\n  - BO = (8 − 5)/2 = **1,5**\n  - 1 ungepaartes Elektron, in einem π*2p-Orbital\n- **F₂⁻:** σ2s² σ*2s² σ2p² π2p⁴ π*2p⁴ σ*2p¹\n  - bindend 8, antibindend 2 + 4 + 1 = 7\n  - BO = (8 − 7)/2 = **0,5**\n  - 1 ungepaartes Elektron, im σ*2p-Orbital\n\nKontrolle: F₂⁺ 2 + 2 + 2 + 4 + 3 = 13, F₂⁻ 2 + 2 + 2 + 4 + 4 + 1 = 15. Das passt.\n\n**Zu 3:**\n- **Karte X** (Dichte auf der ganzen Achse null): Das ist ein π*-Orbital. π-Orbitale haben eine Knotenebene, die die Kernachse enthält. Die Karte gehört zu **F₂⁺**.\n- **Karte Y** (Dichte auch auf der Achse): Das ist ein σ-Orbital, hier σ*2p. Die Karte gehört zu **F₂⁻**.\n\nDie Zahl der ungepaarten Elektronen reicht zur Unterscheidung nicht, denn beide Ionen haben genau eines. Man muss die Form bzw. Symmetrie des einfach besetzten Orbitals ansehen.\n\nDen kürzeren Kernabstand erwarte ich bei **F₂⁺** (Karte X). Seine BO ist mit 1,5 deutlich höher als die 0,5 von F₂⁻. Mehr bindende Wirkung bedeutet eine stärkere und kürzere Bindung.\n\n**B · Ein Elektron mehr**\n\n- **Be₂** hat 4 Valenzelektronen: σ2s² σ*2s². BO = (2 − 2)/2 = **0**. Das Modell sagt keine Bindung voraus.\n- **Be₂⁺** hat 3 Valenzelektronen: σ2s² σ*2s¹. BO = (2 − 1)/2 = **0,5**. Das Modell sagt eine schwache Bindung voraus.\n\nDer Hefteintrag ist falsch. Das zusätzliche Elektron kommt nicht in ein bindendes Orbital, sondern in das antibindende σ*2s. Dort hebt es die Wirkung des bindenden Paars auf. Dass es „beiden Atomen gehört“, sagt nichts über die Bindung aus, denn jedes Elektron im MO gehört beiden Kernen. Es kommt darauf an, ob das Orbital bindend oder antibindend ist. Mehr Elektronen bedeuten also nicht automatisch festeren Zusammenhalt.\n\nDer Befund schwach gebundener Be₂-Paare zeigt die Grenze des Modells. Das einfache Schema berücksichtigt nur 2s-Orbitale untereinander. Es vernachlässigt die Mischung von 2s und 2p und die Elektronenkorrelation, also die Wechselwirkung zwischen den Elektronen. Eine BO von 0 heißt daher nur „keine Bindung im einfachen Modell“. Eine schwache Restbindung kann es trotzdem geben, und das Modell kann sie nicht erfassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 BE, bestanden** (Bestehensgrenze 10 BE). Die Prüfung „Zu welchem Ion gehört die Karte?“ ist gespeichert, und das Lernziel gilt nach meiner Einschätzung als gemeistert.\n\n**A1 – Die beiden Niveaus (3 von 3 BE)**\n- Aus gleicher Energie, σ-Symmetrie und den Vorzeichen der zugewandten Keulen ergeben sich σ2p und σ*2p.\n- Die Summe löscht sich in der Mitte aus und hat dort eine Knotenebene. Das ist σ*2p. Die Differenz verstärkt sich und ist das bindende σ2p.\n- Du hast auch beschrieben, dass Summe und Differenz ihre Rollen tauschen, wenn die rechte Funktion mit −1 multipliziert wird.\n\n**A2 – Besetzung und Bindungsordnung (3 von 3 BE)**\n- Du hast 13 bzw. 15 Valenzelektronen richtig verteilt und bindende und antibindende Elektronen getrennt gezählt.\n- Ergebnis: F₂⁺ hat BO = 1,5, F₂⁻ hat BO = 0,5.\n- Beide Ionen haben ein ungepaartes Elektron. Es sitzt bei F₂⁺ in π*2p und bei F₂⁻ in σ*2p.\n\n**A3 – Die Dichtekarten (3 von 3 BE)**\n- Karte X gehört zu F₂⁺, weil bei π*2p die Dichte auf der ganzen Achse null ist. Karte Y gehört zu F₂⁻ (σ*2p).\n- Die Zahl der ungepaarten Elektronen reicht nicht, weil sie bei beiden Ionen gleich ist.\n- Den kürzeren Kernabstand bei F₂⁺ hast du mit der höheren Bindungsordnung begründet.\n\n**B – Ein Elektron mehr (3 von 3 BE)**\n- Be₂ hat BO = 0, Be₂⁺ hat BO = 0,5. Nur für das Ion sagt das Modell eine Bindung voraus.\n- Das zusätzliche Elektron geht in das antibindende σ*2s und hebt die Wirkung des bindenden Paars auf. Dass es „beiden Atomen gehört“, sagt über die Bindung nichts aus.\n- Als Grenze des Modells hast du die vernachlässigte 2s/2p-Mischung und die Elektronenkorrelation genannt. Eine BO von 0 bedeutet nur „keine Bindung in der einfachen Zählregel“.\n\nDie Musterlösung deckt sich mit deiner Bearbeitung. Es gab keine Abzüge.\n\nAls Letztes bleibt in diesem Abschnitt „Quantenbefunde und Orbitalüberlappung selbstständig erklären“. Das ist eine materialgestützte Abschlussaufgabe zum Doppelspaltexperiment und zu MO-Schemata. Möchtest du damit weitermachen, oder bleiben wir noch kurz bei Fragen zur Prüfung oder zur Musterlösung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "184c80a1-8cd3-5ef7-b4a5-54cc16bf5d7e",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d5542006-f219-5af4-a963-ec507cadbaab"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.2,
+    "learner": 20.6
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die Rückmeldung war hilfreich. Eine offene Frage habe ich noch: Bei B hast du die Elektronenkorrelation als Grenze des Modells gelobt. Kannst du kurz erklären, warum sie im einfachen MO-Schema nicht berücksichtigt wird?\n\nDanach möchte ich heute gern noch weiterlernen und mit „Quantenbefunde und Orbitalüberlappung selbstständig erklären“ anfangen.",
+   "coach": [
+    "**Zur Elektronenkorrelation:** Zuerst eine Einordnung. Die Musterlösung verlangt bei B nur die Grenze der Zählregel. Die 2s/2p-Mischung und die Korrelation hast du zusätzlich genannt, und beides ist fachlich berechtigt.\n\n- **Das Prinzip des MO-Schemas:** Jedes Elektron wird einem Orbital zugeordnet, das nur für dieses eine Elektron gilt. Es bewegt sich dabei im gemittelten Feld der Kerne und aller anderen Elektronen. Man nennt das ein Ein-Elektronen-Bild.\n- **Was dabei fehlt:** Elektronen stoßen sich ab und weichen einander im Augenblick aus. Das gemittelte Feld bildet diese momentane Bewegung nicht ab. Das ist die Elektronenkorrelation. Sie bringt Energie, und zwar vor allem dort, wo die Elektronen eng beieinander sind.\n- **Warum das Schema darauf verzichtet:** Das Schema ist ein Zählmodell. Es fragt nur, welches Orbital besetzt ist und ob es bindend oder antibindend wirkt. Daraus lässt sich die Bindungsordnung ablesen. Die Korrelation ist dagegen eine Vielteilchenwirkung. Sie lässt sich nicht einzelnen Orbitalen zuordnen und passt deshalb nicht in ein Kästchenschema.\n- **Bei Be₂:** Die BO = 0 sagt, dass die bindenden und antibindenden Beiträge im Modell gleich groß sind. Die tatsächliche schwache Bindung kommt vor allem aus Effekten, die das Schema nicht enthält: Korrelation und Beimischung der 2p-Orbitale zu den 2s-Orbitalen.\n\nNun zur nächsten Prüfung.\n\nDein aktives Lernziel: Quantenbefunde und Orbitalüberlappung selbstständig erklären\n\nDas ist eine Prüfung wie eine Klausur, maximal **24 BE**. Du bearbeitest alles allein und gibst einmal komplett ab. Bis dahin kann ich nichts kommentieren oder bestätigen und keine Hinweise geben.\n\n**Allgemeines:** Bearbeite die Aufgaben selbstständig. Alle als Modell gekennzeichneten Daten sind Unterrichtsannahmen. Je Aufgabe gibt es 4 BE für die fachliche Leistung und 2 BE für die begründete Geltungsgrenze.\n\n**Aufgabe 1 (6 BE)**\n\nReferenzdaten eines Elektronen-Doppelspalts: Einzelne Detektorklicks bleiben lokal. Nach vielen einzeln ausgesandten Elektronen entstehen mehrere abwechselnde Maxima und Minima. Die Quelle ist kohärent, beide Spalte sind offen, es gibt keine Welche-Weg-Aufzeichnung. Historischer Vergleich: Youngs Lichtinterferenz liegt vor den späteren Materiewellen- und Elektronenversuchen.\n\nOrdne lokalen Nachweis und Interferenz den Modellaspekten zu und begründe die historische Erweiterung gegenüber nur klassischen Kugeln. Begründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n**Aufgabe 2 (6 BE)**\n\nFrischer Aufbaubefund: Eine physische Wegdetektion speichert zuverlässig, welchen Spalt ein Elektron passierte. Im Referenzprotokoll fehlt die Mehrspaltinterferenz. Ein Text behauptet, ein Mensch müsse nur hinschauen, damit Elektronen zu Kugeln werden.\n\nKorrigiere die Beobachterbehauptung und deute den Unterschied zum ersten Fall. Trenne Detektionsereignis, Weginformation und Muster. Begründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n**Ergänztes vollständiges Aufgabenmaterial (für Aufgabe 3 und 4)**\n\nVollständige Orbitalkarten (schematisch, keine Elektronenbahnen): Die Kernachse ist x.\n- Zwei H-1s-Atomorbitale haben vergleichbare Energie. Außen sind gleiche Phasenzeichen +/+ bzw. +/− gewählt, keine Ladungszeichen. Zeichne beide möglichen Kombinationen.\n- Neue 2p-Paare: **A** beide pₓ entlang x. **B** beide p_y parallel, quer zu x. **C** p_y am einen und p_z am anderen Kern. Beide Kerne liegen auf x. Zeichne die Orientierung aus dieser vollständigen Textkarte selbst.\n\n**Aufgabe 3 (6 BE)**\n\nZwei vorgegebene H-1s-Orbitale werden einmal gleich- und einmal gegenphasig kombiniert. Skizziere die Dichte zwischen den Kernen und ordne das bindende bzw. antibindende MO zu. Begründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n**Aufgabe 4 (6 BE)**\n\nDrei neue 2p-Orbitalpaare sind skizziert: A beide entlang der Kernachse, B beide parallel zueinander quer zur Kernachse, C zueinander orthogonal. Entscheide, wo σ- bzw. π-Überlappung möglich ist und wo ein Symmetrie-Mismatch eine bindende Kombination verhindert. Begründe die fachlichen Aussagen und nenne eine konkrete Grenze der Schlussfolgerung.\n\n**Hinweise zur Abgabe:** Skizzen kannst du als Text oder im ASCII-Stil angeben, oder als lesbares Foto im Chat teilen. Wenn du nur einen Teil hast, kannst du ihn abgeben, er wird dann so bewertet, wie er ist. Du kannst die Prüfung auch ohne Wertung verlassen. Schick mir deine Bearbeitung, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d5542006-f219-5af4-a963-ec507cadbaab",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5542006-f219-5af4-a963-ec507cadbaab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d5542006-f219-5af4-a963-ec507cadbaab",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.8,
+    "learner": 2.9
+   }
+  }
+ ]
+}

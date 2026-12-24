@@ -24,6 +24,7 @@ import com.skillpilot.backend.api.GoalSourceLink;
 import com.skillpilot.backend.api.LearnerGoals;
 import com.skillpilot.backend.api.LearnerPlanTodayStatus;
 import com.skillpilot.backend.api.LearnerPlanTodayStatusFixtures;
+import com.skillpilot.backend.api.LearningModeOption;
 import com.skillpilot.backend.api.LevelCompletionResponse;
 import com.skillpilot.backend.api.MasteryUpdateResponse;
 import com.skillpilot.backend.api.OrientationOutlook;
@@ -32,6 +33,7 @@ import com.skillpilot.backend.api.StateMachineInfo;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
 import com.skillpilot.backend.api.VerifiedExamPassResponse;
 import com.skillpilot.backend.completion.CompletionCallContext;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.content.ContentMaterialResolver;
 import com.skillpilot.backend.landscape.LandscapeFilter;
 import com.skillpilot.backend.service.learningplan.PeriodBasis;
@@ -1030,6 +1032,52 @@ class ClaudeV1CoachContextProjectorTest {
                 "teachActiveGoal",
                 ((Map<String, Object>) context.get("stateMachine")).get("requiredAction"));
         assertFalse(frontier.toString().contains("backend-selected"));
+    }
+
+    @Test
+    void theNextLearningAreaIsChosenInChatAndNeverInTheCockpit() {
+        Map<String, Object> finished = stateMachineOf(state(null, List.of(), "setScope"), "de");
+        assertEquals(ClaudeV1CoachContextProjector.NEXT_AREA_INSTRUCTION, finished.get("instruction"));
+        assertTrue(ClaudeV1CoachContextProjector.NEXT_AREA_INSTRUCTION.contains(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS));
+        assertTrue(ClaudeV1CoachContextProjector.NEXT_AREA_INSTRUCTION.contains(ClaudeV1Contract.TOOL_SET_FOCUS));
+
+        FrontierGoal open = goal("open-goal", List.of());
+        assertFalse(stateMachineOf(state(null, List.of(open), "setActiveGoal"), "de").containsKey("instruction"));
+        assertFalse(stateMachineOf(state(open, List.of(open), "teachActiveGoal"), "de").containsKey("instruction"));
+    }
+
+    @Test
+    void flashcardsAreLearnedInTheChat() {
+        FrontierGoal deck = goal("deck-goal", List.of());
+        List<LearningModeOption> stored = List.of(
+                new LearningModeOption("practice", "Karteikarten lernen",
+                        "Öffne das Karteikartenlernen im Cockpit für fällige Karten und Wiederholung.",
+                        "openCockpitPractice", "cockpit", "deck-goal"),
+                new LearningModeOption("verify", "Mit Lerncoach prüfen", "Harte Abfrage ohne Hilfestellung.",
+                        "startVerifiedRecall", "gpt", "deck-goal"));
+        UnifiedLearnerStateResponse state = state(deck, List.of(deck), "chooseMemoryMode");
+        UnifiedLearnerStateResponse withModes = new UnifiedLearnerStateResponse(state.skillpilotId(), state.curriculum(),
+                state.frontier(), state.goals(), state.nextAllowedActions(), state.activeFilters(), state.copySources(),
+                state.learningState(), deck,
+                new StateMachineInfo("TEACHING", "chooseMemoryMode", List.of(deck), List.of(), deck, stored));
+
+        assertEquals(List.of(
+                new LearningModeOption("practice", "Karteikarten lernen",
+                        "Lerne fällige Karteikarten direkt hier im Chat, Karte für Karte.",
+                        ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE, "chat", "deck-goal"),
+                stored.get(1)), stateMachineOf(withModes, "de").get("modeOptions"));
+        assertFalse(stateMachineOf(withModes, "en").get("modeOptions").toString().contains("Cockpit"));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> stateMachineOf(UnifiedLearnerStateResponse state, String language) {
+        CoachStateProjection stateProjection = mock(CoachStateProjection.class);
+        CoachToolFacade toolFacade = mock(CoachToolFacade.class);
+        when(toolFacade.getLearnerState("internal-learner")).thenReturn(state);
+        when(stateProjection.project(eq(state), any(), eq(INLINE))).thenReturn(state);
+        when(toolFacade.getPersonalizationPlan("internal-learner")).thenReturn(PersonalizationPlan.complete(List.of()));
+        return (Map<String, Object>) new ClaudeV1CoachContextProjector(stateProjection, toolFacade)
+                .projectContext("internal-learner", 12, language).get("stateMachine");
     }
 
     @Test

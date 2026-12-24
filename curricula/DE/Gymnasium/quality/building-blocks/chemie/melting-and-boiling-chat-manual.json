@@ -1,0 +1,1067 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "a7ff1f05-1fc2-5527-a542-7762de2713fe",
+ "label": "melting-and-boiling",
+ "title": "Schmelzen und Sieden",
+ "taskId": "d5d40d7a-c352-5074-a9de-19e0653ee5b2",
+ "contentSha256": "sha256:7b270a32ffcae0017f8162ddde248d3705e6f11061d7d573f51ad19a95b3b6ca",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendBuild": "c3d42c2b51df6fdcda0b90b37f32abae95065f32",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d041810e819ff32e2fd5cb726ae9496528af3f1658028b8f435615e1f5265652"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-7d6773c3",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "melting-and-boiling"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-7d6773c3/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:70198ddd0741e9d4303d54ebae5f07fbe5713ac823a5faeea63bd6003a4dedf5",
+   "sha256": "sha256:fc91ab92e686f8bd729b7769c1d3674c6481c343722c917814cab8265890ba63",
+   "bytes": 43666,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 4,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d5d40d7a-c352-5074-a9de-19e0653ee5b2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c327eb0d5517ba4d5750da457691cd1cf780dc3ba2a7f275f82803b2eef2cf1e",
+    "rubricRevision": "sha256:775b028a6fe0df00ea013ee64a822ebb91c18c1151d754f35625d16317e4b688",
+    "fingerprint": "sha256:d719c035914d0faa92e7502b6ce399b6957cd224434e22fe20304033db8d1722",
+    "passedAt": "2026-12-24T19:42:54.981719Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c327eb0d5517ba4d5750da457691cd1cf780dc3ba2a7f275f82803b2eef2cf1e",
+    "rubricRevision": "sha256:775b028a6fe0df00ea013ee64a822ebb91c18c1151d754f35625d16317e4b688",
+    "fingerprint": "sha256:d719c035914d0faa92e7502b6ce399b6957cd224434e22fe20304033db8d1722",
+    "passedAt": "2026-12-24T19:42:54.981719Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+   "toTitle": "Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "d5d40d7a-c352-5074-a9de-19e0653ee5b2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:40:30.144Z",
+   "endedAt": "2026-12-24T19:41:25.459Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:41:26.179Z",
+   "endedAt": "2026-12-24T19:43:42.551Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "326d45bf-9f77-57d5-a054-93e76b034dd5": "Aggregatzustände und Übergänge deuten",
+  "988888bb-1f88-55f9-9a44-f3f60469a297": "Aggregatzustände mit dem Teilchenmodell beschreiben",
+  "d5d40d7a-c352-5074-a9de-19e0653ee5b2": "Der Film aus der Kältekammer",
+  "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf": "Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten",
+  "e81a4aed-9695-533e-8eb7-7a0c714346ea": "Angeleitete chemische Untersuchungen sicher durchführen"
+ },
+ "cost": {
+  "coachUsd": 0.887,
+  "learnerUsd": 0.2247,
+  "totalUsd": 1.1117
+ },
+ "startedAt": "2026-12-24T19:40:30.144Z",
+ "finishedAt": "2026-12-24T19:43:42.551Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aggregatzustände und Übergänge deuten\n\nDu kennst schon Stoffe und ihre Eigenschaften. Darauf bauen wir jetzt auf.\n\nStell dir einen Wasserkocher vor. Direkt am Ausguss siehst du oft eine Lücke, und erst etwas weiter weg zieht eine weiße Wolke auf. Schau das nur mit einem Erwachsenen und aus der Ferne an, denn heißer Dampf kann dich verbrühen.\n\n**Was denkst du: Warum ist die Lücke da, und was ist die weiße Wolke eigentlich?** Schreib mir einfach deine Idee. Wenn du dir unsicher bist, erkläre ich es dir gern mit einem Beispiel.\n\nDanach gibt es eine kleine Aufgabe, die „Silberne Säule“. Darin geht es um Quecksilber in einem alten Thermometer, das bei drei verschiedenen Temperaturen ganz unterschiedlich aussieht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "326d45bf-9f77-57d5-a054-93e76b034dd5"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, direkt am Ausguss ist es so heiß, dass das Wasser dort noch ein unsichtbarer Gas-Dampf ist. Die Lücke ist also Wasserdampf, den man nicht sieht. Weiter weg kühlt er ab und wird zu winzigen Wassertröpfchen, und die sehen wir als weiße Wolke.",
+   "coach": [
+    "Das stimmt. Am Ausguss ist der Wasserdampf noch gasförmig und deshalb unsichtbar. Weiter weg kühlt er ab und **kondensiert**. Dabei wird er wieder flüssig. Die weiße Wolke besteht aus winzigen Wassertröpfchen, und der Stoff ist die ganze Zeit Wasser geblieben.\n\nJetzt kommt die Aufgabe, in der du das anwenden kannst. Sie heißt **„Die silberne Säule“**.\n\nIn einem alten Thermometer steckt Quecksilber. Auf einer erfundenen Museumskarte steht:\n- Bei 18 °C fließt es in einem dünnen Rohr hin und her.\n- Bei −45 °C bleibt es als starres Stück liegen.\n- Eine Probe bei 370 °C füllt den ganzen verfügbaren Raum aus.\n\nDie Werte gelten bei normalem Luftdruck. Quecksilber schmilzt bei rund −39 °C und siedet bei rund 357 °C.\n\n1. Ordne die drei Beobachtungen den Aggregatzuständen zu. Begründe jeweils mit der Beobachtung und der Temperatur.\n2. Welche Übergänge durchläuft die kälteste Probe auf dem Weg zur höchsten Temperatur? Hast du danach noch denselben Stoff? Begründe das.\n3. Warum kann eine bewegliche Flüssigkeitssäule bei der tiefsten Temperatur nicht mehr anzeigen, wie kalt es ist?\n\nLass dir Zeit. Wenn du bei einem Teil nicht weiterkommst, schreib mir einfach, wo es hakt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zuordnung der Aggregatzustände**\n- 18 °C: Das liegt zwischen dem Schmelzpunkt (−39 °C) und dem Siedepunkt (357 °C). Das Quecksilber fließt, also ist es **flüssig**.\n- −45 °C: Das liegt unter dem Schmelzpunkt von −39 °C. Es bleibt als starres Stück liegen, also ist es **fest**.\n- 370 °C: Das liegt über dem Siedepunkt von 357 °C. Es füllt den ganzen Raum aus, also ist es **gasförmig**.\n\n**2. Übergänge**\nDie Probe startet bei −45 °C (fest). Beim Erwärmen kommt sie zuerst zu −39 °C und **schmilzt** (fest → flüssig). Dann bleibt sie flüssig, bis sie bei 357 °C **siedet bzw. verdampft** (flüssig → gasförmig). Bei 370 °C ist sie gasförmig.\nEs ist noch derselbe Stoff, nämlich Quecksilber. Nur der Aggregatzustand hat sich geändert, also wie die Teilchen angeordnet sind und sich bewegen. Die Teilchen selbst bleiben die gleichen. Das war bei Wasser und Wasserdampf auch so.\n\n**3. Warum zeigt die Säule bei der tiefsten Temperatur nichts mehr an?**\nBei −45 °C ist das Quecksilber fest. Es kann dann nicht mehr im Rohr steigen oder sinken, weil es starr ist und nicht mehr fließt. Wenn es kälter oder etwas wärmer (aber noch unter −39 °C) wird, ändert sich die Säule nicht sichtbar, und man kann keine Temperatur ablesen.\n\nKurze Kontrolle: −45 < −39 < 18 < 357 < 370, die Reihenfolge der Zustände fest, flüssig, gasförmig passt also.",
+   "coach": [
+    "Das war sauber gelöst. Das Lernziel **„Aggregatzustände und Übergänge deuten“** ist aus meiner Sicht gemeistert und gespeichert.\n\n- **Zuordnung:** Du hast alle drei Zustände mit der Beobachtung und dem Vergleich zu Schmelz- und Siedepunkt begründet.\n- **Übergänge:** Du hast Schmelzen und Sieden in der richtigen Reihenfolge genannt. Du hast auch erkannt, dass der Stoff dabei Quecksilber bleibt und nur der Zustand wechselt.\n- **Thermometer:** Du hast erklärt, dass die Säule unter −39 °C erstarrt. Dann kann sie nicht mehr im Rohr steigen oder sinken.\n- **Wasserkocher:** Dein Beispiel mit Wasserdampf und Kondensation hat gezeigt, dass du das Prinzip auch auf einen anderen Stoff übertragen kannst.\n\nAls Nächstes käme **„Aggregatzustände mit dem Teilchenmodell beschreiben“**. Dort erklärst du Abstand, Ordnung und Bewegung der Teilchen in den drei Zuständen. Ist weitermachen für dich in Ordnung, oder möchtest du vorher noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "326d45bf-9f77-57d5-a054-93e76b034dd5",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "988888bb-1f88-55f9-9a44-f3f60469a297"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Aggregatzustände mit dem Teilchenmodell beschreiben\n\nJetzt schauen wir, was in den Stoffen auf der kleinsten Ebene passiert.\n\nEin Eiswürfel schwimmt im Glas. Das feste Eis sieht dicht aus, trotzdem braucht es mehr Platz als die gleiche Masse flüssiges Wasser. Wie kann das sein?\n\nDas Teilchenmodell hilft dabei. Darin bestehen alle Stoffe aus winzigen Teilchen, die man sich wie kleine Kugeln vorstellen kann. Das ist ein vereinfachtes Bild, denn einzelne Teilchen sieht man auch mit der Lupe nicht. Im Eis sitzen die Teilchen auf festen Plätzen und schwingen dort hin und her. Ihre regelmäßige Anordnung lässt Lücken. Beim Schmelzen verlieren sie die festen Plätze, gleiten aneinander vorbei und besetzen einige Lücken. Deshalb braucht das Wasser weniger Platz. Im Gas sind die Teilchen weit voneinander entfernt und fliegen frei umher. Die Teilchen selbst bleiben dabei immer dieselben.\n\nJetzt bist du dran mit der Aufgabe **„Eine Form für ein Zahnrad“**:\n\nIn einer Gießerei fließt flüssiges Eisen in eine Form für ein Zahnrad. Eisen schmilzt bei normalem Luftdruck bei 1538 °C. Beim Erstarren braucht dieselbe Masse Eisen etwas weniger Platz.\n\n1. Beschreibe im Teilchenmodell, wie das Eisen bei 1560 °C bis in die Spitzen der Form fließen kann. Beschreibe auch, warum es bei 1400 °C die Form der Zähne behält. Was machen die Teilchen dann noch?\n2. Wie würdest du mit gleich vielen Kugeln zeigen, dass das Eisen beim Erstarren weniger Platz braucht? Beschreibe, wie du die Kugeln anordnest, was du veränderst und was gleich bleibt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Du hast heute das Ziel „Aggregatzustände und Übergänge deuten“ gemeistert. Beim nächsten Mal machen wir mit der Zahnrad-Aufgabe zum Teilchenmodell weiter. Einen schönen Tag noch und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aggregatzustände mit dem Teilchenmodell beschreiben\n\nWillkommen zurück! Wenn du an diesem Ziel schon etwas gelöst hast, sag mir kurz, was. Ich sehe frühere Arbeit nämlich nicht.\n\n**Einstieg:** Ein Eiswürfel schwimmt im Glas, obwohl festes Eis so dicht aussieht. Wie kann es mehr Platz brauchen als dieselbe Masse flüssiges Wasser?\n\nIm Teilchenmodell bestehen Stoffe aus winzigen Kugeln. Hast du schon eine Idee, wie man damit Fest, Flüssig und Gas beschreibt (Abstand, Ordnung, Bewegung)? Wenn nicht, erkläre ich es dir gern an einem Beispiel.\n\n**Aufgabe: Eine Form für ein Zahnrad**\n\nIn einer Gießerei fließt flüssiges Eisen in eine Form für ein Zahnrad. Eisen schmilzt bei normalem Luftdruck bei 1538 °C. Beim Erstarren braucht dieselbe Masse Eisen etwas weniger Platz.\n\n1. Beschreibe im Teilchenmodell, wie das Eisen bei 1560 °C bis in die Spitzen der Form fließen kann und warum es bei 1400 °C die Form der Zähne behält. Was machen die Teilchen dann noch?\n2. Wie würdest du mit gleich vielen Kugeln zeigen, dass das Eisen beim Erstarren weniger Platz braucht? Beschreibe, wie du die Kugeln anordnest, was du veränderst und was gleich bleibt.\n\nSchreib einfach los. Wenn du unsicher bist, frag mich zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe an diesem Ziel noch nichts gelöst, das ist mein erster Versuch.\n\n**1. Eisen bei 1560 °C und bei 1400 °C**\n- Bei 1560 °C liegt das Eisen über dem Schmelzpunkt (1538 °C), es ist also flüssig. Die Teilchen berühren sich fast, sind aber nicht fest an einen Platz gebunden. Sie bewegen sich und gleiten aneinander vorbei, die Nachbarn wechseln also. Deshalb fließt das Eisen und füllt die Form bis in die Spitzen der Zähne aus.\n- Bei 1400 °C liegt das Eisen unter dem Schmelzpunkt, es ist also fest. Die Teilchen sitzen in einer geordneten Anordnung an festen Plätzen und tauschen die Nachbarn nicht mehr. Deshalb behält das Zahnrad seine Form.\n- Die Teilchen stehen aber nicht still. Sie schwingen nur an ihrem Platz hin und her.\n\n**2. Modell mit gleich vielen Kugeln**\nIch nehme zum Beispiel 20 gleich große Kugeln.\n- Flüssig: Ich lege sie ungeordnet hin, mit kleinen Lücken dazwischen, und sie nehmen eine etwas größere Fläche ein.\n- Fest: Ich ordne dieselben 20 Kugeln regelmäßig in Reihen und Schichten an. Sie liegen dichter und brauchen weniger Platz.\n\nIch verändere also die Anordnung (von unregelmäßig zu regelmäßig) und damit den Platzbedarf. Gleich bleiben die Anzahl und die Größe der Kugeln, also auch die Masse. Die Teilchen werden nicht kleiner, sie liegen nur dichter.\n\nStimmt das so? Ich bin mir bei der Erklärung, dass die Teilchen im Festkörper \"nur schwingen\", nicht ganz sicher.",
+   "coach": [
+    "Ja, das stimmt so. Deine Unsicherheit ist berechtigt, aber dein Satz ist richtig: Im Festkörper schwingen die Teilchen um feste Plätze und bleiben dabei Nachbarn. Das ist genau das, was die Form des Zahnrads hält.\n\nDas hast du gut gemacht:\n- Du hast Fließen und Formhaltung mit beweglichen Teilchen und festen Plätzen erklärt.\n- Dein Kugelmodell hat gleich viele und gleich große Kugeln und ändert nur die Anordnung. Damit zeigst du, dass die Teilchen dieselben bleiben.\n\nWas noch fehlt, ist der dritte Zustand: das Gas. Deshalb kommt eine kurze Anschlussaufgabe.\n\n**Aufgabe: Eisendampf**\nIn der Gießerei wird das Eisen noch viel heißer erhitzt, bis ein Teil verdampft. Als Eisendampf ist es ein Gas.\n\n1. Beschreibe im Teilchenmodell, was beim Verdampfen mit Abstand, Ordnung und Bewegung der Teilchen passiert. Was ist zwischen den Teilchen im Gas?\n2. Eine Mitschülerin sagt: „Beim Verdampfen werden die Eisenteilchen größer und selbst heiß.“ Was ist an dieser Aussage falsch? Was gehört zur Temperatur, und was bleibt gleich?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verdampfen von Eisen**\n- Abstand: Die Teilchen entfernen sich weit voneinander. Im Gas ist der Abstand viel größer als der Teilchendurchmesser.\n- Ordnung: Es gibt keine Ordnung mehr, die Teilchen liegen ungeordnet und wechseln ständig die Nachbarn.\n- Bewegung: Sie bewegen sich schnell und frei durch den Raum, fliegen geradlinig, stoßen aneinander und an die Wand und ändern dabei die Richtung.\n- Zwischen den Teilchen ist nichts, also leerer Raum (Vakuum). Das Gas füllt jeden Behälter ganz aus.\n\n**2. Aussage der Mitschülerin**\n- Falsch ist: Die Teilchen werden nicht größer. Sie bleiben gleich groß und gleich schwer, nur der Abstand wird größer. Auch ihre Anzahl und die Masse bleiben gleich.\n- Falsch ist auch: Einzelne Teilchen sind nicht \"heiß\". Die Temperatur gehört zur Bewegung vieler Teilchen. Je heißer der Stoff, desto schneller bewegen sich die Teilchen im Durchschnitt. Beim Verdampfen ist die Bewegung sehr schnell, aber die Teilchen selbst verändern sich nicht.\n\nHabe ich das so richtig erklärt?",
+   "coach": [
+    "Ja, das hast du richtig erklärt. Ich habe das Ziel „Aggregatzustände mit dem Teilchenmodell beschreiben“ als gemeistert gespeichert.\n\n**Gas:**\n- Du hast Abstand, Ordnung und Bewegung beim Verdampfen genau beschrieben.\n- Du hast auch gesagt, dass zwischen den Teilchen leerer Raum ist.\n\n**Die Aussage der Mitschülerin:**\n- Die Teilchen werden nicht größer. Sie bleiben dieselben, nur der Abstand ändert sich.\n- Die Temperatur gehört zur ganzen Probe und zur durchschnittlichen Geschwindigkeit der Teilchen. Ein einzelnes Teilchen ist nicht „heiß“.\n\n**Zusammen mit deinen ersten Antworten:**\n- Du hast flüssig, fest und gas erklärt.\n- Du hast gezeigt, dass das Volumen sich über die Anordnung der Kugeln ändert, nicht über ihre Größe.\n\nAls Nächstes steht die Prüfung „Der Film aus der Kältekammer“ an. Dort bestimmst du Zustände aus Beobachtungen, schließt aus zwei Temperaturen auf den Stoff und erklärst das Abkühlen im Teilchenmodell.\n\nMöchtest du direkt weitermachen, oder hast du erst noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "988888bb-1f88-55f9-9a44-f3f60469a297",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d5d40d7a-c352-5074-a9de-19e0653ee5b2"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Film aus der Kältekammer\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal komplett ab. Vorher kann ich keinen Teil prüfen oder kommentieren und keine Hinweise geben. Du kannst höchstens 12 Punkte erreichen.\n\n**Aufgabe**\n\nIn einem erfundenen Trickfilm kühlt eine Probe langsam ab. Vor jedem Test herrscht normaler Luftdruck. Dann kippt die Kammer oder wird etwas größer. Die Tabelle nennt die Temperatur vor dem Test. Der Titel des Films fehlt.\n\n**A · Vier Standbilder.** Das sind die Notizen zu den Bildern in zeitlicher Reihenfolge.\n\n| Temperatur | Beobachtung |\n| --- | --- |\n| −175 °C | Die ganze Kammer bleibt ausgefüllt, auch wenn sie größer wird. |\n| −188 °C | Die Probe fließt beim Kippen in die tiefste Ecke. Auch wenn die Kammer größer wird, nimmt die Probe gleich viel Platz ein. |\n| −202 °C | Die Probe schwappt noch immer hin und her. |\n| −225 °C | Ein Stück rutscht als Ganzes und behält seine Form. |\n\n1. Bestimme für jedes Bild den Aggregatzustand und begründe ihn mit der Beobachtung. Welches Merkmal unterscheidet die ersten beiden Zustände, obwohl sich bei beiden die Form ändern kann?\n2. Für den Titel kommen die drei Stoffe der Tabelle infrage. Welcher passt? Zeige für jedes der beiden mittleren Bilder einzeln, welchen Stoff du warum ausschließen kannst und welche Stoffe noch möglich sind.\n\n| Stoff | schmilzt bei etwa | siedet bei etwa |\n| --- | --- | --- |\n| Argon | −189 °C | −186 °C |\n| Sauerstoff | −219 °C | −183 °C |\n| Stickstoff | −210 °C | −196 °C |\n\n3. Eine weitere Beobachtung aus dem Film hilft dir: Nach dem letzten Zustandswechsel nimmt die Probe etwas weniger Platz ein als unmittelbar davor. Schreibe den Sprechertext für die Übergänge. Benenne sie und erkläre im Teilchenmodell, wie sich Abstand, Ordnung und Bewegung über den ganzen Film ändern. Woran erkennt man im Modell, dass derselbe Stoff vorliegt? Vergleiche auch das mittlere Tempo der Teilchen im zweiten und dritten Bild.\n\n**B · Die nächste Filmszene.** In einer anderen Kammer siedet eine Flüssigkeit. Hier ist nur der untersuchte Stoff in der Kammer. Der Entwurf für den Sprechertext lautet:\n\n„Die großen aufsteigenden Blasen enthalten Gas. Zwischen den weit voneinander entfernten Teilchen muss Luft sein, sonst wären die Blasen leer.\"\n\nPrüfe beide Sätze. Was stimmt daran? Schreibe eine bessere Erklärung für den Inhalt der Blasen und die Zwischenräume.\n\nGib deine Antwort zu allen Teilen auf einmal ab. Wenn du nicht weiterkommst, kannst du abgeben, was du hast. Das wird dann so bewertet. Du kannst die Prüfung auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d5d40d7a-c352-5074-a9de-19e0653ee5b2",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d5d40d7a-c352-5074-a9de-19e0653ee5b2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d5d40d7a-c352-5074-a9de-19e0653ee5b2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Der Film aus der Kältekammer**\n\n**A1. Aggregatzustände**\n- −175 °C: gasförmig. Die Probe füllt die ganze Kammer aus, auch wenn sie größer wird.\n- −188 °C: flüssig. Sie fließt in die tiefste Ecke und behält ihr Volumen, auch wenn die Kammer größer wird.\n- −202 °C: flüssig. Sie schwappt noch hin und her, die Teilchen gleiten also noch aneinander vorbei.\n- −225 °C: fest. Das Stück rutscht als Ganzes und behält seine Form.\n\nGas und Flüssigkeit unterscheiden sich im Volumen. Ein Gas füllt jeden Raum ganz aus, sein Volumen passt sich also an. Eine Flüssigkeit hat ein festes Volumen, nur ihre Form ändert sich.\n\n**A2. Welcher Stoff?**\n- Bild 2 (−188 °C, flüssig):\n  - Argon: −188 °C liegt zwischen −189 °C und −186 °C, also flüssig. Das passt.\n  - Sauerstoff: −188 °C liegt zwischen −219 °C und −183 °C, also flüssig. Das passt.\n  - Stickstoff: −188 °C liegt über dem Siedepunkt von −196 °C, also wäre er gasförmig. Er ist ausgeschlossen.\n  - Noch möglich sind Argon und Sauerstoff.\n- Bild 3 (−202 °C, flüssig):\n  - Argon: −202 °C liegt unter dem Schmelzpunkt von −189 °C, also wäre es fest. Es ist ausgeschlossen.\n  - Sauerstoff: −202 °C liegt zwischen −219 °C und −183 °C, also flüssig. Das passt.\n  - Stickstoff: −202 °C liegt zwischen −210 °C und −196 °C, also flüssig. Das passt.\n  - Noch möglich sind Sauerstoff und Stickstoff.\n- Beide Bilder zusammen lassen nur Sauerstoff übrig. Zur Kontrolle: −175 °C liegt über −183 °C, das Bild zeigt also ein Gas. −225 °C liegt unter −219 °C, das Bild zeigt also einen Feststoff. Beides passt.\n- Titel: Sauerstoff.\n\n**A3. Sprechertext**\n„Zuerst ist die Probe ein Gas. Die Teilchen sind weit voneinander entfernt, völlig ungeordnet und fliegen schnell und frei durch die Kammer. Bei etwa −183 °C kondensiert sie: Die Teilchen rücken zusammen und berühren sich fast. Sie sind weiter ungeordnet, gleiten aber nur noch aneinander vorbei und wechseln die Nachbarn. Beim Weiterkühlen werden sie im Durchschnitt langsamer. Bei etwa −219 °C erstarrt die Probe: Die Teilchen ordnen sich regelmäßig an festen Plätzen an und schwingen nur noch an Ort und Stelle.\"\n\n- Abstand: Er ist im Gas sehr groß, in der Flüssigkeit klein und im Feststoff am kleinsten.\n- Ordnung: Im Gas und in der Flüssigkeit gibt es keine Ordnung, im Feststoff eine regelmäßige.\n- Bewegung: Die Teilchen fliegen frei (Gas), gleiten (Flüssigkeit) oder schwingen um feste Plätze (Feststoff).\n- Beim Erstarren, dem letzten Wechsel, liegen die Teilchen dichter und regelmäßig. Deshalb braucht die Probe etwas weniger Platz.\n- Derselbe Stoff: Die Teilchen bleiben gleich groß, gleich schwer und gleich viele. Nur Abstand, Ordnung und Bewegung ändern sich, die Teilchen selbst nicht.\n- Tempo: Bild 3 (−202 °C) ist kälter als Bild 2 (−188 °C). Im Mittel sind die Teilchen in Bild 3 also langsamer als in Bild 2.\n\n**B. Siedende Flüssigkeit**\n- Richtig ist der erste Satz: Die Blasen enthalten Gas, nämlich den verdampften Stoff selbst.\n- Falsch ist der zweite Satz. Es ist nur der untersuchte Stoff in der Kammer, also gibt es keine Luft. Zwischen den Teilchen ist nichts, also leerer Raum.\n- Bessere Erklärung: „Die Blasen sind nicht leer. Sie sind mit Teilchen des Stoffes gefüllt, die als Gas sehr weit auseinander sind und sich schnell und frei bewegen. Zwischen diesen Teilchen ist leerer Raum, keine Luft.\"\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht. Bestanden waren 10. Die Prüfung „Der Film aus der Kältekammer“ ist als gemeistert gespeichert.\n\n**Bewertung nach Teilaufgaben**\n- **A1 (3/3):** Du hast die vier Bilder richtig als gasförmig, flüssig, flüssig und fest zugeordnet. Du hast auch das entscheidende Merkmal genannt: Eine Flüssigkeit behält ihr Volumen, ein Gas füllt jeden Raum.\n- **A2 (3/3):** Du hast beide mittleren Bilder einzeln geprüft. Bei −188 °C scheidet Stickstoff aus, weil er schon Gas wäre. Bei −202 °C scheidet Argon aus, weil es schon fest wäre. Du hast jeweils auch die zweite Möglichkeit genannt. Beide Listen zusammen ergeben Sauerstoff, und die Kontrolle mit dem ersten und letzten Bild passt.\n- **A3 (3/3):** Dein Sprechertext benennt Kondensieren und Erstarren. Er beschreibt Abstand, Ordnung und Bewegung für dieselben, unveränderten Teilchen. Du hast auch das langsamere mittlere Tempo im dritten Bild genannt.\n- **B (3/3):** Du hast bestätigt, dass die Blasen Gas enthalten. Du hast auch erkannt, dass keine Luft in der Kammer ist und zwischen den Teilchen leerer Raum ist. Das ist das Gegenstück zur Musterlösung, die dasselbe sagt.\n\nDu hast alles ohne Hinweise und ohne Fehler gelöst.\n\nEin Hinweis zur Musterlösung: Sie nennt im Sprechertext noch den kleinen Platzgewinn beim Erstarren. Dein Text erklärt diesen Punkt ebenfalls richtig, nämlich dichter und regelmäßig angeordnet.\n\nMöchtest du weitermachen oder Fragen zur Prüfung besprechen? Als Nächstes könnte ich dir weitere Prüfungen zeigen, etwa zu „Alarm an der Vitrine“ oder zu „Klasse 8“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d5d40d7a-c352-5074-a9de-19e0653ee5b2"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d5d40d7a-c352-5074-a9de-19e0653ee5b2",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d5d40d7a-c352-5074-a9de-19e0653ee5b2",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Ich habe keine offene Frage dazu. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen.",
+   "coach": [
+    "Super, dann geht es weiter. Dein bisheriger Abschnitt „Schmelzen und Sieden“ ist durch. Als Nächstes musst du einen Lernbereich wählen, damit ich dir das passende nächste Ziel vorschlagen kann.\n\nZur Auswahl stehen:\n- **Klasse 8:** der nächste größere Lernbereich. Er enthält den Abschnitt, in dem du gerade warst.\n- **Sekundarstufe I:** der breiteste Bereich, mit allen Themen von Klasse 8 und mehr.\n- **Chemie:** das ganze Fach Chemie.\n\nIch würde **Klasse 8** nehmen, weil es thematisch direkt an deine bisherige Arbeit anschließt. Welchen Bereich möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Klasse 8**, weil du das als nächsten Schritt empfiehlst und es direkt an meine bisherige Arbeit anschließt.",
+   "coach": [
+    "Klasse 8 ist jetzt dein Fokus. Du kannst aus diesen Zielen wählen:\n\n**Direkt am Teilchenmodell, wo du gerade aufgehört hast:**\n- Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten\n- Lösungsvorgänge mit dem Teilchenmodell beschreiben\n- Zwischen Stoffebene und Teilchenebene wechseln\n- Reinstoffe und Gemische unterscheiden\n\n**Weitere Ziele:**\n- Löslichkeit und Sättigung aus Daten erklären\n- Lösungen nach Arbeitsanweisung herstellen\n- Chemische Reaktionen von physikalischen Vorgängen unterscheiden\n- Chemische Alltagsfragen und prüfbare Hypothesen formulieren\n- Angeleitete chemische Untersuchungen sicher durchführen\n- Gefahrstoffkennzeichnungen deuten\n- Chemische Daten nachvollziehbar dokumentieren\n\nIch empfehle **Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten**. Es baut direkt auf deinem Wissen über die ständige Bewegung der Teilchen auf. Außerdem ist es die Grundlage für die Lösungsvorgänge.\n\nWelches Ziel möchtest du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j8"
+      ],
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle **Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten**, weil du es empfiehlst und es direkt auf der ständigen Bewegung der Teilchen aufbaut. Ich habe dazu noch keine Vorkenntnisse aus dem Unterricht hier. Wenn du magst, starte gern mit einem Beispiel oder einer ersten Aufgabe.",
+   "coach": [
+    "Dein aktives Lernziel: Diffusion und Brownsche Bewegung mit dem Teilchenmodell deuten\n\nDu hast dazu noch nichts gelöst, deshalb starte ich mit einem Beispiel.\n\n**Beispiel: Die Orange am Fenster**\nJemand schält am Fenster eine Orange, und bald riechst du sie an der Tür. Du spürst dabei keinen Luftzug.\n\nAus der Schale gelangen Duftteilchen in die Luft. Die Duft- und die Luftteilchen bewegen sich ständig und ungeordnet. Sie stoßen immer wieder zusammen und ändern dabei ihre Richtung. Ein einzelnes Duftteilchen kommt deshalb trotz seiner hohen Geschwindigkeit oft nur ein kleines Stück voran.\n\nAnfangs sind nahe der Orange viele Duftteilchen und weiter weg kaum welche. Durch Zufall fliegen einige hinaus, und nur wenige fliegen zurück. Die Teilchen zielen also nicht auf die Tür. Weil sie sich ungeordnet bewegen, verteilt sich der Duft trotzdem von selbst. Das Durchmischen heißt **Diffusion**. Auch wenn der Duft gleichmäßig verteilt ist, bewegen sich die Teilchen weiter.\n\nDie Bewegung der Teilchen kann man nicht sehen. Man sieht aber einen Hinweis darauf. Unter dem Mikroskop zittern winzige Fetttröpfchen in verdünnter Milch. Ein Tröpfchen besteht selbst aus vielen Teilchen. Wasserteilchen stoßen von allen Seiten dagegen, mal stärker von der einen Seite, mal von der anderen. Dieses unregelmäßige Zittern heißt **Brownsche Bewegung**.\n\n**Aufgabe: Ein Film vom Teichwasser**\nEin Trickfilm zeigt einen ruhenden Tropfen Teichwasser unter dem Mikroskop. Winzige Tonkörnchen darin zittern hin und her. Zwischen den Wasserteilchen bewegen sich Sauerstoffteilchen.\n\nEin Messgerät vergleicht gleich große Bereiche. Anfangs zeigt es am Rand mehr Sauerstoff an als in der Mitte. Später misst es überall gleich viel. In dieser Zeit kommt kein Sauerstoff hinzu, und keiner geht verloren.\n\n1. Wie kommt der Sauerstoff bis in die Mitte? Erkläre auch das Zittern der Körnchen. Benenne beide Vorgänge.\n2. Jemand will den Film anhalten, sobald die Messwerte gleich sind. Was würden die Tonkörnchen in der Fortsetzung tun? Begründe.\n\nSchreib einfach los. Wenn etwas unklar ist, frag nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+      "expectedStateVersion": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e81a4aed-9695-533e-8eb7-7a0c714346ea"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+      "expectedStateVersion": 16
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 2.6
+   }
+  }
+ ]
+}

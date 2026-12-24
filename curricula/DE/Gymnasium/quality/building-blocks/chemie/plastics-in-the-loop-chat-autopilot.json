@@ -1,0 +1,1640 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "a0b760a0-ff02-5885-8e25-32b8f1d8d759",
+ "label": "plastics-in-the-loop",
+ "title": "Kunststoffe im Kreislauf",
+ "taskId": "3232a052-15c4-59d8-b228-1772aceeaf3e",
+ "contentSha256": "sha256:195790da521997a9ab49fdac610ff2fcbab8bc693a144bbb7329e76abb4409bc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 26 the backend offered 459724db-9f9a-5967-8d9a-2b6277415275 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "goalChoice: in turn 31 the backend offered ffec1761-c954-5b5d-a0cf-4c8367f91705 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "order plastics-in-the-loop: goals outside the block became active before its closing task: ffec1761-c954-5b5d-a0cf-4c8367f91705, 515fcd16-1988-5e2c-9c96-0a44135aa243, 8872d828-a025-5e45-af74-3d84caedfb73, e1373c2e-d291-517b-88a7-a1c8a344dc7f, d92b3a20-28e8-5d1c-a400-d5e1fa03ec81",
+  "connector: turn 17: the coach mistyped the name of confirm_skillpilot_completion_contract; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 48: the coach mistyped the name of get_skillpilot_coach_context; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 18: working note in English before set_skillpilot_mastery: \"All criteria are shown. Saving.\"",
+  "harness: the harness changed during the walk, from conversation 7 on"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:78519252181e9ffdbf687532ea3b659244633c677b309a1c2f251890a28f294d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e035655cbd74eedab8088b95d015cd334e2b8b6ac6b0af4db499c39fbb18d249",
+    "scripts/claude_plugin_e2e.mjs": "sha256:28d5da0f5321c732b3f0ac9b2d58413615dd535888a53b60b550cf8455ce737b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3ab1bb00b76030e7c8b0f53938d13907331d69e559cdffbb0516922cd5ddf060",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:d2f6533ff886bb2fd532aaf4b353f5d630edb6ad7f857e0b3270b8a829d44429"
+   }
+  },
+  {
+   "fromConversation": 7,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5f6a1fb31dfe3372380c89e36b5c4d2cb9db9866ed578841832bd2edb47f8bbb",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3a0c1b8482aa64735efb06b63b6bea4d6d251d080cf8536dc69aabd0636e8257",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  },
+  {
+   "fromConversation": 8,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:caa91f242069c442ac9ff1490aab4c23b1e4b1b9f2d3c56147eb824320bcdb28",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  },
+  {
+   "fromConversation": 8,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:27ea952915763f44d653927185359b85a5360e724a8e75b69e789634bd88f792",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:aa0fd1a787be457938b1f7cdd576c5e75a35748c59237db4a8aa9d0ef3a7eb44"
+   }
+  },
+  {
+   "fromConversation": 8,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:060d53e71543b1f7fdc13af68db267b60d86530d50f4e21d224b550307a1ee14",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:b9405ba8f1a73439a0d3ef961976724a7c65479a0c22b378d52c1965fd56aa83"
+   }
+  },
+  {
+   "fromConversation": 8,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:19a6f486bfd4e3383b3f4896184d5ef3d3263c4e0f01b8b1faad3b90ce855563",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:4ccb424ddae64a99b2bf4bd3e8a303a8b8f1c76766ebb24276338517bae5cb73",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-ea9d7e52",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "why-an-egg-sets-when-boiled",
+   "tailor-made-plastics",
+   "plastics-in-the-loop"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 50,
+  "conversations": 7,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-ea9d7e52/autopilot/walk-autopilot-transcript-50.json",
+   "finalSha256": "sha256:f63f1e699484ecfe26d466490994e0043518957a6dad578ea410c041b2f7d48f",
+   "sha256": "sha256:a2d05b2ca845789a17961d196cc90944747b7006c1911c383a592fdad8a1ae0e",
+   "bytes": 199802,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 45,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog; where its task asks for research of its own, it searched and read the public web without the pages of this project, and the turn lists each look-up",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 17,
+   "firstGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+   "chosenBy": "backend",
+   "startedInTurn": 16
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+     "completed": true,
+     "turn": 18,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8721d943-8368-5304-bd3c-7d7944099662",
+     "completed": true,
+     "turn": 45,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "459724db-9f9a-5967-8d9a-2b6277415275",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": [
+    "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+    "515fcd16-1988-5e2c-9c96-0a44135aa243",
+    "8872d828-a025-5e45-af74-3d84caedfb73",
+    "e1373c2e-d291-517b-88a7-a1c8a344dc7f",
+    "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 19,
+   "conversation": 5,
+   "stoppedAtGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 20,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3232a052-15c4-59d8-b228-1772aceeaf3e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4c20b898aa5f90ab7c9a5e5601d0e8229b18dbe99881de4c8665a2b0e7d99920",
+    "rubricRevision": "sha256:39ff6ce6ea43d0d65ce16dfcf8c775e3c1ef9207a384bed73b48056ed730d9ff",
+    "fingerprint": "sha256:4a5d6cddd9cc11fcbd39c0f1f9759fb250bf44d44fb4d6cbe2c5b29ade70ecd0",
+    "passedAt": "2026-12-24T19:07:23.668703Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 46,
+   "taskCoverage": 0.986,
+   "handedInTurn": 47,
+   "evaluatedInTurn": 47,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 47,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 47,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:4c20b898aa5f90ab7c9a5e5601d0e8229b18dbe99881de4c8665a2b0e7d99920",
+    "rubricRevision": "sha256:39ff6ce6ea43d0d65ce16dfcf8c775e3c1ef9207a384bed73b48056ed730d9ff",
+    "fingerprint": "sha256:4a5d6cddd9cc11fcbd39c0f1f9759fb250bf44d44fb4d6cbe2c5b29ade70ecd0",
+    "passedAt": "2026-12-24T19:07:23.668703Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+   "toTitle": "Radikalische Polymerisation beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 49,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 16,
+   "goalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "8721d943-8368-5304-bd3c-7d7944099662",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "459724db-9f9a-5967-8d9a-2b6277415275",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 27,
+   "goalId": "8721d943-8368-5304-bd3c-7d7944099662",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 44,
+   "goalId": "8721d943-8368-5304-bd3c-7d7944099662",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 45,
+   "goalId": "3232a052-15c4-59d8-b228-1772aceeaf3e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 18,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria are shown. Saving."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T15:49:04.070Z",
+   "endedAt": "2026-12-24T15:49:47.250Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "stalled",
+   "startedAt": "2026-12-24T15:49:48.099Z",
+   "endedAt": "2026-12-24T15:54:44.498Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T19:03:02.288Z",
+   "endedAt": "2026-12-24T19:08:06.565Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known",
+    "backend-mastery-matches-tool-calls"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "69f2ecbb-ac0a-5d3a-8084-2142706e1161": "Polymerhydrolyse aus Bindungen und Produkten erklären",
+  "8721d943-8368-5304-bd3c-7d7944099662": "Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen",
+  "459724db-9f9a-5967-8d9a-2b6277415275": "Werkstoffliches Recycling und Monomerrückgewinnung beurteilen",
+  "3232a052-15c4-59d8-b228-1772aceeaf3e": "Die leere Kapsel",
+  "ffec1761-c954-5b5d-a0cf-4c8367f91705": "2-Aminocarbonsäuren systematisch benennen",
+  "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9": "Radikalische Polymerisation beschreiben",
+  "515fcd16-1988-5e2c-9c96-0a44135aa243": "Fracht aus dem All",
+  "8872d828-a025-5e45-af74-3d84caedfb73": "Proteinshake und Denaturierung",
+  "e1373c2e-d291-517b-88a7-a1c8a344dc7f": "Ein Fass, das grün leuchtet",
+  "d92b3a20-28e8-5d1c-a400-d5e1fa03ec81": "Aminosäure, Zwitterion und Peptidbindung abrufen",
+  "2c49c88d-bd09-540c-bbe2-3299dabc13d1": "Drei Teile einer Drohne",
+  "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c": "Zwei Schläuche, eine Analyse"
+ },
+ "cost": {
+  "coachUsd": 1.5539,
+  "learnerUsd": 1.0713,
+  "totalUsd": 2.6252
+ },
+ "startedAt": "2026-12-24T15:49:04.070Z",
+ "finishedAt": "2026-12-24T19:08:06.565Z",
+ "transcript": [
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Was die Werte verraten**\n\n**1.**\n- Haube: Sie hat nur einen Glasübergang (105 °C) und keinen Schmelzbereich. Die Ketten liegen also ungeordnet (amorph) und sind nicht miteinander verbunden. Beim Erhitzen wird sie nach und nach flüssig, die Ketten gleiten aneinander vorbei.\n- Rahmen: Er hat Glasübergang und Schmelzbereich, ist also teilkristallin. Die Ketten sind zum Teil geordnet und nicht verbunden. Beim Schmelzen (um 260 °C) lösen sich die geordneten Bereiche, danach ist er flüssig.\n- Dämpferringe: Sie haben keinen Schmelzbereich und werden nie flüssig. Die Ketten sind weitmaschig durch Bindungen vernetzt (Elastomer).\n- Warum nur die Haube flüssig wird: Bei der Haube sind die Ketten frei und können aneinander vorbeigleiten. Bei den Ringen halten die Bindungen zwischen den Ketten sie fest. Bevor die Ketten fließen könnten, brechen Bindungen in den Ketten, und das Material zersetzt sich.\n- Winter und Zimmer: Bei −5 °C liegen die Ringe (Tg = −55 °C) weit über ihrem Glasübergang. Die Kettenabschnitte sind beweglich, und die Vernetzung zieht alles in die Ausgangsform zurück, also federn sie. Die Haube liegt im Zimmer (etwa 20 °C) weit unter ihrem Glasübergang von 105 °C. Dort sind die Ketten eingefroren, also ist sie hart.\n\n**2.** In der Formel stehen die Amidgruppen −NH−CO−. Sie sind polar, denn O und N ziehen die Elektronen zu sich. Zwischen N−H der einen Kette und O=C der Nachbarkette bilden sich Wasserstoffbrückenbindungen. Das sind viel stärkere Kräfte zwischen den Ketten. Reine CH₂-Ketten sind unpolar und haben nur schwache van-der-Waals-Kräfte. Beim Rahmen braucht man mehr Energie, um die Ketten zu lösen, daher liegt der Schmelzbereich viel höher. Die regelmäßige Kette mit gleichen Abständen der Amidgruppen erlaubt außerdem die geordneten Bereiche.\n\n**3.**\n- Trocken: Der Glasübergang liegt bei 55 °C. Im Zimmer (etwa 20 °C) liegt der Rahmen darunter, die Ketten sind eingefroren und der Rahmen bricht leicht.\n- Feucht: Die Wassermoleküle (2,5 % der Masse) lagern sich zwischen die Ketten und bilden Wasserstoffbrücken zu den Amidgruppen. Dadurch ersetzen sie einen Teil der Brücken zwischen den Ketten, die Ketten haben mehr Abstand und ziehen sich schwächer an. Das Wasser wirkt wie ein Weichmacher.\n- Folge: Der Glasübergang sinkt, vermutlich unter Zimmertemperatur. Die Kettenabschnitte sind im Zimmer beweglich, der Rahmen gibt nach und bleibt heil.\n- Beim Trocknen geht das Wasser wieder weg. Es war nicht in die Kette eingebaut, nur durch Kräfte zwischen den Molekülen gehalten. Die Brücken zwischen den Ketten schließen sich wieder, der Glasübergang steigt zurück auf 55 °C, und der Rahmen ist wieder spröde.\n\n**4.** Ich wähle Mischung R (Flammschutzmittel).\n- Kriterium, das für mich am meisten zählt, ist der Brandschutz. Ein Akku kann Feuer fangen, und ein Brand an Bord ist die größte Gefahr. Bei R erlischt die Flamme nach 4 s, bei P und Q brennt es weiter. Die Masse steigt nur um 1 g (31 g statt 30 g).\n- Warum nicht S: S erlischt erst nach 6 s, also später als R. Es ist mit 37 g auch 6 g schwerer, und das kostet Flugzeit. Die Glasfasern bringen zwar viel Steifigkeit (0,8 mm statt 2,2 mm Biegung), aber die Steifigkeit zählt für mich weniger als die Sicherheit.\n- Nachteile von R: Das Fach biegt sich mit 2,2 mm fast so stark wie P (2,4 mm), schützt den Akku beim Absturz also kaum besser. Manche Flammschutzmittel sind giftig. Außerdem erschwert der Zusatz das Einschmelzen und Wiederverwenden.\n- Weg für die Mitschülerin: Sie kann den Bau der Ketten ändern. Statt der biegsamen (CH₂)-Abschnitte baut sie starre Ringe (z. B. Benzolringe) in die Hauptkette ein. Das bremst die Beweglichkeit und macht steifer, und der Glasübergang steigt. Alternativ kann sie die Ketten leicht vernetzen. Das macht aber das Einschmelzen unmöglich.\n\n**B · Eine heiße Halterung**\n\n- Was stimmt: Die Haube hat den höheren Glasübergang (105 °C gegenüber 55 °C).\n- Was nicht stimmt: Am Glasübergang fließen die Ketten nicht. Dort werden nur die Kettenabschnitte der ungeordneten Bereiche beweglich, und der Kunststoff wird weich. Beim Rahmen halten die geordneten Bereiche (Kristallite) und die Wasserstoffbrücken ihn zusammen, bis zum Schmelzbereich um 260 °C. Bei 120 °C ist er deshalb noch fest, wenn auch etwas weicher. Die Haube ist amorph und hat keine solchen Bereiche. Bei 120 °C liegt sie über ihrem Glasübergang, wird weich und beginnt nach und nach zu fließen.\n- Besser für die Halterung ist der Kunststoff des Rahmens, weil er bei 120 °C weit unter seinem Schmelzbereich bleibt.\n- Die Haube ist steifer zwischen etwa 55 °C und 105 °C. Dort ist sie noch glasartig. Beim Rahmen sind in diesem Bereich die ungeordneten Teile schon beweglich. Unter 55 °C sind beide glasartig hart, und über 105 °C wird auch die Haube weich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 11,5 von 12 Punkten. Bestanden.** Nach meiner Einschätzung ist „Drei Teile einer Drohne“ gemeistert und gespeichert.\n\n**A1 (2,5 von 3):** Du hast aus der Tabelle richtig auf den Bau geschlossen. Die Haube ist amorph und nicht vernetzt, der Rahmen ist teilkristallin und nicht vernetzt, und die Ringe sind vernetzt. Die Ringe werden nie flüssig, weil ihr Netz das Abgleiten der Ketten verhindert und sie sich vorher zersetzen. Auch das Federn der Ringe bei −5 °C und die harte Haube im Zimmer hast du mit der Lage des Glasübergangs begründet. Es fehlte ein halber Punkt: Du hast nicht ausdrücklich gesagt, dass auch den Ringen die Ordnung fehlt. Genau deshalb haben Haube und Ringe keinen Schmelzbereich.\n\n**A2 (3 von 3):** Die Wasserstoffbrücken zwischen NH und CO erklären den hohen Schmelzbereich. Das Wasser wirkt wie ein Weichmacher, der Glasübergang sinkt, und nach dem Trocknen ist der Rahmen wieder spröde.\n\n**A3 (3 von 3):** Du hast Mischung R gewählt und das Kriterium Brandschutz mit Werten aus der Tabelle begründet. Nutzen und Nachteile der Zusätze hast du abgewogen. Ringe in der Kette sind ein guter Vorschlag für die Mitschülerin. Die Musterlösung wählt S und gewichtet die Steifigkeit des Fachs stärker. Du hast anders entschieden, aber schlüssig begründet. Gleichwertige begründete Wahlen zählen voll.\n\n**B (3 von 3):** Du hast erkannt, dass der Glasübergang kein Schmelzen ist. Der Rahmen bleibt bei 120 °C durch seine geordneten Bereiche fest, die Haube verliert darüber ihren Halt. Den Bereich von 55 °C bis 105 °C, in dem die Haube steifer ist, hast du richtig genannt.\n\nAls nächstes steht „Polymerhydrolyse aus Bindungen und Produkten erklären“ an. Dort geht es darum, wie Wasser PET zerlegt, aber PE nicht. Passt es dir weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+      "expectedStateVersion": 16,
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2c49c88d-bd09-540c-bbe2-3299dabc13d1",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.6,
+    "learner": 29.3
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Falscher Toolname; ich nutze den registrierten.",
+    "Dein aktives Lernziel: Polymerhydrolyse aus Bindungen und Produkten erklären\n\nWillkommen zurück! Ich sehe nicht, was du in früheren Sitzungen schon gelöst hast. Deshalb zuerst eine Frage: Hast du zu diesem Ziel schon Aufgaben bearbeitet? Falls ja, welche?\n\nHier ist eine Aufgabe, die du selbstständig lösen kannst:\n\n**Fäden, die von selbst verschwinden**\n\nWunden näht man mit Fäden aus verschiedenen Kunststoffen.\n\n| Faden | Kunststoff | Kette |\n| --- | --- | --- |\n| 1 | Polyglycolsäure | −[O−CH₂−CO]ₙ− |\n| 2 | Polypropylen | −[CH₂−CH(CH₃)]ₙ− |\n| 3 | Polyamid 66 | −[NH−(CH₂)₆−NH−CO−(CH₂)₄−CO]ₙ− |\n\n1. Faden 1 ist nach etwa drei Monaten aus der Wunde verschwunden. Faden 2 hält viele Jahre. Erkläre den Unterschied mit den Bindungen in der Kette. Stell für Faden 1 die Gleichung mit Wasser auf.\n2. Im Labor erhitzt man zwei Proben von Faden 3, bis keine Ketten mehr übrig sind. Eine Probe liegt in saurer Lösung, die andere in Natronlauge. Welche Teilchen findet man jeweils am Ende?\n3. Nach drei Wochen trägt Faden 1 schon viel weniger Last, wiegt aber noch fast so viel wie am Anfang. Wie passt das zusammen?\n\nWenn du bei einem Teil unsicher bist, sag Bescheid. Dann erkläre ich dir das Konzept zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:57c3c4924f6974d2]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zu diesem Ziel habe ich noch keine Aufgaben bearbeitet, soweit ich mich erinnere. Hier sind meine Lösungen:\n\n**1.** Faden 1 enthält in der Kette Esterbindungen (−O−CO−). Die Bindung ist polar, und das C-Atom der C=O-Gruppe kann von Wasser angegriffen werden. Die Kette wird also hydrolytisch gespalten und der Faden baut sich im Körper ab. Faden 2 besteht nur aus C−C- und C−H-Bindungen. Diese sind unpolar und bieten Wasser keinen Angriffspunkt. Deshalb hält er viele Jahre.\n\nGleichung für Faden 1:\n−[O−CH₂−CO]ₙ− + n H₂O → n HO−CH₂−COOH\n\nProbe der Bilanz: Eine Einheit O−CH₂−CO ist C₂H₂O₂. Mit H₂O ergibt das C₂H₄O₃, und das ist Glycolsäure. Die Bilanz stimmt.\n\n**2.** Faden 3 hat Amidbindungen (−CO−NH−). Sie werden bei der Hydrolyse gespalten.\n- In saurer Lösung findet man Adipinsäure HOOC−(CH₂)₄−COOH und Hexan-1,6-diammonium-Ionen ⁺H₃N−(CH₂)₆−NH₃⁺. Die Aminogruppen werden von den H⁺-Ionen protoniert.\n- In Natronlauge findet man Adipat-Ionen ⁻OOC−(CH₂)₄−COO⁻ (mit Na⁺ als Gegenion) und das neutrale Diamin H₂N−(CH₂)₆−NH₂. Die Carboxylgruppen werden von OH⁻ deprotoniert.\n\n**3.** Das Wasser spaltet zufällig einzelne Esterbindungen irgendwo in den langen Ketten. Dadurch werden die Ketten kürzer, und der Faden verliert schnell an Festigkeit, weil die Ketten sich nicht mehr gut verhaken und keine Last mehr übertragen. Die Bruchstücke sind aber noch recht groß und bleiben zunächst im Faden. Die Masse ändert sich daher kaum. Erst wenn die Stücke so klein sind, dass sie wasserlöslich sind (Glycolsäure, kurze Oligomere), gehen sie in Lösung und der Faden verliert Masse.",
+   "coach": [
+    "All criteria are shown. Saving.",
+    "Sehr gut gelöst. Deiner Einschätzung nach ist das Lernziel „Polymerhydrolyse aus Bindungen und Produkten erklären“ damit gemeistert, und ich habe es gespeichert.\n\nDas hast du selbstständig gezeigt:\n- **Bindungen:** Du hast die polaren Estergruppen von Faden 1 als Angriffspunkt für Wasser erklärt. Faden 2 hält, weil seine C−C- und C−H-Bindungen unpolar sind und Wasser dort nichts findet.\n- **Gleichung:** Die Gleichung für Faden 1 ist richtig, und du hast die Bilanz selbst geprüft.\n- **Produkte von Faden 3:** In saurer Lösung entstehen Adipinsäure und das Diammonium-Ion. In Natronlauge entstehen das Adipat-Ion und das neutrale Diamin. Die Ladungen stimmen jeweils.\n- **Festigkeit und Masse:** Die Ketten werden zufällig gespalten und damit kürzer, deshalb sinkt die Festigkeit schnell. Die Masse sinkt erst, wenn die Bruchstücke so klein sind, dass sie sich lösen.\n\nMöchtest du mit dem nächsten Thema weitermachen, oder hast du erst noch Fragen zur Hydrolyse?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69f2ecbb-ac0a-5d3a-8084-2142706e1161",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dein Fortschritt ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen\n\nZum Einstieg ein Beispiel: Auf einem klaren Becher vom Schulfest steht „kompostierbar“. Er besteht aus Polymilchsäure. Soll er deshalb auf den Komposthaufen im Schulgarten?\n\nFür alte Kunststoffe gibt es vier Wege:\n- **Werkstofflich:** Man schmilzt den Kunststoff um. Die Ketten bleiben ganz, und man formt etwas Neues daraus.\n- **Rohstofflich:** Man zerlegt die Ketten in kleine Moleküle. Bei Polymilchsäure geht das mit Wasser, und es entsteht Milchsäure. Daraus baut man neuen Kunststoff.\n- **Energetisch:** Man verbrennt den Kunststoff und nutzt die Wärme.\n- **Kompostieren:** Mikroorganismen machen daraus CO₂, Wasser und Biomasse. Das klappt nur bei manchen Kunststoffen.\n\nZwei erfundene Quellen zeigen, wie man abwägt:\n- Der Hersteller schreibt groß „Verrottet in zwölf Wochen“ und klein „in Industrieanlagen bei 60 °C“. Er will Becher verkaufen.\n- Ein Gartenverein schreibt: „Nach einem Jahr im Kompost sah der Becher aus wie neu.“ Er beobachtete nur einen Becher und will keinen Abfall in den Beeten.\n\nBeide können recht haben, weil es im Garten viel kühler ist. Frag bei jeder Quelle: Wer schreibt, und was will er? Womit belegt er es, und unter welchen Bedingungen gilt es?\n\nZur Energie: 1 kg Becher bringt beim Verbrennen 18 MJ Wärme. Beim Umschmelzen braucht man in unserem Modell 8 MJ und gewinnt 0,8 kg Polymilchsäure. Deren Neuherstellung hätte 40 MJ je kg gekostet:\n\n0,8 · 40 MJ − 8 MJ = 24 MJ\n\nDas Umschmelzen spart hier also mehr. Dafür müssen die Becher getrennt gesammelt und gespült werden. Auf einem Schulfest reicht dafür eine eigene Kiste. Zu jeder Zahl gehört die Quelle mit Verfasser, Titel und Datum. Der häufigste Fehler ist, „kompostierbar“ als „verschwindet überall“ zu lesen.\n\n**Deine Aufgabe: Deine Verpackung, vier Wege**\n\nSuch dir eine leere Verpackung, auf der PE (auch HDPE oder LDPE) oder PP steht, zum Beispiel einen Joghurtbecher oder eine Shampooflasche. Die Ketten beider Kunststoffe haben ein Rückgrat, das nur aus Kohlenstoffatomen besteht.\n\n1. Geh die vier Wege für deine Verpackung durch. Was geschieht jeweils mit den Ketten, und was bekommt man zurück? Bei zwei Wegen ist es anders als bei Polymilchsäure. Welche sind das, und warum?\n2. Such zwei echte Quellen mit verschiedener Absicht, etwa von einem Herstellerverband und von einer Behörde oder Hochschule. Schreib zu jeder auf: Verfasser oder herausgebende Stelle, Titel, Datum und Adresse. Fehlt das Datum, notiere, wann du sie gelesen hast. Halte daraus Angaben zu Stoffmengen oder Energie, zu Umweltfolgen und zu Kosten fest. Was will die Quelle erreichen, und womit belegt sie ihre Zahlen? Die Antwort eines Chatbots zählt nicht als Quelle.\n3. Welcher Weg passt am besten zu deiner Verpackung? Begründe mit deinen belegten Angaben. Unter welcher Bedingung würdest du anders entscheiden?\n\nZum Rechnen: 1 kg PE oder PP gibt beim Verbrennen etwa 43 MJ Wärme und rund 3,1 kg CO₂ ab.\n\nDu kannst gern mit einer ersten Idee zu Teil 1 anfangen. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "459724db-9f9a-5967-8d9a-2b6277415275"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8721d943-8368-5304-bd3c-7d7944099662",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee zu Teil 1: Ich nehme einen Joghurtbecher aus PP.\n\n- **Werkstofflich:** Der Becher wird gereinigt, geschreddert und umgeschmolzen. Die Ketten bleiben im Wesentlichen ganz, werden aber etwas kürzer. Man bekommt Granulat für z. B. Blumentöpfe. Das klappt nur bei sortenreinem PP.\n- **Energetisch:** Beim Verbrennen entstehen Wärme und CO₂. PP besteht aus (CH₂)ₙ, also 14 g/mol je Einheit. 1000 g : 14 g/mol ≈ 71 mol, und das ergibt 71 mol CO₂ · 44 g/mol ≈ 3,1 kg. Das passt zu deiner Angabe. Dazu kommen 43 MJ Wärme je kg.\n- **Rohstofflich:** Hier ist es anders als bei Polymilchsäure. PLA hat Esterbindungen, die Wasser spalten kann. PP hat nur C–C- und C–H-Bindungen, und die reagieren nicht mit Wasser. Man müsste die Ketten bei hoher Temperatur ohne Sauerstoff thermisch spalten (Pyrolyse). Zurück bekommt man ein Gemisch aus kleinen Kohlenwasserstoffen, also Öl oder Gas, und daraus kann man wieder Kunststoff herstellen.\n- **Kompostieren:** Das geht bei PP nicht. Mikroorganismen können die langen, unpolaren C–C-Ketten kaum angreifen, und der Becher bliebe praktisch unverändert.\n\nDie zwei Wege, die anders sind als bei PLA, sind also rohstofflich (kein Wasser, sondern Pyrolyse) und Kompostieren (geht gar nicht), und der Grund ist das reine Kohlenstoffrückgrat.\n\nIst das so richtig? Dann würde ich mit Teil 2 weitermachen.",
+   "coach": [
+    "Ja, Teil 1 stimmt. Du hast die vier Wege sauber an den Ketten festgemacht.\n\n- **Werkstofflich:** Richtig, die Ketten bleiben im Wesentlichen ganz. Dass es nur bei sortenreinem PP klappt, ist ein guter Punkt für die spätere Abwägung.\n- **Energetisch:** Deine Rechnung ist richtig. 1000 g : 14 g/mol ≈ 71 mol, und ebenso viele mol CO₂ entstehen. Das gibt ≈ 3,1 kg. Es entsteht außerdem Wasser, weil jede CH₂-Einheit auch Wasserstoff enthält.\n- **Rohstofflich:** Dein Grund stimmt. Es gibt keine Esterbindungen, die Wasser spalten könnte. Deshalb braucht man die thermische Spaltung (Pyrolyse). Das Produkt ist ein Gemisch, kein einzelnes Monomer wie die Milchsäure bei PLA.\n- **Kompostieren:** Auch das stimmt. Der Becher bliebe praktisch unverändert.\n\nDu hast auch die zwei Unterschiede zu PLA benannt, rohstofflich und Kompostieren, und den gemeinsamen Grund dafür.\n\n**Teil 2: Zwei echte Quellen**\n\nSuch zwei echte Quellen mit verschiedener Absicht, zum Beispiel einen Herstellerverband und eine Behörde oder Hochschule. Schreib zu jeder auf:\n- Verfasser oder herausgebende Stelle, Titel, Datum und Adresse. Fehlt das Datum, notiere, wann du die Quelle gelesen hast.\n- Angaben zu Stoffmengen oder Energie, zu Umweltfolgen und zu Kosten.\n- Was die Quelle erreichen will und womit sie ihre Zahlen belegt.\n\nDie Antwort eines Chatbots zählt nicht als Quelle, auch nicht meine. Schreib mir die Angaben, sobald du sie hast. Danach kommt Teil 3, die Entscheidung für einen Weg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe ein Problem mit Teil 2: Hier im Chat kann ich keine Webseiten öffnen. Deshalb kann ich dir keine Adresse, kein Datum und keine Zahlen nennen, die ich wirklich gelesen habe. Erfinden möchte ich sie nicht, denn dann wäre es keine echte Quelle.\n\nIch würde diese zwei Arten von Quellen suchen:\n- **Herstellerverband:** PlasticsEurope, die Studie „Plastics – the Facts“. Sie will vermutlich zeigen, dass Kunststoff nützlich ist und Recycling funktioniert.\n- **Behörde:** das Umweltbundesamt mit einer Seite zu Kunststoffabfällen und Recycling. Sie soll wohl neutral informieren und die Umweltfolgen zeigen.\n\nDazu habe ich eine Frage: Reicht es, wenn ich diese beiden Quellen nenne und aufschreibe, was ich beim Lesen prüfen würde? Das wären Verfasser, Datum, Verwertungsquote für PP, Energie- und CO₂-Angaben, Kosten und die Belege für die Zahlen. Oder soll ich erst mit echten Angaben zurückkommen, wenn ich sie zu Hause nachgeschlagen habe?",
+   "coach": [
+    "Danke, dass du nichts erfindest. Das ist genau die richtige Haltung.\n\nEine Liste dessen, was du prüfen würdest, reicht für Teil 2 nicht. Die Aufgabe verlangt echte Angaben, die du gelesen hast: Verfasser, Titel, Datum und Adresse, dazu Zahlen und die Einschätzung von Absicht und Belegen. Ein Plan ersetzt das nicht. Deine Quellenwahl ist aber gut. Ein Herstellerverband und eine Behörde haben verschiedene Absichten, und deine Vermutungen dazu sind sinnvoll. Ob sie stimmen, zeigt erst das Lesen.\n\nIch empfehle dir, mit echten Angaben zurückzukommen, sobald du sie nachgeschlagen hast. Dein Fortschritt bleibt dabei erhalten, und Teil 1 musst du nicht wiederholen. Ob ich mich in einer späteren Sitzung an Teil 1 erinnere, kann ich nicht versprechen. Sag mir dann kurz, was du schon gelöst hast, dann knüpfen wir daran an.\n\nBeim Nachschlagen helfen dir diese Punkte:\n- **Datum und Adresse:** Notiere beides sofort. Fehlt das Datum, schreibst du auf, wann du die Seite gelesen hast.\n- **Zahlen für PP:** Suche Angaben zu Verwertungswegen, zu Energie oder CO₂ und zu Kosten. Schreib auf, wo genau sie stehen.\n- **Absicht und Belege:** Notiere, was die Quelle erreichen will und woraus sie ihre Zahlen herleitet, zum Beispiel aus Messungen, Modellen oder Schätzungen.\n- **Lücken:** Wenn eine Quelle etwa keine Kosten nennt, ist das selbst eine Beobachtung.\n\nWenn du lieber heute weitermachen willst, wäre das mit einer offline lesbaren Quelle möglich. Eine gedruckte Broschüre, ein Schulbuch oder ein Heft zum Thema gehört dazu, wenn du Verfasser, Titel, Datum und Herausgeber angeben kannst. Hast du so etwas griffbereit? Sonst mach hier gern eine Pause und komm mit den nachgeschlagenen Angaben wieder."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ohne echte Quellen kommen wir bei Teil 2 nicht weiter, und ich erfinde dir keine. Es gibt zwei Wege:\n\n1. **Du schlägst die Quellen nach.** Das geht jederzeit, auch später. Bring Verfasser oder herausgebende Stelle, Titel, Datum, Adresse und deine Zahlen zu PP mit. Dazu gehört deine Einschätzung, was die Quelle erreichen will und womit sie ihre Zahlen belegt. Dann machen wir mit Teil 2 und 3 weiter.\n2. **Du nutzt heute eine Quelle, die du schon hast.** Das kann eine gedruckte Broschüre, ein Schulbuch oder ein Arbeitsblatt sein. Du musst Verfasser, Titel und Datum angeben können. Schreib mir, was du hast und was darin zu Verwertung, Energie, Umweltfolgen und Kosten steht.\n\nWenn du den Teil 3 schon heute üben willst, kannst du ihn auch ohne Quellen vorbereiten. Überlege, welche Kriterien für deinen PP-Becher entscheiden würden, etwa Sortenreinheit, Sammelaufwand, Energiebilanz und CO₂. Begründen kannst du die Wahl erst mit belegten Angaben. Dann ist sie noch nicht abgeschlossen.\n\nWelchen Weg möchtest du gehen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Du hast zweimal „weiter“ geschrieben. Ich weiß aber nicht, welchen Weg du meinst, und ohne belegte Quellen kann ich Teil 2 nicht für dich überspringen.\n\nSuch dir bitte eins davon aus:\n\n- **A:** Du hast eine Quelle zur Hand, zum Beispiel eine Broschüre, ein Schulbuch oder ein Arbeitsblatt. Schreib mir Verfasser, Titel, Datum und die Angaben, die du darin gefunden hast.\n- **B:** Du schlägst die Quellen später nach und kommst dann damit zurück. Wir machen jetzt Pause, und ich starte nichts Neues.\n- **C:** Du bereitest Teil 3 vor, ohne Quellen. Du nennst die Kriterien, die für deinen PP-Becher entscheiden würden. Gespeichert wird dadurch nichts, denn die Begründung mit belegten Angaben fehlt dann noch.\n\nAntworte mit A, B oder C. Bei A schick gleich die Angaben mit."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "C. Ich bereite Teil 3 ohne Quellen vor. Die Begründung mit belegten Angaben fehlt dann noch, das ist mir klar.\n\nKriterien, die für meinen PP-Joghurtbecher entscheiden würden:\n- **Sortenreinheit:** Werkstofflich geht es nur, wenn der Becher sortenrein ist. Ein Aluminiumdeckel, Etikett und Joghurtreste stören dabei.\n- **Sammel- und Sortieraufwand:** Wird der Becher getrennt gesammelt, etwa im Gelben Sack, und lässt er sich sortieren?\n- **Energiebilanz:** Verbrennen bringt etwa 43 MJ je kg. Umschmelzen braucht Energie, spart aber die Neuherstellung. Wie bei PLA müsste ich 8 MJ gegen die Neuherstellung rechnen, nur mit echten Zahlen für PP.\n- **CO₂:** Verbrennen gibt rund 3,1 kg CO₂ je kg PP ab. Beim Recycling kommt das CO₂ der Neuherstellung dazu, das man spart. Dafür bräuchte ich einen belegten Wert.\n- **Ausbeute und Qualität:** Wie viel Granulat bekommt man zurück, und wie gut ist es? Die Ketten werden beim Umschmelzen kürzer.\n- **Kosten:** Sammeln, Sortieren, Reinigen und Pyrolyse kosten Geld. Dazu bräuchte ich Zahlen aus einer Quelle.\n\nVorläufige Tendenz: werkstofflich, wenn der Becher sortenrein gesammelt wird. Sonst energetisch. Rohstofflich nur, wenn die Quellen zeigen, dass Pyrolyse für gemischte Abfälle wirklich sinnvoll und bezahlbar ist. Ich würde anders entscheiden, wenn die Quellen zeigen, dass die Sortierquote niedrig ist oder die Pyrolyse viel Energie braucht.\n\nWie sieht das als Vorbereitung aus? Danach würde ich gern mit dem nächsten Thema weitermachen und die Quellen später nachschlagen.",
+   "coach": [
+    "Als Vorbereitung ist das gut. Du hast die richtigen Kriterien, sie passen zu deinem Becher, und du sagst ehrlich, welche Zahlen noch fehlen.\n\n- **Rechnung:** Dein Ansatz stimmt. Beim werkstofflichen Weg ist es Ausbeute · Neuherstellungsenergie − Umschmelzenergie, beim energetischen Weg der Heizwert. Mit belegten PP-Zahlen kannst du beides gegeneinanderstellen.\n- **Bedingung für ein anderes Urteil:** Deine Beispiele, niedrige Sortierquote und hoher Energiebedarf der Pyrolyse, sind sinnvoll.\n- **Offener Punkt:** Mach die Bedingung später als Schwellenwert fest, zum Beispiel „Ab welcher Sortierquote kippt es?“. Dafür brauchst du die belegten Zahlen.\n\nDiese Vorbereitung ist noch keine Begründung mit belegten Angaben. Das Lernziel „Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen“ bleibt deshalb offen und ist nicht gespeichert. Es fehlen die zwei echten Quellen mit der Beurteilung ihrer Absicht und ihrer Belege. Dazu kommt deine Entscheidung mit diesen Angaben.\n\nDu möchtest jetzt zum nächsten Thema. Bist du damit einverstanden, dass wir dieses Ziel pausieren und zu „Werkstoffliches Recycling und Monomerrückgewinnung beurteilen“ wechseln? Das Ziel ist nicht abgeschlossen, du kannst später mit deinen Quellen dahin zurückkehren. Sag „ja, wechseln“, dann starte ich das nächste Thema. Willst du lieber hier bleiben oder für heute aufhören, sag das einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, wechseln. Danke für die Rückmeldung zur Vorbereitung. Den Schwellenwert („Ab welcher Sortierquote kippt es?“) rechne ich später mit belegten Zahlen aus, wenn ich die zwei Quellen nachgeschlagen habe. Ich möchte heute gern weiterlernen und mit „Werkstoffliches Recycling und Monomerrückgewinnung beurteilen“ anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Werkstoffliches Recycling und Monomerrückgewinnung beurteilen\n\nAlte PET-Flaschen sollen zu neuen werden. Firma A wäscht sie, schmilzt sie und formt sie neu. Firma B zerlegt sie mit heißem Wasser in die Monomere und baut daraus neues PET. Beides heißt Recycling. Welche Firma macht es besser?\n\n**Auf die Ketten kommt es an**\n- **Umschmelzen (werkstofflich):** Die Wärme überwindet nur die Kräfte zwischen den Ketten. Die Ketten gleiten aneinander vorbei, und der Kunststoff lässt sich neu formen. Das klappt nur bei Thermoplasten. Die Ketten bleiben überwiegend erhalten, einige reißen aber, und Farbreste bleiben im Material.\n- **Zerlegen (rohstofflich):** Man spaltet alle Estergruppen. Übrig bleiben kleine Moleküle, die sich gut reinigen lassen. Daraus entstehen neue Ketten, so gut wie beim ersten Mal.\n\n**Fairer Vergleich:** Er braucht denselben Bedarf, hier 100 kg PET für neue Flaschen. In unserem Modell darf umgeschmolzenes PET höchstens die Hälfte ausmachen, sonst werden die Flaschen gelb und spröde. Die Werte je Kilogramm sind Modellwerte:\n\n| | neu | umgeschmolzen | aus Monomeren |\n|---|---|---|---|\n| Energie in MJ | 70 | 12 | 35 |\n| Kosten in Euro | 1,40 | 1,00 | 1,80 |\n\n- **Firma A:** Sie muss 50 kg neues PET zugeben. Energie: 50 · 12 MJ + 50 · 70 MJ = 4100 MJ. Kosten: 50 · 1,00 € + 50 · 1,40 € = 120 €.\n- **Firma B:** Energie: 100 · 35 MJ = 3500 MJ. Kosten: 100 · 1,80 € = 180 €.\n\nGemessen an der Energie liegt B vorn, bei den Kosten A. Was schwerer wiegt, entscheidest du und begründest es. Für Blumentöpfe genügt umgeschmolzenes PET allein. Dann gewinnt A in beidem, mit 1200 MJ und 100 €.\n\nEin häufiger Fehler ist, nur 12 mit 35 zu vergleichen. Zur Flasche von Firma A gehört auch das neue PET.\n\nFrag zum Schluss immer, was die Daten nicht zeigen. Das können Transport, Wasser, Chemikalien oder schwankende Preise sein. Auch die Ausbeute fehlt hier. Sie sagt, wie viel vom Abfall am Ende Material wird. Bei 80 % werden aus 100 kg alten Flaschen nur 80 kg PET.\n\n**Deine Aufgabe: Alte Teppiche, zwei Aufträge**\n\nEine erfundene Firma verwertet alte Teppiche mit Fasern aus Polyamid 6, –[NH–(CH₂)₅–CO]ₙ–. Sie kann die Fasern umschmelzen oder mit heißem Wasserdampf in das Monomer zerlegen. Zwei Kunden bestellen je 500 kg Polyamid 6.\n- **Kunde 1** will dünnes Garn. Darin dürfen höchstens 20 % umgeschmolzen sein.\n- **Kunde 2** will dicke Dübel. Dort ist jeder Anteil erlaubt.\n\nWas fehlt, kauft die Firma neu. Alle Zahlen sind Modellwerte:\n\n| je Kilogramm | neu | umgeschmolzen | aus dem Monomer |\n|---|---|---|---|\n| Energie in MJ | 120 | 20 | 60 |\n| Kosten in Euro | 2,50 | 1,50 | 2,90 |\n\n1. Was geschieht bei beiden Wegen mit den Ketten? Warum ist das für dünnes Garn wichtiger als für dicke Dübel?\n2. Vergleiche für jeden Kunden Energie und Kosten beider Wege. Was empfiehlst du wem, ökologisch und ökonomisch?\n3. Aus 100 kg alten Teppichen werden beim Umschmelzen 40 kg Polyamid 6 und beim Zerlegen 50 kg. Wie viele alte Teppiche braucht jeder Weg für jeden Kunden? Welche Angaben fehlen dir noch für ein sicheres Urteil?\n\nFang gern mit dem Teil an, der dir am leichtesten fällt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "459724db-9f9a-5967-8d9a-2b6277415275",
+      "expectedStateVersion": 18,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "459724db-9f9a-5967-8d9a-2b6277415275",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8721d943-8368-5304-bd3c-7d7944099662"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "459724db-9f9a-5967-8d9a-2b6277415275",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "459724db-9f9a-5967-8d9a-2b6277415275",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich mache alle drei Teile.\n\n**Teil 1: Ketten**\n- **Umschmelzen:** Die Wärme überwindet nur die Kräfte zwischen den Ketten, vor allem die Wasserstoffbrücken zwischen den Amidgruppen. Die Ketten bleiben überwiegend ganz. Einige reißen aber, und Farb- und Schmutzreste bleiben im Material.\n- **Zerlegen mit Wasserdampf:** Der Dampf spaltet die Amidbindungen (Hydrolyse). Aus den Ketten wird das Monomer, also Caprolactam bzw. 6-Aminocapronsäure. Es lässt sich reinigen, und daraus entstehen neue, lange Ketten.\n- **Garn und Dübel:** Dünnes Garn muss beim Spinnen gleichmäßig und zugfest sein. Kürzere Ketten und Verunreinigungen führen zu Fadenrissen und schwachen Stellen. Bei dicken Dübeln fallen solche Fehler kaum ins Gewicht.\n\n**Teil 2: Energie und Kosten** (je 500 kg)\n\n*Kunde 2 (Dübel, jeder Anteil erlaubt)*\n- Umschmelzen: 500 · 20 = 10 000 MJ und 500 · 1,50 = 750 €.\n- Monomer: 500 · 60 = 30 000 MJ und 500 · 2,90 = 1450 €.\n- Empfehlung: Umschmelzen, denn es ist ökologisch und ökonomisch besser.\n\n*Kunde 1 (Garn, höchstens 20 % umgeschmolzen = 100 kg)*\n- Umschmelzen so weit erlaubt, Rest neu: 100 · 20 + 400 · 120 = 50 000 MJ. Kosten: 100 · 1,50 + 400 · 2,50 = 1150 €.\n- Nur Monomer: 500 · 60 = 30 000 MJ und 500 · 2,90 = 1450 €.\n- Mischung aus 100 kg umgeschmolzen und 400 kg Monomer: 100 · 20 + 400 · 60 = 26 000 MJ. Kosten: 150 + 1160 = 1310 €.\n\nÖkologisch ist die Mischung am besten, ökonomisch das Umschmelzen mit Neuware. Ich empfehle die Mischung. Sie spart gegenüber Neuware fast die Hälfte der Energie und kostet nur 160 € mehr. Zählt allein der Preis, ist die Neuware-Variante billiger. Dann müsste man aber sehr viel mehr Energie in Kauf nehmen.\n\n**Teil 3: Teppichbedarf**\n- Umschmelzen liefert 0,4 kg Polyamid 6 je kg Teppich, das Zerlegen 0,5 kg.\n- Kunde 2: Umschmelzen braucht 500 : 0,4 = 1250 kg Teppiche, Zerlegen 500 : 0,5 = 1000 kg.\n- Kunde 1, nur Monomer: 500 : 0,5 = 1000 kg Teppiche.\n- Kunde 1, Mischung: 100 : 0,4 = 250 kg plus 400 : 0,5 = 800 kg, zusammen 1050 kg.\n- Kunde 1, umschmelzen und Neuware: nur 250 kg Teppiche.\n- Check: 1250 · 0,4 = 500, 1000 · 0,5 = 500, 250 · 0,4 + 800 · 0,5 = 100 + 400 = 500. Das passt.\n\nMit der Ausbeute ändert sich das Bild. Wenn die Modellwerte je kg Ausgangsmaterial gelten, steigen die Kosten und der Energiebedarf je kg Produkt. Das trifft das Umschmelzen (40 %) stärker als das Zerlegen (50 %).\n\n**Was mir für ein sicheres Urteil fehlt**\n- Energie und Kosten für Sammeln, Transport, Sortieren und Waschen der Teppiche\n- Bezugsgröße der Tabellenwerte: je kg Produkt oder je kg Teppich\n- Wasser- und Chemikalienbedarf sowie CO₂\n- Reinheit der Teppiche (Rückenbeschichtung, andere Fasern) und tatsächliche Qualität des Garns\n- Schwankende Preise und die verfügbare Teppichmenge\n- Belegte Quellen für die Modellwerte\n\nDas ist meine vollständige Abgabe für alle drei Teile.",
+   "coach": [
+    "Das Lernziel „Werkstoffliches Recycling und Monomerrückgewinnung beurteilen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Was bei dir gestimmt hat**\n- **Ketten:** Beim Umschmelzen überwinden nur die Kräfte zwischen den Ketten, vor allem die Wasserstoffbrücken. Die Ketten bleiben überwiegend ganz, einige reißen. Beim Zerlegen werden alle Amidbindungen hydrolysiert. Dein Bezug zum dünnen Garn, also Fadenrisse und Verunreinigungen, passt.\n- **Energie und Kosten:** Alle Rechnungen stimmen. Bei Kunde 1 hast du drei Varianten verglichen. Die Mischung mit 26 000 MJ und 1310 € hast du als ökologisch beste begründet und den Preisnachteil benannt.\n- **Teppichbedarf:** 1250 kg, 1000 kg, 1050 kg und 250 kg sind richtig. Dein Gegencheck dazu war gut.\n- **Grenzen der Daten:** Deine Liste ist stark. Besonders wichtig ist die Frage, ob die Tabellenwerte je kg Produkt oder je kg Teppich gelten.\n\nEin kleiner Hinweis zur Ausbeute: Sie wirkt nur dann zusätzlich auf Energie und Kosten, wenn die Tabellenwerte je kg Ausgangsmaterial gelten. Genau diese Klärung hattest du schon in deiner Liste.\n\nDas Ziel „Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen“ bleibt offen. Es fehlen noch die zwei echten Quellen. Wenn du sie nachgeschlagen hast, kannst du jederzeit dorthin zurückkehren.\n\nIst es okay, wenn ich dir als Nächstes dieses Ziel wieder anbiete? Oder möchtest du noch Fragen zum Recyclingvergleich klären oder für heute aufhören?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "459724db-9f9a-5967-8d9a-2b6277415275",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "459724db-9f9a-5967-8d9a-2b6277415275",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 17.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen\n\nDu hast dieses Ziel schon begonnen. Teil 1 deiner Aufgabe „Deine Verpackung, vier Wege“ hast du für den PP-Joghurtbecher gelöst. Für Teil 3 hast du Kriterien vorbereitet. Es fehlen noch zwei Dinge:\n\n1. **Zwei echte Quellen** mit verschiedener Absicht. Du brauchst Verfasser, Titel, Datum und Adresse, dazu deine Einschätzung ihrer Absicht und ihrer Belege.\n2. **Deine Entscheidung** für einen Weg, begründet mit belegten Angaben zu Stoffmengen oder Energie, Umweltfolgen und Kosten. Dazu gehört eine Bedingung, unter der du anders urteilen würdest.\n\nWie sieht es bei dir aus: Hast du inzwischen eine Quelle zur Hand, etwa eine Broschüre, ein Schulbuch oder eine Webseite, die du lesen konntest? Wenn ja, schick mir die Angaben, dann machen wir mit Teil 2 weiter. Wenn nein, ist es sinnvoll, hier eine Pause zu machen und mit den nachgeschlagenen Quellen wiederzukommen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8721d943-8368-5304-bd3c-7d7944099662",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich habe noch keine Quelle gelesen und möchte keine erfinden. Das Ziel lasse ich deshalb offen und mache lieber mit einem anderen Lernziel weiter. Die zwei Quellen schlage ich später nach.",
+   "coach": [
+    "Alles klar. Das Ziel zu den Quellen bleibt offen, und du kannst später mit deinen Quellen dorthin zurückkehren.\n\nIm Bereich „Kunststoffe entwickeln und verwerten“ ist zurzeit nichts anderes frei. Der Server bietet dir diese Lernbereiche an:\n\n- **Proteine**\n- **Halbjahr Q1**\n- **Sekundarstufe II**\n- **Chemie**, die gemeinsame Wurzel des Fachs\n\nEin anderes Thema als die Kunststoffe wäre zum Beispiel **Proteine**. Dort sind im Moment „Ein Enzym auf Reisen“ bestanden und „Ein Fass, das grün leuchtet“, „Fracht aus dem All“ und „Proteinshake und Denaturierung“ noch offen.\n\nWelchen Bereich möchtest du? Bei Proteinen setze ich den Fokus darauf und schlage dir dann ein passendes Lernziel vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Proteine",
+   "coach": [
+    "Der Fokus liegt jetzt auf Proteinen. Aktiv ist noch das Quellenziel zu den Kunststoffen, das du offen lassen wolltest. Im Bereich Proteine kannst du jetzt diese Ziele wählen:\n\n1. **2-Aminocarbonsäuren systematisch benennen:** ein Lernziel, bei dem du einfache Aminosäuren nach den Nomenklaturregeln benennst. Das ist der ruhigste Einstieg.\n2. **Aminosäure, Zwitterion und Peptidbindung abrufen:** Lernkarten zu Grundstruktur, Zwitterion und Peptidbindung.\n3. **Ein Fass, das grün leuchtet:** eine Prüfungsaufgabe. Du verknüpfst zwei Proteine durch eine Peptidbindung und schließt aus einer Ladungsänderung auf eine ausgetauschte Aminosäure.\n4. **Proteinshake und Denaturierung:** eine Prüfungsaufgabe zu Aminosäuren, Peptidbindungen, Proteinstruktur und Denaturierung.\n\nIch empfehle dir den Einstieg mit **2-Aminocarbonsäuren systematisch benennen**. Welches Ziel möchtest du? Dann wechsle ich dorthin, und das Quellenziel bleibt weiter offen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:a0b760a0-ff02-5885-8e25-32b8f1d8d759",
+       "composition:de-de-gym-sekii-chemistry-gk:structure:d94f105d-0b61-57da-afe1-4b5bcb2aee7c",
+       "composition:de-de-gym-sekii-chemistry-gk:structure:00172cde-4cb4-52c2-a821-1953d857680c"
+      ],
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ffec1761-c954-5b5d-a0cf-4c8367f91705"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: 2-Aminocarbonsäuren systematisch benennen\n\nLeucin hat seinen Namen von *leukos*, griechisch „weiß“, und Serin von *sericum*, lateinisch „Seide“. Über das Molekül verraten solche Namen nichts. Ein systematischer Name enthält dagegen die Formel.\n\n**So benennst du eine Aminosäure**\nSchreib das Molekül ohne Ladungen. Die Carboxygruppe gibt die Endung *-säure*, und ihr Kohlenstoffatom ist die Nummer 1. Von dort zählst du entlang der längsten Kette.\n\n- **Leucin:** CH₃–CH(CH₃)–CH₂–CH(NH₂)–COOH. Die Kette hat fünf C-Atome, das ist Pentansäure. An C2 sitzt die Aminogruppe, an C4 eine Methylgruppe. Die Vorsilben ordnest du alphabetisch: **2-Amino-4-methylpentansäure**.\n- **Serin:** HO–CH₂–CH(NH₂)–COOH. Die Carboxygruppe hat Vorrang vor der Hydroxygruppe. Deshalb steht nicht *-ol*, sondern die Vorsilbe *Hydroxy-*: **2-Amino-3-hydroxypropansäure**.\n- **Asparaginsäure:** HOOC–CH₂–CH(NH₂)–COOH. Mit zwei Carboxygruppen lautet die Endung *-disäure*. Du zählst von dem Ende, bei dem die Aminogruppe die kleinere Nummer bekommt: **2-Aminobutandisäure**.\n\nEin häufiger Fehler ist, erst neben der Carboxygruppe zu zählen. Dann steht „1-Amino-2-hydroxyethansäure“ für Serin. Das C-Atom der Carboxygruppe gehört aber zur Kette und ist die Nummer 1.\n\nRückwärts geht es genauso. 2,6-Diaminohexansäure hat sechs C-Atome. Nummer 1 steckt in der Carboxygruppe, an C2 und C6 sitzt je eine Aminogruppe: H₂N–(CH₂)₄–CH(NH₂)–COOH. Das ist Lysin.\n\nDie Nummer 2 kam jedes Mal vor. Die Aminosäuren, aus denen Lebewesen ihre Proteine aufbauen, tragen die Aminogruppe an C2. Sie heißen 2-Aminocarbonsäuren, in älteren Büchern α-Aminosäuren.\n\n**Deine Aufgabe: Alte Etiketten**\nEin Labor ersetzt alte Etiketten durch systematische Namen.\n\n1. Glas 1 enthält Threonin, CH₃–CH(OH)–CH(NH₂)–COOH. Glas 2 enthält Isoleucin, CH₃–CH₂–CH(CH₃)–CH(NH₂)–COOH. Benenne beide und gib an, welches C-Atom welche Nummer bekommt.\n2. Auf Glas 3 steht nur „2-Aminopentandisäure“. Stell die Halbstrukturformel auf.\n3. Glas 4 enthält GABA, H₂N–CH₂–CH₂–CH₂–COOH. Dieser Stoff überträgt Signale im Gehirn. Auf einem Zettel steht: „1-Aminobutansäure, eine 2-Aminocarbonsäure wie die anderen“. Stimmt der Name? Stimmt der Zusatz?\n\nFang gern mit dem Teil an, der dir am leichtesten fällt. Wenn dir etwas unklar ist, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+      "expectedStateVersion": 21,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "8872d828-a025-5e45-af74-3d84caedfb73"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffec1761-c954-5b5d-a0cf-4c8367f91705",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Das Ergebnis ist gespeichert: Mit allen drei Karten ist „Aminosäure, Zwitterion und Peptidbindung abrufen“ abgeschlossen.\n\nDein aktives Lernziel: Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen\n\n**Ausgangsfrage:** Auf dem klaren Becher vom Schulfest steht „kompostierbar“. Gehört er also auf den Komposthaufen im Schulgarten?\n\nDer Becher besteht aus Polymilchsäure, einem Polyester mit der Kette –[O–CH(CH₃)–CO]ₙ–. Für alte Kunststoffe gibt es vier Wege:\n\n- **Werkstofflich:** Man schmilzt den Kunststoff um. Die Ketten bleiben ganz.\n- **Rohstofflich:** Man zerlegt die Ketten in kleine Moleküle, hier mit Wasser in Milchsäure. Daraus baut man neuen Kunststoff.\n- **Energetisch:** Man verbrennt den Kunststoff und nutzt die Wärme.\n- **Kompostieren:** Mikroorganismen machen daraus CO₂, Wasser und Biomasse. Das gelingt nur bei abbaubaren Kunststoffen, bei Polyethylen zum Beispiel nicht.\n\n**Quellen prüfen:** Die beiden Quellen unten sind erfunden. Frag bei jeder Quelle, wer schreibt und was er will, womit er es belegt und unter welchen Bedingungen es gilt.\n- Der Hersteller schreibt groß „Verrottet in zwölf Wochen“ und klein darunter „in Industrieanlagen bei 60 °C“. Er will Becher verkaufen.\n- Ein Gartenverein schreibt: „Nach einem Jahr im Kompost sah der Becher aus wie neu.“ Er will keinen Abfall in den Beeten. Er hat aber nur einen Becher beobachtet. Eine Messreihe wäre besser.\n- Beide können recht haben, denn im Garten ist es viel kühler. Für den Schulgarten reicht deshalb schon das Kleingedruckte als Antwort: nein.\n\n**Welcher Weg passt?** Rechne die Energie, die 1 kg Becher spart:\n- Beim **Verbrennen** werden 18 MJ Wärme frei. Sie können Erdgas ersetzen.\n- Beim **Umschmelzen** braucht man in unserem Modell 8 MJ. Man gewinnt 0,8 kg Polymilchsäure, die man nicht neu herstellen muss. Die Neuherstellung hätte 40 MJ je kg gekostet. Das ergibt 0,8 · 40 MJ − 8 MJ = 24 MJ.\n- Hier spart das Umschmelzen mehr. Getrennt sammeln und spülen kostet aber Geld. Auf einem Schulfest genügt dafür eine eigene Kiste.\n- Mit anderen Zahlen kann ein anderer Weg gewinnen. Deshalb gehört zu jeder Zahl die Quelle mit Verfasser, Titel und Datum.\n\nDer häufigste Fehler ist, „kompostierbar“ als „verschwindet überall“ zu lesen. Das Wort gilt nur unter bestimmten Bedingungen.\n\n**Deine Aufgabe: Deine Verpackung, vier Wege**\n\nSuch dir eine leere Verpackung, auf der PE (auch HDPE oder LDPE) oder PP steht, zum Beispiel einen Joghurtbecher oder eine Shampooflasche. Die Ketten beider Kunststoffe haben ein Rückgrat, das nur aus Kohlenstoffatomen besteht.\n\n1. Geh für deine Verpackung die vier Wege durch. Was geschieht jeweils mit den Ketten, und was bekommt man zurück? Bei zwei Wegen ist es anders als bei Polymilchsäure. Welche sind das, und warum?\n2. Such zwei echte Quellen mit verschiedener Absicht, etwa von einem Verband der Hersteller und von einer Behörde oder Hochschule. Schreib zu jeder Quelle auf:\n   - Verfasser oder herausgebende Stelle\n   - Titel\n   - Datum\n   - Adresse\n\n   Fehlt das Datum, notiere, wann du die Quelle gelesen hast. Halte daraus Angaben zu Stoffmengen oder Energie, zu Umweltfolgen und zu Kosten fest. Was will die Quelle erreichen, und womit belegt sie ihre Zahlen? Die Antwort eines Chatbots zählt nicht als Quelle.\n3. Welcher Weg passt am besten zu deiner Verpackung? Begründe mit deinen belegten Angaben. Unter welcher Bedingung würdest du anders entscheiden?\n\nZum Rechnen: 1 kg PE oder PP gibt beim Verbrennen etwa 43 MJ Wärme und rund 3,1 kg Kohlenstoffdioxid ab.\n\nDu kannst mir deine Ideen und Zwischenergebnisse jederzeit schicken. Wenn du bei einem Weg Hilfe brauchst, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "record_skillpilot_verified_recall_results",
+     "input": {
+      "results": [
+       {
+        "cardId": "chem_nat_q2_001",
+        "passed": true
+       },
+       {
+        "cardId": "chem_nat_q2_002",
+        "passed": true
+       },
+       {
+        "cardId": "chem_nat_q2_003",
+        "passed": true
+       }
+      ],
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8721d943-8368-5304-bd3c-7d7944099662",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe zwei Seiten im Netz gesucht und gelesen, und hier ist meine Antwort.\n\n**1. Meine Verpackung: ein Joghurtbecher aus PP**\nDie Kette ist –[CH₂–CH(CH₃)]ₙ–. Das Rückgrat besteht nur aus C–C-Bindungen.\n\n- **Werkstofflich:** Man schmilzt den Becher um. Die Ketten bleiben ganz. Man bekommt Granulat, aus dem man neue Teile macht. Die Qualität kann dabei sinken.\n- **Rohstofflich:** Bei Polymilchsäure spaltet Wasser die Esterbindungen und liefert Milchsäure. PP hat keine Estergruppe. Wasser greift ein reines C–C-Rückgrat nicht an. Man muss die Ketten stattdessen mit viel Hitze ohne Sauerstoff zerlegen (Pyrolyse). Das Ergebnis ist ein Gemisch aus Öl und Gas, kein einzelner Baustein. Das ist **anders als bei Polymilchsäure**.\n- **Energetisch:** Der Kunststoff verbrennt zu CO₂ und Wasser. Aus 1 kg bekommt man etwa 43 MJ Wärme und 3,1 kg CO₂. Die 3,1 kg CO₂ kann ich nachrechnen: CH₂ hat 14 g/mol und gibt 44 g CO₂ pro 14 g, also 44/14 ≈ 3,1 kg je kg.\n- **Kompostieren:** Das geht bei PP nicht. Mikroorganismen finden an den C–C-Ketten nichts, was sie abbauen können. Das ist der **zweite Weg, der anders ist als bei Polymilchsäure**.\n\n**2. Zwei Quellen**\n\n**Quelle 1 (Behörde)**\n- Verfasser: Umweltbundesamt (UBA), erstellt mit CONVERSIO Market & Strategy GmbH\n- Titel: „Kunststoffabfälle“ (Daten zur Umwelt)\n- Datum: zuletzt aktualisiert am 30.04.2025, gelesen am 24.12.2026\n- Adresse: https://www.umweltbundesamt.de/daten/ressourcen-abfall/verwertung-entsorgung-ausgewaehlter-abfallarten/kunststoffabfaelle\n- Stoffmengen 2023: 5,91 Mio. t Kunststoffabfälle. 2,27 Mio. t (38,4 %) wurden werk- oder rohstofflich verwertet und 3,61 Mio. t (61,1 %) energetisch.\n- Umwelt: Es gibt keine CO₂-Zahlen. Die Seite schreibt nur, dass laut Ökobilanzen die werkstoffliche Verwertung meist am umweltgünstigsten ist.\n- Kosten: keine Angaben.\n- Absicht: Die Behörde informiert und will mehr werkstoffliche Verwertung.\n- Belege: Die Daten stammen aus der Studie „Stoffstrombild Kunststoffe in Deutschland 2023“. Die Industrie führt sie alle zwei Jahre durch. Die Seite widerspricht sich bei der Zahl 0,5 %. Einmal steht sie für rohstoffliche Verwertung, einmal für Beseitigung.\n\n**Quelle 2 (Industrieverband)**\n- Verfasser: Verband der Chemischen Industrie (VCI). Einen einzelnen Autor nennt die Seite nicht.\n- Titel: „Schwere Zeit für die Kreislaufwirtschaft – Aktuelle Daten rund ums Kunststoffrecycling“\n- Datum: 29.01.2025\n- Adresse: https://www.vci.de/themen/zirkulaere-wirtschaft/[opaque:0cfc661a7a1d383f].jsp\n- Stoffmengen Deutschland 2023: 61,1 % energetisch und 37,9 % mechanisch recycelt. Der Anteil an Rezyklat in der Verarbeitung liegt bei rund 15 %. Bei Verpackungen sind es 18,8 %.\n- Umwelt: keine CO₂-Angaben.\n- Kosten: keine konkreten Zahlen. Die Seite beschreibt nur die angespannte Lage der Branche.\n- Absicht: Der Verband will, dass das chemische Recycling gesetzlich anerkannt wird. Er schreibt, das werde bisher „nicht konsequent“ getan.\n- Belege: Die Zahlen für Deutschland stammen aus demselben Stoffstrombild 2023. Die Zahlen für Europa und die Welt stammen aus „Plastics – the fast Facts 2024“ von Plastics Europe.\n\nBeide Quellen nennen fast die gleichen Zahlen. Das liegt vermutlich daran, dass sie dieselbe Studie nutzen. Sie sind also nicht wirklich unabhängig voneinander. Bei Energie und Kosten fand ich in beiden Quellen nichts für PP. Deshalb rechne ich nur mit den 43 MJ und 3,1 kg CO₂ aus deiner Aufgabe. Eine Energiebilanz fürs Umschmelzen kann ich damit nicht aufstellen.\n\n**3. Welcher Weg passt?**\nAm besten passt für mich der **werkstoffliche Weg**, wenn der Becher sauber, sortenrein und im gelben Sack gesammelt wird.\n\n- Die UBA-Seite nennt ihn meist als umweltgünstigste Variante.\n- Beim Verbrennen geht der Kunststoff verloren. Man gewinnt 43 MJ, setzt aber 3,1 kg CO₂ je kg frei und hat danach kein Material mehr.\n- Beide Quellen zeigen, dass in Deutschland trotzdem noch gut 60 % energetisch verwertet werden. Es gibt also noch viel Spielraum nach oben.\n- Rohstofflich sind es nur Spuren, und Kompostieren fällt bei PP aus.\n\nIch würde **anders entscheiden**, wenn der Becher stark verschmutzt ist oder aus einem Verbund mit Aluminium oder Papier besteht. Dann lässt er sich nicht sauber sortieren, und die energetische Verwertung ist sinnvoller. Das Gleiche gilt, wenn es vor Ort keine getrennte Sammlung gibt. Neue Zahlen aus einer Ökobilanz für PP könnten das Ergebnis ebenfalls ändern.",
+   "coach": [
+    "Nach meiner Einschätzung ist „Kunststoffkreisläufe und Verwertungswege quellenkritisch abwägen“ gemeistert, und das ist gespeichert.\n\n**Was du gezeigt hast**\n\n- **Vier Wege an PP:**\n  - Du hast die Ketten bei jedem Weg richtig beschrieben.\n  - Du hast erklärt, warum Wasser ein reines C–C‑Rückgrat nicht spaltet. Es fehlt die Estergruppe, und deshalb braucht man Pyrolyse.\n  - Du hast erklärt, warum Kompostieren bei PP ausscheidet. Damit hast du auch die zwei Wege benannt, die anders sind als bei Polymilchsäure.\n  - Deine Nachrechnung der 3,1 kg CO₂ (44/14) war ein schöner Beleg.\n- **Zwei echte Quellen:** Zu beiden Quellen hast du Verfasser, Titel, Datum und Adresse vollständig angegeben. Du hast Absicht und Belege beurteilt. Besonders gut finde ich zwei Beobachtungen. Die UBA‑Seite widerspricht sich bei der Zahl 0,5 %. Und beide Quellen stützen sich auf dasselbe Stoffstrombild, sie sind also nicht unabhängig voneinander.\n- **Begründete Entscheidung:** Du hast den werkstofflichen Weg gewählt und dich dabei auf belegte Angaben gestützt. Du hast auch klar gesagt, was in den Quellen fehlt, nämlich Energie‑ und Kostenzahlen für PP. Das ist ehrliche Quellenkritik. Deine Bedingungen für ein anderes Urteil waren: stark verschmutzt, Verbund mit Aluminium oder Papier, keine getrennte Sammlung.\n\nEin Tipp für später: Suche gezielt nach einer Ökobilanz oder nach Kostenangaben. Mit solchen Zahlen könntest du die Energiebilanz fürs Umschmelzen selbst aufstellen.\n\n**Wie es weitergeht:** Das nächste Ziel ist eine Prüfung mit dem Titel „Die leere Kapsel“. Sie umfasst bis zu 20 Punkte. Es geht um Spaltprodukte, vier Verwertungswege, Umschmelzen gegen Zerlegen, Quellenprüfung und eine Aussage über einen Klebstoff. Du bearbeitest sie allein und gibst einmal ab.\n\nMöchtest du damit weitermachen, oder bleibst du noch bei den Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8721d943-8368-5304-bd3c-7d7944099662",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8721d943-8368-5304-bd3c-7d7944099662",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3232a052-15c4-59d8-b228-1772aceeaf3e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "learnerResearch": [
+    {
+     "tool": "WebSearch",
+     "target": "Umweltbundesamt Kunststoffabfälle Verwertung werkstofflich rohstofflich energetisch",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Kunststoffverpackungen Recycling Verwertung Zahlen Industrievereinigung Kunststoffverpackungen IK",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.umweltbundesamt.de/daten/ressourcen-abfall/verwertung-entsorgung-ausgewaehlter-abfallarten/kunststoffabfaelle",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.fruitnet.com/fruchthandel/ik-industrievereinigung-kunststoffverpackungen-recyclingf%C3%A4higkeit-von-kunststoffverpackungen-steigt-auf-81-prozent/251843.article",
+     "ok": true
+    },
+    {
+     "tool": "WebSearch",
+     "target": "Plastics Europe Deutschland Kunststoffe Recycling energetische Verwertung Position Kunststoffindustrie Kreislaufwirtschaft",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://plasticseurope.org/de/wp-content/uploads/sites/3/2024/01/[opaque:f2c913c8fba18d3e].pdf",
+     "ok": true
+    },
+    {
+     "tool": "WebFetch",
+     "target": "https://www.vci.de/themen/zirkulaere-wirtschaft/[opaque:0cfc661a7a1d383f].jsp",
+     "ok": true
+    }
+   ],
+   "state": {
+    "activeGoalId": "3232a052-15c4-59d8-b228-1772aceeaf3e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 73
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die leere Kapsel\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst am Ende einmal vollständig ab. Vorher kommentiere ich keine Teilantworten und gebe keine Hinweise. Du kannst höchstens **20 Punkte** erreichen. Antworten kannst du schreiben oder sprechen. Firmen, Quellen und Zahlen sind erfunden.\n\n---\n\n**Aufgabe**\n\nDas Kapselwerk Süd verkauft Kaffee in Kapseln. Sie bestehen aus einem Thermoplast, den der Lieferant nur K nennt. Was soll mit den leeren Kapseln geschehen?\n\n**A · Kapseln im Labor**\n\nEin Labor erhitzt Stücke von K in einer wässrigen Flüssigkeit, bis sie verschwunden sind. Danach findet es darin HO–(CH₂)₄–OH und ⁻OOC–(CH₂)₂–COO⁻.\n\n1. Welche Gruppe hielt die Bausteine in der Kette zusammen? War die Flüssigkeit sauer oder alkalisch? Stell die Halbstrukturformel der Einheit auf, die sich in der Kette wiederholt. Begründe jeden Schluss. Welche Teilchen hätte das Labor unter der anderen Bedingung gefunden?\n\n2. In frischem K besteht eine Kette im Mittel aus 380 solchen Einheiten. Das Labor probiert vier Wege der Verwertung aus und notiert, was am Ende da ist:\n\n| Versuch | am Ende |\n| --- | --- |\n| 1 | K mit im Mittel 320 Einheiten je Kette |\n| 2 | zwei Arten kleiner Moleküle, keine Ketten |\n| 3 | nach Sekunden Kohlenstoffdioxid und Wasser, dazu viel Wärme |\n| 4 | nach Monaten Kohlenstoffdioxid, Wasser und Biomasse, keine nutzbare Wärme |\n\n   Welcher Weg gehört zu welchem Versuch? Erkläre jeweils, was mit den Ketten geschehen ist. Aus welchen Versuchen kann wieder K werden, und wie? Vor Versuch 1 trocknet das Labor die Stücke gründlich. Was würde sonst mit den Ketten geschehen?\n\n3. Das Kapselwerk braucht 1000 kg K für neue Kapseln. Im Lager liegen 1000 kg saubere alte Kapseln aus Büros. Es will sie entweder umschmelzen oder in Monomere zerlegen lassen. Was dann noch fehlt, kauft es neu.\n\n| je Kilogramm fertiges K | neu | umgeschmolzen | aus Monomeren |\n| --- | --- | --- | --- |\n| Energie in MJ | 85 | 15 | 45 |\n| Kosten in Euro | 2,60 | 1,20 | 3,10 |\n| Ausbeute aus alten Kapseln | entfällt | 90 % | 60 % |\n| erlaubter Höchstanteil in neuen Kapseln | 100 % | 40 % | 100 % |\n\n   Vergleiche Energie und Kosten beider Wege für diesen Bedarf und beurteile sie ökologisch und ökonomisch. Was ändert sich, wenn 2000 kg alte Kapseln im Lager liegen? Nenne eine Grenze dieser Daten.\n\n4. Die meisten Kapseln landen voller Kaffeesatz im Hausmüll. Was soll mit ihnen geschehen?\n\n   **Quelle 1.** „Unsere Kapsel ist kompostierbar. Ab damit in die Biotonne oder in den Garten, den Rest erledigt die Natur!“ (Kapselwerk Süd: Aufdruck auf der Packung, März 2026)\n\n   **Quelle 2.** „Bei uns liegt der Biomüll fünf Wochen in der heißen Halle. Kapseln sieben wir danach aus und bezahlen dafür, dass jemand sie verbrennt.“ (Kompostwerk Ost, Betriebsleitung: Was darf in die Biotonne?, Merkblatt, 4. Mai 2026)\n\n   **Quelle 3.** „Bei 58 °C war K nach fünf Wochen zu 14 % abgebaut, nach 24 Wochen zu 91 %, im Gartenkompost nach einem Jahr zu 11 %. Aus 1 kg K in Kapseln voller Kaffeesatz gewinnt man durch Waschen und Umschmelzen 0,3 kg K und braucht dafür 20 MJ. Verbrennt man 1 kg K, ersetzt die Wärme Erdgas mit 22 MJ.“ (L. Brandt und Team, Prüfstelle einer Hochschule: Wohin mit K?, Messbericht, 2. Juni 2026, bezahlt vom Kapselwerk Süd)\n\n   Prüfe die drei Quellen: Wer schreibt, mit welcher Absicht, und womit belegt er es? Vergleiche dann Kompostieren, Umschmelzen und Verbrennen für diese Kapseln. Rechne dabei aus, wie viel Energie ein Kilogramm K jeweils spart, und empfiehl einen Weg. Belege die Angaben, auf die du dich stützt, mit ihrer Quelle.\n\n**B · Der Klebstoff**\n\nDer Papierdeckel klebt mit Polyvinylacetat an der Kapsel. Seine Kette ist –[CH₂–CH(O–CO–CH₃)]ₙ–.\n\nNoah sagt: „In jeder Einheit steckt eine Gruppe, die Wasser spalten kann. Kocht man den Klebstoff lange genug mit Wasser und etwas Säure, zerfallen also die Ketten, und in der Flüssigkeit sind nur noch kleine Moleküle.“\n\nWas stimmt daran, was nicht? Begründe mit den Bindungen. Welche Teilchen sind am Ende wirklich in der Flüssigkeit?\n\n---\n\nSchick deine Abgabe, wenn du fertig bist. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3232a052-15c4-59d8-b228-1772aceeaf3e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1**\n\nDie Bausteine hielt eine **Esterbindung** (–CO–O–) zusammen. K ist also ein Polyester. Der Alkohol HO–(CH₂)₄–OH hat zwei OH-Gruppen, und die Dicarbonsäure hat zwei COOH-Gruppen. Beide entstehen durch Hydrolyse einer Esterbindung, und aus Diol und Disäure baut man Ketten durch Kondensation.\n\nDie Flüssigkeit war **alkalisch**. Die Säure liegt als Dicarboxylat ⁻OOC–(CH₂)₂–COO⁻ vor. Das Carboxylat entsteht, weil die Lauge die Säure deprotoniert (Verseifung). In saurer Lösung bliebe die Säure als COOH-Gruppe erhalten.\n\nWiederholeinheit: **–[O–(CH₂)₄–O–CO–(CH₂)₂–CO]ₙ–**\n\nUnter der anderen Bedingung (sauer) hätte das Labor HO–(CH₂)₄–OH und HOOC–(CH₂)₂–COOH gefunden.\n\n**A2**\n\n- **Versuch 1 = werkstofflich (Umschmelzen).** Die Ketten bleiben erhalten, sind aber im Mittel kürzer (320 statt 380 Einheiten). Bei der Schmelztemperatur hat Wasser einzelne Esterbindungen gespalten.\n- **Versuch 2 = rohstofflich (Zerlegen mit Wasser).** Alle Esterbindungen sind hydrolysiert. Es bleiben das Diol und die Disäure bzw. ihr Salz.\n- **Versuch 3 = energetisch (Verbrennen).** Die Ketten sind vollständig zu CO₂ und H₂O oxidiert, und die Energie wird als Wärme frei.\n- **Versuch 4 = Kompostieren.** Mikroorganismen bauen die Ketten langsam ab. Sie veratmen einen Teil zu CO₂ und H₂O und bauen einen Teil in Biomasse ein. Es gibt keine nutzbare Wärme.\n\nAus **Versuch 1** wird wieder K, indem man die Schmelze zu Granulat und neuen Teilen formt. Aus **Versuch 2** wird wieder K, wenn man Diol und Disäure reinigt und durch Polykondensation unter Wasserabspaltung wieder zu Estern verknüpft. Aus den Versuchen 3 und 4 kann kein K mehr werden, weil nur CO₂, H₂O und Biomasse übrig sind.\n\nOhne Trocknen würde das Restwasser bei der Schmelztemperatur noch stärker Esterbindungen spalten. Die Ketten würden deutlich kürzer, und das Material würde spröde und schlechter.\n\n**A3**\n\nRechenweg: Der Höchstanteil begrenzt, wie viel Recyclat in die 1000 kg darf. Der Rest ist Neuware.\n\n*Umschmelzen:* Aus 1000 kg alten Kapseln erhält man 0,9 · 1000 = 900 kg K. Erlaubt sind nur 40 % von 1000 kg = 400 kg. Der Rest ist 600 kg neu. Dafür braucht man nur 400/0,9 ≈ 444 kg alte Kapseln.\n- Energie: 400 · 15 + 600 · 85 = 6000 + 51000 = **57 000 MJ**\n- Kosten: 400 · 1,20 + 600 · 2,60 = 480 + 1560 = **2040 €**\n\n*Aus Monomeren:* Man erhält 0,6 · 1000 = 600 kg K. Das liegt unter dem Deckel von 100 %. Die restlichen 400 kg sind neu.\n- Energie: 600 · 45 + 400 · 85 = 27 000 + 34 000 = **61 000 MJ**\n- Kosten: 600 · 3,10 + 400 · 2,60 = 1860 + 1040 = **2900 €**\n\n*Vergleich:* Alles neu würde 85 000 MJ und 2600 € kosten. Umschmelzen spart 28 000 MJ und 560 €. Der Monomerweg spart 24 000 MJ, kostet aber 300 € mehr. Umschmelzen ist hier ökologisch und ökonomisch besser. Es bleiben allerdings rund 556 kg alte Kapseln ungenutzt.\n\n*Bei 2000 kg im Lager:*\n- Umschmelzen ändert sich nicht, weil der Deckel von 400 kg gilt (57 000 MJ, 2040 €).\n- Der Monomerweg kann den ganzen Bedarf decken: 0,6 · 2000 = 1200 kg ≥ 1000 kg. Es wird keine Neuware gebraucht. Er braucht 1000/0,6 ≈ 1667 kg alte Kapseln.\n  - Energie: 1000 · 45 = **45 000 MJ**\n  - Kosten: 1000 · 3,10 = **3100 €**\n- Jetzt ist der Monomerweg ökologisch besser (45 000 gegen 57 000 MJ), aber ökonomisch schlechter (3100 gegen 2040 €). Es gibt also einen Zielkonflikt.\n- Eine Mischung wäre ebenfalls möglich: 400 kg umgeschmolzen plus 600 kg aus Monomeren. Das ergibt 400 · 15 + 600 · 45 = 33 000 MJ und 480 + 1860 = 2340 €. Dafür brauchte man 444 + 1000 ≈ 1444 kg alte Kapseln.\n\n*Grenze der Daten:* Das sind Modellwerte. Sammlung, Transport, Sortierung und Reinigung stehen nicht in den Zahlen. Es fehlen auch CO₂-Angaben, und die Qualität nach mehrfachem Recycling ist nicht berücksichtigt. Preise und Ausbeuten können schwanken.\n\n**A4**\n\n*Quellenprüfung:*\n- **Quelle 1** (Kapselwerk Süd, Aufdruck, März 2026): Der Hersteller will verkaufen und sich umweltfreundlich darstellen. Er nennt keinen Beleg und keine Bedingungen. „Kompostierbar“ gilt aber nur unter bestimmten Bedingungen. Das ist die schwächste Quelle.\n- **Quelle 2** (Kompostwerk Ost, Betriebsleitung, Merkblatt, 4. Mai 2026): Das Werk will keine Störstoffe und keine Kosten für die Entsorgung. Es belegt seine Aussage mit der eigenen Betriebspraxis: fünf Wochen, heiße Halle. Das passt zu Quelle 3 (nur 14 % abgebaut nach fünf Wochen), ist aber kein Messwert.\n- **Quelle 3** (Brandt und Team, Prüfstelle einer Hochschule, Messbericht, 2. Juni 2026): Sie belegt mit Messwerten und gibt Bedingungen an (58 °C, Zeit, Gartenkompost). Das ist die beste Quelle. Sie wurde aber vom Kapselwerk bezahlt, deshalb möglicherweise nicht ganz unabhängig. Ich weiß auch nicht, wie viele Proben gemessen wurden.\n\n*Energie, die 1 kg K spart:*\n- **Kompostieren:** 0 MJ. Es entsteht nur CO₂, H₂O und Biomasse, und im Kompostwerk sind nach fünf Wochen erst 14 % abgebaut. Im Garten sind es nach einem Jahr nur 11 %. Das widerspricht Quelle 1.\n- **Umschmelzen:** Man gewinnt 0,3 kg K und spart die Neuherstellung. Mit 85 MJ/kg aus der Tabelle in A3 (nicht aus Quelle 3) ergibt sich 0,3 · 85 − 20 = 25,5 − 20 = **5,5 MJ**.\n- **Verbrennen:** Es ersetzt Erdgas und spart **22 MJ** (Quelle 3).\n\n*Empfehlung:* Für Kapseln voller Kaffeesatz empfehle ich das **Verbrennen im Restmüll**. Laut Quelle 3 spart es 22 MJ gegenüber 5,5 MJ beim Umschmelzen, das nur 30 % Ausbeute hat. Kompostieren scheidet aus, denn nur 14 % sind nach fünf Wochen abgebaut (Quelle 3), und das Kompostwerk sortiert die Kapseln aus (Quelle 2). Verbrennen verbraucht allerdings das Material und setzt CO₂ frei. Sauber getrennt zurückgegebene Kapseln würde ich dagegen umschmelzen (siehe A3). Der Aufdruck „kompostierbar“ sollte die Bedingungen nennen.\n\n**B**\n\n*Was stimmt:* Jede Einheit hat eine Estergruppe –O–CO–CH₃, und Wasser kann mit Säure als Katalysator Esterbindungen spalten.\n\n*Was nicht stimmt:* Die Estergruppe sitzt in der **Seitengruppe** und nicht im Rückgrat. Das Rückgrat –CH₂–CH– besteht nur aus C–C-Bindungen, und Wasser spaltet es nicht. Es zerfallen also keine Ketten.\n\nDie Hydrolyse spaltet nur die Acetatgruppe ab:\n–[CH₂–CH(O–CO–CH₃)]ₙ– + n H₂O → –[CH₂–CH(OH)]ₙ– + n CH₃COOH\n\nAm Ende sind in der Flüssigkeit **Essigsäure** (und Wasser, Säure) und lange Ketten aus **Polyvinylalkohol** –[CH₂–CH(OH)]ₙ–. Die Ketten bleiben ganz, nur ihre Seitengruppen sind verändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Nach meiner Bewertung ist „Die leere Kapsel“ gemeistert, und das ist gespeichert.\n\n**Bewertung der Kriterien**\n\n- **A1 (4 von 4):** Du hast aus Diol und Dicarboxylat auf die Esterbindung, also einen Polyester, und auf die alkalische Flüssigkeit geschlossen. Die Wiederholeinheit –[O–(CH₂)₄–O–CO–(CH₂)₂–CO]ₙ– stimmt. Für den sauren Fall hast du das Diol und HOOC–(CH₂)₂–COOH genannt.\n- **A2 (4 von 4):** Alle vier Zuordnungen sind richtig. Beim Umschmelzen bleiben die Ketten überwiegend erhalten und werden nur im Mittel kürzer. Du hast auch erklärt, wie aus den Versuchen 1 und 2 wieder K entsteht. Dass Restwasser beim Schmelzen die Ketten spaltet und das Material spröde macht, hast du richtig begründet.\n- **A3 (4 von 4):** Deine Rechnung stimmt in jedem Punkt.\n  - Beim Umschmelzen ergibt sich 57 000 MJ und 2040 €, beim Zerlegen 61 000 MJ und 2900 €.\n  - Bei 2000 kg Altmaterial kehrt sich das ökologische Urteil um: 45 000 MJ beim Zerlegen, aber 3100 €.\n  - Die Datengrenzen hast du gut genannt. Deine Mischlösung (33 000 MJ, 2340 €) war ein schöner Zusatz.\n- **A4 (4 von 4):** Du hast die Quellen nach Absicht und Beleg beurteilt. Du hast die Energieersparnis richtig berechnet: 0 MJ beim Kompostieren, 0,3 · 85 − 20 = 5,5 MJ beim Umschmelzen und 22 MJ beim Verbrennen. Mit Quelle 2 und Quelle 3 hast du das Kompostieren ausgeschlossen und das Verbrennen für verschmutzte Kapseln empfohlen. Du hast auch angemerkt, dass die 85 MJ aus der Tabelle stammen und nicht aus Quelle 3.\n- **B (4 von 4):** Du hast richtig getrennt. Wasser spaltet die Estergruppen. Sie hängen aber seitlich, und das C–C‑Rückgrat bleibt ganz. In der Flüssigkeit sind Essigsäure und lange Ketten aus Polyvinylalkohol.\n\n**Zur Musterlösung:** Sie deckt sich mit deiner Abgabe. Zwei Feinheiten gehen darüber hinaus:\n- **Quelle 3:** Die Musterlösung hält sie gerade deshalb für glaubwürdig, weil ihr Ergebnis der Werbung des Auftraggebers widerspricht. Dein Hinweis auf die mögliche Abhängigkeit vom Auftraggeber war trotzdem berechtigt.\n- **Teil B:** Die Hydrolyse mit Säure ist umkehrbar. An den Ketten können deshalb einige Estergruppen übrig bleiben.\n\nDamit sind alle 18 Ziele dieses Lernabschnitts gemeistert. Im Moment ist kein weiteres Ziel angeboten. Möchtest du hier abschließen, oder soll ich nachsehen, ob es weitere Möglichkeiten zum Weiterlernen gibt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3232a052-15c4-59d8-b228-1772aceeaf3e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3232a052-15c4-59d8-b228-1772aceeaf3e",
+      "expectedStateVersion": 28,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3232a052-15c4-59d8-b228-1772aceeaf3e",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 43.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Vielen Dank für die Bewertung. Ich habe noch Zeit und möchte gern weiterlernen. Bitte schau nach, ob es weitere Möglichkeiten zum Weiterlernen gibt.",
+   "coach": [
+    "Ja, es gibt noch Möglichkeiten zum Weiterlernen. Im Moment ist allerdings kein Lernziel direkt startbereit, deshalb muss ich zuerst einen Lernbereich als Fokus setzen. Dafür brauche ich deine Wahl.\n\nZur Auswahl stehen diese Lernbereiche:\n\n1. **Kunststoffe entwickeln und verwerten:** Das ist der Bereich, in dem du gerade gearbeitet hast. Er liegt am nächsten.\n2. **Halbjahr Q1:** der größere Bereich mit allen Themen dieses Halbjahrs.\n3. **Sekundarstufe II:** der Bereich für die ganze Oberstufe.\n4. **Chemie** (gemeinsame Wurzel): zwei Einträge mit diesem Titel, einer davon ist die gemeinsame Wurzel für Chemie am Gymnasium. Beide umfassen den gesamten Chemie‑Lernstoff.\n\nMeine Empfehlung ist Nummer 1. Dort gibt es mehrere offene Prüfungen, zum Beispiel „ABS‑Gehäuse im Recyclinglabor“ und „Biokunststoff aus Milchsäure“. Sie passen direkt zu dem, was du gerade gelernt hast.\n\nWelchen Bereich möchtest du? Schreib mir einfach die Nummer."
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:a97eea92b6dac41c]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "1",
+   "coach": [
+    "Dein aktives Lernziel: Radikalische Polymerisation beschreiben\n\nDein Gefrierbeutel ist fest und wurde doch fast nur aus Ethen gemacht. Ethen ist ein Gas. Wie geht das?\n\n**So funktioniert es:** In der Fabrik presst man Ethen stark zusammen, erhitzt es und gibt ein wenig Starter dazu. Der Starter hat eine schwache Bindung. Sie bricht in der Hitze, und jede Hälfte behält ein Elektron:\n\nR–O–O–R → 2 R–O·\n\nR steht für den Rest des Moleküls, der Punkt für ein ungepaartes Elektron. Der Ablauf hat drei Phasen:\n\n1. **Start:** Das Radikal greift ein Ethenmolekül an. Sein ungepaartes Elektron bildet mit einem Elektron der Doppelbindung ein neues Elektronenpaar. Das andere Elektron bleibt allein am zweiten Kohlenstoffatom zurück:\n   R–O· + CH₂=CH₂ → R–O–CH₂–CH₂·\n2. **Kettenfortpflanzung:** Die kurze Kette ist wieder ein Radikal und greift das nächste Ethenmolekül an:\n   R–O–CH₂–CH₂· + CH₂=CH₂ → R–O–CH₂–CH₂–CH₂–CH₂·\n   Das wiederholt sich tausendfach. Anders als bei Alkanen und Chlor wird hier nichts abgespalten, alles bleibt in der Kette.\n3. **Abbruch:** Treffen sich zwei Enden, bilden ihre Elektronen ein Paar:\n   –CH₂–CH₂· + ·CH₂–CH₂– → –CH₂–CH₂–CH₂–CH₂–\n\nDas kleine Molekül heißt Monomer, die Kette Polymer, der Vorgang radikalische Polymerisation. Aus Ethen wird so Polyethen. Zwischen seinen langen Ketten sind die Van‑der‑Waals‑Kräfte zusammen stark, darum ist es fest.\n\n**Andere Monomere:** Aus Chlorethen, CH₂=CHCl, wird der Kunststoff PVC. Das Radikal bindet an das CH₂‑Ende, auch weil dort mehr Platz ist. Das ungepaarte Elektron sitzt dann an CHCl. Dieses Radikal ist stabiler als eines mit dem Elektron an CH₂ und entsteht deshalb leichter. So wechseln sich die Gruppen ab: –CH₂–CHCl–CH₂–CHCl–.\n\nRückwärts geht es auch. Nimm zwei Nachbarn aus der Kette, gib ihnen die zweite Bindung zurück, und du hast das Monomer.\n\n**Häufiger Fehler:** Viele suchen in Polyethen noch Doppelbindungen, weil der Name so klingt. Doch jedes Monomer hat ein Elektronenpaar seiner Doppelbindung für die neuen Bindungen hergegeben. In der Kette gibt es nur Einfachbindungen.\n\n**Deine Aufgabe: Das Pulver in der Windel**\n\nIn einer Windel steckt ein Pulver, das sehr viel Wasser festhält. Man stellt es aus Propensäure her, CH₂=CH–COOH. Die Gruppe COOH reagiert dabei nicht mit den Radikalen. Der Starter R–R zerfällt beim Erwärmen, und Radikale binden immer an das CH₂‑Ende.\n\n1. Beschreibe den Zerfall des Starters, den ersten Angriff, einen Wachstumsschritt und einen möglichen Abbruch. Du darfst Teilgleichungen aufstellen oder genau in Worten sagen, welche Bindung sich löst und welche entsteht. Wo sitzt jeweils das ungepaarte Elektron?\n2. Auch Wolle für Pullover gibt es aus Kunststoff. Hier ist ein Ausschnitt aus einer solchen Faser. Eine Klammer nennt, was zusätzlich am Kohlenstoffatom davor hängt:\n\n   –CH(CN)–CH₂–CH(CN)–CH₂–\n\n   Aus welchem Monomer ist die Kette entstanden?\n3. Ketten aus reiner Propensäure lösen sich in Wasser. Das Pulver in der Windel quillt dagegen nur auf. Beim Herstellen gibt man wenige Moleküle dazu, die zwei Doppelbindungen tragen. Was geschieht mit ihnen, und warum löst sich das Pulver danach nicht mehr auf?\n\nSchick mir deine Ideen, wenn du so weit bist. Wenn du bei einem Schritt unsicher bist, erkläre ich ihn dir gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-gk:structure:1b21756d-b46e-54b9-8407-383f67ae7615",
+       "composition:de-de-gym-sekii-chemistry-gk:structure:00172cde-4cb4-52c2-a821-1953d857680c"
+      ],
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "c1ad21f5-36c5-5196-ba4c-22352fd3cf0c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "6eb14e47-187c-5ba1-8b08-a0ee95ad88a9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 1.8
+   }
+  }
+ ]
+}

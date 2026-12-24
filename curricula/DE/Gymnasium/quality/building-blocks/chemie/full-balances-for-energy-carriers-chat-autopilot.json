@@ -1,0 +1,841 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "620e6e93-fa1d-5c8b-acbb-f5562d1eed79",
+ "label": "full-balances-for-energy-carriers",
+ "title": "Energieträger vollständig bilanzieren",
+ "taskId": "d591ddbb-0ffc-5a87-840a-e6e07f8422fd",
+ "contentSha256": "sha256:15ef126a424a92723f0aa8f772f897f71e8a8f3beba7f5cf788c428b8e80f4f1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.357",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendBuild": "48e2259ec6e8a48a2e8cc14bf20b965030582f73",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e12ee9d666a0abd2d0c346d5ce494fa70896bcebe9e9184457921f40014a8b8a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ea8080bd9adc1b3049b76459af6ccbc14bdf474319142f76eeb5cb4983578c6b",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ab68f9f30237e55455a9d40b61aa904073389f3c40211002ed2d0b5a5ba66f5",
+    "scripts/config/claude-plugin-e2e.json": "sha256:b35c2bc41c76ef8b8c8cf26c8c97e66fea5d03286e0a82a679e49019e2e06284",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:4f7f19c4e20176a56366e79106499d554bf78100d8d3a42be67dcbe12a0a48ca"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-56939017",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "full-balances-for-energy-carriers"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-56939017/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:a1ce86e8bd09b096afe62f269fc6aa720a820bd158b6e866e17b32960892170e",
+   "sha256": "sha256:ae348c1567f8a976c56a6c47f2892ff4bd2c0b40b4e42b070ff14db85793ab56",
+   "bytes": 38570,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 24,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d591ddbb-0ffc-5a87-840a-e6e07f8422fd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:985674e0da0763baf99b2f2c6a24d7f628416acdbc6f287e7a5c19bcdae0e115",
+    "rubricRevision": "sha256:e4229f767e8d6e78be732813661a04214387cbe30162324378fa9ba6d80ef199",
+    "fingerprint": "sha256:e84f1d3230f5b6d656d6b4819fc8e103555b61efdc9b40ecd98b436886772715",
+    "passedAt": "2026-12-24T20:01:28.540861Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:985674e0da0763baf99b2f2c6a24d7f628416acdbc6f287e7a5c19bcdae0e115",
+    "rubricRevision": "sha256:e4229f767e8d6e78be732813661a04214387cbe30162324378fa9ba6d80ef199",
+    "fingerprint": "sha256:e84f1d3230f5b6d656d6b4819fc8e103555b61efdc9b40ecd98b436886772715",
+    "passedAt": "2026-12-24T20:01:28.540861Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+   "toTitle": "Fette über Struktur und Eigenschaften erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "d591ddbb-0ffc-5a87-840a-e6e07f8422fd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-24T19:59:25.167Z",
+   "endedAt": "2026-12-24T20:00:06.330Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-24T20:00:07.720Z",
+   "endedAt": "2026-12-24T20:02:17.171Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3ec31fe1-e01b-5edd-bd9a-936191d67639": "Wirkungsgrade vergleichen",
+  "e20d205f-03a4-5f96-b456-9b20460605a2": "Life-Cycle-Assessment anwenden",
+  "d591ddbb-0ffc-5a87-840a-e6e07f8422fd": "Die letzte Fähre am Abend",
+  "2f3cdec5-f845-5b0f-841e-8b1d47de0281": "Fette über Struktur und Eigenschaften erklären",
+  "6122faf0-6718-52b3-b40d-b206a2e963ae": "Lernkarten - Energie und Nachhaltigkeit",
+  "9d97f628-c3ea-5dc0-8723-b17b16297af3": "Transesterifizierung planen"
+ },
+ "cost": {
+  "coachUsd": 0.7516,
+  "learnerUsd": 0.1833,
+  "totalUsd": 0.9349
+ },
+ "startedAt": "2026-12-24T19:59:25.167Z",
+ "finishedAt": "2026-12-24T20:02:17.171Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungsgrade vergleichen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\n**Worum es geht:** Ein Verein vergleicht zwei Heizungen. Der Prospekt nennt für den Heizlüfter fast 100 % Wirkungsgrad und für den Heizkessel sogar 109 %. Gibt der Kessel damit mehr Energie ab, als er bekommt?\n\nDie Antwort steckt in drei Fragen:\n1. **Nutzfunktion:** Was soll das Gerät leisten?\n2. **Bezugsgröße:** Heizwert oder Brennwert?\n3. **Systemgrenze:** Wo beginnt und endet die Bilanz? Dazu gehört auch die Frage, woher der Strom kommt.\n\nEs gilt η = E_out / E_in.\n\nDie 109 % beim Kessel entstehen, weil die Wärme (98 % von 55,5 MJ = 54,39 MJ) durch den kleineren Heizwert (50,0 MJ) geteilt wird. Nach Brennwert sind es 98 %. Der Heizlüfter wandelt den Strom ab Steckdose fast vollständig in Wärme um. Wenn der Strom aber aus einem Kraftwerk mit 45 % Wirkungsgrad stammt, schafft er vom Gas bis ins Zimmer höchstens 45 %. Bei gleicher Grenze und gleichem Bezug liegt der Kessel mit 98 % vorn.\n\n**Deine Aufgabe: Zwei Winden am Skihang**\n\nZwei elektrische Winden heben dieselbe Last gleich hoch. Zwischen Motor und Seiltrommel sitzt jeweils ein Getriebe. Im Modell gelangt die gesamte elektrische Energie aus der Steckdose zum Motor. Die Angaben gelten je Fahrt:\n\n| Winde | elektrische Energie ab Steckdose | vom Motor abgegebene Energie | Energie zum Heben der Last |\n| --- | --- | --- | --- |\n| Rot | 120 kJ | 108 kJ | 69 kJ |\n| Blau | 105 kJ | 84 kJ | 69 kJ |\n\na) Vergleiche rechnerisch zuerst die Wirkungsgrade der Motoren und dann die der ganzen Winden. Gib für beide Vergleiche Nutzen, Energiebezug und Systemgrenze an.\n\nb) Wie viel Energie geht bei jeder Winde auf dem Weg vom Motor bis zur Last verloren? Erkläre damit die Reihenfolge der Winden.\n\nc) Bei Rot soll ein anderes Getriebe die Verluste verringern. Der Motor behält seinen Wirkungsgrad. Welchen Anteil seiner abgegebenen Energie muss Rot künftig mindestens zum Heben nutzen, um mit Blau gleichzuziehen? Gib einen exakten Bruch an.\n\nWenn du magst, fang mit deiner ersten Idee an. Sag mir auch gern, wo du unsicher bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e20d205f-03a4-5f96-b456-9b20460605a2"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Motoren**\n- Nutzen: vom Motor abgegebene Energie. Bezug: elektrische Energie ab Steckdose. Systemgrenze: nur der Motor.\n- Rot: η = 108/120 = 0,90. Blau: η = 84/105 = 0,80.\n- Der Motor von Rot ist besser.\n\n**a) Ganze Winden**\n- Nutzen: Energie zum Heben der Last. Bezug: elektrische Energie ab Steckdose. Systemgrenze: Motor, Getriebe und Seiltrommel zusammen.\n- Rot: η = 69/120 = 0,575. Blau: η = 69/105 = 23/35 ≈ 0,657.\n- Als ganze Winde ist Blau besser.\n\n**b)** Verlust vom Motor bis zur Last:\n- Rot: 108 − 69 = 39 kJ\n- Blau: 84 − 69 = 15 kJ\n\nDas entspricht einem Getriebewirkungsgrad von Rot 69/108 = 23/36 ≈ 0,64 und Blau 69/84 = 23/28 ≈ 0,82.\n\nDer Gesamtwirkungsgrad ist das Produkt aus Motor- und Getriebewirkungsgrad:\n- Rot: 0,90 · 0,64 ≈ 0,575\n- Blau: 0,80 · 0,82 ≈ 0,657\n\nRot hat zwar den besseren Motor, verliert aber im Getriebe mit 39 kJ deutlich mehr als Blau mit 15 kJ. Deshalb liegt Rot insgesamt hinten.\n\n**c)** Gesucht ist der Anteil x der Motorenergie, der zum Heben genutzt wird. Der Motor bleibt bei 0,90, und der Gesamtwirkungsgrad soll mindestens 23/35 sein:\n\n0,9 · x ≥ 23/35, also x ≥ (23/35) · (10/9) = 230/315 = 46/63 ≈ 0,730.\n\nProbe: Rot bräuchte für 69 kJ Hubenergie dann 69/(23/35) = 105 kJ ab Steckdose. Der Motor gäbe 0,9 · 105 = 94,5 kJ ab, und 69/94,5 = 46/63. Das passt.\n\nRot muss also mindestens 46/63 der Motorenergie zum Heben nutzen. Heute sind es nur 23/36 ≈ 0,64.",
+   "coach": [
+    "Sehr stark gerechnet, alles stimmt.\n\n- **Motoren und ganze Winden:** Du hast beide Vergleiche mit gleichem Energiebezug (Strom ab Steckdose) und passender Systemgrenze gemacht. Rot hat den besseren Motor (0,90 gegen 0,80). Als ganze Winde liegt Blau vorn (23/35 gegen 0,575).\n- **Verluste und Erklärung:** Die Verluste zwischen Motor und Last betragen bei Rot 39 kJ und bei Blau 15 kJ. Du hast damit richtig erklärt, warum die Reihenfolge kippt. Die Rechnung über Getriebewirkungsgrade (23/36 und 23/28) und das Produkt der Teilwirkungsgrade war eine schöne Ergänzung.\n- **Nötiger Anteil:** Du hast den Anteil 46/63 sauber hergeleitet und mit einer Probe bestätigt.\n\nNach meiner Einschätzung ist dieses Lernziel („Wirkungsgrade vergleichen“) damit gemeistert und gespeichert.\n\nFür heute sind noch Lernkarten zu dieser Einheit fällig. Als Nächstes käme dann das Thema „Life-Cycle-Assessment anwenden“. Passt es für dich, damit weiterzumachen, oder möchtest du noch bei den Wirkungsgraden bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3ec31fe1-e01b-5edd-bd9a-936191d67639",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Bis zum nächsten Mal, und frohe Weihnachten!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 0.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Heute ist 1 Lernkarte aus dieser Einheit fällig. Du kannst sie jetzt im Karten-Bereich üben. Sag mir Bescheid, wenn du fertig bist, dann geht es mit deinem aktiven Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "6122faf0-6718-52b3-b40d-b206a2e963ae",
+      "practiceScopeId": "620e6e93-fa1d-5c8b-acbb-f5562d1eed79",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e20d205f-03a4-5f96-b456-9b20460605a2",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Life-Cycle-Assessment anwenden\n\nStell dir vor, der Lieferwagen einer Bäckerei fährt mit Ethanol aus Zuckerrüben und trägt ein grünes Blatt auf der Tür. Ist ein Kraftstoff schon klimafreundlich, nur weil er aus Pflanzen stammt? Das klären wir mit einer vereinfachten Ökobilanz. Wichtig sind dabei drei Dinge:\n\n- **Gleiche Bezugsgröße:** Wir vergleichen eine Lieferrunde mit gleich vielen Broten auf derselben Strecke. Gleiche Tankmengen sagen wenig, weil Kraftstoffe je Liter unterschiedlich viel Energie liefern.\n- **Klare Systemgrenze:** Sie reicht vom Feld bis zum Auspuff. Der Bau des Wagens bleibt draußen.\n- **CO₂-Äquivalente:** Jedes Treibhausgas, zum Beispiel Lachgas vom gedüngten Boden, wird in die Menge CO₂ umgerechnet, die gleich stark wirkt. So lassen sich alle Beiträge addieren.\n\n**Beispiel (erfundene Zahlen für eine Runde):**\n\n| Schritt | CO₂-Äquivalente |\n| --- | --- |\n| Aufnahme beim Wachsen der Rüben | −15 kg |\n| Feldarbeit und Dünger | 2,4 kg |\n| Gärung | 5 kg |\n| Wärme zum Destillieren | 3,1 kg |\n| Transporte | 0,5 kg |\n| Auspuff | 10 kg |\n\nDie Aufnahme (−15 kg) wird durch Gärung und Auspuff (5 kg + 10 kg) wieder ausgeglichen. Übrig bleiben 2,4 + 3,1 + 0,5 = 6 kg. Das ist nicht klimaneutral. Benzin kommt in derselben Runde auf 14 kg, also belastet das Ethanol das Klima hier weniger. Allein die pflanzliche Herkunft garantiert das aber nicht.\n\n**Deine Aufgabe: Wärme fürs Freibad**\n\nEin Freibad braucht an einem kühlen Tag 600 MJ Wärme im Becken. Es kann Biogas aus Mais nutzen oder Wärme aus einer elektrischen Heizung beziehen. Alle Werte sind erfundene Modelldaten in CO₂-Äquivalenten. Zähle vom Anbau des Maises oder der Gewinnung der Rohstoffe für den Strom bis zum warmen Becken. Den Bau der Anlagen lässt du weg.\n\nBeim Biogas sind Aufnahme und spätere Abgabe des CO₂ aus dem Mais schon miteinander verrechnet. Je Megajoule Wärme im Becken bleiben 18 g für den Anbau, 12 g für die Gasanlage und 5 g für Transporte. Dazu kommt die Wirkung von Gas, das durch undichte Stellen entweicht. Dieser Wert fehlt noch. Die elektrische Heizung kommt einschließlich Stromerzeugung und aller Schritte davor auf 54 g je Megajoule Wärme im Becken.\n\n1. Stell beide Tagesbilanzen auf. Wie groß darf der fehlende Beitrag am Tag höchstens sein, damit das Biogas nicht stärker aufs Klima wirkt als die elektrische Heizung?\n2. Eine Prüfung ergibt für das entwichene Gas 13 200 g pro Tag. Welche Heizung belastet das Klima an diesem Tag weniger, und um wie viel?\n3. Eine Reparatur halbiert diesen Beitrag. Alle anderen täglichen Beiträge bleiben gleich. Die Reparatur selbst verursacht einmalig 99 000 g. Nach wie vielen gleichartigen Heiztagen hat die Einsparung gegenüber dem Weiterbetrieb ohne Reparatur genau diesen Betrag erreicht?\n\nSchreib mir gern deinen Rechenweg, nicht nur die Ergebnisse."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg**\n\n**1. Tagesbilanzen**\n- Biogas ohne den fehlenden Beitrag: (18 + 12 + 5) g/MJ = 35 g/MJ. Mit 600 MJ sind das 35 · 600 = 21 000 g.\n- Elektrische Heizung: 54 g/MJ · 600 MJ = 32 400 g.\n- Der fehlende Beitrag darf höchstens 32 400 g − 21 000 g = **11 400 g** pro Tag betragen. Bei genau 11 400 g wirken beide gleich stark.\n\n**2. Mit 13 200 g für das entwichene Gas**\n- Biogas: 21 000 g + 13 200 g = 34 200 g.\n- Elektrisch: 32 400 g.\n- 34 200 g − 32 400 g = 1 800 g. Die **elektrische Heizung** belastet das Klima an diesem Tag um **1 800 g CO₂-Äquivalente weniger**. Das passt zu Teil 1, denn 13 200 g liegen über der Grenze von 11 400 g, und 13 200 − 11 400 = 1 800.\n\n**3. Reparatur**\n- Der Beitrag halbiert sich auf 13 200 g : 2 = 6 600 g. Die Einsparung beträgt also 6 600 g pro Tag.\n- 99 000 g : 6 600 g/Tag = **15 Tage**.\n- Probe: 15 · 6 600 g = 99 000 g.\n\nNach der Reparatur liegt das Biogas bei 21 000 g + 6 600 g = 27 600 g pro Tag. Das ist weniger als die 32 400 g der elektrischen Heizung. Nach den 15 Tagen hat sich die Reparatur also gegenüber dem Weiterbetrieb ohne Reparatur ausgeglichen.",
+   "coach": [
+    "Das Lernziel „Life-Cycle-Assessment anwenden“ ist in meiner Einschätzung gemeistert und gespeichert. Deine Lösung stimmt in allen drei Teilen:\n\n- **Teil 1:** Du hast beide Tagesbilanzen sauber aufgestellt: 21 000 g beim Biogas ohne den fehlenden Beitrag und 32 400 g bei der elektrischen Heizung. Daraus ergibt sich die Grenze von 11 400 g pro Tag.\n- **Teil 2:** Mit den 13 200 g für das entwichene Gas liegt das Biogas bei 34 200 g. Die elektrische Heizung ist an diesem Tag also um 1 800 g besser. Dass du das mit der Grenze aus Teil 1 abgeglichen hast, war eine gute Kontrolle.\n- **Teil 3:** Du hast die tägliche Einsparung von 6 600 g mit dem einmaligen Reparaturbeitrag verrechnet. Das ergibt 15 Tage, und die Probe hast du gleich mitgeliefert.\n\nAls Nächstes wartet eine Prüfung: „Die letzte Fähre am Abend“. Sie behandelt den Vergleich zweier Schiffsmotoren, eine Wirkungsgradangabe und Klimabilanzen. Sie läuft wie eine schriftliche Klausur: Du bekommst alle Aufgabenteile auf einmal, arbeitest allein und gibst am Ende alles zusammen ab.\n\nPasst es für dich, mit der Prüfung weiterzumachen, oder möchtest du vorher noch etwas zur Ökobilanz fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e20d205f-03a4-5f96-b456-9b20460605a2",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d591ddbb-0ffc-5a87-840a-e6e07f8422fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d591ddbb-0ffc-5a87-840a-e6e07f8422fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die letzte Fähre am Abend\n\nDas ist eine Prüfung, die wie eine schriftliche Klausur abläuft. Du arbeitest alles allein durch und gibst am Ende einmal alles zusammen ab. Vor der Abgabe kann ich keinen Teil prüfen oder besprechen und gebe auch keine Hinweise. Du kannst höchstens **12 Punkte** erreichen. Zeig bitte deinen Rechenweg und deine Begründungen.\n\n---\n\nZwei Fähren fahren mit gleicher Ladung in derselben Zeit über einen See. Die eine fährt mit Diesel aus Erdöl. Der Motor der anderen ist für Sonnenblumenöl gebaut. Alle Angaben sind erfundene Modelldaten.\n\n**A · Zwei Antriebe im Vergleich.** Die Tabelle gilt für je eine Überfahrt. Die ersten beiden Energiespalten geben die Energie der jeweils verbrauchten Kraftstoffmenge auf zwei Arten an. Abends heizt ein Teil der Motorwärme den Fahrgastraum.\n\n| Motor | nach Heizwert | nach Brennwert | an der Schiffsschraube | im Fahrgastraum genutzte Wärme |\n| --- | --- | --- | --- | --- |\n| D für Diesel | 420 MJ | 448 MJ | 168 MJ | 28 MJ |\n| S für Sonnenblumenöl | 480 MJ | 516 MJ | 168 MJ | 36 MJ |\n\n1. Vergleiche rechnerisch die Wirkungsgrade für den reinen Antrieb auf Heizwertbasis. Sag ausdrücklich, welche Energie du als Nutzen zählst und wo deine Rechnung beginnt und endet. Um wie viel Prozent müsste der weniger effiziente Antrieb seinen bisherigen Energiebedarf je Überfahrt senken, um bei gleicher Energie an der Schraube gleichzuziehen?\n\n2. Auf einem Zettel zu S steht nur „ab Tank, abends 42,5 %“. Welche Spalten sind in die Rechnung eingegangen? Leite die Wahl aus dem Ergebnis her. Zeige auch, warum die andere Bezugsgröße ausscheidet.\n\n3. Tagsüber bleibt die Heizung aus. Der Verbrauch und die Energie an der Schraube bleiben gleich. Für die Klimabilanz liegen folgende Beiträge in Gramm CO₂-Äquivalenten je Megajoule Heizwert vor. Die Aufnahme bezieht sich auf den Kohlenstoff im Öl. Beim Anbau ist die Wirkung des Düngers enthalten. Die Flächen werden wie bisher genutzt. Den Bau der Schiffe und Anlagen lass weg.\n\n| Kraftstoff | Aufnahme aus der Luft | Anbau oder Förderung | Verarbeitung | Transport | Verbrennung |\n| --- | --- | --- | --- | --- | --- |\n| Diesel | 0 | 7 | 8 | 2 | 74 |\n| Sonnenblumenöl | −76 | 58 | 16 | 7 | 76 |\n\nStell für beide Kraftstoffe die Klimabilanz vom Rohstoff bis zur Fahrt auf. Welche Fähre schneidet je Überfahrt besser ab und um wie viel? Prüfe und begründe, ob die Reihenfolge je Megajoule dieselbe ist.\n\n**B · Weiden für ein Heizwerk.** Auf einer Wiese sollen Weiden wachsen. Durch das Umpflügen entweichen im Modell insgesamt 221 t Kohlenstoffdioxid aus dem Boden. Diese Menge würde bei weiterer Nutzung als Wiese im Boden bleiben. Über dreizehn Jahre nehmen die Weiden für das geerntete Holz insgesamt 3 120 t Kohlenstoffdioxid auf. Beim Verbrennen der Ernten setzt das Heizwerk im Jahresmittel 240 t Kohlenstoffdioxid frei. Anbau, Ernte und Fahrten verursachen zusammen im Mittel jährlich 9 t an CO₂-Äquivalenten. Weitere Beiträge gibt es im Modell nicht.\n\nIm Entwurf für einen Aushang steht: „Die Weiden binden so viel Kohlenstoffdioxid, wie beim Verbrennen des Holzes entsteht. Damit ist unsere Wärme über die dreizehn Jahre insgesamt klimaneutral.“\n\n4. Prüfe beide Sätze. Belege dein Urteil mit der mittleren jährlichen Bilanz über die dreizehn Jahre für das gesamte Vorhaben.\n\n---\n\nSende mir deine vollständige Lösung gern in einer Nachricht. Wenn du nur einen Teil hast, kannst du ihn auch so abgeben. Er wird dann bewertet, wie er vorliegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d591ddbb-0ffc-5a87-840a-e6e07f8422fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Lösung: Die letzte Fähre am Abend**\n\n**A1: Wirkungsgrade (Heizwertbasis, reiner Antrieb)**\n- Als Nutzen zähle ich nur die Energie an der Schiffsschraube. Die Fahrgastraumwärme zähle ich nicht. Die Rechnung beginnt bei der Energie des Kraftstoffs nach Heizwert und endet an der Schraube.\n- D: η = 168 MJ / 420 MJ = 0,40, also 40 %.\n- S: η = 168 MJ / 480 MJ = 0,35, also 35 %.\n- S ist der weniger effiziente Antrieb. Für 168 MJ an der Schraube müsste S mit dem Wirkungsgrad von D auskommen: 168 / 0,40 = 420 MJ.\n- Senkung: (480 − 420) / 480 = 60 / 480 = 0,125. Der Energiebedarf von S müsste also um **12,5 %** sinken.\n\n**A2: Zettel „ab Tank, abends 42,5 %“**\n- Genutzt sind die Schraubenenergie und die Fahrgastraumwärme: 168 MJ + 36 MJ = 204 MJ.\n- Bezogen auf den Heizwert: 204 / 480 = 0,425, also 42,5 %. Das passt genau.\n- Bezogen auf den Brennwert: 204 / 516 = 0,395, also etwa 39,5 %. Das passt nicht. Für 42,5 % bräuchte man 0,425 · 516 ≈ 219 MJ Nutzen, und diese Zahl steht nirgends in der Tabelle.\n- Auch Schraube allein ergibt 168/480 = 35 % bzw. 168/516 = 32,6 %. Beides ist nicht 42,5 %.\n- **Eingegangen sind also die Spalten „nach Heizwert“, „an der Schiffsschraube“ und „im Fahrgastraum genutzte Wärme“.** Die Brennwertspalte scheidet aus.\n\n**A3: Klimabilanz je Überfahrt (tagsüber, gleicher Verbrauch)**\n- Diesel je MJ: 0 + 7 + 8 + 2 + 74 = 91 g/MJ. Je Überfahrt: 420 MJ · 91 g/MJ = 38 220 g.\n- Sonnenblumenöl je MJ: −76 + 58 + 16 + 7 + 76 = 81 g/MJ. Je Überfahrt: 480 MJ · 81 g/MJ = 38 880 g.\n- Die **Dieselfähre schneidet besser ab**, und zwar um 38 880 g − 38 220 g = **660 g CO₂-Äquivalente** je Überfahrt.\n- Je Megajoule ist die Reihenfolge umgekehrt: Sonnenblumenöl hat 81 g/MJ, Diesel 91 g/MJ. Die Reihenfolge ist also **nicht dieselbe**.\n- Grund: Motor S braucht für dieselbe Schraubenenergie 60 MJ mehr Kraftstoff (480 statt 420 MJ). Dieser Mehrverbrauch überkompensiert den Vorteil von 10 g/MJ. Kontrolle: 480 · 81 = 38 880 und 420 · 91 = 38 220.\n\n**B4: Weidenprojekt**\nBilanz über 13 Jahre insgesamt:\n- Boden (Umpflügen): +221 t\n- Aufnahme durch die Weiden: −3 120 t\n- Verbrennung: 240 t/a · 13 = +3 120 t\n- Anbau, Ernte, Fahrten: 9 t/a · 13 = +117 t\n- Summe: 221 − 3 120 + 3 120 + 117 = **+338 t** CO₂-Äquivalente.\n- Mittel pro Jahr: 338 t / 13 = **+26 t pro Jahr**. Das ist eine Nettobelastung.\n\nBeurteilung der Sätze:\n- **Satz 1** („Die Weiden binden so viel Kohlenstoffdioxid, wie beim Verbrennen entsteht“) ist **richtig**. Die Aufnahme beträgt 3 120 t, die Verbrennung 13 · 240 t = 3 120 t.\n- **Satz 2** („Damit ist unsere Wärme insgesamt klimaneutral“) ist **falsch**. Aufnahme und Verbrennung heben sich zwar auf, aber das Vorhaben verursacht zusätzlich 221 t aus dem Boden und 117 t durch Anbau, Ernte und Fahrten. Das ergibt 338 t netto, also 26 t pro Jahr. Der Schluss von Satz 1 auf Satz 2 ist nicht zulässig, weil die Systemgrenze der Aussage zu eng gezogen ist.\n\nDies ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Die letzte Fähre am Abend“ mit **12 von 12 Punkten** bestanden. In meiner Einschätzung ist das Ziel damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1 (3/3):** Du hast die Wirkungsgrade von Tank bis Schraube auf Heizwertbasis richtig verglichen: D hat 40 % und S hat 35 %. Dein Nutzen und deine Systemgrenze waren klar benannt. Die nötige Senkung von 12,5 % hast du auf den bisherigen Verbrauch von S bezogen.\n- **A2 (3/3):** Aus den 42,5 % hast du richtig auf 204 MJ geschlossen, also Schraube plus Fahrgastraumwärme bei Heizwertbezug. Auf Brennwertbasis kommst du nur auf etwa 39,5 %. Dass 219 MJ Nutzen nirgends in der Tabelle stehen, war ein sauberer Beleg dafür, dass diese Bezugsgröße ausscheidet.\n- **A3 (3/3):** Du hast 91 g/MJ für Diesel und 81 g/MJ für Sonnenblumenöl berechnet, daraus 38 220 g und 38 880 g je Überfahrt. Den Wechsel der Reihenfolge hast du über den höheren Energiebedarf von S erklärt und den Vorsprung von D mit 660 g beziffert.\n- **B (3/3):** Du hast gezeigt, dass Satz 1 stimmt und Satz 2 nicht. Nach dem Ausgleich von Aufnahme und Verbrennung bleiben 221 t aus dem Boden und 117 t aus dem Betrieb. Das sind 338 t, im Mittel 26 t pro Jahr. Dass die Systemgrenze der Aussage zu eng gezogen ist, hast du ebenfalls benannt.\n\nDie Musterlösung kommt bei allen Teilen zu denselben Ergebnissen wie du. Bei B rechnet sie nur anders herum: Sie teilt die 221 t auf 13 Jahre auf (17 t pro Jahr) und addiert 9 t, kommt also auch auf 26 t pro Jahr.\n\nDu hast damit alle drei Ziele dieser Einheit gemeistert. Im Moment ist kein weiteres Lernziel aktiv.\n\nMöchtest du mit dem Lernen weitermachen, oder soll es das für heute gewesen sein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d591ddbb-0ffc-5a87-840a-e6e07f8422fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d591ddbb-0ffc-5a87-840a-e6e07f8422fd",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d591ddbb-0ffc-5a87-840a-e6e07f8422fd",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 17
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine kurze Frage zu B habe ich noch: Beim Rechnen über die Gesamtmenge habe ich 338 t geteilt durch 13 genommen, die Musterlösung teilt nur die 221 t auf. Ist das immer gleichwertig, oder gibt es Fälle, in denen die Wahl der Aufteilung das Ergebnis verändert?\n\nDanach möchte ich gern weiterlernen und mit dem nächsten Thema anfangen, ich habe heute noch Zeit.",
+   "coach": [
+    "**Zur Frage:** Dass beide Wege dasselbe Ergebnis liefern, ist kein Zufall. Der Mittelwert über 13 Jahre ist linear: Der Mittelwert einer Summe ist die Summe der Mittelwerte. Es spielt also keine Rolle, ob du erst die 338 t bildest und dann durch 13 teilst oder jeden Posten einzeln durch 13 teilst. Du kommst immer auf 26 t pro Jahr, solange alles über denselben Zeitraum gemittelt wird.\n\nDie Wahl der Aufteilung ändert das Ergebnis nur in diesen Fällen:\n\n- **Unterschiedliche Zeiträume:** Teilst du einen Posten durch 13 und einen anderen durch einen anderen Zeitraum, etwa den Boden-Ausstoß durch 10 Jahre, dann stimmt der Mittelwert nicht mehr. Alle Posten brauchen denselben Bezugszeitraum.\n- **Gewichtung nach Zeitpunkt:** Wenn frühe und späte Emissionen nicht gleich zählen sollen (etwa über Zeithorizonte von CO₂-Äquivalenten oder eine Abzinsung), reicht der einfache Mittelwert nicht. Im Modell hier zählt jede Tonne gleich.\n- **Zeitverlauf:** Der Mittelwert verdeckt, wann etwas passiert. Die 221 t aus dem Boden entweichen sofort. Die Weiden binden ihr CO₂ erst nach und nach. In den ersten Jahren ist die Bilanz also deutlich schlechter als 26 t pro Jahr. Ob das für eine Bewertung wichtig ist, hängt von der Fragestellung ab.\n\n**Wie es weitergeht:** Aktuell ist kein Lernziel aktiv, und der Plan liefert keinen automatischen Vorschlag. Dein Lernbereich hat noch offene Bereiche. Diese Bereiche kann ich für dich als Schwerpunkt wählen:\n\n- **Fette und Kraftstoffe**: der Bereich, in dem du gerade gearbeitet hast\n- **Erweiterungen ohne festes Halbjahr**\n- **Sekundarstufe II**\n- **Chemie**, als gesamtes Fach\n\nWelchen möchtest du? Am nahtlosesten wäre „Fette und Kraftstoffe“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke dir, die Erklärung hilft mir sehr: Die Linearität des Mittelwerts und die drei Fälle, in denen die Aufteilung doch etwas ändert, leuchten mir ein.\n\nIch möchte gern weiterlernen und wähle den Bereich **Fette und Kraftstoffe**, so wie du es als nahtlosesten Schritt empfohlen hast.",
+   "coach": [
+    "Dein aktives Lernziel: Fette über Struktur und Eigenschaften erklären\n\nIn der Küche sind es 20 °C. Das Olivenöl läuft vom Löffel, das Kokosfett musst du abstechen. Beides stammt aus Pflanzen. Warum ist das eine flüssig und das andere fest?\n\n**Der Bau eines Fetts**\n- Glycerin, HO–CH₂–CH(OH)–CH₂–OH, hat drei Hydroxygruppen. Jede kann mit einer Fettsäure zum Ester reagieren, dabei werden drei Wassermoleküle frei.\n- Am Glycerin sitzen dann drei Fettsäurereste. An jeder Stelle liest du die Estergruppe –O–CO–. Das Ganze heißt **Triacylglycerid**, und die drei Reste können verschieden sein.\n- Gibt es in der Kette nur Einfachbindungen, ist der Rest **gesättigt**. Schon eine C=C-Doppelbindung macht ihn **ungesättigt**.\n- Bei einer **cis**-Doppelbindung liegen die weiterführenden Kettenstücke auf derselben Seite, und die Kette knickt ab. Bei **trans** liegen sie auf entgegengesetzten Seiten, und die Kette bleibt fast gestreckt.\n\n**Zurück zur Küche**\n- **Olivenöl:** Etwa 70 % der Fettsäuremasse sind Ölsäure, und jeder Ölsäurerest hat einen cis-Knick. Die Ketten liegen nur auf kurzen Strecken eng beieinander. Die Van-der-Waals-Kräfte halten die Moleküle daher weniger fest zusammen, und das Öl ist schon bei Küchentemperatur flüssig.\n- **Kokosfett:** Etwa 90 % der Fettsäuremasse sind gesättigt. Die Reste können sich dicht aneinanderlegen, darum ist das Fett fest. Fast die Hälfte ist Laurinsäure mit nur zwölf Kohlenstoffatomen. Kürzere Ketten bieten weniger Berührungsfläche, deshalb schmilzt Kokosfett schon bei etwa 23 bis 26 °C.\n- **Schmelzbereich:** Natürliche Fette sind Gemische, und manche Kristalle schmelzen früher als andere. Beim Schmelzen wird nur die Anziehung zwischen den Molekülen überwunden. Esterbindungen reißen dabei nicht.\n\n**Deine Aufgabe: Zweimal dieselbe Summenformel**\n\nZwei reine Fettsäuren haben die Summenformel C₁₈H₃₄O₂. Bei beiden sitzt eine Doppelbindung zwischen dem neunten und dem zehnten Kohlenstoffatom. Bei Ölsäure liegen die Kettenstücke auf derselben Seite, bei Elaidinsäure auf entgegengesetzten Seiten. Eine Säure schmilzt bei etwa 14 °C, die andere bei etwa 44 °C.\n\n1. Ordne die Schmelztemperaturen zu. Begründe, warum das Zählen der Doppelbindungen hier nicht reicht.\n2. An einem Glycerinmolekül reagieren zwei Hydroxygruppen mit je einem Molekül Elaidinsäure. Die dritte bleibt frei. Ist das Produkt ein Triacylglycerid? Begründe und beschreibe, wie daraus mit Palmitinsäure, einer gesättigten Fettsäure, ein Triacylglycerid werden kann.\n3. Im fertigen Triester ersetzt du in Gedanken die beiden Elaidinsäurereste durch Ölsäurereste. Wie dürfte sich die Schmelztemperatur ändern? Kannst du dafür einen Wert aus der Aufgabe übernehmen? Begründe beides.\n\nSchreib mir gern auch deine Begründungen auf, nicht nur die Zuordnungen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:42e4456a-65c9-50c8-8dea-9730227f169b"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9d97f628-c3ea-5dc0-8723-b17b16297af3"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2f3cdec5-f845-5b0f-841e-8b1d47de0281",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 2.7
+   }
+  }
+ ]
+}
