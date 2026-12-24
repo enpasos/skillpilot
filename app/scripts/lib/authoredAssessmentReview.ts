@@ -206,8 +206,9 @@ export const physicsBlockRecords = (root: string): BlockRecord[] =>
 
 /**
  * The replay pins the complete raw edition, including the exact parts and passing mark. A task has its review in a
- * folder of its own or, since 22 December 2026, in the readings of its building block. A task that a new edition has
- * replaced stays with its block as an exercise.
+ * folder of its own or, since 22 December 2026, in the readings of its building block. A review folder proves only the
+ * edition it was written for: once such a task is corrected, the readings of its block have to prove it. A task that a
+ * new edition has replaced stays with its block as an exercise.
  */
 export function checkPhysicsAssessmentReleases(root: string, physics: SkillLandscape, graph: UnitGraph,
   blocks: ReviewBlock[], releases: { goalId: string; releasedSha256: string }[], records = physicsBlockRecords(root)) {
@@ -230,14 +231,17 @@ export function checkPhysicsAssessmentReleases(root: string, physics: SkillLands
       source: 'assessments/physik/' + folder + '/author-assessment.json',
     }
     const review = 'quality/learning-units/physics-' + folder + '/'
-    if (existsSync(resolve(root, base, review, 'assessment.md'))) {
+    const ownReview = existsSync(resolve(root, base, review, 'assessment.md'))
+    if (ownReview && JSON.parse(reader(root)(review + 'assessments.actual.json'))[0].releasedSha256 === digest(task)) {
       checkAuthoredAssessment(root, physics,
         { ...edition, review, material: 'materials/physics/' + name + '.json' }, graph, exercises)
       continue
     }
     const preparations = task.requires.includes(arrowGoalId) && !block.goalIds.includes(arrowGoalId) ? [arrowGoalId] : []
     const { exam } = checkEdition(reader(root), physics, graph, edition, preparations)
-    assert(exam.reviewNote?.includes(base + blockEvidence + 'review.json'), task.id + ' / review reference')
+    // The note of a corrected task still names the review of its first edition; the block below proves the current one.
+    assert(exam.reviewNote?.includes(ownReview ? base + review + 'assessment.md' : base + blockEvidence + 'review.json'),
+      task.id + ' / review reference')
     const accepted = records.filter(row => row.unitId === block.id && row.criterion === 'acceptance' && row.result === 'confirmed')
     assert(accepted.length, task.id + ' / its building block was not accepted by an independent reader')
     for (const row of accepted) assert(existsSync(resolve(root, base, blockEvidence, row.file)), row.file)

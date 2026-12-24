@@ -923,9 +923,13 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
   const decks = motionCourse(root, inputs, 'physik', '951d44b62fc5b281dbc8d67841849b6927b7926ec2fa866958764aff17532723', 'wagenfahrt-stapel')
   // Two card texts and the neighbours of one exercise folder changed after all placements above.
   const reading = motionCourse(root, inputs, 'physik', '684d0133d800d24a8435b09d652160d0ba3f9d41cdee6078e74f8d8d6cddac51', 'wagenfahrt-karte')
-  if (!math || !physics || !reading) return []
-  return individualReviews(root, unit, inputs).flatMap(latest => {
+  // Corrected pictures of goals around the unit, one exercise text and the punctuation of one goal.
+  const pictures = motionCourse(root, inputs, 'physik', 'bab2e6538a972fde59f985ba1b1121e402144051fce228bb9ff59c8439dd5faf', 'wagenfahrt-bilder')
+  if (!math || !physics || !reading || !pictures) return []
+  return individualReviews(root, unit, inputs).flatMap(newest => {
     // Every earlier edition is replayed with the neighbours it was signed with.
+    const latest = previousCoursePath(newest, pictures)
+    if (!latest) return []
     const observed = previousCoursePath(latest, reading)
     if (!observed) return []
     const intermediate = previousCoursePath(observed, physics)
@@ -972,10 +976,12 @@ export function motionReviews(root: string, unit: UnitInput, inputs: Verificatio
       if (!extended || !decks?.profiles[key]) return []
       const placed = courseReview(extended, observed, decks)
       const answered = placed && courseReview(placed, latest, reading)
-      return answered ? [answered] : []
+      const drawn = answered && courseReview(answered, newest, pictures)
+      return drawn ? [drawn] : []
     }
     const answered = courseReview(currentReview, latest, reading)
-    return answered ? [answered] : []
+    const drawn = answered && courseReview(answered, newest, pictures)
+    return drawn ? [drawn] : []
   })
 }
 

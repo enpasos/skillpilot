@@ -1963,7 +1963,10 @@ class Normalizer:
                 latest_goal, earliest_place = max(prerequisite_places, key=lambda item: self.placement_rank(item[1]))
                 if self.placement_rank(earliest_place) > self.placement_rank(place):
                     place = earliest_place
-                if required_at and self.placement_rank(earliest_place) > self.placement_rank(required_at):
+                # A repair pass places only the missing atoms. The published ones are still
+                # in a replayed, not yet regrouped order here; the final view is checked whole.
+                if (only is None or atom in only) and required_at \
+                        and self.placement_rank(earliest_place) > self.placement_rank(required_at):
                     self.learning_window_conflicts.append(dict(viewId=view['viewId'], goalId=atom,
                         prerequisiteGoalId=latest_goal, afterPlace=list(earliest_place),
                         requiredByPath=paths[atom], beforePlace=list(required_at)))
