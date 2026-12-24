@@ -86,7 +86,9 @@ Je zwei unabhängige KI-Prüfungen haben die Beschreibungen im geänderten Lernk
 
 Bei „Reduzierende Kohlenhydrate nachweisen und erklären“ schlug eine Prüfung vor, die Umlagerung der Fructose in den Text zu nehmen. Sie bleibt der Lektion überlassen, weil der Text sonst einen Schritt verlangt, den die Aufgabe nicht prüft.
 
-Die Prüfungen stehen in fünf Bündeln. Jedes enthält beide Lesungen und die Zusammenführung mit den zurückgestellten Zielen: [erstes](chemie-q1-20261223-v1/synthesis-authoring.json), [zweites](chemie-q1-20261223-v2/synthesis-authoring.json), [drittes](chemie-q1-20261223-v3/synthesis-authoring.json), [viertes](chemie-q1-20261223-v4/synthesis-authoring.json) und [fünftes Bündel](chemie-q1-20261223-v5/synthesis-authoring.json).
+Die Prüfungen stehen in sechs Bündeln. Jedes enthält beide Lesungen und die Zusammenführung mit den zurückgestellten Zielen: [erstes](chemie-q1-20261223-v1/synthesis-authoring.json), [zweites](chemie-q1-20261223-v2/synthesis-authoring.json), [drittes](chemie-q1-20261223-v3/synthesis-authoring.json), [viertes](chemie-q1-20261223-v4/synthesis-authoring.json), [fünftes](chemie-q1-20261223-v5/synthesis-authoring.json) und [sechstes Bündel](chemie-q1-20261224-v6/synthesis-authoring.json).
+
+Das sechste Bündel gehört zu „Esterbildung aus Beobachtungen ableiten“. Das Lernziel bekam ein neues Bild, und seine frühere Prüfung galt nur für die Fassung mit dem alten. Beide Lesungen ließen den Text unverändert.
 
 ## Was offen bleibt
 
@@ -96,6 +98,6 @@ Die Prüfungen stehen in fünf Bündeln. Jedes enthält beide Lesungen und die Z
 
 ## Nachweise
 
-Die Anwendungsfälle aller 35 Lernziele stehen in [positive-evidence](positive-evidence/). Der [Lernkartenbericht](../voraussetzungen/recall-and-atomicity/M.current.report.md) nennt die geprüften Sichten, Karten und Ursprünge. Die [Bildprüfung](visual/README.md) behandelt die geänderten Texte und die neu gezeichneten Bilder.
+Die Anwendungsfälle aller 35 Lernziele stehen in [positive-evidence](positive-evidence/). Bei zehn Lernzielen, die danach nur ein neues Bild bekamen, sind sie [unverändert übernommen](positive-evidence/unchanged-after-pictures.review.jsonl). Der [Lernkartenbericht](../voraussetzungen/recall-and-atomicity/M.current.report.md) nennt die geprüften Sichten, Karten und Ursprünge. Die [Bildprüfung](visual/README.md) behandelt die geänderten Texte und die neu gezeichneten Bilder.
 
 Die KI-Prüfungen dokumentieren die Qualitätssicherung. Eine Erprobung mit Lernenden und ein Nachweis der Lernwirksamkeit bleiben offen.
