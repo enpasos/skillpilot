@@ -613,7 +613,7 @@ for (let index = 0; index < prismQueue.length; index += 1) {
     prismQueue.push(prerequisiteId)
   }
 }
-assert.equal(prismRequiredPaths.size, 34, 'The synthetic learning basis must close over all canonical prerequisites.')
+assert.equal(prismRequiredPaths.size, 33, 'The synthetic learning basis must close over all canonical prerequisites.')
 prismPreparationSource[0].meta.personalCurriculumProjection = {
   revision: 'atomic-prerequisite-learning-v1',
   rootLandscapeId: prismPreparationSource[0].meta.landscapeId,

@@ -3,16 +3,18 @@
 """Project the shared circuit blocks after the established source and duration cuts."""
 from contextlib import contextmanager
 from copy import deepcopy
+import fcntl
 from functools import cache
 import gzip
 import hashlib
 import json
 from pathlib import Path
 from generate_physics_partial_orders import calendar_barrier, course_seeds, partial_order
-from math_course_predecessor import math_course_editions
-from physics_course_predecessor import catalog_before_physics_course
+from math_course_predecessor import former_math_requires, math_course_editions
+from physics_course_predecessor import catalog_before_physics_course, former_physics_requires
 
 BASIS = Path(__file__).with_name("config") / "physics-circuit-predecessor.json"
+REVISIONS = Path(__file__).with_name("config") / "physics-prerequisite-revisions.json"
 VOLTAGE = "53196a71-9dbd-4835-b2f9-ff21b8a8962c"
 CAPACITOR = "0b4f2020-8486-5372-9cb9-6e59f698ac2d"
 EQUATION = "330808f6-789a-583d-86df-e271a7683d8b"
@@ -27,6 +29,8 @@ AFTER = {
 FLASH = "cf93e0c9-f911-5305-af90-07dbb5c9f6fa"
 PREPARATION = "physics-change-and-accumulation-preparation"
 FLASH_SECTION = "physics-change-and-accumulation"
+# The essentials deck closes the first stage that teaches one of its goals, as in the national course.
+ESSENTIALS = "d01eab0c-35d5-5b3f-b683-4e591dc19b00"
 NEW_IDS = frozenset(i for ids in AFTER.values() for i in ids) | {FLASH}
 
 
@@ -73,6 +77,45 @@ def by_order(items, pairs):
                 break
         else:
             raise ValueError("Invalid circuit source order")
+
+
+def undo(view, receipt):
+    """Take out the places of one edition and give the earlier places and orders back."""
+    result = deepcopy(view)
+    rows = list(walk(result["rootNodes"]))
+    if any(not (0 <= i < len(rows)) for key in ("inserted", "earlierAcquisitions") for i in receipt[key]):
+        raise ValueError("Invalid circuit places in " + view["viewId"])
+    extra = {id(rows[i]) for i in receipt["inserted"]}
+    for index in receipt["earlierAcquisitions"]:
+        rows[index]["acquisitionPlacement"] = True
+    orders = receipt.get("earlierOrders", {})
+    for row in rows:
+        if "children" in row:
+            row["children"][:] = [child for child in row["children"] if id(child) not in extra]
+        if row.get("id") in orders:
+            row["childOrder"] = orders[row["id"]]
+    if fingerprint(result) != receipt["beforeSha256"]:
+        raise ValueError("Invalid circuit edition in " + view["viewId"])
+    return result
+
+
+def revisions():
+    """One receipt per Land view whose preparations changed with a corrected prerequisite."""
+    return json.loads(REVISIONS.read_text())["views"]
+
+
+def settle_revisions(authored, write=False):
+    """Keep one receipt per authored view. A view without a change needs none. Two Laender may be written at once."""
+    with REVISIONS.open("r+") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        saved = json.load(handle)["views"]
+        receipts = {key: receipt for key, receipt in sorted({**saved, **authored}.items()) if receipt}
+        if receipts != saved:
+            if not write:
+                raise ValueError("Stale receipts of corrected Physics prerequisites")
+            handle.seek(0)
+            handle.write(json.dumps({"schemaVersion": 1, "views": receipts}, ensure_ascii=False, indent=1) + "\n")
+            handle.truncate()
 
 
 def closure(goals):
@@ -169,7 +212,8 @@ def _national_predecessors():
 def physics_view_before_physics_course(view):
     """Return the course after the Mathematics changes and before the Physics changes."""
     if view["scope"].get("jurisdiction"):
-        return _restore_places(view, _retired_physics_places)
+        receipt = revisions().get(view["viewId"])
+        return _restore_places(undo(view, receipt) if receipt else view, _retired_physics_places)
     # Saved plans refer to the original national tree, before either prerequisite change.
     previous = json.loads(_national_predecessors()[view["viewId"] + ".view.json"])
     if any(view[key] != previous[key] for key in ("viewId", "landscapeId", "scope")):
@@ -183,9 +227,16 @@ def physics_view_before_physics_course(view):
 
 class CircuitProjection:
     def __init__(self, goals, role_atoms, basis=None):
+        self.graph = goals
         self.basis = basis if basis is not None else json.loads(BASIS.read_text())
-        self.current_requires = closure(goals.copy())
         root = BASIS.parents[2]
+        # The published Land courses know the prerequisites before they were corrected.
+        self.live = goals.copy()
+        self.current_requires = closure(self.live)
+        former = {**former_math_requires(root), **former_physics_requires(root)}
+        self.course = {**self.live, **{key: dict(goals[key], requires=requires) for key, requires in former.items()}}
+        self.course_requires = closure(self.course)
+        self.revisions = {}
 
         def read_catalog(subject):
             path = root / f"curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_{subject}.de.json"
@@ -253,15 +304,65 @@ class CircuitProjection:
             prerequisites.cache_clear()
 
     def author(self, previous, trace=None):
-        """Replay the published editions in order, preserving every Land course identity."""
+        """Replay the published editions in order, then settle what corrected prerequisites demand."""
+        view = self._publish(previous, trace)
+        return self._revise(view) if view["scope"].get("jurisdiction") else view
+
+    def _publish(self, previous, trace=None):
         view = self._author_circuit(previous, trace)
         self._retire(view, self.math_requires, _retired_math_places)
         _national_math_order(view)
         if not view["scope"].get("jurisdiction"):
             from canonical_school_course import project
             return project(view)
-        self._retire(view, self.current_requires, _retired_physics_places)
+        self._retire(view, self.course_requires, _retired_physics_places)
         return self._named(view)
+
+    @contextmanager
+    def _known_essentials(self):
+        """The signed source placements predate the deck. Its own entry still has to be readable there."""
+        added = ESSENTIALS in self.live and ESSENTIALS not in self.graph
+        if added:
+            self.graph[ESSENTIALS] = self.live[ESSENTIALS]
+        try:
+            yield
+        finally:
+            if added:
+                del self.graph[ESSENTIALS]
+
+    def _revise(self, published):
+        """Teach a newly required preparation before its first use. Every published section and target stays."""
+        with self._known_essentials():
+            return self._revised(published)
+
+    def _revised(self, published):
+        view = deepcopy(published)
+        raw = self.roles(view)["target"]
+        seeds = course_seeds(raw, self.live, view["scope"])
+        extra, admitted = set(), set()
+        if ESSENTIALS not in raw and (stage := self._essentials_stage(view, seeds)) is not None:
+            stage["children"].append({"kind": "goalEntry", "goalId": ESSENTIALS})
+            extra.add(id(stage["children"][-1]))
+            admitted.add(ESSENTIALS)
+        former = seeds | {p for key in seeds for p in self.course_requires(key)}
+        learning = seeds | admitted | {p for key in seeds | admitted for p in self.current_requires(key)}
+        receipt = self._settle(view, raw | admitted, former, learning, (self.course, self.course_requires),
+                               (self.live, self.current_requires), extra, admitted)
+        changed = any(receipt.values())
+        self.revisions[view["viewId"]] = {"beforeSha256": fingerprint(published), **receipt} if changed else None
+        return view
+
+    def _essentials_stage(self, view, seeds):
+        """The stage of this view that first teaches a goal with a card of the lower secondary essentials."""
+        if ESSENTIALS not in self.live:
+            return None
+        from canonical_school_course import card_origins
+        origins = card_origins(self.live[ESSENTIALS]) & seeds
+        for root in view["rootNodes"]:
+            for stage in root.get("children", ()):
+                if stage["kind"] == "structure" and self.roles({"rootNodes": [stage]})["target"] & origins:
+                    return stage
+        return None
 
     def _retire(self, view, requires, prior_places):
         raw = self.roles(view)["target"]
@@ -291,15 +392,7 @@ class CircuitProjection:
         target = old | admitted
         prior_learning = old | {p for key in old for p in self.old_requires(key)}
         learning = target | {p for key in target for p in self.requires(key)}
-        previous_support = prior_learning - raw
-        raw |= admitted
-        support = learning - raw
-        needed = support - previous_support
-        retired = previous_support - support
-        existing = [i["goalId"] for i in walk(roots) if i.get("acquisitionPlacement")]
-        if len(set(existing)) != len(existing) or set(existing) != previous_support:
-            raise ValueError("Unverified earlier placement in " + view["viewId"])
-        extra, demoted, inserted = set(), set(), set()
+        extra, inserted = set(), set()
         for parent in walk(roots):
             if "children" not in parent:
                 continue
@@ -319,6 +412,27 @@ class CircuitProjection:
 
         if FLASH in admitted:
             place_transfer(roots, extra)
+        # In a stand-alone national Physics course the mathematical tools must be available by Q3.
+        # Only move preparations still absent at the end of Q3. The Land calendars stay independent.
+        national_transfer = FLASH in admitted and not view["scope"].get("jurisdiction")
+        receipt = self._settle(view, raw | admitted, prior_learning, learning, (self.previous, self.old_requires),
+                               (self.goals, self.requires), extra, admitted, national_transfer)
+        if trace is not None:
+            trace.update({"beforeSha256": fingerprint(previous), **receipt})
+        return view
+
+    def _settle(self, view, raw, prior_learning, learning, old, new, extra, admitted=frozenset(), national_transfer=False):
+        """Give every preparation of the new graph its single learning place before the first use, moving nothing else."""
+        (former, old_requires), (goals, requires) = old, new
+        roots = view["rootNodes"]
+        previous_support = prior_learning - (raw - admitted)
+        support = learning - raw
+        needed = support - previous_support
+        retired = previous_support - support
+        existing = [i["goalId"] for i in walk(roots) if i.get("acquisitionPlacement")]
+        if len(set(existing)) != len(existing) or set(existing) != previous_support:
+            raise ValueError("Unverified earlier placement in " + view["viewId"])
+        demoted = set()
         selected = learning & raw
         def atoms(row):
             if row.get("acquisitionPlacement"):
@@ -327,7 +441,7 @@ class CircuitProjection:
                 return set()
             if "children" in row:
                 return {key for child in row["children"] for key in atoms(child)}
-            if row["kind"] == "goalEntry" or not self.goals[row["goalId"]].get("contains"):
+            if row["kind"] == "goalEntry" or not goals[row["goalId"]].get("contains"):
                 return {row["goalId"]} & selected
             return self.roles({"rootNodes": [row]})["target"] & selected
 
@@ -337,11 +451,7 @@ class CircuitProjection:
             promoted.update(wanted & previous_support)
             placed.update(wanted)
             return [{"kind": "goalEntry", "goalId": i, "projectionRole": "prerequisiteOnly", "acquisitionPlacement": True}
-                    for i in sorted(wanted, key=lambda a: (len(self.requires(a)), a))]
-
-        # In a stand-alone national Physics course the mathematical tools must be available by Q3.
-        # Only move preparations still absent at the end of Q3. The Land calendars stay independent.
-        national_transfer = FLASH in admitted and not view["scope"].get("jurisdiction")
+                    for i in sorted(wanted, key=lambda a: (len(requires(a)), a))]
 
         def visit(items, pairs=()):
             additions = {}
@@ -349,7 +459,7 @@ class CircuitProjection:
                 if "children" in row:
                     visit(row["children"], row.get("childOrder", {}).get("after", ()))
                     if national_transfer and row["id"] == "physics-q3":
-                        pending = (self.requires(FLASH) & support) - placed
+                        pending = (requires(FLASH) & support) - placed
                         if pending:
                             section = {"kind": "structure", "id": PREPARATION, "label": "Änderungsraten und Bestände",
                                        "children": prepare(pending)}
@@ -364,16 +474,16 @@ class CircuitProjection:
                     continue
                 wanted = set()
                 for atom in atoms(row):
-                    demand = self.requires(atom)
-                    previous_demand = self.old_requires(atom) if atom not in NEW_IDS else set()
+                    demand = requires(atom)
+                    previous_demand = old_requires(atom) if atom not in admitted else set()
                     wanted |= (demand & needed) | ((demand - previous_demand) & support)
                     # A formerly transitive skill can become a direct first use when an intermediate drops out.
-                    if atom not in NEW_IDS:
-                        wanted |= (set(self.goals[atom]["requires"]) - set(self.previous[atom]["requires"])) & support
+                    if atom not in admitted:
+                        wanted |= (set(goals[atom]["requires"]) - set(former[atom]["requires"])) & support
                 wanted -= placed
                 if wanted:
                     # Move only as much as has to precede the newly exposed use, in prerequisite order.
-                    wanted |= {p for i in wanted for p in self.requires(i) if p in support and p not in placed}
+                    wanted |= {p for i in wanted for p in requires(i) if p in support and p not in placed}
                     additions[id(row)] = prepare(wanted)
                     extra.update(map(id, additions[id(row)]))
                 if row.get("acquisitionPlacement"):
@@ -390,40 +500,28 @@ class CircuitProjection:
                 continue
             pairs = node["childOrder"]["after"]
             previous_pairs = [(p["unit"], p["after"]) for p in pairs]
-            order, _ = partial_order(node["children"], atoms, lambda a: self.goals[a].get("requires", ()), previous_pairs)
+            order, _ = partial_order(node["children"], atoms, lambda a: goals[a].get("requires", ()), previous_pairs)
             if set(previous_pairs) != {(p["unit"], p["after"]) for p in order["after"]}:
                 orders[node["id"]] = node["childOrder"]
                 node["childOrder"] = order
-        if trace is not None:
-            trace.update({
-                "beforeSha256": fingerprint(previous),
-                "inserted": [i for i, row in enumerate(walk(roots)) if id(row) in extra],
-                "earlierAcquisitions": [i for i, row in enumerate(walk(roots)) if id(row) in demoted],
-            })
-            if orders:
-                trace["earlierOrders"] = orders
-        return view
+        receipt = {
+            "inserted": [i for i, row in enumerate(walk(roots)) if id(row) in extra],
+            "earlierAcquisitions": [i for i, row in enumerate(walk(roots)) if id(row) in demoted],
+        }
+        if orders:
+            receipt["earlierOrders"] = orders
+        return receipt
 
-    def source(self, view):
-        """Recover the exact previous edition, including the original display order and template flags."""
+    def source(self, view, verify=True):
+        """Recover the exact previous edition, including the original display order and template flags.
+
+        A writing pass skips the replay: a newly corrected prerequisite has not reached the stored view yet.
+        """
         receipt = self.basis["views"][view["viewId"]]
         if fingerprint(view) == receipt["beforeSha256"]:
             return view
         result = physics_view_before_math_course(physics_view_before_physics_course(view))
-        result = self._named(result, former=True)
-        rows = list(walk(result["rootNodes"]))
-        if any(not (0 <= i < len(rows)) for key in ("inserted", "earlierAcquisitions") for i in receipt[key]):
-            raise ValueError("Invalid circuit places in " + view["viewId"])
-        extra = {id(rows[i]) for i in receipt["inserted"]}
-        for index in receipt["earlierAcquisitions"]:
-            rows[index]["acquisitionPlacement"] = True
-        orders = receipt.get("earlierOrders", {})
-        for row in rows:
-            if "children" in row:
-                row["children"][:] = [child for child in row["children"] if id(child) not in extra]
-            if row.get("id") in orders:
-                row["childOrder"] = orders[row["id"]]
-        if (fingerprint(result) != receipt["beforeSha256"]
-                or self.author(result) != self._named(view)):
+        result = undo(self._named(result, former=True), receipt)
+        if verify and self.author(result) != self._named(view):
             raise ValueError("Invalid circuit edition in " + view["viewId"])
         return result

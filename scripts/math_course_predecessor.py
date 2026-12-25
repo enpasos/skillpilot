@@ -33,9 +33,11 @@ PATH_B_VISUALIZATIONS = {
     'd8305a49-6d45-52aa-ab88-9163c3b9f198': 'jpg',
 }
 VISUALIZATION_FIELDS = ('provider', 'description', 'altText', 'license')
-# What a reviewed edit may change in a goal. An exam gets a new edition with its own ID instead.
+# What a reviewed edit may change in a goal. An exam keeps its steps and points, and only its wording may be corrected.
+# Any other change of an exam makes a new edition with its own ID.
 EDITED_TEXTS = {'title', 'titleEn', 'description', 'descriptionEn'}
 EDITED_LISTS = {'requires', 'tags'}
+EDITED_EXAM_FIELDS = {'taskContent', 'taskContentEn', 'solutionContent', 'solutionContentEn', 'scoring'}
 # Most pictures got their English texts after the calendar. null says that the picture had none.
 ENGLISH_PICTURE_TEXTS = {'titleEn', 'descriptionEn', 'altTextEn'}
 EDITED_PICTURE_FIELDS = {'title', 'url', 'provider', 'description', 'altText', 'license', 'reviewStatus'} | ENGLISH_PICTURE_TEXTS
@@ -184,7 +186,7 @@ def former_math_requires(root):
 
 
 def _restore_goal_editions(catalog, layer):
-    """Give every edited goal back the text, prerequisites and picture data the calendar knows."""
+    """Give every edited goal back the text, prerequisites, picture data and exam wording the calendar knows."""
     if (not isinstance(layer, dict) or set(layer) != {'goals', 'previousCatalogSha256WithoutLearningUnits'}
             or not isinstance(layer['goals'], dict) or not layer['goals']):
         raise ValueError('Invalid Mathematics goal editions')
@@ -192,13 +194,25 @@ def _restore_goal_editions(catalog, layer):
     def former_text(old, current):
         return isinstance(old, str) and old.strip() and isinstance(current, str) and old != current
 
+    def points(scoring):
+        return {**scoring, 'steps': [[step['id'], step['points']] for step in scoring['steps']]}
+
+    def former_wording(goal, former):
+        exam = goal.get('examData')
+        return (goal.get('nodeKind') == 'exam' and isinstance(exam, dict) and isinstance(former, dict) and former
+                and not set(former) - EDITED_EXAM_FIELDS
+                and all(isinstance(exam.get(key), dict) and isinstance(old, dict) and old != exam[key]
+                        and points(old) == points(exam[key]) if key == 'scoring' else former_text(old, exam.get(key))
+                        for key, old in former.items()))
+
     goals = {g['id']: g for g in catalog['goals']}
     for goal_id, edition in layer['goals'].items():
         goal = goals.get(goal_id, {})
         previous = edition.get('previous') if isinstance(edition, dict) else None
         if (goal.get('type') != 'atomic' or not isinstance(previous, dict) or not previous
                 or set(edition) != {'currentSha256', 'previous'} or _sha256(goal) != edition['currentSha256']
-                or set(previous) - EDITED_TEXTS - EDITED_LISTS - {'picture'}
+                or set(previous) - EDITED_TEXTS - EDITED_LISTS - {'picture', 'exam'}
+                or 'exam' in previous and not former_wording(goal, previous['exam'])
                 or any(not former_text(previous[key], goal.get(key)) for key in EDITED_TEXTS & previous.keys())
                 or any(not _identifiers(previous[key]) or previous[key] == goal.get(key)
                        for key in EDITED_LISTS & previous.keys())):
@@ -215,7 +229,8 @@ def _restore_goal_editions(catalog, layer):
                     del links[0][key]
                 else:
                     links[0][key] = old
-        goal.update(deepcopy({key: value for key, value in previous.items() if key != 'picture'}))
+        goal.get('examData', {}).update(deepcopy(previous.get('exam', {})))
+        goal.update(deepcopy({key: value for key, value in previous.items() if key not in ('picture', 'exam')}))
     if _sha256(project_out_learning_units(catalog)) != layer['previousCatalogSha256WithoutLearningUnits']:
         raise ValueError('Mathematics goal editions do not restore the previous catalog')
 

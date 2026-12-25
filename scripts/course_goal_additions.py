@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Leave out the ordinary goals a course received after the earlier views were authored."""
+"""Leave out the ordinary goals and card decks a course received after the earlier views were authored."""
 
 
 def remove_course_goals(catalog, pins, sha256):
@@ -12,7 +12,7 @@ def remove_course_goals(catalog, pins, sha256):
     for row in pins:
         key, goal = row['goalId'], goals.get(row['goalId'], {})
         parents = [g for g in catalog['goals'] if key in g.get('contains', [])]
-        if (goal.get('type') != 'atomic' or 'nodeKind' in goal or 'examData' in goal or goal.get('contains') != []
+        if (goal.get('type') != 'atomic' or goal.get('nodeKind', 'memory') != 'memory' or 'examData' in goal or goal.get('contains') != []
                 or sha256(goal) != row['currentSha256'] or [g['id'] for g in parents] != [row['parentId']]
                 or parents[0].get('type') != 'cluster' or parents[0]['contains'].count(key) != 1):
             raise ValueError('Invalid course goal: ' + key)

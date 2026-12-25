@@ -1,0 +1,26 @@
+Verdict: confirmed
+Edition: sha256:1637121aa24c5a168765d480b3f9bf408259a97ce806100523f661b4aee33362
+Path:
+- 7f11ffe0: builds a sine or cosine model from amplitude, midline, period and start, and ties a changed assumption to one parameter; example and exercise correct.
+- ecd13e54: complete solution sets of sin and cos equations on the unit circle in radians, both points then the period; example and exercise correct.
+- 56fba457: model from measured extrema, reading error against a required accuracy, time window by the right inequality, limits; tide example and spring exercise correct.
+- 909d8b16: shifting in time, changing midline or angle factor while other features stay fixed; example and exercise correct.
+Closing task:
+- A: goals 1 and 3; application to new data.
+- B: goal 3; transfer: judging two readings with error against a required accuracy.
+- C: goals 2 and 3; transfer: latest start of a 5 s action inside the window.
+- D: goal 2; interpreting a given approach, counting visits for every position.
+- E: goal 4 with goal 2; reverse step from dwell time to angle factor.
+Must fix: none.
+Should improve:
+- Goal 3: write "Zwischen Stunde 8 und Stunde 16" for the too shallow stretch. (solved)
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:85b1eb9073191f8226a2e46d6069b3de93c1f3b9c2869e0e637f6a344775d41b with this one. The tide lesson now says it is too shallow between hour 8 and hour 16 (German and English), consistent with the window from hour 4 to 8 and its 12-hour repeat, which solves the path wish. The new Ferris wheel, unit circle and water-level picture descriptions agree with their goals (heights 5–25 m with a 60 s period; two, one or no solutions per turn).
+
+Prior knowledge of 23 December 2026: the block is unchanged, goals before it in the course were reworded or gained prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block checked the path against the changed prior knowledge. The only difference in prior knowledge is that the sine and cosine goal and its lesson now also name the period 2π; a word diff shows pure additions. The tide and time-window models set amplitude, midline, period and start, so naming the period in the prior knowledge only strengthens the basis of goals 1 to 4.
+
+Prior knowledge of 2026-12-25: the block was unchanged at that check. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. The dropped radian goals W15-W18 are still in de-prior in their current versions including angles beyond 2π and negative angles; W10 and W14 are not needed for tide windows, and T39/T42 only change examples.
+
+Last reading of 25 December 2026, edition sha256:0461b962606a164f30b9b48e9c918c51a2eef1c8e7442d3d0970cf2298bf813b: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the four lessons and exercises, the closing task, solution and rubric in both languages and the four pictures. I recomputed p(t)=56+27·cos((π/18)(t−17)) with the heights 83, 56, 29, 56 and 83, the deviations of at most 0.8 cm and at least 1.3 cm in B, the window from 12.18 to 21.82 s with the latest start at 16.82 s in C, the angle factor 0.0935 and the cycle of 67.23 s in E, and in the lessons 6.5 m of water at hours 4, 8 and 16, 78 mm at 18 s and 65/4 s. The new German and English picture texts match the pictures (Ferris wheel 5, 15 and 25 m, midline about 2.67 m, amplitude about 1.73 m, 58 against 60 euros). The block is open because the core of D wants the counts justified while the task only asks to list them, and because the German tide lesson names the modelled depth itself as the disturbance. Every sentence of the three records stays true for this edition and also after both changes.
+
+Edition sha256:1637121aa24c5a168765d480b3f9bf408259a97ce806100523f661b4aee33362: an editor decided about the findings of that reading (2 to be fixed, 2 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. Checked the drinks picture (40 euros plus 18 euros give 58 euros against 60 euros before), the sentence on wind and changes to the bed after the tide window from hour 4 to hour 8, the corrected possessive in the shop-window exercise and the added request in part D to justify the count. Solved A, C and D again: with 56 + 27 cos((pi/18)(t - 17)) the positions 83 and 29 occur once per sweep, every position between them twice and all others never, the missing middle time is 44, the first window is [12.2, 21.8] and the latest start 16.8. The core of D already scored the justification that the task now asks for, so task and rubric fit. The records hold because no number, step or mark changed: each omitted performance still gives 12 of 15 against the pass mark 12.5. After this confirmation the improvement this reader proposed was inserted word for word: closing task, model solution, part B, second and third sentence.

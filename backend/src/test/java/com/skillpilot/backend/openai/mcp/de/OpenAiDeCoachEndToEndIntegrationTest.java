@@ -1096,8 +1096,11 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 "a4c2b831-02f0-5d55-a300-7823a71352c4",
                 "6ff61721-b2cc-5b1b-ade5-b3c1fd7f7077",
                 "cafd6520-c4af-4109-9863-cc49ba6fad4d",
-                "fe07241a-b779-5f35-a82d-7aa51ae74f42",
-                "624764d6-becd-5f9b-ada3-0d4f9d143073",
+                "11e3cf89-9224-5894-8e4a-ae8ff5af0119",
+                "e82d8d3a-9012-5482-afe6-ab0d727a49bb",
+                "d825f7ce-e19b-594a-8181-eff199c21d93",
+                "9ef6c4fa-b97a-5d7a-86c1-96690f02d916",
+                "cf474eab-1379-4877-907e-58b0892ce734",
                 foundationOrientationId);
         for (int index = 1; index < foundationRequirementPath.size(); index++) {
             assertThat(canonicalGoals.get(foundationRequirementPath.get(index - 1)).getRequires())
@@ -1383,8 +1386,8 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 .isEqualTo(redirectedGoalId);
 
         // Regression for the production transition after the complete functions
-        // Recall. This learner chose the upper stage only, so seven of the eight cards
-        // count: the slope formula belongs to a lower-stage goal outside the curriculum.
+        // Recall. This learner chose the upper stage only. Linear equations of the lower
+        // stage are a preparation of their course, so the slope formula counts as well.
         // The terminal write must hand the visual successor's
         // renderer call to the client directly. There is deliberately no
         // get_skillpilot_context call between the write and the renderer.
@@ -1404,9 +1407,9 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 resumedLearningSessionId);
         assertMcpPayloadDoesNotExposeIdentity(startRecall, applicationSubject);
         JsonNode recallPrompt = result(startRecall).path("structuredContent");
-        assertThat(recallPrompt.path("cards")).hasSize(7);
-        assertThat(recallPrompt.path("totalCards").asInt()).isEqualTo(7);
-        assertThat(recallPrompt.path("pendingCards").asInt()).isEqualTo(7);
+        assertThat(recallPrompt.path("cards")).hasSize(8);
+        assertThat(recallPrompt.path("totalCards").asInt()).isEqualTo(8);
+        assertThat(recallPrompt.path("pendingCards").asInt()).isEqualTo(8);
         String batchCapability = recallPrompt.path("batchCapability").asText();
         assertThat(batchCapability).isNotBlank();
 
@@ -1418,7 +1421,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 resumedLearningSessionId);
         assertMcpPayloadDoesNotExposeIdentity(getRecallAnswers, applicationSubject);
         JsonNode recallAnswers = result(getRecallAnswers).path("structuredContent");
-        assertThat(recallAnswers.path("answers")).hasSize(7);
+        assertThat(recallAnswers.path("answers")).hasSize(8);
         String gradingCapability = recallAnswers.path("gradingCapability").asText();
         assertThat(gradingCapability).isNotBlank().isNotEqualTo(batchCapability);
         List<Map<String, Object>> passingAssessments = recallAnswers.path("answers").valueStream()
@@ -1435,8 +1438,8 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 resumedLearningSessionId);
         assertMcpPayloadDoesNotExposeIdentity(completeRecall, applicationSubject);
         JsonNode recallReceipt = result(completeRecall).path("structuredContent");
-        assertThat(recallReceipt.path("savedAssessments").asInt()).isEqualTo(7);
-        assertThat(recallReceipt.path("passedAssessments").asInt()).isEqualTo(7);
+        assertThat(recallReceipt.path("savedAssessments").asInt()).isEqualTo(8);
+        assertThat(recallReceipt.path("passedAssessments").asInt()).isEqualTo(8);
         assertThat(recallReceipt.path("masterySaved").asBoolean()).isTrue();
         JsonNode recallSuccessor = recallReceipt.path("context");
         String recallSuccessorGoalId = recallSuccessor.path("activeGoal").path("goalId").asText();
@@ -2005,16 +2008,14 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         String session = sample.startLearning();
         JsonNode before = readReviewStartContext(token, session);
         assertThat(before.hasNonNull("activeGoal")).isFalse();
-        // The live E.1 offer includes rational expressions once. Unlike the historical
-        // replay, it has no notation preparation (9278bc5e) because its last Hessian
+        // Expanding terms is offered first. Factoring needs it, and rational expressions
+        // need factoring, so both wait. Unlike the historical replay, there is no notation preparation (9278bc5e) because its last Hessian
         // LK consumer, "Begriffe präzise verwenden" (4a53a441), now requires 50b9426f.
-        assertThat(before.required("frontier")).hasSize(9);
+        assertThat(before.required("frontier")).hasSize(7);
         assertThat(before.required("frontier").findValuesAsText("goalId")).containsExactlyInAnyOrder(
                 "80c232f1-8f72-5829-9dbe-5a610ccab3be",
                 "2bb4bb91-7929-483a-b735-44275f6b5cdc",
-                "c420e0be-1e74-4050-834c-d8da7f41095a",
                 "74dc4b0d-a167-564c-bdc1-5cf510aee280",
-                "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
                 "19f170e4-b88f-4c06-b72a-ce6923748bb4",
                 "f242a3e8-55a3-492e-8354-b81b24cdbb78",
                 "8dd9f210-2683-5902-acab-e3be22725232",

@@ -20,6 +20,15 @@ def _sha256(value):
     return hashlib.sha256(body.encode()).hexdigest()
 
 
+def former_physics_requires(root):
+    """The prerequisites each goal had in the published Land courses, before they were corrected."""
+    return _delta(root).get('revisedRequiresByGoalId', {})
+
+
+def _delta(root):
+    return json.loads((root / 'app/scripts/config/physics-course-prerequisite-replay-20261217.json').read_text())
+
+
 def _restore_image_texts(goals, previous):
     """Put back the texts a goal image had in the earlier edition. A text it did not have is given as null."""
     for goal_id, fields in previous.items():
@@ -62,10 +71,16 @@ def _before_assessments(catalog, additions, expected):
 
 def catalog_before_physics_course(catalog, root):
     """Preserve learning units and every assessment of the earlier edition."""
-    delta = json.loads((root / 'app/scripts/config/physics-course-prerequisite-replay-20261217.json').read_text())
+    delta = _delta(root)
     additions = json.loads((root / 'scripts/config/physics-course-assessment-replay-20261217.json').read_text())
     previous = _before_assessments(catalog, additions, delta['currentCatalogSha256WithoutLearningUnits'])
     goals = {goal['id']: goal for goal in previous['goals']}
+    for goal_id, requires in delta.get('revisedRequiresByGoalId', {}).items():
+        goal = goals.get(goal_id, {})
+        if (goal.get('type') != 'atomic' or not isinstance(requires, list) or len(set(requires)) != len(requires)
+                or requires == goal['requires']):
+            raise ValueError('Invalid Physics prerequisite revision: ' + goal_id)
+        goal['requires'] = requires
     for goal_id, requires in delta['previousRequiresByGoalId'].items():
         goal = goals[goal_id]
         if (goal['type'] != 'atomic' or goal.get('nodeKind') != ('memory' if goal_id in DECKS else None)

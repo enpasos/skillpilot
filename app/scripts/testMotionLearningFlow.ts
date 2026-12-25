@@ -1323,7 +1323,8 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       }
       const edges = [...trail.keys()].flatMap(id => getLearningScopeRelations(map, id))
       const context = m.viewId + '/' + p.viewId
-      assert.deepEqual(map.entries[concept].requires, [mapping], context)
+      // A function assigns each input exactly one value, so its first tables need the value of a term.
+      assert.deepEqual(map.entries[concept].requires, [mapping, termValue], context)
       if (land === 'de') {
         assert.deepEqual(edges.filter(e => e.backward), [], context)
         for (const [id, year] of [[mapping, 'j6'], [figureArea, 'j6'], [termValue, 'j7'], [concept, 'j8']]) {
@@ -1387,7 +1388,7 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
       }
       // A shared preparation is taught once, in the first selected subject that needs it.
       const year = land === 'de'
-        ? fullCourse ? 'j6' : m.scope.courseProfile === 'LK' ? 'math-e1' : 'physics-motion-cart'
+        ? fullCourse ? 'j6' : 'math-e1'
         : prefix + periods[land]
       if (fullCourse) {
         regular(axesExam.id)

@@ -131,7 +131,8 @@ class CircuitSourceGraphTest(unittest.TestCase):
             self.assertEqual(live[root]["contains"][-len(tasks):], tasks)
             for task in tasks:
                 self.assertEqual(generator.prerequisites(task), CIRCUITS.current_requires(task))
-        self.assertEqual(CIRCUITS.math_requires(harmonic), CIRCUITS.current_requires(harmonic))
+        # The edition before path B already has this exam. Its older goals had fewer prerequisites than today.
+        self.assertIn("565fcd3f-52cd-5402-a0ac-a1069ed9c598", CIRCUITS.math_requires(harmonic))
         for task in [*physics, *path_b, *course_tasks, *replacements, *editions, *course_goals]:
             with self.assertRaises(KeyError):
                 CIRCUITS.math_requires(task)

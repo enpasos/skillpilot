@@ -15,6 +15,21 @@ const digest=(x:any)=>createHash('sha256').update(typeof x==='string'||Buffer.is
 export const arrowWarningSuccessorPath = (root: string): string =>
   JSON.parse(readFileSync(resolve(root, 'scripts/config/physics-arrow-current-receipts.json'), 'utf8')).k4CurrentOffer
 
+/**
+ * The audit read the arrow goal with the image texts of that day (auditedArrowImageTexts in the same file). They may be
+ * improved and translated since. Everything else of the goal must still be what the audit read.
+ */
+export function arrowGoalAsAudited(goal: any, texts: Record<string, string>) {
+  const audited = structuredClone(goal)
+  const images = (audited.resourceLinks ?? []).filter((link: any) => link.type === 'goal-visualization')
+  assert.equal(images.length, 1, 'stale arrow goal scope')
+  for (const key of ['description', 'altText', 'titleEn', 'descriptionEn', 'altTextEn']) {
+    if (texts[key]) images[0][key] = texts[key]
+    else delete images[0][key]
+  }
+  return audited
+}
+
 /** Measure the same individual K4 disposition against the current authored offers. */
 export function buildCurrentArrowWarningSuccessor(root: string) {
   const bytes = (file: string) => readFileSync(resolve(root, file))
@@ -114,7 +129,8 @@ export function validateArrowWarningDisposition(input:any) {
   assert.equal(entry.evidence.reviewFileSha256,digest(input.reviewBytes),'stale warning review bytes')
   assert.equal(entry.evidence.currentPreparationReviewSha256,digest(input.auditBytes),'stale current-offer evidence')
   assert.equal(entry.evidence.currentGoalJsonStringifySha256,digest(goal),'stale actual K4 goal')
-  assert.equal(audit.reviewedGoals.find((g:any)=>g.goalId===arrow).canonicalGoalJsonStringifySha256,digest(arrowGoal),'stale arrow goal scope')
+  assert.equal(audit.reviewedGoals.find((g:any)=>g.goalId===arrow).canonicalGoalJsonStringifySha256,
+    digest(arrowGoalAsAudited(arrowGoal,input.auditedArrowImageTexts)),'stale arrow goal scope')
   assert.deepEqual(goal.extendedData.applicabilityOverrides.jurisdiction,expectedJurisdictions,'wrong current override scope')
   assert.equal(goal.extendedData.applicabilityMappingInheritance,'boundary')
   assert.deepEqual(entry.evidence.exactOverrideJurisdictions,expectedJurisdictions)
@@ -174,7 +190,8 @@ export function loadAndVerifyArrowWarningDisposition(root:string) {
   const currentFinding=report.findings.find(f=>f.code==='APV-201'&&f.goalId===k4)
   assert(currentFinding,'review cannot accept an absent warning')
   const expectedOfferedViews=sources.views.filter((v:any)=>v.assessmentOffered).map((v:any)=>v.viewId).sort()
-  const input={entry,review,audit,currentAudit,goal,arrowGoal,currentFinding,expectedJurisdictions,expectedOfferedViews,reviewBytes,auditBytes}
+  const {auditedArrowImageTexts}=read('scripts/config/physics-arrow-current-receipts.json')
+  const input={entry,review,audit,currentAudit,goal,arrowGoal,auditedArrowImageTexts,currentFinding,expectedJurisdictions,expectedOfferedViews,reviewBytes,auditBytes}
   validateArrowWarningDisposition(input)
   return input
 }

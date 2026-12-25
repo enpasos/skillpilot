@@ -1,0 +1,20 @@
+Verdict: confirmed
+Edition: sha256:43be854e8911dc76d6f23da57dbf47a6328a04d9915625c02804f41b7560d0d8
+Path:
+- 839ecc8f Conservation of momentum: system, force pair, impulse as momentum change, external impulses; example and exercise correct.
+Closing task:
+- A: uses 839ecc8f and total momentum; transfer: recovering the common velocity before separation.
+- B: uses the force pair and impulse of 839ecc8f; transfer: a reversal without air.
+- C: uses 839ecc8f; transfer: the same impulse from a different start gives other final motions.
+- D: uses the external impulse of 839ecc8f; transfer: direction of the total after a push from outside.
+Must fix: none.
+Should improve:
+- Model solution D: smooth the sentence "deshalb gleicht an den Modulen nichts diesen Beitrag aus". (solved)
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:62103f7e0cf81484a7fd3e5999da7b63aa9048458616c4cce45caefc4b328f94 with this one. Two sentences in model solution D were reworded (pin belongs to the surroundings, so the light module gets no matching westward impulse) in DE and EN, plus the skater picture description. I checked the wording against task D and its rubric, which still score cancellation of the spring contributions, the remaining eastward pin contribution and naming the pin as surroundings.
+
+Prior knowledge of 2026-12-25: the block was unchanged at that check. Goals before it in the course were reworded, or gained or lost prerequisites. An independent reader (Claude Sonnet 5.6) who had no part in the block or the changes checked whether the path still holds. Recoil momentum balance uses signed quantities; dropped W1 is unused and W9/W6 are replaced by the added point/line, proportional-origin-line and table goals.
+
+Last reading of 25 December 2026, edition sha256:469a1505b45fc913b17235bb354c35eebcd824f8fb45f692a415fced7d0da30b: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read the lesson, the skater exercise, the card and the closing task in both languages and recomputed them. The lesson example 3.4/8.5 = +0.40 m/s is right. The closing task gives 36·0.24 − 12·0.12 = +7.20 kg·m/s and 7.20/48 = +0.15 m/s, a change of −3.24 kg·m/s for the light module and +3.24 kg·m/s for the heavy one, hence −0.27 m/s and +0.09 m/s from rest with a speed ratio of three, and an eastward total after the push of the pin. Only the English text of the skater picture is new; it matches the picture (arrows of equal length for −2 and +2 kg·m/s, total momentum 0 before and after, external impulse zero) and the German text. Task, solution and rubric are untouched, each missing core leaves 9 of 12 below the pass mark of 10, and the three records hold without a change.
+
+Edition sha256:43be854e8911dc76d6f23da57dbf47a6328a04d9915625c02804f41b7560d0d8: an editor decided about the findings of that reading (0 to be fixed, 3 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I checked the statement of momentum conservation, which now names the inertial frame in German as in English, the English sentences about a start from rest, and the scoring details of parts C and D. Solved again, the joined modules drift at +0.15 m/s, the momentum of the light one changes by −3.24 kg m/s, and from rest the velocities are −0.27 m/s and +0.09 m/s; in D the two spring contributions cancel and the pin leaves a total to the east. The comparison of speeds is now scored as the task asks for it and no longer demands a ratio, and the detail of D is earned by naming the pin as part of the surroundings or its impulse as external, while both cores are the same. Path and acceptance hold, and only the level record still mentions the ratio. After this confirmation the improvement this reader proposed was inserted word for word: goal 1, lesson, third paragraph, last sentence.

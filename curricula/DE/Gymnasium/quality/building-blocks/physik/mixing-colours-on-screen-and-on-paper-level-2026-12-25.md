@@ -1,0 +1,9 @@
+Verdict: confirmed (at or above)
+Edition: sha256:9779ba5bab46a495e88d4741725f1d3bbeb4d4e5035d96d6e04c5930828a1337
+Real tasks compared: ISB LehrplanPLUS Jgst. 9 (2025), 'Aufgaben zu Absorptionsdiagrammen', tasks 1–2; IQB Lernaufgabe 'Erklärvideos zur Schattenbildung' (grades 6–7).
+Comparison: The real parts determine transmitted light from given incident and absorption values for three colour ranges, and explain a shadow picture. The closing task runs the reasoning in both directions without diagrams: from a coloured shadow to the covered lamp, from appearances to the surface, from a wrong screen colour to the missing light, and a false transfer from screen to paper. No method is given. Demand is at grade 10, without an idea real papers avoid.
+What real tasks demand beyond this: Quantitative reading and drawing of absorption diagrams (percent per colour range). The block goals are qualitative, so this is not required here.
+Must fix: none.
+Should improve: B could give the costume's reflection as a small bar chart, so that one representation is read.
+
+Last reading of 25 December 2026, edition sha256:9779ba5bab46a495e88d4741725f1d3bbeb4d4e5035d96d6e04c5930828a1337: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. Pictures cdab9fd1, 1c8dd14c and cc9eea77 match both texts, including the additive mixing of red, green and blue light and the subtractive overlap of the inks. In the closing task a cyan area is green plus blue, the green shadow comes from the covered blue spotlight and the other shadow is blue, the costume that reflects red and green looks yellow, and with red missing on the screen the magenta flower looks blue. The new words "mit durchscheinender Druckfarbe" and "uses a translucent ink" make D unambiguous, because green ink over magenta then leaves almost nothing, and they do not name the result, so the records hold.

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+  "exercises": [
+    {
+      "goalId": "af5dfdbc-5fd6-5c3e-a81b-093cb7c14b93",
+      "de": {
+        "title": "Zwei Karteikarten ohne Namen",
+        "prompt": "In einer Sternwarte liegen zwei Karteikarten. Die Namen fehlen. Eine gehört zu einem Planeten, die andere zu einem Kometen. Beide Körper umlaufen die Sonne.\n\n| Karte | kleinster Abstand | größter Abstand |\n|---|---|---|\n| $1$ | $18{,}3\\,\\mathrm{AE}$ | $20{,}1\\,\\mathrm{AE}$ |\n| $2$ | $0{,}98\\,\\mathrm{AE}$ | $19{,}7\\,\\mathrm{AE}$ |\n\nBestimme für beide die große Halbachse und die Exzentrizität. Welche Karte gehört zu welchem Körper? Auf Karte $2$ steht noch: „Seit Jahren kein Schweif mehr zu sehen. Er hat das Sonnensystem wohl verlassen.“ Was sagst du dazu?",
+        "hint": "Zeichne die längste Strecke quer durch jede Bahn als Linie. Wo liegt ihre Mitte, und wo steht die Sonne?",
+        "solution": "Karte $1$: Beide Abstände zusammen sind $38{,}4\\,\\mathrm{AE}$, also ist $a=19{,}2\\,\\mathrm{AE}$. Die Sonne steht $19{,}2\\,\\mathrm{AE}-18{,}3\\,\\mathrm{AE}=0{,}9\\,\\mathrm{AE}$ neben der Mitte. Das ergibt $e=0{,}9:19{,}2\\approx0{,}05$, fast ein Kreis. Das ist der Planet.\n\nKarte $2$: Es ist $a=20{,}68\\,\\mathrm{AE}:2\\approx10{,}3\\,\\mathrm{AE}$. Die Sonne steht $10{,}3\\,\\mathrm{AE}-0{,}98\\,\\mathrm{AE}\\approx9{,}3\\,\\mathrm{AE}$ neben der Mitte, also ist $e=9{,}3:10{,}3\\approx0{,}90$. Diese Bahn ist langgestreckt. Das ist der Komet.\n\nDer Schluss auf der Karte ist falsch. Weit weg von der Sonne ist der Komet gefroren und hat deshalb keinen Schweif. Die Schwerkraft der Sonne hält ihn auf seiner Bahn. Spätestens bei $19{,}7\\,\\mathrm{AE}$ kehrt er um.",
+        "evidenceCriteria": [
+          "Bestimme für beide Bahnen die große Halbachse und die Exzentrizität und ordne damit Planet und Komet zu.",
+          "Erkläre, warum der Schweif weit weg von der Sonne fehlt und warum der Komet trotzdem zurückkehrt."
+        ]
+      },
+      "en": {
+        "title": "Two index cards without names",
+        "prompt": "There are two index cards in an observatory. The names are missing. One belongs to a planet, the other to a comet. Both bodies orbit the Sun.\n\n| Card | smallest distance | greatest distance |\n|---|---|---|\n| $1$ | $18.3\\,\\mathrm{AU}$ | $20.1\\,\\mathrm{AU}$ |\n| $2$ | $0.98\\,\\mathrm{AU}$ | $19.7\\,\\mathrm{AU}$ |\n\nFind the semi-major axis and the eccentricity for both. Which card belongs to which body? Card $2$ also says: “No tail seen for years. It has probably left the Solar System.” What do you say to this?",
+        "hint": "Draw the longest line across each orbit. Where is its middle, and where is the Sun?",
+        "solution": "Card $1$: the two distances add up to $38.4\\,\\mathrm{AU}$, so $a=19.2\\,\\mathrm{AU}$. The Sun is $19.2\\,\\mathrm{AU}-18.3\\,\\mathrm{AU}=0.9\\,\\mathrm{AU}$ away from the middle. This gives $e=0.9:19.2\\approx0.05$, almost a circle. This is the planet.\n\nCard $2$: we have $a=20.68\\,\\mathrm{AU}:2\\approx10.3\\,\\mathrm{AU}$. The Sun is $10.3\\,\\mathrm{AU}-0.98\\,\\mathrm{AU}\\approx9.3\\,\\mathrm{AU}$ away from the middle, so $e=9.3:10.3\\approx0.90$. This orbit is elongated. This is the comet.\n\nThe conclusion on the card is wrong. Far from the Sun the comet is frozen and therefore has no tail. The Sun’s gravity keeps it on its orbit. At $19.7\\,\\mathrm{AU}$ at the latest it turns back.",
+        "evidenceCriteria": [
+          "Find the semi-major axis and the eccentricity for both orbits and use them to identify the planet and the comet.",
+          "Explain why there is no tail far from the Sun and why the comet returns all the same."
+        ]
+      }
+    },
+    {
+      "goalId": "7d4d6a39-0c78-5fb0-b7bf-182ed00972f7",
+      "de": {
+        "title": "Das Regenfass meldet sich",
+        "prompt": "An einem Regenfass soll eine Leuchtdiode leuchten, sobald das Wasser zwei Drähte am Rand erreicht. Durch das Wasser fließen nur $0{,}1\\,\\mathrm{mA}$, durch die Leuchtdiode sollen $15\\,\\mathrm{mA}$ fließen. Du hast eine Batterie mit $4{,}5\\,\\mathrm{V}$, einen npn-Transistor und zwei Widerstände.\n\nBeschreibe den Lastkreis und den Steuerkreis, jeweils vom Pluspol bis zum Minuspol. Erkläre dann mit den drei Schichten, warum die Leuchtdiode bei leerem Fass dunkel bleibt und bei vollem Fass leuchtet.",
+        "hint": "Welche der beiden Sperrschichten lässt nichts durch, solange an der Basis nichts anliegt? Was ändert Plus an der Basis?",
+        "solution": "Lastkreis: Pluspol, Widerstand, Leuchtdiode, Kollektor, Emitter, Minuspol. Steuerkreis: Pluspol, Widerstand, Wasser zwischen den Drähten, Basis, Emitter, Minuspol. So liegt vor der Basis und vor der Leuchtdiode je ein Vorwiderstand.\n\nLeeres Fass: Der Steuerkreis ist offen. Am n-dotierten Kollektor liegt Plus, deshalb liegt der Übergang zur Basis in Sperrpolung. Es fließt kein Strom durch die Leuchtdiode.\n\nVolles Fass: Über das Wasser kommt Plus an die p-dotierte Basis. Der Übergang zum Emitter wird durchlässig, und Elektronen strömen in die Basis. Sie ist so dünn und hat so wenige Löcher, dass fast alle zum Kollektor weiterkommen. Von $151$ Elektronen fließt nur eines über die Basis ab. Deshalb genügen $0{,}1\\,\\mathrm{mA}$ über das Wasser für $15\\,\\mathrm{mA}$ durch die Leuchtdiode.",
+        "evidenceCriteria": [
+          "Beschreibe beide Stromkreise vollständig, mit je einem Vorwiderstand vor Basis und Leuchtdiode.",
+          "Begründe den dunklen Zustand mit dem gesperrten Übergang zwischen Kollektor und Basis.",
+          "Begründe den hellen Zustand mit den Elektronen, die durch die dünne Basis zum Kollektor gelangen."
+        ]
+      },
+      "en": {
+        "title": "The water butt sends a signal",
+        "prompt": "A light-emitting diode on a water butt should light up as soon as the water reaches two wires at the rim. Only $0.1\\,\\mathrm{mA}$ flows through the water, but $15\\,\\mathrm{mA}$ should flow through the light-emitting diode. You have a battery with $4.5\\,\\mathrm{V}$, an npn transistor and two resistors.\n\nDescribe the load circuit and the control circuit, each from the positive to the negative terminal. Then use the three layers to explain why the light-emitting diode stays dark when the butt is empty and lights up when it is full.",
+        "hint": "Which of the two depletion layers lets nothing through as long as nothing is connected to the base? What changes when the base is connected to the positive terminal?",
+        "solution": "Load circuit: positive terminal, resistor, light-emitting diode, collector, emitter, negative terminal. Control circuit: positive terminal, resistor, water between the wires, base, emitter, negative terminal. This puts a series resistor in front of the base and one in front of the light-emitting diode.\n\nEmpty butt: the control circuit is open. The n-doped collector is connected to the positive terminal, so the junction to the base is reverse biased. No current flows through the light-emitting diode.\n\nFull butt: the water connects the p-doped base to the positive terminal. The junction to the emitter now conducts, and electrons stream into the base. It is so thin and has so few holes that almost all of them move on to the collector. Out of $151$ electrons only one leaves through the base. This is why $0.1\\,\\mathrm{mA}$ through the water is enough for $15\\,\\mathrm{mA}$ through the light-emitting diode.",
+        "evidenceCriteria": [
+          "Describe both circuits completely, with a series resistor each for the base and the light-emitting diode.",
+          "Justify the dark state with the blocked junction between collector and base.",
+          "Justify the lit state with the electrons that pass through the thin base to the collector."
+        ]
+      }
+    },
+    {
+      "goalId": "77ab31a9-8961-511c-8637-06e98023d869",
+      "de": {
+        "title": "Gieß mich!",
+        "prompt": "Eine Leuchtdiode am Blumentopf soll leuchten, wenn die Erde zu trocken ist. Es gibt zwei Fühler. Fühler N gibt bei nasser Erde Plus an die Basis eines npn-Transistors, Fühler T bei trockener Erde. Enno baut mit Fühler T und notiert:\n\n| Erde | Leitung zur Basis | Leuchtdiode |\n|---|---|---|\n| trocken | gesteckt | an |\n| nass | gesteckt | an |\n| trocken | abgezogen | an |\n\nWar Fühler T die richtige Wahl? Was verrät der Kontrollversuch, und wo suchst du den Fehler? Was muss Enno nach der Reparatur in allen drei Versuchen sehen?\n\nHast du Bauteile und eine Aufsicht, baue eine Schaltung mit freiem Kabel nach dem Plan der Lektion und notiere deine eigenen drei Beobachtungen.",
+        "hint": "Hängt das Licht in Ennos Tabelle überhaupt davon ab, was an der Basis geschieht?",
+        "solution": "Fühler T passt. Bei trockener Erde gibt er Plus an die Basis, dann soll das Licht an sein. Mit Fühler N wäre es bei nasser Erde an.\n\nIm Kontrollversuch fehlt nur die Leitung zur Basis. Trotzdem leuchtet die Leuchtdiode. Sie wird also nicht über die Basis gesteuert. Der Strom kommt auf einem anderen Weg zu ihr. Enno zieht zuerst die Batterie ab und sucht dann nach einer Verbindung, die am Transistor vorbeiführt, zum Beispiel zwischen Kollektor und Emitter.\n\nNach der Reparatur muss er sehen: trocken und gesteckt an, nass und gesteckt aus, trocken und abgezogen aus.\n\nZum eigenen Versuch: Kabel am Pluspol an, am Minuspol aus, nirgends aus. Siehst du etwas anderes, notiere es ehrlich und suche den Fehler ohne Batterie.",
+        "evidenceCriteria": [
+          "Wähle den Fühler danach aus, wann er Plus an die Basis gibt.",
+          "Schließe aus dem Kontrollversuch, dass die Basis das Licht nicht steuert, und nenne einen möglichen Nebenweg des Stroms.",
+          "Sage die drei Beobachtungen nach der Reparatur richtig voraus."
+        ]
+      },
+      "en": {
+        "title": "Water me!",
+        "prompt": "A light-emitting diode on a flower pot should light up when the soil is too dry. There are two sensors. Sensor N connects the base of an npn transistor to the positive terminal when the soil is wet, sensor T does so when the soil is dry. Enno builds the circuit with sensor T and notes:\n\n| Soil | Lead to the base | Light-emitting diode |\n|---|---|---|\n| dry | connected | on |\n| wet | connected | on |\n| dry | removed | on |\n\nWas sensor T the right choice? What does the control trial tell you, and where do you look for the fault? What must Enno see in all three trials after the repair?\n\nIf you have components and supervision, build a circuit with a loose lead from the plan in the lesson and note your own three observations.",
+        "hint": "In Enno’s table, does the light depend at all on what happens at the base?",
+        "solution": "Sensor T is right. When the soil is dry it connects the base to the positive terminal, and that is when the light should be on. With sensor N it would be on when the soil is wet.\n\nIn the control trial only the lead to the base is missing. The light-emitting diode is on all the same. So it is not controlled through the base. The current reaches it by another path. Enno first disconnects the battery and then looks for a connection that bypasses the transistor, for example between collector and emitter.\n\nAfter the repair he must see: dry and connected on, wet and connected off, dry and removed off.\n\nFor your own experiment: lead at the positive terminal on, at the negative terminal off, connected to nothing off. If you see something else, note it honestly and look for the fault without the battery.",
+        "evidenceCriteria": [
+          "Choose the sensor according to when it connects the base to the positive terminal.",
+          "Conclude from the control trial that the base does not control the light, and name a possible bypass for the current.",
+          "Predict the three observations after the repair correctly."
+        ]
+      }
+    },
+    {
+      "goalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+      "de": {
+        "title": "Wie viel Basisstrom braucht das Nachtlicht?",
+        "prompt": "Für ein Nachtlicht im Flur wurde ein npn-Transistor mit einer kleinen Lampe an $4{,}5\\,\\mathrm{V}$ untersucht. Verändert wurde nur der Basisstrom.\n\n| $I_B$ in $\\mathrm{\\mu A}$ | $I_C$ in $\\mathrm{mA}$ | $U_{CE}$ in $\\mathrm{V}$ |\n|---|---|---|\n| $20$ | $6{,}1$ | $4{,}2$ |\n| $50$ | $14{,}9$ | $3{,}1$ |\n| $80$ | $24{,}1$ | $1{,}5$ |\n| $160$ | $30{,}2$ | $0{,}1$ |\n\nBeschreibe, wo die drei Messgeräte angeschlossen waren. Bestimme die Stromverstärkung und den Bereich, für den sie geprüft ist. Durch die Lampe sollen $18\\,\\mathrm{mA}$ fließen. Welcher Basisstrom ist nötig? Warum darfst du mit der letzten Zeile nicht genauso rechnen?",
+        "hint": "Bringe zuerst beide Ströme auf dieselbe Einheit. Sieh dann nach, in welchen Zeilen zwischen Kollektor und Emitter noch deutlich Spannung liegt.",
+        "solution": "Ein Amperemeter lag in der Leitung zur Basis, eines zwischen Lampe und Kollektor. Das Voltmeter lag parallel zu Kollektor und Emitter.\n\nMit $6{,}1\\,\\mathrm{mA}=6100\\,\\mathrm{\\mu A}$ ergibt die erste Zeile $B=6100:20=305$. Die zweite ergibt $14\\,900:50=298$, die dritte $24\\,100:80\\approx301$. Die Werte sind fast gleich. Also ist $B\\approx300$, geprüft für Basisströme von $20$ bis $80\\,\\mathrm{\\mu A}$.\n\n$18\\,\\mathrm{mA}$ liegen in diesem Bereich. Nötig sind $18\\,000\\,\\mathrm{\\mu A}:300=60\\,\\mathrm{\\mu A}$.\n\nIn der letzten Zeile ist $30\\,200:160\\approx189$. Dort liegen zwischen Kollektor und Emitter nur noch $0{,}1\\,\\mathrm{V}$. Der Transistor ist voll durchgeschaltet. Lampe und Batterie begrenzen den Strom, nicht mehr der Basisstrom.",
+        "evidenceCriteria": [
+          "Beschreibe den Anschluss der beiden Amperemeter in Reihe und des Voltmeters parallel zu Kollektor und Emitter.",
+          "Bestimme die Stromverstärkung mit gleichen Einheiten und gib den geprüften Bereich an.",
+          "Berechne den nötigen Basisstrom und begründe mit der Spannung, warum die letzte Zeile nicht zählt."
+        ]
+      },
+      "en": {
+        "title": "How much base current does the night light need?",
+        "prompt": "For a night light in a hallway, an npn transistor with a small lamp was tested at $4.5\\,\\mathrm{V}$. Only the base current was changed.\n\n| $I_B$ in $\\mathrm{\\mu A}$ | $I_C$ in $\\mathrm{mA}$ | $U_{CE}$ in $\\mathrm{V}$ |\n|---|---|---|\n| $20$ | $6.1$ | $4.2$ |\n| $50$ | $14.9$ | $3.1$ |\n| $80$ | $24.1$ | $1.5$ |\n| $160$ | $30.2$ | $0.1$ |\n\nDescribe where the three meters were connected. Find the current gain and the range for which it has been tested. A current of $18\\,\\mathrm{mA}$ should flow through the lamp. What base current is needed? Why may you not calculate with the last row in the same way?",
+        "hint": "First write both currents in the same unit. Then check in which rows there is still a clear voltage between collector and emitter.",
+        "solution": "One ammeter was in the lead to the base, one between lamp and collector. The voltmeter was in parallel with collector and emitter.\n\nWith $6.1\\,\\mathrm{mA}=6100\\,\\mathrm{\\mu A}$ the first row gives $B=6100:20=305$. The second gives $14\\,900:50=298$, the third $24\\,100:80\\approx301$. The values are almost equal. So $B\\approx300$, tested for base currents from $20$ to $80\\,\\mathrm{\\mu A}$.\n\nA current of $18\\,\\mathrm{mA}$ lies within this range. What is needed is $18\\,000\\,\\mathrm{\\mu A}:300=60\\,\\mathrm{\\mu A}$.\n\nIn the last row we get $30\\,200:160\\approx189$. There, only $0.1\\,\\mathrm{V}$ is left between collector and emitter. The transistor is fully switched on. The current is limited by the lamp and the battery, no longer by the base current.",
+        "evidenceCriteria": [
+          "Describe how the two ammeters are connected in series and the voltmeter in parallel with collector and emitter.",
+          "Find the current gain using equal units and state the tested range.",
+          "Calculate the base current needed and use the voltage to justify why the last row does not count."
+        ]
+      }
+    },
+    {
+      "goalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+      "de": {
+        "title": "Ein Karussell aus Papier",
+        "prompt": "Ein selbst gebauter Motor mit Stromwender treibt ein kleines Papierkarussell an. Links steht ein Südpol, rechts ein Nordpol. Du schaust von vorn auf die Achse. In der Drahtseite, die gerade links ist, fließt der Strom nach hinten, in der anderen nach vorn.\n\nIn welche Richtung wird jede Seite gedrückt, und wie herum dreht sich das Karussell? Bei einem zweiten Motor sind die Drahtenden mit biegsamen Kabeln fest an die Batterie angeschlossen, ohne Stromwender. Was beobachtest du dort? Das erste Karussell soll nun andersherum laufen. Nenne zwei verschiedene Änderungen, die das bewirken, und erkläre, wie du sie einzeln prüfst.",
+        "hint": "Wohin zeigt das Magnetfeld hier? Halte dann die rechte Hand zuerst an die linke Drahtseite.",
+        "solution": "Das Feld zeigt vom Nordpol zum Südpol, also von rechts nach links. Mit der rechten Hand folgt: Die linke Seite wird nach oben gedrückt, die rechte nach unten. Das Karussell dreht sich von vorn gesehen im Uhrzeigersinn.\n\nOhne Stromwender behält jede Drahtseite ihre Stromrichtung. Nach dem Totpunkt ist die Seite rechts, die nach oben gedrückt wird. Die Kräfte drehen die Spule deshalb zurück. Sie pendelt und bleibt stehen.\n\nAndersherum läuft das erste Karussell, wenn du die Batterie umdrehst oder beide Magnete umdrehst. Jedes Mal kehrt sich die Kraft auf jede Seite um. Zum Prüfen änderst du zuerst nur die Batterie und beobachtest die Drehrichtung. Dann stellst du den Anfang wieder her und änderst nur die Magnete.",
+        "evidenceCriteria": [
+          "Bestimme beide Kraftrichtungen aus Stromrichtung und Feldrichtung und leite daraus die Drehrichtung ab.",
+          "Erkläre das Pendeln ohne Stromwender mit der unveränderten Stromrichtung nach dem Totpunkt.",
+          "Nenne zwei Änderungen, die die Kraft umkehren, und prüfe sie getrennt."
+        ]
+      },
+      "en": {
+        "title": "A paper merry-go-round",
+        "prompt": "A home-made motor with a commutator drives a small paper merry-go-round. A south pole is on the left, a north pole on the right. You look at the axle from the front. In whichever side of the wire is on the left, the current flows towards the back, and in the other side towards the front.\n\nIn which direction is each side pushed, and which way does the merry-go-round turn? In a second motor the ends of the wire are fixed to the battery with flexible leads, without a commutator. What do you observe there? The first merry-go-round should now run the other way. Name two different changes that achieve this and explain how you test them one at a time.",
+        "hint": "Which way does the magnetic field point here? Then hold your right hand to the left side of the wire first.",
+        "solution": "The field points from the north pole to the south pole, so from right to left. The right hand shows: the left side is pushed up, the right side is pushed down. Seen from the front, the merry-go-round turns clockwise.\n\nWithout a commutator each side of the wire keeps its current direction. After the dead point, the side that is pushed up is on the right. So the forces turn the coil back. It swings to and fro and stops.\n\nThe first merry-go-round runs the other way if you turn the battery round or turn both magnets round. Each time, the force on each side is reversed. To test this, you first change only the battery and observe the direction of rotation. Then you go back to the start and change only the magnets.",
+        "evidenceCriteria": [
+          "Use the directions of current and field to find both force directions and work out the direction of rotation.",
+          "Explain the swinging without a commutator with the unchanged current direction after the dead point.",
+          "Name two changes that reverse the force and test them separately."
+        ]
+      }
+    }
+  ]
+}

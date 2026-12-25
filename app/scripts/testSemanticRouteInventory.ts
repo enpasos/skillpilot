@@ -116,7 +116,7 @@ test('the actual audit validates current ledgers and records pending routes with
   assert.deepEqual(report.scopes.filter(scope => scope.outcome === 'fail').map(scope => [scope.scopeId, scope.findings!.length]), [
     ['canonical-chemistry-sek2', 1],
   ])
-  for (const [scopeId, count] of [['canonical-physics-sek1', 135], ['canonical-physics-sek2', 405]] as const) {
+  for (const [scopeId, count] of [['canonical-physics-sek1', 136], ['canonical-physics-sek2', 405]] as const) {
     const scope = report.scopes.find(scope => scope.scopeId === scopeId)!
     assert.equal(scope.selectedCurricularGoals, count)
     assert.deepEqual(scope.findings, [])
@@ -149,17 +149,20 @@ test('Physics course tasks close the new Sek I routes and keep the earlier stage
   assert.deepEqual(findings(lower), [])
   const additions = new Set([
     '75b54399-a374-5b4f-b43c-15f3ad0fd637', '475f1b44-816b-5093-9051-b10287548bd5', 'd26fa085-0ace-5c59-b081-089df671db08',
+    // The closing tasks of grades 5 to 10 that examine the same three goals since 24 December 2026.
+    '50dbf807-57c1-524f-bfc7-87b954b26cf0', 'e84af9c0-08ba-5c7e-831e-10a2be3bf1f1', '9738c60c-1ffd-5bcb-91c2-6494ac4806fb',
   ])
   assert.deepEqual(findings({ ...lower, terminalGoalIds: lower.terminalGoalIds!.filter(id => !additions.has(id)) }), [
     '982df2f3-e040-5f4b-b668-0fe05d994b29', 'af1c3116-5b55-55f5-86da-8c2cfe2c550c', 'ce14a7e7-7e2a-517f-a465-78ba3fbe414d',
   ])
 
-  // The three earlier terminal findings closed through their actual ordinary
+  // The earlier terminal findings closed through their actual ordinary
   // goals. No new assessment may substitute for those learning places.
   const earlier = new Set(['af5dfdbc-5fd6-5c3e-a81b-093cb7c14b93', '0f6b798b-594e-5480-8c5f-95e2486a4d85'])
   const lost = findings({ ...lower, goalSelector: goal => lower.goalSelector(goal) && !earlier.has(goal.id) })
   assert.deepEqual(lost, [
-    '14cc61c4-4909-5671-b1ee-930a02cb9f51', '50521f0d-71b1-51cf-b30d-650e3abf3036', 'e0932fef-9e1c-5c95-b00c-7589e76d0e83',
+    // e0932fef also passes further ordinary goals since its prerequisites were completed on 24 December 2026.
+    '14cc61c4-4909-5671-b1ee-930a02cb9f51', '50521f0d-71b1-51cf-b30d-650e3abf3036',
   ])
   // The reactor moved to Sek I. Its original Sek II obligation remains.
   const reactor = '68034218-8f3e-5f7f-ae4e-ed057dd4e44e'

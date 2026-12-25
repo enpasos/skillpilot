@@ -90,6 +90,8 @@ Die [Prüfsummen](assessments.actual.json) binden den geprüften Katalogeintrag,
 
 **Fehlende Leistung** · 80 nur ausprobieren, ohne allgemeine Differenz oder Ausschluss kleinerer Zahlen. `weighing_2` 0 BE, 16/20 < 17.
 
+**Neue Fassung vom 25. Dezember 2026** · Die Bewertung verlangte Bedeutung und Einheit eines Produkts, die Aufgabe fragte aber nicht danach. Sie fragt jetzt ausdrücklich nach beidem und nach den Einheiten der Endmenge und des geschätzten Werts. Die Bewertung lässt die obere Grenze für die Änderung oder für die Endmenge gelten und zählt einen Zuwachs aus negativen Raten nicht als kleinen Vorzeichenfehler. Zahlen, Lösung und Punkte sind unverändert. Eine unabhängige Lesung hat den Baustein mit dieser Fassung bestätigt.
+
 ## MA2.18b · [Welche Startmenge verträgt der neue Behälter?](../../../assessments/mathematik/pellet-store-20261216-v1/author-assessment.json)
 
 `9d59ab5b` · Bestanden ab 17 von 20 Punkten.

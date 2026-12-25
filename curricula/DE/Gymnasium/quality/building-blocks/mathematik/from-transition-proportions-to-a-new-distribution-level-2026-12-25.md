@@ -1,0 +1,28 @@
+Verdict: confirmed (at or above)
+Edition: sha256:a9ff48d5f716d7b5d0c0f7e5eb071a084fce7fae6bd21c6fc2996a16a30848c4
+
+Real tasks compared: basic level (gA), IQB pool: 2018 B AG/LA(A1) WTR a, b; 2021 B AG/LA(A1) WTR a, e; 2022 A AG/LA(A1) 1 a; 2025 B AG/LA(A1) WTR 1 a, b.
+
+Comparison:
+- Diagram from text or matrix (2018, 2021): direct. Part A first reconstructs the counter-flow from an unchanged stock.
+- Matching matrix and diagram, changed behaviour (2022, 2021 e): selection among given ones. Part E builds a matrix from a tally with unknown proportions; part B transfers it to a changed state order.
+- Next distribution and judging a claim (2018 b, 2025 b): comparable to part C.
+- Part D (stochastic check) and the matrix from a tally with a reasoned rejection of the prediction in E (again part of the core) exceed what these parts ask, without harder technique. No part is beyond the basic level; five parts are a manageable load.
+
+What real tasks demand beyond this:
+- Stationary distributions (2021 b, 2025 c) and meaning of higher powers (2018 f): GK goals 8d893e63 and 33c6e64c sit only in level L block ca710fe1, a course-cut gap.
+- Population models whose columns do not sum to 1 (2025 B): named in goal 2, not examined.
+- Range of possible next values (2021 c): touched by a3ab424b part A.
+
+Must fix: none.
+Should improve: give the basic course a place for the GK goals in ca710fe1; add one non-stochastic population example.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:46090f674dda715fd65b42f92f58af2da94575123a4ca29cfb7f642e1c90a9b3 with this one. Only five picture descriptions are new. I compared them with the goals, the column convention of the lessons and closing task D. The stochastic-matrix picture has since been replaced: it now uses the column convention of the lessons (current state in the columns, next state in the rows), clearly labelled, with all three column sums equal to 1.0.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:7c23c2b46b18fa90d501aa6ef541fec0811edd617892bcdc326b7d58850c7a51 with this one. New picture and description for the stochastic-matrix goal; opened the image, which now shows the column convention and matches the description. Column sums 0.6+0.4+0.0, 0.2+0.5+0.3 and 0.1+0.0+0.9 are each 1.0, consistent with the lesson and rubric D; the records' statement that the picture uses the row convention is no longer true and is replaced.
+
+Edition change of 23 December 2026: an independent reader (Claude Sonnet 5.6) who had no part in the block compared the former edition sha256:4d3882ce7ebd8e94458c7f01d51d6172393e239a63889fbd53473a7a0ca92c17 with this one. Goal 3 now limits the reading as a new state vector to transition processes. Lesson 3 (54+16=70, 18+32=50) and the workshop exercise are transition processes and closing C computes and reads a new distribution, so the records stay true.
+
+Last reading of 25 December 2026, edition sha256:f415a041a7991ea6a332d743518ef58880e70c3f05ad38c14b298d97666b8734: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I recomputed all five lessons and exercises, among them 54 + 16 = 70 and 18 + 32 = 50 for bus and bike, the workshop that returns to 44 and 66, the column sums 7/12 + 5/12 and 1/3 + 2/3, the reading group with 12 switches to paper and 8 to a screen, and the lunch exercise with 18/54 = 1/3 and 65/78 = 5/6. The closing task gives 1/4, 3/4, 3/8 and 5/8 in A, the start (104, 168) in B, 120 and 152 with the sum 272 in C, the column sums 18/16 and 14/16 in D, and 35 chairs in and 42 out with 5/13 and 3/11 in E. Every question is scored, the numbers scored as the detail of E come up in the derivation of the matrix, and a learner without one core reaches 12 of 15 against the pass mark 12.5. Only the English texts of the five pictures are new, and I compared them with the pictures, for example 72, 55 and 43 out of 170 people, 65 and 35, and 0.75 and 0.25 after one step. The records hold because path, task and rubric are unchanged, the basic-course goals 8d893e63 and 33c6e64c still sit only in block ca710fe1, and part A of a3ab424b still asks which north masses are possible.
+
+Edition sha256:a9ff48d5f716d7b5d0c0f7e5eb071a084fce7fae6bd21c6fc2996a16a30848c4: an editor decided about the findings of that reading (0 to be fixed, 2 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. I solved part E from the task alone: the hall falls from 154 to 147, so with five chairs in and six out the exchange happened seven times, 35 chairs went in and 42 went out, and the switching fractions are 35/91=5/13 and 42/154=3/11. The new opening of E fits the rule that no chair is added or lost during a move, and it now asks for the two numbers of chairs that its detail has always scored, without giving the seven away. I also recomputed parts A to D (1/4 and 3/8, the new distribution 120 and 152 with total 272, column sums 9/8 and 7/8), so the five parts still give 15 marks and one missing part leaves 12, below 12.5. In the picture of the stochastic matrix the columns read 0.6, 0.4, 0.0, then 0.2, 0.5, 0.3, then 0.1, 0.0, 0.9, as both texts say, and the semicolons now separate the German decimals; the records describe E as a reconstruction from a net change and a ratio, which is still true.

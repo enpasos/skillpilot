@@ -136,6 +136,8 @@ export function deriveSemanticRouteProfiles(
   return profiles.filter(profile => sourceByOwner.has(profile.landscapeId)).map(profile => {
     const ownGoal = (goal: LearningGoal) => ownerByGoalId.get(goal.id) === profile.landscapeId
     const qaStageOnly = sourceByOwner.get(profile.landscapeId)!.routeNodeScope === 'qa-stage'
+    const inBasis = profile.routeSupport ?? profile.priorStageSupport
+    const explicitTerminalIds = new Set(profile.terminalAutonomyGoalIds)
     return {
       profileId: profile.profileId,
       landscapeId: profile.landscapeId,
@@ -148,9 +150,12 @@ export function deriveSemanticRouteProfiles(
       // Preserve Mathematics' established explicit stage boundary. Other scopes
       // use the validator's canonical-node convention: common prerequisite atoms
       // may prove paths, while the selected curricular goals stay QA-scope local.
+      // A task the profile names is an endpoint of its own; its tags may file it in the other stage.
       routeGoalSelector: qaStageOnly ? (goal) => ownGoal(goal) && (profile.clusterSelector(goal)
-        || (profile.priorStageSupport?.(goal) === true && (semanticKindByGoalId.get(goal.id) === 'curricularAtomic'
+        || explicitTerminalIds.has(goal.id)
+        || (inBasis?.(goal) === true && (semanticKindByGoalId.get(goal.id) === 'curricularAtomic'
           || profile.motivationAnchorGoalIds.includes(goal.id)))) : undefined,
+      learningBasisSelector: inBasis ? (goal) => ownGoal(goal) && inBasis(goal) : undefined,
       goalSelector: (goal) => ownGoal(goal) && profile.clusterSelector(goal)
         && semanticKindByGoalId.get(goal.id) === 'curricularAtomic',
       required: scopeById.get(profile.profileId)!.status === 'required',

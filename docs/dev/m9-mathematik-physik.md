@@ -6,19 +6,19 @@ Der [kanonische Kurs](kanonischer-kurs-konzept.md) legt Aufbau und Kursgrenzen f
 
 ## 1. Wo wir stehen
 
-Der Zuschnitt ist da: 283 Bausteine in Mathematik, 216 in Physik. Alle 33 Bausteine des ersten Halbjahrs E1 haben M9, 18 in Mathematik und 15 in Physik (25. Dezember 2026). Den 177 Bausteinen von E2 bis Q3 fehlt nur noch der Durchgang im Chat. Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
+Von Klasse 5 bis Q3 ist alles gebaut: 394 Bausteine, 237 in Mathematik und 157 in Physik. Jedes Ziel hat eine Lektion und eine Übung, jeder Baustein eine Abschlussaufgabe. Weg, Niveau und Aufgabe haben unabhängige Leser bestätigt. Alle 33 Bausteine des ersten Halbjahrs E1 haben M9, 18 in Mathematik und 15 in Physik (25. Dezember 2026). **Den übrigen 361 fehlt nur der Durchgang im Chat.** Danach bleiben die 107 Erweiterungen. Den aktuellen Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json).
 
 Das lokale Dashboard zeigt auf der Startseite, was bis M9 fehlt, woran wir gerade arbeiten und wann ein Ziel bei gleichbleibendem Tempo erreicht wäre. Gestartet wird es mit `python3 scripts/progress_dashboard.py`. Die Reihenfolge der Pakete steht in `scripts/config/school-m9-packages.json`. Ein Datum erscheint erst, wenn mindestens fünf Bausteine an mindestens drei Tagen geprüft sind. Es reicht höchstens zehnmal so weit wie das bisher Geschaffte.
 
 | Kursteil | Bausteine | Lernziele | mit eigener Abschlussaufgabe |
 | --- | ---: | ---: | ---: |
-| Sek II bis zum Grundkurs (E und GK) | 147 | 425 | 142 |
-| Leistungskurs-Kern | 63 | 133 | 60 |
-| Sek I | 182 | 450 | 24 |
+| Sek I | 184 | 450 | 184 |
+| Sek II bis zum Grundkurs (E und GK) | 147 | 424 | 147 |
+| Leistungskurs-Kern | 63 | 133 | 63 |
 | Erweiterungen | 107 | 318 | 35 |
-| **Summe** | **499** | **1.326** | **261** |
+| **Summe** | **501** | **1.325** | **429** |
 
-**Der größte Abstand liegt in den Lerntexten.** In der Linearen Algebra erklärt jedes Ziel seinen Stoff an einem durchgerechneten Beispiel, im Mittel mit 3.075 Zeichen. In Mathematik sind es 189 Zeichen, in Physik 232. Dort steht meist nur, was man können soll. Der Coach erklärt aus eigenem Wissen, und niemand kann prüfen, ob der Weg gangbar ist.
+**Der größte Abstand lag in den Lerntexten.** Vor dieser Arbeit stand in beiden Fächern meist nur, was man können soll, im Mittel rund 200 Zeichen je Ziel. In der Linearen Algebra waren es 3.075 Zeichen mit einem durchgerechneten Beispiel. Der Coach erklärte aus eigenem Wissen, und niemand konnte prüfen, ob der Weg gangbar ist. Bei den Erweiterungen ist das noch so.
 
 ## 2. Was zu jedem Baustein gehört
 
@@ -78,7 +78,7 @@ Höchstens fünf Bausteine sind zugleich in Arbeit. Schwere Läufe übernimmt di
 
 Jede Lieferung endet mit Links zum Ansehen. Nach Q3 und nach der Klasse 10 folgen eine unabhängige Lesung des Kurses für M8 und vollständige Prüfungsaufgaben, in der Oberstufe auf Abiturniveau. Die Auswertung von M8 und M9 für einen ganzen Schulkurs bauen wir bis zum Ende von Q3.
 
-**Nach dem Probelauf entscheiden wir neu.** Braucht ein Baustein mehr als das Doppelte des geschätzten Aufwands, ändern wir das Verfahren, bevor wir es auf 499 Bausteine anwenden. Ein Datum nennen wir erst mit gemessenem Tempo.
+**Nach dem Probelauf entscheiden wir neu.** Braucht ein Baustein mehr als das Doppelte des geschätzten Aufwands, ändern wir das Verfahren, bevor wir es auf alle Bausteine anwenden. Ein Datum nennen wir erst mit gemessenem Tempo.
 
 ### Ein Paket einbauen
 
@@ -120,7 +120,8 @@ scripts/renew_math_package_digest.sh                                 # etwa fün
 
 ## 6. Offen
 
-- **Länder für sieben neue Ziele.** Die Bausteine der Qualifikationsphase brauchten sieben Ziele, die im Katalog fehlten. Sie stehen im Kurs ohne Landesbezug. In die Ansichten der Länder kommen sie in einem eigenen Schritt, jeweils mit der amtlichen Fundstelle. Bis dahin sehen Lernende mit einem Land sie nicht.
-- **Ein Ziel fehlt noch** im Katalog: Reibung und Luftwiderstand beim Rodeln (Physik, Klasse 8).
+- **Der Durchlauf im Chat** für 389 Bausteine. Er läuft je Halbjahr und Schuljahr als ein durchgehender Lernweg, einmal mit und einmal ohne AutoPilot.
+- **Länder für acht neue Ziele.** Der Kurs brauchte acht Ziele, die im Katalog fehlten, sieben in der Qualifikationsphase und den Luftwiderstand in Klasse 8. Sie stehen im Kurs ohne Landesbezug. In die Ansichten der Länder kommen sie in einem eigenen Schritt, jeweils mit der amtlichen Fundstelle. Bis dahin sehen Lernende mit einem Land sie nicht.
+- **Länder für die neuen Abschlussaufgaben.** Auch sie stehen zuerst in den Ansichten ohne Land. Dort prüft der Qualitätsstatus jede Abschlussaufgabe des Kurses. Eine Landesansicht muss eine Aufgabe erst dann vollständig tragen, wenn sie sie aufnimmt.
 - **Zwei Lücken in Klasse 5.** Das Distributivgesetz mit Zahlen und das Umrechnen von Flächeneinheiten stehen in keinem Zieltext. Vorerst lehren es die Lektionen zu Rechenausdrücken und zum Rechteck.
-- **23 vorhandene Abschlussaufgaben** verlangen mehr als 85 Prozent der Punkte. Sie bekommen beim Bau eine neue Ausgabe.
+- **Vier Abschlussaufgaben der Erweiterungen** verlangen mehr als 85 Prozent der Punkte. Sie werden beim Bau ersetzt. Von Klasse 5 bis Q3 liegt keine mehr darüber.

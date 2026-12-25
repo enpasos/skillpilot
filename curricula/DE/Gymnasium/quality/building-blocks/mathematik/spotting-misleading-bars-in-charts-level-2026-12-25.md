@@ -1,0 +1,9 @@
+Verdict: confirmed (at or above)
+Edition: sha256:a2a88f24d2c51fee09db17a64ee7fa1fd5bb20aee02c08e303bdb5f27c6bb82a
+Real tasks compared: LISA grade 6 2026 A5b (why a cut axis changes the impression) and 2024 A4b (judge a 'half as many' claim); BMT8 2025 6a (judge a claim from bars).
+Comparison: Real parts give labelled axes and ask one judgement or description. The closing task has an unlabelled axis to reconstruct from two bars, a steepest-increase justification, unequal periods with a proposed better chart, and revision of an own sentence against two critiques. Clearly at or above. Part A is the hardest point, but it is a two-step proportional inference that the block teaches, not a new idea.
+What real tasks demand beyond this: Completing a chart (2024 A4a): block 5563167a. Average from data (2024 A4c, 2026 A5a): block 4e76520c. 'By what percent fewer' (BMT8 2025 6b): grade 7 block c6c49663.
+Must fix: none.
+Should improve: none.
+
+Last reading of 25 December 2026, edition sha256:a2a88f24d2c51fee09db17a64ee7fa1fd5bb20aee02c08e303bdb5f27c6bb82a: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I opened all six pictures (12 to 28 °C, muffins 40, 30, 20, 10 against 40, 70, 90, 100, pages 10, 20, 15, 30, 25, bars 45 and 47, votes 90 and 70 on an axis from 50, letters 10, 35, 45) and both languages match them. In the closing task 5 cm stand for 50 bottles, so December has 150 and the axis starts at 110, the rise from September to October is 40 bottles against 10, 70 + 75 = 145 beats 120, and cocoa is behind in week 2 (35 to 50) and ahead in week 3 (50 to 45). The reworded question B asks exactly what step B scores, and step A no longer fails a learner who only names 260 as twice 130, so the records hold.

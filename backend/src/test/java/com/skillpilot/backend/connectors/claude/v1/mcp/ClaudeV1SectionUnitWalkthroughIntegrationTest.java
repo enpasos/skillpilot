@@ -287,6 +287,19 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
         }
     }
 
+    /** Basic knowledge cards whose goals in this curriculum are all passed. The deck itself spans grades 5 to 10. */
+    private static Set<String> basicCards(Set<String> curriculum, Set<String> passed) throws Exception {
+        Path deck = VIEWS.resolveSibling("memory-decks/de_gymnasium_physics_flashcards_seki_core.de.json");
+        Set<String> cards = new LinkedHashSet<>();
+        for (JsonNode card : JSON.readTree(deck.toFile()).required("cards")) {
+            Set<String> origins = new LinkedHashSet<>();
+            card.required("originGoalIds").forEach(id -> origins.add(id.asText()));
+            origins.retainAll(curriculum);
+            if (!origins.isEmpty() && passed.containsAll(origins)) cards.add(card.required("id").asText());
+        }
+        return cards;
+    }
+
     @ParameterizedTest(name = "{0} 6 closes without year nine")
     @ValueSource(strings = {"sn", "st"})
     void yearSixClosesAfterItsOwnRecallWithoutYearNine(String state) throws Exception {
@@ -318,15 +331,28 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest extends ClaudeV1SectionWalkS
         JsonNode before = context();
         Set<String> yearSixCards = new LinkedHashSet<>(circuitCards);
         yearSixCards.add(DIAGRAM_CARD);
-        assertThat(before.at("/cardStep/dueCards").asInt(-1)).isEqualTo(3);
+        Set<String> basics = basicCards(visible.keySet(), earned);
+        assertThat(basics).isNotEmpty().doesNotContainAnyElementsOf(yearSixCards);
+        yearSixCards.addAll(basics);
+        assertThat(before.at("/cardStep/dueCards").asInt(-1)).isEqualTo(yearSixCards.size());
         JsonNode ready = practiseDueCards(before, reviewed, yearSixCards);
         assertThat(reviewed).containsExactlyInAnyOrderElementsOf(yearSixCards);
         assertThat(learnerService.getMastery(learnerId).get(resistanceDeck)).isZero();
-        // One verified batch per deck, each starting at zero.
-        checkCards(ready, Set.of(DIAGRAM_CARD), 0);
-        JsonNode circuits = context();
-        assertThat(circuits.at("/cardStep/boxCards").asInt(-1)).isEqualTo(2);
-        checkCards(circuits, circuitCards, 0);
+        // One verified batch for each small deck. The basic knowledge of all years needs several.
+        Set<String> checked = new LinkedHashSet<>();
+        for (JsonNode offer = ready; offer.at("/cardStep/checkAction").isObject(); offer = context()) {
+            JsonNode batch = read(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, mapper.convertValue(
+                    offer.at("/cardStep/checkAction").required("arguments"), new TypeReference<Map<String, Object>>() {}));
+            Set<String> ids = new LinkedHashSet<>();
+            batch.required("cards").forEach(card -> ids.add(card.required("cardId").asText()));
+            assertThat(ids).isNotEmpty().noneMatch(checked::contains);
+            Set<String> deck = Stream.of(Set.of(DIAGRAM_CARD), circuitCards, basics)
+                    .filter(cards -> cards.containsAll(ids)).findFirst().orElseThrow();
+            if (deck != basics) assertThat(ids).isEqualTo(deck);
+            verifyCardBatch(offer, batch, ids, (int) deck.stream().filter(checked::contains).count());
+            checked.addAll(ids);
+        }
+        assertThat(checked).isEqualTo(yearSixCards);
         newChat();
         JsonNode end = context();
         var mastery = learnerService.getMastery(learnerId);

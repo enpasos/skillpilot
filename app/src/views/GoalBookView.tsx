@@ -630,7 +630,7 @@ const GoalPage: React.FC<{
       )}
 
       {showImage && page.visualization && (
-        <figure className="mt-5 overflow-hidden rounded-xl border border-border-color bg-slate-50 p-3 dark:bg-slate-950/40">
+        <figure className="mt-5 overflow-hidden rounded-xl border border-border-color bg-slate-50 p-3">
           <img
             src={page.visualization.url}
             alt={page.visualization.altText}

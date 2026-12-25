@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "documentType": "goal-visualization-replacement-review",
+  "subject": "physik",
+  "purpose": "New and replaced goal images: former and new image, the author's measured self-check and the independent reading.",
+  "rows": [
+    {
+      "goalId": "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+      "title": "Ersten Hauptsatz verstehen und mit Formel angeben",
+      "oldImageUrl": "/assets/goal-visualizations/physik/5f17e992-fd07-56ee-80a0-567f45bbd10c/5f17e992-fd07-56ee-80a0-567f45bbd10c.m9-20261223.jpg",
+      "oldAssetSha256": "sha256:368e67c4492f967f29db17d539e2c6fd2c9f4d87ec2aec211fc769acbb765e07",
+      "previousAltText": "Ein warmes Reservoir gibt Wärme Q an eingeschlossene Luft ab. Ein Druck auf den Kolben komprimiert die Luft, dabei wird positive Arbeit W an ihr verrichtet. Für die eingeschlossene Luft gilt ΔU = Q + W, mit positivem Vorzeichen für zugeführte Energie.",
+      "imageUrl": "/assets/goal-visualizations/physik/5f17e992-fd07-56ee-80a0-567f45bbd10c/5f17e992-fd07-56ee-80a0-567f45bbd10c.m9-20261225.jpg",
+      "assetSha256": "sha256:5911ac369b758970a7dbddcd5d9f2ba9e733a4e6a4a5aa2ffb58f1a05ac602f0",
+      "altText": "Ein warmes Reservoir gibt Wärme Q an eingeschlossene Luft ab. Ein Druck auf den Kolben komprimiert die Luft, dabei wird positive Arbeit W an ihr verrichtet. Für die eingeschlossene Luft gilt ΔU = Q + W, mit positivem Vorzeichen für zugeführte Energie.",
+      "provider": "Claude Code / local correction with Python and Pillow (base image: OpenAI Codex / local correction with Python and Pillow (base image: Google Gemini / Nano Banana Pro))",
+      "license": "AI-generated, SkillPilot-curated",
+      "route": "retouch",
+      "change": "Das „Q“ stand im roten Block „Warmes Reservoir“, als wäre Wärme dort gespeichert. Jetzt trägt der Block keinen Buchstaben, und das „Q“ steht kursiv über dem roten Pfeil vom Reservoir zur Luft, in Schrift, Größe und Farbe wie „W > 0“ am blauen Pfeil. Außerdem ist die zu kleine Beschriftung „Druck auf den Kolben“ vergrößert und ein bedeutungsloser kleiner Strich unter dem Δ der Legende entfernt.",
+      "promptFile": "curricula/DE/Gymnasium/visualizations/physik/5f17e992-fd07-56ee-80a0-567f45bbd10c/5f17e992-fd07-56ee-80a0-567f45bbd10c.m9-20261225.prompt.md",
+      "promptSha256": "sha256:a385710dd5d7dbecedbabc16fe37881af365e8134b93b90eef41e317631dd6c3",
+      "firstReview": {
+        "reviewer": "Claude Opus 5.6 (Claude Code) · image author, measured self-check",
+        "reviewedAt": "2026-12-25T07:03:11Z",
+        "checks": [
+          "„Q“: Kasten x 440–478, y 774–825, Schale 42 Bildpunkte hoch (das „W“ in „W > 0“ hat 43). Abstand zum roten Pfeil 17 am Schweif und 39 an der Schale, zum Block 55, zum Gefäß 70.",
+          "Block ohne Buchstaben: dunkelster Bildpunkt im Inneren 147 von 255. Der Verlauf durch die alte Stelle ist stetig (Grünwert bei y = 857 und x = 190, 215, 240, 262, 290, 310, 325: 138, 168, 191, 192, 189, 175, 160), die Körnung ist mit 0,9 so stark wie daneben. Auch bei achtfachem Kontrast ist keine Naht zu sehen.",
+          "Roter Pfeil unverändert: Er beginnt im Block, überquert die gestrichelte Systemgrenze bei x = 579 und endet mit der Spitze bei (698|855) in der Luft.",
+          "„W > 0“ geprüft und unverändert: Das „W“ (x 900–955, y 430–472) steht rechts neben dem Anfang des blauen Pfeils, 105 Bildpunkte neben dem Schaft, weder im Gas noch auf dem Kolben.",
+          "Blauer Pfeil unverändert: Er beginnt am Griff (y = 473, Griffkante 474), zeigt nach unten und ist 99 Bildpunkte lang. Es gibt keinen zweiten Kraftpfeil, mit dem seine Länge zu vergleichen wäre.",
+          "Großbuchstabenhöhen: „Druck auf den Kolben“ 37 (vorher 33), „System: Luft“ 36, „Warmes Reservoir“ und „W: am System verrichtete Arbeit“ 37, „ΔU“ 39, „Q: Wärmeübertragung“ 43, Legende 44. Verlangt sind 35.",
+          "Außerhalb der vier geänderten Stellen sind 96,8 % der Bildpunkte identisch, die größte Abweichung beträgt 6 von 255 Stufen, im Mittel 0,03 (nur neue JPEG-Kodierung).",
+          "Größe 2752 × 1536, JPEG 92 ohne Farbunterabtastung. Ein zweiter Lauf des Skripts ergibt dieselbe Datei."
+        ]
+      },
+      "secondReview": {
+        "reviewer": "Claude Sonnet 5.6 · independent reader of picture and alternative text",
+        "reviewedAt": "2026-12-25T07:05:16Z",
+        "accepted": true,
+        "measured": "Image 2752x1536. Red block has no letter, italic Q (x 433-486, y 767-832) sits above the red arrow, clear of it. Heat arrow runs from reservoir across wall and dashed system boundary into the air (direction into system, Q>0). Blue arrow points down on the piston rod = compression, W>0 at the piston, not inside the gas. Formula ΔU = Q + W matches goal and lesson signs. Capital heights at 1600 px: 'Druck' and 'Warmes' about 21.5 px, W>0 25 px, Q 30 px, legend 22.7 px (all >=20). Pixel diff to former picture: only the enlarged 'Druck auf den Kolben', the removed Q in the block and the new Q (the tiny stroke removal in the legend is below the diff filter and looks clean). No visible seam, no overlap, German correct.",
+        "polish": "Legend repeats what the two boxes 'W: am System verrichtete Arbeit' and 'Q: Wärmeübertragung' already say, one of each would be enough. The single blue Δ icon in the first legend row carries no meaning and could go. The start of the red arrow inside the reservoir block is an open cut edge and could be closed cleanly."
+      }
+    }
+  ]
+}

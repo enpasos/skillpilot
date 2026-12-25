@@ -1,0 +1,13 @@
+Verdict: confirmed (at or above)
+Edition: sha256:e25deda20c674c71fff93d02cdd76e6a07c666d21bffa95b490d0b88a501424b
+
+Real tasks compared: IQB pool, basic level, analysis part B: 2019 WTR_2 1a–c (zeros and high point of a parabola family, 7 BE); 2023 MMS_1 2b (extremum positions of a polynomial-times-exponential family, 5 BE); 2023 WTR_1 3b–c (parameter from a condition on the extrema; all parameters with exactly one zero).
+
+Comparison: A recovers a parameter from a zero with a domain restriction and check. B classifies all extrema for both signs, which is more than 2019 WTR_2. C judges a given claim at the degenerate case. D is a reverse question in which height alone does not fix the parameter. No method is given; four linked demands in 12 points. Independence and reasoning meet or exceed the real parts. Technically the cubic is easier than the exponential families.
+
+What real tasks demand beyond this: (1) zeros and extrema of exponential families (product rule, then solving in the parameter). No basic-course block looked at (ac2f1319, d14403b3) asks this with a parameter; it cannot be added here without that prerequisite. (2) All parameters for which the number of zeros is a given one (2023 WTR_1 3c); this fits this block.
+
+Must fix: none.
+Should improve: place one exponential family with a parameter after the product-rule block (course matter, not this block).
+
+Last reading of 25 December 2026, edition sha256:e25deda20c674c71fff93d02cdd76e6a07c666d21bffa95b490d0b88a501424b: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. I read both lessons, both exercises and the closing task in both languages and recomputed a = 18 and -8, a = 0 and 4, a = 36, a = 9 for the height 54, a = -2 with the slopes 9 and 18, and a = 25. In the closing task the zero at -2 gives a^2-12a-64 = 0 with 16 and -4, of which only 16 is allowed; f'_a(x) = 3x(x-2a) gives the types for both signs; the slopes 147+42a and 147-42a are equal only for a = 0, where 3x^2 does not change sign and the height is -56; a^2-56 = -52 gives a = 2 and a = -2, with a minimum only for a = -2. Only the English texts of the two pictures and the English explanation of the second one are new, and they agree with the pictures: a = -4 with the zeros -2 and 2 and the lowest point at -4, and f'_a(x) = 2(x-a), f''_a(x) = 2 > 0 with T_a = (a|0), where the second derivative is known from E2 (block 73c299aa). Every question of A to D is scored and every scored point is asked, an answer without one core stays at 9 of 12 against the pass mark 10, and task and rubric are unchanged, so the three records hold.

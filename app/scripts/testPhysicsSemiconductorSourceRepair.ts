@@ -215,9 +215,9 @@ for (const path of viewPaths) {
   const live = readJson<PhysicsPlacementView>(path)
   const national = path.includes('/de-de-gym-')
   if (national) {
-    // The common course keeps both experiments in year ten. The task
+    // The common course keeps both experiments in year ten, in a block of their own. The task
     // must follow its experiment, even across a block boundary.
-    const block = 'ca842460-893c-5206-a8fc-019df327b27f'
+    const block = '6c89c751-da3a-5226-8162-7e2fe8584f1a'
     for (const [goal, task] of [
       ['77ab31a9-8961-511c-8637-06e98023d869', '2cfd5c6a-a16a-5f90-aab7-b27b29271f72'],
       [ownAmplifier, amplifierAssessment],
