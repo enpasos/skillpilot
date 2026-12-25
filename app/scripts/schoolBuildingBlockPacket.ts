@@ -58,7 +58,7 @@ export function schoolPackets(prefixes: string[], language: Language) {
         for (const link of (goal.resourceLinks ?? []).filter(entry => entry.type === 'goal-visualization')) {
           const image = linkText(link, language)
           const standard = `${language === 'en' ? 'Visualisation for the learning goal' : 'Visualisierung zum Lernziel'}: ${text({ ...goal }, 'title')}.`
-          const more = image.description.startsWith(standard) ? image.description.slice(standard.length).trim() : ''
+          const more = (image.description.startsWith(standard) ? image.description.slice(standard.length) : image.description).trim()
           a.push('', `Goal image “${image.title}”: ${image.altText}${more && `\n\nExplanation beside the image: ${more}`}`)
         }
         a.push(...comicLines(input.comics.get(id), language))
