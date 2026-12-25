@@ -1,4 +1,4 @@
-import { isNationalCourseView, midpoint, withdrawnNationalTasks } from './nationalCourseEndpoints'
+import { isNationalCourseView, withdrawnNationalTasks } from './nationalCourseEndpoints'
 import type { CompiledCompositionPreviewNode, CompositionView, CompositionViewFinding, CompositionViewNode } from '../../src/utils/authoring/compositionViewAuthoring'
 import type { CanonicalAuthoringLandscape } from '../../src/utils/authoring/canonicalAuthoring'
 
@@ -62,11 +62,11 @@ export const collectCanonicalMathSek1AssessmentCollectionFindings = (
       continue
     }
     const missingTasks = folder.contains.filter((id) => !visible.has(id))
-      // Without a Land the midpoint belongs to E2 and its block closes with a task of its own. CQR-104 checks
-      // that place in each full and isolated upper course. The complete J9 task stays in the Länder.
-      .filter(id => !(withdrawnNationalTasks.has(id) && isNationalCourseView(view)
-        && visible.has(midpoint) === (view.scope.stage !== 'SekI')
-        && byId.get(id)?.requires.length === 1 && byId.get(id)?.requires[0] === midpoint))
+      // The older tasks of the introductory phase stay in the Länder. Without a Land each block of that phase closes
+      // with a task of its own, and CQR-104 checks those places in each full and isolated upper course. A lower
+      // stage that shows a goal of such a task still needs the task.
+      .filter((id) => !(withdrawnNationalTasks.has(id) && isNationalCourseView(view)
+        && (view.scope.stage !== 'SekI' || !byId.get(id)?.requires?.some((goalId) => visible.has(goalId)))))
       .filter((id) => !isAssessmentExplicitlyOutsideJurisdiction(byId.get(id), view.scope.jurisdiction))
       .filter((id) => !hasUnavailableCurricularAtomicAssessmentPrerequisite(byId.get(id), curricularAtoms, visible))
     if (missingTasks.length > 0) {
