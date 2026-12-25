@@ -62,6 +62,7 @@ for path, pattern, value in (
         (conformance, r"--expect-binary-asset-count (\d+)", len(images)),
         (java_test, r"artifactsByKey\(\)\)\.hasSize\((\d+)\)", files),
         (java_test, r"landscapeIdByGoalId\(\)\)\.hasSize\((\d+)\)", model["goals"]),
+        (java_test, r"assertThat\(cardCount\)\.isEqualTo\((\d+)\)", model["cards"]),
         (java_test, r"definitionCount\(\)\)\.isEqualTo\((\d+)\)", len(closure["definitions"])),
         (java_test, r"isEqualTo\(([\d_]+)L\)", f"{sum(row['bytes'] for row in images):_}"),
         (java_test, r'"image/jpeg"\)\)\s+\.count\(\)\)\s+\.isEqualTo\((\d+)\)', sum(s in {".jpg", ".jpeg"} for s in suffixes)),

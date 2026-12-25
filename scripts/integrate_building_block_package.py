@@ -43,7 +43,8 @@ SUBJECTS = {
 ARROWS = "b77a7e93-22f9-5722-a4cc-f18a149ab030"
 # Its address and its German alternative text bind the evidence of a goal image, so a package leaves them alone.
 IMAGE_TEXTS = {"description", "titleEn", "descriptionEn", "altTextEn"}
-PERIODS = {name: rank for rank, name in enumerate(("E", "Q1", "Q2", "Q3", "Q4", "Abitur"))}
+PERIODS = {name: rank for rank, name in enumerate(
+    [f"J{year}" for year in range(5, 11)] + ["E", "Q1", "Q2", "Q3", "Q4", "Abitur"])}
 
 
 def encode(value):
@@ -141,7 +142,7 @@ def main():
         task["applicability"] = {"jurisdiction": sorted(set.intersection(*(applies[goal] for goal in task["requires"])))}
         # GVR-002 compares the period badges. Where a goal still carries the badge of an earlier course order, the task
         # names no period; its place comes from the course.
-        if any(PERIODS.get(period(goals[goal]), -1) > PERIODS.get(period(task), 9) for goal in task["requires"] if goal in goals):
+        if any(PERIODS.get(period(goals[goal]), -1) > PERIODS.get(period(task), len(PERIODS)) for goal in task["requires"] if goal in goals):
             task.pop("phase", None)
             task["dimensionTags"]["phase"] = "GLOBAL"
         # A Mathematics task that examines only goals with a badge of the lower stage takes over their badge. Otherwise the
@@ -153,6 +154,8 @@ def main():
             task["tags"] = [tag for tag in task["tags"] if tag != "phase:SekII"]
             task["dimensionTags"].update(
                 phase=stage, topicCode=task["dimensionTags"]["topicCode"].replace(".SEK2.", f".SEK1.{stage}."))
+            if any(PERIODS.get(period(goals[goal]), -1) > PERIODS[stage] for goal in task["requires"] if goal in goals):
+                task["dimensionTags"]["phase"] = "GLOBAL"  # the tag of the lower stage keeps the task in its scope
         tasks.append((order[id(block)], path, task, block))
     listed = []
     for _, path, task, block in sorted(tasks, key=lambda row: row[0]):

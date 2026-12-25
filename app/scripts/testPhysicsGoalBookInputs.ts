@@ -242,6 +242,7 @@ const SEMANTIC_RECHECK_ATOMIC_GOAL_IDS = new Set([
   'e5843313-d5b4-590c-95c0-e770c7d8ad67',
   'e8a2f235-3702-573a-a305-d13231acc501',
   '73d52175-f28e-5046-8193-9212da8d0ce9',
+  'de332859-9dbb-5f0f-87ec-f9e1dc174332',
   MEAN_ACCELERATION_TARGET,
   ...MOTION_ATLAS_TARGETS, // E.1: reviewed prediction and limiting-line skills.
   '6ba20688-8cbf-5db1-bda8-346893798d2f', // W1: individually reviewed force balance.
@@ -710,15 +711,16 @@ const COURSE_ASSESSMENT_IDS = new Set(physicsHistory.assessments.map(row => row.
 // Path A adds two electricity goals, two decks, three circuit tasks and a joint application.
 // Each verified course addition is one new assessment. Every prior count stays fixed.
 // The eight blocks of 24 Dec 2026 add six goals of the national course (prior curricularAtomic 503, total 921).
+// The lower secondary course of 25 Dec 2026 adds one goal on air resistance and one deck.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
-  curricularAtomic: 509,
+  curricularAtomic: 510,
   curricularArea: 117,
   practiceAssessment: 269 + COURSE_ASSESSMENT_IDS.size,
   programStructure: 1,
-  memory: 11,
+  memory: 12,
   runtimeSupport: 4,
   orientation: 16,
-  total: 927 + COURSE_ASSESSMENT_IDS.size,
+  total: 929 + COURSE_ASSESSMENT_IDS.size,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
@@ -733,6 +735,7 @@ const NATIONAL_COURSE_ONLY_GOAL_IDS = [
   'e5843313-d5b4-590c-95c0-e770c7d8ad67',
   'e8a2f235-3702-573a-a305-d13231acc501',
   '73d52175-f28e-5046-8193-9212da8d0ce9',
+  'de332859-9dbb-5f0f-87ec-f9e1dc174332',
 ]
 const RESISTANCE_ATLAS_TARGET = '14fc5a25-0c9b-510f-8bdc-b3ec14704d07'
 const DISCHARGE_ATLAS_TARGET = '6d9cfc4f-2464-5ca6-9e50-361fa4cf658e'
@@ -1878,6 +1881,17 @@ for (const row of arrowInputRecords) {
     assert.deepEqual(rawGoalById.get(row.goalId), row.before)
     assert.deepEqual(rawGoalById.get(application)?.requires, [derivation])
     assert((rawGoalById.get(derivation)?.requires as string[]).includes(DIRECTED_QUANTITY_GOAL_ID))
+  } else if (row.goalId === '449d9732-a869-5126-8879-564da5c3d263') {
+    // Bavaria names no goal this plank task examines (applicability review of
+    // 25 Dec 2026). The task itself is unchanged.
+    const lands = (row.after.applicability as {jurisdiction: string[]}).jurisdiction
+    assert(lands.includes('DE-BY'))
+    const jurisdiction = lands.filter(land => land !== 'DE-BY')
+    assert.deepEqual(rawGoalById.get(row.goalId), {
+      ...row.after,
+      applicability: {jurisdiction},
+      extendedData: {applicabilityMappingInheritance: 'boundary', applicabilityOverrides: {jurisdiction}},
+    })
   } else {
     assert.deepEqual(row.after, rawGoalById.get(row.goalId), row.goalId)
   }
@@ -1905,12 +1919,23 @@ const preparationBeforeCourse = {
 const e1ReviewPreparation = new Map(preparationBeforeCourse.goals.map(goal =>
   [goal.id, goal as unknown as Record<string, unknown>]))
 {
-  // On today's throw path only the detour through powers has disappeared.
+  // The lower secondary course of 25 Dec 2026 changes today's throw path: Pythagoras requires square roots,
+  // which keeps the powers and adds the rules behind them, and four goals no later step uses have left.
   const throwGoal = '0fee53f2-1c02-5b12-9b6c-aa9fa462d921'
   const earlier = collectWholeMaterialPrerequisiteClosure(preparationBeforeCourse, throwGoal)
   const now = collectWholeMaterialPrerequisiteClosure(preparationLandscape, throwGoal)
   assert.deepEqual([...earlier.unresolvedReferences, ...now.unresolvedReferences], [])
-  for (const id of [negativePowers, scientificNotation, naturalPowers]) assert(earlier.atomicGoalIds.delete(id), id)
+  for (const id of [negativePowers, scientificNotation, naturalPowers]) assert(earlier.atomicGoalIds.has(id), id)
+  for (const id of ['1a25ef44-f310-4c23-9ba8-44baec60d3b0', '02013455-72a0-5213-9509-ed77f7ede62b',
+    'b5de0574-93ed-409c-80ee-312211420cd6', '2ae76eae-799c-463e-9ec9-82327f8209a8']) {
+    assert(earlier.atomicGoalIds.delete(id), id)
+  }
+  for (const id of ['f8704a7b-e93d-4e32-b0f9-1b171545fe28', '6596405a-9728-41df-9163-53670ec2a937',
+    '2c4830e6-a8d5-48d0-9202-3b7d18a419c2', 'fd860da9-73ba-47cd-a1a8-452424915a80',
+    'f39c49c7-003b-471a-a33e-6cfea1d7b7b1', '0bd7dc9b-c7f9-52e6-b374-a019edfd821c']) {
+    assert(!earlier.atomicGoalIds.has(id), id)
+    earlier.atomicGoalIds.add(id)
+  }
   assert.deepEqual(now.atomicGoalIds, earlier.atomicGoalIds, 'current horizontal throw preparation')
   const covered = [
     ['4a2bf015-052b-4af0-aed7-324259fa1a8a', 'dfd2628f-b44e-51b3-86e8-99158861be8c/v4'],
@@ -2467,13 +2492,25 @@ assert.deepEqual(currentPreparationPins.map(({ goalId, rawSha256, normalizedSha2
   w1GoalIndex.preparationPins.map(([goalId, rawSha256, normalizedSha256]) => ({
   goalId, rawSha256, normalizedSha256,
 })), 'the frozen W1 index holds exactly the 224 chained preparation pins')
+// The lower secondary course of 25 Dec 2026 corrects prerequisites of grades 5 to 10. For every closure pinned
+// below this record names exactly the goals that entered and left; a further change of a closure fails.
+const lowerCourseClosureChanges = new Map(readJson<{ closures: Array<{ goalId: string; added: string[]; removed: string[] }> }>(
+  'app/scripts/config/lower-secondary-preparation-closures-20261225.json').closures.map(row => [row.goalId, row]))
+function lowerCourseClosureIds(goalId: string, earlierIds: string[]): string[] {
+  const change = lowerCourseClosureChanges.get(goalId)
+  if (!change) return earlierIds
+  const ids = new Set(earlierIds)
+  for (const id of change.removed) assert(ids.delete(id), `${goalId}: ${id}`)
+  for (const id of change.added) { assert(!ids.has(id), `${goalId}: ${id}`); ids.add(id) }
+  return [...ids].sort(compareCodePoints)
+}
 const vectorE2ForceGoalIds = [FORCE_BALANCE_GOAL_ID, '41d35667-0296-5f84-bc12-202ffc440be0']
 assert.deepEqual(vectorE2Preparation.forceGoals.map(row => row.goalId), vectorE2ForceGoalIds)
 for (const row of vectorE2Preparation.forceGoals) {
   const actual = collectWholeMaterialPrerequisiteClosure(preparationLandscape, row.goalId)
   assert.deepEqual([...actual.unresolvedReferences], [])
-  assert.deepEqual([...actual.atomicGoalIds].sort(compareCodePoints), row.currentIds)
-  assert.deepEqual(row.previousIds.filter(id => !actual.atomicGoalIds.has(id)), [])
+  assert.deepEqual([...actual.atomicGoalIds].sort(compareCodePoints), lowerCourseClosureIds(row.goalId, row.currentIds))
+  assert.deepEqual(row.previousIds.filter(id => !row.currentIds.includes(id)), [])
 }
 const vectorE2HesseSources = [rawLandscape, rawMathLandscape, rawChemistryLandscape] as unknown as SkillLandscape[]
 const vectorE2HessePaths = readdirSync(resolve(repoRoot, COMPOSITION_VIEW_DIRECTORY))
@@ -2550,6 +2587,9 @@ const shorterMathPreparation = new Set([
   h2ThermodynamicsId,
 ])
 function currentW1ClosureIds(goalId: string, historicalIds: string[]): string[] {
+  return lowerCourseClosureIds(goalId, decemberClosureIds(goalId, historicalIds))
+}
+function decemberClosureIds(goalId: string, historicalIds: string[]): string[] {
   const prior = pathAClosureIds(goalId, historicalIds)
   if (!shorterMathPreparation.has(goalId)) return prior
   const ids = new Set(prior)
@@ -2831,7 +2871,7 @@ for (const row of currentStageOffers.assessments) {
   // S1.07 exchanged three IDs in each offer. The new maths route then removes three powers.
   const pathA = pathAClosureIds(id, prep.fullRealPrerequisiteIds)
   assert.equal(pathA.length, row.fullRealPrerequisiteClosureCount)
-  assert.equal(closure.atomicGoalIds.size, row.fullRealPrerequisiteClosureCount - 3)
+  assert.equal(decemberClosureIds(id, prep.fullRealPrerequisiteIds).length, row.fullRealPrerequisiteClosureCount - 3)
   assert.deepEqual([...closure.atomicGoalIds].sort(compareCodePoints), currentW1ClosureIds(id, prep.fullRealPrerequisiteIds))
   assert.deepEqual(row.approvedScopes.map(scope => `${scope.jurisdiction}:${scope.stage}`), id === saxonAccelerationExam
     ? ['DE-SN:SekI', 'DE-ST:SekI'] : ['DE-HE:SekII', 'DE-SN:SekI'])
@@ -3238,6 +3278,9 @@ assert.deepEqual((bavariaMotorTransformerAssessment.examData as { coveredGoalIds
   'Bavaria motor/transformer coverage must retain its exact reviewed goals')
 assertReviewedPreparation(BAVARIA_MOTOR_TRANSFORMER_ASSESSMENT_ID, reviewedBavariaMotorRequires)
 
+// Bavaria would gain these older tasks only through a goal it treats as a preparation. The applicability review
+// of 25 Dec 2026 therefore names their Länder.
+const ROUTE_ASSESSMENTS_WITHOUT_BAVARIA = new Set(['1ee79cae-a7da-53cb-86ff-872e8403f033', '449d9732-a869-5126-8879-564da5c3d263'])
 CQR104_ROUTE_ASSESSMENT_EVIDENCE.forEach((evidenceByGoalId, assessmentId) => {
   const assessment = rawGoalById.get(assessmentId)
   assert(assessment, `CQR-104 route assessment ${assessmentId} is missing`)
@@ -3255,16 +3298,18 @@ CQR104_ROUTE_ASSESSMENT_EVIDENCE.forEach((evidenceByGoalId, assessmentId) => {
     assertReviewedPreparation(assessmentId, reviewedSeeds)
   }
   const extendedData = assessment.extendedData as Record<string, unknown> | undefined
+  const withoutBavaria = ROUTE_ASSESSMENTS_WITHOUT_BAVARIA.has(assessmentId)
   assert.equal(
     extendedData?.applicabilityFromRequires,
-    true,
+    withoutBavaria ? undefined : true,
     `CQR-104 route assessment ${assessmentId} must derive applicability from its exact requires`,
   )
-  assert.equal(
+  assert.deepEqual(
     extendedData?.applicabilityOverrides,
-    undefined,
+    withoutBavaria ? assessment.applicability : undefined,
     `CQR-104 route assessment ${assessmentId} must not carry a jurisdiction override`,
   )
+  if (withoutBavaria) assert.equal((assessment.applicability as {jurisdiction: string[]}).jurisdiction.includes('DE-BY'), false)
   if (WITHDRAWN_ROUTE_ASSESSMENT_IDS.has(assessmentId)) {
     // Retain the historical material below, without reviving its withdrawn
     // whole-competence claim or treating it as a current acquisition route.
@@ -3534,7 +3579,33 @@ assert.equal(priorForeignEdges.size, foreignRequiresEdges.length)
 // swap between tasks cannot preserve the proof by keeping the same totals.
 // Predicting the effect of doubling a sphere's radius still requires
 // substitution. The GK now reaches it directly, bypassing Coulomb's law.
-assert.equal(foreignRequiresEdges.length, 184)
+assert.equal(foreignRequiresEdges.length, 178)
+// The lower secondary course of 25 Dec 2026 adds five direct uses of Mathematics and drops eleven
+// that no action uses or that another prerequisite already reaches.
+for (const edge of [
+  '16b94a12-ecc5-5b5c-85b6-87b4290bebf8>b7cc2fc4-c695-5a97-93b0-3a619c632ca8',
+  'a12fddce-0215-58d9-bd91-21be8a960d25>346efb31-c400-5bd3-a698-dd9a7e1bc3f7',
+  'b57427c9-1af5-5daa-8c65-b84a4cc20785>2f3d24e7-2450-55d8-97c2-3e106d2854c6',
+  'c2d6bdf1-8077-50fb-a8b5-2f0b7e3493f0>2345ae25-5805-4c72-b830-32e63cc6262a',
+  'f92b5b8a-327f-50d2-8313-6a142399ebf0>57fbbf31-9b8c-5408-9af5-fbc73acd12bb',
+]) assert(priorForeignEdges.delete(edge), edge)
+for (const edge of [
+  '1730c01d-8c85-57df-b031-c11e2a0511b1>f08d06dc-139d-5fd2-892c-8cc919b1e4fc',
+  '2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b>2c4830e6-a8d5-48d0-9202-3b7d18a419c2',
+  '38e0ff49-f132-44c8-b17a-73dada5344db>2c4830e6-a8d5-48d0-9202-3b7d18a419c2',
+  '58db62d4-458f-5e2d-9ca0-968e09f4944b>f8704a7b-e93d-4e32-b0f9-1b171545fe28',
+  '66256e22-44a3-5939-8862-821e29d6711d>c1f50bcc-7848-4e49-b9de-0ec030cc6bca',
+  '74a74132-fa39-541c-8d3c-696cf228452d>f8704a7b-e93d-4e32-b0f9-1b171545fe28',
+  '78cf6eff-b3bc-5444-9ef8-5d39dae8d17d>f8704a7b-e93d-4e32-b0f9-1b171545fe28',
+  '79cb1695-f985-443a-b93e-27b57ab474b7>2f3d24e7-2450-55d8-97c2-3e106d2854c6',
+  '8c9394cb-f54a-508d-9750-4c49e31b3fa9>ee48e811-4c9c-5080-9836-8403fc9f0810',
+  'b39ae8fb-4358-5866-8adf-3d5365368eeb>4eeab7d5-eeb3-579b-845e-1c52ffe9e89f',
+  'e918b31f-6f39-5dee-ade6-3617080fb24f>d658e26a-e351-4bca-824e-f346deaa87c5',
+]) {
+  assert(!priorForeignEdges.has(edge), edge)
+  priorForeignEdges.add(edge)
+}
+assert.equal(priorForeignEdges.size, 184)
 // Two goals of the eight blocks of 24 Dec 2026 use Mathematics at first use.
 for (const edge of [
   '73d52175-f28e-5046-8193-9212da8d0ce9>9db266a2-1889-5792-82b0-a7463f0832f1',
@@ -3583,7 +3654,7 @@ for (const [ownerId, required] of [
   [FORCE_BALANCE_GOAL_ID, ['4b67bed9-06da-40b2-a306-24e9e7dfd390']],
   ['6affc2ea-ecd2-4fcd-8877-3ffa15b0425b', ['a6469c01-6ca3-5eb2-a82c-94f3d0560b32']],
   ['f532c772-7b6e-59aa-ad65-e0eeafc3767f', ['a6469c01-6ca3-5eb2-a82c-94f3d0560b32']],
-  ['2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b', ['2c4830e6-a8d5-48d0-9202-3b7d18a419c2']],
+  ['2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b', []],
   ['53afbda1-5776-502b-8867-471975d7b766', ['4eeab7d5-eeb3-579b-845e-1c52ffe9e89f', 'ee48e811-4c9c-5080-9836-8403fc9f0810']],
   ['059c1adc-e4d2-5222-a923-15abc417d59f', ['b1dcc191-d046-50de-984a-ee5c17157628']],
 ] as const) {
@@ -3601,10 +3672,10 @@ foreignRequiresEdges.forEach(({ ownerId, goalId }) => {
 // replace direct Pythagoras (4d78bbcc), which remains reachable through the planar norm.
 assert.equal(
   new Set(foreignRequiresEdges.map(({ goalId }) => goalId)).size,
-  68,
-  'Physics directly requires 67 Mathematics atoms and one Chemistry atom',
+  70,
+  'Physics directly requires 69 Mathematics atoms and one Chemistry atom',
 )
-assert.equal(new Set(foreignRequiresEdges.filter(({ goalId }) => mathGoalIds.has(goalId)).map(({ goalId }) => goalId)).size, 67)
+assert.equal(new Set(foreignRequiresEdges.filter(({ goalId }) => mathGoalIds.has(goalId)).map(({ goalId }) => goalId)).size, 69)
 assert.deepEqual(foreignRequiresEdges.filter(({ goalId }) => chemistryGoalIds.has(goalId)), [
   { ownerId: 'db47ac91-7bb0-5ba3-b39d-e2d6fc98396e', goalId: '5dd180f1-f1c8-5f76-9c9a-ea3fc3d921bf' },
 ])
@@ -3631,23 +3702,21 @@ assert.deepEqual((spectrumTransferAssessment.examData as { coveredGoalIds: strin
   [spectrumTransferGoalId], 'necessary Mathematics preparation must not become assessment coverage')
 // The canary is a task whose frozen V9 review binds a reviewed value that differs from the current raw goal only
 // in `requires`. Until 7 December 2026 it was the Hessian Abitur task LK C1 (`000b2764`); since its prerequisites
-// name what it examines, that task left the frozen proof, and the grade 5 task 1 serves instead.
-const mathFixtureGoal = rawMathLandscape.goals.find(({ id }) => id === '311ab2f2-3364-5166-ac22-3ef01419fee4')
+// name what it examines, that task left the frozen proof, and the grade 5 task 1 served instead. Its own
+// prerequisites changed with the lower secondary course of 25 December 2026; since then a construction goal serves.
+const mathFixtureGoal = rawMathLandscape.goals.find(({ id }) => id === 'd051857c-0707-544f-ae7a-f20690d182b2')
 assert(mathFixtureGoal, 'known mathematics source-fingerprint fixture is missing')
 const mathFixtureKey = `${String(rawMathLandscape.landscapeId)}:${String(mathFixtureGoal.id)}`
 const reviewedMathFixtureGoal = reviewBindingGoal(prerequisiteReductionContext, mathFixtureKey, mathFixtureGoal)
 assert.equal(
   sourceFingerprint(reviewedMathFixtureGoal, fingerprintContract),
-  'sha256:a5e9fa3583f999bb23e3858d36a0e6f35e8caf106e672deec4bb9031889e5afc',
+  'sha256:934504b30c97038befbbfef02645f5ac5134c5a4aa4e07fc4a9c24a2034c6a20',
   'semantic-kind source-fingerprint implementation drifted from the reviewed mathematics fixture',
 )
 assert.deepEqual(reviewedMathFixtureGoal.requires, [
-  '1a25ef44-f310-4c23-9ba8-44baec60d3b0', '191c67db-44a8-4f63-994a-d85e8e301194', 'fe07241a-b779-5f35-a82d-7aa51ae74f42',
-  '9ef6c4fa-b97a-5d7a-86c1-96690f02d916', 'd825f7ce-e19b-594a-8181-eff199c21d93',
+  'b37851f1-d64a-47ec-a54a-1e70fa5586a9', '65365dce-f33f-49d8-9516-42f75883aa86', 'c31d3a7a-778b-5ae3-9aa4-7b5674047f83',
 ])
-assert.deepEqual(mathFixtureGoal.requires, [
-  '1a25ef44-f310-4c23-9ba8-44baec60d3b0', '191c67db-44a8-4f63-994a-d85e8e301194', 'fe07241a-b779-5f35-a82d-7aa51ae74f42',
-])
+assert.deepEqual(mathFixtureGoal.requires, ['b37851f1-d64a-47ec-a54a-1e70fa5586a9'])
 assert.deepEqual({ ...reviewedMathFixtureGoal, requires: mathFixtureGoal.requires }, mathFixtureGoal,
   'the reviewed Math canary differs only by the certified raw prerequisite materialization')
 assert.notEqual(
@@ -4507,6 +4576,9 @@ allPhysicsViewPaths.forEach((viewPath) => {
       const ph10PreparationIds = [
         '8c9394cb-f54a-508d-9750-4c49e31b3fa9',
         'a5f652cc-e091-4c90-bec2-c357ae54fcf1',
+        // The force on a current needs magnets and the point where a force acts (25 Dec 2026).
+        '67ffd0f0-a5ab-518f-8c45-4c0e7eb18390',
+        'f778a659-1467-4aa7-97b2-bed78c530634',
       ]
       assert.deepEqual(
         [...collectAuthoredProjectionGoalIds([ph10Structures[0]], semanticGoalById)].sort(compareCodePoints),
@@ -4515,7 +4587,7 @@ allPhysicsViewPaths.forEach((viewPath) => {
           'e0932fef-9e1c-5c95-b00c-7589e76d0e83',
           ...ph10PreparationIds,
         ].sort(compareCodePoints),
-        `${view.viewId} must retain the seven Ph10.1 goals, their two reviewed tasks, and exactly two conditional preparations`,
+        `${view.viewId} must retain the seven Ph10.1 goals, their two reviewed tasks, and exactly four conditional preparations`,
       )
       ph10PreparationIds.forEach(goalId => {
         const node = ph10Structures[0].children.find(child => child.kind === 'goalEntry' && child.goalId === goalId)
@@ -4585,7 +4657,7 @@ allPhysicsViewPaths.forEach((viewPath) => {
       assert(assessment, `Missing route assessment ${assessmentId}`)
       assert.equal(
         (assessment.extendedData as { applicabilityFromRequires?: unknown })?.applicabilityFromRequires,
-        true,
+        ROUTE_ASSESSMENTS_WITHOUT_BAVARIA.has(assessmentId) ? undefined : true,
         `${assessmentId} must derive local visibility from its exact requires`,
       )
       const requiredGoalIds = effectivePhysicsRequiresByGoalId.get(assessmentId) ?? []
@@ -4594,7 +4666,8 @@ allPhysicsViewPaths.forEach((viewPath) => {
       )
       assert.equal(
         strictRouteStartGoalIds.includes(assessmentId),
-        !WITHDRAWN_ROUTE_ASSESSMENT_IDS.has(assessmentId) && hasCompleteLocalSupport,
+        !WITHDRAWN_ROUTE_ASSESSMENT_IDS.has(assessmentId) && hasCompleteLocalSupport
+          && !(view.scope.jurisdiction === 'DE-BY' && ROUTE_ASSESSMENTS_WITHOUT_BAVARIA.has(assessmentId)),
         `${view.viewId} must project ${assessmentId} exactly when all requires are authoritatively visible`,
       )
     })
@@ -4963,23 +5036,26 @@ sourceManifest.sourcePaths.forEach((sourcePath) => {
       const beforeForceCut = (nodes: CompositionViewNode[]): CompositionViewNode[] => nodes
         .filter(node => node.kind === 'structure' || node.kind === 'landscapeEntry' || !W1_ADDED_CATALOG_IDS.includes(node.goalId))
         .map(node => node.kind === 'structure' ? {...node, children: beforeForceCut(node.children)} : node)
-      // Only the combined course still needs natural powers for E.2 gravitation.
-      // Verify each marker before replaying the original lower-stage references.
+      // Upper secondary goals of the combined course need natural powers and the work with
+      // quadrilaterals themselves. There one entry names the learning place. The separate lower
+      // view refers to powers once more and to quadrilaterals without a learning place.
+      const quadrilaterals = 'd98849c7-bd0b-50d4-90aa-6293a3adb211'
       const beforeMathCourse = (nodes: CompositionViewNode[], combined: boolean) => {
-        const powers = [naturalPowers, negativePowers, scientificNotation]
-        const remaining = new Set(powers)
-        const replay = (node: CompositionViewNode): CompositionViewNode => {
-          if (node.kind === 'structure') return { ...node, children: node.children.map(replay) }
-          if (node.kind === 'landscapeEntry' || !powers.includes(node.goalId)) return node
-          assert(remaining.delete(node.goalId), view.viewId)
-          assert.deepEqual(node, {
-            kind: 'goalEntry', goalId: node.goalId, projectionRole: 'prerequisiteOnly',
-            ...(combined && node.goalId === naturalPowers ? { acquisitionPlacement: true } : {}),
-          }, view.viewId)
-          return { ...node, acquisitionPlacement: true }
-        }
-        const previous = nodes.map(replay)
-        assert.equal(remaining.size, 0, view.viewId)
+        const entries = new Map<string, unknown[]>([[naturalPowers, []], [quadrilaterals, []]])
+        const replay = (children: CompositionViewNode[]): CompositionViewNode[] => children.flatMap(node => {
+          if (node.kind === 'structure') return [{ ...node, children: replay(node.children) }]
+          if (node.kind === 'landscapeEntry' || !entries.has(node.goalId)) return [node]
+          const seen = entries.get(node.goalId)!
+          seen.push(node)
+          return seen.length > 1 ? [] : [{ ...node, acquisitionPlacement: true }]
+        })
+        const previous = replay(nodes)
+        const reference = (goalId: string) => ({ kind: 'goalEntry', goalId, projectionRole: 'prerequisiteOnly' })
+        const placed = (goalId: string) => ({ ...reference(goalId), acquisitionPlacement: true })
+        assert.deepEqual(entries.get(quadrilaterals),
+          [combined ? placed(quadrilaterals) : reference(quadrilaterals)], view.viewId)
+        assert.deepEqual(entries.get(naturalPowers),
+          combined ? [placed(naturalPowers)] : [reference(naturalPowers), placed(naturalPowers)], view.viewId)
         return previous
       }
       assert.deepEqual(beforeMathCourse(beforeForceCut(excerptStages), false), beforeMathCourse(sourceStages, true),
