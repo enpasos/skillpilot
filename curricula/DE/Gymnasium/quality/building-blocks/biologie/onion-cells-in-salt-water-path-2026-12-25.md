@@ -4,6 +4,7 @@ Edition: sha256:2cf4d4b21bd8c27ed83c308d51bb2ce436c7da97acae0f6bdeb958351697bb9a
 Path:
 - Goal 1: passable; turgor, plasmolysis, deplasmolysis, diffusion vs. flow; exercise (agar, red cabbage skin) is safe and feasible.
 - Salt 4 % and sucrose 30 % by mass are sufficient for plasmolysis; about 1 mm dye front in 20 min is plausible.
+- Prior knowledge: The cell-type goal asks to classify cells as prokaryotic, plant or animal cells and justify it by their features; with the organelle goal this gives wall, membrane and vacuole for the onion cell; it carries the path.
 
 Closing task:
 - A1: planning a controlled comparison in pondweed.

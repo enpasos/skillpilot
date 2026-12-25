@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:f5b548aafe69262bcd42dde5145f853e902cb1a60cd69a34220bc89f0f2c4a45
+Edition: sha256:6fe339da688fa105199dff5422fb594839ee8788201f072ade69f2bcd0d31b84
 
 Real tasks compared (IQB pool, Bildungsstandards MSA Biologie 2004, section 4.2):
 - "Das versiegelte Aquarium", 2004, Mittlerer Schulabschluss, part 2a.

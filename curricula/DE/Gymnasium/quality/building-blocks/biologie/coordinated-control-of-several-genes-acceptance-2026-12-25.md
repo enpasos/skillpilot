@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:a35126c0f5622130ebc51d96cbf3b2ae775fce1a3212e3f87c7a56a9394eef93
+Edition: sha256:7c3fe636a50f7e88b0b72893d67849c053ced1afde35a47fbc0051692b0b2189
 
 Task and rubric: ask for the same | yes; other valid counterexamples and methods count.
 

@@ -4,6 +4,7 @@ Edition: sha256:7d3d03eb320bc9cee9556ff311ad2ab9d791750178a56af88f5c428412fe3a44
 Path:
 - Goal 1: excitation transfer and electron transfer are correctly separated; fluorescence is introduced in the exercise; image matches and gives away nothing.
 - Goal 2: Z-scheme, linear and cyclic path correct; Emerson numbers 8+4=12, 16, 4 vs 3 O₂ checked; exercise 6 O₂, 12 NADPH, 34 releases checked.
+- Prior knowledge: The cell-type goal asks to classify cells as prokaryotic, plant or animal cells and justify it by their features; the block needs the plant cell only as the place of the chloroplast, taught by other goals; it carries the path.
 
 Closing task:
 - A1: goal 1; new case of movable complexes (78+18 = 29+67 = 96).

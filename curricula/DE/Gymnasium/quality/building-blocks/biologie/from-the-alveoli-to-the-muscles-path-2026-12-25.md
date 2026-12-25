@@ -1,22 +1,22 @@
 Verdict: confirmed
-Edition: sha256:36000bb7d85072565e8fd742a4bd7ceed730f76ef7948a7f6bd69a7a486d5df4
+Edition: sha256:6b3ff35593f96b8b0d1dc9adcdc0f3b256acf9101cec17507efb92aed7bbe63c
 
 Path:
-- Goal 1: diffusion, partial pressure, distance and area; 19-7=12 checked.
-- Goal 2: both gases through both heart halves; 20-14=6 and 52-48=4 checked; image flow is correct.
-- Goal 3: blood pressure, smoke, asthma, two treatments; factual and calm, no personal disclosure.
-- No experiments on people. DE and EN agree.
+- Goal 1: partial pressure, net diffusion, distance and area are introduced and practised (windows model). Numbers correct.
+- Goal 2: both heart halves, both gases and supply per minute are taught and practised (jaw muscle; 6 O2 and 4 CO2 correct).
+- Goal 3: cause, damage, consequence, prevention versus treatment are taught and practised. No experiment, no personal disclosure.
+- Images fit lessons and give away no task answer (heart sides correct, marked not to scale). German and English agree.
 
 Closing task:
-- A1: goal 1; inverse question (which button); 66, 44 and 33 checked.
-- A2: goal 2; route from outside air to an arm muscle and back; 44 below demand 53.
-- A3: goals 1 and 3; transfer to oxygen treatment.
-- B: goal 3; interpretation of a member's claim on training and smoke.
+- A1: goals 1 and 2; transfer is inferring the changed structure from data (90-24=66, 60-16=44, 66/2=33).
+- A2: goal 2; path largely reproduced, transfer is the shortfall (44 < 53). A3: goal 1; transfer is enriched air.
+- B: goal 3; transfer is judging the member's claim and choosing a rule. Reverse question and given approach present.
 
 Must fix:
 - none
 
 Should improve:
-- Start gain 66 with use 53 is not a steady state; call 66 and 44 what the lung can supply at this pace.
-- The comparison 44 against 53, which answers the block question, is only worth 0.5 marks.
-- Goal 3 image text and the English packet's image descriptions are German or very general.
+- A, 53 particles: add that the table values stay the same over time ("Die Werte der Tabelle bleiben bei diesem Tempo gleich." / "At this pace the values in the table stay the same."), since real uptake can rise with faster flow.
+- Model solution B: its chain (smoker's own air sacs) does not show why a room rule helps others; use the vessel chain for breathed-in smoke up to a narrowed vessel and heart attack.
+- B's lung chain repeats the lesson example almost word for word.
+- English packet shows German image titles and alt texts.

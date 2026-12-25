@@ -4,6 +4,7 @@ Edition: sha256:2ccbe017b84c55aa04c641d8df0ee8ff9fec478090e0d3517cbdfd8c8bc93274
 Path:
 - Goal 1: walkable. Continuous and saltatory conduction, passive spread, inactivation, diameter and speed = distance/time are taught before use. 30 ms, 500 ms, 20 mm/ms and 10 mm/ms are correct; fibre speeds are plausible.
 - No experiment on people or animals. German and English agree. The image fits and gives away no result of the task.
+- Prior knowledge: The action-potential goal asks to explain how an action potential arises at the axon membrane and why information is coded by the frequency of equal-sized action potentials; channels, threshold and inactivation are what continuous and saltatory conduction build on; nothing contradicts the block; it carries the path.
 
 Closing task:
 - A1: goal 1; little transfer (the lesson's comparison applied to imaginary animals).

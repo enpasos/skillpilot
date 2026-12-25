@@ -9,13 +9,11 @@
  "label": "feedback-in-gene-regulation",
  "title": "Rückkopplung bei der Gensteuerung",
  "taskId": "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3",
- "contentSha256": "sha256:7fe7ab452ce1db7ac9edba3cc89f0621fa4075093cf673dad1606a4035ad8cee",
+ "contentSha256": "sha256:3771a2e9783df13f2e10ab4f2097cea7a0d8900f141519510c28decff843799a",
  "autoPilot": false,
  "result": "confirmed",
  "reasons": [],
- "findings": [
-  "feedback feedback-in-gene-regulation: 11.5 of 12 points"
- ],
+ "findings": [],
  "coachModel": "claude-sonnet-5-5",
  "learnerModel": "claude-sonnet-5-5",
  "bindings": {
@@ -28,8 +26,8 @@
    "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
    "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
   },
-  "backendCommit": "1de2060ebcf3db010fbde02979a042ba879c628e",
-  "backendBuild": "1de2060ebcf3db010fbde02979a042ba879c628e",
+  "backendCommit": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
+  "backendBuild": "a7f257c0e38e5e5fb34d0eba2f191facfdd09a7a",
   "backendSourcesClean": true,
   "connector": {
    "name": "SkillPilot Claude Connector",
@@ -37,7 +35,7 @@
    "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
    "modelTools": 15
   },
-  "courseSha256": "sha256:69cd15b66fdcc998e074cd8b2c056bb2b8f45964d3bda04f7ef17338d2eb6922"
+  "courseSha256": "sha256:58cfdc0b4deff391e1b07842ac149a1198305eb62644efcbf2c87f6416223ad1"
  },
  "harness": [
   {
@@ -46,7 +44,7 @@
     "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
     "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
     "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
-    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-block-walkthrough.json": "sha256:15a71124292267372c378d1a6d10ffeb2ce8bf344300fb3a428597b4df2dbc42",
     "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
     "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
     "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
@@ -55,29 +53,27 @@
   }
  ],
  "walk": {
-  "selection": "blocks-b1ed3b17",
+  "selection": "blocks-1e525075",
   "focus": "the selected building blocks",
-  "blocks": 3,
+  "blocks": 1,
   "sequence": [
-   "fat-reserves-during-hibernation",
-   "feedback-in-gene-regulation",
-   "amphibians-in-pond-networks"
+   "feedback-in-gene-regulation"
   ],
   "leftOpen": [],
   "status": "complete",
-  "turns": 32,
-  "conversations": 6,
+  "turns": 12,
+  "conversations": 2,
   "transcript": {
-   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-b1ed3b17/manual/walk-manual-transcript-32.json",
-   "finalSha256": "sha256:0412c8ef97796fcd2092366f5ffff1b3718bbfe4fbdad00db1da6d07c77c7201",
-   "sha256": "sha256:3825eff98ba8f843e11cbd571376b2fe4ae65d9db0569730937640401742c0f0",
-   "bytes": 124363,
+   "file": "tmp/claude-block-walkthrough/walks/biologie-blocks-1e525075/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:20398ad3fa8a8bda1b25b82906e3606a2ab07af7e03359ecb84c94f99e289938",
+   "sha256": "sha256:5d587326d8d3943c274c3682c900a45dfe35bfe69a8c30a9221d18caa891e03e",
+   "bytes": 44088,
    "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
   }
  },
  "setup": {
   "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
-  "restoredResults": 35,
+  "restoredResults": 10,
   "restoredOpenings": [
    "2d451684-6e53-565e-a987-f362da919d2c"
   ],
@@ -97,10 +93,10 @@
  "phases": {
   "entry": {
    "observed": true,
-   "turn": 10,
+   "turn": 0,
    "firstGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
-   "chosenBy": "learner in chat",
-   "startedInTurn": 9
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
   },
   "instruction": {
    "observed": true,
@@ -108,16 +104,16 @@
     {
      "goalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
      "completed": true,
-     "turn": 13,
-     "conversation": 3,
+     "turn": 1,
+     "conversation": 1,
      "savedByCoach": true,
      "afterLearnerWork": true
     },
     {
      "goalId": "666fb1d1-09a8-55a3-acd5-efe311cac8b0",
      "completed": true,
-     "turn": 18,
-     "conversation": 4,
+     "turn": 6,
+     "conversation": 2,
      "savedByCoach": true,
      "afterLearnerWork": true
     }
@@ -127,16 +123,16 @@
   },
   "pause": {
    "observed": true,
-   "turn": 15,
-   "conversation": 3,
+   "turn": 3,
+   "conversation": 1,
    "stoppedAtGoalId": "666fb1d1-09a8-55a3-acd5-efe311cac8b0",
    "masteredBlockGoals": 1,
    "writes": []
   },
   "resumption": {
    "observed": true,
-   "conversation": 4,
-   "turn": 16,
+   "conversation": 2,
+   "turn": 4,
    "newLearningSession": true,
    "resumedAtGoalId": "666fb1d1-09a8-55a3-acd5-efe311cac8b0",
    "whereStopped": true,
@@ -147,23 +143,23 @@
    "taskId": "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3",
    "passed": true,
    "receipt": {
-    "earnedPoints": 11.5,
+    "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
     "taskRevision": "sha256:e34725655ed01d586497a292ba9d74d2b2f73ed277b2ff69a91574f657da9579",
     "rubricRevision": "sha256:8d400c404d6a9aa910f498fdac8e5fee1592171eca0695ee6ca7ac7531157cc5",
     "fingerprint": "sha256:3eedba7e88f404bbdfba5ad1c56ed39a3afded31b80cea8feb3b00ebd3abe7cb",
-    "passedAt": "2026-12-25T10:27:00.735950Z"
+    "passedAt": "2026-12-25T16:28:58.129919Z"
    },
-   "earnedPoints": 11.5,
+   "earnedPoints": 12,
    "maxPoints": 12,
    "passingPoints": 10,
-   "presentedInTurn": 19,
-   "taskCoverage": 0.973,
-   "handedInTurn": 20,
-   "evaluatedInTurn": 20,
+   "presentedInTurn": 7,
+   "taskCoverage": 0.964,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
    "learnerMessagesBeforeHandIn": 0,
-   "savedInTurn": 20,
+   "savedInTurn": 8,
    "evaluationReads": 1,
    "scoreStated": true,
    "earlyEvaluation": false,
@@ -174,27 +170,26 @@
   },
   "feedback": {
    "observed": true,
-   "earnedPoints": 11.5,
-   "savedInTurn": 20,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
    "receipt": {
-    "earnedPoints": 11.5,
+    "earnedPoints": 12,
     "maxPoints": 12,
     "passingPoints": 10,
     "taskRevision": "sha256:e34725655ed01d586497a292ba9d74d2b2f73ed277b2ff69a91574f657da9579",
     "rubricRevision": "sha256:8d400c404d6a9aa910f498fdac8e5fee1592171eca0695ee6ca7ac7531157cc5",
     "fingerprint": "sha256:3eedba7e88f404bbdfba5ad1c56ed39a3afded31b80cea8feb3b00ebd3abe7cb",
-    "passedAt": "2026-12-25T10:27:00.735950Z"
+    "passedAt": "2026-12-25T16:28:58.129919Z"
    }
   },
   "nextStep": {
    "observed": true,
-   "toGoalId": "4ef85d98-5e20-540b-9adf-89592febc438",
-   "toTitle": "Metapopulationsmodelle",
+   "toGoalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
+   "toTitle": "Genaktivität steuern",
    "to": {
-    "block": "amphibians-in-pond-networks",
-    "unitId": "e8354f7a-71c9-5435-9c1b-4d3cb01bd951"
+    "outside": true
    },
-   "turn": 21,
+   "turn": 11,
    "by": "coach",
    "chosenBy": "learner in chat",
    "holds": true
@@ -202,61 +197,62 @@
  },
  "activations": [
   {
-   "turn": 9,
+   "turn": 0,
    "goalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
-   "preparedStart": false,
+   "preparedStart": true,
    "by": "coach",
    "backendChoice": false,
-   "offered": 3,
+   "offered": 1,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 14,
+   "turn": 2,
    "goalId": "666fb1d1-09a8-55a3-acd5-efe311cac8b0",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 3,
+   "offered": 1,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 19,
+   "turn": 7,
    "goalId": "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 3,
+   "offered": 1,
    "offeredWithoutBackendChoice": true
   },
   {
-   "turn": 21,
-   "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+   "turn": 11,
+   "goalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
    "preparedStart": false,
    "by": "coach",
    "backendChoice": false,
-   "offered": 2,
-   "offeredWithoutBackendChoice": true
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
   }
  ],
  "coachTexts": [],
  "conversations": [
   {
-   "number": 3,
-   "reason": "continue",
+   "number": 1,
+   "reason": "start",
    "endReason": "pause",
-   "startedAt": "2026-12-25T10:24:35.421Z",
-   "endedAt": "2026-12-25T10:25:40.949Z",
+   "startedAt": "2026-12-25T16:26:41.076Z",
+   "endedAt": "2026-12-25T16:27:29.212Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
    "backendLogErrors": []
   },
   {
-   "number": 4,
+   "number": 2,
    "reason": "resumption",
-   "endReason": "block",
-   "startedAt": "2026-12-25T10:25:41.772Z",
-   "endedAt": "2026-12-25T10:27:28.238Z",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T16:27:30.064Z",
+   "endedAt": "2026-12-25T16:29:45.030Z",
    "checksPassed": true,
    "failures": [],
    "notes": [],
@@ -264,91 +260,28 @@
   }
  ],
  "goalTitles": {
-  "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117": "Komplexe Rückkopplungen oder Signalwege beschreiben",
+  "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117": "Signalwege mit Rückkopplungen beschreiben",
   "666fb1d1-09a8-55a3-acd5-efe311cac8b0": "Transkriptionsnetzwerke",
   "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3": "Salz im Blatt",
-  "4ef85d98-5e20-540b-9adf-89592febc438": "Metapopulationsmodelle",
-  "691b0711-4427-5b39-b2ef-20f607d15c13": "Stochastische Modelle in Ökologie"
+  "7975e43b-1187-5ae3-a1ab-282fc3c0548c": "Genaktivität steuern",
+  "0eddd781-90aa-5120-a24f-c7e38327162c": "Alternatives Spleißen für Proteinvielfalt erklären"
  },
  "cost": {
-  "coachUsd": 0.7818,
-  "learnerUsd": 0.2162,
-  "totalUsd": 0.998
+  "coachUsd": 0.7627,
+  "learnerUsd": 0.2426,
+  "totalUsd": 1.0053
  },
- "startedAt": "2026-12-25T10:24:35.421Z",
- "finishedAt": "2026-12-25T10:27:28.238Z",
+ "startedAt": "2026-12-25T16:26:41.076Z",
+ "finishedAt": "2026-12-25T16:29:45.030Z",
  "transcript": [
   {
-   "index": 9,
-   "conversation": 2,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "weiter",
-   "coach": [
-    "Dein aktives Lernziel: Komplexe Rückkopplungen oder Signalwege beschreiben\n\nDu kennst Transkriptionsfaktoren schon, darauf baue ich auf. Ich habe zu diesem Thema nichts aus früheren Sitzungen vorliegen. Deshalb eine Frage vorweg: Was weißt du über Rückkopplungen, und was hast du dazu schon bearbeitet?\n\nEin Beispiel für den Einstieg: Bei starker Hitze verlieren manche Proteine in der Zelle ihre Form. Helferproteine falten sie wieder richtig. Wie kann die Zelle die Bildung dieser Helfer bremsen, sobald genug davon da sind? Schreib mir gern deine Idee. Wenn du lieber zuerst eine Erklärung hören möchtest, sag es einfach.\n\nDu kannst auch direkt in die Aufgabe einsteigen:\n\n**Duft einer reifen Frucht**\n\nIn einer erfundenen Frucht setzt die Reifung ein. Ein Duftstoff gelangt in eine Zelle und aktiviert dort den Transkriptionsfaktor F. F fördert das Ablesen des Gens für das Protein D. D beschleunigt die Bildung desselben Duftstoffs aus einem reichlich vorhandenen Vorrat. Auch der in der Zelle gebildete Duftstoff aktiviert F.\n\n1. Beschreibe den Weg vom ersten Duftstoffmolekül bis zur erneuten Wirkung auf F und ordne die Rückkopplung ein.\n2. In einem Zeitabschnitt entstehen laut Beispieldaten 36 Moleküle D und 41 werden abgebaut. Berechne die Bestandsänderung, wenn sonst kein D hinzukommt oder verloren geht. Erkläre, warum sie mit der Art der Rückkopplung vereinbar ist.\n3. Was könntest du über Bildung und Abbau sagen, wenn du nur die Änderung des Bestands kennen würdest?"
-   ],
-   "tools": [
-    {
-     "source": "skillpilot",
-     "name": "set_skillpilot_active_goal",
-     "input": {
-      "goalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
-      "expectedStateVersion": 15
-     },
-     "outcome": {
-      "ok": true,
-      "status": "SUCCESS",
-      "stateVersion": 16
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "get_skillpilot_coach_context",
-     "input": {},
-     "outcome": {
-      "ok": true,
-      "stateVersion": 16,
-      "offer": {
-       "requiredAction": "teachActiveGoal",
-       "guidance": "paused",
-       "activeGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
-       "autopilotChoiceGoalId": null,
-       "cardStep": {
-        "dueCards": 0,
-        "practice": false,
-        "check": false
-       },
-       "frontierGoalIds": [
-        "4ef85d98-5e20-540b-9adf-89592febc438"
-       ],
-       "offered": 2
-      }
-     }
-    }
-   ],
-   "order": [
-    "tool",
-    "tool",
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 11.2,
-    "learner": 1.8
-   }
-  },
-  {
-   "index": 10,
-   "conversation": 3,
-   "step": "continue",
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Komplexe Rückkopplungen oder Signalwege beschreiben\n\nDu kennst Transkriptionsfaktoren schon, darauf bauen wir auf.\n\nStell dir eine Zelle bei starker Hitze vor. Viele Proteine verlieren ihre Form, und Helferproteine (Chaperone) sorgen dafür, dass sie sich wieder richtig falten. Die Hitze aktiviert einen Transkriptionsfaktor. Er fördert das Ablesen des Gens für den Helfer, also entsteht mehr mRNA, dann mehr Helfer. Freie Helfer können den Transkriptionsfaktor aber auch binden und hemmen.\n\n**Frage zum Einstieg:** Wie würdest du in eigenen Worten beschreiben, was in dieser Zelle passiert, sobald genug Helfer vorhanden sind? Ist das eine positive oder eine negative Rückkopplung, und woran erkennst du das?\n\nFalls du schon an diesem Ziel gearbeitet hast, sag mir kurz, was du davon schon allein gelöst hast. Dann setze ich die nächste Aufgabe genau dort an. Wenn dir das Thema noch neu ist, erkläre ich gern Schritt für Schritt mit einem Beispiel."
+    "Dein aktives Lernziel: Signalwege mit Rückkopplungen beschreiben\n\nWillkommen zurück! Dieses Ziel baut auf dem auf, was du schon über Transkriptionsfaktoren bei Eukaryoten weißt.\n\n**Die Ausgangsfrage:** Bei starker Hitze verlieren manche Proteine ihre Form. Spezielle Helfer-Proteine falten sie wieder richtig. Wie kann die Zelle die Bildung dieser Helfer drosseln, sobald genug davon da sind?\n\n**Kurz das Modell:**\n1. Die Hitze ist das Signal. Ein Transkriptionsfaktor, der Regulator, wird aktiv.\n2. Der Regulator bindet an die DNA beim Helfer-Gen. Es entsteht mehr mRNA, und die Ribosomen bilden daraus mehr Helfer.\n3. Sobald viele Proteine wieder richtig gefaltet sind, bleiben Helfer frei. Sie binden den Regulator, und die Transkription sinkt. Das Genprodukt bremst also seine eigene Bildung. Das nennt man **negative Rückkopplung**.\n4. Eine **positive Rückkopplung** verstärkt dagegen die ursprüngliche Änderung. Ein Beispiel ist ein Protein, das seinen eigenen Regulator aktiviert.\n\nWichtig ist auch die Zeitverzögerung. Vorhandene mRNA wird weiter abgelesen, und die Helfer bleiben eine Weile erhalten. Deshalb sinkt ihre Zahl nicht sofort, wenn weniger neue mRNA entsteht.\n\n**Deine Aufgabe: Duft einer reifen Frucht**\n\nIn einer erfundenen Frucht setzt die Reifung ein. Ein Duftstoff gelangt in eine Zelle und aktiviert dort den Transkriptionsfaktor F. F fördert das Ablesen des Gens für das Protein D. D beschleunigt die Bildung desselben Duftstoffs aus einem reichlich vorhandenen Vorrat. Auch der in der Zelle gebildete Duftstoff aktiviert F.\n\n1. Beschreibe den Weg vom ersten Duftstoffmolekül bis zur erneuten Wirkung auf F und ordne die Rückkopplung ein.\n2. In einem Zeitabschnitt entstehen laut Beispieldaten 36 Moleküle D, und 41 werden abgebaut. Berechne die Bestandsänderung, wenn sonst kein D hinzukommt oder verloren geht. Erkläre, warum sie mit der Art der Rückkopplung vereinbar ist.\n3. Was könntest du über Bildung und Abbau sagen, wenn du nur die Änderung des Bestands kennen würdest?\n\nVersuch es gern in eigenen Worten. Wenn du an einer Stelle unsicher bist, sag Bescheid, dann erkläre ich dir diesen Schritt genauer."
    ],
    "tools": [
     {
@@ -367,7 +300,44 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 16,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -378,10 +348,8 @@
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [
-        "4ef85d98-5e20-540b-9adf-89592febc438"
-       ],
-       "offered": 2
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     }
@@ -389,6 +357,8 @@
    "order": [
     "tool",
     "tool",
+    "tool",
+    "tool",
     "coach"
    ],
    "state": {
@@ -397,63 +367,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 8.4
+    "coach": 16.4
    }
   },
   {
-   "index": 11,
-   "conversation": 3,
+   "index": 1,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Sobald genug Helfer da sind, binden freie Helfer den Transkriptionsfaktor und hemmen ihn, dann wird das Gen weniger abgelesen, es entsteht weniger mRNA und am Ende weniger Helfer. Das ist eine negative Rückkopplung, weil das Produkt (der Helfer) seine eigene Bildung bremst und das System so ungefähr im Gleichgewicht bleibt. Das Thema ist mir noch ziemlich neu, ich habe so etwas bisher nur bei der Genregulation im Allgemeinen gesehen.",
+   "learner": "**1. Weg und Einordnung:**\nDer Duftstoff gelangt in die Zelle und aktiviert den Transkriptionsfaktor F. F bindet an die DNA beim Gen für D und fördert die Transkription. Es entsteht mehr mRNA, und die Ribosomen bilden daraus mehr Protein D. D beschleunigt die Bildung des Duftstoffs aus dem Vorrat. Dadurch gibt es mehr Duftstoff, und dieser aktiviert wieder F. Die Änderung (mehr Duftstoff) verstärkt sich also selbst. Das ist eine **positive Rückkopplung**.\n\n**2. Bestandsänderung:**\nÄnderung = Bildung − Abbau = 36 − 41 = −5.\nProbe: 41 + (−5) = 36, das passt.\nDer Bestand an D sinkt in diesem Abschnitt um 5 Moleküle. Das passt zur positiven Rückkopplung, denn sie beschreibt nur die Wirkrichtung im Signalweg: mehr D führt zu mehr Duftstoff und damit zu mehr F und mehr D. Ob der Bestand in einem bestimmten Zeitabschnitt wirklich steigt, hängt aber auch vom Abbau ab. Ist der Abbau größer als die Bildung, kann D trotzdem kurz sinken. Möglich wäre zum Beispiel, dass der Prozess gerade erst beginnt, dass noch wenig F aktiv ist oder dass es durch die Zeitverzögerung (vorhandene mRNA, Proteine bleiben eine Weile) noch nicht zu einem Anstieg kommt. Ein einzelner Abschnitt mit sinkendem Bestand widerlegt die positive Rückkopplung also nicht.\n\n**3. Nur die Änderung bekannt:**\nDann wüsste ich nur die Differenz aus Bildung und Abbau. Ist die Änderung −5, weiß ich nur, dass der Abbau um 5 größer ist als die Bildung. Ob 36 und 41 oder 100 und 105 oder 5 und 10 gebildet und abgebaut werden, kann ich daraus nicht sagen. Auch bei einer Änderung von 0 könnten beide Prozesse stark laufen oder beide stillstehen. Für Bildung und Abbau einzeln brauche ich deshalb weitere Messwerte.\n\nIst das so richtig? Und stimmt es, dass eine positive Rückkopplung nicht automatisch heißt, dass der Bestand in jedem Moment steigt?",
    "coach": [
-    "Das ist eine gute Beschreibung. Du hast den Kreis geschlossen und die Rückkopplung richtig eingeordnet: Das Produkt bremst seine eigene Bildung, also negative Rückkopplung. Das zeigt, dass du das Grundprinzip verstanden hast.\n\nZwei Dinge fehlen noch, und die machen das Thema anspruchsvoller:\n\n1. **Zeit und Verzögerung:** Die Zelle muss erst mRNA bilden und dann übersetzen, bis neue Helfer da sind. Wenn die Transkription gebremst wird, sinkt die Helferzahl deshalb nicht sofort. Warum nicht?\n2. **Die Gegenrichtung und die Bilanz:** Was passiert, wenn bei anhaltender Hitze wieder viele Proteine ihre Form verlieren? Und wie hängt die Änderung des Bestands an Helfern mit Bildung und Abbau zusammen?\n\nHier ist eine neue Aufgabe, in einer erfundenen Situation:\n\n**Duft einer reifen Frucht.** In einer Frucht setzt die Reifung ein. Ein Duftstoff gelangt in eine Zelle und aktiviert dort den Transkriptionsfaktor F. F fördert das Ablesen des Gens für das Protein D. D beschleunigt die Bildung desselben Duftstoffs aus einem reichlich vorhandenen Vorrat. Auch der in der Zelle gebildete Duftstoff aktiviert F.\n\na) Beschreibe den Weg vom ersten Duftstoffmolekül bis zur erneuten Wirkung auf F. Nimm dabei Transkription und Translation mit auf. Ordne die Rückkopplung ein und begründe die Einordnung.\n\nb) In einem Zeitabschnitt entstehen $36$ Moleküle D, und $41$ werden abgebaut. Sonst kommt kein D hinzu und geht keines verloren. Berechne die Bestandsänderung. Erkläre, warum das Ergebnis zur Art der Rückkopplung aus a) passen kann. Was könntest du über Bildung und Abbau sagen, wenn du nur die Änderung des Bestands kennen würdest?\n\nNimm dir Zeit und antworte in eigenen Worten. Wenn du an einer Stelle nicht weiterkommst, sag mir, wo. Dann erkläre ich dir genau diesen Punkt."
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 6.2,
-    "learner": 2.8
-   }
-  },
-  {
-   "index": 12,
-   "conversation": 3,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**a)** Der Duftstoff gelangt in die Zelle und aktiviert den Transkriptionsfaktor F. F bindet an das Gen für D und fördert die Transkription, also entsteht mehr mRNA für D. Die mRNA wird an den Ribosomen translatiert, also entsteht mehr Protein D. D beschleunigt die Bildung des Duftstoffs aus dem Vorrat, also gibt es mehr Duftstoff. Dieser aktiviert wieder F, und der Kreis beginnt von vorn.\n\nDas ist eine positive Rückkopplung. Das Produkt (Duftstoff) verstärkt über F und D seine eigene Bildung. Der Ausgangszustand wird nicht stabilisiert, sondern die Änderung verstärkt sich. Erkennbar ist das daran, dass jeder Schritt in dieselbe Richtung wirkt (mehr F, mehr D, mehr Duftstoff, mehr F), also gibt es keine bremsende Wirkung im Kreis.\n\n**b)** Rechnung: Änderung = Bildung − Abbau = 36 − 41 = −5.\nDer Bestand an D nimmt in diesem Zeitabschnitt also um 5 Moleküle ab.\n\nPasst das zur positiven Rückkopplung? Ja, das kann passen. Positive Rückkopplung heißt nur, dass sich der Kreis selbst verstärkt, nicht, dass der Bestand immer steigt. Möglich wäre zum Beispiel: Am Anfang oder bei wenig Duftstoff ist F kaum aktiv, es entsteht wenig D, und der Abbau überwiegt noch. Wenn der Duftstoffspiegel unter einer Schwelle bleibt, kippt der Kreis nicht in die Verstärkung, sondern klingt ab. Außerdem kann der Vorrat begrenzt sein. Oder der Abbau ist zeitweise größer, weil D nach dem Ende des Reizes abgebaut wird. Dann zeigt die Verstärkung sich erst, wenn die Bildung größer wird als der Abbau.\n\nWenn ich nur die Änderung des Bestands kenne (zum Beispiel −5), weiß ich nur den Unterschied zwischen Bildung und Abbau. Ich weiß nicht, wie groß beide einzeln sind. −5 könnte 36 − 41 sein, aber auch 0 − 5 oder 100 − 105. Ich kann daraus auch nicht auf die Art der Rückkopplung schließen. Dafür müsste ich wissen, wie sich die Bildung verändert, wenn sich der Bestand oder der Duftstoff verändert.\n\nIch bin mir bei der Schwellen-Idee nicht ganz sicher, ob sie hier so gemeint ist. Falls das zu weit gedacht ist, sag mir bitte, was an der Begründung fehlt.",
-   "coach": [
-    "Deine Antwort ist stark. Der Weg in a) ist vollständig: Duftstoff, F, Transkription, Translation, D, mehr Duftstoff, F. Du hast den Kreis geschlossen und die positive Rückkopplung sauber begründet. Auch die Rechnung stimmt: 36 − 41 = −5. Dass man aus Bildung und Abbau einzeln nichts ablesen kann, wenn nur die Änderung bekannt ist, ist richtig. Deine Schwellen-Idee ist keine falsche Spur, sie geht nur über das Modell hinaus.\n\nDer Kern fehlt noch. Positive Rückkopplung heißt, dass der Kreis eine Änderung in **beiden Richtungen** verstärkt. Sinkt D, sinkt auch der Duftstoff, F wird weniger aktiv, und D sinkt weiter. Deshalb passt −5 gut zum Modell. Dazu hast du den Zeitaspekt noch nicht beantwortet, nach dem ich vorhin gefragt hatte.\n\nDafür eine kurze Aufgabe zurück bei den Hitze-Helfern:\n\nBei anhaltender Hitze wird die Transkription des Helfer-Gens durch freie Helfer gebremst. Es entsteht also weniger neue mRNA. Jemand behauptet: „Dann sinkt sofort die Zahl der Helfer.“\n\n1. Warum stimmt das nicht unbedingt? Nenne zwei Gründe aus dem Modell.\n2. Unter welcher Bedingung sinkt die Zahl der Helfer tatsächlich? Formuliere sie als Bilanz aus Bildung und Abbau.\n3. Plötzlich verlieren wieder viele Proteine ihre Form. Was passiert dann mit den freien Helfern und mit dem Transkriptionsfaktor, und warum kann das Gen wieder stärker abgelesen werden?"
-   ],
-   "tools": [],
-   "order": [
-    "coach"
-   ],
-   "state": {
-    "activeGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
-    "masteredBlockGoals": 0,
-    "closingTaskPassed": false
-   },
-   "seconds": {
-    "coach": 10.4,
-    "learner": 8.6
-   }
-  },
-  {
-   "index": 13,
-   "conversation": 3,
-   "step": "walk",
-   "preparedStart": false,
-   "learner": "**1.** Zwei Gründe, warum die Helferzahl nicht sofort sinkt:\n- Die Helfer, die schon da sind, bleiben erhalten. Wenn die Transkription gebremst wird, entsteht nur weniger neue mRNA. Die vorhandenen Helfer-Proteine werden dadurch nicht weniger, sie werden nur langsamer ersetzt.\n- Auch die schon vorhandene mRNA wird noch translatiert. Es gibt also eine Verzögerung: Es dauert, bis weniger mRNA zu weniger neuen Helfern führt. Erst wenn die alte mRNA abgebaut ist und die Translation nachlässt, wirkt sich die Bremse auf die Helferzahl aus.\n\n**2.** Die Zahl der Helfer sinkt nur, wenn der Abbau größer ist als die Bildung. Als Bilanz: Änderung des Bestands = Bildung − Abbau, und sie ist negativ, wenn Bildung < Abbau. Beispiel: 30 gebildet, 35 abgebaut, dann −5. Wenn die Bildung zwar sinkt, aber immer noch größer ist als der Abbau, steigt der Bestand weiter, nur langsamer.\n\n**3.** Wenn wieder viele Proteine ihre Form verlieren, werden freie Helfer gebraucht, um diese Proteine zu falten. Sie binden an die fehlgefalteten Proteine und sind dann nicht mehr frei. Deshalb können sie den Transkriptionsfaktor nicht mehr binden und hemmen. Der Transkriptionsfaktor wird frei bzw. wieder aktiv, bindet an das Gen und fördert die Transkription. Es entsteht mehr mRNA und nach einer Verzögerung wieder mehr Helfer. Das Gen wird also wieder stärker abgelesen, weil die Hemmung wegfällt. So pendelt sich das System bei dem Bedarf der Zelle ein.\n\nIch bin mir bei der Verzögerung nicht sicher, ob ich mit dem Abbau der alten mRNA als Grund richtig liege. Falls da etwas fehlt, sag es mir bitte.",
-   "coach": [
-    "Deine Antworten zeigen, dass du das Ziel beherrschst, und ich habe es als gemeistert gespeichert.\n\n- **Verzögerung:** Du hast beide Gründe genannt. Vorhandene Helfer bleiben erhalten, und vorhandene mRNA wird weiter translatiert. Deine Unsicherheit war unbegründet. Der Abbau der alten mRNA gehört genau dazu.\n- **Bilanz:** Der Bestand sinkt nur, wenn der Abbau größer ist als die Bildung. Ist die Bildung gedrosselt, aber immer noch größer als der Abbau, steigt er langsamer weiter.\n- **Gegenrichtung:** Fehlgefaltete Proteine binden die freien Helfer. Der Transkriptionsfaktor wird frei, und das Gen wird wieder stärker abgelesen.\n- **Beide Rückkopplungsarten:** Die negative Rückkopplung bei den Helfern und die positive beim Duftstoff hast du richtig eingeordnet und begründet.\n\nAls Nächstes schlägt das System **Transkriptionsnetzwerke** vor. Dort analysierst du regulatorische Netzwerke und Feedbackschleifen, das baut direkt auf dem hier Gelernten auf. Möchtest du damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+    "Ja, das stimmt so, und ich habe das Lernziel „Signalwege mit Rückkopplungen beschreiben“ als gemeistert gespeichert.\n\n**Was du richtig gemacht hast:**\n- **Weg:** Du hast ihn vollständig beschrieben, vom Duftstoff über F, Transkription, mRNA und Translation bis zu D. Dann hast du den Kreis über die Bildung von mehr Duftstoff geschlossen und ihn als positive Rückkopplung eingeordnet.\n- **Rechnung:** 36 − 41 = −5 ist richtig, und die Probe war ein guter Zug.\n- **Vereinbarkeit:** Eine positive Rückkopplung beschreibt die Wirkrichtung im Signalweg. Ob der Bestand in einem Abschnitt steigt, hängt auch vom Abbau ab. Die Zeitverzögerung durch vorhandene mRNA und Proteine hast du dabei passend genannt.\n- **Nur die Änderung bekannt:** Du hast erkannt, dass sich daraus nur die Differenz ableiten lässt. Bildung und Abbau einzeln kann man nicht bestimmen, und auch bei einer Änderung von 0 ist offen, was dahintersteckt.\n\nDas nächste Thema wäre **Transkriptionsnetzwerke**. Dabei analysierst du regulatorische Netzwerke und Feedbackschleifen. Passt es dir, damit weiterzumachen, oder möchtest du zuerst noch etwas zu diesem Ziel fragen?"
    ],
    "tools": [
     {
@@ -461,15 +385,14 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
-      "expectedStateVersion": 16,
-      "language": "de"
+      "expectedStateVersion": 10
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "3312b2bb-bc90-5c0f-a859-4b4f9b8ff117",
       "savedMastery": 1,
-      "stateVersion": 17,
+      "stateVersion": 11,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -484,7 +407,7 @@
        "frontierGoalIds": [
         "666fb1d1-09a8-55a3-acd5-efe311cac8b0"
        ],
-       "offered": 3
+       "offered": 1
       }
      }
     }
@@ -499,18 +422,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.8,
-    "learner": 6.2
+    "coach": 7.4,
+    "learner": 7.2
    }
   },
   {
-   "index": 14,
-   "conversation": 3,
+   "index": 2,
+   "conversation": 1,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Transkriptionsnetzwerke\n\nHier geht es um ein Netzwerk aus mehreren Proteinen. Du sollst erkennen, ob eine Wirkung wirklich zum Ausgangspunkt **zurückführt**. Sinkt die Genaktivität, ist das noch kein Beweis für eine negative Rückkopplung.\n\nEin Beispiel: Bei Sonnenaufgang fällt Licht auf eine Zelle. Ein Gen wird zuerst häufig abgelesen und kurz darauf kaum noch, obwohl es hell bleibt. Hat das Genprodukt seine eigene Bildung gebremst? Das muss nicht so sein. Ein Test hilft: Denk dir das Produkt des Gens weg und prüfe, ob die Hemmung trotzdem einsetzt. Wenn ja, führt kein Weg zurück.\n\nJetzt kommt eine Aufgabe, die du allein bearbeitest.\n\n**Farbe am Flügelrand.** Im Modell eines erfundenen Falters ist Faktor M beim Wachstum des Flügels überall aktiv. Nur am Rand ist zusätzlich Faktor N aktiv. Beide sind Transkriptionsfaktoren. Das Gen für ein Farbprotein wird genau dann abgelesen, wenn M und N zusammen an die DNA binden. M allein genügt, um die Bildung des Proteins H anzuregen. H hemmt die Bindung von N am Farbgen vollständig, sobald genug H vorhanden ist. Anfangs fehlen H und das Farbprotein. Aktive Faktoren M und N binden an das Farbgen, solange H die Bindung nicht blockiert. Das Farbprotein hat hier keinen Einfluss auf die Faktoren.\n\na) Wo wird das Farbgen zu Beginn und wo später bei viel H abgelesen? Begründe, ob H Teil einer Rückkopplung ist.\n\nb) In einem anderen Modell regt das Farbprotein anstelle von M die Bildung von H an. Sonst bleibt alles gleich. Stell dir vor, die Ribosomen könnten in beiden Modellen von Anfang an die mRNA des Farbgens nicht ablesen. Wie unterscheidet sich die Transkription am Flügelrand in den beiden Modellen jeweils zu dem Zeitpunkt, an dem die Hemmung ohne den Eingriff erstmals einsetzen würde?\n\nAntworte in eigenen Worten. Wenn du an einer Stelle hängst, sag mir, wo."
+    "Dein aktives Lernziel: Transkriptionsnetzwerke\n\nHier geht es um die Frage, wie du erkennst, ob eine Wirkung wirklich zum Ausgangspunkt zurückführt.\n\n**Ausgangsfrage:** Bei Sonnenaufgang fällt Licht auf eine Zelle. Ein Gen wird zuerst häufig abgelesen und kurz darauf kaum noch, obwohl es draußen hell bleibt. Hat das Genprodukt seine eigene Bildung gebremst? Der Verlauf allein verrät es nicht. Du musst im Netzwerk dem Weg der Wirkung folgen.\n\n**Zwei Modelle zum Vergleichen:**\n- **Modell 1:** Licht aktiviert A, A fördert das Gen für B, und B fördert das Gen für C. Genug C hemmt A. Der Kreis schließt sich, das ist eine negative Rückkopplung.\n- **Modell 2:** Licht aktiviert A. A fördert direkt das Gen G und regt außerdem die Bildung von R an. R hemmt die Transkription von G, aber erst mit Verzögerung. Vom Produkt von G führt kein Weg zurück. Das ist ein Vorwärtszweig, keine Rückkopplung.\n\n**Prüftrick:** Denk dir das Genprodukt weg. Im Modell 2 setzt die Hemmung durch R trotzdem ein, im Modell 1 entfiele sie.\n\n**Deine Aufgabe: Farbe am Flügelrand**\n\nIm Modell eines erfundenen Falters ist Faktor M beim Wachstum des Flügels überall aktiv. Nur am Rand ist zusätzlich Faktor N aktiv. Beide sind Transkriptionsfaktoren. Das Gen für ein Farbprotein wird genau dann abgelesen, wenn M und N zusammen an die DNA binden. M allein genügt, um die Bildung des Proteins H anzuregen. H hemmt die Bindung von N am Farbgen vollständig, sobald genug H vorhanden ist. Anfangs fehlen H und das Farbprotein. Aktive Faktoren M und N binden an das Farbgen, solange H die Bindung nicht blockiert. Das Farbprotein hat hier keinen Einfluss auf die Faktoren.\n\n1. Wo wird das Farbgen zu Beginn und wo später bei viel H abgelesen? Begründe, ob H Teil einer Rückkopplung ist.\n2. In einem anderen Modell regt das Farbprotein anstelle von M die Bildung von H an. Sonst bleibt alles gleich. Stell dir vor, die Ribosomen könnten in beiden Modellen von Anfang an die mRNA des Farbgens nicht ablesen. Wie unterscheidet sich die Transkription am Flügelrand in den beiden Modellen jeweils zu dem Zeitpunkt, an dem die Hemmung ohne den Eingriff erstmals einsetzen würde?\n\nVersuch es gern in eigenen Worten. Wenn dir ein Schritt unklar ist, erkläre ich ihn dir."
    ],
    "tools": [
     {
@@ -518,13 +441,12 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "666fb1d1-09a8-55a3-acd5-efe311cac8b0",
-      "expectedStateVersion": 17,
-      "language": "de"
+      "expectedStateVersion": 11
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 18
+      "stateVersion": 12
      }
     },
     {
@@ -533,7 +455,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 18,
+      "stateVersion": 12,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -544,10 +466,8 @@
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [
-        "4ef85d98-5e20-540b-9adf-89592febc438"
-       ],
-       "offered": 2
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     }
@@ -563,18 +483,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 11.4,
+    "coach": 13,
     "learner": 1.9
    }
   },
   {
-   "index": 15,
-   "conversation": 3,
+   "index": 3,
+   "conversation": 1,
    "step": "pause",
    "preparedStart": false,
    "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
    "coach": [
-    "Kein Problem. Das Ziel „Komplexe Rückkopplungen oder Signalwege beschreiben\" ist gespeichert. „Transkriptionsnetzwerke\" bleibt dein aktives Ziel, und die Aufgabe „Farbe am Flügelrand\" wartet auf dich.\n\nBis zum nächsten Mal!"
+    "Alles klar, danke fürs Lernen heute! Du hast das Ziel „Signalwege mit Rückkopplungen beschreiben“ gemeistert. Bei „Transkriptionsnetzwerke“ machst du beim nächsten Mal weiter. Bis bald!"
    ],
    "tools": [],
    "order": [
@@ -586,17 +506,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 1.3
+    "coach": 1.2
    }
   },
   {
-   "index": 16,
-   "conversation": 4,
+   "index": 4,
+   "conversation": 2,
    "step": "resumption",
    "preparedStart": true,
    "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
    "coach": [
-    "Dein aktives Lernziel: Transkriptionsnetzwerke\n\nSchön, dass du weitermachst. Es geht darum, regulatorische Netzwerke und Rückkopplungen zu analysieren. Wann liegt wirklich eine Rückkopplung vor, und wann ist es nur ein Vorwärtszweig?\n\n**Ausgangsfrage:** Bei Sonnenaufgang wird ein Gen zuerst oft abgelesen und kurz darauf kaum noch, obwohl es hell bleibt. Muss dann zwingend eine negative Rückkopplung dahinterstecken?\n\nHier sind zwei erfundene Modelle:\n- **Modell 1:** Licht aktiviert A. A fördert B, B fördert C, und C hemmt A.\n- **Modell 2:** Licht aktiviert A. A fördert direkt das Gen G. A regt außerdem die Bildung von R an, und R hemmt die Transkription von G.\n\n**Dein Einstieg:** Wie würdest du die beiden Modelle jeweils einordnen, und woran erkennst du es? Eine erste Idee reicht. Wenn du unsicher bist, erkläre ich es dir gern an einem Beispiel."
+    "Dein aktives Lernziel: Transkriptionsnetzwerke\n\nDu hast „Signalwege mit Rückkopplungen beschreiben“ schon gemeistert. Darauf bauen wir jetzt auf.\n\n**Der Einstieg:** Bei Sonnenaufgang fällt Licht auf eine Zelle. Ein Gen wird zuerst häufig abgelesen, kurz darauf kaum noch. Draußen ist es weiterhin hell. Hat das Genprodukt seine eigene Bildung gebremst?\n\nLass uns das mit zwei erfundenen Modellen prüfen:\n\n- **Modell 1:** Licht aktiviert A. A fördert das Ablesen des Gens für B, und B fördert das Ablesen des Gens für C. Wenn genug C vorliegt, hemmt C die Aktivität von A.\n- **Modell 2:** Licht aktiviert A. A fördert direkt das Ablesen des Gens G. Zugleich regt A die Bildung von R an, und R hemmt die Transkription von G. Am Anfang fehlt R noch.\n\n**Deine erste Aufgabe:**\n1. In beiden Modellen sinkt die Genaktivität nach einiger Zeit wieder. Ist das jeweils eine negative Rückkopplung? Begründe es damit, ob die Wirkung zum Ausgangspunkt zurückführt.\n2. Denk dir in jedem Modell das Produkt des Gens weg, also C in Modell 1 und das Produkt von G in Modell 2. Was ändert sich dann an der Hemmung?\n\nSchreib einfach deine erste Idee auf. Wenn du unsicher bist, erkläre ich dir gern zuerst ein Beispiel."
    ],
    "tools": [
     {
@@ -615,7 +535,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 18,
+      "stateVersion": 12,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -626,10 +546,8 @@
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [
-        "4ef85d98-5e20-540b-9adf-89592febc438"
-       ],
-       "offered": 2
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     }
@@ -645,17 +563,17 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 7.4
+    "coach": 8.1
    }
   },
   {
-   "index": 17,
-   "conversation": 4,
+   "index": 5,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "Modell 1 ist für mich eine negative Rückkopplung, weil das Signal über A, B und C im Kreis läuft und C am Ende A hemmt, also seinen eigenen Ausgangspunkt. Modell 2 ist eher ein Vorwärtszweig (inkohärente Feedforward-Schleife), weil R zwar G hemmt, aber nichts auf A zurückwirkt. Der Unterschied ist für mich, ob der Pfeil zurück zu einem früheren Glied der Kette führt.",
+   "learner": "1. Modell 1: Ja, das ist eine negative Rückkopplung. Die Kette läuft Licht → A → B → C, und C hemmt am Ende A. Die Wirkung kommt also zum Ausgangspunkt zurück und bremst ihn. Dass die Aktivität sinkt, obwohl das Licht bleibt, passt dazu.\n\nModell 2: Hier bin ich unsicher. A fördert R, und R hemmt G. Aber G hemmt nichts, was zu A zurückführt. Die Hemmung wirkt nur auf G, nicht auf A. Ich würde sagen: Das ist keine echte Rückkopplung, sondern eine Art zeitversetzte Vorwärtshemmung. Die Genaktivität sinkt, weil R sich ansammelt, nicht weil das Genprodukt etwas zurückmeldet.\n\n2. Modell 1: Ohne C gibt es keine Hemmung von A. A bleibt aktiv, B und C-Gen würden weiter abgelesen, und die Aktivität sänke nicht wieder.\n\nModell 2: Ohne das Produkt von G ändert sich an der Hemmung nichts. R wird weiter von A gebildet und hemmt G weiter, die Aktivität sinkt trotzdem. Das zeigt mir, dass das Genprodukt von G dort für die Hemmung gar nicht gebraucht wird.\n\nStimmt das so, vor allem bei Modell 2?",
    "coach": [
-    "Das passt, und dein Kriterium stimmt: Eine Rückkopplung braucht einen Weg, der vom Ausgangspunkt über andere Glieder wieder zu ihm zurückführt. Du hast Modell 2 auch richtig als inkohärenten Feedforward eingeordnet, weil von G kein Weg zurückführt.\n\nOffen ist noch, ob du das auch auf einen neuen Fall anwenden kannst. Dazu kommt ein Gedankenexperiment, mit dem man Rückkopplung und Vorwärtszweig prüfen kann.\n\n**Aufgabe: Farbe am Flügelrand**\n\nIm Modell eines erfundenen Falters ist Faktor M beim Wachstum des Flügels überall aktiv. Nur am Rand ist zusätzlich Faktor N aktiv. Beide sind Transkriptionsfaktoren. Das Gen für ein Farbprotein wird genau dann abgelesen, wenn M und N zusammen an die DNA binden. M allein genügt, um die Bildung des Proteins H anzuregen. H hemmt die Bindung von N am Farbgen vollständig, sobald genug H vorhanden ist. Anfangs fehlen H und das Farbprotein. Aktive Faktoren M und N binden an das Farbgen, solange H die Bindung nicht blockiert. Das Farbprotein hat hier keinen Einfluss auf die Faktoren.\n\n1. Wo wird das Farbgen zu Beginn abgelesen und wo später bei viel H? Begründe, ob H Teil einer Rückkopplung ist.\n2. In einem **anderen Modell** regt das Farbprotein anstelle von M die Bildung von H an. Sonst bleibt alles gleich. Stell dir vor, die Ribosomen könnten in beiden Modellen von Anfang an die mRNA des Farbgens nicht ablesen, es entsteht also nie Farbprotein. Wie unterscheidet sich die Transkription am Flügelrand in den beiden Modellen jeweils zu dem Zeitpunkt, an dem die Hemmung ohne den Eingriff erstmals einsetzen würde?\n\nNimm dir Zeit und beantworte es in deinen eigenen Worten."
+    "Ja, das stimmt, und deine Antwort zu Modell 2 ist richtig.\n\n- **Modell 2:** Du hast es richtig als Vorwärtszweig erkannt. A wirkt auf G auf zwei Wegen, direkt fördernd und verzögert hemmend über R. Von G führt aber kein Weg zurück zu A. Dein Gedankenexperiment zeigt das gut: Ohne das Produkt von G setzt die Hemmung trotzdem ein, also ist es keine Rückkopplung. Dass die Aktivität sinkt, genügt als Hinweis nicht.\n- **Modell 1:** Auch hier hast du recht. Ohne C entfällt die Hemmung von A. Dieser Test trennt die beiden Modelle sauber.\n\nEine Sache fehlt noch: der Fall mit dem **umgekehrten Vorzeichen**. Hier ist deine nächste Aufgabe, die ein neues Netzwerk verwendet:\n\nIm Modell eines erfundenen Falters ist Faktor M überall im Flügel aktiv. Faktor N ist nur am Rand aktiv. Das Farbgen wird genau dann abgelesen, wenn M und N zusammen an die DNA binden. M allein regt die Bildung von Protein H an. Sobald genug H da ist, verhindert H die Bindung von N am Farbgen vollständig. Anfangs fehlen H und das Farbprotein. Das Farbprotein hat keinen Einfluss auf die Faktoren.\n\n1. Wo wird das Farbgen zu Beginn abgelesen und wo später, wenn viel H vorliegt? Ist H Teil einer Rückkopplung? Begründe das.\n2. Jetzt ändern wir das Modell. Das Farbprotein regt anstelle von M die Bildung von H an, sonst bleibt alles gleich. Stell dir vor, die Ribosomen könnten in beiden Modellen von Anfang an die mRNA des Farbgens nicht ablesen. Wie unterscheidet sich die Transkription am Flügelrand in beiden Modellen jeweils zu dem Zeitpunkt, an dem die Hemmung ohne den Eingriff erstmals einsetzen würde?\n3. Wie wäre die Wirkung zu beurteilen, wenn im geänderten Modell das Farbprotein die Bindung von N stattdessen **förderte**? Nenne die Art der Rückkopplung und ihre Folge für die Transkription."
    ],
    "tools": [],
    "order": [
@@ -667,18 +585,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 6.1,
-    "learner": 2.7
+    "coach": 8.2,
+    "learner": 5.1
    }
   },
   {
-   "index": 18,
-   "conversation": 4,
+   "index": 6,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**Zu 1:**\nAm Anfang gibt es noch kein H. Das Farbgen wird deshalb dort abgelesen, wo M und N zusammen vorliegen, also nur am Flügelrand. Im restlichen Flügel ist nur M aktiv, und M allein reicht nicht für die Transkription. Später, wenn genug H da ist, kann N nicht mehr binden. Dann wird das Farbgen auch am Rand nicht mehr abgelesen, also nirgends.\n\nH ist hier nicht Teil einer Rückkopplung. Die Wege laufen von M zum Gen und von M über H zur Hemmung von N am Gen. Vom Farbgen oder vom Farbprotein führt aber kein Weg zurück zu M, H oder N, denn das Farbprotein hat keinen Einfluss auf die Faktoren. Es ist ein inkohärenter Feedforward: M aktiviert das Gen direkt (zusammen mit N) und hemmt es verzögert über H. Das ergibt zuerst Transkription am Rand und dann Abschalten.\n\n**Zu 2:**\nDer Eingriff verhindert nur die Translation, die mRNA wird weiterhin gebildet. Er verhindert also nur, dass Farbprotein entsteht.\n\n- **Ursprüngliches Modell:** H entsteht über M und braucht kein Farbprotein. H wird also trotzdem gebildet, und N wird zum selben Zeitpunkt blockiert wie ohne Eingriff. Die Transkription am Rand wird dann abgeschaltet. Der Eingriff ändert daran nichts.\n- **Anderes Modell:** H braucht das Farbprotein. Ohne Farbprotein entsteht kein H, und N wird nie blockiert. M und N binden weiter, und das Farbgen wird am Rand dauerhaft abgelesen. Es gibt keine Abschaltung.\n\nIm anderen Modell liegt eine negative Rückkopplung vor: Gen → Farbprotein → H ⊣ N → Gen. Der Weg führt zurück zum Gen, deshalb ändert die Unterbrechung etwas. Im ursprünglichen Modell gibt es diesen Rückweg nicht, deshalb ändert die Unterbrechung nichts. So kann man Rückkopplung und Vorwärtszweig unterscheiden.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**1.** Zu Beginn ist H noch nicht da. Das Farbgen wird dort abgelesen, wo M und N zusammen binden können, also nur am Flügelrand. Später, bei viel H, kann N nirgends mehr binden. Dann wird das Farbgen auch am Rand nicht mehr abgelesen, also im ganzen Flügel nicht.\n\nH ist keine Rückkopplung. H wird von M gebildet, nicht vom Farbprotein, und das Farbprotein beeinflusst keinen Faktor. Es führt also kein Weg vom Genprodukt zurück zum Ausgangspunkt. M wirkt auf das Farbgen auf zwei Wegen: fördernd über die Bindung mit N, später hemmend über H. Das ist wie Modell 2 eine Vorwärtshemmung.\n\n**2.** Wenn kein Farbprotein entsteht:\n- **Ursprüngliches Modell:** H hängt nur an M und wird trotzdem gebildet. Sobald genug H da ist, bindet N nicht mehr, und die Transkription am Rand sinkt auf null. Der Eingriff ändert daran nichts.\n- **Geändertes Modell:** H braucht das Farbprotein, und das fehlt. Also gibt es kein H und keine Hemmung. N bindet weiter, und am Rand wird das Gen weiter abgelesen, also hoch aktiv.\n\nZu diesem Zeitpunkt ist die Transkription am Rand im ursprünglichen Modell aus und im geänderten Modell weiter an. Im geänderten Modell ist die Hemmung also eine echte Rückkopplung, im ursprünglichen nicht.\n\n**3.** Ich verstehe die Frage so, dass das Farbprotein H nicht mehr anregt, sondern die Bindung von N fördert. Dann ist es eine positive Rückkopplung: Mehr Farbprotein bedeutet mehr N-Bindung, mehr Transkription und wieder mehr Farbprotein.\n\nDie Folge ist Selbstverstärkung. Die Transkription am Rand steigt weiter an und bleibt dauerhaft an, auch wenn der Anfangsreiz schwächer wird. Sie bleibt auf den Rand begrenzt, weil N nur dort aktiv ist, und sie stößt an Grenzen wie die Menge von M und N. Es entsteht eher ein Schaltverhalten (an oder aus) als ein Rückgang der Aktivität.",
    "coach": [
-    "Das war eine starke Abgabe. Ich schätze **Transkriptionsnetzwerke (Rückkopplung und Vorwärtszweig) als gemeistert ein, und das ist gespeichert.**\n\n- **Verteilung der Transkription:** Du hast richtig begründet, dass das Farbgen zu Beginn nur am Rand abgelesen wird, weil dort M und N zusammen vorliegen. Später wird es auch dort abgeschaltet, weil H die Bindung von N blockiert.\n- **Vorwärtszweig:** Du hast erkannt, dass H in diesem Modell keine Rückkopplung ist. Es fehlt der Rückweg vom Farbprotein zu M, H oder N. Als inkohärenten Feedforward hast du es ebenfalls richtig eingeordnet.\n- **Transfer:** Du hast für beide Modelle ohne Farbprotein hergeleitet, was am Rand passiert. Im ursprünglichen Modell setzt die Hemmung trotzdem ein. Im anderen Modell bleibt sie aus, weil dort der Rückweg unterbrochen ist.\n- **Prüfmethode:** Du hast dieses Wegdenken des Produkts als Test benutzt, ob eine Wirkung zum Ausgangspunkt zurückführt.\n\nWie geht es weiter? Als Nächstes schlägt das System **„Salz im Blatt“** vor. Das ist eine Prüfung, in der du die Regelung des Salzgehalts beschreibst und aus der Aktivität zweier Gene eine Störung im Netzwerk erschließt. Alternativ kannst du **Metapopulationsmodelle** oder **Stochastische Modelle in Ökologie** wählen.\n\nPasst es für dich, mit „Salz im Blatt“ weiterzumachen? Oder möchtest du zuerst noch etwas zum Thema fragen oder eine andere Option wählen?"
+    "Das ist gelöst, und ich habe „Transkriptionsnetzwerke“ als gemeistert gespeichert.\n\n- **Negative Rückkopplung:** In Modell 1 hast du den Rückweg von C zu A erkannt. Der Test, C wegzudenken, hat gezeigt, dass dann die Hemmung von A entfällt.\n- **Vorwärtszweig:** Bei H und R hast du richtig gesehen, dass der Weg vom Genprodukt nicht zurückführt. Die Hemmung setzt auch ohne das Genprodukt ein, also ist es keine Rückkopplung.\n- **Transfer auf das neue Netzwerk:** Du hast den Ort und den Zeitpunkt der Transkription am Flügelrand begründet. Den Vergleich der beiden Modelle ohne Farbprotein hast du richtig abgeleitet.\n- **Positive Rückkopplung:** Du hast sie als Selbstverstärkung mit Schaltverhalten beschrieben und erkannt, dass N sie auf den Rand begrenzt.\n\nAls Nächstes schlägt das System die Prüfung **„Salz im Blatt“** vor. Dabei geht es um die Regelung des Salzgehalts, um die Auswahl der abgelesenen Gene und um eine Störung im Netzwerk, die du aus der Aktivität beider Gene erschließt.\n\nMöchtest du damit weitermachen, oder bleibst du noch bei Fragen zu Transkriptionsnetzwerken?"
    ],
    "tools": [
     {
@@ -686,7 +604,7 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "666fb1d1-09a8-55a3-acd5-efe311cac8b0",
-      "expectedStateVersion": 18,
+      "expectedStateVersion": 12,
       "language": "de"
      },
      "outcome": {
@@ -694,7 +612,7 @@
       "status": "SUCCESS",
       "savedGoalId": "666fb1d1-09a8-55a3-acd5-efe311cac8b0",
       "savedMastery": 1,
-      "stateVersion": 19,
+      "stateVersion": 13,
       "offer": {
        "requiredAction": "setActiveGoal",
        "guidance": "paused",
@@ -709,7 +627,7 @@
        "frontierGoalIds": [
         "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3"
        ],
-       "offered": 3
+       "offered": 1
       }
      }
     }
@@ -724,18 +642,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 9.3,
-    "learner": 11.9
+    "coach": 7.8,
+    "learner": 15.3
    }
   },
   {
-   "index": 19,
-   "conversation": 4,
+   "index": 7,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
    "learner": "weiter",
    "coach": [
-    "Dein aktives Lernziel: Salz im Blatt\n\nDas ist eine **Prüfung** (maximal 12 Punkte). Sie funktioniert wie eine Klausur: Du bearbeitest alles allein und gibst einmal ab. Vorher kann ich keinen Teil prüfen, bestätigen oder kommentieren. Wenn du nicht weiterkommst, kannst du abgeben, was du hast.\n\n---\n\n**Aufgabe**\n\nEin Schwall Salzwasser erreicht die Wurzeln einer erfundenen Küstenpflanze. In den Blattzellen steigt kurz der Salzgehalt in der Zellflüssigkeit außerhalb von Zellkern und abgegrenzten Zellräumen. Diese Flüssigkeit heißt Cytosol. Dann kommt kein Salz mehr nach. Für normale Blattzellen gelten im Modell folgende Regeln.\n\n- Bei hohem Salzgehalt im Cytosol ist der Transkriptionsfaktor T aktiv, bei niedrigem inaktiv. Bei hellem Licht ist der Faktor L aktiv, im Dunkeln ist er inaktiv.\n- Für die Transkription des Gens für das Transportprotein P genügt die Bindung von aktivem T an die DNA. Ohne aktives T bleibt das Gen aus. P befördert Salz aus dem Cytosol in einen Speicher in der Zelle. Nur so kann der Salzgehalt im Cytosol hier sinken.\n- Das Protein Q schützt die Zelle, wenn hoher Salzgehalt und helles Licht zusammentreffen. Sein Gen wird genau dann abgelesen, wenn T und L gemeinsam an der DNA binden. Im Modell binden aktive Faktoren immer an ihre jeweiligen Stellen, inaktive nie. Q hat keinen Einfluss auf den Salztransport.\n\nHier sind Beispieldaten. Die Zellen standen durchgehend in hellem Licht. „An“ bedeutet, dass gerade neue mRNA des Gens entsteht.\n\n| Blattzellen | Zeitpunkt nach dem Salzeinstrom | Salz im Cytosol | Gen für P | Gen für Q |\n| --- | --- | --- | --- | --- |\n| normal | 6 min | viel | an | an |\n| normal | 48 min | wenig | aus | aus |\n| Variante X | 6 min | viel | an | an |\n| Variante X | 48 min | wenig | an | an |\n\n**A · Vom Salz zum Protein**\n\n1. Erkläre an den normalen Zellen, wie P auf die Transkription seines Gens zurückwirkt. Beginne beim Salzeinstrom und beziehe die Bindung an die DNA und die Bildung von P ein. Welche Art von Rückkopplung liegt vor?\n2. Wie stellt die Zelle je nach Bedarf verschiedene Proteine her? Vergleiche dazu für beide Zeitpunkte, welche Gene normale Zellen bei hellem Licht und welche sie im Dunkeln ablesen. Der Salzgehalt verläuft in beiden Fällen gleich. Begründe den Unterschied mit der Bindung an die DNA.\n3. Bei X gibt es genau eine Änderung. Entweder bleibt T ständig aktiv, das Gen für P wird unabhängig von T ständig abgelesen oder P kann kein Salz transportieren. Welche Änderung liegt vor? Begründe deine Entscheidung mit der späten Messung und zeige, weshalb beide anderen Erklärungen ausscheiden.\n\n**B · Die Zählung**\n\nIn einer weiteren normalen Zelle bleibt das Gen für P während einer ganzen Beobachtungszeit aus. Zu Beginn tragen alle 730 Moleküle P eine Markierung. Sie bleibt bis zum Abbau am Molekül. Später gebildetes P bleibt unmarkiert. Am Ende zählt man wieder 730 Moleküle P, davon 605 mit Markierung. Die Zelle nimmt kein P auf und gibt keines ab.\n\nMira meint: „Dann entsteht keine neue mRNA für P. Und weil die Gesamtzahl gleich bleibt, hat die Zelle genau dieselben Moleküle P wie am Anfang.“\n\n4. Prüfe Miras Aussage anhand der Markierungen.\n5. Erkläre, wie das Ergebnis bei abgeschaltetem Gen möglich ist.\n6. Wie viele Moleküle P hat die Zelle mindestens neu gebildet?\n\n---\n\nSchick mir deine vollständige Lösung in einer Nachricht, schriftlich oder gesprochen."
+    "Dein aktives Lernziel: Salz im Blatt\n\nDas ist eine Prüfung, die wie eine Klausur abläuft. Du bearbeitest alles allein und gibst einmal ab. Bis dahin kann ich nichts prüfen oder besprechen und keine Hinweise geben. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**Aufgabe**\n\nEin Schwall Salzwasser erreicht die Wurzeln einer erfundenen Küstenpflanze. In den Blattzellen steigt kurz der Salzgehalt in der Zellflüssigkeit außerhalb von Zellkern und abgegrenzten Zellräumen. Diese Flüssigkeit heißt Cytosol. Dann kommt kein Salz mehr nach. Für normale Blattzellen gelten im Modell folgende Regeln.\n\n- Bei hohem Salzgehalt im Cytosol ist der Transkriptionsfaktor T aktiv, bei niedrigem inaktiv. Bei hellem Licht ist der Faktor L aktiv, im Dunkeln ist er inaktiv.\n- Für die Transkription des Gens für das Transportprotein P genügt die Bindung von aktivem T an die DNA. Ohne aktives T bleibt das Gen aus. P befördert Salz aus dem Cytosol in einen Speicher in der Zelle. Nur so kann der Salzgehalt im Cytosol hier sinken.\n- Das Protein Q schützt die Zelle, wenn hoher Salzgehalt und helles Licht zusammentreffen. Sein Gen wird genau dann abgelesen, wenn T und L gemeinsam an der DNA binden. Im Modell binden aktive Faktoren immer an ihre jeweiligen Stellen, inaktive nie. Q hat keinen Einfluss auf den Salztransport.\n\nHier sind Beispieldaten. Die Zellen standen durchgehend in hellem Licht. „An“ bedeutet, dass gerade neue mRNA des Gens entsteht.\n\n| Blattzellen | Zeitpunkt nach dem Salzeinstrom | Salz im Cytosol | Gen für P | Gen für Q |\n| --- | --- | --- | --- | --- |\n| normal | 6 min | viel | an | an |\n| normal | 48 min | wenig | aus | aus |\n| Variante X | 6 min | viel | an | an |\n| Variante X | 48 min | wenig | an | an |\n\n**A · Vom Salz zum Protein**\n\n1. Erkläre an den normalen Zellen, wie P auf die Transkription seines Gens zurückwirkt. Beginne beim Salzeinstrom und beziehe die Bindung an die DNA und die Bildung von P ein. Welche Art von Rückkopplung liegt vor?\n2. Wie stellt die Zelle je nach Bedarf verschiedene Proteine her? Vergleiche dazu für beide Zeitpunkte, welche Gene normale Zellen bei hellem Licht und welche sie im Dunkeln ablesen. Der Salzgehalt verläuft in beiden Fällen gleich. Begründe den Unterschied mit der Bindung an die DNA.\n3. Bei Variante X gibt es genau eine Änderung. Entweder bleibt T ständig aktiv, das Gen für P wird unabhängig von T ständig abgelesen oder P kann kein Salz transportieren. Welche Änderung liegt vor? Begründe deine Entscheidung mit der späten Messung und zeige, weshalb beide anderen Erklärungen ausscheiden.\n\n**B · Die Zählung**\n\nIn einer weiteren normalen Zelle bleibt das Gen für P während einer ganzen Beobachtungszeit aus. Zu Beginn tragen alle 730 Moleküle P eine Markierung. Sie bleibt bis zum Abbau am Molekül. Später gebildetes P bleibt unmarkiert. Am Ende zählt man wieder 730 Moleküle P, davon 605 mit Markierung. Die Zelle nimmt kein P auf und gibt keines ab.\n\nMira meint: „Dann entsteht keine neue mRNA für P. Und weil die Gesamtzahl gleich bleibt, hat die Zelle genau dieselben Moleküle P wie am Anfang.“\n\n1. Prüfe Miras Aussage anhand der Markierungen.\n2. Erkläre, wie das Ergebnis bei abgeschaltetem Gen möglich ist.\n3. Wie viele Moleküle P hat die Zelle mindestens neu gebildet?\n\n---\n\nDu kannst schriftlich antworten. Schick mir bitte alles in einer Nachricht. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
    ],
    "tools": [
     {
@@ -743,13 +661,13 @@
      "name": "set_skillpilot_active_goal",
      "input": {
       "goalId": "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3",
-      "expectedStateVersion": 19,
+      "expectedStateVersion": 13,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 20
+      "stateVersion": 14
      }
     },
     {
@@ -758,7 +676,7 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 20,
+      "stateVersion": 14,
       "offer": {
        "requiredAction": "teachActiveGoal",
        "guidance": "paused",
@@ -769,10 +687,8 @@
         "practice": false,
         "check": false
        },
-       "frontierGoalIds": [
-        "4ef85d98-5e20-540b-9adf-89592febc438"
-       ],
-       "offered": 2
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     }
@@ -788,18 +704,18 @@
     "closingTaskPassed": false
    },
    "seconds": {
-    "coach": 12.7,
-    "learner": 1.9
+    "coach": 13.3,
+    "learner": 1.8
    }
   },
   {
-   "index": 20,
-   "conversation": 4,
+   "index": 8,
+   "conversation": 2,
    "step": "walk",
    "preparedStart": false,
-   "learner": "**A · Vom Salz zum Protein**\n\n**1.** Der Salzeinstrom erhöht den Salzgehalt im Cytosol. Dadurch wird T aktiv und bindet an die DNA am Gen für P. Das Gen wird abgelesen, die mRNA entsteht, und daraus wird P gebildet. P transportiert Salz aus dem Cytosol in den Speicher. Der Salzgehalt im Cytosol sinkt, T wird inaktiv und löst sich von der DNA. Das Gen für P wird abgeschaltet.\nDer Weg führt also von P über den Salzgehalt und T zurück zum eigenen Gen. Das ist eine negative Rückkopplung: Das Produkt senkt die Bedingung, die seine Bildung auslöst.\n\n**2.** Bei hellem Licht sind T und L aktiv.\n- 6 min (viel Salz): T aktiv, also P an. L aktiv und T aktiv binden gemeinsam, also Q an. Beide Gene werden abgelesen.\n- 48 min (wenig Salz): T inaktiv, bindet nicht. P aus, Q aus (Q braucht T und L). Keines der beiden Gene wird abgelesen.\n\nIm Dunkeln ist L inaktiv und bindet nicht.\n- 6 min: T aktiv, P an. Q aus, weil L fehlt und T allein nicht reicht.\n- 48 min: T inaktiv, P aus, Q aus.\n\nDer Unterschied: Das Gen für P braucht nur T, das Gen für Q braucht T und L gemeinsam an der DNA. Die Zelle liest also nur das Protein ab, das zur Situation passt. Q gibt es nur bei Salz und Licht zugleich, P bei Salz in jedem Licht.\n\n**3.** Bei X ist P weiterhin an und Q ebenfalls an, obwohl nach 48 min wenig Salz im Cytosol ist. Die Zellen standen im Licht, also ist L aktiv. Q wird nur abgelesen, wenn T und L binden. Q an bedeutet daher, dass T aktiv ist und bindet, trotz wenig Salz. Also bleibt T ständig aktiv.\n\nAusgeschlossen:\n- Gen für P wird unabhängig von T ständig abgelesen: Dann wäre P an, aber T wäre bei wenig Salz inaktiv, und Q wäre aus, weil T fehlt. Q ist aber an. Das passt nicht.\n- P kann kein Salz transportieren: Dann bliebe das Salz hoch, weil nur P es senken kann. Gemessen wird aber wenig Salz. Das passt nicht. Außerdem hätte sich Salz im Modell ohne Transport nicht gesenkt.\n\nDer Salzgehalt sank also durch funktionierendes P, aber T blieb trotzdem aktiv.\n\n**B · Die Zählung**\n\n**4.** Es sind am Ende 730 Moleküle, davon 605 markierte. Markierte Moleküle sind alte Moleküle vom Anfang. Also sind 730 − 605 = 125 unmarkiert, also neu gebildet. Miras Gesamtzahl stimmt, aber die Aussage \"genau dieselben Moleküle\" ist falsch, denn 125 Moleküle sind neu.\n\n**5.** Von den 730 alten Molekülen sind 730 − 605 = 125 abgebaut worden. Gleichzeitig sind 125 neue entstanden, deshalb bleibt die Gesamtzahl bei 730. Dass das Gen am Ende aus ist, widerspricht dem nicht: Das Gen war in der Beobachtungszeit zeitweise an, oder die Moleküle wurden aus bereits vorhandener mRNA translatiert. Dann entsteht P auch ohne neue Transkription, solange noch mRNA da ist. Die Aufgabe sagt aber, dass das Gen während der ganzen Zeit aus bleibt. Dann kommt P nur aus mRNA, die schon am Anfang vorhanden war und noch translatiert wird. Dann entsteht keine neue mRNA, aber neues Protein.\n\n**6.** Mindestens 125 Moleküle P wurden neu gebildet. Das sind die unmarkierten. Wären mehr gebildet worden, wären auch mehr alte abgebaut worden. Prüfung: 605 + 125 = 730. Mindestens 125 stimmt, weil die unmarkierten alle neu sein müssen.\n\nDas ist meine vollständige Abgabe.",
+   "learner": "**A · Vom Salz zum Protein**\n\n**A1.** Der Salzeinstrom lässt den Salzgehalt im Cytosol steigen. Dadurch wird T aktiv und bindet an die DNA am Gen für P. Das Gen wird abgelesen, die mRNA wird translatiert, und P entsteht. P bringt Salz aus dem Cytosol in den Speicher, und der Salzgehalt sinkt. Dann wird T inaktiv und bindet nicht mehr an die DNA. Das Gen für P geht aus (48 min). Das Genprodukt senkt also die Ursache seiner eigenen Bildung. Das ist eine negative Rückkopplung.\n\n**A2.**\n- **Helles Licht:**\n  - 6 min: Das Salz ist hoch, also ist T aktiv. L ist wegen des Lichts ebenfalls aktiv. Beide binden, also sind das Gen für P und das Gen für Q an.\n  - 48 min: Das Salz ist niedrig, also ist T inaktiv und bindet nicht. Beide Gene sind aus.\n- **Dunkel:**\n  - 6 min: T ist aktiv, L ist inaktiv. Für P genügt T allein, also ist das Gen für P an. Q braucht T und L gemeinsam an der DNA. L bindet nicht, also ist das Gen für Q aus.\n  - 48 min: T ist inaktiv, beide Gene sind aus.\n\nDer Unterschied liegt also in der Bindung an die DNA. Je nach Bedarf (Salz allein oder Salz plus Licht) bindet eine andere Kombination von Faktoren, und deshalb werden verschiedene Gene abgelesen.\n\n**A3.** Es liegt die Änderung vor, dass T ständig aktiv bleibt.\n- Bei 48 min ist das Salz niedrig, aber Q ist an. Q wird nur abgelesen, wenn T und L gemeinsam binden. T muss also trotz wenig Salz aktiv und gebunden sein. Das passt zu „T ständig aktiv“. Dann bleibt auch P an, weil T dafür genügt.\n- „P wird unabhängig von T ständig abgelesen“ scheidet aus. Dann wäre T bei wenig Salz normal inaktiv, und Q müsste aus sein. Q ist aber an.\n- „P kann kein Salz transportieren“ scheidet aus. Salz sinkt im Modell nur durch P. Bei 48 min ist das Salz aber niedrig, also funktioniert der Transport. Bei einer Störung des Transports bliebe das Salz viel.\n\n**B · Die Zählung**\n\n**B1.** Miras erster Teil stimmt, denn das Gen ist aus, also entsteht keine neue mRNA. Ihr Schluss ist aber falsch. Gleiche Gesamtzahl heißt nicht dieselben Moleküle. Nur 605 von 730 tragen die Markierung. 125 Moleküle (730 − 605) sind unmarkiert, also später gebildet. Die 125 fehlenden markierten Moleküle (730 − 605) wurden abgebaut.\n\n**B2.** Ohne Transkription entsteht keine neue mRNA. Es kann aber noch mRNA vorhanden sein, die vorher gebildet wurde. Von dieser mRNA wird weiter translatiert, und es entsteht unmarkiertes P. Gleichzeitig wird altes, markiertes P abgebaut. Abbau und Neubildung können sich in der Zahl ausgleichen.\n\n**B3.** Mindestens 125 Moleküle P wurden neu gebildet. Diese 125 unmarkierten Moleküle sind am Ende vorhanden und können nur neu entstanden sein. Es können mehr gebildet worden sein, falls ein Teil davon wieder abgebaut wurde, aber nicht weniger.\n\nDas ist meine vollständige Abgabe.",
    "coach": [
-    "**Bestanden: 11,5 von 12 Punkten.** Die Bestehensgrenze lag bei 10 Punkten. Die Prüfung „Salz im Blatt“ ist als bestanden gespeichert.\n\n**Bewertung nach Kriterien**\n\n- **A1 · Rückkopplung (3 von 3):** Du hast den ganzen Weg beschrieben. Der Salzeinstrom aktiviert T, T bindet an die DNA, es entsteht mRNA und dann P. P senkt den Salzgehalt, T wird inaktiv, und das Gen wird abgeschaltet. Dass es eine negative Rückkopplung ist, hast du richtig begründet.\n- **A2 · Bedarfsgerechte Genaktivität (3 von 3):** Das Gen für P braucht nur T. Das Gen für Q braucht T und L gemeinsam an der DNA. Bei wenig Salz sind beide Gene in jedem Licht aus, weil T inaktiv ist. Das hast du für Licht und Dunkelheit sauber durchgespielt.\n- **A3 · Variante X (3 von 3):** Du hast aus dem aktiven Q-Gen bei wenig Salz und hellem Licht auf ein ständig aktives T geschlossen. Beide Alternativen hast du schlüssig ausgeschlossen. Ein Transportausfall passt nicht zum gesunkenen Salzgehalt.\n- **B · Zählung (2,5 von 3):** Du hast richtig gerechnet: 730 − 605 = 125 unmarkierte Moleküle sind neu, also mindestens 125. Du hast Miras Aussage „genau dieselben Moleküle“ widerlegt. Am Ende hast du auch erklärt, dass neues P aus schon vorhandener mRNA stammt. Einen halben Punkt gab es Abzug, weil du in Teil 5 zuerst geschrieben hast, das Gen sei „zeitweise an“ gewesen. Das widerspricht der Aufgabe. Deine korrigierte Fassung war aber richtig.\n\n**Zum Vergleich mit der Musterlösung:** Dein Gedanke in Teil 5 stimmt, wenn du ihn so zusammenfasst: Transkription und Translation sind zeitlich entkoppelt. Bereits gebildete mRNA wird noch übersetzt, auch wenn das Gen längst aus ist. Die 125 ist außerdem nur eine Untergrenze, weil neu gebildete Moleküle inzwischen auch wieder abgebaut sein können.\n\nAls Nächstes schlägt das System **Metapopulationsmodelle** vor. Dabei geht es darum, Quellen und Senken sowie Kolonisation in Populationen zu modellieren. Alternativ gibt es **Stochastische Modelle in Ökologie**.\n\nPasst es für dich, mit Metapopulationsmodellen weiterzumachen? Oder möchtest du zuerst noch Fragen zur Prüfung oder zur Lösung besprechen?"
+    "Du hast die Prüfung „Salz im Blatt“ mit **12 von 12 Punkten** bestanden (Bestehensgrenze: 10). Das Ergebnis ist gespeichert.\n\n**Bewertung der einzelnen Teile**\n\n- **A1 (3/3):** Du hast die ganze Kette beschrieben: Salz, aktives T, Bindung an die DNA, mRNA, P, Salztransport, sinkender Salzgehalt, inaktives T und Ende der Transkription. Daraus hast du richtig auf eine negative Rückkopplung geschlossen.\n- **A2 (3/3):** Du hast die Bindung der Faktoren genutzt. Bei viel Salz und Licht binden T und L, also sind P und Q an. Im Dunkeln genügt T allein für P, aber Q bleibt aus. Bei wenig Salz ist T inaktiv, also sind beide Gene aus.\n- **A3 (3/3):** Dein Schluss „T ist ständig aktiv“ stimmt. Q wird bei 48 min noch abgelesen, und dafür muss T gebunden sein. Die beiden anderen Erklärungen hast du korrekt ausgeschlossen. Bei einem Ausfall des Transports bliebe das Salz hoch.\n- **B (3/3):** Du hast erkannt, dass Mira nur teilweise recht hat. Die 125 unmarkierten Moleküle sind neu gebildet worden. Das ist möglich, weil schon vorhandene mRNA weiter translatiert wird, während altes P abgebaut wird. Mindestens 125 neue Moleküle sind richtig. Dass es auch mehr gewesen sein können, hast du ebenfalls bemerkt.\n\nDie Musterlösung führt dieselben Schritte aus. Du hast mehrere Teile sogar etwas ausführlicher begründet, etwa den Dunkelfall mit beiden Zeitpunkten.\n\nDer aktuelle Lernbereich hat jetzt kein Ziel mehr, das du starten könntest. Möchtest du dir einen neuen Lernbereich aussuchen? Dann zeige ich dir die Bereiche, die zur Auswahl stehen. Oder bleibst du noch bei Fragen zur Prüfung oder zur Musterlösung?"
    ],
    "tools": [
     {
@@ -818,18 +734,18 @@
      "name": "set_skillpilot_mastery",
      "input": {
       "goalId": "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3",
-      "expectedStateVersion": 20,
+      "expectedStateVersion": 14,
       "language": "de",
-      "earnedPoints": 11.5
+      "earnedPoints": 12
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
       "savedGoalId": "3f8755c6-bfcf-5a2c-860d-ef4049e0f6a3",
       "savedMastery": 1,
-      "stateVersion": 21,
+      "stateVersion": 15,
       "offer": {
-       "requiredAction": "setActiveGoal",
+       "requiredAction": "setScope",
        "guidance": "paused",
        "activeGoalId": null,
        "autopilotChoiceGoalId": null,
@@ -839,10 +755,8 @@
         "check": false
        },
        "returnedByWrite": true,
-       "frontierGoalIds": [
-        "4ef85d98-5e20-540b-9adf-89592febc438"
-       ],
-       "offered": 2
+       "frontierGoalIds": [],
+       "offered": 0
       }
      }
     }
@@ -858,32 +772,71 @@
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 21.5,
-    "learner": 12.4
+    "coach": 17.1,
+    "learner": 16.7
    }
   },
   {
-   "index": 21,
-   "conversation": 4,
-   "step": "walk",
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
    "preparedStart": false,
-   "learner": "weiter",
+   "learner": "Danke für die Bewertung! Eine Frage habe ich noch: Bei A3 habe ich geschrieben, dass bei „P wird unabhängig von T ständig abgelesen\" das Gen Q aus sein müsste. Reicht das als Ausschluss, oder hätte ich auch die späte Messung bei P selbst erwähnen sollen, die in dem Fall ebenfalls zu den Daten passen würde? \n\nDanach würde ich gern weiterlernen und mir einen neuen Lernbereich aussuchen.",
    "coach": [
-    "Dein aktives Lernziel: Metapopulationsmodelle\n\nIm Mai wimmelt ein flacher Teich von Kaulquappen. Im Juni ist er trocken. Ein paar Jahre später rufen dort wieder Frösche. Woher können sie kommen?\n\n**Die Idee:** Frösche nutzen mehrere Laichgewässer. Die Tiere an jedem Teich bilden einen örtlichen Bestand. Wandern einzelne Tiere zwischen den Beständen, bilden diese zusammen eine **Metapopulation**.\n\n**Rechnen am Beispiel:** Käfer auf drei Inseln. Auf Insel 1 leben 5 Käfer, auf Insel 2 leben 3, Insel 3 ist frei. Man rechnet zuerst für jede besetzte Insel die örtliche Bilanz aus und lässt die Tiere erst danach wandern.\n\n- Auf Insel 1 werden 4 Käfer erwachsen und 1 stirbt. Der Überschuss ist 4 − 1 = 3. Das ist eine **Quelle**.\n- Auf Insel 2 wird 1 Käfer erwachsen und 2 sterben. Das ist eine **Senke**. Ohne Zuwanderung würde ihr Bestand verschwinden.\n- Nun fliegt 1 Käfer von der Quelle zur Senke. 2 weitere fliegen auf die freie Insel und gründen dort einen Bestand. Das heißt **Kolonisation**.\n- Danach gilt: Quelle 5 + 3 − 1 − 2 = 5, Senke 3 − 1 + 1 = 3. Beide Bestände sind wieder so groß wie am Anfang. Man darf sie deshalb nicht für selbstständig lebensfähig halten, denn die Senke hält sich nur durch Zuwanderung.\n\n**Zurück zum Teich:** Erwachsene Frösche überleben an Land und kehren zum Teich zurück. Selbst wenn ein örtlicher Bestand erlischt, können Frösche das Gewässer wieder besiedeln, sobald es erneut Wasser führt. Das gelingt, wenn anderswo Bestände erhalten bleiben und die Wege zwischen den Teichen passierbar sind.\n\n---\n\n**Deine Aufgabe: Ein neuer Wiesenstreifen**\n\nAuf zwei Wiesen lebt dieselbe Schmetterlingsart. Ein neuer Wiesenstreifen dazwischen ist noch frei. Alle Angaben sind Beispieldaten. Das Modell umfasst zwei Sommermonate.\n\n- Auf der Westwiese schlüpfen jeden Monat 36 Falter und 30 sterben.\n- Auf der Ostwiese schlüpfen 24 und 28 sterben.\n- Zu Beginn des ersten Monats fliegen im Westen 50 Falter, im Osten 60.\n\nAm Ende des ersten Monats wechseln fünf Falter von West nach Ost. Drei weitere fliegen von West auf den Streifen und gründen dort einen Bestand. In diesem Monat wandern keine weiteren Falter.\n\n1. Berechne die Bestände auf allen Flächen nach der Wanderung. Welche Wiese ist die Quelle und welche die Senke?\n\nIm zweiten Monat ist der direkte Weg zwischen den Wiesen gesperrt. Nur vom Streifen können noch Falter auf die Ostwiese gelangen. Im Osten werden nach der Wanderung genauso viele gezählt wie am Anfang des zweiten Monats. Kein Falter hat die Ostwiese verlassen.\n\n2. Wie viele Falter müssen zugeflogen sein?\n3. Reicht die Zahl der Falter, die den Streifen ursprünglich besiedelt haben, für diese Zuwanderung aus? Gib an, um wie viele Falter der Bestand auf dem Streifen bis zum Abflug mindestens gewachsen sein muss. Nenne einen möglichen Grund für diesen Zuwachs.\n\nZeig gern deinen Rechenweg. Ich helfe dir bei Fragen."
+    "**Zu A3:** Dein Ausschluss reichte aus. Du hast genau das Argument genannt, das die Erklärung widerlegt: Wäre nur das Gen für P unabhängig von T, müsste das Gen für Q bei wenig Salz aus sein, denn Q braucht aktives T. Es ist aber an. Das war der Kern des Schritts, und dafür hast du die volle Punktzahl bekommen.\n\nDie späte Messung bei P hättest du nicht zusätzlich erwähnen müssen. Du hast recht, dass die Daten bei P in diesem Fall passen würden. Aber gerade deshalb bringt P keine Entscheidung: Die Daten für P stimmen mit „T ständig aktiv“ und mit „P-Gen unabhängig von T“ überein. Nur das Gen für Q trennt die beiden Erklärungen. Der Satz „bei P passt es auch, trennt also nicht“ wäre eine hübsche Zusatzbemerkung gewesen, ein Punktgewinn war er nicht.\n\n---\n\n**Neuer Lernbereich:** Diese Bereiche stehen zur Auswahl:\n\n1. **Gene nach Bedarf steuern**: der Bereich, in dem du gerade warst. Er enthält noch weitere Prüfungen, zum Beispiel „Ein Protein aus dem Teich“.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Biologie**: die gemeinsame Wurzel für Biologie am Gymnasium, es gibt sie in zwei Fassungen.\n\nWelchen möchtest du? Wenn du keine besondere Vorliebe hast, passt der erste Bereich am besten, weil er an das anschließt, was du gerade gemacht hast."
    ],
    "tools": [
     {
      "source": "skillpilot",
-     "name": "set_skillpilot_active_goal",
+     "name": "get_skillpilot_navigation_options",
      "input": {
-      "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
-      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Erklärung, das ist jetzt klar: Nur Q trennt die beiden Erklärungen, P allein nicht. Ich möchte gern weiterlernen und wähle den ersten Bereich: **Gene nach Bedarf steuern**.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Gene nach Bedarf steuern**. Du hast dort 3 von 10 Zielen gemeistert. Diese Ziele kannst du als Nächstes starten:\n\n1. **Genaktivität steuern** (Vorschlag): Du erläuterst an Beispielen wie dem Operon und epigenetischen Mechanismen, wie Zellen steuern, welche Gene abgelesen werden.\n2. **Alternatives Spleißen für Proteinvielfalt erklären:** Du erklärst, wie alternatives Spleißen bei Eukaryoten zur Proteinvielfalt beiträgt. Dann ordnest du ein, was diese Vielfalt für die Selektion in der Evolution bedeutet.\n3. **Antisense-RNA als medizinisches Prinzip erläutern:** Du erläuterst die Wirkung von Antisense-RNA auf die Proteinbiosynthese und leitest daraus medizinische Anwendungen ab.\n\nIch schlage das erste Ziel vor, weil es direkt an Transkriptionsnetzwerke und „Salz im Blatt“ anschließt. Womit möchtest du anfangen? Wenn du einfach „weiter“ schreibst, starten wir mit dem ersten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-biology-lk:structure:82ffedf0-826d-5958-8c7e-70c4ae965d9c"
+      ],
+      "expectedStateVersion": 15,
       "language": "de"
      },
      "outcome": {
       "ok": true,
       "status": "SUCCESS",
-      "stateVersion": 22
+      "stateVersion": 16
      }
     },
     {
@@ -892,11 +845,11 @@
      "input": {},
      "outcome": {
       "ok": true,
-      "stateVersion": 22,
+      "stateVersion": 16,
       "offer": {
-       "requiredAction": "teachActiveGoal",
+       "requiredAction": "setActiveGoal",
        "guidance": "paused",
-       "activeGoalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+       "activeGoalId": null,
        "autopilotChoiceGoalId": null,
        "cardStep": {
         "dueCards": 0,
@@ -904,39 +857,92 @@
         "check": false
        },
        "frontierGoalIds": [
-        "691b0711-4427-5b39-b2ef-20f607d15c13"
+        "7975e43b-1187-5ae3-a1ab-282fc3c0548c"
        ],
-       "offered": 1
+       "offered": 3
       }
-     }
-    },
-    {
-     "source": "skillpilot",
-     "name": "render_skillpilot_goal_visualization",
-     "input": {
-      "goalId": "4ef85d98-5e20-540b-9adf-89592febc438",
-      "expectedStateVersion": 22,
-      "language": "de"
-     },
-     "outcome": {
-      "ok": true
      }
     }
    ],
    "order": [
     "tool",
     "tool",
-    "tool",
     "coach"
    ],
+   "escalated": true,
    "state": {
-    "activeGoalId": "4ef85d98-5e20-540b-9adf-89592febc438",
+    "activeGoalId": null,
     "masteredBlockGoals": 2,
     "closingTaskPassed": true
    },
    "seconds": {
-    "coach": 17.4,
-    "learner": 1.8
+    "coach": 10.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle das erste Ziel, **Genaktivität steuern**, so wie du es vorgeschlagen hast. Es passt gut zu dem, was wir gerade gemacht haben. Ich bin bereit für die erste Aufgabe.",
+   "coach": [
+    "Dein aktives Lernziel: Genaktivität steuern\n\nEs geht darum, wie Zellen steuern, welche Gene abgelesen werden. Wir schauen uns zwei Beispiele an: das lac-Operon bei Bakterien und die epigenetische Steuerung im Zellkern. Dazu eine Frage aus dem Alltag: Wenn Milchzucker in den Dickdarm gelangt, braucht das Bakterium ein Transportprotein und ein Enzym. Wie schaltet es die Gene für beide Aufgaben gemeinsam ein?\n\n**Kurze Grundlage:**\n- Beim lac-Operon liegen die Gene hintereinander und haben einen gemeinsamen Promotor. Sie werden in eine einzige mRNA abgeschrieben.\n- Ein Repressor sitzt am Operator und behindert die Transkription. Allolactose, ein Umbauprodukt der Lactose, bindet an den Repressor. Der Repressor ändert seine Form und bindet schwächer, also wird häufiger abgeschrieben.\n- Bei Eukaryoten kommt es darauf an, welches Protein die DNA erreicht. Methylgruppen an der DNA können die Bindung fördernder Transkriptionsfaktoren verhindern. Die Basenfolge bleibt dabei gleich.\n\n**Deine Aufgabe: Was hält ein Protein von der DNA fern?**\n\nEin Bodenbakterium und ein Pilz bauen Stoffe aus Falllaub ab. Für beide gelten erfundene Modelle.\n\n**Bakterium:** Die Gene für die Abbauenzyme liegen in einem Operon. In der Kontrolle sitzt ein Repressor am Operator. Bei einer Variante erkennt der Repressor den Operator nicht mehr. Die Basenfolge des Promotors ist unverändert. Sonst sind die Bedingungen gleich.\n\n1. Wie unterscheidet sich die Bildung neuer mRNA von der Kontrolle? Erkläre die Wirkung auf die ganze Gengruppe.\n\n**Pilz:** Ein Transkriptionsfaktor fördert das Ablesen eines Gens im Zellkern. Er kann nur an seine freie, unmethylierte Bindestelle binden. In der Kontrolle bindet der Faktor an die unmarkierte Stelle.\n\n2. Was erwartest du, wenn nur dort Methylgruppen hinzukommen?\n3. Wie ändert sich deine Vorhersage, wenn stattdessen nur ein entfernter DNA-Abschnitt ohne Einfluss auf das Gen markiert wird?\n\nBegründe jeweils, was an der DNA passiert. Schreib einfach deine erste Idee auf. Wenn du dir bei einem Teil unsicher bist, erkläre ich dir gern etwas ausführlicher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0eddd781-90aa-5120-a24f-c7e38327162c"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "7975e43b-1187-5ae3-a1ab-282fc3c0548c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2.5
    }
   }
  ]

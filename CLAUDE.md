@@ -136,7 +136,10 @@ goals of a block. About 400 rows still lack a fitting goal, and their entry says
 course is cut in `scripts/config/canonical-course-biologie.json` (167 blocks, 410 goals). The KMK standards decide the
 GK and the LK core as in Chemistry; PCR, gel electrophoresis and genetic engineering belong to the elevated level only.
 Everything else is an extension. The five views without a Land follow this cut since 25 December 2026, and stored plans
-stay valid. Each Land keeps its own Biology views; a goal its curriculum does not name is a preparation there. The closing
+stay valid. Each Land keeps its own Biology views; a goal its curriculum does not name is a preparation there. Since the same day
+every binding official row of the Länder has been read again (6611 rows, `*.row-reading-20261225.review.json`), the compulsory goals of every
+Land follow this reading, and 40 new Land views cover the LK and the upper stage alone in every Land but Saarland. No goal leaves a
+Land. For 950 rows no goal fits yet, and their entry says what is missing. Saarland from grade 7 on keeps its earlier mapping. The closing
 tasks stand in the Land views wherever a view requires every goal the task examines; after a change of a view's targets run
 `python3 scripts/place_course_tasks_in_land_views.py biologie --write`. All 167
 blocks are built: lessons, exercises, closing tasks and the readings of path, level and approval, with the prerequisites

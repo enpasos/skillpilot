@@ -1,0 +1,3381 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-BY-BIOLOGIE-SEKI-5_6_ROWS-20261225",
+ "title": "DE-BY - Biologie Sekundarstufe I (Bayern, Klassen 5 und 6, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "a66df925-033f-5af8-9835-e12f788509b5",
+ "jurisdiction": "DE-BY",
+ "subject": "Biologie",
+ "stage": "SekI",
+ "sourceDocument": {
+  "key": "BY-LEHRPLANPLUS-NT-5",
+  "title": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie)",
+  "official": true,
+  "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/5/nt_gym",
+  "role": "binding-core",
+  "path": "curricula/DE/Gymnasium/input/BY/biologie-20261225/5-nt_gym.html",
+  "sha256": "703cc927e0f8dfc3e7930b323969b8f5dd8f640192ce759fbb337f9257db8368"
+ },
+ "sourceDocuments": [
+  {
+   "key": "BY-LEHRPLANPLUS-NT-5",
+   "title": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie)",
+   "official": true,
+   "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/5/nt_gym",
+   "role": "binding-core",
+   "path": "curricula/DE/Gymnasium/input/BY/biologie-20261225/5-nt_gym.html",
+   "sha256": "703cc927e0f8dfc3e7930b323969b8f5dd8f640192ce759fbb337f9257db8368"
+  },
+  {
+   "key": "BY-LEHRPLANPLUS-NT-6",
+   "title": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie)",
+   "official": true,
+   "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/nt_gym",
+   "role": "binding-core",
+   "path": "curricula/DE/Gymnasium/input/BY/biologie-20261225/6-nt_gym.html",
+   "sha256": "20d719b72c1516701243c382f8583fcc5d2abb1864d8870171ac580ef836fa80"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "NT5.2.1",
+  "NT5.2.2",
+  "NT5.2.3",
+  "NT5.2.4",
+  "NT5.2.5",
+  "NT6.1.1",
+  "NT6.1.2",
+  "NT6.1.3",
+  "NT6.1.4",
+  "NT6.1.5"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "174 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie); LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie)"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "10/10 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "174 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-BY/lower-secondary/by_biology_seki_5_6_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "174/174; davon 30 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "Erkenntnisse gewinnen – kommunizieren – bewerten",
+   "text": "bearbeiten beispielsweise biologische Alltagsphänomene, indem sie die Phasen des naturwissenschaftlichen Erkenntnisweges berücksichtigen, und wählen für einfache Problemstellungen aus wenigen vorgegebenen eine passende Arbeitsweise oder -technik aus.\nführen nach Anleitung einfache naturwissenschaftliche Untersuchungen zu vorgegebenen Themen und Fragestellungen durch und verwenden dabei ggf. einfache Geräte und Hilfsmittel.\nverwenden ein Lichtmikroskop nach Anleitung, um tierische und pflanzliche Zellen zu betrachten, und erstellen nach konkreten Vorgaben beschriftete Zeichnungen der betrachteten einfachen biologischen Grundstrukturen.\nstellen einfache Präparate ohne Schnitte her und färben diese ggf. an, um Bestandteile der Zellen besser erkennbar zu machen.\nsammeln einheimische Samenpflanzen und bestimmen diese mithilfe einfacher Bestimmungsliteratur (z. B. bebilderter Bestimmungsbücher), um ihre Artenkenntnis zu erweitern.\nidentifizieren bei einfachen naturwissenschaftlichen Untersuchungen mögliche Fehlerquellen und leiten daraus die Notwendigkeit gewissenhafter Planung sowie sorgfältigen Arbeitens zur Fehlervermeidung ab.\nleiten aus dem Vergleich historischer und moderner Quellen ab, dass sich Wissen verändert und altes Wissen aufgrund neuer Erkenntnisse verworfen oder abgeändert wird.\nbeschreiben Kennzeichen und Eigenschaften von Modellen und erklären, wozu Modelle in der Biologie verwendet werden.\ninformieren sich mithilfe von Struktur- und Funktionsmodellen über anatomische Merkmale des menschlichen Körpers.\nerstellen nach Anleitung ein Modell zu einem biologischen Sachverhalt und vergleichen die Eigenschaften des Modells mit den tatsächlichen Verhältnissen in der Natur.\nfertigen einfache schematische Übersichtszeichnungen zu anatomischen und morphologischen Strukturen an und verdeutlichen so deren Funktion.\nnutzen u. a. Tabellen und einfache Diagramme zur Dokumentation, Veranschaulichung und Erklärung von Ergebnissen.\nverwenden bei der Beschreibung von biologischen Sachverhalten und der Argumentation zu biologischen Themen Elemente der Fachsprache.\nbeantworten einfache biologische Fragestellungen, indem sie vorgegebene, auf einfachen Texten mit wenigen einfachen Darstellungsformen beruhende Quellen (Schulbuch, populärwissenschaftliche Quelle) auswerten.\nwägen Folgen von Handlungen für die Gesunderhaltung des eigenen Körpers ab, um bewusste Entscheidungen treffen zu können.\nnaturwissenschaftlicher Erkenntnisweg: Phasen des naturwissenschaftlichen Erkenntniswegs (Frage, Hypothesen, naturwissenschaftliche Untersuchung planen und durchführen, Datenauswertung und ‑interpretation)\nnaturwissenschaftliche Arbeitsweisen: u. a. Beobachten, Vergleichen, Experimentieren\ngrundlegende Arbeitstechniken: im Labor u. a. Umgang mit Glasgeräten, Temperatur- und Massenbestimmung; im Freiland u. a. Sammeln und Bestimmen von Pflanzen; Beachten von Verhaltens- und Sicherheitsregeln\neinfache Nachweisreaktionen: Stärkenachweis, Fettfleckprobe, Kalkwasserprobe\nMikroskopieren: wichtige Teile eines Lichtmikroskops (u. a. Okular, Objektiv), Herstellen eines einfachen Präparats (Verwendung von Objektträger und Deckgläschen, Anfärben)\nEntwicklung und Eigenschaften naturwissenschaftlichen Wissens: Veränderung von Wissen im Lauf der Zeit\nKennzeichen und Eigenschaften von materiellen Modellen: Unterschiede zum Original, z. B. Hervorheben wesentlicher und Weglassen nebensächlicher Eigenschaften, anderes Material; Verwendung zur Veranschaulichung\nBestandteile eines naturwissenschaftlichen Protokolls: Titel, Aufbau und Durchführung, Beobachtung, Auswertung und Interpretation\nAnfertigung und Auswertung verschiedener Darstellungsformen, Wechsel der Darstellungsform: einfache Texte, Tabellen und Diagramme, Übersichtszeichnungen, ggf. weitere Darstellungsformen\nQuelle: v. a. Schulbuch, populärwissenschaftliche Literatur\nGesundheitsbewusstsein und Verantwortung: z. B. Schutz der Sinnesorgane, ausgewogene Ernährung, sportliche Betätigung, Suchtgefahr"
+  },
+  {
+   "id": "by-bio-seki-5_6_p002",
+   "topicCode": "NT5.2.2",
+   "title": "Biologie - die Wissenschaft von den Lebewesen",
+   "text": "vergleichen Lebewesen, den Forschungsgegenstand der Naturwissenschaft Biologie, mit unbelebten Objekten und leiten daraus ab, dass alle Lebewesen dieselben grundlegenden Anforderungen bewältigen können.\nmikroskopieren u. a. pflanzliche und tierische Gewebe, um deren Aufbau zu untersuchen.\nvergleichen den Bauplan tierischer und pflanzlicher Zellen und nutzen die Unterschiede zur Identifikation dieser Zelltypen im mikroskopischen Bild und in Zeichnungen.\nBiologie als Wissenschaft von den Lebewesen\ngrundlegende Anforderungen an Lebewesen: Informationsaufnahme, Informationsverarbeitung und Reaktion, aktive Bewegung, Stoffwechsel, Fortpflanzung, Wachstum und Individualentwicklung\nAufbau der Lebewesen aus Zellen, tierische und pflanzliche Zellen, Zellbestandteile (Zellmembran, Zellplasma, Zellkern, Chloroplast, Zellwand, Vakuole)"
+  },
+  {
+   "id": "by-bio-seki-5_6_p003",
+   "topicCode": "NT5.2.3",
+   "title": "Der Mensch als Lebewesen – Informationsaufnahme, Informationsverarbeitung und Reaktion",
+   "text": "beschreiben im Überblick die Bedeutung der Sinnesorgane des Menschen als Organe mit spezialisierten Sinneszellen für die Reizaufnahme und werten dazu ggf. auch naturwissenschaftliche Untersuchungen zur Reizaufnahme aus.\nstellen für einfache Beispiele aus ihrem Alltag die Vorgänge von der Reizaufnahme bis zur Reaktion modellhaft als Reiz-Reaktions-Kette grafisch dar und leiten dabei ab, dass diese stets dem gleichen Schema folgt.\nwenden verschiedene Maßnahmen an, um die Sinnesorgane vor schädlichen Umwelteinflüssen zu schützen.\nÜberblick über die Sinne und Sinnesorgane des Menschen\nGrundprinzip einer Reiz-Reaktions-Kette: Reizaufnahme, Umwandlung (Sinnesorgan); Weiterleitung der Information (Nerven); Verarbeitung der Information (z. B. Gehirn); Weiterleitung der Information (Nerven); Reaktion (z. B. Muskel)\nBeeinflussung der Reaktionsfähigkeit durch Suchtmittel (Alkohol, ggf. weitere)\nMaßnahmen zum Schutz der Sinnesorgane: u. a. Gehörschutz, Schutz vor UV-Strahlung"
+  },
+  {
+   "id": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "Der Mensch als Lebewesen – Aktive Bewegung",
+   "text": "beschreiben Zusammenhänge zwischen dem Bau wichtiger Strukturen des menschlichen Skeletts und deren Funktion.\ndemonstrieren die Funktion verschiedener Gelenktypen am Beispiel von Gelenken des eigenen Körpers, um die Bewegungsmöglichkeiten des menschlichen Körpers zu erklären.\nleiten mithilfe eines Modells das Gegenspielerprinzip bei Skelettmuskeln ab.\nerklären, wie Muskeln, Gelenke und Skelett im Zusammenspiel eine aktive Bewegung ermöglichen und leiten Maßnahmen zur Vermeidung von Verletzungen und Schäden des Bewegungsapparates ab.\nerklären die Bedeutung von gesunder Ernährung und aktiver Bewegung für die Gesunderhaltung des Bewegungsapparates.\nwichtige Teile des Skeletts (u. a. Extremitäten, Wirbelsäule) und ihre Funktionen (Stütze, Schutz, Bewegung)\nBau und Funktion der Gelenke, Gelenktypen\nGegenspielerprinzip bei Skelettmuskeln\nGesundheitsvorsorge für den Bewegungsapparat"
+  },
+  {
+   "id": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "Der Mensch als Lebewesen – Stoffwechsel: Stoff- und Energieumwandlung",
+   "text": "stellen einen Zusammenhang zwischen der Notwendigkeit der Energiezufuhr und Energie benötigenden Prozessen im Körper her.\nbeschreiben die Zellatmung als wesentlichen Prozess der Energieumwandlung. Die Stoffänderung stellen sie in einem Reaktionsschema dar.\nrecherchieren mithilfe geeigneter Quellen den unterschiedlichen Energieinhalt verschiedener Nahrungsmittel und leiten aus konkreten Werten über den Energie- und Stoffbedarf des Menschen die Zusammensetzung einer ausgewogenen Nahrung ab.\nerklären das Zusammenwirken der Verdauungsorgane innerhalb des Verdauungssystems bei der Zerlegung von Nahrung in Stoffe, die ins Blut aufgenommen werden können.\nbeschreiben den Austausch von Stoffen in der Lunge und die Aufnahme von Stoffen aus dem Verdauungssystem als Voraussetzung für die Zellatmung und erklären daran das Zusammenspiel von verschiedenen Organisationsebenen.\nüberprüfen anhand von einfachen Modellen die Bedeutung der Oberflächenvergrößerung beim Stoffaustausch in der Lunge und der Aufnahme von Stoffen aus dem Verdauungssystem.\nskizzieren schematisch den Blutkreislauf, um das Transportsystem, über das die Körperteile versorgt werden, darzustellen.\nerklären ggf. am eigenen Körper ermittelte Messwerte zur Atem- und Herzschlagfrequenz durch den Nähr- und Sauerstoffbedarf in den Zellen bei unterschiedlicher körperlicher Aktivität.\nprüfen und gestalten ihre Lebensgewohnheiten im Sinn einer aktiven Gesundheitsvorsorge für das Herz-Kreislauf-System.\nbeschreiben Schädigungen des Körpers, die durch das Rauchen entstehen, sowie Ursachen von und Gefahren durch Abhängigkeit, um mögliche Gefährdungen durch das Rauchen einschätzen zu können.\nBeispiele für den Energiebedarf des Körpers: Bewegung, Wachstum, Regeneration, Temperaturregulation\nZellatmung: Energieumwandlung, einfaches Reaktionsschema der Stoffänderung\nNahrungsbestandteile und ihre Bedeutung, unterschiedlicher Energieinhalt verschiedener Nahrungsmittel, Gesundheitsvorsorge durch ausgewogene Ernährung\nVerdauungsorgane und Grundprinzip des Verdauungsvorgangs, Resorption der Stoffe ins Blut, Oberflächenvergrößerung\nGasaustausch: Austauschprozess der Atemgase zwischen Blut und Lungenbläschen bzw. Blut und Zellen, Oberflächenvergrößerung\nBlutkreislauf: Herz, Arterien, Venen, Kapillaren\naktive Gesundheitsvorsorge für das Herz-Kreislauf System: z. B. ausgewogene Ernährung, sportliche Betätigung\nSchädigung der Lunge durch Rauchen, Suchtgefahr durch das Rauchen"
+  },
+  {
+   "id": "by-bio-seki-5_6_p006",
+   "topicCode": "NT5.2.3",
+   "title": "Der Mensch als Lebewesen – Fortpflanzung, Wachstum und Individualentwicklung",
+   "text": "stellen Zusammenhänge zwischen dem Bau der weiblichen und männlichen Geschlechtsorgane und deren Funktion bei der Fortpflanzung her und äußern sich dazu in angemessener Sprache.\nnutzen ein alters- und entwicklungsangemessenes Wissen zu Fragen der menschlichen Sexualität und sind somit auf die Vorgänge während der Pubertät und die damit verbundenen physischen sowie psychischen Veränderungen positiv vorbereitet.\nerkennen Gefahren durch sexuellen Missbrauch und Übergriffe und können diese von einverständlicher körperlicher Nähe abgrenzen.\nBefruchtung, Eizelle, Spermienzelle; Bau und Funktion der weiblichen und männlichen Geschlechtsorgane; vereinfachter weiblicher Zyklus (keine hormonelle Regulation); Zeugung\nUnterschiede in der Pubertät bei Mädchen und Jungen, Gesundheitsvorsorge (Körperhygiene, Infektionsschutz)\nIndividualdistanz, Intimsphäre, selbstbestimmte Sexualität, Prävention von sexuellem Missbrauch: Sensibilisierung, Nein-Sagen-Können"
+  },
+  {
+   "id": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "Samenpflanzen als Lebewesen – Fortpflanzung",
+   "text": "untersuchen mit einfachen Hilfsmitteln (z. B. Pinzette, Lupe, Binokular) den Aufbau von Blüten und beschreiben die Hauptaufgabe der verschiedenen Teile bei der geschlechtlichen Fortpflanzung.\npräparieren Blüten, erstellen Blütendiagramme und vergleichen dieses abstrahierte Blütenmodell mit den tatsächlichen Verhältnissen in der Natur.\nvergleichen die Vorgänge bei der geschlechtlichen Fortpflanzung bei Samenpflanzen mit der Fortpflanzung des Menschen.\nvergleichen Wind- und Tierbestäubung, indem sie eine Kosten-Nutzen-Analyse erstellen.\nsystematisieren die Vielfalt der Samenpflanzen durch den Vergleich morphologischer Merkmale und entdecken dabei Gemeinsamkeiten und Unterschiede im Bauplan von Samenpflanzen.\nbiologische Bedeutung der Fortpflanzung, Blüte als Fortpflanzungseinheit: Kelchblatt, Kronblatt, Staubblatt, Fruchtblatt\nSymbolik in Blütendiagrammen\nBestäubung und Befruchtung\nVergleich der Wind- und Tierbestäubung\nKennzeichen von zwei einheimischen Pflanzenfamilien im Vergleich (z. B. Blütenbau, Blattstellung, Blütenstand)"
+  },
+  {
+   "id": "by-bio-seki-5_6_p008",
+   "topicCode": "NT5.2.5",
+   "title": "Ökosystem Grünland",
+   "text": "charakterisieren einen Teil der Lebensgemeinschaft des Grünlands u. a. durch die Bestimmung verschiedener krautiger Pflanzenarten mithilfe von einfachen Bestimmungsbüchern und entwickeln durch die direkte Naturbegegnung ein Gefühl für die Notwendigkeit, Lebewesen zu schützen.\nerkunden den Lebensraum Grünland, indem sie im Freiland Untersuchungen zu verschiedenen Umweltfaktoren (z. B. Temperatur, Niederschlag, Boden) durchführen und ihre Ergebnisse in einem einfachen Protokoll dokumentieren.\nvergleichen verschiedene Bewirtschaftungsmethoden an einfachen Beispielen im Hinblick auf ökonomische und ökologische Aspekte, u. a. Biodiversität, nachhaltige Entwicklung.\nausgewählte einheimische Pflanzenarten des Grünlands\nGrundbegriffe zu einem Ökosystem: Lebensraum, Lebensgemeinschaft\nintensiv und extensiv bewirtschaftetes Grünland, Bewirtschaftungsmethoden"
+  },
+  {
+   "id": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "Erkenntnisse gewinnen – kommunizieren – bewerten",
+   "text": "unterscheiden die Phasen des naturwissenschaftlichen Erkenntnisweges und planen ihn anhand vorgegebener Kriterien, um Fragestellungen systematisch zu bearbeiten.\nführen vorstrukturierte einfache naturwissenschaftliche Untersuchungen zu vorgegebenen und eigenen Themen und Fragestellungen durch und verwenden dabei ggf. einfache Geräte und Hilfsmittel.\nunterscheiden bei der Durchführung von Experimenten Variablen und Konstanten und begründen die Notwendigkeit eines Kontrollversuchs.\nbeobachten Lebewesen und ihre Lebenserscheinungen auch in der natürlichen Umgebung anhand von wenigen vorgegebenen Kriterien und dokumentieren strukturiert ihre Beobachtung.\nverwenden ein Lichtmikroskop oder Binokular nach Anleitung, um tierische und pflanzliche Präparate zu betrachten, und erstellen nach Vorgaben beschriftete Zeichnungen der betrachteten biologischen Strukturen.\nstellen einfache Präparate ggf. mit geeigneten Schnitttechniken selbst her und färben diese ggf. an.\nbestimmen ausgewählte Lebewesen mithilfe von in einfacher Fachsprache beschriebenen Abbildungen oder mithilfe eines einfachen dichotomen Schlüssels (ggf. digitale Nachschlagewerke), um ihre Artenkenntnis zu erweitern.\nanalysieren einfache naturwissenschaftliche Untersuchungen und leiten mögliche Fehlerquellen und Möglichkeiten der Fehlervermeidung für Erkenntniswege ab.\nvergleichen Modelle mit der Realität, erkennen Modelle als solche und beschreiben Abweichungen zur Realität.\nübertragen einfache Sachverhalte auf ein bestehendes Modell bzw. setzen ein bestehendes Modell zu einem einfachen Sachverhalt in Bezug.\nprotokollieren auch mithilfe von Zeichnungen einfache Arbeitsabläufe und Ergebnisse weitgehend selbständig.\nüberführen Sachverhalte in eine sachgerechte Darstellungsform (z. B. Text, Schemazeichnung, Diagramm, Tabelle) und wandeln Darstellungsformen ineinander um.\nbeschreiben in Fachsprache Beziehungen zwischen mehreren Fakten in richtigem Kausalzusammenhang (z. B. Je-desto-Beziehungen).\nschätzen Quellen zu einfachen biologischen Themen nach vorgegebenen Kriterien ein und wählen aus vorgegebenen Quellen geeignete aus.\nunterscheiden zwischen beschreibenden und bewertenden Aussagen, um Fakten von Bewertungen und Meinungen abzugrenzen.\nwägen Folgen von Handlungen des Menschen für sich und seine Umwelt ab, die die Lebenswelt der Schülerinnen und Schüler betreffen, um bewusste Entscheidungen treffen zu können.\nnaturwissenschaftlicher Erkenntnisweg (Frage, Hypothesen, naturwissenschaftliche Untersuchung planen und durchführen, Datenauswertung und -interpretation): u. a. Variable, Konstante, Kontrollversuch beim Experimentieren\ngrundlegende Arbeitstechniken: sachgerechter Umgang mit einfachen Geräten z. B. beim Mikroskopieren, zur Messwerterfassung und -speicherung, beim Präparieren, im Schulgarten\nKennzeichen und Eigenschaften von materiellen und ideellen Modellen: u. a. Verwendung zur Erkenntnisgewinnung\nAnfertigung und Auswertung verschiedener analoger oder digitaler Darstellungsformen, Wechsel der Darstellungsform: u. a. Säulen- und Liniendiagramm, ggf. weitere\nKriterien zur Einschätzung von naturwissenschaftlichen Quellen (u. a. Qualifikation des Autors, Absicht des Autors, Vereinfachung für eine Zielgruppe)\nbeschreibende und bewertende Aussagen (z. B. anthropomorphe Darstellungen)\nGesundheitsbewusstsein und Verantwortung: u. a. Schutz der biologischen Vielfalt, Tierschutz bei Heim- und Nutztieren"
+  },
+  {
+   "id": "by-bio-seki-5_6_p010",
+   "topicCode": "NT6.1.2",
+   "title": "Samenpflanzen als Lebewesen – Fortpflanzung, Wachstum und Individualentwicklung",
+   "text": "stellen den Zusammenhang zwischen der Struktur von Früchten und Samen und deren Funktion für die Fortpflanzung und Ausbreitung von Pflanzen dar und wägen Kosten und Nutzen verschiedener Ausbreitungsstrategien ab.\nvergleichen Strukturen von Samenpflanzen mit technischen Anwendungen, um zu erkennen, dass die Natur Ideengeberin für Ingenieure sein kann.\nvergleichen Kosten und Nutzen der geschlechtlichen und der ungeschlechtlichen Fortpflanzung bei Samenpflanzen.\nschließen aus selbst durchgeführten Experimenten hypothesengeleitet auf den Einfluss verschiedener Außenfaktoren auf Keimung und Wachstum.\nFrucht als Ausbreitungseinheit von Samen, Ausbreitungsstrategien (Ausbreitung durch Tiere und Wind, ggf. weitere), Bestandteile eines Samens (Schale, Embryo, Nährgewebe)\nAnalogien zwischen Pflanzenteilen und technischen Produkten sowie Gegenständen: Bionik, z. B. Propeller beim Hubschrauber-Flügel und bei der Ahornfrucht\nungeschlechtliche Fortpflanzung: z. B. Ausläufer\nEinflussfaktoren auf Keimung und Wachstum: z. B. Wasser, Licht, Temperatur, Sauerstoff"
+  },
+  {
+   "id": "by-bio-seki-5_6_p011",
+   "topicCode": "NT6.1.2",
+   "title": "Samenpflanzen als Lebewesen – Stoffwechsel: Stoff- und Energieumwandlung",
+   "text": "beschreiben die Aufgaben und das Zusammenspiel der verschiedenen Teile einer Samenpflanze.\nmodellieren stark vereinfacht die Stoffänderung bei Zellatmung und Photosynthese auf Teilchenebene und stellen einen Zusammenhang in stofflicher und energetischer Sicht zwischen Photosynthese und Zellatmung her.\nerklären die grundlegende Bedeutung der Photosynthese für das Leben auf der Erde und die Energieversorgung der Menschheit.\nAufgaben der Pflanzenteile: Wurzel, Sprossachse, Blatt\nZellatmung, Photosynthese: Vorgänge auf Stoff- und Teilchenebene, Energieumwandlung, Aufbau von Biomasse\nökologische und ökonomische Bedeutung der Photosynthese: Nahrungsmittel, nachwachsende Rohstoffe, fossile Brennstoffe, ggf. weitere"
+  },
+  {
+   "id": "by-bio-seki-5_6_p012",
+   "topicCode": "NT6.1.2",
+   "title": "Samenpflanzen als Lebewesen – Informationsaufnahme, Informationsverarbeitung und Reaktion, aktive Bewegung",
+   "text": "beschreiben verschiedene durch Umweltreize ausgelöste Reaktionen bei Pflanzen und erklären ihre Bedeutungen für das Überleben der Pflanzen.\nerklären Vorgänge, die zu Pflanzenbewegungen führen, um das Reaktionsvermögen bei Pflanzen und Tieren zu vergleichen.\nBedeutung von pflanzlicher Reizbarkeit: Ernährung, Fortpflanzung, Schutz\nReizbarkeit bei Pflanzen am Beispiel von Reaktionen auf Licht: pflanzliche Bewegungen, z. B. Öffnen und Schließen der Blütenblätter, Krümmung hin zum Licht\nstark vereinfachter Mechanismus der Informationsaufnahme und der aktiven Bewegung als Reaktion auf einen Reiz am Beispiel des Phototropismus, Vergleich mit einer Reiz-Reaktions-Kette beim Menschen"
+  },
+  {
+   "id": "by-bio-seki-5_6_p013",
+   "topicCode": "NT6.1.3",
+   "title": "Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit – Aktive Bewegung",
+   "text": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheit in Bezug auf die aktive Bewegung. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.\nvergleichen die Angepasstheit der aktiven Fortbewegung an verschiedene Lebensräume.\nleiten aus den Erkenntnissen über den Bau von Fortbewegungsstrukturen bei Wirbeltieren Konstruktionsmöglichkeiten zur technischen Unterstützung menschlicher Mobilität ab.\nausgewählte Vertreter der Wirbeltiere und ihrer speziellen Angepasstheiten im Bereich der aktiven Bewegung, Artenkenntnis\nFortbewegung im Wasser, an Land, in der Luft; Vorteile durch Fortbewegung\nBionik: z. B. Schiff, Flugzeug"
+  },
+  {
+   "id": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit – Stoffwechsel: Stoff- und Energieumwandlung",
+   "text": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheiten im Bereich Stoffaufnahme und Energiehaushalt. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.\nvergleichen Vertreter einer Wirbeltierklasse hinsichtlich ihrer unterschiedlichen Strategien zum Nahrungserwerb und zur Nahrungsverwertung.\nerklären das Stoff- und Energiemanagement z. B. bei Energiemangel) einzelner Vertreter aus ihrer Fähigkeit zur Regulation der Körpertemperatur.\nstellen einen Zusammenhang zwischen Sauerstoffbedarf, Lebensweise und Bau der Atmungsorgane her.\nausgewählte Vertreter der Wirbeltiere und ihre speziellen Angepasstheiten im Bereich Stoffaufnahme und Energiehaushalt, Artenkenntnis\nunterschiedliche Strategien zum Nahrungserwerb und zur Nahrungsverwertung: Räuber und Weidegänger, Fleisch- und Pflanzenfresser\nTemperaturregulation: Thermokonforme, Thermoregulatoren; Abhängigkeit der Aktivität von der Außentemperatur, Isolation (Haut, Haare, Federn)\nUmgang mit Energiemangel: Kältestarre, Winterschlaf, Winterruhe, Vogelzug, Anlegen von Vorräten; Angepasstheiten an einen Jahreszeitenwechsel\nAufnahme von Sauerstoff aus verschiedenen Medien (Wasser, Luft)"
+  },
+  {
+   "id": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit – Fortpflanzung, Wachstum und Individualentwicklung",
+   "text": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer verschiedenen Strategien zu Fortpflanzung und Individualentwicklung. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.\nbeschreiben Möglichkeiten der innerartlichen Kommunikation und stellen ihre Bedeutung für die Fortpflanzung dar.\nvergleichen die Angepasstheit der Fortpflanzung an verschiedene Lebensräume.\nerklären verschiedene Phänomene bei Fortpflanzung und Individualentwicklung unter dem Gesichtspunkt des Elternaufwands.\nausgewählte Vertreter der Wirbeltiere und ihre speziellen Angepasstheiten im Bereich der Fortpflanzung und Individualentwicklung, Artenkenntnis\ninnerartliche Kommunikation durch Signale: z. B. Lautäußerungen, Balztracht\nFortpflanzung im Wasser, Fortpflanzung an Land: äußere, innere Befruchtung; Eihülle; zunehmende Unabhängigkeit vom Wasser\nIndividualentwicklung: Metamorphose bei Amphibien, Nesthocker, Nestflüchter, ggf. weitere\nElternaufwand: u. a. Anzahl der Nachkommen, Brutpflege"
+  },
+  {
+   "id": "by-bio-seki-5_6_p016",
+   "topicCode": "NT6.1.3",
+   "title": "Biodiversität bei Wirbeltieren – Variabilität und Angepasstheit – Informationsaufnahme, Informationsverarbeitung und Reaktion",
+   "text": "vergleichen exemplarisch Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheiten im Bereich der Informationsaufnahme. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.\nvergleichen die Angepasstheit der Sinnesorgane an verschiedene Lebensräume und Lebensweisen.\nausgewählte Vertreter der Wirbeltiere und ihrer speziellen Angepasstheiten im Bereich der Informationsaufnahme, Artenkenntnis\nspezielle Sinnesleistungen: z. B. Ultraschallortung, Seitenlinienorgan, Grubenorgan\nUnterschiede in der Sensibilität von Sinnesorganen"
+  },
+  {
+   "id": "by-bio-seki-5_6_p017",
+   "topicCode": "NT6.1.4",
+   "title": "Verwandtschaft der Wirbeltiere und Evolution",
+   "text": "vergleichen kriteriengeleitet die Wirbeltierklassen und ordnen unbekannte Wirbeltiere anhand ihrer charakteristischen Merkmale einer Klasse zu.\nvergleichen Züchtungsvorgänge durch den Menschen mit natürlichen Evolutionsprozessen und bewerten Vor- und Nachteile von Züchtung.\nbewerten die Haltung von Wirbeltieren als Heim- und Nutztiere und leiten daraus Konsequenzen für ihren Alltag ab, z. B. beim Konsumverhalten.\ncharakteristische Eigenschaften der Wirbeltierklassen: Körperbedeckung, Körpertemperatur, Atmung, Fortpflanzung und Individualentwicklung, ggf. weitere\nvereinfachte Modellvorstellung der Evolutionsmechanismen: mögliche Vorteile durch variierte Merkmale\nNutztiere und Heimtiere: Züchtung, Merkmale und Verhalten, Bedeutung für den Menschen, verantwortliche und tiergerechte Haltung und Pflege"
+  },
+  {
+   "id": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "Ökosystem Gewässer",
+   "text": "führen im Freiland Untersuchungen zu verschiedenen Umweltfaktoren im aquatischen Ökosystem durch, protokollieren ihre Ergebnisse ggf. auch mithilfe digitaler Medien und erkunden so den Lebensraum.\nbestimmen Lebewesen aquatischer Ökosysteme und erkunden so deren biologische Vielfalt.\nbeschreiben ökologische Zusammenhänge innerhalb der Lebensgemeinschaft und zwischen Organismen und abiotischen Umweltfaktoren im Ökosystem.\nerkennen Gefahren für ein Ökosystem und leiten daraus Möglichkeiten des Schutzes der biologischen Vielfalt ab.\nabiotische Faktoren: z. B. Wassertemperatur, Sichttiefe, Fließgeschwindigkeit\nArtenkenntnis: typische Lebewesen im Ökosystem (u. a. Pflanzen, Wirbeltiere)\nNahrungsbeziehungen im Ökosystem (Nahrungsnetz)\nÖkosystem als Gesamtheit von Lebewesen und unbelebter Natur\nNutzen des Ökosystems für den Menschen, Einflüsse des Menschen auf das Ökosystem (z. B. Veränderung eines abiotischen Faktors)"
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "by-nt5-2-1-001",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "bearbeiten beispielsweise biologische Alltagsphänomene, indem sie die Phasen des naturwissenschaftlichen …",
+   "description": "bearbeiten beispielsweise biologische Alltagsphänomene, indem sie die Phasen des naturwissenschaftlichen Erkenntnisweges berücksichtigen, und wählen für einfache Problemstellungen aus wenigen vorgegebenen eine passende Arbeitsweise oder -technik aus.",
+   "sourceText": "bearbeiten beispielsweise biologische Alltagsphänomene, indem sie die Phasen des naturwissenschaftlichen Erkenntnisweges berücksichtigen, und wählen für einfache Problemstellungen aus wenigen vorgegebenen eine passende Arbeitsweise oder -technik aus.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-002",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "führen nach Anleitung einfache naturwissenschaftliche Untersuchungen zu vorgegebenen Themen und …",
+   "description": "führen nach Anleitung einfache naturwissenschaftliche Untersuchungen zu vorgegebenen Themen und Fragestellungen durch und verwenden dabei ggf. einfache Geräte und Hilfsmittel.",
+   "sourceText": "führen nach Anleitung einfache naturwissenschaftliche Untersuchungen zu vorgegebenen Themen und Fragestellungen durch und verwenden dabei ggf. einfache Geräte und Hilfsmittel.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-003",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "verwenden ein Lichtmikroskop nach Anleitung, um tierische und pflanzliche Zellen zu betrachten, und …",
+   "description": "verwenden ein Lichtmikroskop nach Anleitung, um tierische und pflanzliche Zellen zu betrachten, und erstellen nach konkreten Vorgaben beschriftete Zeichnungen der betrachteten einfachen biologischen Grundstrukturen.",
+   "sourceText": "verwenden ein Lichtmikroskop nach Anleitung, um tierische und pflanzliche Zellen zu betrachten, und erstellen nach konkreten Vorgaben beschriftete Zeichnungen der betrachteten einfachen biologischen Grundstrukturen.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-004",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "stellen einfache Präparate ohne Schnitte her und färben diese ggf. an, um Bestandteile der Zellen besser …",
+   "description": "stellen einfache Präparate ohne Schnitte her und färben diese ggf. an, um Bestandteile der Zellen besser erkennbar zu machen.",
+   "sourceText": "stellen einfache Präparate ohne Schnitte her und färben diese ggf. an, um Bestandteile der Zellen besser erkennbar zu machen.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-005",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "sammeln einheimische Samenpflanzen und bestimmen diese mithilfe einfacher Bestimmungsliteratur (z. B. …",
+   "description": "sammeln einheimische Samenpflanzen und bestimmen diese mithilfe einfacher Bestimmungsliteratur (z. B. bebilderter Bestimmungsbücher), um ihre Artenkenntnis zu erweitern.",
+   "sourceText": "sammeln einheimische Samenpflanzen und bestimmen diese mithilfe einfacher Bestimmungsliteratur (z. B. bebilderter Bestimmungsbücher), um ihre Artenkenntnis zu erweitern.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-006",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "identifizieren bei einfachen naturwissenschaftlichen Untersuchungen mögliche Fehlerquellen und leiten …",
+   "description": "identifizieren bei einfachen naturwissenschaftlichen Untersuchungen mögliche Fehlerquellen und leiten daraus die Notwendigkeit gewissenhafter Planung sowie sorgfältigen Arbeitens zur Fehlervermeidung ab.",
+   "sourceText": "identifizieren bei einfachen naturwissenschaftlichen Untersuchungen mögliche Fehlerquellen und leiten daraus die Notwendigkeit gewissenhafter Planung sowie sorgfältigen Arbeitens zur Fehlervermeidung ab.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-007",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "leiten aus dem Vergleich historischer und moderner Quellen ab, dass sich Wissen verändert und altes Wissen …",
+   "description": "leiten aus dem Vergleich historischer und moderner Quellen ab, dass sich Wissen verändert und altes Wissen aufgrund neuer Erkenntnisse verworfen oder abgeändert wird.",
+   "sourceText": "leiten aus dem Vergleich historischer und moderner Quellen ab, dass sich Wissen verändert und altes Wissen aufgrund neuer Erkenntnisse verworfen oder abgeändert wird.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-008",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "beschreiben Kennzeichen und Eigenschaften von Modellen und erklären, wozu Modelle in der Biologie …",
+   "description": "beschreiben Kennzeichen und Eigenschaften von Modellen und erklären, wozu Modelle in der Biologie verwendet werden.",
+   "sourceText": "beschreiben Kennzeichen und Eigenschaften von Modellen und erklären, wozu Modelle in der Biologie verwendet werden.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-009",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "informieren sich mithilfe von Struktur- und Funktionsmodellen über anatomische Merkmale des menschlichen …",
+   "description": "informieren sich mithilfe von Struktur- und Funktionsmodellen über anatomische Merkmale des menschlichen Körpers.",
+   "sourceText": "informieren sich mithilfe von Struktur- und Funktionsmodellen über anatomische Merkmale des menschlichen Körpers.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-010",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "erstellen nach Anleitung ein Modell zu einem biologischen Sachverhalt und vergleichen die Eigenschaften …",
+   "description": "erstellen nach Anleitung ein Modell zu einem biologischen Sachverhalt und vergleichen die Eigenschaften des Modells mit den tatsächlichen Verhältnissen in der Natur.",
+   "sourceText": "erstellen nach Anleitung ein Modell zu einem biologischen Sachverhalt und vergleichen die Eigenschaften des Modells mit den tatsächlichen Verhältnissen in der Natur.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-011",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "fertigen einfache schematische Übersichtszeichnungen zu anatomischen und morphologischen Strukturen an und …",
+   "description": "fertigen einfache schematische Übersichtszeichnungen zu anatomischen und morphologischen Strukturen an und verdeutlichen so deren Funktion.",
+   "sourceText": "fertigen einfache schematische Übersichtszeichnungen zu anatomischen und morphologischen Strukturen an und verdeutlichen so deren Funktion.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-012",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "nutzen u. a. Tabellen und einfache Diagramme zur Dokumentation, Veranschaulichung und Erklärung von …",
+   "description": "nutzen u. a. Tabellen und einfache Diagramme zur Dokumentation, Veranschaulichung und Erklärung von Ergebnissen.",
+   "sourceText": "nutzen u. a. Tabellen und einfache Diagramme zur Dokumentation, Veranschaulichung und Erklärung von Ergebnissen.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-013",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "verwenden bei der Beschreibung von biologischen Sachverhalten und der Argumentation zu biologischen Themen …",
+   "description": "verwenden bei der Beschreibung von biologischen Sachverhalten und der Argumentation zu biologischen Themen Elemente der Fachsprache.",
+   "sourceText": "verwenden bei der Beschreibung von biologischen Sachverhalten und der Argumentation zu biologischen Themen Elemente der Fachsprache.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-014",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "beantworten einfache biologische Fragestellungen, indem sie vorgegebene, auf einfachen Texten mit wenigen …",
+   "description": "beantworten einfache biologische Fragestellungen, indem sie vorgegebene, auf einfachen Texten mit wenigen einfachen Darstellungsformen beruhende Quellen (Schulbuch, populärwissenschaftliche Quelle) auswerten.",
+   "sourceText": "beantworten einfache biologische Fragestellungen, indem sie vorgegebene, auf einfachen Texten mit wenigen einfachen Darstellungsformen beruhende Quellen (Schulbuch, populärwissenschaftliche Quelle) auswerten.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-015",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "wägen Folgen von Handlungen für die Gesunderhaltung des eigenen Körpers ab, um bewusste Entscheidungen …",
+   "description": "wägen Folgen von Handlungen für die Gesunderhaltung des eigenen Körpers ab, um bewusste Entscheidungen treffen zu können.",
+   "sourceText": "wägen Folgen von Handlungen für die Gesunderhaltung des eigenen Körpers ab, um bewusste Entscheidungen treffen zu können.",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-016",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "naturwissenschaftlicher Erkenntnisweg: Phasen des naturwissenschaftlichen Erkenntniswegs (Frage, …",
+   "description": "naturwissenschaftlicher Erkenntnisweg: Phasen des naturwissenschaftlichen Erkenntniswegs (Frage, Hypothesen, naturwissenschaftliche Untersuchung planen und durchführen, Datenauswertung und ‑interpretation)",
+   "sourceText": "naturwissenschaftlicher Erkenntnisweg: Phasen des naturwissenschaftlichen Erkenntniswegs (Frage, Hypothesen, naturwissenschaftliche Untersuchung planen und durchführen, Datenauswertung und ‑interpretation)",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-017",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "naturwissenschaftliche Arbeitsweisen: u. a. Beobachten, Vergleichen, Experimentieren",
+   "description": "naturwissenschaftliche Arbeitsweisen: u. a. Beobachten, Vergleichen, Experimentieren",
+   "sourceText": "naturwissenschaftliche Arbeitsweisen: u. a. Beobachten, Vergleichen, Experimentieren",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-018",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "grundlegende Arbeitstechniken: im Labor u. a. Umgang mit Glasgeräten, Temperatur- und Massenbestimmung; im …",
+   "description": "grundlegende Arbeitstechniken: im Labor u. a. Umgang mit Glasgeräten, Temperatur- und Massenbestimmung; im Freiland u. a. Sammeln und Bestimmen von Pflanzen; Beachten von Verhaltens- und Sicherheitsregeln",
+   "sourceText": "grundlegende Arbeitstechniken: im Labor u. a. Umgang mit Glasgeräten, Temperatur- und Massenbestimmung; im Freiland u. a. Sammeln und Bestimmen von Pflanzen; Beachten von Verhaltens- und Sicherheitsregeln",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-019",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "einfache Nachweisreaktionen: Stärkenachweis, Fettfleckprobe, Kalkwasserprobe",
+   "description": "einfache Nachweisreaktionen: Stärkenachweis, Fettfleckprobe, Kalkwasserprobe",
+   "sourceText": "einfache Nachweisreaktionen: Stärkenachweis, Fettfleckprobe, Kalkwasserprobe",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-020",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "Mikroskopieren: wichtige Teile eines Lichtmikroskops (u. a. Okular, Objektiv), Herstellen eines einfachen …",
+   "description": "Mikroskopieren: wichtige Teile eines Lichtmikroskops (u. a. Okular, Objektiv), Herstellen eines einfachen Präparats (Verwendung von Objektträger und Deckgläschen, Anfärben)",
+   "sourceText": "Mikroskopieren: wichtige Teile eines Lichtmikroskops (u. a. Okular, Objektiv), Herstellen eines einfachen Präparats (Verwendung von Objektträger und Deckgläschen, Anfärben)",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-021",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "Entwicklung und Eigenschaften naturwissenschaftlichen Wissens: Veränderung von Wissen im Lauf der Zeit",
+   "description": "Entwicklung und Eigenschaften naturwissenschaftlichen Wissens: Veränderung von Wissen im Lauf der Zeit",
+   "sourceText": "Entwicklung und Eigenschaften naturwissenschaftlichen Wissens: Veränderung von Wissen im Lauf der Zeit",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-022",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "Kennzeichen und Eigenschaften von materiellen Modellen: Unterschiede zum Original, z. B. Hervorheben …",
+   "description": "Kennzeichen und Eigenschaften von materiellen Modellen: Unterschiede zum Original, z. B. Hervorheben wesentlicher und Weglassen nebensächlicher Eigenschaften, anderes Material; Verwendung zur Veranschaulichung",
+   "sourceText": "Kennzeichen und Eigenschaften von materiellen Modellen: Unterschiede zum Original, z. B. Hervorheben wesentlicher und Weglassen nebensächlicher Eigenschaften, anderes Material; Verwendung zur Veranschaulichung",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-023",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "Bestandteile eines naturwissenschaftlichen Protokolls: Titel, Aufbau und Durchführung, Beobachtung, …",
+   "description": "Bestandteile eines naturwissenschaftlichen Protokolls: Titel, Aufbau und Durchführung, Beobachtung, Auswertung und Interpretation",
+   "sourceText": "Bestandteile eines naturwissenschaftlichen Protokolls: Titel, Aufbau und Durchführung, Beobachtung, Auswertung und Interpretation",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-024",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "Anfertigung und Auswertung verschiedener Darstellungsformen, Wechsel der Darstellungsform: einfache Texte, …",
+   "description": "Anfertigung und Auswertung verschiedener Darstellungsformen, Wechsel der Darstellungsform: einfache Texte, Tabellen und Diagramme, Übersichtszeichnungen, ggf. weitere Darstellungsformen",
+   "sourceText": "Anfertigung und Auswertung verschiedener Darstellungsformen, Wechsel der Darstellungsform: einfache Texte, Tabellen und Diagramme, Übersichtszeichnungen, ggf. weitere Darstellungsformen",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-025",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "Quelle: v. a. Schulbuch, populärwissenschaftliche Literatur",
+   "description": "Quelle: v. a. Schulbuch, populärwissenschaftliche Literatur",
+   "sourceText": "Quelle: v. a. Schulbuch, populärwissenschaftliche Literatur",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-1-026",
+   "passageId": "by-bio-seki-5_6_p001",
+   "topicCode": "NT5.2.1",
+   "title": "Gesundheitsbewusstsein und Verantwortung: z. B. Schutz der Sinnesorgane, ausgewogene Ernährung, sportliche …",
+   "description": "Gesundheitsbewusstsein und Verantwortung: z. B. Schutz der Sinnesorgane, ausgewogene Ernährung, sportliche Betätigung, Suchtgefahr",
+   "sourceText": "Gesundheitsbewusstsein und Verantwortung: z. B. Schutz der Sinnesorgane, ausgewogene Ernährung, sportliche Betätigung, Suchtgefahr",
+   "sourceSpan": "NT5.2.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-2-001",
+   "passageId": "by-bio-seki-5_6_p002",
+   "topicCode": "NT5.2.2",
+   "title": "vergleichen Lebewesen, den Forschungsgegenstand der Naturwissenschaft Biologie, mit unbelebten Objekten …",
+   "description": "vergleichen Lebewesen, den Forschungsgegenstand der Naturwissenschaft Biologie, mit unbelebten Objekten und leiten daraus ab, dass alle Lebewesen dieselben grundlegenden Anforderungen bewältigen können.",
+   "sourceText": "vergleichen Lebewesen, den Forschungsgegenstand der Naturwissenschaft Biologie, mit unbelebten Objekten und leiten daraus ab, dass alle Lebewesen dieselben grundlegenden Anforderungen bewältigen können.",
+   "sourceSpan": "NT5.2.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-2-002",
+   "passageId": "by-bio-seki-5_6_p002",
+   "topicCode": "NT5.2.2",
+   "title": "mikroskopieren u. a. pflanzliche und tierische Gewebe, um deren Aufbau zu untersuchen.",
+   "description": "mikroskopieren u. a. pflanzliche und tierische Gewebe, um deren Aufbau zu untersuchen.",
+   "sourceText": "mikroskopieren u. a. pflanzliche und tierische Gewebe, um deren Aufbau zu untersuchen.",
+   "sourceSpan": "NT5.2.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-2-003",
+   "passageId": "by-bio-seki-5_6_p002",
+   "topicCode": "NT5.2.2",
+   "title": "vergleichen den Bauplan tierischer und pflanzlicher Zellen und nutzen die Unterschiede zur Identifikation …",
+   "description": "vergleichen den Bauplan tierischer und pflanzlicher Zellen und nutzen die Unterschiede zur Identifikation dieser Zelltypen im mikroskopischen Bild und in Zeichnungen.",
+   "sourceText": "vergleichen den Bauplan tierischer und pflanzlicher Zellen und nutzen die Unterschiede zur Identifikation dieser Zelltypen im mikroskopischen Bild und in Zeichnungen.",
+   "sourceSpan": "NT5.2.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-2-004",
+   "passageId": "by-bio-seki-5_6_p002",
+   "topicCode": "NT5.2.2",
+   "title": "Biologie als Wissenschaft von den Lebewesen",
+   "description": "Biologie als Wissenschaft von den Lebewesen",
+   "sourceText": "Biologie als Wissenschaft von den Lebewesen",
+   "sourceSpan": "NT5.2.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-2-005",
+   "passageId": "by-bio-seki-5_6_p002",
+   "topicCode": "NT5.2.2",
+   "title": "grundlegende Anforderungen an Lebewesen: Informationsaufnahme, Informationsverarbeitung und Reaktion, …",
+   "description": "grundlegende Anforderungen an Lebewesen: Informationsaufnahme, Informationsverarbeitung und Reaktion, aktive Bewegung, Stoffwechsel, Fortpflanzung, Wachstum und Individualentwicklung",
+   "sourceText": "grundlegende Anforderungen an Lebewesen: Informationsaufnahme, Informationsverarbeitung und Reaktion, aktive Bewegung, Stoffwechsel, Fortpflanzung, Wachstum und Individualentwicklung",
+   "sourceSpan": "NT5.2.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-2-006",
+   "passageId": "by-bio-seki-5_6_p002",
+   "topicCode": "NT5.2.2",
+   "title": "Aufbau der Lebewesen aus Zellen, tierische und pflanzliche Zellen, Zellbestandteile (Zellmembran, …",
+   "description": "Aufbau der Lebewesen aus Zellen, tierische und pflanzliche Zellen, Zellbestandteile (Zellmembran, Zellplasma, Zellkern, Chloroplast, Zellwand, Vakuole)",
+   "sourceText": "Aufbau der Lebewesen aus Zellen, tierische und pflanzliche Zellen, Zellbestandteile (Zellmembran, Zellplasma, Zellkern, Chloroplast, Zellwand, Vakuole)",
+   "sourceSpan": "NT5.2.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-001",
+   "passageId": "by-bio-seki-5_6_p003",
+   "topicCode": "NT5.2.3",
+   "title": "beschreiben im Überblick die Bedeutung der Sinnesorgane des Menschen als Organe mit spezialisierten …",
+   "description": "beschreiben im Überblick die Bedeutung der Sinnesorgane des Menschen als Organe mit spezialisierten Sinneszellen für die Reizaufnahme und werten dazu ggf. auch naturwissenschaftliche Untersuchungen zur Reizaufnahme aus.",
+   "sourceText": "beschreiben im Überblick die Bedeutung der Sinnesorgane des Menschen als Organe mit spezialisierten Sinneszellen für die Reizaufnahme und werten dazu ggf. auch naturwissenschaftliche Untersuchungen zur Reizaufnahme aus.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-002",
+   "passageId": "by-bio-seki-5_6_p003",
+   "topicCode": "NT5.2.3",
+   "title": "stellen für einfache Beispiele aus ihrem Alltag die Vorgänge von der Reizaufnahme bis zur Reaktion …",
+   "description": "stellen für einfache Beispiele aus ihrem Alltag die Vorgänge von der Reizaufnahme bis zur Reaktion modellhaft als Reiz-Reaktions-Kette grafisch dar und leiten dabei ab, dass diese stets dem gleichen Schema folgt.",
+   "sourceText": "stellen für einfache Beispiele aus ihrem Alltag die Vorgänge von der Reizaufnahme bis zur Reaktion modellhaft als Reiz-Reaktions-Kette grafisch dar und leiten dabei ab, dass diese stets dem gleichen Schema folgt.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-003",
+   "passageId": "by-bio-seki-5_6_p003",
+   "topicCode": "NT5.2.3",
+   "title": "wenden verschiedene Maßnahmen an, um die Sinnesorgane vor schädlichen Umwelteinflüssen zu schützen.",
+   "description": "wenden verschiedene Maßnahmen an, um die Sinnesorgane vor schädlichen Umwelteinflüssen zu schützen.",
+   "sourceText": "wenden verschiedene Maßnahmen an, um die Sinnesorgane vor schädlichen Umwelteinflüssen zu schützen.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-004",
+   "passageId": "by-bio-seki-5_6_p003",
+   "topicCode": "NT5.2.3",
+   "title": "Überblick über die Sinne und Sinnesorgane des Menschen",
+   "description": "Überblick über die Sinne und Sinnesorgane des Menschen",
+   "sourceText": "Überblick über die Sinne und Sinnesorgane des Menschen",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-005",
+   "passageId": "by-bio-seki-5_6_p003",
+   "topicCode": "NT5.2.3",
+   "title": "Grundprinzip einer Reiz-Reaktions-Kette: Reizaufnahme, Umwandlung (Sinnesorgan); Weiterleitung der …",
+   "description": "Grundprinzip einer Reiz-Reaktions-Kette: Reizaufnahme, Umwandlung (Sinnesorgan); Weiterleitung der Information (Nerven); Verarbeitung der Information (z. B. Gehirn); Weiterleitung der Information (Nerven); Reaktion (z. B. Muskel)",
+   "sourceText": "Grundprinzip einer Reiz-Reaktions-Kette: Reizaufnahme, Umwandlung (Sinnesorgan); Weiterleitung der Information (Nerven); Verarbeitung der Information (z. B. Gehirn); Weiterleitung der Information (Nerven); Reaktion (z. B. Muskel)",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-006",
+   "passageId": "by-bio-seki-5_6_p003",
+   "topicCode": "NT5.2.3",
+   "title": "Beeinflussung der Reaktionsfähigkeit durch Suchtmittel (Alkohol, ggf. weitere)",
+   "description": "Beeinflussung der Reaktionsfähigkeit durch Suchtmittel (Alkohol, ggf. weitere)",
+   "sourceText": "Beeinflussung der Reaktionsfähigkeit durch Suchtmittel (Alkohol, ggf. weitere)",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-007",
+   "passageId": "by-bio-seki-5_6_p003",
+   "topicCode": "NT5.2.3",
+   "title": "Maßnahmen zum Schutz der Sinnesorgane: u. a. Gehörschutz, Schutz vor UV-Strahlung",
+   "description": "Maßnahmen zum Schutz der Sinnesorgane: u. a. Gehörschutz, Schutz vor UV-Strahlung",
+   "sourceText": "Maßnahmen zum Schutz der Sinnesorgane: u. a. Gehörschutz, Schutz vor UV-Strahlung",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-008",
+   "passageId": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "beschreiben Zusammenhänge zwischen dem Bau wichtiger Strukturen des menschlichen Skeletts und deren Funktion.",
+   "description": "beschreiben Zusammenhänge zwischen dem Bau wichtiger Strukturen des menschlichen Skeletts und deren Funktion.",
+   "sourceText": "beschreiben Zusammenhänge zwischen dem Bau wichtiger Strukturen des menschlichen Skeletts und deren Funktion.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-009",
+   "passageId": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "demonstrieren die Funktion verschiedener Gelenktypen am Beispiel von Gelenken des eigenen Körpers, um die …",
+   "description": "demonstrieren die Funktion verschiedener Gelenktypen am Beispiel von Gelenken des eigenen Körpers, um die Bewegungsmöglichkeiten des menschlichen Körpers zu erklären.",
+   "sourceText": "demonstrieren die Funktion verschiedener Gelenktypen am Beispiel von Gelenken des eigenen Körpers, um die Bewegungsmöglichkeiten des menschlichen Körpers zu erklären.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-010",
+   "passageId": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "leiten mithilfe eines Modells das Gegenspielerprinzip bei Skelettmuskeln ab.",
+   "description": "leiten mithilfe eines Modells das Gegenspielerprinzip bei Skelettmuskeln ab.",
+   "sourceText": "leiten mithilfe eines Modells das Gegenspielerprinzip bei Skelettmuskeln ab.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-011",
+   "passageId": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "erklären, wie Muskeln, Gelenke und Skelett im Zusammenspiel eine aktive Bewegung ermöglichen und leiten …",
+   "description": "erklären, wie Muskeln, Gelenke und Skelett im Zusammenspiel eine aktive Bewegung ermöglichen und leiten Maßnahmen zur Vermeidung von Verletzungen und Schäden des Bewegungsapparates ab.",
+   "sourceText": "erklären, wie Muskeln, Gelenke und Skelett im Zusammenspiel eine aktive Bewegung ermöglichen und leiten Maßnahmen zur Vermeidung von Verletzungen und Schäden des Bewegungsapparates ab.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-012",
+   "passageId": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "erklären die Bedeutung von gesunder Ernährung und aktiver Bewegung für die Gesunderhaltung des …",
+   "description": "erklären die Bedeutung von gesunder Ernährung und aktiver Bewegung für die Gesunderhaltung des Bewegungsapparates.",
+   "sourceText": "erklären die Bedeutung von gesunder Ernährung und aktiver Bewegung für die Gesunderhaltung des Bewegungsapparates.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-013",
+   "passageId": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "wichtige Teile des Skeletts (u. a. Extremitäten, Wirbelsäule) und ihre Funktionen (Stütze, Schutz, Bewegung)",
+   "description": "wichtige Teile des Skeletts (u. a. Extremitäten, Wirbelsäule) und ihre Funktionen (Stütze, Schutz, Bewegung)",
+   "sourceText": "wichtige Teile des Skeletts (u. a. Extremitäten, Wirbelsäule) und ihre Funktionen (Stütze, Schutz, Bewegung)",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-014",
+   "passageId": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "Bau und Funktion der Gelenke, Gelenktypen",
+   "description": "Bau und Funktion der Gelenke, Gelenktypen",
+   "sourceText": "Bau und Funktion der Gelenke, Gelenktypen",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-015",
+   "passageId": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "Gegenspielerprinzip bei Skelettmuskeln",
+   "description": "Gegenspielerprinzip bei Skelettmuskeln",
+   "sourceText": "Gegenspielerprinzip bei Skelettmuskeln",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-016",
+   "passageId": "by-bio-seki-5_6_p004",
+   "topicCode": "NT5.2.3",
+   "title": "Gesundheitsvorsorge für den Bewegungsapparat",
+   "description": "Gesundheitsvorsorge für den Bewegungsapparat",
+   "sourceText": "Gesundheitsvorsorge für den Bewegungsapparat",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-017",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "stellen einen Zusammenhang zwischen der Notwendigkeit der Energiezufuhr und Energie benötigenden Prozessen …",
+   "description": "stellen einen Zusammenhang zwischen der Notwendigkeit der Energiezufuhr und Energie benötigenden Prozessen im Körper her.",
+   "sourceText": "stellen einen Zusammenhang zwischen der Notwendigkeit der Energiezufuhr und Energie benötigenden Prozessen im Körper her.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-018",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "beschreiben die Zellatmung als wesentlichen Prozess der Energieumwandlung. Die Stoffänderung stellen sie …",
+   "description": "beschreiben die Zellatmung als wesentlichen Prozess der Energieumwandlung. Die Stoffänderung stellen sie in einem Reaktionsschema dar.",
+   "sourceText": "beschreiben die Zellatmung als wesentlichen Prozess der Energieumwandlung. Die Stoffänderung stellen sie in einem Reaktionsschema dar.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-019",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "recherchieren mithilfe geeigneter Quellen den unterschiedlichen Energieinhalt verschiedener Nahrungsmittel …",
+   "description": "recherchieren mithilfe geeigneter Quellen den unterschiedlichen Energieinhalt verschiedener Nahrungsmittel und leiten aus konkreten Werten über den Energie- und Stoffbedarf des Menschen die Zusammensetzung einer ausgewogenen Nahrung ab.",
+   "sourceText": "recherchieren mithilfe geeigneter Quellen den unterschiedlichen Energieinhalt verschiedener Nahrungsmittel und leiten aus konkreten Werten über den Energie- und Stoffbedarf des Menschen die Zusammensetzung einer ausgewogenen Nahrung ab.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-020",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "erklären das Zusammenwirken der Verdauungsorgane innerhalb des Verdauungssystems bei der Zerlegung von …",
+   "description": "erklären das Zusammenwirken der Verdauungsorgane innerhalb des Verdauungssystems bei der Zerlegung von Nahrung in Stoffe, die ins Blut aufgenommen werden können.",
+   "sourceText": "erklären das Zusammenwirken der Verdauungsorgane innerhalb des Verdauungssystems bei der Zerlegung von Nahrung in Stoffe, die ins Blut aufgenommen werden können.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-021",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "beschreiben den Austausch von Stoffen in der Lunge und die Aufnahme von Stoffen aus dem Verdauungssystem …",
+   "description": "beschreiben den Austausch von Stoffen in der Lunge und die Aufnahme von Stoffen aus dem Verdauungssystem als Voraussetzung für die Zellatmung und erklären daran das Zusammenspiel von verschiedenen Organisationsebenen.",
+   "sourceText": "beschreiben den Austausch von Stoffen in der Lunge und die Aufnahme von Stoffen aus dem Verdauungssystem als Voraussetzung für die Zellatmung und erklären daran das Zusammenspiel von verschiedenen Organisationsebenen.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-022",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "überprüfen anhand von einfachen Modellen die Bedeutung der Oberflächenvergrößerung beim Stoffaustausch in …",
+   "description": "überprüfen anhand von einfachen Modellen die Bedeutung der Oberflächenvergrößerung beim Stoffaustausch in der Lunge und der Aufnahme von Stoffen aus dem Verdauungssystem.",
+   "sourceText": "überprüfen anhand von einfachen Modellen die Bedeutung der Oberflächenvergrößerung beim Stoffaustausch in der Lunge und der Aufnahme von Stoffen aus dem Verdauungssystem.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-023",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "skizzieren schematisch den Blutkreislauf, um das Transportsystem, über das die Körperteile versorgt …",
+   "description": "skizzieren schematisch den Blutkreislauf, um das Transportsystem, über das die Körperteile versorgt werden, darzustellen.",
+   "sourceText": "skizzieren schematisch den Blutkreislauf, um das Transportsystem, über das die Körperteile versorgt werden, darzustellen.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-024",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "erklären ggf. am eigenen Körper ermittelte Messwerte zur Atem- und Herzschlagfrequenz durch den Nähr- und …",
+   "description": "erklären ggf. am eigenen Körper ermittelte Messwerte zur Atem- und Herzschlagfrequenz durch den Nähr- und Sauerstoffbedarf in den Zellen bei unterschiedlicher körperlicher Aktivität.",
+   "sourceText": "erklären ggf. am eigenen Körper ermittelte Messwerte zur Atem- und Herzschlagfrequenz durch den Nähr- und Sauerstoffbedarf in den Zellen bei unterschiedlicher körperlicher Aktivität.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-025",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "prüfen und gestalten ihre Lebensgewohnheiten im Sinn einer aktiven Gesundheitsvorsorge für das …",
+   "description": "prüfen und gestalten ihre Lebensgewohnheiten im Sinn einer aktiven Gesundheitsvorsorge für das Herz-Kreislauf-System.",
+   "sourceText": "prüfen und gestalten ihre Lebensgewohnheiten im Sinn einer aktiven Gesundheitsvorsorge für das Herz-Kreislauf-System.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-026",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "beschreiben Schädigungen des Körpers, die durch das Rauchen entstehen, sowie Ursachen von und Gefahren …",
+   "description": "beschreiben Schädigungen des Körpers, die durch das Rauchen entstehen, sowie Ursachen von und Gefahren durch Abhängigkeit, um mögliche Gefährdungen durch das Rauchen einschätzen zu können.",
+   "sourceText": "beschreiben Schädigungen des Körpers, die durch das Rauchen entstehen, sowie Ursachen von und Gefahren durch Abhängigkeit, um mögliche Gefährdungen durch das Rauchen einschätzen zu können.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-027",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "Beispiele für den Energiebedarf des Körpers: Bewegung, Wachstum, Regeneration, Temperaturregulation",
+   "description": "Beispiele für den Energiebedarf des Körpers: Bewegung, Wachstum, Regeneration, Temperaturregulation",
+   "sourceText": "Beispiele für den Energiebedarf des Körpers: Bewegung, Wachstum, Regeneration, Temperaturregulation",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-028",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "Zellatmung: Energieumwandlung, einfaches Reaktionsschema der Stoffänderung",
+   "description": "Zellatmung: Energieumwandlung, einfaches Reaktionsschema der Stoffänderung",
+   "sourceText": "Zellatmung: Energieumwandlung, einfaches Reaktionsschema der Stoffänderung",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-029",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "Nahrungsbestandteile und ihre Bedeutung, unterschiedlicher Energieinhalt verschiedener Nahrungsmittel, …",
+   "description": "Nahrungsbestandteile und ihre Bedeutung, unterschiedlicher Energieinhalt verschiedener Nahrungsmittel, Gesundheitsvorsorge durch ausgewogene Ernährung",
+   "sourceText": "Nahrungsbestandteile und ihre Bedeutung, unterschiedlicher Energieinhalt verschiedener Nahrungsmittel, Gesundheitsvorsorge durch ausgewogene Ernährung",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-030",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "Verdauungsorgane und Grundprinzip des Verdauungsvorgangs, Resorption der Stoffe ins Blut, …",
+   "description": "Verdauungsorgane und Grundprinzip des Verdauungsvorgangs, Resorption der Stoffe ins Blut, Oberflächenvergrößerung",
+   "sourceText": "Verdauungsorgane und Grundprinzip des Verdauungsvorgangs, Resorption der Stoffe ins Blut, Oberflächenvergrößerung",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-031",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "Gasaustausch: Austauschprozess der Atemgase zwischen Blut und Lungenbläschen bzw. Blut und Zellen, …",
+   "description": "Gasaustausch: Austauschprozess der Atemgase zwischen Blut und Lungenbläschen bzw. Blut und Zellen, Oberflächenvergrößerung",
+   "sourceText": "Gasaustausch: Austauschprozess der Atemgase zwischen Blut und Lungenbläschen bzw. Blut und Zellen, Oberflächenvergrößerung",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-032",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "Blutkreislauf: Herz, Arterien, Venen, Kapillaren",
+   "description": "Blutkreislauf: Herz, Arterien, Venen, Kapillaren",
+   "sourceText": "Blutkreislauf: Herz, Arterien, Venen, Kapillaren",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-033",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "aktive Gesundheitsvorsorge für das Herz-Kreislauf System: z. B. ausgewogene Ernährung, sportliche Betätigung",
+   "description": "aktive Gesundheitsvorsorge für das Herz-Kreislauf System: z. B. ausgewogene Ernährung, sportliche Betätigung",
+   "sourceText": "aktive Gesundheitsvorsorge für das Herz-Kreislauf System: z. B. ausgewogene Ernährung, sportliche Betätigung",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-034",
+   "passageId": "by-bio-seki-5_6_p005",
+   "topicCode": "NT5.2.3",
+   "title": "Schädigung der Lunge durch Rauchen, Suchtgefahr durch das Rauchen",
+   "description": "Schädigung der Lunge durch Rauchen, Suchtgefahr durch das Rauchen",
+   "sourceText": "Schädigung der Lunge durch Rauchen, Suchtgefahr durch das Rauchen",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-035",
+   "passageId": "by-bio-seki-5_6_p006",
+   "topicCode": "NT5.2.3",
+   "title": "stellen Zusammenhänge zwischen dem Bau der weiblichen und männlichen Geschlechtsorgane und deren Funktion …",
+   "description": "stellen Zusammenhänge zwischen dem Bau der weiblichen und männlichen Geschlechtsorgane und deren Funktion bei der Fortpflanzung her und äußern sich dazu in angemessener Sprache.",
+   "sourceText": "stellen Zusammenhänge zwischen dem Bau der weiblichen und männlichen Geschlechtsorgane und deren Funktion bei der Fortpflanzung her und äußern sich dazu in angemessener Sprache.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-036",
+   "passageId": "by-bio-seki-5_6_p006",
+   "topicCode": "NT5.2.3",
+   "title": "nutzen ein alters- und entwicklungsangemessenes Wissen zu Fragen der menschlichen Sexualität und sind …",
+   "description": "nutzen ein alters- und entwicklungsangemessenes Wissen zu Fragen der menschlichen Sexualität und sind somit auf die Vorgänge während der Pubertät und die damit verbundenen physischen sowie psychischen Veränderungen positiv vorbereitet.",
+   "sourceText": "nutzen ein alters- und entwicklungsangemessenes Wissen zu Fragen der menschlichen Sexualität und sind somit auf die Vorgänge während der Pubertät und die damit verbundenen physischen sowie psychischen Veränderungen positiv vorbereitet.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-037",
+   "passageId": "by-bio-seki-5_6_p006",
+   "topicCode": "NT5.2.3",
+   "title": "erkennen Gefahren durch sexuellen Missbrauch und Übergriffe und können diese von einverständlicher …",
+   "description": "erkennen Gefahren durch sexuellen Missbrauch und Übergriffe und können diese von einverständlicher körperlicher Nähe abgrenzen.",
+   "sourceText": "erkennen Gefahren durch sexuellen Missbrauch und Übergriffe und können diese von einverständlicher körperlicher Nähe abgrenzen.",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-038",
+   "passageId": "by-bio-seki-5_6_p006",
+   "topicCode": "NT5.2.3",
+   "title": "Befruchtung, Eizelle, Spermienzelle; Bau und Funktion der weiblichen und männlichen Geschlechtsorgane; …",
+   "description": "Befruchtung, Eizelle, Spermienzelle; Bau und Funktion der weiblichen und männlichen Geschlechtsorgane; vereinfachter weiblicher Zyklus (keine hormonelle Regulation); Zeugung",
+   "sourceText": "Befruchtung, Eizelle, Spermienzelle; Bau und Funktion der weiblichen und männlichen Geschlechtsorgane; vereinfachter weiblicher Zyklus (keine hormonelle Regulation); Zeugung",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-039",
+   "passageId": "by-bio-seki-5_6_p006",
+   "topicCode": "NT5.2.3",
+   "title": "Unterschiede in der Pubertät bei Mädchen und Jungen, Gesundheitsvorsorge (Körperhygiene, Infektionsschutz)",
+   "description": "Unterschiede in der Pubertät bei Mädchen und Jungen, Gesundheitsvorsorge (Körperhygiene, Infektionsschutz)",
+   "sourceText": "Unterschiede in der Pubertät bei Mädchen und Jungen, Gesundheitsvorsorge (Körperhygiene, Infektionsschutz)",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-3-040",
+   "passageId": "by-bio-seki-5_6_p006",
+   "topicCode": "NT5.2.3",
+   "title": "Individualdistanz, Intimsphäre, selbstbestimmte Sexualität, Prävention von sexuellem Missbrauch: …",
+   "description": "Individualdistanz, Intimsphäre, selbstbestimmte Sexualität, Prävention von sexuellem Missbrauch: Sensibilisierung, Nein-Sagen-Können",
+   "sourceText": "Individualdistanz, Intimsphäre, selbstbestimmte Sexualität, Prävention von sexuellem Missbrauch: Sensibilisierung, Nein-Sagen-Können",
+   "sourceSpan": "NT5.2.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-001",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "untersuchen mit einfachen Hilfsmitteln (z. B. Pinzette, Lupe, Binokular) den Aufbau von Blüten und …",
+   "description": "untersuchen mit einfachen Hilfsmitteln (z. B. Pinzette, Lupe, Binokular) den Aufbau von Blüten und beschreiben die Hauptaufgabe der verschiedenen Teile bei der geschlechtlichen Fortpflanzung.",
+   "sourceText": "untersuchen mit einfachen Hilfsmitteln (z. B. Pinzette, Lupe, Binokular) den Aufbau von Blüten und beschreiben die Hauptaufgabe der verschiedenen Teile bei der geschlechtlichen Fortpflanzung.",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-002",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "präparieren Blüten, erstellen Blütendiagramme und vergleichen dieses abstrahierte Blütenmodell mit den …",
+   "description": "präparieren Blüten, erstellen Blütendiagramme und vergleichen dieses abstrahierte Blütenmodell mit den tatsächlichen Verhältnissen in der Natur.",
+   "sourceText": "präparieren Blüten, erstellen Blütendiagramme und vergleichen dieses abstrahierte Blütenmodell mit den tatsächlichen Verhältnissen in der Natur.",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-003",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "vergleichen die Vorgänge bei der geschlechtlichen Fortpflanzung bei Samenpflanzen mit der Fortpflanzung …",
+   "description": "vergleichen die Vorgänge bei der geschlechtlichen Fortpflanzung bei Samenpflanzen mit der Fortpflanzung des Menschen.",
+   "sourceText": "vergleichen die Vorgänge bei der geschlechtlichen Fortpflanzung bei Samenpflanzen mit der Fortpflanzung des Menschen.",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-004",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "vergleichen Wind- und Tierbestäubung, indem sie eine Kosten-Nutzen-Analyse erstellen.",
+   "description": "vergleichen Wind- und Tierbestäubung, indem sie eine Kosten-Nutzen-Analyse erstellen.",
+   "sourceText": "vergleichen Wind- und Tierbestäubung, indem sie eine Kosten-Nutzen-Analyse erstellen.",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-005",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "systematisieren die Vielfalt der Samenpflanzen durch den Vergleich morphologischer Merkmale und entdecken …",
+   "description": "systematisieren die Vielfalt der Samenpflanzen durch den Vergleich morphologischer Merkmale und entdecken dabei Gemeinsamkeiten und Unterschiede im Bauplan von Samenpflanzen.",
+   "sourceText": "systematisieren die Vielfalt der Samenpflanzen durch den Vergleich morphologischer Merkmale und entdecken dabei Gemeinsamkeiten und Unterschiede im Bauplan von Samenpflanzen.",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-006",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "biologische Bedeutung der Fortpflanzung, Blüte als Fortpflanzungseinheit: Kelchblatt, Kronblatt, …",
+   "description": "biologische Bedeutung der Fortpflanzung, Blüte als Fortpflanzungseinheit: Kelchblatt, Kronblatt, Staubblatt, Fruchtblatt",
+   "sourceText": "biologische Bedeutung der Fortpflanzung, Blüte als Fortpflanzungseinheit: Kelchblatt, Kronblatt, Staubblatt, Fruchtblatt",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-007",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "Symbolik in Blütendiagrammen",
+   "description": "Symbolik in Blütendiagrammen",
+   "sourceText": "Symbolik in Blütendiagrammen",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-008",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "Bestäubung und Befruchtung",
+   "description": "Bestäubung und Befruchtung",
+   "sourceText": "Bestäubung und Befruchtung",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-009",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "Vergleich der Wind- und Tierbestäubung",
+   "description": "Vergleich der Wind- und Tierbestäubung",
+   "sourceText": "Vergleich der Wind- und Tierbestäubung",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-4-010",
+   "passageId": "by-bio-seki-5_6_p007",
+   "topicCode": "NT5.2.4",
+   "title": "Kennzeichen von zwei einheimischen Pflanzenfamilien im Vergleich (z. B. Blütenbau, Blattstellung, Blütenstand)",
+   "description": "Kennzeichen von zwei einheimischen Pflanzenfamilien im Vergleich (z. B. Blütenbau, Blattstellung, Blütenstand)",
+   "sourceText": "Kennzeichen von zwei einheimischen Pflanzenfamilien im Vergleich (z. B. Blütenbau, Blattstellung, Blütenstand)",
+   "sourceSpan": "NT5.2.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-5-001",
+   "passageId": "by-bio-seki-5_6_p008",
+   "topicCode": "NT5.2.5",
+   "title": "charakterisieren einen Teil der Lebensgemeinschaft des Grünlands u. a. durch die Bestimmung verschiedener …",
+   "description": "charakterisieren einen Teil der Lebensgemeinschaft des Grünlands u. a. durch die Bestimmung verschiedener krautiger Pflanzenarten mithilfe von einfachen Bestimmungsbüchern und entwickeln durch die direkte Naturbegegnung ein Gefühl für die Notwendigkeit, Lebewesen zu schützen.",
+   "sourceText": "charakterisieren einen Teil der Lebensgemeinschaft des Grünlands u. a. durch die Bestimmung verschiedener krautiger Pflanzenarten mithilfe von einfachen Bestimmungsbüchern und entwickeln durch die direkte Naturbegegnung ein Gefühl für die Notwendigkeit, Lebewesen zu schützen.",
+   "sourceSpan": "NT5.2.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-5-002",
+   "passageId": "by-bio-seki-5_6_p008",
+   "topicCode": "NT5.2.5",
+   "title": "erkunden den Lebensraum Grünland, indem sie im Freiland Untersuchungen zu verschiedenen Umweltfaktoren (z. …",
+   "description": "erkunden den Lebensraum Grünland, indem sie im Freiland Untersuchungen zu verschiedenen Umweltfaktoren (z. B. Temperatur, Niederschlag, Boden) durchführen und ihre Ergebnisse in einem einfachen Protokoll dokumentieren.",
+   "sourceText": "erkunden den Lebensraum Grünland, indem sie im Freiland Untersuchungen zu verschiedenen Umweltfaktoren (z. B. Temperatur, Niederschlag, Boden) durchführen und ihre Ergebnisse in einem einfachen Protokoll dokumentieren.",
+   "sourceSpan": "NT5.2.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-5-003",
+   "passageId": "by-bio-seki-5_6_p008",
+   "topicCode": "NT5.2.5",
+   "title": "vergleichen verschiedene Bewirtschaftungsmethoden an einfachen Beispielen im Hinblick auf ökonomische und …",
+   "description": "vergleichen verschiedene Bewirtschaftungsmethoden an einfachen Beispielen im Hinblick auf ökonomische und ökologische Aspekte, u. a. Biodiversität, nachhaltige Entwicklung.",
+   "sourceText": "vergleichen verschiedene Bewirtschaftungsmethoden an einfachen Beispielen im Hinblick auf ökonomische und ökologische Aspekte, u. a. Biodiversität, nachhaltige Entwicklung.",
+   "sourceSpan": "NT5.2.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-5-004",
+   "passageId": "by-bio-seki-5_6_p008",
+   "topicCode": "NT5.2.5",
+   "title": "ausgewählte einheimische Pflanzenarten des Grünlands",
+   "description": "ausgewählte einheimische Pflanzenarten des Grünlands",
+   "sourceText": "ausgewählte einheimische Pflanzenarten des Grünlands",
+   "sourceSpan": "NT5.2.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-5-005",
+   "passageId": "by-bio-seki-5_6_p008",
+   "topicCode": "NT5.2.5",
+   "title": "Grundbegriffe zu einem Ökosystem: Lebensraum, Lebensgemeinschaft",
+   "description": "Grundbegriffe zu einem Ökosystem: Lebensraum, Lebensgemeinschaft",
+   "sourceText": "Grundbegriffe zu einem Ökosystem: Lebensraum, Lebensgemeinschaft",
+   "sourceSpan": "NT5.2.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt5-2-5-006",
+   "passageId": "by-bio-seki-5_6_p008",
+   "topicCode": "NT5.2.5",
+   "title": "intensiv und extensiv bewirtschaftetes Grünland, Bewirtschaftungsmethoden",
+   "description": "intensiv und extensiv bewirtschaftetes Grünland, Bewirtschaftungsmethoden",
+   "sourceText": "intensiv und extensiv bewirtschaftetes Grünland, Bewirtschaftungsmethoden",
+   "sourceSpan": "NT5.2.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 5 (Schwerpunkt Biologie), NT5.2.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-5",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:5"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-001",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "unterscheiden die Phasen des naturwissenschaftlichen Erkenntnisweges und planen ihn anhand vorgegebener …",
+   "description": "unterscheiden die Phasen des naturwissenschaftlichen Erkenntnisweges und planen ihn anhand vorgegebener Kriterien, um Fragestellungen systematisch zu bearbeiten.",
+   "sourceText": "unterscheiden die Phasen des naturwissenschaftlichen Erkenntnisweges und planen ihn anhand vorgegebener Kriterien, um Fragestellungen systematisch zu bearbeiten.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-002",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "führen vorstrukturierte einfache naturwissenschaftliche Untersuchungen zu vorgegebenen und eigenen Themen …",
+   "description": "führen vorstrukturierte einfache naturwissenschaftliche Untersuchungen zu vorgegebenen und eigenen Themen und Fragestellungen durch und verwenden dabei ggf. einfache Geräte und Hilfsmittel.",
+   "sourceText": "führen vorstrukturierte einfache naturwissenschaftliche Untersuchungen zu vorgegebenen und eigenen Themen und Fragestellungen durch und verwenden dabei ggf. einfache Geräte und Hilfsmittel.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-003",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "unterscheiden bei der Durchführung von Experimenten Variablen und Konstanten und begründen die …",
+   "description": "unterscheiden bei der Durchführung von Experimenten Variablen und Konstanten und begründen die Notwendigkeit eines Kontrollversuchs.",
+   "sourceText": "unterscheiden bei der Durchführung von Experimenten Variablen und Konstanten und begründen die Notwendigkeit eines Kontrollversuchs.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-004",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "beobachten Lebewesen und ihre Lebenserscheinungen auch in der natürlichen Umgebung anhand von wenigen …",
+   "description": "beobachten Lebewesen und ihre Lebenserscheinungen auch in der natürlichen Umgebung anhand von wenigen vorgegebenen Kriterien und dokumentieren strukturiert ihre Beobachtung.",
+   "sourceText": "beobachten Lebewesen und ihre Lebenserscheinungen auch in der natürlichen Umgebung anhand von wenigen vorgegebenen Kriterien und dokumentieren strukturiert ihre Beobachtung.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-005",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "verwenden ein Lichtmikroskop oder Binokular nach Anleitung, um tierische und pflanzliche Präparate zu …",
+   "description": "verwenden ein Lichtmikroskop oder Binokular nach Anleitung, um tierische und pflanzliche Präparate zu betrachten, und erstellen nach Vorgaben beschriftete Zeichnungen der betrachteten biologischen Strukturen.",
+   "sourceText": "verwenden ein Lichtmikroskop oder Binokular nach Anleitung, um tierische und pflanzliche Präparate zu betrachten, und erstellen nach Vorgaben beschriftete Zeichnungen der betrachteten biologischen Strukturen.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-006",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "stellen einfache Präparate ggf. mit geeigneten Schnitttechniken selbst her und färben diese ggf. an.",
+   "description": "stellen einfache Präparate ggf. mit geeigneten Schnitttechniken selbst her und färben diese ggf. an.",
+   "sourceText": "stellen einfache Präparate ggf. mit geeigneten Schnitttechniken selbst her und färben diese ggf. an.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-007",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "bestimmen ausgewählte Lebewesen mithilfe von in einfacher Fachsprache beschriebenen Abbildungen oder …",
+   "description": "bestimmen ausgewählte Lebewesen mithilfe von in einfacher Fachsprache beschriebenen Abbildungen oder mithilfe eines einfachen dichotomen Schlüssels (ggf. digitale Nachschlagewerke), um ihre Artenkenntnis zu erweitern.",
+   "sourceText": "bestimmen ausgewählte Lebewesen mithilfe von in einfacher Fachsprache beschriebenen Abbildungen oder mithilfe eines einfachen dichotomen Schlüssels (ggf. digitale Nachschlagewerke), um ihre Artenkenntnis zu erweitern.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-008",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "analysieren einfache naturwissenschaftliche Untersuchungen und leiten mögliche Fehlerquellen und …",
+   "description": "analysieren einfache naturwissenschaftliche Untersuchungen und leiten mögliche Fehlerquellen und Möglichkeiten der Fehlervermeidung für Erkenntniswege ab.",
+   "sourceText": "analysieren einfache naturwissenschaftliche Untersuchungen und leiten mögliche Fehlerquellen und Möglichkeiten der Fehlervermeidung für Erkenntniswege ab.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-009",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "vergleichen Modelle mit der Realität, erkennen Modelle als solche und beschreiben Abweichungen zur Realität.",
+   "description": "vergleichen Modelle mit der Realität, erkennen Modelle als solche und beschreiben Abweichungen zur Realität.",
+   "sourceText": "vergleichen Modelle mit der Realität, erkennen Modelle als solche und beschreiben Abweichungen zur Realität.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-010",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "übertragen einfache Sachverhalte auf ein bestehendes Modell bzw. setzen ein bestehendes Modell zu einem …",
+   "description": "übertragen einfache Sachverhalte auf ein bestehendes Modell bzw. setzen ein bestehendes Modell zu einem einfachen Sachverhalt in Bezug.",
+   "sourceText": "übertragen einfache Sachverhalte auf ein bestehendes Modell bzw. setzen ein bestehendes Modell zu einem einfachen Sachverhalt in Bezug.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-011",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "protokollieren auch mithilfe von Zeichnungen einfache Arbeitsabläufe und Ergebnisse weitgehend selbständig.",
+   "description": "protokollieren auch mithilfe von Zeichnungen einfache Arbeitsabläufe und Ergebnisse weitgehend selbständig.",
+   "sourceText": "protokollieren auch mithilfe von Zeichnungen einfache Arbeitsabläufe und Ergebnisse weitgehend selbständig.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-012",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "überführen Sachverhalte in eine sachgerechte Darstellungsform (z. B. Text, Schemazeichnung, Diagramm, …",
+   "description": "überführen Sachverhalte in eine sachgerechte Darstellungsform (z. B. Text, Schemazeichnung, Diagramm, Tabelle) und wandeln Darstellungsformen ineinander um.",
+   "sourceText": "überführen Sachverhalte in eine sachgerechte Darstellungsform (z. B. Text, Schemazeichnung, Diagramm, Tabelle) und wandeln Darstellungsformen ineinander um.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-013",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "beschreiben in Fachsprache Beziehungen zwischen mehreren Fakten in richtigem Kausalzusammenhang (z. B. …",
+   "description": "beschreiben in Fachsprache Beziehungen zwischen mehreren Fakten in richtigem Kausalzusammenhang (z. B. Je-desto-Beziehungen).",
+   "sourceText": "beschreiben in Fachsprache Beziehungen zwischen mehreren Fakten in richtigem Kausalzusammenhang (z. B. Je-desto-Beziehungen).",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-014",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "schätzen Quellen zu einfachen biologischen Themen nach vorgegebenen Kriterien ein und wählen aus …",
+   "description": "schätzen Quellen zu einfachen biologischen Themen nach vorgegebenen Kriterien ein und wählen aus vorgegebenen Quellen geeignete aus.",
+   "sourceText": "schätzen Quellen zu einfachen biologischen Themen nach vorgegebenen Kriterien ein und wählen aus vorgegebenen Quellen geeignete aus.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-015",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "unterscheiden zwischen beschreibenden und bewertenden Aussagen, um Fakten von Bewertungen und Meinungen …",
+   "description": "unterscheiden zwischen beschreibenden und bewertenden Aussagen, um Fakten von Bewertungen und Meinungen abzugrenzen.",
+   "sourceText": "unterscheiden zwischen beschreibenden und bewertenden Aussagen, um Fakten von Bewertungen und Meinungen abzugrenzen.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-016",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "wägen Folgen von Handlungen des Menschen für sich und seine Umwelt ab, die die Lebenswelt der Schülerinnen …",
+   "description": "wägen Folgen von Handlungen des Menschen für sich und seine Umwelt ab, die die Lebenswelt der Schülerinnen und Schüler betreffen, um bewusste Entscheidungen treffen zu können.",
+   "sourceText": "wägen Folgen von Handlungen des Menschen für sich und seine Umwelt ab, die die Lebenswelt der Schülerinnen und Schüler betreffen, um bewusste Entscheidungen treffen zu können.",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-017",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "naturwissenschaftlicher Erkenntnisweg (Frage, Hypothesen, naturwissenschaftliche Untersuchung planen und …",
+   "description": "naturwissenschaftlicher Erkenntnisweg (Frage, Hypothesen, naturwissenschaftliche Untersuchung planen und durchführen, Datenauswertung und -interpretation): u. a. Variable, Konstante, Kontrollversuch beim Experimentieren",
+   "sourceText": "naturwissenschaftlicher Erkenntnisweg (Frage, Hypothesen, naturwissenschaftliche Untersuchung planen und durchführen, Datenauswertung und -interpretation): u. a. Variable, Konstante, Kontrollversuch beim Experimentieren",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-018",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "grundlegende Arbeitstechniken: sachgerechter Umgang mit einfachen Geräten z. B. beim Mikroskopieren, zur …",
+   "description": "grundlegende Arbeitstechniken: sachgerechter Umgang mit einfachen Geräten z. B. beim Mikroskopieren, zur Messwerterfassung und -speicherung, beim Präparieren, im Schulgarten",
+   "sourceText": "grundlegende Arbeitstechniken: sachgerechter Umgang mit einfachen Geräten z. B. beim Mikroskopieren, zur Messwerterfassung und -speicherung, beim Präparieren, im Schulgarten",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-019",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "Kennzeichen und Eigenschaften von materiellen und ideellen Modellen: u. a. Verwendung zur Erkenntnisgewinnung",
+   "description": "Kennzeichen und Eigenschaften von materiellen und ideellen Modellen: u. a. Verwendung zur Erkenntnisgewinnung",
+   "sourceText": "Kennzeichen und Eigenschaften von materiellen und ideellen Modellen: u. a. Verwendung zur Erkenntnisgewinnung",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-020",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "Anfertigung und Auswertung verschiedener analoger oder digitaler Darstellungsformen, Wechsel der …",
+   "description": "Anfertigung und Auswertung verschiedener analoger oder digitaler Darstellungsformen, Wechsel der Darstellungsform: u. a. Säulen- und Liniendiagramm, ggf. weitere",
+   "sourceText": "Anfertigung und Auswertung verschiedener analoger oder digitaler Darstellungsformen, Wechsel der Darstellungsform: u. a. Säulen- und Liniendiagramm, ggf. weitere",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-021",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "Kriterien zur Einschätzung von naturwissenschaftlichen Quellen (u. a. Qualifikation des Autors, Absicht …",
+   "description": "Kriterien zur Einschätzung von naturwissenschaftlichen Quellen (u. a. Qualifikation des Autors, Absicht des Autors, Vereinfachung für eine Zielgruppe)",
+   "sourceText": "Kriterien zur Einschätzung von naturwissenschaftlichen Quellen (u. a. Qualifikation des Autors, Absicht des Autors, Vereinfachung für eine Zielgruppe)",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-022",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "beschreibende und bewertende Aussagen (z. B. anthropomorphe Darstellungen)",
+   "description": "beschreibende und bewertende Aussagen (z. B. anthropomorphe Darstellungen)",
+   "sourceText": "beschreibende und bewertende Aussagen (z. B. anthropomorphe Darstellungen)",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-1-023",
+   "passageId": "by-bio-seki-5_6_p009",
+   "topicCode": "NT6.1.1",
+   "title": "Gesundheitsbewusstsein und Verantwortung: u. a. Schutz der biologischen Vielfalt, Tierschutz bei Heim- und …",
+   "description": "Gesundheitsbewusstsein und Verantwortung: u. a. Schutz der biologischen Vielfalt, Tierschutz bei Heim- und Nutztieren",
+   "sourceText": "Gesundheitsbewusstsein und Verantwortung: u. a. Schutz der biologischen Vielfalt, Tierschutz bei Heim- und Nutztieren",
+   "sourceSpan": "NT6.1.1",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.1",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-001",
+   "passageId": "by-bio-seki-5_6_p010",
+   "topicCode": "NT6.1.2",
+   "title": "stellen den Zusammenhang zwischen der Struktur von Früchten und Samen und deren Funktion für die …",
+   "description": "stellen den Zusammenhang zwischen der Struktur von Früchten und Samen und deren Funktion für die Fortpflanzung und Ausbreitung von Pflanzen dar und wägen Kosten und Nutzen verschiedener Ausbreitungsstrategien ab.",
+   "sourceText": "stellen den Zusammenhang zwischen der Struktur von Früchten und Samen und deren Funktion für die Fortpflanzung und Ausbreitung von Pflanzen dar und wägen Kosten und Nutzen verschiedener Ausbreitungsstrategien ab.",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-002",
+   "passageId": "by-bio-seki-5_6_p010",
+   "topicCode": "NT6.1.2",
+   "title": "vergleichen Strukturen von Samenpflanzen mit technischen Anwendungen, um zu erkennen, dass die Natur …",
+   "description": "vergleichen Strukturen von Samenpflanzen mit technischen Anwendungen, um zu erkennen, dass die Natur Ideengeberin für Ingenieure sein kann.",
+   "sourceText": "vergleichen Strukturen von Samenpflanzen mit technischen Anwendungen, um zu erkennen, dass die Natur Ideengeberin für Ingenieure sein kann.",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-003",
+   "passageId": "by-bio-seki-5_6_p010",
+   "topicCode": "NT6.1.2",
+   "title": "vergleichen Kosten und Nutzen der geschlechtlichen und der ungeschlechtlichen Fortpflanzung bei Samenpflanzen.",
+   "description": "vergleichen Kosten und Nutzen der geschlechtlichen und der ungeschlechtlichen Fortpflanzung bei Samenpflanzen.",
+   "sourceText": "vergleichen Kosten und Nutzen der geschlechtlichen und der ungeschlechtlichen Fortpflanzung bei Samenpflanzen.",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-004",
+   "passageId": "by-bio-seki-5_6_p010",
+   "topicCode": "NT6.1.2",
+   "title": "schließen aus selbst durchgeführten Experimenten hypothesengeleitet auf den Einfluss verschiedener …",
+   "description": "schließen aus selbst durchgeführten Experimenten hypothesengeleitet auf den Einfluss verschiedener Außenfaktoren auf Keimung und Wachstum.",
+   "sourceText": "schließen aus selbst durchgeführten Experimenten hypothesengeleitet auf den Einfluss verschiedener Außenfaktoren auf Keimung und Wachstum.",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-005",
+   "passageId": "by-bio-seki-5_6_p010",
+   "topicCode": "NT6.1.2",
+   "title": "Frucht als Ausbreitungseinheit von Samen, Ausbreitungsstrategien (Ausbreitung durch Tiere und Wind, ggf. …",
+   "description": "Frucht als Ausbreitungseinheit von Samen, Ausbreitungsstrategien (Ausbreitung durch Tiere und Wind, ggf. weitere), Bestandteile eines Samens (Schale, Embryo, Nährgewebe)",
+   "sourceText": "Frucht als Ausbreitungseinheit von Samen, Ausbreitungsstrategien (Ausbreitung durch Tiere und Wind, ggf. weitere), Bestandteile eines Samens (Schale, Embryo, Nährgewebe)",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-006",
+   "passageId": "by-bio-seki-5_6_p010",
+   "topicCode": "NT6.1.2",
+   "title": "Analogien zwischen Pflanzenteilen und technischen Produkten sowie Gegenständen: Bionik, z. B. Propeller …",
+   "description": "Analogien zwischen Pflanzenteilen und technischen Produkten sowie Gegenständen: Bionik, z. B. Propeller beim Hubschrauber-Flügel und bei der Ahornfrucht",
+   "sourceText": "Analogien zwischen Pflanzenteilen und technischen Produkten sowie Gegenständen: Bionik, z. B. Propeller beim Hubschrauber-Flügel und bei der Ahornfrucht",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-007",
+   "passageId": "by-bio-seki-5_6_p010",
+   "topicCode": "NT6.1.2",
+   "title": "ungeschlechtliche Fortpflanzung: z. B. Ausläufer",
+   "description": "ungeschlechtliche Fortpflanzung: z. B. Ausläufer",
+   "sourceText": "ungeschlechtliche Fortpflanzung: z. B. Ausläufer",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-008",
+   "passageId": "by-bio-seki-5_6_p010",
+   "topicCode": "NT6.1.2",
+   "title": "Einflussfaktoren auf Keimung und Wachstum: z. B. Wasser, Licht, Temperatur, Sauerstoff",
+   "description": "Einflussfaktoren auf Keimung und Wachstum: z. B. Wasser, Licht, Temperatur, Sauerstoff",
+   "sourceText": "Einflussfaktoren auf Keimung und Wachstum: z. B. Wasser, Licht, Temperatur, Sauerstoff",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-009",
+   "passageId": "by-bio-seki-5_6_p011",
+   "topicCode": "NT6.1.2",
+   "title": "beschreiben die Aufgaben und das Zusammenspiel der verschiedenen Teile einer Samenpflanze.",
+   "description": "beschreiben die Aufgaben und das Zusammenspiel der verschiedenen Teile einer Samenpflanze.",
+   "sourceText": "beschreiben die Aufgaben und das Zusammenspiel der verschiedenen Teile einer Samenpflanze.",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-010",
+   "passageId": "by-bio-seki-5_6_p011",
+   "topicCode": "NT6.1.2",
+   "title": "modellieren stark vereinfacht die Stoffänderung bei Zellatmung und Photosynthese auf Teilchenebene und …",
+   "description": "modellieren stark vereinfacht die Stoffänderung bei Zellatmung und Photosynthese auf Teilchenebene und stellen einen Zusammenhang in stofflicher und energetischer Sicht zwischen Photosynthese und Zellatmung her.",
+   "sourceText": "modellieren stark vereinfacht die Stoffänderung bei Zellatmung und Photosynthese auf Teilchenebene und stellen einen Zusammenhang in stofflicher und energetischer Sicht zwischen Photosynthese und Zellatmung her.",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-011",
+   "passageId": "by-bio-seki-5_6_p011",
+   "topicCode": "NT6.1.2",
+   "title": "erklären die grundlegende Bedeutung der Photosynthese für das Leben auf der Erde und die Energieversorgung …",
+   "description": "erklären die grundlegende Bedeutung der Photosynthese für das Leben auf der Erde und die Energieversorgung der Menschheit.",
+   "sourceText": "erklären die grundlegende Bedeutung der Photosynthese für das Leben auf der Erde und die Energieversorgung der Menschheit.",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-012",
+   "passageId": "by-bio-seki-5_6_p011",
+   "topicCode": "NT6.1.2",
+   "title": "Aufgaben der Pflanzenteile: Wurzel, Sprossachse, Blatt",
+   "description": "Aufgaben der Pflanzenteile: Wurzel, Sprossachse, Blatt",
+   "sourceText": "Aufgaben der Pflanzenteile: Wurzel, Sprossachse, Blatt",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-013",
+   "passageId": "by-bio-seki-5_6_p011",
+   "topicCode": "NT6.1.2",
+   "title": "Zellatmung, Photosynthese: Vorgänge auf Stoff- und Teilchenebene, Energieumwandlung, Aufbau von Biomasse",
+   "description": "Zellatmung, Photosynthese: Vorgänge auf Stoff- und Teilchenebene, Energieumwandlung, Aufbau von Biomasse",
+   "sourceText": "Zellatmung, Photosynthese: Vorgänge auf Stoff- und Teilchenebene, Energieumwandlung, Aufbau von Biomasse",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-014",
+   "passageId": "by-bio-seki-5_6_p011",
+   "topicCode": "NT6.1.2",
+   "title": "ökologische und ökonomische Bedeutung der Photosynthese: Nahrungsmittel, nachwachsende Rohstoffe, fossile …",
+   "description": "ökologische und ökonomische Bedeutung der Photosynthese: Nahrungsmittel, nachwachsende Rohstoffe, fossile Brennstoffe, ggf. weitere",
+   "sourceText": "ökologische und ökonomische Bedeutung der Photosynthese: Nahrungsmittel, nachwachsende Rohstoffe, fossile Brennstoffe, ggf. weitere",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-015",
+   "passageId": "by-bio-seki-5_6_p012",
+   "topicCode": "NT6.1.2",
+   "title": "beschreiben verschiedene durch Umweltreize ausgelöste Reaktionen bei Pflanzen und erklären ihre …",
+   "description": "beschreiben verschiedene durch Umweltreize ausgelöste Reaktionen bei Pflanzen und erklären ihre Bedeutungen für das Überleben der Pflanzen.",
+   "sourceText": "beschreiben verschiedene durch Umweltreize ausgelöste Reaktionen bei Pflanzen und erklären ihre Bedeutungen für das Überleben der Pflanzen.",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-016",
+   "passageId": "by-bio-seki-5_6_p012",
+   "topicCode": "NT6.1.2",
+   "title": "erklären Vorgänge, die zu Pflanzenbewegungen führen, um das Reaktionsvermögen bei Pflanzen und Tieren zu …",
+   "description": "erklären Vorgänge, die zu Pflanzenbewegungen führen, um das Reaktionsvermögen bei Pflanzen und Tieren zu vergleichen.",
+   "sourceText": "erklären Vorgänge, die zu Pflanzenbewegungen führen, um das Reaktionsvermögen bei Pflanzen und Tieren zu vergleichen.",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-017",
+   "passageId": "by-bio-seki-5_6_p012",
+   "topicCode": "NT6.1.2",
+   "title": "Bedeutung von pflanzlicher Reizbarkeit: Ernährung, Fortpflanzung, Schutz",
+   "description": "Bedeutung von pflanzlicher Reizbarkeit: Ernährung, Fortpflanzung, Schutz",
+   "sourceText": "Bedeutung von pflanzlicher Reizbarkeit: Ernährung, Fortpflanzung, Schutz",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-018",
+   "passageId": "by-bio-seki-5_6_p012",
+   "topicCode": "NT6.1.2",
+   "title": "Reizbarkeit bei Pflanzen am Beispiel von Reaktionen auf Licht: pflanzliche Bewegungen, z. B. Öffnen und …",
+   "description": "Reizbarkeit bei Pflanzen am Beispiel von Reaktionen auf Licht: pflanzliche Bewegungen, z. B. Öffnen und Schließen der Blütenblätter, Krümmung hin zum Licht",
+   "sourceText": "Reizbarkeit bei Pflanzen am Beispiel von Reaktionen auf Licht: pflanzliche Bewegungen, z. B. Öffnen und Schließen der Blütenblätter, Krümmung hin zum Licht",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-2-019",
+   "passageId": "by-bio-seki-5_6_p012",
+   "topicCode": "NT6.1.2",
+   "title": "stark vereinfachter Mechanismus der Informationsaufnahme und der aktiven Bewegung als Reaktion auf einen …",
+   "description": "stark vereinfachter Mechanismus der Informationsaufnahme und der aktiven Bewegung als Reaktion auf einen Reiz am Beispiel des Phototropismus, Vergleich mit einer Reiz-Reaktions-Kette beim Menschen",
+   "sourceText": "stark vereinfachter Mechanismus der Informationsaufnahme und der aktiven Bewegung als Reaktion auf einen Reiz am Beispiel des Phototropismus, Vergleich mit einer Reiz-Reaktions-Kette beim Menschen",
+   "sourceSpan": "NT6.1.2",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.2",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-001",
+   "passageId": "by-bio-seki-5_6_p013",
+   "topicCode": "NT6.1.3",
+   "title": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheit …",
+   "description": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheit in Bezug auf die aktive Bewegung. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.",
+   "sourceText": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheit in Bezug auf die aktive Bewegung. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-002",
+   "passageId": "by-bio-seki-5_6_p013",
+   "topicCode": "NT6.1.3",
+   "title": "vergleichen die Angepasstheit der aktiven Fortbewegung an verschiedene Lebensräume.",
+   "description": "vergleichen die Angepasstheit der aktiven Fortbewegung an verschiedene Lebensräume.",
+   "sourceText": "vergleichen die Angepasstheit der aktiven Fortbewegung an verschiedene Lebensräume.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-003",
+   "passageId": "by-bio-seki-5_6_p013",
+   "topicCode": "NT6.1.3",
+   "title": "leiten aus den Erkenntnissen über den Bau von Fortbewegungsstrukturen bei Wirbeltieren …",
+   "description": "leiten aus den Erkenntnissen über den Bau von Fortbewegungsstrukturen bei Wirbeltieren Konstruktionsmöglichkeiten zur technischen Unterstützung menschlicher Mobilität ab.",
+   "sourceText": "leiten aus den Erkenntnissen über den Bau von Fortbewegungsstrukturen bei Wirbeltieren Konstruktionsmöglichkeiten zur technischen Unterstützung menschlicher Mobilität ab.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-004",
+   "passageId": "by-bio-seki-5_6_p013",
+   "topicCode": "NT6.1.3",
+   "title": "ausgewählte Vertreter der Wirbeltiere und ihrer speziellen Angepasstheiten im Bereich der aktiven …",
+   "description": "ausgewählte Vertreter der Wirbeltiere und ihrer speziellen Angepasstheiten im Bereich der aktiven Bewegung, Artenkenntnis",
+   "sourceText": "ausgewählte Vertreter der Wirbeltiere und ihrer speziellen Angepasstheiten im Bereich der aktiven Bewegung, Artenkenntnis",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-005",
+   "passageId": "by-bio-seki-5_6_p013",
+   "topicCode": "NT6.1.3",
+   "title": "Fortbewegung im Wasser, an Land, in der Luft; Vorteile durch Fortbewegung",
+   "description": "Fortbewegung im Wasser, an Land, in der Luft; Vorteile durch Fortbewegung",
+   "sourceText": "Fortbewegung im Wasser, an Land, in der Luft; Vorteile durch Fortbewegung",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-006",
+   "passageId": "by-bio-seki-5_6_p013",
+   "topicCode": "NT6.1.3",
+   "title": "Bionik: z. B. Schiff, Flugzeug",
+   "description": "Bionik: z. B. Schiff, Flugzeug",
+   "sourceText": "Bionik: z. B. Schiff, Flugzeug",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-007",
+   "passageId": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen …",
+   "description": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheiten im Bereich Stoffaufnahme und Energiehaushalt. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.",
+   "sourceText": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheiten im Bereich Stoffaufnahme und Energiehaushalt. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-008",
+   "passageId": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "vergleichen Vertreter einer Wirbeltierklasse hinsichtlich ihrer unterschiedlichen Strategien zum …",
+   "description": "vergleichen Vertreter einer Wirbeltierklasse hinsichtlich ihrer unterschiedlichen Strategien zum Nahrungserwerb und zur Nahrungsverwertung.",
+   "sourceText": "vergleichen Vertreter einer Wirbeltierklasse hinsichtlich ihrer unterschiedlichen Strategien zum Nahrungserwerb und zur Nahrungsverwertung.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-009",
+   "passageId": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "erklären das Stoff- und Energiemanagement z. B. bei Energiemangel) einzelner Vertreter aus ihrer Fähigkeit …",
+   "description": "erklären das Stoff- und Energiemanagement z. B. bei Energiemangel) einzelner Vertreter aus ihrer Fähigkeit zur Regulation der Körpertemperatur.",
+   "sourceText": "erklären das Stoff- und Energiemanagement z. B. bei Energiemangel) einzelner Vertreter aus ihrer Fähigkeit zur Regulation der Körpertemperatur.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-010",
+   "passageId": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "stellen einen Zusammenhang zwischen Sauerstoffbedarf, Lebensweise und Bau der Atmungsorgane her.",
+   "description": "stellen einen Zusammenhang zwischen Sauerstoffbedarf, Lebensweise und Bau der Atmungsorgane her.",
+   "sourceText": "stellen einen Zusammenhang zwischen Sauerstoffbedarf, Lebensweise und Bau der Atmungsorgane her.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-011",
+   "passageId": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "ausgewählte Vertreter der Wirbeltiere und ihre speziellen Angepasstheiten im Bereich Stoffaufnahme und …",
+   "description": "ausgewählte Vertreter der Wirbeltiere und ihre speziellen Angepasstheiten im Bereich Stoffaufnahme und Energiehaushalt, Artenkenntnis",
+   "sourceText": "ausgewählte Vertreter der Wirbeltiere und ihre speziellen Angepasstheiten im Bereich Stoffaufnahme und Energiehaushalt, Artenkenntnis",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-012",
+   "passageId": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "unterschiedliche Strategien zum Nahrungserwerb und zur Nahrungsverwertung: Räuber und Weidegänger, …",
+   "description": "unterschiedliche Strategien zum Nahrungserwerb und zur Nahrungsverwertung: Räuber und Weidegänger, Fleisch- und Pflanzenfresser",
+   "sourceText": "unterschiedliche Strategien zum Nahrungserwerb und zur Nahrungsverwertung: Räuber und Weidegänger, Fleisch- und Pflanzenfresser",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-013",
+   "passageId": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "Temperaturregulation: Thermokonforme, Thermoregulatoren; Abhängigkeit der Aktivität von der …",
+   "description": "Temperaturregulation: Thermokonforme, Thermoregulatoren; Abhängigkeit der Aktivität von der Außentemperatur, Isolation (Haut, Haare, Federn)",
+   "sourceText": "Temperaturregulation: Thermokonforme, Thermoregulatoren; Abhängigkeit der Aktivität von der Außentemperatur, Isolation (Haut, Haare, Federn)",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-014",
+   "passageId": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "Umgang mit Energiemangel: Kältestarre, Winterschlaf, Winterruhe, Vogelzug, Anlegen von Vorräten; …",
+   "description": "Umgang mit Energiemangel: Kältestarre, Winterschlaf, Winterruhe, Vogelzug, Anlegen von Vorräten; Angepasstheiten an einen Jahreszeitenwechsel",
+   "sourceText": "Umgang mit Energiemangel: Kältestarre, Winterschlaf, Winterruhe, Vogelzug, Anlegen von Vorräten; Angepasstheiten an einen Jahreszeitenwechsel",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-015",
+   "passageId": "by-bio-seki-5_6_p014",
+   "topicCode": "NT6.1.3",
+   "title": "Aufnahme von Sauerstoff aus verschiedenen Medien (Wasser, Luft)",
+   "description": "Aufnahme von Sauerstoff aus verschiedenen Medien (Wasser, Luft)",
+   "sourceText": "Aufnahme von Sauerstoff aus verschiedenen Medien (Wasser, Luft)",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-016",
+   "passageId": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer verschiedenen Strategien …",
+   "description": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer verschiedenen Strategien zu Fortpflanzung und Individualentwicklung. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.",
+   "sourceText": "vergleichen Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer verschiedenen Strategien zu Fortpflanzung und Individualentwicklung. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-017",
+   "passageId": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "beschreiben Möglichkeiten der innerartlichen Kommunikation und stellen ihre Bedeutung für die …",
+   "description": "beschreiben Möglichkeiten der innerartlichen Kommunikation und stellen ihre Bedeutung für die Fortpflanzung dar.",
+   "sourceText": "beschreiben Möglichkeiten der innerartlichen Kommunikation und stellen ihre Bedeutung für die Fortpflanzung dar.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-018",
+   "passageId": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "vergleichen die Angepasstheit der Fortpflanzung an verschiedene Lebensräume.",
+   "description": "vergleichen die Angepasstheit der Fortpflanzung an verschiedene Lebensräume.",
+   "sourceText": "vergleichen die Angepasstheit der Fortpflanzung an verschiedene Lebensräume.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-019",
+   "passageId": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "erklären verschiedene Phänomene bei Fortpflanzung und Individualentwicklung unter dem Gesichtspunkt des …",
+   "description": "erklären verschiedene Phänomene bei Fortpflanzung und Individualentwicklung unter dem Gesichtspunkt des Elternaufwands.",
+   "sourceText": "erklären verschiedene Phänomene bei Fortpflanzung und Individualentwicklung unter dem Gesichtspunkt des Elternaufwands.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-020",
+   "passageId": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "ausgewählte Vertreter der Wirbeltiere und ihre speziellen Angepasstheiten im Bereich der Fortpflanzung und …",
+   "description": "ausgewählte Vertreter der Wirbeltiere und ihre speziellen Angepasstheiten im Bereich der Fortpflanzung und Individualentwicklung, Artenkenntnis",
+   "sourceText": "ausgewählte Vertreter der Wirbeltiere und ihre speziellen Angepasstheiten im Bereich der Fortpflanzung und Individualentwicklung, Artenkenntnis",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-021",
+   "passageId": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "innerartliche Kommunikation durch Signale: z. B. Lautäußerungen, Balztracht",
+   "description": "innerartliche Kommunikation durch Signale: z. B. Lautäußerungen, Balztracht",
+   "sourceText": "innerartliche Kommunikation durch Signale: z. B. Lautäußerungen, Balztracht",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-022",
+   "passageId": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "Fortpflanzung im Wasser, Fortpflanzung an Land: äußere, innere Befruchtung; Eihülle; zunehmende …",
+   "description": "Fortpflanzung im Wasser, Fortpflanzung an Land: äußere, innere Befruchtung; Eihülle; zunehmende Unabhängigkeit vom Wasser",
+   "sourceText": "Fortpflanzung im Wasser, Fortpflanzung an Land: äußere, innere Befruchtung; Eihülle; zunehmende Unabhängigkeit vom Wasser",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-023",
+   "passageId": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "Individualentwicklung: Metamorphose bei Amphibien, Nesthocker, Nestflüchter, ggf. weitere",
+   "description": "Individualentwicklung: Metamorphose bei Amphibien, Nesthocker, Nestflüchter, ggf. weitere",
+   "sourceText": "Individualentwicklung: Metamorphose bei Amphibien, Nesthocker, Nestflüchter, ggf. weitere",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-024",
+   "passageId": "by-bio-seki-5_6_p015",
+   "topicCode": "NT6.1.3",
+   "title": "Elternaufwand: u. a. Anzahl der Nachkommen, Brutpflege",
+   "description": "Elternaufwand: u. a. Anzahl der Nachkommen, Brutpflege",
+   "sourceText": "Elternaufwand: u. a. Anzahl der Nachkommen, Brutpflege",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-025",
+   "passageId": "by-bio-seki-5_6_p016",
+   "topicCode": "NT6.1.3",
+   "title": "vergleichen exemplarisch Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen …",
+   "description": "vergleichen exemplarisch Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheiten im Bereich der Informationsaufnahme. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.",
+   "sourceText": "vergleichen exemplarisch Vertreter aus unterschiedlichen Wirbeltierklassen hinsichtlich ihrer speziellen Angepasstheiten im Bereich der Informationsaufnahme. Dabei identifizieren sie arttypische Merkmale und unterscheiden sie von allgemeinen Merkmalen übergeordneter systematischer Gruppen.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-026",
+   "passageId": "by-bio-seki-5_6_p016",
+   "topicCode": "NT6.1.3",
+   "title": "vergleichen die Angepasstheit der Sinnesorgane an verschiedene Lebensräume und Lebensweisen.",
+   "description": "vergleichen die Angepasstheit der Sinnesorgane an verschiedene Lebensräume und Lebensweisen.",
+   "sourceText": "vergleichen die Angepasstheit der Sinnesorgane an verschiedene Lebensräume und Lebensweisen.",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-027",
+   "passageId": "by-bio-seki-5_6_p016",
+   "topicCode": "NT6.1.3",
+   "title": "ausgewählte Vertreter der Wirbeltiere und ihrer speziellen Angepasstheiten im Bereich der …",
+   "description": "ausgewählte Vertreter der Wirbeltiere und ihrer speziellen Angepasstheiten im Bereich der Informationsaufnahme, Artenkenntnis",
+   "sourceText": "ausgewählte Vertreter der Wirbeltiere und ihrer speziellen Angepasstheiten im Bereich der Informationsaufnahme, Artenkenntnis",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-028",
+   "passageId": "by-bio-seki-5_6_p016",
+   "topicCode": "NT6.1.3",
+   "title": "spezielle Sinnesleistungen: z. B. Ultraschallortung, Seitenlinienorgan, Grubenorgan",
+   "description": "spezielle Sinnesleistungen: z. B. Ultraschallortung, Seitenlinienorgan, Grubenorgan",
+   "sourceText": "spezielle Sinnesleistungen: z. B. Ultraschallortung, Seitenlinienorgan, Grubenorgan",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-3-029",
+   "passageId": "by-bio-seki-5_6_p016",
+   "topicCode": "NT6.1.3",
+   "title": "Unterschiede in der Sensibilität von Sinnesorganen",
+   "description": "Unterschiede in der Sensibilität von Sinnesorganen",
+   "sourceText": "Unterschiede in der Sensibilität von Sinnesorganen",
+   "sourceSpan": "NT6.1.3",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.3",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-4-001",
+   "passageId": "by-bio-seki-5_6_p017",
+   "topicCode": "NT6.1.4",
+   "title": "vergleichen kriteriengeleitet die Wirbeltierklassen und ordnen unbekannte Wirbeltiere anhand ihrer …",
+   "description": "vergleichen kriteriengeleitet die Wirbeltierklassen und ordnen unbekannte Wirbeltiere anhand ihrer charakteristischen Merkmale einer Klasse zu.",
+   "sourceText": "vergleichen kriteriengeleitet die Wirbeltierklassen und ordnen unbekannte Wirbeltiere anhand ihrer charakteristischen Merkmale einer Klasse zu.",
+   "sourceSpan": "NT6.1.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-4-002",
+   "passageId": "by-bio-seki-5_6_p017",
+   "topicCode": "NT6.1.4",
+   "title": "vergleichen Züchtungsvorgänge durch den Menschen mit natürlichen Evolutionsprozessen und bewerten Vor- und …",
+   "description": "vergleichen Züchtungsvorgänge durch den Menschen mit natürlichen Evolutionsprozessen und bewerten Vor- und Nachteile von Züchtung.",
+   "sourceText": "vergleichen Züchtungsvorgänge durch den Menschen mit natürlichen Evolutionsprozessen und bewerten Vor- und Nachteile von Züchtung.",
+   "sourceSpan": "NT6.1.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-4-003",
+   "passageId": "by-bio-seki-5_6_p017",
+   "topicCode": "NT6.1.4",
+   "title": "bewerten die Haltung von Wirbeltieren als Heim- und Nutztiere und leiten daraus Konsequenzen für ihren …",
+   "description": "bewerten die Haltung von Wirbeltieren als Heim- und Nutztiere und leiten daraus Konsequenzen für ihren Alltag ab, z. B. beim Konsumverhalten.",
+   "sourceText": "bewerten die Haltung von Wirbeltieren als Heim- und Nutztiere und leiten daraus Konsequenzen für ihren Alltag ab, z. B. beim Konsumverhalten.",
+   "sourceSpan": "NT6.1.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-4-004",
+   "passageId": "by-bio-seki-5_6_p017",
+   "topicCode": "NT6.1.4",
+   "title": "charakteristische Eigenschaften der Wirbeltierklassen: Körperbedeckung, Körpertemperatur, Atmung, …",
+   "description": "charakteristische Eigenschaften der Wirbeltierklassen: Körperbedeckung, Körpertemperatur, Atmung, Fortpflanzung und Individualentwicklung, ggf. weitere",
+   "sourceText": "charakteristische Eigenschaften der Wirbeltierklassen: Körperbedeckung, Körpertemperatur, Atmung, Fortpflanzung und Individualentwicklung, ggf. weitere",
+   "sourceSpan": "NT6.1.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-4-005",
+   "passageId": "by-bio-seki-5_6_p017",
+   "topicCode": "NT6.1.4",
+   "title": "vereinfachte Modellvorstellung der Evolutionsmechanismen: mögliche Vorteile durch variierte Merkmale",
+   "description": "vereinfachte Modellvorstellung der Evolutionsmechanismen: mögliche Vorteile durch variierte Merkmale",
+   "sourceText": "vereinfachte Modellvorstellung der Evolutionsmechanismen: mögliche Vorteile durch variierte Merkmale",
+   "sourceSpan": "NT6.1.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-4-006",
+   "passageId": "by-bio-seki-5_6_p017",
+   "topicCode": "NT6.1.4",
+   "title": "Nutztiere und Heimtiere: Züchtung, Merkmale und Verhalten, Bedeutung für den Menschen, verantwortliche und …",
+   "description": "Nutztiere und Heimtiere: Züchtung, Merkmale und Verhalten, Bedeutung für den Menschen, verantwortliche und tiergerechte Haltung und Pflege",
+   "sourceText": "Nutztiere und Heimtiere: Züchtung, Merkmale und Verhalten, Bedeutung für den Menschen, verantwortliche und tiergerechte Haltung und Pflege",
+   "sourceSpan": "NT6.1.4",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.4",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-5-001",
+   "passageId": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "führen im Freiland Untersuchungen zu verschiedenen Umweltfaktoren im aquatischen Ökosystem durch, …",
+   "description": "führen im Freiland Untersuchungen zu verschiedenen Umweltfaktoren im aquatischen Ökosystem durch, protokollieren ihre Ergebnisse ggf. auch mithilfe digitaler Medien und erkunden so den Lebensraum.",
+   "sourceText": "führen im Freiland Untersuchungen zu verschiedenen Umweltfaktoren im aquatischen Ökosystem durch, protokollieren ihre Ergebnisse ggf. auch mithilfe digitaler Medien und erkunden so den Lebensraum.",
+   "sourceSpan": "NT6.1.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-5-002",
+   "passageId": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "bestimmen Lebewesen aquatischer Ökosysteme und erkunden so deren biologische Vielfalt.",
+   "description": "bestimmen Lebewesen aquatischer Ökosysteme und erkunden so deren biologische Vielfalt.",
+   "sourceText": "bestimmen Lebewesen aquatischer Ökosysteme und erkunden so deren biologische Vielfalt.",
+   "sourceSpan": "NT6.1.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-5-003",
+   "passageId": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "beschreiben ökologische Zusammenhänge innerhalb der Lebensgemeinschaft und zwischen Organismen und …",
+   "description": "beschreiben ökologische Zusammenhänge innerhalb der Lebensgemeinschaft und zwischen Organismen und abiotischen Umweltfaktoren im Ökosystem.",
+   "sourceText": "beschreiben ökologische Zusammenhänge innerhalb der Lebensgemeinschaft und zwischen Organismen und abiotischen Umweltfaktoren im Ökosystem.",
+   "sourceSpan": "NT6.1.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-5-004",
+   "passageId": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "erkennen Gefahren für ein Ökosystem und leiten daraus Möglichkeiten des Schutzes der biologischen Vielfalt ab.",
+   "description": "erkennen Gefahren für ein Ökosystem und leiten daraus Möglichkeiten des Schutzes der biologischen Vielfalt ab.",
+   "sourceText": "erkennen Gefahren für ein Ökosystem und leiten daraus Möglichkeiten des Schutzes der biologischen Vielfalt ab.",
+   "sourceSpan": "NT6.1.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-5-005",
+   "passageId": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "abiotische Faktoren: z. B. Wassertemperatur, Sichttiefe, Fließgeschwindigkeit",
+   "description": "abiotische Faktoren: z. B. Wassertemperatur, Sichttiefe, Fließgeschwindigkeit",
+   "sourceText": "abiotische Faktoren: z. B. Wassertemperatur, Sichttiefe, Fließgeschwindigkeit",
+   "sourceSpan": "NT6.1.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-5-006",
+   "passageId": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "Artenkenntnis: typische Lebewesen im Ökosystem (u. a. Pflanzen, Wirbeltiere)",
+   "description": "Artenkenntnis: typische Lebewesen im Ökosystem (u. a. Pflanzen, Wirbeltiere)",
+   "sourceText": "Artenkenntnis: typische Lebewesen im Ökosystem (u. a. Pflanzen, Wirbeltiere)",
+   "sourceSpan": "NT6.1.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-5-007",
+   "passageId": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "Nahrungsbeziehungen im Ökosystem (Nahrungsnetz)",
+   "description": "Nahrungsbeziehungen im Ökosystem (Nahrungsnetz)",
+   "sourceText": "Nahrungsbeziehungen im Ökosystem (Nahrungsnetz)",
+   "sourceSpan": "NT6.1.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-5-008",
+   "passageId": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "Ökosystem als Gesamtheit von Lebewesen und unbelebter Natur",
+   "description": "Ökosystem als Gesamtheit von Lebewesen und unbelebter Natur",
+   "sourceText": "Ökosystem als Gesamtheit von Lebewesen und unbelebter Natur",
+   "sourceSpan": "NT6.1.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  },
+  {
+   "id": "by-nt6-1-5-009",
+   "passageId": "by-bio-seki-5_6_p018",
+   "topicCode": "NT6.1.5",
+   "title": "Nutzen des Ökosystems für den Menschen, Einflüsse des Menschen auf das Ökosystem (z. B. Veränderung eines …",
+   "description": "Nutzen des Ökosystems für den Menschen, Einflüsse des Menschen auf das Ökosystem (z. B. Veränderung eines abiotischen Faktors)",
+   "sourceText": "Nutzen des Ökosystems für den Menschen, Einflüsse des Menschen auf das Ökosystem (z. B. Veränderung eines abiotischen Faktors)",
+   "sourceSpan": "NT6.1.5",
+   "sourceRef": "LehrplanPLUS Gymnasium Bayern - Natur und Technik 6 (Schwerpunkt Biologie), NT6.1.5",
+   "sourceDocumentKey": "BY-LEHRPLANPLUS-NT-6",
+   "courseLevel": "unspecified",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-BY",
+    "stage:SekI",
+    "grade:6"
+   ]
+  }
+ ]
+}

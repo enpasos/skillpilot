@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:6ac008bf3a489893dc799d8965d92fd776dd64185168859c68ff9dcd4be01207
+Edition: sha256:7aaaa785d37cea16ab0ff1018e973c100227584e92a960a1c15c874b93f2310d
 
 Real tasks compared (no IQB Sek II pool for grade 9; examples of the KMK standards for the Mittlerer Schulabschluss, 2004):
 - Das versiegelte Aquarium, MSA level, part 2a (judge a given argument).

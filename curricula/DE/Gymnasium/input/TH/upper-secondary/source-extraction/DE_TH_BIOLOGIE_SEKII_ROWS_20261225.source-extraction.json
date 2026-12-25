@@ -1,0 +1,4470 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-TH-BIOLOGIE-SEKII-ROWS-20261225",
+ "title": "DE-TH - Biologie Oberstufe (Thüringen, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "551f7015-f66f-512d-8423-36561904e142",
+ "jurisdiction": "DE-TH",
+ "subject": "Biologie",
+ "stage": "SekII",
+ "sourceDocument": {
+  "key": "DE-TH-BIOLOGIE-GYMNASIUM-LEHRPLAN-2024",
+  "title": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024",
+  "url": "https://www.schulportal-thueringen.de/tip/resources/medien/63705?dateiname=Biologie_Lehrplan_AHR_2024-11-13.pdf",
+  "path": "curricula/DE/Gymnasium/input/TH/LP_GY_Biologie_2024.pdf",
+  "localPath": "curricula/DE/Gymnasium/input/TH/LP_GY_Biologie_2024.pdf",
+  "official": true,
+  "effectiveFrom": "2025-08-01",
+  "publisher": "Thueringer Ministerium fuer Bildung, Jugend und Sport"
+ },
+ "sourceDocuments": [
+  {
+   "key": "DE-TH-BIOLOGIE-GYMNASIUM-LEHRPLAN-2024",
+   "title": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024",
+   "url": "https://www.schulportal-thueringen.de/tip/resources/medien/63705?dateiname=Biologie_Lehrplan_AHR_2024-11-13.pdf",
+   "path": "curricula/DE/Gymnasium/input/TH/LP_GY_Biologie_2024.pdf",
+   "localPath": "curricula/DE/Gymnasium/input/TH/LP_GY_Biologie_2024.pdf",
+   "official": true,
+   "effectiveFrom": "2025-08-01",
+   "publisher": "Thueringer Ministerium fuer Bildung, Jugend und Sport"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "Hinweise",
+  "3",
+  "4.1.1.1",
+  "4.1.1.2",
+  "4.1.1.3",
+  "4.1.2",
+  "4.1.3",
+  "4.1.4.1",
+  "4.1.4.2",
+  "4.1.4.3"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "224 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "10/10 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "224 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-TH/upper-secondary/th_biology_sekii_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "224/224; davon 41 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "th-bio-sekii-p001",
+   "topicCode": "Hinweise",
+   "title": "Festlegungen für fachpraktisches Arbeiten – sachgerechtes Ausführen von Arbeitstechniken und -verfahren",
+   "text": "zielgerichtetes Planen, selbstständiges Durchführen, Protokollieren bzw. Dokumentieren und Auswerten von kriteriengeleiteten Betrachtungen/Beobachtungen, Untersuchungen und Experimenten\nAnfertigen mikroskopischer Zeichnungen sowie Beschreiben und Interpretieren mikroskopischer Bilder\nqualitatives und quantitatives Erfassen von Arten\nsachgerechtes Verwenden erforderlicher Geräte, Chemikalien und Materialien\nBerücksichtigen des Variablengefüges und Vornehmen von Fehlerbetrachtungen\nAnwenden der experimentellen Methode"
+  },
+  {
+   "id": "th-bio-sekii-p002",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Grüne Pflanzen",
+   "text": "die Aufnahme von Wasser und Kohlenstoffdioxid sowie den Transport von Stoffen in der Sprosspflanze erklären (Diffusion, Osmose, Kapillarität, Transpirationssog)"
+  },
+  {
+   "id": "th-bio-sekii-p003",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Fotosynthese: Untersuchungsergebnisse zur Beeinflussung der Fotosynthese interpretieren",
+   "text": "durch Kohlenstoffdioxidgehalt der Luft bzw. Temperatur"
+  },
+  {
+   "id": "th-bio-sekii-p004",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Fotosynthese: Maßnahmen zur Ertragssteigerung bei Kulturpflanzen begründen",
+   "text": "Erhöhung des Kohlenstoffdioxidgehalts der Luft bzw. Gewährleistung einer optimalen Temperatur im Gewächshaus"
+  },
+  {
+   "id": "th-bio-sekii-p005",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Zellatmung: Untersuchungsergebnisse zur Beeinflussung der Zellatmung interpretieren",
+   "text": "durch Sauerstoffgehalt der Luft"
+  },
+  {
+   "id": "th-bio-sekii-p006",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Zellatmung: Maßnahmen zur verlustarmen Lagerung von Obst, Gemüse bzw. Getreide begründen",
+   "text": "Erhöhung des Kohlenstoffdioxidgehalts der Luft"
+  },
+  {
+   "id": "th-bio-sekii-p007",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Pilze",
+   "text": "den Bau von Pilz-Zellen mit dem Bau tierischer und pflanzlicher Zellen vergleichen\nden Bau vielzelliger Pilze am Beispiel der Hutpilze darstellen"
+  },
+  {
+   "id": "th-bio-sekii-p008",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Pilze: Stoff- und Energiewechsel bei Pilzen charakterisieren",
+   "text": "Pilze als heterotrophe Organismen\nalkoholische Gärung am Beispiel der Bäckerhefe"
+  },
+  {
+   "id": "th-bio-sekii-p009",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Systematisierung",
+   "text": "Stoff- und Energiewechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren: • Assimilation - Autotrophie (Fotosynthese), Heterotrophie • Dissimilation - Zellatmung, Gärung\nZusammenhänge zwischen Assimilation und Dissimilation erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p010",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Fachpraktisches Arbeiten: experimentieren",
+   "text": "Nachweis von Glucose, Protein und Fett als pflanzliche Inhaltsstoffe\nNachweis von Kohlenstoffdioxid als ein Reaktionsprodukt der Pflanzenatmung oder Gärung"
+  },
+  {
+   "id": "th-bio-sekii-p011",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Ökologie: biotische Wechselbeziehungen erläutern",
+   "text": "• Symbiose • Parasitismus"
+  },
+  {
+   "id": "th-bio-sekii-p012",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Ökosystem: Ökosysteme anhand von Merkmalen charakterisieren",
+   "text": "relative Stabilität aufgrund der Fähigkeit zur Selbstregulation"
+  },
+  {
+   "id": "th-bio-sekii-p013",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Anthropogene Einflüsse auf Ökosysteme",
+   "text": "die Beeinflussung der Stabilität von Ökosystemen durch Veränderung der Struktur- und Artenvielfalt (z. B. Monokultur, Renaturierung) begründen"
+  },
+  {
+   "id": "th-bio-sekii-p014",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Fachpraktisches Arbeiten: mikroskopieren",
+   "text": "Laubblattquerschnitt von Lichtblatt und Schattenblatt (DP)\nRiesenchromosomen (DP oder FP) Mitosestadien (DP oder FP)"
+  },
+  {
+   "id": "th-bio-sekii-p015",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Speicherung genetischer Information",
+   "text": "Zustandsformen des Chromatins\n(Gonosomen und Autosomen)\nBedeutung der Experimente nach GRIFFITH und AVERY"
+  },
+  {
+   "id": "th-bio-sekii-p016",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Weitergabe genetischer Information: die Replikation als Voraussetzung für die Konstanz der genetischen Erbinformation beschreiben",
+   "text": "semikonservative Replikation (Schema) unter Anwendung des Prinzips der komplementären Basenpaarung\ndie Bedeutung von Fehlerkontrolle und Reparatur"
+  },
+  {
+   "id": "th-bio-sekii-p017",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Weitergabe genetischer Information: die Weitergabe der genetischen Information beschreiben",
+   "text": "Zellzyklus mit Mitose (Bildung genetisch identischer diploider Zellen)\nKeimzellenbildung durch Meiose (Entstehung variabler haploider Zellen)"
+  },
+  {
+   "id": "th-bio-sekii-p018",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Mendelsche Regeln",
+   "text": "die Bedeutung der 3. MENDELschen Regel erläutern\nAnwenden der Begriffe Homo- und Heterozygotie sowie monohybride und dihybride Erbgänge"
+  },
+  {
+   "id": "th-bio-sekii-p019",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Realisierung genetischer Information: den Weg vom Gen zum Protein erläutern",
+   "text": "genetischer Code und dessen Eigenschaften\nProteinbiosynthese (Transkription, Translation unter Anwendung des Prinzips der komplementären Basenpaarung)"
+  },
+  {
+   "id": "th-bio-sekii-p020",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Realisierung genetischer Information",
+   "text": "die Bedeutung von Proteinen (als Struktur- und Funktionsproteine) für die Ausbildung von Merkmalen erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p021",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Variabilität: genetische Ursachen der Variabilität erläutern",
+   "text": "Mutation (Gen-, Chromosomen-, Genommutation; Ursachen, Folgen)"
+  },
+  {
+   "id": "th-bio-sekii-p022",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Humangenetik",
+   "text": "Ursachen erblich bedingter Erkrankungen nennen und Symptome beschreiben sowie Erbgänge (Analyse von Familienstammbäumen) ableiten: • gonosomal (z. B. Rot-Grün-Sehschwäche, Hämophilie) • autosomal (z. B. Mukoviszidose, PKU)"
+  },
+  {
+   "id": "th-bio-sekii-p023",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Gentechnik",
+   "text": "die Bedeutung von Modellorganismen in der Genetik an einem Beispiel erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p024",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Evolution: die Entstehung von Arten nach der Synthetischen Evolutionstheorie erklären",
+   "text": "Wirken der Gendrift"
+  },
+  {
+   "id": "th-bio-sekii-p025",
+   "topicCode": "3",
+   "title": "Einführungsphase 11S (zusätzlich) – Evolution des Menschen",
+   "text": "die kulturelle und soziale Evolution des Menschen an Beispielen erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p026",
+   "topicCode": "4.1.1.1",
+   "title": "Grundlagen der Cytologie",
+   "text": "die Zelle als offenes System und als Organisationseinheit, die alle Kennzeichen des Lebens aufweist, beschreiben\nProcyte und Eucyte hinsichtlich ihres Baus vergleichen\nden Zusammenhang zwischen Struktur und Funktion der Biomembran (Flüssig-Mosaik-Modell) erläutern\ndie Bedeutung der Kompartimentierung erläutern\nden vesikelvermittelten Stofftransport (Endo-, Exozytose) beschreiben\nden Membranfluss beschreiben\ndie Wirkung einer hypotonischen, isotonischen und hypertonischen Außenlösung auf Zellen erklären\nPlasmolyse und Deplasmolyse erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p027",
+   "topicCode": "4.1.1.1",
+   "title": "Grundlagen der Cytologie – das Prinzip passiver und aktiver Transportprozesse an Membranen erklären",
+   "text": "Diffusion und Osmose\nNatrium-Kalium-Ionenpumpe"
+  },
+  {
+   "id": "th-bio-sekii-p028",
+   "topicCode": "4.1.1.1",
+   "title": "Grundlagen der Cytologie – passive und aktive Transportprozesse an Membranen",
+   "text": "Vergleich von einfacher und erleichterter Diffusion\nVergleich von primär und sekundär aktiven Transportprozessen"
+  },
+  {
+   "id": "th-bio-sekii-p029",
+   "topicCode": "4.1.1.1",
+   "title": "Grundlagen der Cytologie – Fachpraktisches Arbeiten: mikroskopieren",
+   "text": "Eucyte (FP), z. B. Küchenzwiebel, Mundschleimhaut (angefärbt)"
+  },
+  {
+   "id": "th-bio-sekii-p030",
+   "topicCode": "4.1.1.1",
+   "title": "Grundlagen der Cytologie – Fachpraktisches Arbeiten: experimentieren und mikroskopieren",
+   "text": "Plasmolyse in eukaryontischen Zellen (FP)\nDeplasmolyse in eukaryontischen Zellen (FP)"
+  },
+  {
+   "id": "th-bio-sekii-p031",
+   "topicCode": "4.1.1.1",
+   "title": "Grundlagen der Cytologie – Fachpraktisches Arbeiten: experimentieren",
+   "text": "Nachweis von pflanzlichen Zellinhaltsstoffen (Stärke, Glucose, Proteine)"
+  },
+  {
+   "id": "th-bio-sekii-p032",
+   "topicCode": "4.1.1.2",
+   "title": "Enzymatik – den Zusammenhang von Struktur und Funktion eines Enzyms erläutern",
+   "text": "Aufbau aus Apoenzym und Cofaktor\nSubstrat- und Reaktionsspezifik\nSchlüssel-Schloss- Prinzip und Induced-fit-Modell"
+  },
+  {
+   "id": "th-bio-sekii-p033",
+   "topicCode": "4.1.1.2",
+   "title": "Enzymatik – Struktur und Funktion eines Enzyms",
+   "text": "Vergleich von Cosubstrat und prosthetischer Gruppe"
+  },
+  {
+   "id": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "Enzymatik",
+   "text": "die Bedeutung eines Enzyms als Biokatalysator erläutern (Einfluss auf Aktivierungsenergie und Reaktionsgeschwindigkeit)\nden Ablauf einer enzymatischen Reaktion erläutern\nden Einfluss der Temperatur auf die Enzymaktivität erklären\nden Einfluss des pH-Wertes auf die Enzymaktivität begründen\nden Einfluss der Substratkonzentration (Sättigungskurve) erklären\nden Einfluss von Schwermetall-Ionen auf die Enzymaktivität begründen\nden Mechanismus der kompetitiven Hemmung erläutern\nden Mechanismus der allosterischen Regulation erläutern\ndas Prinzip enzymgesteuerter Syntheseketten mit Feedbackhemmung beschreiben\ndie ökologische und ökonomische Bedeutung von Enzymen ableiten (z. B. Waschmittel, Lebensmittelherstellung)"
+  },
+  {
+   "id": "th-bio-sekii-p035",
+   "topicCode": "4.1.1.2",
+   "title": "Enzymatik – Fachpraktisches Arbeiten: experimentieren",
+   "text": "Enzymwirkung am Beispiel der Katalase\nBeeinflussung der Enzymaktivität durch Temperatur, pH-Wert und Schwermetall-Ionen"
+  },
+  {
+   "id": "th-bio-sekii-p036",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Energetik: Redoxreaktionen in Zellen erläutern",
+   "text": "Redoxreaktionen als Reaktionen mit Elektronenübergang\ndie Bedeutung der Wasserstoff übertragenden Coenzyme"
+  },
+  {
+   "id": "th-bio-sekii-p037",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Energetik: chemiosmotische ATP-Bildung erläutern",
+   "text": "Aufbau eines Protonen-Gradienten\nprinzipielle Funktionsweise einer ATP-Synthase\nBedeutung des ADP/ATP-Systems"
+  },
+  {
+   "id": "th-bio-sekii-p038",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Autotrophe Assimilation – Fotosynthese",
+   "text": "den Zusammenhang von Struktur und Funktion eines Laubblattes (Gewebe) und des Chloroplasten erläutern\nChromatografie als Verfahren der Trennung der Fotosynthesepigmente beschreiben\ndie Absorptionsspektren der Fotosynthesepigmente beschreiben und das Wirkungsspektrum der Fotosynthese begründen"
+  },
+  {
+   "id": "th-bio-sekii-p039",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Fotosynthese: den Ablauf der Fotosynthese beschreiben, Primärreaktion",
+   "text": "Umwandlung von Lichtenergie in chemische Energie des ATP mithilfe von Chlorophyll\nBildung von coenzymgebundenem Wasserstoff als Reduktionsmittel\nBildung von Sauerstoff"
+  },
+  {
+   "id": "th-bio-sekii-p040",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Fotosynthese: Primärreaktion",
+   "text": "Bedeutung und Funktion des Lichtsammelkomplexes\nenergetisches Modell der Primärreaktion (Z-Schema) unter Einbeziehung der chemiosmotischen ATP-Bildung"
+  },
+  {
+   "id": "th-bio-sekii-p041",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Fotosynthese: den Ablauf der Fotosynthese beschreiben",
+   "text": "Sekundärreaktion (CALVIN-Zyklus) • Fixierung (Carboxylierung) • Reduktion (mit Abzweigung des fotosynthetischen Stoffgewinns) • Regeneration"
+  },
+  {
+   "id": "th-bio-sekii-p042",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Fotosynthese",
+   "text": "die Tracer-Methode zum Nachweis des bei der Fotosynthese aus Wasser gebildeten Sauerstoffs beschreiben\nden Zusammenhang der Primär- und Sekundärreaktion darstellen\ndie Summengleichung der Fotosynthese aufstellen\ndie Bedeutung der Fotosynthese für die Pflanze und für weitere Lebewesen erläutern\nUntersuchungsergebnisse zur Abhängigkeit der Fotosynthese von abiotischer Faktoren interpretieren • Licht • Kohlenstoffdioxidgehalt der Luft\ndie Angepasstheit von C3- und C4-Pflanzen an den Standort vergleichen (Fixierung von Kohlenstoffdioxid)"
+  },
+  {
+   "id": "th-bio-sekii-p043",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Fotosynthese: Untersuchungsergebnisse zur Abhängigkeit von abiotischen Faktoren interpretieren",
+   "text": "Temperatur"
+  },
+  {
+   "id": "th-bio-sekii-p044",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Autotrophe Assimilation – Chemosynthese",
+   "text": "das Prinzip der Chemosynthese am Beispiel nitrifizierender Bakterien erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p045",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Heterotrophe Assimilation: den Ablauf der heterotrophen Assimilation bei tierischen Organismen beschreiben",
+   "text": "Aufnahme körperfremder organischer Stoffe\nenzymatische Hydrolyse und Resorption als Voraussetzung für den Aufbau körpereigener organischer Stoffe"
+  },
+  {
+   "id": "th-bio-sekii-p046",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Aerobe Dissimilation – Zellatmung",
+   "text": "den Zusammenhang von Struktur und Funktion des Mitochondriums erläutern\ndie Stoff- und Energiebilanz der Zellatmung erläutern: • Glykolyse • oxidative Decarboxylierung • Tricarbonsäurezyklus • Atmungskette"
+  },
+  {
+   "id": "th-bio-sekii-p047",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Zellatmung: Atmungskette",
+   "text": "energetisches Modell der Atmungskette unter Einbeziehung der chemiosmotischen ATP-Bildung"
+  },
+  {
+   "id": "th-bio-sekii-p048",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Zellatmung",
+   "text": "die Summengleichung der Zellatmung aufstellen\nUntersuchungsergebnisse zur Abhängigkeit der Zellatmung von abiotischen Faktoren interpretieren • Temperatur • Sauerstoffgehalt der Luft • Kohlenstoffdioxid der Luft"
+  },
+  {
+   "id": "th-bio-sekii-p049",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Anaerobe Dissimilation – Gärungen",
+   "text": "Zellatmung und Gärungen (alkoholische Gärung und Milchsäuregärung) vergleichen: • Summengleichung • Bedingungen • Grad des Abbaus und der Energiefreisetzung"
+  },
+  {
+   "id": "th-bio-sekii-p050",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Zusammenhänge zwischen Stoffwechselprozessen",
+   "text": "Stoffwechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren\nZusammenhänge zwischen Assimilation und Dissimilation erläutern\ndie Bedeutung des Stoff- und Energiewechsels für den Organismus und im Stoffkreislauf erläutern\ndie zentrale Bedeutung des Kohlenhydratstoffwechsels (Glykolyse, Tricarbonsäurezyklus) für den Auf- und Abbau von Fetten und Proteinen erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p051",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Fachpraktisches Arbeiten: mikroskopieren",
+   "text": "Laubblattquerschnitt (DP)\nchloroplastenhaltige Zellen (FP)"
+  },
+  {
+   "id": "th-bio-sekii-p052",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbauender und abbauender Stoffwechsel – Fachpraktisches Arbeiten: experimentieren",
+   "text": "Abhängigkeit der Fotosyntheserate von einem abiotischen Umweltfaktor\nNachweis der enzymatischen Stärkespaltung\nNachweis von Kohlenstoffdioxid als Endprodukt der alkoholischen Gärung"
+  },
+  {
+   "id": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "Informationsverarbeitung in Lebewesen – Informationsaufnahme, -weiterleitung und -übertragung",
+   "text": "die Bedeutung der Reizbarkeit erläutern\ndie Reiz-Reaktions-Kette darstellen (adäquate Reize)\nprimäre und sekundäre Sinneszellen sowie Sinnesnervenzellen unterscheiden\nden Zusammenhang von Bau und Funktion eines Neurons erläutern\nein Verfahren zur Bestimmung des Membranpotenzials beschreiben\ndas Zustandekommen und die Aufrechterhaltung des Ruhepotenzials erklären\nden Ablauf eines Aktionspotenzials sowie die Erregungsleitung an marklosen und markhaltigen Neuriten erläutern\nRezeptorpotenzial und Aktionspotenzial vergleichen\nden Aufbau und die Funktion einer erregenden chemischen Synapse beschreiben\nden Aufbau und die Funktion einer hemmenden chemischen Synapse beschreiben\ndie neuromuskuläre Synapse kennzeichnen"
+  },
+  {
+   "id": "th-bio-sekii-p054",
+   "topicCode": "4.1.2",
+   "title": "Informationsverarbeitung in Lebewesen – Muskelbewegungen als Reaktion",
+   "text": "den Mechanismus einer Muskelkontraktion (Gleitfilamenttheorie) beschreiben"
+  },
+  {
+   "id": "th-bio-sekii-p055",
+   "topicCode": "4.1.2",
+   "title": "Informationsverarbeitung in Lebewesen – Informationsverarbeitung und neuronale Plastizität",
+   "text": "den Bau des menschlichen Nervensystems beschreiben und die Funktionen benennen: • zentrales Nervensystem • peripheres Nervensystem • Sympathicus und Parasympathicus innerhalb des vegetativen Nervensystems\ndie Verrechnung von Informationen durch räumliche und zeitliche Summation erläutern (EPSP, IPSP)\nzelluläre Prozesse des Lernens (Verschaltungen, prä- und postsynaptische Veränderungen) erläutern\nden adaptiven Wert von Lernverhalten (Lernen am Modell) unter dem Aspekt einer Kosten-Nutzen-Analyse an einem Beispiel erläutern\nStörungen des neuronalen Systems an einem Beispiel (z. B. Depression, Multiple Sklerose) erläutern\nein neurophysiologisches Verfahren erläutern (z. B. EEG, PET)"
+  },
+  {
+   "id": "th-bio-sekii-p056",
+   "topicCode": "4.1.2",
+   "title": "Informationsverarbeitung in Lebewesen – Beeinflussung des Nervensystems: die Wirkung von Stoffen, welche die synaptische Erregungsübertragung beeinflussen, erläutern",
+   "text": "Synapsengifte\nMethylphenidat"
+  },
+  {
+   "id": "th-bio-sekii-p057",
+   "topicCode": "4.1.2",
+   "title": "Informationsverarbeitung in Lebewesen – Beeinflussung des Nervensystems",
+   "text": "die Wirkung von Drogen als Nervengifte mit Suchtpotenzial am Beispiel opiatähnlicher Stoffe erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p058",
+   "topicCode": "4.1.2",
+   "title": "Informationsverarbeitung in Lebewesen – Verschränkung hormoneller und neuronaler Steuerung",
+   "text": "Hormone als chemische Informationsüberträger kennzeichnen\ndie Hierarchie der Hormondrüsen darstellen\nWirkprinzipien endokriner Hormone (Zell- bzw. Gewebsspezifik, Bildung eines Hormon-Rezeptor-Komplexes, Auslösen spezifischer Zellantworten) erläutern\ndas Zusammenwirken von Hormonen bei der Steuerung und Regelung von Körpervorgängen am Beispiel der Blutzuckerregulation erläutern\ndas Zusammenwirken von Hormon-, Nerven- und Muskelsystem bei einer Stressreaktion (Fight-or-Flight) erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p059",
+   "topicCode": "4.1.2",
+   "title": "Informationsverarbeitung in Lebewesen – Reizbarkeit bei Pflanzen",
+   "text": "Informationsaufnahme und -weiterleitung bei Pflanzen und Tieren vergleichen"
+  },
+  {
+   "id": "th-bio-sekii-p060",
+   "topicCode": "4.1.2",
+   "title": "Informationsverarbeitung in Lebewesen – Reizbarkeit bei Pflanzen: Reaktionen erläutern",
+   "text": "Tropismen und Nastien\nBildung von Stoffen zur Abwehr von Herbivoren (direkte Schädigung, Anlocken von Prädatoren) und zur Warnung anderer Pflanzen"
+  },
+  {
+   "id": "th-bio-sekii-p061",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Einfluss von Umweltfaktoren auf Organismen: die Wirkung abiotischer Umweltfaktoren und die Angepasstheit der Ökotypen erläutern",
+   "text": "Wasser – Xero- und Hygrophyten\nTemperatur – ektotherme und endotherme Organismen; Anwendung der BERGMANNschen und der ALLENschen Regel"
+  },
+  {
+   "id": "th-bio-sekii-p062",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Einfluss von Umweltfaktoren auf Organismen",
+   "text": "die ökologische Potenz und den ökologischen Toleranzbereich erläutern sowie Toleranzkurven darstellen und interpretieren\ndie physiologische und ökologische Potenz sowie den physiologischen und ökologischen Toleranzbereich gegenüberstellen\neuryöke und stenöke Arten voneinander abgrenzen\ndie Funktion stenöker Arten als Bioindikatoren an Beispielen begründen\ndie ökologische Nische aus dem Konkurrenz-Vermeidungs-Prinzip ableiten"
+  },
+  {
+   "id": "th-bio-sekii-p063",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Einfluss von Umweltfaktoren auf Organismen: biotische Beziehungen erläutern",
+   "text": "intra- und interspezifische Konkurrenz\n• Symbiose • Parasitismus\nRäuber-Beute-Beziehung"
+  },
+  {
+   "id": "th-bio-sekii-p064",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Einfluss von Umweltfaktoren auf Organismen: biotische Beziehungen",
+   "text": "kritische Auseinandersetzung mit den Kategorien Symbiose und Parasitismus (Einfluss der Kosten-Nutzen-Bilanz)"
+  },
+  {
+   "id": "th-bio-sekii-p065",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Populationsökologie",
+   "text": "die Wirkung dichteabhängiger und dichteunabhängiger Faktoren auf die Population erläutern\ndie idealisierte Populationsentwicklung (exponentielles und logistisches Wachstum) darstellen\nFortpflanzungsstrategien (r-, k-Strategie) vergleichen"
+  },
+  {
+   "id": "th-bio-sekii-p066",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Struktur und Funktion von Ökosystemen",
+   "text": "ein Ökosystem als Einheit von Biotop und Biozönose darstellen\ndie relative Stabilität eines Ökosystems aufgrund der Fähigkeit zur Selbstregulation erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p067",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Struktur und Funktion von Ökosystemen: die räumliche und zeitliche Struktur von Ökosystemen an einem Beispiel erläutern",
+   "text": "• Stratifikation • Aspektfolge\nSukzession"
+  },
+  {
+   "id": "th-bio-sekii-p068",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Struktur und Funktion von Ökosystemen: stoffliche und energetische Beziehungen im Ökosystem erläutern",
+   "text": "Stoffkreislauf und Energiefluss zwischen Produzenten, Konsumenten und Destruenten (Trophieebenen)\nNahrungsnetz\nKohlenstoffkreislauf\nStickstoffkreislauf"
+  },
+  {
+   "id": "th-bio-sekii-p069",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Einfluss des Menschen auf Ökosysteme",
+   "text": "den Begriff Anthropozän definieren\nBesonderheiten (Struktur- und Biodiversität) urbaner Ökosysteme erläutern\nÖkosystemmanagement an einem Ökosystem erläutern und Maßnahmen begründen\nglobale Folgen anthropogener Beeinflussung beschreiben und Maßnahmen zur Reduzierung der Folgen bewerten: • anthropogen bedingter Treibhauseffekt\nden ökologischen Fußabdruck definieren und den eigenen ökologischen Fußabdruck bewerten"
+  },
+  {
+   "id": "th-bio-sekii-p070",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Einfluss des Menschen auf Ökosysteme: Ökosystemmanagement an einem Ökosystem erläutern und Maßnahmen begründen",
+   "text": "Erhalt anthropogen entstandener Vegetationsformen (z. B. offene Landschaften infolge Beweidung)\n• Renaturierung • Prinzip der ökologischen Nachhaltigkeit\nErhalt bzw. Steigerung der Biodiversität (z. B. Artendiversität) als ein Ziel der Ökosystementwicklung"
+  },
+  {
+   "id": "th-bio-sekii-p071",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Einfluss des Menschen auf Ökosysteme: globale Folgen anthropogener Beeinflussung beschreiben und Maßnahmen bewerten",
+   "text": "hormonartig wirkende Substanzen in der Umwelt (z. B. Inhaltsstoffe von bestimmten Kosmetika und Kunststoffen)"
+  },
+  {
+   "id": "th-bio-sekii-p072",
+   "topicCode": "4.1.3",
+   "title": "Lebewesen in ihrer Umwelt – Fachpraktisches Arbeiten: im Rahmen einer ökologischen Exkursion ein Ökosystem charakterisieren",
+   "text": "qualitative Erfassung von Arten\nErmittlung abiotischer Faktoren, z. B. Boden- und Wasserqualität, pH-Wert und Nitratgehalt\nquantitative Erfassung von Arten"
+  },
+  {
+   "id": "th-bio-sekii-p073",
+   "topicCode": "4.1.4.1",
+   "title": "Molekulargenetische Grundlagen des Lebens – Speicherung, Weitergabe und Realisierung der genetischen Information: die Speicherung genetischer Information erläutern",
+   "text": "Struktur und Funktion von DNA und RNA"
+  },
+  {
+   "id": "th-bio-sekii-p074",
+   "topicCode": "4.1.4.1",
+   "title": "Molekulargenetische Grundlagen des Lebens – Speicherung, Weitergabe und Realisierung der genetischen Information: die Weitergabe genetischer Information erläutern",
+   "text": "Ablauf der semikonservativen Replikation\nMitose und Zellzyklus\nMeiose, intra- und interchromosomale Rekombinationsmechanismen"
+  },
+  {
+   "id": "th-bio-sekii-p075",
+   "topicCode": "4.1.4.1",
+   "title": "Molekulargenetische Grundlagen des Lebens – Speicherung, Weitergabe und Realisierung der genetischen Information: die Realisierung der genetischen Information erläutern",
+   "text": "Eigenschaften des genetischen Codes\nAblauf von Transkription und Translation\nZusammenhang zwischen Proteinen als Genprodukte und Merkmalen"
+  },
+  {
+   "id": "th-bio-sekii-p076",
+   "topicCode": "4.1.4.1",
+   "title": "Molekulargenetische Grundlagen des Lebens – Speicherung, Weitergabe und Realisierung der genetischen Information",
+   "text": "Genmutation als eine Form der Veränderung der genetischen Information erläutern\nrelative Konstanz und Variabilität genetischer Information erklären"
+  },
+  {
+   "id": "th-bio-sekii-p077",
+   "topicCode": "4.1.4.1",
+   "title": "Molekulargenetische Grundlagen des Lebens – Speicherung, Weitergabe und Realisierung der genetischen Information: die Regulation der Genaktivität von Eukaryonten erläutern",
+   "text": "Transkriptionsfaktoren\nVeränderung des Epigenoms (Histonmodifikation durch Methylierung und Acetylierung)\nRNA-Interferenz"
+  },
+  {
+   "id": "th-bio-sekii-p078",
+   "topicCode": "4.1.4.1",
+   "title": "Molekulargenetische Grundlagen des Lebens – Humangenetik",
+   "text": "einer humangenetischen Beratung zugrunde liegende Methoden beschreiben und ihre Bedeutung erläutern\nGentherapie an einem Beispiel (z. B. In-vivo-Therapie bei Mukoviszidose) erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p079",
+   "topicCode": "4.1.4.1",
+   "title": "Molekulargenetische Grundlagen des Lebens – Humangenetik: humangenetischer Beratung zugrunde liegende Methoden",
+   "text": "Analyse von Familienstammbäumen (autosomal-dominante, autosomal-rezessive, gonosomal-rezessive Erbgänge)\nGentests (DNA-Sequenzanalyse und Sequenzvergleich)"
+  },
+  {
+   "id": "th-bio-sekii-p080",
+   "topicCode": "4.1.4.1",
+   "title": "Molekulargenetische Grundlagen des Lebens – Humangenetik: Aspekte der Tumorgenetik und Tumortherapie erläutern",
+   "text": "Spezifik von Krebszellen\nBedeutung von Onkogenen (Tumorgene)\nBedeutung von Anti-Onkogenen (Tumorsupressorgene)\nBedeutung der personalisierten Medizin für die Behandlung von Krebs"
+  },
+  {
+   "id": "th-bio-sekii-p081",
+   "topicCode": "4.1.4.1",
+   "title": "Molekulargenetische Grundlagen des Lebens – Gentechnik",
+   "text": "die Veränderung und den Einbau von DNA beim Gentransfer beschreiben\ndie Nutzung gentechnisch veränderter Organismen an einem Beispiel erläutern\ndie Anwendung gentechnischer Verfahren an einem Beispiel sachkritisch bewerten\ndas Prinzip von PCR und Gelelektrophorese beschreiben und ihre Bedeutung für Gentests erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p082",
+   "topicCode": "4.1.4.2",
+   "title": "Immunbiologie",
+   "text": "unspezifische und spezifische Immunabwehr vergleichen\nKrankheitserreger charakterisieren (z. B. Bakterien, Pilze, Viren)\naktive und passive Immunisierung vergleichen\ndas Prinzip m-RNA basierter Impfstoffe erläutern\nWirkmechanismen von Antibiotika an einem Beispiel erklären und den Einsatz von Antibiotika diskutieren\ndas Entstehen von Epidemien und Pandemien erläutern\nAllergie als Überempfindlichkeitsreaktion (Sensibilisierung, allergische Reaktion) beschreiben\ndie Bedeutung von Immunsuppression bei Gewebe- bzw. Organspenden erläutern"
+  },
+  {
+   "id": "th-bio-sekii-p083",
+   "topicCode": "4.1.4.2",
+   "title": "Immunbiologie – die spezifische Immunabwehr beschreiben",
+   "text": "Zellen des Immunsystems\nVerknüpfung der humoralen und zellulären Immunabwehr\nVariabilität der Antikörper"
+  },
+  {
+   "id": "th-bio-sekii-p084",
+   "topicCode": "4.1.4.3",
+   "title": "Entwicklung des Lebens – Entstehung und Entwicklung des Lebens: naturwissenschaftliche Erklärungsmodelle zur Entstehung des Lebens erläutern",
+   "text": "Ursuppentheorie (MILLER-UREY-Experiment)\nHyperzyklus"
+  },
+  {
+   "id": "th-bio-sekii-p085",
+   "topicCode": "4.1.4.3",
+   "title": "Entwicklung des Lebens – Entstehung und Entwicklung des Lebens: evolutionsbiologische Zusammenhänge erläutern",
+   "text": "Synthetische Evolutionstheorie – Zusammenwirken der Evolutionsfaktoren Rekombination, Mutation, Selektion, Isolation und Gendrift bei der Artbildung (populationsgenetischer Artbegriff)\nRolle von Variation, genetischer Biodiversität und reproduktiver Fitness\nKoevolution an einem Beispiel"
+  },
+  {
+   "id": "th-bio-sekii-p086",
+   "topicCode": "4.1.4.3",
+   "title": "Entwicklung des Lebens – Entstehung und Entwicklung des Lebens: Belege für die Evolutionstheorie erläutern",
+   "text": "molekularbiologische und anatomisch-morphologische Homologien\nKonvergenzen\nphylogenetische Stammbäume zur Verdeutlichung der evolutiven Entwicklung (ursprüngliche und abgeleitete Merkmale)\nEndosymbiontentheorie"
+  },
+  {
+   "id": "th-bio-sekii-p087",
+   "topicCode": "4.1.4.3",
+   "title": "Entwicklung des Lebens – Entstehung und Entwicklung des Lebens",
+   "text": "die Bedeutung der Viren für die Evolution (horizontale und vertikale Genübertragung, Auswirkung auf die Populationsregulation) erläutern\ndie Synthetische Evolutionstheorie von nicht-naturwissenschaftlichen Vorstellungen abgrenzen"
+  },
+  {
+   "id": "th-bio-sekii-p088",
+   "topicCode": "4.1.4.3",
+   "title": "Entwicklung des Lebens – Evolution des Menschen",
+   "text": "eine aktuelle Theorie des Ursprungs und der Verbreitungsgeschichte des heutigen Menschen erläutern\ndie Entwicklung des heutigen Menschen mithilfe eines vereinfachten Kladogramms unter Nutzung von fossilgeschichtlichen und genetischen Erkenntnissen belegen\nAspekte der kulturellen Evolution des Menschen darstellen, z. B.: • Werkzeugherstellung und -gebrauch • Entwicklung der Begriffssprache"
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "th-hinweise-007",
+   "passageId": "th-bio-sekii-p001",
+   "topicCode": "Hinweise",
+   "title": "zielgerichtetes Planen, selbstständiges Durchführen, Protokollieren bzw. Dokumentieren und Auswerten von …",
+   "description": "zielgerichtetes Planen, selbstständiges Durchführen, Protokollieren bzw. Dokumentieren und Auswerten von kriteriengeleiteten Betrachtungen/Beobachtungen, Untersuchungen und Experimenten",
+   "sourceText": "zielgerichtetes Planen, selbstständiges Durchführen, Protokollieren bzw. Dokumentieren und Auswerten von kriteriengeleiteten Betrachtungen/Beobachtungen, Untersuchungen und Experimenten",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11-12"
+   ]
+  },
+  {
+   "id": "th-hinweise-008",
+   "passageId": "th-bio-sekii-p001",
+   "topicCode": "Hinweise",
+   "title": "Anfertigen mikroskopischer Zeichnungen sowie Beschreiben und Interpretieren mikroskopischer Bilder",
+   "description": "Anfertigen mikroskopischer Zeichnungen sowie Beschreiben und Interpretieren mikroskopischer Bilder",
+   "sourceText": "Anfertigen mikroskopischer Zeichnungen sowie Beschreiben und Interpretieren mikroskopischer Bilder",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11-12"
+   ]
+  },
+  {
+   "id": "th-hinweise-009",
+   "passageId": "th-bio-sekii-p001",
+   "topicCode": "Hinweise",
+   "title": "qualitatives und quantitatives Erfassen von Arten",
+   "description": "qualitatives und quantitatives Erfassen von Arten",
+   "sourceText": "qualitatives und quantitatives Erfassen von Arten",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11-12"
+   ]
+  },
+  {
+   "id": "th-hinweise-010",
+   "passageId": "th-bio-sekii-p001",
+   "topicCode": "Hinweise",
+   "title": "sachgerechtes Verwenden erforderlicher Geräte, Chemikalien und Materialien",
+   "description": "sachgerechtes Verwenden erforderlicher Geräte, Chemikalien und Materialien",
+   "sourceText": "sachgerechtes Verwenden erforderlicher Geräte, Chemikalien und Materialien",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11-12"
+   ]
+  },
+  {
+   "id": "th-hinweise-011",
+   "passageId": "th-bio-sekii-p001",
+   "topicCode": "Hinweise",
+   "title": "Berücksichtigen des Variablengefüges und Vornehmen von Fehlerbetrachtungen",
+   "description": "Berücksichtigen des Variablengefüges und Vornehmen von Fehlerbetrachtungen",
+   "sourceText": "Berücksichtigen des Variablengefüges und Vornehmen von Fehlerbetrachtungen",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11-12"
+   ]
+  },
+  {
+   "id": "th-hinweise-012",
+   "passageId": "th-bio-sekii-p001",
+   "topicCode": "Hinweise",
+   "title": "Anwenden der experimentellen Methode",
+   "description": "Anwenden der experimentellen Methode",
+   "sourceText": "Anwenden der experimentellen Methode",
+   "sourceSpan": "S. 4, Hinweise",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 4, Hinweise",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11-12"
+   ]
+  },
+  {
+   "id": "th-3-001",
+   "passageId": "th-bio-sekii-p002",
+   "topicCode": "3",
+   "title": "die Aufnahme von Wasser und Kohlenstoffdioxid sowie den Transport von Stoffen in der Sprosspflanze …",
+   "description": "die Aufnahme von Wasser und Kohlenstoffdioxid sowie den Transport von Stoffen in der Sprosspflanze erklären (Diffusion, Osmose, Kapillarität, Transpirationssog)",
+   "sourceText": "die Aufnahme von Wasser und Kohlenstoffdioxid sowie den Transport von Stoffen in der Sprosspflanze erklären (Diffusion, Osmose, Kapillarität, Transpirationssog)",
+   "sourceSpan": "S. 32, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 32, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-002",
+   "passageId": "th-bio-sekii-p003",
+   "topicCode": "3",
+   "title": "durch Kohlenstoffdioxidgehalt der Luft bzw. Temperatur",
+   "description": "durch Kohlenstoffdioxidgehalt der Luft bzw. Temperatur",
+   "sourceText": "durch Kohlenstoffdioxidgehalt der Luft bzw. Temperatur",
+   "sourceSpan": "S. 33, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 33, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-003",
+   "passageId": "th-bio-sekii-p004",
+   "topicCode": "3",
+   "title": "Erhöhung des Kohlenstoffdioxidgehalts der Luft bzw. Gewährleistung einer optimalen Temperatur im Gewächshaus",
+   "description": "Erhöhung des Kohlenstoffdioxidgehalts der Luft bzw. Gewährleistung einer optimalen Temperatur im Gewächshaus",
+   "sourceText": "Erhöhung des Kohlenstoffdioxidgehalts der Luft bzw. Gewährleistung einer optimalen Temperatur im Gewächshaus",
+   "sourceSpan": "S. 33, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 33, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-004",
+   "passageId": "th-bio-sekii-p005",
+   "topicCode": "3",
+   "title": "durch Sauerstoffgehalt der Luft",
+   "description": "durch Sauerstoffgehalt der Luft",
+   "sourceText": "durch Sauerstoffgehalt der Luft",
+   "sourceSpan": "S. 33, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 33, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-005",
+   "passageId": "th-bio-sekii-p006",
+   "topicCode": "3",
+   "title": "Erhöhung des Kohlenstoffdioxidgehalts der Luft",
+   "description": "Erhöhung des Kohlenstoffdioxidgehalts der Luft",
+   "sourceText": "Erhöhung des Kohlenstoffdioxidgehalts der Luft",
+   "sourceSpan": "S. 33, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 33, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-006",
+   "passageId": "th-bio-sekii-p007",
+   "topicCode": "3",
+   "title": "den Bau von Pilz-Zellen mit dem Bau tierischer und pflanzlicher Zellen vergleichen",
+   "description": "den Bau von Pilz-Zellen mit dem Bau tierischer und pflanzlicher Zellen vergleichen",
+   "sourceText": "den Bau von Pilz-Zellen mit dem Bau tierischer und pflanzlicher Zellen vergleichen",
+   "sourceSpan": "S. 33, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 33, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-007",
+   "passageId": "th-bio-sekii-p007",
+   "topicCode": "3",
+   "title": "den Bau vielzelliger Pilze am Beispiel der Hutpilze darstellen",
+   "description": "den Bau vielzelliger Pilze am Beispiel der Hutpilze darstellen",
+   "sourceText": "den Bau vielzelliger Pilze am Beispiel der Hutpilze darstellen",
+   "sourceSpan": "S. 33, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 33, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-008",
+   "passageId": "th-bio-sekii-p008",
+   "topicCode": "3",
+   "title": "Pilze als heterotrophe Organismen",
+   "description": "Pilze als heterotrophe Organismen",
+   "sourceText": "Pilze als heterotrophe Organismen",
+   "sourceSpan": "S. 33, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 33, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-009",
+   "passageId": "th-bio-sekii-p008",
+   "topicCode": "3",
+   "title": "alkoholische Gärung am Beispiel der Bäckerhefe",
+   "description": "alkoholische Gärung am Beispiel der Bäckerhefe",
+   "sourceText": "alkoholische Gärung am Beispiel der Bäckerhefe",
+   "sourceSpan": "S. 33, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 33, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-010",
+   "passageId": "th-bio-sekii-p009",
+   "topicCode": "3",
+   "title": "Stoff- und Energiewechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren: • …",
+   "description": "Stoff- und Energiewechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren: • Assimilation - Autotrophie (Fotosynthese), Heterotrophie • Dissimilation - Zellatmung, Gärung",
+   "sourceText": "Stoff- und Energiewechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren: • Assimilation - Autotrophie (Fotosynthese), Heterotrophie • Dissimilation - Zellatmung, Gärung",
+   "sourceSpan": "S. 34, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 34, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-011",
+   "passageId": "th-bio-sekii-p009",
+   "topicCode": "3",
+   "title": "Zusammenhänge zwischen Assimilation und Dissimilation erläutern",
+   "description": "Zusammenhänge zwischen Assimilation und Dissimilation erläutern",
+   "sourceText": "Zusammenhänge zwischen Assimilation und Dissimilation erläutern",
+   "sourceSpan": "S. 34, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 34, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-012",
+   "passageId": "th-bio-sekii-p010",
+   "topicCode": "3",
+   "title": "Nachweis von Glucose, Protein und Fett als pflanzliche Inhaltsstoffe",
+   "description": "Nachweis von Glucose, Protein und Fett als pflanzliche Inhaltsstoffe",
+   "sourceText": "Nachweis von Glucose, Protein und Fett als pflanzliche Inhaltsstoffe",
+   "sourceSpan": "S. 34, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 34, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-013",
+   "passageId": "th-bio-sekii-p010",
+   "topicCode": "3",
+   "title": "Nachweis von Kohlenstoffdioxid als ein Reaktionsprodukt der Pflanzenatmung oder Gärung",
+   "description": "Nachweis von Kohlenstoffdioxid als ein Reaktionsprodukt der Pflanzenatmung oder Gärung",
+   "sourceText": "Nachweis von Kohlenstoffdioxid als ein Reaktionsprodukt der Pflanzenatmung oder Gärung",
+   "sourceSpan": "S. 34, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 34, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-014",
+   "passageId": "th-bio-sekii-p011",
+   "topicCode": "3",
+   "title": "• Symbiose • Parasitismus",
+   "description": "• Symbiose • Parasitismus",
+   "sourceText": "• Symbiose • Parasitismus",
+   "sourceSpan": "S. 34, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 34, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-015",
+   "passageId": "th-bio-sekii-p012",
+   "topicCode": "3",
+   "title": "relative Stabilität aufgrund der Fähigkeit zur Selbstregulation",
+   "description": "relative Stabilität aufgrund der Fähigkeit zur Selbstregulation",
+   "sourceText": "relative Stabilität aufgrund der Fähigkeit zur Selbstregulation",
+   "sourceSpan": "S. 35, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 35, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-016",
+   "passageId": "th-bio-sekii-p013",
+   "topicCode": "3",
+   "title": "die Beeinflussung der Stabilität von Ökosystemen durch Veränderung der Struktur- und Artenvielfalt (z. B. …",
+   "description": "die Beeinflussung der Stabilität von Ökosystemen durch Veränderung der Struktur- und Artenvielfalt (z. B. Monokultur, Renaturierung) begründen",
+   "sourceText": "die Beeinflussung der Stabilität von Ökosystemen durch Veränderung der Struktur- und Artenvielfalt (z. B. Monokultur, Renaturierung) begründen",
+   "sourceSpan": "S. 35, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 35, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-017",
+   "passageId": "th-bio-sekii-p014",
+   "topicCode": "3",
+   "title": "Laubblattquerschnitt von Lichtblatt und Schattenblatt (DP)",
+   "description": "Laubblattquerschnitt von Lichtblatt und Schattenblatt (DP)",
+   "sourceText": "Laubblattquerschnitt von Lichtblatt und Schattenblatt (DP)",
+   "sourceSpan": "S. 35, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 35, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-018",
+   "passageId": "th-bio-sekii-p015",
+   "topicCode": "3",
+   "title": "Zustandsformen des Chromatins",
+   "description": "Zustandsformen des Chromatins",
+   "sourceText": "Zustandsformen des Chromatins",
+   "sourceSpan": "S. 36, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 36, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-019",
+   "passageId": "th-bio-sekii-p015",
+   "topicCode": "3",
+   "title": "(Gonosomen und Autosomen)",
+   "description": "(Gonosomen und Autosomen)",
+   "sourceText": "(Gonosomen und Autosomen)",
+   "sourceSpan": "S. 36, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 36, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-020",
+   "passageId": "th-bio-sekii-p015",
+   "topicCode": "3",
+   "title": "Bedeutung der Experimente nach GRIFFITH und AVERY",
+   "description": "Bedeutung der Experimente nach GRIFFITH und AVERY",
+   "sourceText": "Bedeutung der Experimente nach GRIFFITH und AVERY",
+   "sourceSpan": "S. 36, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 36, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-021",
+   "passageId": "th-bio-sekii-p016",
+   "topicCode": "3",
+   "title": "semikonservative Replikation (Schema) unter Anwendung des Prinzips der komplementären Basenpaarung",
+   "description": "semikonservative Replikation (Schema) unter Anwendung des Prinzips der komplementären Basenpaarung",
+   "sourceText": "semikonservative Replikation (Schema) unter Anwendung des Prinzips der komplementären Basenpaarung",
+   "sourceSpan": "S. 36, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 36, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-022",
+   "passageId": "th-bio-sekii-p016",
+   "topicCode": "3",
+   "title": "die Bedeutung von Fehlerkontrolle und Reparatur",
+   "description": "die Bedeutung von Fehlerkontrolle und Reparatur",
+   "sourceText": "die Bedeutung von Fehlerkontrolle und Reparatur",
+   "sourceSpan": "S. 36, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 36, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-023",
+   "passageId": "th-bio-sekii-p017",
+   "topicCode": "3",
+   "title": "Zellzyklus mit Mitose (Bildung genetisch identischer diploider Zellen)",
+   "description": "Zellzyklus mit Mitose (Bildung genetisch identischer diploider Zellen)",
+   "sourceText": "Zellzyklus mit Mitose (Bildung genetisch identischer diploider Zellen)",
+   "sourceSpan": "S. 36, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 36, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-024",
+   "passageId": "th-bio-sekii-p017",
+   "topicCode": "3",
+   "title": "Keimzellenbildung durch Meiose (Entstehung variabler haploider Zellen)",
+   "description": "Keimzellenbildung durch Meiose (Entstehung variabler haploider Zellen)",
+   "sourceText": "Keimzellenbildung durch Meiose (Entstehung variabler haploider Zellen)",
+   "sourceSpan": "S. 36, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 36, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-025",
+   "passageId": "th-bio-sekii-p018",
+   "topicCode": "3",
+   "title": "die Bedeutung der 3. MENDELschen Regel erläutern",
+   "description": "die Bedeutung der 3. MENDELschen Regel erläutern",
+   "sourceText": "die Bedeutung der 3. MENDELschen Regel erläutern",
+   "sourceSpan": "S. 37, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 37, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-026",
+   "passageId": "th-bio-sekii-p018",
+   "topicCode": "3",
+   "title": "Anwenden der Begriffe Homo- und Heterozygotie sowie monohybride und dihybride Erbgänge",
+   "description": "Anwenden der Begriffe Homo- und Heterozygotie sowie monohybride und dihybride Erbgänge",
+   "sourceText": "Anwenden der Begriffe Homo- und Heterozygotie sowie monohybride und dihybride Erbgänge",
+   "sourceSpan": "S. 37, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 37, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-027",
+   "passageId": "th-bio-sekii-p019",
+   "topicCode": "3",
+   "title": "genetischer Code und dessen Eigenschaften",
+   "description": "genetischer Code und dessen Eigenschaften",
+   "sourceText": "genetischer Code und dessen Eigenschaften",
+   "sourceSpan": "S. 37, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 37, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-028",
+   "passageId": "th-bio-sekii-p019",
+   "topicCode": "3",
+   "title": "Proteinbiosynthese (Transkription, Translation unter Anwendung des Prinzips der komplementären Basenpaarung)",
+   "description": "Proteinbiosynthese (Transkription, Translation unter Anwendung des Prinzips der komplementären Basenpaarung)",
+   "sourceText": "Proteinbiosynthese (Transkription, Translation unter Anwendung des Prinzips der komplementären Basenpaarung)",
+   "sourceSpan": "S. 37, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 37, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-029",
+   "passageId": "th-bio-sekii-p020",
+   "topicCode": "3",
+   "title": "die Bedeutung von Proteinen (als Struktur- und Funktionsproteine) für die Ausbildung von Merkmalen erläutern",
+   "description": "die Bedeutung von Proteinen (als Struktur- und Funktionsproteine) für die Ausbildung von Merkmalen erläutern",
+   "sourceText": "die Bedeutung von Proteinen (als Struktur- und Funktionsproteine) für die Ausbildung von Merkmalen erläutern",
+   "sourceSpan": "S. 37, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 37, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-030",
+   "passageId": "th-bio-sekii-p021",
+   "topicCode": "3",
+   "title": "Mutation (Gen-, Chromosomen-, Genommutation; Ursachen, Folgen)",
+   "description": "Mutation (Gen-, Chromosomen-, Genommutation; Ursachen, Folgen)",
+   "sourceText": "Mutation (Gen-, Chromosomen-, Genommutation; Ursachen, Folgen)",
+   "sourceSpan": "S. 37, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 37, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-031",
+   "passageId": "th-bio-sekii-p022",
+   "topicCode": "3",
+   "title": "Ursachen erblich bedingter Erkrankungen nennen und Symptome beschreiben sowie Erbgänge (Analyse von …",
+   "description": "Ursachen erblich bedingter Erkrankungen nennen und Symptome beschreiben sowie Erbgänge (Analyse von Familienstammbäumen) ableiten: • gonosomal (z. B. Rot-Grün-Sehschwäche, Hämophilie) • autosomal (z. B. Mukoviszidose, PKU)",
+   "sourceText": "Ursachen erblich bedingter Erkrankungen nennen und Symptome beschreiben sowie Erbgänge (Analyse von Familienstammbäumen) ableiten: • gonosomal (z. B. Rot-Grün-Sehschwäche, Hämophilie) • autosomal (z. B. Mukoviszidose, PKU)",
+   "sourceSpan": "S. 37, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 37, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-032",
+   "passageId": "th-bio-sekii-p023",
+   "topicCode": "3",
+   "title": "die Bedeutung von Modellorganismen in der Genetik an einem Beispiel erläutern",
+   "description": "die Bedeutung von Modellorganismen in der Genetik an einem Beispiel erläutern",
+   "sourceText": "die Bedeutung von Modellorganismen in der Genetik an einem Beispiel erläutern",
+   "sourceSpan": "S. 38, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 38, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-033",
+   "passageId": "th-bio-sekii-p014",
+   "topicCode": "3",
+   "title": "Riesenchromosomen (DP oder FP) Mitosestadien (DP oder FP)",
+   "description": "Riesenchromosomen (DP oder FP) Mitosestadien (DP oder FP)",
+   "sourceText": "Riesenchromosomen (DP oder FP) Mitosestadien (DP oder FP)",
+   "sourceSpan": "S. 38, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 38, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-034",
+   "passageId": "th-bio-sekii-p024",
+   "topicCode": "3",
+   "title": "Wirken der Gendrift",
+   "description": "Wirken der Gendrift",
+   "sourceText": "Wirken der Gendrift",
+   "sourceSpan": "S. 38, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 38, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-3-035",
+   "passageId": "th-bio-sekii-p025",
+   "topicCode": "3",
+   "title": "die kulturelle und soziale Evolution des Menschen an Beispielen erläutern",
+   "description": "die kulturelle und soziale Evolution des Menschen an Beispielen erläutern",
+   "sourceText": "die kulturelle und soziale Evolution des Menschen an Beispielen erläutern",
+   "sourceSpan": "S. 39, 3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 39, 3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11S"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-001",
+   "passageId": "th-bio-sekii-p026",
+   "topicCode": "4.1.1.1",
+   "title": "die Zelle als offenes System und als Organisationseinheit, die alle Kennzeichen des Lebens aufweist, …",
+   "description": "die Zelle als offenes System und als Organisationseinheit, die alle Kennzeichen des Lebens aufweist, beschreiben",
+   "sourceText": "die Zelle als offenes System und als Organisationseinheit, die alle Kennzeichen des Lebens aufweist, beschreiben",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-002",
+   "passageId": "th-bio-sekii-p026",
+   "topicCode": "4.1.1.1",
+   "title": "Procyte und Eucyte hinsichtlich ihres Baus vergleichen",
+   "description": "Procyte und Eucyte hinsichtlich ihres Baus vergleichen",
+   "sourceText": "Procyte und Eucyte hinsichtlich ihres Baus vergleichen",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-003",
+   "passageId": "th-bio-sekii-p026",
+   "topicCode": "4.1.1.1",
+   "title": "den Zusammenhang zwischen Struktur und Funktion der Biomembran (Flüssig-Mosaik-Modell) erläutern",
+   "description": "den Zusammenhang zwischen Struktur und Funktion der Biomembran (Flüssig-Mosaik-Modell) erläutern",
+   "sourceText": "den Zusammenhang zwischen Struktur und Funktion der Biomembran (Flüssig-Mosaik-Modell) erläutern",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-004",
+   "passageId": "th-bio-sekii-p026",
+   "topicCode": "4.1.1.1",
+   "title": "die Bedeutung der Kompartimentierung erläutern",
+   "description": "die Bedeutung der Kompartimentierung erläutern",
+   "sourceText": "die Bedeutung der Kompartimentierung erläutern",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-005",
+   "passageId": "th-bio-sekii-p027",
+   "topicCode": "4.1.1.1",
+   "title": "Diffusion und Osmose",
+   "description": "Diffusion und Osmose",
+   "sourceText": "Diffusion und Osmose",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-006",
+   "passageId": "th-bio-sekii-p027",
+   "topicCode": "4.1.1.1",
+   "title": "Natrium-Kalium-Ionenpumpe",
+   "description": "Natrium-Kalium-Ionenpumpe",
+   "sourceText": "Natrium-Kalium-Ionenpumpe",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-007",
+   "passageId": "th-bio-sekii-p028",
+   "topicCode": "4.1.1.1",
+   "title": "Vergleich von einfacher und erleichterter Diffusion",
+   "description": "Vergleich von einfacher und erleichterter Diffusion",
+   "sourceText": "Vergleich von einfacher und erleichterter Diffusion",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-008",
+   "passageId": "th-bio-sekii-p028",
+   "topicCode": "4.1.1.1",
+   "title": "Vergleich von primär und sekundär aktiven Transportprozessen",
+   "description": "Vergleich von primär und sekundär aktiven Transportprozessen",
+   "sourceText": "Vergleich von primär und sekundär aktiven Transportprozessen",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-009",
+   "passageId": "th-bio-sekii-p026",
+   "topicCode": "4.1.1.1",
+   "title": "den vesikelvermittelten Stofftransport (Endo-, Exozytose) beschreiben",
+   "description": "den vesikelvermittelten Stofftransport (Endo-, Exozytose) beschreiben",
+   "sourceText": "den vesikelvermittelten Stofftransport (Endo-, Exozytose) beschreiben",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-010",
+   "passageId": "th-bio-sekii-p026",
+   "topicCode": "4.1.1.1",
+   "title": "den Membranfluss beschreiben",
+   "description": "den Membranfluss beschreiben",
+   "sourceText": "den Membranfluss beschreiben",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-011",
+   "passageId": "th-bio-sekii-p026",
+   "topicCode": "4.1.1.1",
+   "title": "die Wirkung einer hypotonischen, isotonischen und hypertonischen Außenlösung auf Zellen erklären",
+   "description": "die Wirkung einer hypotonischen, isotonischen und hypertonischen Außenlösung auf Zellen erklären",
+   "sourceText": "die Wirkung einer hypotonischen, isotonischen und hypertonischen Außenlösung auf Zellen erklären",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-012",
+   "passageId": "th-bio-sekii-p026",
+   "topicCode": "4.1.1.1",
+   "title": "Plasmolyse und Deplasmolyse erläutern",
+   "description": "Plasmolyse und Deplasmolyse erläutern",
+   "sourceText": "Plasmolyse und Deplasmolyse erläutern",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-013",
+   "passageId": "th-bio-sekii-p029",
+   "topicCode": "4.1.1.1",
+   "title": "Eucyte (FP), z. B. Küchenzwiebel, Mundschleimhaut (angefärbt)",
+   "description": "Eucyte (FP), z. B. Küchenzwiebel, Mundschleimhaut (angefärbt)",
+   "sourceText": "Eucyte (FP), z. B. Küchenzwiebel, Mundschleimhaut (angefärbt)",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-014",
+   "passageId": "th-bio-sekii-p030",
+   "topicCode": "4.1.1.1",
+   "title": "Plasmolyse in eukaryontischen Zellen (FP)",
+   "description": "Plasmolyse in eukaryontischen Zellen (FP)",
+   "sourceText": "Plasmolyse in eukaryontischen Zellen (FP)",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-015",
+   "passageId": "th-bio-sekii-p030",
+   "topicCode": "4.1.1.1",
+   "title": "Deplasmolyse in eukaryontischen Zellen (FP)",
+   "description": "Deplasmolyse in eukaryontischen Zellen (FP)",
+   "sourceText": "Deplasmolyse in eukaryontischen Zellen (FP)",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-1-016",
+   "passageId": "th-bio-sekii-p031",
+   "topicCode": "4.1.1.1",
+   "title": "Nachweis von pflanzlichen Zellinhaltsstoffen (Stärke, Glucose, Proteine)",
+   "description": "Nachweis von pflanzlichen Zellinhaltsstoffen (Stärke, Glucose, Proteine)",
+   "sourceText": "Nachweis von pflanzlichen Zellinhaltsstoffen (Stärke, Glucose, Proteine)",
+   "sourceSpan": "S. 46, 4.1.1.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 46, 4.1.1.1",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-001",
+   "passageId": "th-bio-sekii-p032",
+   "topicCode": "4.1.1.2",
+   "title": "Aufbau aus Apoenzym und Cofaktor",
+   "description": "Aufbau aus Apoenzym und Cofaktor",
+   "sourceText": "Aufbau aus Apoenzym und Cofaktor",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-002",
+   "passageId": "th-bio-sekii-p032",
+   "topicCode": "4.1.1.2",
+   "title": "Substrat- und Reaktionsspezifik",
+   "description": "Substrat- und Reaktionsspezifik",
+   "sourceText": "Substrat- und Reaktionsspezifik",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-003",
+   "passageId": "th-bio-sekii-p032",
+   "topicCode": "4.1.1.2",
+   "title": "Schlüssel-Schloss- Prinzip und Induced-fit-Modell",
+   "description": "Schlüssel-Schloss- Prinzip und Induced-fit-Modell",
+   "sourceText": "Schlüssel-Schloss- Prinzip und Induced-fit-Modell",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-004",
+   "passageId": "th-bio-sekii-p033",
+   "topicCode": "4.1.1.2",
+   "title": "Vergleich von Cosubstrat und prosthetischer Gruppe",
+   "description": "Vergleich von Cosubstrat und prosthetischer Gruppe",
+   "sourceText": "Vergleich von Cosubstrat und prosthetischer Gruppe",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-005",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "die Bedeutung eines Enzyms als Biokatalysator erläutern (Einfluss auf Aktivierungsenergie und …",
+   "description": "die Bedeutung eines Enzyms als Biokatalysator erläutern (Einfluss auf Aktivierungsenergie und Reaktionsgeschwindigkeit)",
+   "sourceText": "die Bedeutung eines Enzyms als Biokatalysator erläutern (Einfluss auf Aktivierungsenergie und Reaktionsgeschwindigkeit)",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-006",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "den Ablauf einer enzymatischen Reaktion erläutern",
+   "description": "den Ablauf einer enzymatischen Reaktion erläutern",
+   "sourceText": "den Ablauf einer enzymatischen Reaktion erläutern",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-007",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "den Einfluss der Temperatur auf die Enzymaktivität erklären",
+   "description": "den Einfluss der Temperatur auf die Enzymaktivität erklären",
+   "sourceText": "den Einfluss der Temperatur auf die Enzymaktivität erklären",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-008",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "den Einfluss des pH-Wertes auf die Enzymaktivität begründen",
+   "description": "den Einfluss des pH-Wertes auf die Enzymaktivität begründen",
+   "sourceText": "den Einfluss des pH-Wertes auf die Enzymaktivität begründen",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-009",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "den Einfluss der Substratkonzentration (Sättigungskurve) erklären",
+   "description": "den Einfluss der Substratkonzentration (Sättigungskurve) erklären",
+   "sourceText": "den Einfluss der Substratkonzentration (Sättigungskurve) erklären",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-010",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "den Einfluss von Schwermetall-Ionen auf die Enzymaktivität begründen",
+   "description": "den Einfluss von Schwermetall-Ionen auf die Enzymaktivität begründen",
+   "sourceText": "den Einfluss von Schwermetall-Ionen auf die Enzymaktivität begründen",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-011",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "den Mechanismus der kompetitiven Hemmung erläutern",
+   "description": "den Mechanismus der kompetitiven Hemmung erläutern",
+   "sourceText": "den Mechanismus der kompetitiven Hemmung erläutern",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-012",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "den Mechanismus der allosterischen Regulation erläutern",
+   "description": "den Mechanismus der allosterischen Regulation erläutern",
+   "sourceText": "den Mechanismus der allosterischen Regulation erläutern",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-013",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "das Prinzip enzymgesteuerter Syntheseketten mit Feedbackhemmung beschreiben",
+   "description": "das Prinzip enzymgesteuerter Syntheseketten mit Feedbackhemmung beschreiben",
+   "sourceText": "das Prinzip enzymgesteuerter Syntheseketten mit Feedbackhemmung beschreiben",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-014",
+   "passageId": "th-bio-sekii-p034",
+   "topicCode": "4.1.1.2",
+   "title": "die ökologische und ökonomische Bedeutung von Enzymen ableiten (z. B. Waschmittel, Lebensmittelherstellung)",
+   "description": "die ökologische und ökonomische Bedeutung von Enzymen ableiten (z. B. Waschmittel, Lebensmittelherstellung)",
+   "sourceText": "die ökologische und ökonomische Bedeutung von Enzymen ableiten (z. B. Waschmittel, Lebensmittelherstellung)",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-015",
+   "passageId": "th-bio-sekii-p035",
+   "topicCode": "4.1.1.2",
+   "title": "Enzymwirkung am Beispiel der Katalase",
+   "description": "Enzymwirkung am Beispiel der Katalase",
+   "sourceText": "Enzymwirkung am Beispiel der Katalase",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-2-016",
+   "passageId": "th-bio-sekii-p035",
+   "topicCode": "4.1.1.2",
+   "title": "Beeinflussung der Enzymaktivität durch Temperatur, pH-Wert und Schwermetall-Ionen",
+   "description": "Beeinflussung der Enzymaktivität durch Temperatur, pH-Wert und Schwermetall-Ionen",
+   "sourceText": "Beeinflussung der Enzymaktivität durch Temperatur, pH-Wert und Schwermetall-Ionen",
+   "sourceSpan": "S. 47, 4.1.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 47, 4.1.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-001",
+   "passageId": "th-bio-sekii-p036",
+   "topicCode": "4.1.1.3",
+   "title": "Redoxreaktionen als Reaktionen mit Elektronenübergang",
+   "description": "Redoxreaktionen als Reaktionen mit Elektronenübergang",
+   "sourceText": "Redoxreaktionen als Reaktionen mit Elektronenübergang",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-002",
+   "passageId": "th-bio-sekii-p036",
+   "topicCode": "4.1.1.3",
+   "title": "die Bedeutung der Wasserstoff übertragenden Coenzyme",
+   "description": "die Bedeutung der Wasserstoff übertragenden Coenzyme",
+   "sourceText": "die Bedeutung der Wasserstoff übertragenden Coenzyme",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-003",
+   "passageId": "th-bio-sekii-p037",
+   "topicCode": "4.1.1.3",
+   "title": "Aufbau eines Protonen-Gradienten",
+   "description": "Aufbau eines Protonen-Gradienten",
+   "sourceText": "Aufbau eines Protonen-Gradienten",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-004",
+   "passageId": "th-bio-sekii-p037",
+   "topicCode": "4.1.1.3",
+   "title": "prinzipielle Funktionsweise einer ATP-Synthase",
+   "description": "prinzipielle Funktionsweise einer ATP-Synthase",
+   "sourceText": "prinzipielle Funktionsweise einer ATP-Synthase",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-005",
+   "passageId": "th-bio-sekii-p037",
+   "topicCode": "4.1.1.3",
+   "title": "Bedeutung des ADP/ATP-Systems",
+   "description": "Bedeutung des ADP/ATP-Systems",
+   "sourceText": "Bedeutung des ADP/ATP-Systems",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-006",
+   "passageId": "th-bio-sekii-p038",
+   "topicCode": "4.1.1.3",
+   "title": "den Zusammenhang von Struktur und Funktion eines Laubblattes (Gewebe) und des Chloroplasten erläutern",
+   "description": "den Zusammenhang von Struktur und Funktion eines Laubblattes (Gewebe) und des Chloroplasten erläutern",
+   "sourceText": "den Zusammenhang von Struktur und Funktion eines Laubblattes (Gewebe) und des Chloroplasten erläutern",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-007",
+   "passageId": "th-bio-sekii-p038",
+   "topicCode": "4.1.1.3",
+   "title": "Chromatografie als Verfahren der Trennung der Fotosynthesepigmente beschreiben",
+   "description": "Chromatografie als Verfahren der Trennung der Fotosynthesepigmente beschreiben",
+   "sourceText": "Chromatografie als Verfahren der Trennung der Fotosynthesepigmente beschreiben",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-008",
+   "passageId": "th-bio-sekii-p038",
+   "topicCode": "4.1.1.3",
+   "title": "die Absorptionsspektren der Fotosynthesepigmente beschreiben und das Wirkungsspektrum der Fotosynthese …",
+   "description": "die Absorptionsspektren der Fotosynthesepigmente beschreiben und das Wirkungsspektrum der Fotosynthese begründen",
+   "sourceText": "die Absorptionsspektren der Fotosynthesepigmente beschreiben und das Wirkungsspektrum der Fotosynthese begründen",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-009",
+   "passageId": "th-bio-sekii-p039",
+   "topicCode": "4.1.1.3",
+   "title": "Umwandlung von Lichtenergie in chemische Energie des ATP mithilfe von Chlorophyll",
+   "description": "Umwandlung von Lichtenergie in chemische Energie des ATP mithilfe von Chlorophyll",
+   "sourceText": "Umwandlung von Lichtenergie in chemische Energie des ATP mithilfe von Chlorophyll",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-010",
+   "passageId": "th-bio-sekii-p039",
+   "topicCode": "4.1.1.3",
+   "title": "Bildung von coenzymgebundenem Wasserstoff als Reduktionsmittel",
+   "description": "Bildung von coenzymgebundenem Wasserstoff als Reduktionsmittel",
+   "sourceText": "Bildung von coenzymgebundenem Wasserstoff als Reduktionsmittel",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-011",
+   "passageId": "th-bio-sekii-p039",
+   "topicCode": "4.1.1.3",
+   "title": "Bildung von Sauerstoff",
+   "description": "Bildung von Sauerstoff",
+   "sourceText": "Bildung von Sauerstoff",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-012",
+   "passageId": "th-bio-sekii-p040",
+   "topicCode": "4.1.1.3",
+   "title": "Bedeutung und Funktion des Lichtsammelkomplexes",
+   "description": "Bedeutung und Funktion des Lichtsammelkomplexes",
+   "sourceText": "Bedeutung und Funktion des Lichtsammelkomplexes",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-013",
+   "passageId": "th-bio-sekii-p040",
+   "topicCode": "4.1.1.3",
+   "title": "energetisches Modell der Primärreaktion (Z-Schema) unter Einbeziehung der chemiosmotischen ATP-Bildung",
+   "description": "energetisches Modell der Primärreaktion (Z-Schema) unter Einbeziehung der chemiosmotischen ATP-Bildung",
+   "sourceText": "energetisches Modell der Primärreaktion (Z-Schema) unter Einbeziehung der chemiosmotischen ATP-Bildung",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-014",
+   "passageId": "th-bio-sekii-p041",
+   "topicCode": "4.1.1.3",
+   "title": "Sekundärreaktion (CALVIN-Zyklus) • Fixierung (Carboxylierung) • Reduktion (mit Abzweigung des …",
+   "description": "Sekundärreaktion (CALVIN-Zyklus) • Fixierung (Carboxylierung) • Reduktion (mit Abzweigung des fotosynthetischen Stoffgewinns) • Regeneration",
+   "sourceText": "Sekundärreaktion (CALVIN-Zyklus) • Fixierung (Carboxylierung) • Reduktion (mit Abzweigung des fotosynthetischen Stoffgewinns) • Regeneration",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-015",
+   "passageId": "th-bio-sekii-p042",
+   "topicCode": "4.1.1.3",
+   "title": "die Tracer-Methode zum Nachweis des bei der Fotosynthese aus Wasser gebildeten Sauerstoffs beschreiben",
+   "description": "die Tracer-Methode zum Nachweis des bei der Fotosynthese aus Wasser gebildeten Sauerstoffs beschreiben",
+   "sourceText": "die Tracer-Methode zum Nachweis des bei der Fotosynthese aus Wasser gebildeten Sauerstoffs beschreiben",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-016",
+   "passageId": "th-bio-sekii-p042",
+   "topicCode": "4.1.1.3",
+   "title": "den Zusammenhang der Primär- und Sekundärreaktion darstellen",
+   "description": "den Zusammenhang der Primär- und Sekundärreaktion darstellen",
+   "sourceText": "den Zusammenhang der Primär- und Sekundärreaktion darstellen",
+   "sourceSpan": "S. 48, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 48, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-017",
+   "passageId": "th-bio-sekii-p042",
+   "topicCode": "4.1.1.3",
+   "title": "die Summengleichung der Fotosynthese aufstellen",
+   "description": "die Summengleichung der Fotosynthese aufstellen",
+   "sourceText": "die Summengleichung der Fotosynthese aufstellen",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-018",
+   "passageId": "th-bio-sekii-p042",
+   "topicCode": "4.1.1.3",
+   "title": "die Bedeutung der Fotosynthese für die Pflanze und für weitere Lebewesen erläutern",
+   "description": "die Bedeutung der Fotosynthese für die Pflanze und für weitere Lebewesen erläutern",
+   "sourceText": "die Bedeutung der Fotosynthese für die Pflanze und für weitere Lebewesen erläutern",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-019",
+   "passageId": "th-bio-sekii-p042",
+   "topicCode": "4.1.1.3",
+   "title": "Untersuchungsergebnisse zur Abhängigkeit der Fotosynthese von abiotischer Faktoren interpretieren • Licht …",
+   "description": "Untersuchungsergebnisse zur Abhängigkeit der Fotosynthese von abiotischer Faktoren interpretieren • Licht • Kohlenstoffdioxidgehalt der Luft",
+   "sourceText": "Untersuchungsergebnisse zur Abhängigkeit der Fotosynthese von abiotischer Faktoren interpretieren • Licht • Kohlenstoffdioxidgehalt der Luft",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-020",
+   "passageId": "th-bio-sekii-p043",
+   "topicCode": "4.1.1.3",
+   "title": "Temperatur",
+   "description": "Temperatur",
+   "sourceText": "Temperatur",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-021",
+   "passageId": "th-bio-sekii-p042",
+   "topicCode": "4.1.1.3",
+   "title": "die Angepasstheit von C3- und C4-Pflanzen an den Standort vergleichen (Fixierung von Kohlenstoffdioxid)",
+   "description": "die Angepasstheit von C3- und C4-Pflanzen an den Standort vergleichen (Fixierung von Kohlenstoffdioxid)",
+   "sourceText": "die Angepasstheit von C3- und C4-Pflanzen an den Standort vergleichen (Fixierung von Kohlenstoffdioxid)",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-022",
+   "passageId": "th-bio-sekii-p044",
+   "topicCode": "4.1.1.3",
+   "title": "das Prinzip der Chemosynthese am Beispiel nitrifizierender Bakterien erläutern",
+   "description": "das Prinzip der Chemosynthese am Beispiel nitrifizierender Bakterien erläutern",
+   "sourceText": "das Prinzip der Chemosynthese am Beispiel nitrifizierender Bakterien erläutern",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-023",
+   "passageId": "th-bio-sekii-p045",
+   "topicCode": "4.1.1.3",
+   "title": "Aufnahme körperfremder organischer Stoffe",
+   "description": "Aufnahme körperfremder organischer Stoffe",
+   "sourceText": "Aufnahme körperfremder organischer Stoffe",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-024",
+   "passageId": "th-bio-sekii-p045",
+   "topicCode": "4.1.1.3",
+   "title": "enzymatische Hydrolyse und Resorption als Voraussetzung für den Aufbau körpereigener organischer Stoffe",
+   "description": "enzymatische Hydrolyse und Resorption als Voraussetzung für den Aufbau körpereigener organischer Stoffe",
+   "sourceText": "enzymatische Hydrolyse und Resorption als Voraussetzung für den Aufbau körpereigener organischer Stoffe",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-025",
+   "passageId": "th-bio-sekii-p046",
+   "topicCode": "4.1.1.3",
+   "title": "den Zusammenhang von Struktur und Funktion des Mitochondriums erläutern",
+   "description": "den Zusammenhang von Struktur und Funktion des Mitochondriums erläutern",
+   "sourceText": "den Zusammenhang von Struktur und Funktion des Mitochondriums erläutern",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-026",
+   "passageId": "th-bio-sekii-p046",
+   "topicCode": "4.1.1.3",
+   "title": "die Stoff- und Energiebilanz der Zellatmung erläutern: • Glykolyse • oxidative Decarboxylierung • …",
+   "description": "die Stoff- und Energiebilanz der Zellatmung erläutern: • Glykolyse • oxidative Decarboxylierung • Tricarbonsäurezyklus • Atmungskette",
+   "sourceText": "die Stoff- und Energiebilanz der Zellatmung erläutern: • Glykolyse • oxidative Decarboxylierung • Tricarbonsäurezyklus • Atmungskette",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-027",
+   "passageId": "th-bio-sekii-p047",
+   "topicCode": "4.1.1.3",
+   "title": "energetisches Modell der Atmungskette unter Einbeziehung der chemiosmotischen ATP-Bildung",
+   "description": "energetisches Modell der Atmungskette unter Einbeziehung der chemiosmotischen ATP-Bildung",
+   "sourceText": "energetisches Modell der Atmungskette unter Einbeziehung der chemiosmotischen ATP-Bildung",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-028",
+   "passageId": "th-bio-sekii-p048",
+   "topicCode": "4.1.1.3",
+   "title": "die Summengleichung der Zellatmung aufstellen",
+   "description": "die Summengleichung der Zellatmung aufstellen",
+   "sourceText": "die Summengleichung der Zellatmung aufstellen",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-029",
+   "passageId": "th-bio-sekii-p048",
+   "topicCode": "4.1.1.3",
+   "title": "Untersuchungsergebnisse zur Abhängigkeit der Zellatmung von abiotischen Faktoren interpretieren • …",
+   "description": "Untersuchungsergebnisse zur Abhängigkeit der Zellatmung von abiotischen Faktoren interpretieren • Temperatur • Sauerstoffgehalt der Luft • Kohlenstoffdioxid der Luft",
+   "sourceText": "Untersuchungsergebnisse zur Abhängigkeit der Zellatmung von abiotischen Faktoren interpretieren • Temperatur • Sauerstoffgehalt der Luft • Kohlenstoffdioxid der Luft",
+   "sourceSpan": "S. 49, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 49, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-030",
+   "passageId": "th-bio-sekii-p049",
+   "topicCode": "4.1.1.3",
+   "title": "Zellatmung und Gärungen (alkoholische Gärung und Milchsäuregärung) vergleichen: • Summengleichung • …",
+   "description": "Zellatmung und Gärungen (alkoholische Gärung und Milchsäuregärung) vergleichen: • Summengleichung • Bedingungen • Grad des Abbaus und der Energiefreisetzung",
+   "sourceText": "Zellatmung und Gärungen (alkoholische Gärung und Milchsäuregärung) vergleichen: • Summengleichung • Bedingungen • Grad des Abbaus und der Energiefreisetzung",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-031",
+   "passageId": "th-bio-sekii-p050",
+   "topicCode": "4.1.1.3",
+   "title": "Stoffwechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren",
+   "description": "Stoffwechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren",
+   "sourceText": "Stoffwechselvorgänge in einem Begriffssystem klassifizieren und die Begriffe definieren",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-032",
+   "passageId": "th-bio-sekii-p050",
+   "topicCode": "4.1.1.3",
+   "title": "Zusammenhänge zwischen Assimilation und Dissimilation erläutern",
+   "description": "Zusammenhänge zwischen Assimilation und Dissimilation erläutern",
+   "sourceText": "Zusammenhänge zwischen Assimilation und Dissimilation erläutern",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-033",
+   "passageId": "th-bio-sekii-p050",
+   "topicCode": "4.1.1.3",
+   "title": "die Bedeutung des Stoff- und Energiewechsels für den Organismus und im Stoffkreislauf erläutern",
+   "description": "die Bedeutung des Stoff- und Energiewechsels für den Organismus und im Stoffkreislauf erläutern",
+   "sourceText": "die Bedeutung des Stoff- und Energiewechsels für den Organismus und im Stoffkreislauf erläutern",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-034",
+   "passageId": "th-bio-sekii-p050",
+   "topicCode": "4.1.1.3",
+   "title": "die zentrale Bedeutung des Kohlenhydratstoffwechsels (Glykolyse, Tricarbonsäurezyklus) für den Auf- und …",
+   "description": "die zentrale Bedeutung des Kohlenhydratstoffwechsels (Glykolyse, Tricarbonsäurezyklus) für den Auf- und Abbau von Fetten und Proteinen erläutern",
+   "sourceText": "die zentrale Bedeutung des Kohlenhydratstoffwechsels (Glykolyse, Tricarbonsäurezyklus) für den Auf- und Abbau von Fetten und Proteinen erläutern",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-035",
+   "passageId": "th-bio-sekii-p051",
+   "topicCode": "4.1.1.3",
+   "title": "Laubblattquerschnitt (DP)",
+   "description": "Laubblattquerschnitt (DP)",
+   "sourceText": "Laubblattquerschnitt (DP)",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-036",
+   "passageId": "th-bio-sekii-p051",
+   "topicCode": "4.1.1.3",
+   "title": "chloroplastenhaltige Zellen (FP)",
+   "description": "chloroplastenhaltige Zellen (FP)",
+   "sourceText": "chloroplastenhaltige Zellen (FP)",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-037",
+   "passageId": "th-bio-sekii-p052",
+   "topicCode": "4.1.1.3",
+   "title": "Abhängigkeit der Fotosyntheserate von einem abiotischen Umweltfaktor",
+   "description": "Abhängigkeit der Fotosyntheserate von einem abiotischen Umweltfaktor",
+   "sourceText": "Abhängigkeit der Fotosyntheserate von einem abiotischen Umweltfaktor",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-038",
+   "passageId": "th-bio-sekii-p052",
+   "topicCode": "4.1.1.3",
+   "title": "Nachweis der enzymatischen Stärkespaltung",
+   "description": "Nachweis der enzymatischen Stärkespaltung",
+   "sourceText": "Nachweis der enzymatischen Stärkespaltung",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-1-3-039",
+   "passageId": "th-bio-sekii-p052",
+   "topicCode": "4.1.1.3",
+   "title": "Nachweis von Kohlenstoffdioxid als Endprodukt der alkoholischen Gärung",
+   "description": "Nachweis von Kohlenstoffdioxid als Endprodukt der alkoholischen Gärung",
+   "sourceText": "Nachweis von Kohlenstoffdioxid als Endprodukt der alkoholischen Gärung",
+   "sourceSpan": "S. 50, 4.1.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialExperiment",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-001",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "die Bedeutung der Reizbarkeit erläutern",
+   "description": "die Bedeutung der Reizbarkeit erläutern",
+   "sourceText": "die Bedeutung der Reizbarkeit erläutern",
+   "sourceSpan": "S. 50, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-002",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "die Reiz-Reaktions-Kette darstellen (adäquate Reize)",
+   "description": "die Reiz-Reaktions-Kette darstellen (adäquate Reize)",
+   "sourceText": "die Reiz-Reaktions-Kette darstellen (adäquate Reize)",
+   "sourceSpan": "S. 50, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-003",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "primäre und sekundäre Sinneszellen sowie Sinnesnervenzellen unterscheiden",
+   "description": "primäre und sekundäre Sinneszellen sowie Sinnesnervenzellen unterscheiden",
+   "sourceText": "primäre und sekundäre Sinneszellen sowie Sinnesnervenzellen unterscheiden",
+   "sourceSpan": "S. 50, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-004",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "den Zusammenhang von Bau und Funktion eines Neurons erläutern",
+   "description": "den Zusammenhang von Bau und Funktion eines Neurons erläutern",
+   "sourceText": "den Zusammenhang von Bau und Funktion eines Neurons erläutern",
+   "sourceSpan": "S. 50, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 50, 4.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-005",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "ein Verfahren zur Bestimmung des Membranpotenzials beschreiben",
+   "description": "ein Verfahren zur Bestimmung des Membranpotenzials beschreiben",
+   "sourceText": "ein Verfahren zur Bestimmung des Membranpotenzials beschreiben",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-006",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "das Zustandekommen und die Aufrechterhaltung des Ruhepotenzials erklären",
+   "description": "das Zustandekommen und die Aufrechterhaltung des Ruhepotenzials erklären",
+   "sourceText": "das Zustandekommen und die Aufrechterhaltung des Ruhepotenzials erklären",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-007",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "den Ablauf eines Aktionspotenzials sowie die Erregungsleitung an marklosen und markhaltigen Neuriten erläutern",
+   "description": "den Ablauf eines Aktionspotenzials sowie die Erregungsleitung an marklosen und markhaltigen Neuriten erläutern",
+   "sourceText": "den Ablauf eines Aktionspotenzials sowie die Erregungsleitung an marklosen und markhaltigen Neuriten erläutern",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-008",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "Rezeptorpotenzial und Aktionspotenzial vergleichen",
+   "description": "Rezeptorpotenzial und Aktionspotenzial vergleichen",
+   "sourceText": "Rezeptorpotenzial und Aktionspotenzial vergleichen",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-009",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "den Aufbau und die Funktion einer erregenden chemischen Synapse beschreiben",
+   "description": "den Aufbau und die Funktion einer erregenden chemischen Synapse beschreiben",
+   "sourceText": "den Aufbau und die Funktion einer erregenden chemischen Synapse beschreiben",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-010",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "den Aufbau und die Funktion einer hemmenden chemischen Synapse beschreiben",
+   "description": "den Aufbau und die Funktion einer hemmenden chemischen Synapse beschreiben",
+   "sourceText": "den Aufbau und die Funktion einer hemmenden chemischen Synapse beschreiben",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-011",
+   "passageId": "th-bio-sekii-p053",
+   "topicCode": "4.1.2",
+   "title": "die neuromuskuläre Synapse kennzeichnen",
+   "description": "die neuromuskuläre Synapse kennzeichnen",
+   "sourceText": "die neuromuskuläre Synapse kennzeichnen",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-012",
+   "passageId": "th-bio-sekii-p054",
+   "topicCode": "4.1.2",
+   "title": "den Mechanismus einer Muskelkontraktion (Gleitfilamenttheorie) beschreiben",
+   "description": "den Mechanismus einer Muskelkontraktion (Gleitfilamenttheorie) beschreiben",
+   "sourceText": "den Mechanismus einer Muskelkontraktion (Gleitfilamenttheorie) beschreiben",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-013",
+   "passageId": "th-bio-sekii-p055",
+   "topicCode": "4.1.2",
+   "title": "den Bau des menschlichen Nervensystems beschreiben und die Funktionen benennen: • zentrales Nervensystem • …",
+   "description": "den Bau des menschlichen Nervensystems beschreiben und die Funktionen benennen: • zentrales Nervensystem • peripheres Nervensystem • Sympathicus und Parasympathicus innerhalb des vegetativen Nervensystems",
+   "sourceText": "den Bau des menschlichen Nervensystems beschreiben und die Funktionen benennen: • zentrales Nervensystem • peripheres Nervensystem • Sympathicus und Parasympathicus innerhalb des vegetativen Nervensystems",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-014",
+   "passageId": "th-bio-sekii-p055",
+   "topicCode": "4.1.2",
+   "title": "die Verrechnung von Informationen durch räumliche und zeitliche Summation erläutern (EPSP, IPSP)",
+   "description": "die Verrechnung von Informationen durch räumliche und zeitliche Summation erläutern (EPSP, IPSP)",
+   "sourceText": "die Verrechnung von Informationen durch räumliche und zeitliche Summation erläutern (EPSP, IPSP)",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-015",
+   "passageId": "th-bio-sekii-p055",
+   "topicCode": "4.1.2",
+   "title": "zelluläre Prozesse des Lernens (Verschaltungen, prä- und postsynaptische Veränderungen) erläutern",
+   "description": "zelluläre Prozesse des Lernens (Verschaltungen, prä- und postsynaptische Veränderungen) erläutern",
+   "sourceText": "zelluläre Prozesse des Lernens (Verschaltungen, prä- und postsynaptische Veränderungen) erläutern",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-016",
+   "passageId": "th-bio-sekii-p055",
+   "topicCode": "4.1.2",
+   "title": "den adaptiven Wert von Lernverhalten (Lernen am Modell) unter dem Aspekt einer Kosten-Nutzen-Analyse an …",
+   "description": "den adaptiven Wert von Lernverhalten (Lernen am Modell) unter dem Aspekt einer Kosten-Nutzen-Analyse an einem Beispiel erläutern",
+   "sourceText": "den adaptiven Wert von Lernverhalten (Lernen am Modell) unter dem Aspekt einer Kosten-Nutzen-Analyse an einem Beispiel erläutern",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-017",
+   "passageId": "th-bio-sekii-p055",
+   "topicCode": "4.1.2",
+   "title": "Störungen des neuronalen Systems an einem Beispiel (z. B. Depression, Multiple Sklerose) erläutern",
+   "description": "Störungen des neuronalen Systems an einem Beispiel (z. B. Depression, Multiple Sklerose) erläutern",
+   "sourceText": "Störungen des neuronalen Systems an einem Beispiel (z. B. Depression, Multiple Sklerose) erläutern",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-018",
+   "passageId": "th-bio-sekii-p055",
+   "topicCode": "4.1.2",
+   "title": "ein neurophysiologisches Verfahren erläutern (z. B. EEG, PET)",
+   "description": "ein neurophysiologisches Verfahren erläutern (z. B. EEG, PET)",
+   "sourceText": "ein neurophysiologisches Verfahren erläutern (z. B. EEG, PET)",
+   "sourceSpan": "S. 51, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 51, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-019",
+   "passageId": "th-bio-sekii-p056",
+   "topicCode": "4.1.2",
+   "title": "Synapsengifte",
+   "description": "Synapsengifte",
+   "sourceText": "Synapsengifte",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-020",
+   "passageId": "th-bio-sekii-p056",
+   "topicCode": "4.1.2",
+   "title": "Methylphenidat",
+   "description": "Methylphenidat",
+   "sourceText": "Methylphenidat",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-021",
+   "passageId": "th-bio-sekii-p057",
+   "topicCode": "4.1.2",
+   "title": "die Wirkung von Drogen als Nervengifte mit Suchtpotenzial am Beispiel opiatähnlicher Stoffe erläutern",
+   "description": "die Wirkung von Drogen als Nervengifte mit Suchtpotenzial am Beispiel opiatähnlicher Stoffe erläutern",
+   "sourceText": "die Wirkung von Drogen als Nervengifte mit Suchtpotenzial am Beispiel opiatähnlicher Stoffe erläutern",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-022",
+   "passageId": "th-bio-sekii-p058",
+   "topicCode": "4.1.2",
+   "title": "Hormone als chemische Informationsüberträger kennzeichnen",
+   "description": "Hormone als chemische Informationsüberträger kennzeichnen",
+   "sourceText": "Hormone als chemische Informationsüberträger kennzeichnen",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-023",
+   "passageId": "th-bio-sekii-p058",
+   "topicCode": "4.1.2",
+   "title": "die Hierarchie der Hormondrüsen darstellen",
+   "description": "die Hierarchie der Hormondrüsen darstellen",
+   "sourceText": "die Hierarchie der Hormondrüsen darstellen",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-024",
+   "passageId": "th-bio-sekii-p058",
+   "topicCode": "4.1.2",
+   "title": "Wirkprinzipien endokriner Hormone (Zell- bzw. Gewebsspezifik, Bildung eines Hormon-Rezeptor-Komplexes, …",
+   "description": "Wirkprinzipien endokriner Hormone (Zell- bzw. Gewebsspezifik, Bildung eines Hormon-Rezeptor-Komplexes, Auslösen spezifischer Zellantworten) erläutern",
+   "sourceText": "Wirkprinzipien endokriner Hormone (Zell- bzw. Gewebsspezifik, Bildung eines Hormon-Rezeptor-Komplexes, Auslösen spezifischer Zellantworten) erläutern",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-025",
+   "passageId": "th-bio-sekii-p058",
+   "topicCode": "4.1.2",
+   "title": "das Zusammenwirken von Hormonen bei der Steuerung und Regelung von Körpervorgängen am Beispiel der …",
+   "description": "das Zusammenwirken von Hormonen bei der Steuerung und Regelung von Körpervorgängen am Beispiel der Blutzuckerregulation erläutern",
+   "sourceText": "das Zusammenwirken von Hormonen bei der Steuerung und Regelung von Körpervorgängen am Beispiel der Blutzuckerregulation erläutern",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-026",
+   "passageId": "th-bio-sekii-p058",
+   "topicCode": "4.1.2",
+   "title": "das Zusammenwirken von Hormon-, Nerven- und Muskelsystem bei einer Stressreaktion (Fight-or-Flight) erläutern",
+   "description": "das Zusammenwirken von Hormon-, Nerven- und Muskelsystem bei einer Stressreaktion (Fight-or-Flight) erläutern",
+   "sourceText": "das Zusammenwirken von Hormon-, Nerven- und Muskelsystem bei einer Stressreaktion (Fight-or-Flight) erläutern",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-027",
+   "passageId": "th-bio-sekii-p059",
+   "topicCode": "4.1.2",
+   "title": "Informationsaufnahme und -weiterleitung bei Pflanzen und Tieren vergleichen",
+   "description": "Informationsaufnahme und -weiterleitung bei Pflanzen und Tieren vergleichen",
+   "sourceText": "Informationsaufnahme und -weiterleitung bei Pflanzen und Tieren vergleichen",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-028",
+   "passageId": "th-bio-sekii-p060",
+   "topicCode": "4.1.2",
+   "title": "Tropismen und Nastien",
+   "description": "Tropismen und Nastien",
+   "sourceText": "Tropismen und Nastien",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-2-029",
+   "passageId": "th-bio-sekii-p060",
+   "topicCode": "4.1.2",
+   "title": "Bildung von Stoffen zur Abwehr von Herbivoren (direkte Schädigung, Anlocken von Prädatoren) und zur …",
+   "description": "Bildung von Stoffen zur Abwehr von Herbivoren (direkte Schädigung, Anlocken von Prädatoren) und zur Warnung anderer Pflanzen",
+   "sourceText": "Bildung von Stoffen zur Abwehr von Herbivoren (direkte Schädigung, Anlocken von Prädatoren) und zur Warnung anderer Pflanzen",
+   "sourceSpan": "S. 52, 4.1.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 52, 4.1.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-001",
+   "passageId": "th-bio-sekii-p061",
+   "topicCode": "4.1.3",
+   "title": "Wasser – Xero- und Hygrophyten",
+   "description": "Wasser – Xero- und Hygrophyten",
+   "sourceText": "Wasser – Xero- und Hygrophyten",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-002",
+   "passageId": "th-bio-sekii-p061",
+   "topicCode": "4.1.3",
+   "title": "Temperatur – ektotherme und endotherme Organismen; Anwendung der BERGMANNschen und der ALLENschen Regel",
+   "description": "Temperatur – ektotherme und endotherme Organismen; Anwendung der BERGMANNschen und der ALLENschen Regel",
+   "sourceText": "Temperatur – ektotherme und endotherme Organismen; Anwendung der BERGMANNschen und der ALLENschen Regel",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-003",
+   "passageId": "th-bio-sekii-p062",
+   "topicCode": "4.1.3",
+   "title": "die ökologische Potenz und den ökologischen Toleranzbereich erläutern sowie Toleranzkurven darstellen und …",
+   "description": "die ökologische Potenz und den ökologischen Toleranzbereich erläutern sowie Toleranzkurven darstellen und interpretieren",
+   "sourceText": "die ökologische Potenz und den ökologischen Toleranzbereich erläutern sowie Toleranzkurven darstellen und interpretieren",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-004",
+   "passageId": "th-bio-sekii-p062",
+   "topicCode": "4.1.3",
+   "title": "die physiologische und ökologische Potenz sowie den physiologischen und ökologischen Toleranzbereich …",
+   "description": "die physiologische und ökologische Potenz sowie den physiologischen und ökologischen Toleranzbereich gegenüberstellen",
+   "sourceText": "die physiologische und ökologische Potenz sowie den physiologischen und ökologischen Toleranzbereich gegenüberstellen",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-005",
+   "passageId": "th-bio-sekii-p062",
+   "topicCode": "4.1.3",
+   "title": "euryöke und stenöke Arten voneinander abgrenzen",
+   "description": "euryöke und stenöke Arten voneinander abgrenzen",
+   "sourceText": "euryöke und stenöke Arten voneinander abgrenzen",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-006",
+   "passageId": "th-bio-sekii-p062",
+   "topicCode": "4.1.3",
+   "title": "die Funktion stenöker Arten als Bioindikatoren an Beispielen begründen",
+   "description": "die Funktion stenöker Arten als Bioindikatoren an Beispielen begründen",
+   "sourceText": "die Funktion stenöker Arten als Bioindikatoren an Beispielen begründen",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-007",
+   "passageId": "th-bio-sekii-p063",
+   "topicCode": "4.1.3",
+   "title": "intra- und interspezifische Konkurrenz",
+   "description": "intra- und interspezifische Konkurrenz",
+   "sourceText": "intra- und interspezifische Konkurrenz",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-008",
+   "passageId": "th-bio-sekii-p063",
+   "topicCode": "4.1.3",
+   "title": "• Symbiose • Parasitismus",
+   "description": "• Symbiose • Parasitismus",
+   "sourceText": "• Symbiose • Parasitismus",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-009",
+   "passageId": "th-bio-sekii-p063",
+   "topicCode": "4.1.3",
+   "title": "Räuber-Beute-Beziehung",
+   "description": "Räuber-Beute-Beziehung",
+   "sourceText": "Räuber-Beute-Beziehung",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-010",
+   "passageId": "th-bio-sekii-p064",
+   "topicCode": "4.1.3",
+   "title": "kritische Auseinandersetzung mit den Kategorien Symbiose und Parasitismus (Einfluss der Kosten-Nutzen-Bilanz)",
+   "description": "kritische Auseinandersetzung mit den Kategorien Symbiose und Parasitismus (Einfluss der Kosten-Nutzen-Bilanz)",
+   "sourceText": "kritische Auseinandersetzung mit den Kategorien Symbiose und Parasitismus (Einfluss der Kosten-Nutzen-Bilanz)",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-011",
+   "passageId": "th-bio-sekii-p062",
+   "topicCode": "4.1.3",
+   "title": "die ökologische Nische aus dem Konkurrenz-Vermeidungs-Prinzip ableiten",
+   "description": "die ökologische Nische aus dem Konkurrenz-Vermeidungs-Prinzip ableiten",
+   "sourceText": "die ökologische Nische aus dem Konkurrenz-Vermeidungs-Prinzip ableiten",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-012",
+   "passageId": "th-bio-sekii-p065",
+   "topicCode": "4.1.3",
+   "title": "die Wirkung dichteabhängiger und dichteunabhängiger Faktoren auf die Population erläutern",
+   "description": "die Wirkung dichteabhängiger und dichteunabhängiger Faktoren auf die Population erläutern",
+   "sourceText": "die Wirkung dichteabhängiger und dichteunabhängiger Faktoren auf die Population erläutern",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-013",
+   "passageId": "th-bio-sekii-p065",
+   "topicCode": "4.1.3",
+   "title": "die idealisierte Populationsentwicklung (exponentielles und logistisches Wachstum) darstellen",
+   "description": "die idealisierte Populationsentwicklung (exponentielles und logistisches Wachstum) darstellen",
+   "sourceText": "die idealisierte Populationsentwicklung (exponentielles und logistisches Wachstum) darstellen",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-014",
+   "passageId": "th-bio-sekii-p065",
+   "topicCode": "4.1.3",
+   "title": "Fortpflanzungsstrategien (r-, k-Strategie) vergleichen",
+   "description": "Fortpflanzungsstrategien (r-, k-Strategie) vergleichen",
+   "sourceText": "Fortpflanzungsstrategien (r-, k-Strategie) vergleichen",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-015",
+   "passageId": "th-bio-sekii-p066",
+   "topicCode": "4.1.3",
+   "title": "ein Ökosystem als Einheit von Biotop und Biozönose darstellen",
+   "description": "ein Ökosystem als Einheit von Biotop und Biozönose darstellen",
+   "sourceText": "ein Ökosystem als Einheit von Biotop und Biozönose darstellen",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-016",
+   "passageId": "th-bio-sekii-p067",
+   "topicCode": "4.1.3",
+   "title": "• Stratifikation • Aspektfolge",
+   "description": "• Stratifikation • Aspektfolge",
+   "sourceText": "• Stratifikation • Aspektfolge",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-017",
+   "passageId": "th-bio-sekii-p067",
+   "topicCode": "4.1.3",
+   "title": "Sukzession",
+   "description": "Sukzession",
+   "sourceText": "Sukzession",
+   "sourceSpan": "S. 53, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 53, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-018",
+   "passageId": "th-bio-sekii-p068",
+   "topicCode": "4.1.3",
+   "title": "Stoffkreislauf und Energiefluss zwischen Produzenten, Konsumenten und Destruenten (Trophieebenen)",
+   "description": "Stoffkreislauf und Energiefluss zwischen Produzenten, Konsumenten und Destruenten (Trophieebenen)",
+   "sourceText": "Stoffkreislauf und Energiefluss zwischen Produzenten, Konsumenten und Destruenten (Trophieebenen)",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-019",
+   "passageId": "th-bio-sekii-p068",
+   "topicCode": "4.1.3",
+   "title": "Nahrungsnetz",
+   "description": "Nahrungsnetz",
+   "sourceText": "Nahrungsnetz",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-020",
+   "passageId": "th-bio-sekii-p068",
+   "topicCode": "4.1.3",
+   "title": "Kohlenstoffkreislauf",
+   "description": "Kohlenstoffkreislauf",
+   "sourceText": "Kohlenstoffkreislauf",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-021",
+   "passageId": "th-bio-sekii-p068",
+   "topicCode": "4.1.3",
+   "title": "Stickstoffkreislauf",
+   "description": "Stickstoffkreislauf",
+   "sourceText": "Stickstoffkreislauf",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-022",
+   "passageId": "th-bio-sekii-p066",
+   "topicCode": "4.1.3",
+   "title": "die relative Stabilität eines Ökosystems aufgrund der Fähigkeit zur Selbstregulation erläutern",
+   "description": "die relative Stabilität eines Ökosystems aufgrund der Fähigkeit zur Selbstregulation erläutern",
+   "sourceText": "die relative Stabilität eines Ökosystems aufgrund der Fähigkeit zur Selbstregulation erläutern",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-023",
+   "passageId": "th-bio-sekii-p069",
+   "topicCode": "4.1.3",
+   "title": "den Begriff Anthropozän definieren",
+   "description": "den Begriff Anthropozän definieren",
+   "sourceText": "den Begriff Anthropozän definieren",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-024",
+   "passageId": "th-bio-sekii-p069",
+   "topicCode": "4.1.3",
+   "title": "Besonderheiten (Struktur- und Biodiversität) urbaner Ökosysteme erläutern",
+   "description": "Besonderheiten (Struktur- und Biodiversität) urbaner Ökosysteme erläutern",
+   "sourceText": "Besonderheiten (Struktur- und Biodiversität) urbaner Ökosysteme erläutern",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-025",
+   "passageId": "th-bio-sekii-p069",
+   "topicCode": "4.1.3",
+   "title": "Ökosystemmanagement an einem Ökosystem erläutern und Maßnahmen begründen",
+   "description": "Ökosystemmanagement an einem Ökosystem erläutern und Maßnahmen begründen",
+   "sourceText": "Ökosystemmanagement an einem Ökosystem erläutern und Maßnahmen begründen",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-026",
+   "passageId": "th-bio-sekii-p070",
+   "topicCode": "4.1.3",
+   "title": "Erhalt anthropogen entstandener Vegetationsformen (z. B. offene Landschaften infolge Beweidung)",
+   "description": "Erhalt anthropogen entstandener Vegetationsformen (z. B. offene Landschaften infolge Beweidung)",
+   "sourceText": "Erhalt anthropogen entstandener Vegetationsformen (z. B. offene Landschaften infolge Beweidung)",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-027",
+   "passageId": "th-bio-sekii-p070",
+   "topicCode": "4.1.3",
+   "title": "• Renaturierung • Prinzip der ökologischen Nachhaltigkeit",
+   "description": "• Renaturierung • Prinzip der ökologischen Nachhaltigkeit",
+   "sourceText": "• Renaturierung • Prinzip der ökologischen Nachhaltigkeit",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-028",
+   "passageId": "th-bio-sekii-p070",
+   "topicCode": "4.1.3",
+   "title": "Erhalt bzw. Steigerung der Biodiversität (z. B. Artendiversität) als ein Ziel der Ökosystementwicklung",
+   "description": "Erhalt bzw. Steigerung der Biodiversität (z. B. Artendiversität) als ein Ziel der Ökosystementwicklung",
+   "sourceText": "Erhalt bzw. Steigerung der Biodiversität (z. B. Artendiversität) als ein Ziel der Ökosystementwicklung",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-029",
+   "passageId": "th-bio-sekii-p069",
+   "topicCode": "4.1.3",
+   "title": "globale Folgen anthropogener Beeinflussung beschreiben und Maßnahmen zur Reduzierung der Folgen bewerten: …",
+   "description": "globale Folgen anthropogener Beeinflussung beschreiben und Maßnahmen zur Reduzierung der Folgen bewerten: • anthropogen bedingter Treibhauseffekt",
+   "sourceText": "globale Folgen anthropogener Beeinflussung beschreiben und Maßnahmen zur Reduzierung der Folgen bewerten: • anthropogen bedingter Treibhauseffekt",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-030",
+   "passageId": "th-bio-sekii-p071",
+   "topicCode": "4.1.3",
+   "title": "hormonartig wirkende Substanzen in der Umwelt (z. B. Inhaltsstoffe von bestimmten Kosmetika und Kunststoffen)",
+   "description": "hormonartig wirkende Substanzen in der Umwelt (z. B. Inhaltsstoffe von bestimmten Kosmetika und Kunststoffen)",
+   "sourceText": "hormonartig wirkende Substanzen in der Umwelt (z. B. Inhaltsstoffe von bestimmten Kosmetika und Kunststoffen)",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-031",
+   "passageId": "th-bio-sekii-p069",
+   "topicCode": "4.1.3",
+   "title": "den ökologischen Fußabdruck definieren und den eigenen ökologischen Fußabdruck bewerten",
+   "description": "den ökologischen Fußabdruck definieren und den eigenen ökologischen Fußabdruck bewerten",
+   "sourceText": "den ökologischen Fußabdruck definieren und den eigenen ökologischen Fußabdruck bewerten",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-032",
+   "passageId": "th-bio-sekii-p072",
+   "topicCode": "4.1.3",
+   "title": "qualitative Erfassung von Arten",
+   "description": "qualitative Erfassung von Arten",
+   "sourceText": "qualitative Erfassung von Arten",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-033",
+   "passageId": "th-bio-sekii-p072",
+   "topicCode": "4.1.3",
+   "title": "Ermittlung abiotischer Faktoren, z. B. Boden- und Wasserqualität, pH-Wert und Nitratgehalt",
+   "description": "Ermittlung abiotischer Faktoren, z. B. Boden- und Wasserqualität, pH-Wert und Nitratgehalt",
+   "sourceText": "Ermittlung abiotischer Faktoren, z. B. Boden- und Wasserqualität, pH-Wert und Nitratgehalt",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-3-034",
+   "passageId": "th-bio-sekii-p072",
+   "topicCode": "4.1.3",
+   "title": "quantitative Erfassung von Arten",
+   "description": "quantitative Erfassung von Arten",
+   "sourceText": "quantitative Erfassung von Arten",
+   "sourceSpan": "S. 54, 4.1.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 54, 4.1.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-001",
+   "passageId": "th-bio-sekii-p073",
+   "topicCode": "4.1.4.1",
+   "title": "Struktur und Funktion von DNA und RNA",
+   "description": "Struktur und Funktion von DNA und RNA",
+   "sourceText": "Struktur und Funktion von DNA und RNA",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-002",
+   "passageId": "th-bio-sekii-p074",
+   "topicCode": "4.1.4.1",
+   "title": "Ablauf der semikonservativen Replikation",
+   "description": "Ablauf der semikonservativen Replikation",
+   "sourceText": "Ablauf der semikonservativen Replikation",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-003",
+   "passageId": "th-bio-sekii-p074",
+   "topicCode": "4.1.4.1",
+   "title": "Mitose und Zellzyklus",
+   "description": "Mitose und Zellzyklus",
+   "sourceText": "Mitose und Zellzyklus",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-004",
+   "passageId": "th-bio-sekii-p074",
+   "topicCode": "4.1.4.1",
+   "title": "Meiose, intra- und interchromosomale Rekombinationsmechanismen",
+   "description": "Meiose, intra- und interchromosomale Rekombinationsmechanismen",
+   "sourceText": "Meiose, intra- und interchromosomale Rekombinationsmechanismen",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-005",
+   "passageId": "th-bio-sekii-p075",
+   "topicCode": "4.1.4.1",
+   "title": "Eigenschaften des genetischen Codes",
+   "description": "Eigenschaften des genetischen Codes",
+   "sourceText": "Eigenschaften des genetischen Codes",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-006",
+   "passageId": "th-bio-sekii-p075",
+   "topicCode": "4.1.4.1",
+   "title": "Ablauf von Transkription und Translation",
+   "description": "Ablauf von Transkription und Translation",
+   "sourceText": "Ablauf von Transkription und Translation",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-007",
+   "passageId": "th-bio-sekii-p075",
+   "topicCode": "4.1.4.1",
+   "title": "Zusammenhang zwischen Proteinen als Genprodukte und Merkmalen",
+   "description": "Zusammenhang zwischen Proteinen als Genprodukte und Merkmalen",
+   "sourceText": "Zusammenhang zwischen Proteinen als Genprodukte und Merkmalen",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-008",
+   "passageId": "th-bio-sekii-p076",
+   "topicCode": "4.1.4.1",
+   "title": "Genmutation als eine Form der Veränderung der genetischen Information erläutern",
+   "description": "Genmutation als eine Form der Veränderung der genetischen Information erläutern",
+   "sourceText": "Genmutation als eine Form der Veränderung der genetischen Information erläutern",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-009",
+   "passageId": "th-bio-sekii-p077",
+   "topicCode": "4.1.4.1",
+   "title": "Transkriptionsfaktoren",
+   "description": "Transkriptionsfaktoren",
+   "sourceText": "Transkriptionsfaktoren",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-010",
+   "passageId": "th-bio-sekii-p077",
+   "topicCode": "4.1.4.1",
+   "title": "Veränderung des Epigenoms (Histonmodifikation durch Methylierung und Acetylierung)",
+   "description": "Veränderung des Epigenoms (Histonmodifikation durch Methylierung und Acetylierung)",
+   "sourceText": "Veränderung des Epigenoms (Histonmodifikation durch Methylierung und Acetylierung)",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-011",
+   "passageId": "th-bio-sekii-p077",
+   "topicCode": "4.1.4.1",
+   "title": "RNA-Interferenz",
+   "description": "RNA-Interferenz",
+   "sourceText": "RNA-Interferenz",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-012",
+   "passageId": "th-bio-sekii-p076",
+   "topicCode": "4.1.4.1",
+   "title": "relative Konstanz und Variabilität genetischer Information erklären",
+   "description": "relative Konstanz und Variabilität genetischer Information erklären",
+   "sourceText": "relative Konstanz und Variabilität genetischer Information erklären",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-013",
+   "passageId": "th-bio-sekii-p078",
+   "topicCode": "4.1.4.1",
+   "title": "einer humangenetischen Beratung zugrunde liegende Methoden beschreiben und ihre Bedeutung erläutern",
+   "description": "einer humangenetischen Beratung zugrunde liegende Methoden beschreiben und ihre Bedeutung erläutern",
+   "sourceText": "einer humangenetischen Beratung zugrunde liegende Methoden beschreiben und ihre Bedeutung erläutern",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-014",
+   "passageId": "th-bio-sekii-p079",
+   "topicCode": "4.1.4.1",
+   "title": "Analyse von Familienstammbäumen (autosomal-dominante, autosomal-rezessive, gonosomal-rezessive Erbgänge)",
+   "description": "Analyse von Familienstammbäumen (autosomal-dominante, autosomal-rezessive, gonosomal-rezessive Erbgänge)",
+   "sourceText": "Analyse von Familienstammbäumen (autosomal-dominante, autosomal-rezessive, gonosomal-rezessive Erbgänge)",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-015",
+   "passageId": "th-bio-sekii-p079",
+   "topicCode": "4.1.4.1",
+   "title": "Gentests (DNA-Sequenzanalyse und Sequenzvergleich)",
+   "description": "Gentests (DNA-Sequenzanalyse und Sequenzvergleich)",
+   "sourceText": "Gentests (DNA-Sequenzanalyse und Sequenzvergleich)",
+   "sourceSpan": "S. 55, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 55, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-016",
+   "passageId": "th-bio-sekii-p078",
+   "topicCode": "4.1.4.1",
+   "title": "Gentherapie an einem Beispiel (z. B. In-vivo-Therapie bei Mukoviszidose) erläutern",
+   "description": "Gentherapie an einem Beispiel (z. B. In-vivo-Therapie bei Mukoviszidose) erläutern",
+   "sourceText": "Gentherapie an einem Beispiel (z. B. In-vivo-Therapie bei Mukoviszidose) erläutern",
+   "sourceSpan": "S. 56, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-017",
+   "passageId": "th-bio-sekii-p080",
+   "topicCode": "4.1.4.1",
+   "title": "Spezifik von Krebszellen",
+   "description": "Spezifik von Krebszellen",
+   "sourceText": "Spezifik von Krebszellen",
+   "sourceSpan": "S. 56, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-018",
+   "passageId": "th-bio-sekii-p080",
+   "topicCode": "4.1.4.1",
+   "title": "Bedeutung von Onkogenen (Tumorgene)",
+   "description": "Bedeutung von Onkogenen (Tumorgene)",
+   "sourceText": "Bedeutung von Onkogenen (Tumorgene)",
+   "sourceSpan": "S. 56, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-019",
+   "passageId": "th-bio-sekii-p080",
+   "topicCode": "4.1.4.1",
+   "title": "Bedeutung von Anti-Onkogenen (Tumorsupressorgene)",
+   "description": "Bedeutung von Anti-Onkogenen (Tumorsupressorgene)",
+   "sourceText": "Bedeutung von Anti-Onkogenen (Tumorsupressorgene)",
+   "sourceSpan": "S. 56, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-020",
+   "passageId": "th-bio-sekii-p080",
+   "topicCode": "4.1.4.1",
+   "title": "Bedeutung der personalisierten Medizin für die Behandlung von Krebs",
+   "description": "Bedeutung der personalisierten Medizin für die Behandlung von Krebs",
+   "sourceText": "Bedeutung der personalisierten Medizin für die Behandlung von Krebs",
+   "sourceSpan": "S. 56, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-021",
+   "passageId": "th-bio-sekii-p081",
+   "topicCode": "4.1.4.1",
+   "title": "die Veränderung und den Einbau von DNA beim Gentransfer beschreiben",
+   "description": "die Veränderung und den Einbau von DNA beim Gentransfer beschreiben",
+   "sourceText": "die Veränderung und den Einbau von DNA beim Gentransfer beschreiben",
+   "sourceSpan": "S. 56, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-022",
+   "passageId": "th-bio-sekii-p081",
+   "topicCode": "4.1.4.1",
+   "title": "die Nutzung gentechnisch veränderter Organismen an einem Beispiel erläutern",
+   "description": "die Nutzung gentechnisch veränderter Organismen an einem Beispiel erläutern",
+   "sourceText": "die Nutzung gentechnisch veränderter Organismen an einem Beispiel erläutern",
+   "sourceSpan": "S. 56, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-023",
+   "passageId": "th-bio-sekii-p081",
+   "topicCode": "4.1.4.1",
+   "title": "die Anwendung gentechnischer Verfahren an einem Beispiel sachkritisch bewerten",
+   "description": "die Anwendung gentechnischer Verfahren an einem Beispiel sachkritisch bewerten",
+   "sourceText": "die Anwendung gentechnischer Verfahren an einem Beispiel sachkritisch bewerten",
+   "sourceSpan": "S. 56, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-1-024",
+   "passageId": "th-bio-sekii-p081",
+   "topicCode": "4.1.4.1",
+   "title": "das Prinzip von PCR und Gelelektrophorese beschreiben und ihre Bedeutung für Gentests erläutern",
+   "description": "das Prinzip von PCR und Gelelektrophorese beschreiben und ihre Bedeutung für Gentests erläutern",
+   "sourceText": "das Prinzip von PCR und Gelelektrophorese beschreiben und ihre Bedeutung für Gentests erläutern",
+   "sourceSpan": "S. 56, 4.1.4.1",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.1",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-001",
+   "passageId": "th-bio-sekii-p082",
+   "topicCode": "4.1.4.2",
+   "title": "unspezifische und spezifische Immunabwehr vergleichen",
+   "description": "unspezifische und spezifische Immunabwehr vergleichen",
+   "sourceText": "unspezifische und spezifische Immunabwehr vergleichen",
+   "sourceSpan": "S. 56, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-002",
+   "passageId": "th-bio-sekii-p082",
+   "topicCode": "4.1.4.2",
+   "title": "Krankheitserreger charakterisieren (z. B. Bakterien, Pilze, Viren)",
+   "description": "Krankheitserreger charakterisieren (z. B. Bakterien, Pilze, Viren)",
+   "sourceText": "Krankheitserreger charakterisieren (z. B. Bakterien, Pilze, Viren)",
+   "sourceSpan": "S. 56, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-003",
+   "passageId": "th-bio-sekii-p083",
+   "topicCode": "4.1.4.2",
+   "title": "Zellen des Immunsystems",
+   "description": "Zellen des Immunsystems",
+   "sourceText": "Zellen des Immunsystems",
+   "sourceSpan": "S. 56, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-004",
+   "passageId": "th-bio-sekii-p083",
+   "topicCode": "4.1.4.2",
+   "title": "Verknüpfung der humoralen und zellulären Immunabwehr",
+   "description": "Verknüpfung der humoralen und zellulären Immunabwehr",
+   "sourceText": "Verknüpfung der humoralen und zellulären Immunabwehr",
+   "sourceSpan": "S. 56, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-005",
+   "passageId": "th-bio-sekii-p083",
+   "topicCode": "4.1.4.2",
+   "title": "Variabilität der Antikörper",
+   "description": "Variabilität der Antikörper",
+   "sourceText": "Variabilität der Antikörper",
+   "sourceSpan": "S. 56, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-006",
+   "passageId": "th-bio-sekii-p082",
+   "topicCode": "4.1.4.2",
+   "title": "aktive und passive Immunisierung vergleichen",
+   "description": "aktive und passive Immunisierung vergleichen",
+   "sourceText": "aktive und passive Immunisierung vergleichen",
+   "sourceSpan": "S. 56, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-007",
+   "passageId": "th-bio-sekii-p082",
+   "topicCode": "4.1.4.2",
+   "title": "das Prinzip m-RNA basierter Impfstoffe erläutern",
+   "description": "das Prinzip m-RNA basierter Impfstoffe erläutern",
+   "sourceText": "das Prinzip m-RNA basierter Impfstoffe erläutern",
+   "sourceSpan": "S. 56, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-008",
+   "passageId": "th-bio-sekii-p082",
+   "topicCode": "4.1.4.2",
+   "title": "Wirkmechanismen von Antibiotika an einem Beispiel erklären und den Einsatz von Antibiotika diskutieren",
+   "description": "Wirkmechanismen von Antibiotika an einem Beispiel erklären und den Einsatz von Antibiotika diskutieren",
+   "sourceText": "Wirkmechanismen von Antibiotika an einem Beispiel erklären und den Einsatz von Antibiotika diskutieren",
+   "sourceSpan": "S. 56, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 56, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-009",
+   "passageId": "th-bio-sekii-p082",
+   "topicCode": "4.1.4.2",
+   "title": "das Entstehen von Epidemien und Pandemien erläutern",
+   "description": "das Entstehen von Epidemien und Pandemien erläutern",
+   "sourceText": "das Entstehen von Epidemien und Pandemien erläutern",
+   "sourceSpan": "S. 57, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-010",
+   "passageId": "th-bio-sekii-p082",
+   "topicCode": "4.1.4.2",
+   "title": "Allergie als Überempfindlichkeitsreaktion (Sensibilisierung, allergische Reaktion) beschreiben",
+   "description": "Allergie als Überempfindlichkeitsreaktion (Sensibilisierung, allergische Reaktion) beschreiben",
+   "sourceText": "Allergie als Überempfindlichkeitsreaktion (Sensibilisierung, allergische Reaktion) beschreiben",
+   "sourceSpan": "S. 57, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-2-011",
+   "passageId": "th-bio-sekii-p082",
+   "topicCode": "4.1.4.2",
+   "title": "die Bedeutung von Immunsuppression bei Gewebe- bzw. Organspenden erläutern",
+   "description": "die Bedeutung von Immunsuppression bei Gewebe- bzw. Organspenden erläutern",
+   "sourceText": "die Bedeutung von Immunsuppression bei Gewebe- bzw. Organspenden erläutern",
+   "sourceSpan": "S. 57, 4.1.4.2",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.2",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-001",
+   "passageId": "th-bio-sekii-p084",
+   "topicCode": "4.1.4.3",
+   "title": "Ursuppentheorie (MILLER-UREY-Experiment)",
+   "description": "Ursuppentheorie (MILLER-UREY-Experiment)",
+   "sourceText": "Ursuppentheorie (MILLER-UREY-Experiment)",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-002",
+   "passageId": "th-bio-sekii-p084",
+   "topicCode": "4.1.4.3",
+   "title": "Hyperzyklus",
+   "description": "Hyperzyklus",
+   "sourceText": "Hyperzyklus",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-003",
+   "passageId": "th-bio-sekii-p085",
+   "topicCode": "4.1.4.3",
+   "title": "Synthetische Evolutionstheorie – Zusammenwirken der Evolutionsfaktoren Rekombination, Mutation, Selektion, …",
+   "description": "Synthetische Evolutionstheorie – Zusammenwirken der Evolutionsfaktoren Rekombination, Mutation, Selektion, Isolation und Gendrift bei der Artbildung (populationsgenetischer Artbegriff)",
+   "sourceText": "Synthetische Evolutionstheorie – Zusammenwirken der Evolutionsfaktoren Rekombination, Mutation, Selektion, Isolation und Gendrift bei der Artbildung (populationsgenetischer Artbegriff)",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-004",
+   "passageId": "th-bio-sekii-p085",
+   "topicCode": "4.1.4.3",
+   "title": "Rolle von Variation, genetischer Biodiversität und reproduktiver Fitness",
+   "description": "Rolle von Variation, genetischer Biodiversität und reproduktiver Fitness",
+   "sourceText": "Rolle von Variation, genetischer Biodiversität und reproduktiver Fitness",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-005",
+   "passageId": "th-bio-sekii-p085",
+   "topicCode": "4.1.4.3",
+   "title": "Koevolution an einem Beispiel",
+   "description": "Koevolution an einem Beispiel",
+   "sourceText": "Koevolution an einem Beispiel",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-006",
+   "passageId": "th-bio-sekii-p086",
+   "topicCode": "4.1.4.3",
+   "title": "molekularbiologische und anatomisch-morphologische Homologien",
+   "description": "molekularbiologische und anatomisch-morphologische Homologien",
+   "sourceText": "molekularbiologische und anatomisch-morphologische Homologien",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-007",
+   "passageId": "th-bio-sekii-p086",
+   "topicCode": "4.1.4.3",
+   "title": "Konvergenzen",
+   "description": "Konvergenzen",
+   "sourceText": "Konvergenzen",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-008",
+   "passageId": "th-bio-sekii-p086",
+   "topicCode": "4.1.4.3",
+   "title": "phylogenetische Stammbäume zur Verdeutlichung der evolutiven Entwicklung (ursprüngliche und abgeleitete …",
+   "description": "phylogenetische Stammbäume zur Verdeutlichung der evolutiven Entwicklung (ursprüngliche und abgeleitete Merkmale)",
+   "sourceText": "phylogenetische Stammbäume zur Verdeutlichung der evolutiven Entwicklung (ursprüngliche und abgeleitete Merkmale)",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-009",
+   "passageId": "th-bio-sekii-p086",
+   "topicCode": "4.1.4.3",
+   "title": "Endosymbiontentheorie",
+   "description": "Endosymbiontentheorie",
+   "sourceText": "Endosymbiontentheorie",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-010",
+   "passageId": "th-bio-sekii-p087",
+   "topicCode": "4.1.4.3",
+   "title": "die Bedeutung der Viren für die Evolution (horizontale und vertikale Genübertragung, Auswirkung auf die …",
+   "description": "die Bedeutung der Viren für die Evolution (horizontale und vertikale Genübertragung, Auswirkung auf die Populationsregulation) erläutern",
+   "sourceText": "die Bedeutung der Viren für die Evolution (horizontale und vertikale Genübertragung, Auswirkung auf die Populationsregulation) erläutern",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-011",
+   "passageId": "th-bio-sekii-p087",
+   "topicCode": "4.1.4.3",
+   "title": "die Synthetische Evolutionstheorie von nicht-naturwissenschaftlichen Vorstellungen abgrenzen",
+   "description": "die Synthetische Evolutionstheorie von nicht-naturwissenschaftlichen Vorstellungen abgrenzen",
+   "sourceText": "die Synthetische Evolutionstheorie von nicht-naturwissenschaftlichen Vorstellungen abgrenzen",
+   "sourceSpan": "S. 57, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 57, 4.1.4.3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-012",
+   "passageId": "th-bio-sekii-p088",
+   "topicCode": "4.1.4.3",
+   "title": "eine aktuelle Theorie des Ursprungs und der Verbreitungsgeschichte des heutigen Menschen erläutern",
+   "description": "eine aktuelle Theorie des Ursprungs und der Verbreitungsgeschichte des heutigen Menschen erläutern",
+   "sourceText": "eine aktuelle Theorie des Ursprungs und der Verbreitungsgeschichte des heutigen Menschen erläutern",
+   "sourceSpan": "S. 58, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 58, 4.1.4.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-013",
+   "passageId": "th-bio-sekii-p088",
+   "topicCode": "4.1.4.3",
+   "title": "die Entwicklung des heutigen Menschen mithilfe eines vereinfachten Kladogramms unter Nutzung von …",
+   "description": "die Entwicklung des heutigen Menschen mithilfe eines vereinfachten Kladogramms unter Nutzung von fossilgeschichtlichen und genetischen Erkenntnissen belegen",
+   "sourceText": "die Entwicklung des heutigen Menschen mithilfe eines vereinfachten Kladogramms unter Nutzung von fossilgeschichtlichen und genetischen Erkenntnissen belegen",
+   "sourceSpan": "S. 58, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 58, 4.1.4.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  },
+  {
+   "id": "th-4-1-4-3-014",
+   "passageId": "th-bio-sekii-p088",
+   "topicCode": "4.1.4.3",
+   "title": "Aspekte der kulturellen Evolution des Menschen darstellen, z. B.: • Werkzeugherstellung und -gebrauch • …",
+   "description": "Aspekte der kulturellen Evolution des Menschen darstellen, z. B.: • Werkzeugherstellung und -gebrauch • Entwicklung der Begriffssprache",
+   "sourceText": "Aspekte der kulturellen Evolution des Menschen darstellen, z. B.: • Werkzeugherstellung und -gebrauch • Entwicklung der Begriffssprache",
+   "sourceSpan": "S. 58, 4.1.4.3",
+   "sourceRef": "Thueringer Lehrplan Biologie fuer den Erwerb der allgemeinen Hochschulreife 2024, S. 58, 4.1.4.3",
+   "courseLevel": "LK",
+   "granularity": "officialCompetency",
+   "tags": [
+    "jurisdiction:DE-TH",
+    "stage:SekII",
+    "grade:11/12"
+   ]
+  }
+ ]
+}

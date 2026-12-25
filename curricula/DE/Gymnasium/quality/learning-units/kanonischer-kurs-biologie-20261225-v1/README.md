@@ -23,8 +23,10 @@ Gespeicherte Lernpläne bleiben gültig.
 
 **Bausteine.** Weg, Niveau und Abnahme jedes Bausteins hat Claude Sonnet 5.6 gelesen, unabhängig vom Bau. Die Belege liegen bei den [Bausteinen der Biologie](../../building-blocks/biologie/).
 
+**Zeilen der Länder.** Wie die amtlichen Zeilen neu gelesen wurden, steht in einer [eigenen Übersicht](zeilen-20261225-nachweise/README.md).
+
 ## Was offen bleibt
 
-- Der Durchgang im Chat steht für alle Bausteine noch aus.
-- Weitere amtliche Zeilen der Länder sollen genauer zugeordnet werden.
-- In vier Ländern stehen einzelne Lernziele der Oberstufe in der Ansicht für die Klassen 5 bis 10.
+- Für 950 amtliche Zeilen der Länder fehlt ein passendes Lernziel.
+- In einigen Ländern stehen einzelne Lernziele der Oberstufe in der Ansicht für die Klassen 5 bis 10.
+- Im Saarland gilt ab Klasse 7 die bisherige Zuordnung.

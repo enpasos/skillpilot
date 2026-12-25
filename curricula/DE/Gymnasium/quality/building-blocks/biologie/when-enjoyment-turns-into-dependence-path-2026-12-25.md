@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:7c0ea07d4f20814185646357d0fb17491b1161b7645debd0db8e6e54ada851cd
+Edition: sha256:e6c17f609f5aa1c633ca38d7760346d3a623e5cfaf16aa0569222b1c093f647e
 
 Path:
+- Goal text: confirmed. Goal 1 now asks to identify addiction risks in examples: Ari and Kim teach and practise it, A1 tests it on Toni. EN matches.
 - Goal 1: walkable; control, priority and continuation despite harm, no diagnosis, private answer.
 - Goal 2: walkable; cue–behaviour–reward cycle presented as a model, not inevitable.
 - Goal 3: walkable; life skills and if–then plan.
@@ -17,4 +18,4 @@ Must fix:
 
 Should improve:
 - English lesson 3 and exercise give Jo a gender ('her', 'She shakes her head'); German does not. Use 'Jo' or 'they'.
-- - English packet: goal-image descriptions appear in German; add English alt texts.
+- English packet: goal-image descriptions appear in German; add English alt texts.

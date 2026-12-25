@@ -3,6 +3,7 @@ Edition: sha256:cd5bc0b81afcfcf64246c51a6e2877baf852cfb46481091745a67a2d32bbd6a2
 
 Path:
 - Goal 1: walkable. Complexes, carriers, 4/0/4/2 protons, about four protons per ATP and step-wise energy checks are taught; lesson and exercise numbers are correct (50 and 48; 40, 24, 52; two protons; 24 protons).
+- Prior knowledge: The respiration goal asks to combine the per-glucose balances of the four stages at their sites (ATP, NADH, FADH2) and to explain that part of the energy is lost as heat; this gives NADH, FADH2, sites and overall balance for the energy steps of the chain; it carries the path.
 
 Closing task (all goal 1):
 - A1: own staircase with complexes and protons (92, 68, 72).

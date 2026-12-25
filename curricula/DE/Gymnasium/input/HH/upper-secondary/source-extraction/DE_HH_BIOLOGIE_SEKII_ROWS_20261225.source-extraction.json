@@ -1,0 +1,1456 @@
+{
+ "schemaVersion": 1,
+ "extractionId": "DE-HH-BIOLOGIE-SEKII-ROWS-20261225",
+ "title": "DE-HH - Biologie Oberstufe (Hamburg, alle verbindlichen Zeilen)",
+ "sourceLandscapeId": "a9b73458-6e4e-5fdb-a8cf-1ba18b15f1d6",
+ "jurisdiction": "DE-HH",
+ "subject": "Biologie",
+ "stage": "SekII",
+ "sourceDocument": {
+  "key": "HH-SekII",
+  "title": "Bildungsplan Studienstufe Biologie",
+  "official": true,
+  "url": "https://www.hamburg.de/resource/blob/123038/52efc40f9172394cea670444018b89a3/biologie-gyo-2022-data.pdf",
+  "role": "binding-core",
+  "path": "curricula/DE/Gymnasium/input/HH/biologie-20261225/biologie-gyo-2022-data.pdf",
+  "sha256": "d370c9db2e0c4d9b249ea3f93cb890f7628ceb7786b068e7dfa3b34856495246",
+  "edition": "2022"
+ },
+ "sourceDocuments": [
+  {
+   "key": "HH-SekII",
+   "title": "Bildungsplan Studienstufe Biologie",
+   "official": true,
+   "url": "https://www.hamburg.de/resource/blob/123038/52efc40f9172394cea670444018b89a3/biologie-gyo-2022-data.pdf",
+   "role": "binding-core",
+   "path": "curricula/DE/Gymnasium/input/HH/biologie-20261225/biologie-gyo-2022-data.pdf",
+   "sha256": "d370c9db2e0c4d9b249ea3f93cb890f7628ceb7786b068e7dfa3b34856495246",
+   "edition": "2022"
+  }
+ ],
+ "method": {
+  "passageExtraction": "The official text was read page by page; one passage per official section and topic.",
+  "sourceGoalExtraction": "One source goal per binding official row. Suggestions, examples and optional topics that the source marks as not binding are left out."
+ },
+ "expectedTopicCodes": [
+  "TB1",
+  "TB2",
+  "TB3",
+  "TB4"
+ ],
+ "qualityReview": {
+  "sourceGoalCountPeerBaseline": {
+   "accepted": true,
+   "details": "70 rows: every binding row of the source, read as a whole. The count follows the granularity of the official text."
+  }
+ },
+ "pipelineStatus": {
+  "version": 1,
+  "currentStep": "",
+  "steps": [
+   {
+    "id": "MAPPING-1",
+    "label": "Original-Lehrplanpassagen extrahiert",
+    "status": "complete",
+    "dependsOn": [],
+    "checks": [
+     {
+      "id": "official-source-extraction",
+      "label": "Der Auszug beruht auf dem amtlichen Text",
+      "passed": true,
+      "details": "Bildungsplan Studienstufe Biologie"
+     },
+     {
+      "id": "expected-topic-coverage",
+      "label": "Alle Abschnitte mit verbindlichen Zeilen sind vorhanden",
+      "passed": true,
+      "details": "4/4 Abschnitte"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-2",
+    "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1"
+    ],
+    "checks": [
+     {
+      "id": "source-goals-created",
+      "label": "Je verbindliche Zeile ein Source-Ziel",
+      "passed": true,
+      "details": "70 Source-Ziele"
+     },
+     {
+      "id": "source-goal-ids-unique",
+      "label": "Source-Ziel-IDs sind eindeutig",
+      "passed": true,
+      "details": "Doppelte IDs: -"
+     },
+     {
+      "id": "source-goals-reference-passages",
+      "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+      "passed": true,
+      "details": "Ohne Passage: -"
+     }
+    ]
+   },
+   {
+    "id": "MAPPING-3",
+    "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+    "status": "complete",
+    "dependsOn": [
+     "MAPPING-1",
+     "MAPPING-2"
+    ],
+    "checks": [
+     {
+      "id": "m3-review-file-present",
+      "label": "M3-Review-Datei ist vorhanden",
+      "passed": true,
+      "details": "curricula/DE/Gymnasium/mapping/DE-HH/upper-secondary/hh_biology_sekii_rows.row-reading-20261225.review.json"
+     },
+     {
+      "id": "m3-all-source-goals-reviewed",
+      "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+      "passed": true,
+      "details": "70/70; davon 0 mit offener Anforderung"
+     }
+    ]
+   }
+  ]
+ },
+ "passages": [
+  {
+   "id": "hh-bio-sekii-p001",
+   "topicCode": "TB1",
+   "title": "Leben und Energie – Grundlegende Zusammenhänge bei Stoffwechselwegen",
+   "text": "Zusammenhang von aufbauendem und abbauendem Stoffwechsel\nStoffwechselregulation auf Enzymebene: Struktur, Eigenschaften, Wirkungsweise und Regulation von Enzymen\nStofftransport zwischen Kompartimenten: passive und aktive Transportvorgänge an Membranen\nchemiosmotische ATP-Bildung\nRedoxreaktionen, Energieumwandlung, Energieentwertung, ATP/ADP-System"
+  },
+  {
+   "id": "hh-bio-sekii-p002",
+   "topicCode": "TB1",
+   "title": "Leben und Energie – Aufbauender Stoffwechsel",
+   "text": "funktionale Angepasstheiten: Blattaufbau, Feinbau Chloroplast, Absorptionsspektrum Chlorophyll, Wirkungsspektrum\nChromatografie, beispielsweise von Blattpigmenten\nAbhängigkeit der Fotosynthese von abiotischen Umweltfaktoren\nGrundprinzip der Fotoreaktion\nCalvin-Zyklus im Überblick: Fixierung, Reduktion, Regeneration\nZusammenhang von Primär- und Sekundärreaktionen"
+  },
+  {
+   "id": "hh-bio-sekii-p003",
+   "topicCode": "TB1",
+   "title": "Leben und Energie – Aufbauender Stoffwechsel (erhöhtes Anforderungsniveau)",
+   "text": "Lichtsammelkomplex\nEnergetisches Modell der Lichtreaktionen\nC4-Pflanzen\nTracer-Methode"
+  },
+  {
+   "id": "hh-bio-sekii-p004",
+   "topicCode": "TB1",
+   "title": "Leben und Energie – Abbauender Stoffwechsel",
+   "text": "Feinbau Mitochondrium\nZellatmung: Stoff- und Energiebilanz von Glykolyse und oxidativer Decarboxylierung, Tricarbonsäure-Zyklus und Atmungskette"
+  },
+  {
+   "id": "hh-bio-sekii-p005",
+   "topicCode": "TB1",
+   "title": "Leben und Energie – Abbauender Stoffwechsel (erhöhtes Anforderungsniveau)",
+   "text": "energetisches Modell der Atmungskette\nalkoholische Gärung und Milchsäuregärung"
+  },
+  {
+   "id": "hh-bio-sekii-p006",
+   "topicCode": "TB1",
+   "title": "Leben und Energie – Fachbegriffe",
+   "text": "die Assimilation, der Anabolismus, die Dissimilation, der Katabolismus, aerob, anaerob, autotroph, heterotroph, der (Bio-)Katalysator, exergonisch, endergonisch, das Induced-fit-Modell, die Wirkungsspezifität, die Substratspezifität, die kompetitive Hemmung, die allosterische Hemmung, die reversible/irreversible Hemmung, die Substratinduktion, die Endprodukthemmung, die Denaturierung, hydrophil, hydrophob, die Brownsche Molekularbewegung, die Diffusion, die Osmose, der Symport, der Antiport, der Uniport, die Chemiosmose, die Aktivierungsenergie"
+  },
+  {
+   "id": "hh-bio-sekii-p007",
+   "topicCode": "TB2",
+   "title": "Informationsverarbeitung in Lebewesen – Grundlagen der Informationsverarbeitung",
+   "text": "Bau und Funktionen von Nervenzellen\nPotenzialmessungen an Membranen\nRuhepotenzial, Aktionspotenzial\nkontinuierliche und saltatorische Erregungsleitung\nBau und Funktion von erregenden chemischen Synapsen\nStoffeinwirkung an Synapsen\nFunktionsweise neuromuskulärer Synapsen"
+  },
+  {
+   "id": "hh-bio-sekii-p008",
+   "topicCode": "TB2",
+   "title": "Informationsverarbeitung in Lebewesen – Grundlagen der Informationsverarbeitung (erhöhtes Anforderungsniveau)",
+   "text": "Rezeptorpotenzial\nprimäre und sekundäre Sinneszelle\nHormone: Wirkung von Hormonen, Verschränkung hormoneller und neuronaler Steuerung"
+  },
+  {
+   "id": "hh-bio-sekii-p009",
+   "topicCode": "TB2",
+   "title": "Informationsverarbeitung in Lebewesen – Neuronale Plastizität (erhöhtes Anforderungsniveau)",
+   "text": "Verrechnung: Funktion einer hemmenden Synapse, räumliche und zeitliche Summation\nStörungen des neuronalen Systems\nzelluläre Prozesse des Lernens\nneurophysiologische Verfahren"
+  },
+  {
+   "id": "hh-bio-sekii-p010",
+   "topicCode": "TB2",
+   "title": "Informationsverarbeitung in Lebewesen – Fachbegriffe",
+   "text": "das Membranpotenzial, die Depolarisation, die Repolarisation, die Hyperpolarisation, die Refraktärzeit"
+  },
+  {
+   "id": "hh-bio-sekii-p011",
+   "topicCode": "TB2",
+   "title": "Informationsverarbeitung in Lebewesen – Fachbegriffe (erhöhtes Anforderungsniveau)",
+   "text": "die laterale Inhibition, das exzitatorische postsynaptische Potenzial (EPSP), das inhibitorische postsynaptische Potenzial (IPSP)"
+  },
+  {
+   "id": "hh-bio-sekii-p012",
+   "topicCode": "TB3",
+   "title": "Lebewesen in ihrer Umwelt – Strukturen und Zusammenhänge in Ökosystemen",
+   "text": "Biotop und Biozönose: biotische und abiotische Faktoren\nEinfluss abiotischer Faktoren auf Organismen: Toleranzkurven, ökologische Potenz\nintra- und interspezifische Beziehungen: Konkurrenz, Parasitismus, Symbiose, Räuber-Beute-Beziehungen\nökologische Nische\nErfassung ökologischer Faktoren und qualitative Erfassung von Arten in einem Areal\nStoffkreislauf und Energiefluss in einem Ökosystem: Kohlenstoffkreislauf in einem Ökosystem, Trophiestufen, Nahrungsnetz"
+  },
+  {
+   "id": "hh-bio-sekii-p013",
+   "topicCode": "TB3",
+   "title": "Lebewesen in ihrer Umwelt – Strukturen und Zusammenhänge in Ökosystemen (erhöhtes Anforderungsniveau)",
+   "text": "quantitative Erfassung von Arten in einem Areal\nidealisierte Populationsentwicklung: exponentielles und logistisches Wachstum\nFortpflanzungsstrategien: r- und K-Strategien\nStickstoffkreislauf in einem Ökosystem"
+  },
+  {
+   "id": "hh-bio-sekii-p014",
+   "topicCode": "TB3",
+   "title": "Lebewesen in ihrer Umwelt – Einfluss des Menschen auf Ökosysteme, Nachhaltigkeit, Biodiversität",
+   "text": "Folgen des anthropogen bedingten Treibhauseffekts\nÖkosystemmanagement: Ursache-Wirkungs-Zusammenhänge, Erhaltungs- und Renaturierungsmaßnahmen, nachhaltige Nutzung, Bedeutung und Erhalt der Biodiversität"
+  },
+  {
+   "id": "hh-bio-sekii-p015",
+   "topicCode": "TB3",
+   "title": "Lebewesen in ihrer Umwelt – Einfluss des Menschen auf Ökosysteme (erhöhtes Anforderungsniveau)",
+   "text": "ökologischer Fußabdruck\nhormonartig wirkende Substanzen in der Umwelt"
+  },
+  {
+   "id": "hh-bio-sekii-p016",
+   "topicCode": "TB3",
+   "title": "Lebewesen in ihrer Umwelt – Fachbegriffe",
+   "text": "die Autökologie, die Synökologie, das physiologische Optimum, das Minimum, das Maximum, euryök, stenök, der Toleranzbereich, poikilotherm, homoiotherm, die Fundamentalnische, die Realnische, die Stellenäquivalenz, die Endosymbiose, die Ektosymbiose, die Population, die Lotka-Volterra-Beziehung, der Produzent, der Konsument, der Destruent, die ökologische Pyramide, die Ammonifikation, die Nitrifikation, die Sukzession"
+  },
+  {
+   "id": "hh-bio-sekii-p017",
+   "topicCode": "TB3",
+   "title": "Lebewesen in ihrer Umwelt – Fachbegriffe (erhöhtes Anforderungsniveau)",
+   "text": "die Populationsdichte, die Umweltkapazität, die dichteabhängigen und dichteunabhängigen Umweltfaktoren"
+  },
+  {
+   "id": "hh-bio-sekii-p018",
+   "topicCode": "TB4",
+   "title": "Vielfalt des Lebens – Grundlagen der Molekulargenetik und Gentechnik",
+   "text": "Regulation der Genaktivität bei Eukaryoten: Transkriptionsfaktoren, Modifikation des Epigenoms durch Methylierung\nZusammenhänge zwischen genetischem Material, Genprodukten und Merkmal\nGenmutationen\nGenetik menschlicher Erkrankungen: Familienstammbäume, Gentest und Beratung, Gentherapie"
+  },
+  {
+   "id": "hh-bio-sekii-p019",
+   "topicCode": "TB4",
+   "title": "Vielfalt des Lebens – Grundlagen der Molekulargenetik und Gentechnik (erhöhtes Anforderungsniveau)",
+   "text": "Modifikationen des Epigenoms: Histonmodifikation\nRNA-Interferenz\nKrebs: Krebszellen, Onkogene und Antionkogene, personalisierte Medizin\nPCR, Gelelektrophorese\nGentechnik: Veränderung und Einbau von DNA, gentechnisch veränderte Organismen, gentherapeutische Verfahren"
+  },
+  {
+   "id": "hh-bio-sekii-p020",
+   "topicCode": "TB4",
+   "title": "Vielfalt des Lebens – Evolution als Ursache von Biodiversität",
+   "text": "Belege für die Evolution: molekularbiologische Homologien\ngrundlegende Prinzipien der Evolution: Rekombination, Mutation, Selektion, Verwandtschaft, Variation, Fitness, Isolation, Drift, Artbildung, Biodiversität, Koevolution, populationsgenetischer Artbegriff\nadaptiver Wert von Verhalten: reproduktive Fitness, Kosten-Nutzen-Analyse\nsynthetische Evolutionstheorie: Abgrenzung von nichtnaturwissenschaftlichen Vorstellungen"
+  },
+  {
+   "id": "hh-bio-sekii-p021",
+   "topicCode": "TB4",
+   "title": "Vielfalt des Lebens – Evolution als Ursache von Biodiversität (erhöhtes Anforderungsniveau)",
+   "text": "Evolution des Menschen: Ursprung, Fossilgeschichte, Stammbäume und Verbreitung des heutigen Menschen\nkulturelle Evolution: Werkzeuggebrauch, Sprachentwicklung\nSozialverhalten bei Primaten: exogene und endogene Ursachen, Fortpflanzungsverhalten, reproduktive Fitness"
+  },
+  {
+   "id": "hh-bio-sekii-p022",
+   "topicCode": "TB4",
+   "title": "Vielfalt des Lebens – Fachbegriffe",
+   "text": "die Genexpression, das Spleißen, die Genmutation, die Chromosomenmutation, die Genommutation, das Crossing-over, die Silentmutation, die Missensemutation, die Nonsensemutation, der Rasterschub, dominant, rezessiv, autosomal, gonosomal, die adaptive Radiation, die allopatrische und die sympatrische Artbildung, der genetische Flaschenhals, die homologen Gene"
+  },
+  {
+   "id": "hh-bio-sekii-p023",
+   "topicCode": "TB4",
+   "title": "Vielfalt des Lebens – Fachbegriffe (erhöhtes Anforderungsniveau)",
+   "text": "die Apoptose, das Genome-Editing, die transgenen Organismen"
+  }
+ ],
+ "sourceGoals": [
+  {
+   "id": "hh-sekii-tb1-001",
+   "passageId": "hh-bio-sekii-p001",
+   "topicCode": "TB1",
+   "title": "Zusammenhang von aufbauendem und abbauendem Stoffwechsel",
+   "description": "Zusammenhang von aufbauendem und abbauendem Stoffwechsel",
+   "sourceText": "Zusammenhang von aufbauendem und abbauendem Stoffwechsel",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-002",
+   "passageId": "hh-bio-sekii-p001",
+   "topicCode": "TB1",
+   "title": "Stoffwechselregulation auf Enzymebene: Struktur, Eigenschaften, Wirkungsweise und Regulation von Enzymen",
+   "description": "Stoffwechselregulation auf Enzymebene: Struktur, Eigenschaften, Wirkungsweise und Regulation von Enzymen",
+   "sourceText": "Stoffwechselregulation auf Enzymebene: Struktur, Eigenschaften, Wirkungsweise und Regulation von Enzymen",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-003",
+   "passageId": "hh-bio-sekii-p001",
+   "topicCode": "TB1",
+   "title": "Stofftransport zwischen Kompartimenten: passive und aktive Transportvorgänge an Membranen",
+   "description": "Stofftransport zwischen Kompartimenten: passive und aktive Transportvorgänge an Membranen",
+   "sourceText": "Stofftransport zwischen Kompartimenten: passive und aktive Transportvorgänge an Membranen",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-004",
+   "passageId": "hh-bio-sekii-p001",
+   "topicCode": "TB1",
+   "title": "chemiosmotische ATP-Bildung",
+   "description": "chemiosmotische ATP-Bildung",
+   "sourceText": "chemiosmotische ATP-Bildung",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-005",
+   "passageId": "hh-bio-sekii-p001",
+   "topicCode": "TB1",
+   "title": "Redoxreaktionen, Energieumwandlung, Energieentwertung, ATP/ADP-System",
+   "description": "Redoxreaktionen, Energieumwandlung, Energieentwertung, ATP/ADP-System",
+   "sourceText": "Redoxreaktionen, Energieumwandlung, Energieentwertung, ATP/ADP-System",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-006",
+   "passageId": "hh-bio-sekii-p002",
+   "topicCode": "TB1",
+   "title": "funktionale Angepasstheiten: Blattaufbau, Feinbau Chloroplast, Absorptionsspektrum Chlorophyll, …",
+   "description": "funktionale Angepasstheiten: Blattaufbau, Feinbau Chloroplast, Absorptionsspektrum Chlorophyll, Wirkungsspektrum",
+   "sourceText": "funktionale Angepasstheiten: Blattaufbau, Feinbau Chloroplast, Absorptionsspektrum Chlorophyll, Wirkungsspektrum",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-007",
+   "passageId": "hh-bio-sekii-p002",
+   "topicCode": "TB1",
+   "title": "Chromatografie, beispielsweise von Blattpigmenten",
+   "description": "Chromatografie, beispielsweise von Blattpigmenten",
+   "sourceText": "Chromatografie, beispielsweise von Blattpigmenten",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-008",
+   "passageId": "hh-bio-sekii-p002",
+   "topicCode": "TB1",
+   "title": "Abhängigkeit der Fotosynthese von abiotischen Umweltfaktoren",
+   "description": "Abhängigkeit der Fotosynthese von abiotischen Umweltfaktoren",
+   "sourceText": "Abhängigkeit der Fotosynthese von abiotischen Umweltfaktoren",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-009",
+   "passageId": "hh-bio-sekii-p002",
+   "topicCode": "TB1",
+   "title": "Grundprinzip der Fotoreaktion",
+   "description": "Grundprinzip der Fotoreaktion",
+   "sourceText": "Grundprinzip der Fotoreaktion",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-010",
+   "passageId": "hh-bio-sekii-p002",
+   "topicCode": "TB1",
+   "title": "Calvin-Zyklus im Überblick: Fixierung, Reduktion, Regeneration",
+   "description": "Calvin-Zyklus im Überblick: Fixierung, Reduktion, Regeneration",
+   "sourceText": "Calvin-Zyklus im Überblick: Fixierung, Reduktion, Regeneration",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-011",
+   "passageId": "hh-bio-sekii-p002",
+   "topicCode": "TB1",
+   "title": "Zusammenhang von Primär- und Sekundärreaktionen",
+   "description": "Zusammenhang von Primär- und Sekundärreaktionen",
+   "sourceText": "Zusammenhang von Primär- und Sekundärreaktionen",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-012",
+   "passageId": "hh-bio-sekii-p003",
+   "topicCode": "TB1",
+   "title": "Lichtsammelkomplex",
+   "description": "Lichtsammelkomplex",
+   "sourceText": "Lichtsammelkomplex",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-013",
+   "passageId": "hh-bio-sekii-p003",
+   "topicCode": "TB1",
+   "title": "Energetisches Modell der Lichtreaktionen",
+   "description": "Energetisches Modell der Lichtreaktionen",
+   "sourceText": "Energetisches Modell der Lichtreaktionen",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-014",
+   "passageId": "hh-bio-sekii-p003",
+   "topicCode": "TB1",
+   "title": "C4-Pflanzen",
+   "description": "C4-Pflanzen",
+   "sourceText": "C4-Pflanzen",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-015",
+   "passageId": "hh-bio-sekii-p003",
+   "topicCode": "TB1",
+   "title": "Tracer-Methode",
+   "description": "Tracer-Methode",
+   "sourceText": "Tracer-Methode",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-016",
+   "passageId": "hh-bio-sekii-p004",
+   "topicCode": "TB1",
+   "title": "Feinbau Mitochondrium",
+   "description": "Feinbau Mitochondrium",
+   "sourceText": "Feinbau Mitochondrium",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-017",
+   "passageId": "hh-bio-sekii-p004",
+   "topicCode": "TB1",
+   "title": "Zellatmung: Stoff- und Energiebilanz von Glykolyse und oxidativer Decarboxylierung, Tricarbonsäure-Zyklus …",
+   "description": "Zellatmung: Stoff- und Energiebilanz von Glykolyse und oxidativer Decarboxylierung, Tricarbonsäure-Zyklus und Atmungskette",
+   "sourceText": "Zellatmung: Stoff- und Energiebilanz von Glykolyse und oxidativer Decarboxylierung, Tricarbonsäure-Zyklus und Atmungskette",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-018",
+   "passageId": "hh-bio-sekii-p005",
+   "topicCode": "TB1",
+   "title": "energetisches Modell der Atmungskette",
+   "description": "energetisches Modell der Atmungskette",
+   "sourceText": "energetisches Modell der Atmungskette",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-019",
+   "passageId": "hh-bio-sekii-p005",
+   "topicCode": "TB1",
+   "title": "alkoholische Gärung und Milchsäuregärung",
+   "description": "alkoholische Gärung und Milchsäuregärung",
+   "sourceText": "alkoholische Gärung und Milchsäuregärung",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb1-020",
+   "passageId": "hh-bio-sekii-p006",
+   "topicCode": "TB1",
+   "title": "die Assimilation, der Anabolismus, die Dissimilation, der Katabolismus, aerob, anaerob, autotroph, …",
+   "description": "die Assimilation, der Anabolismus, die Dissimilation, der Katabolismus, aerob, anaerob, autotroph, heterotroph, der (Bio-)Katalysator, exergonisch, endergonisch, das Induced-fit-Modell, die Wirkungsspezifität, die Substratspezifität, die kompetitive Hemmung, die allosterische Hemmung, die reversible/irreversible Hemmung, die Substratinduktion, die Endprodukthemmung, die Denaturierung, hydrophil, hydrophob, die Brownsche Molekularbewegung, die Diffusion, die Osmose, der Symport, der Antiport, der Uniport, die Chemiosmose, die Aktivierungsenergie",
+   "sourceText": "die Assimilation, der Anabolismus, die Dissimilation, der Katabolismus, aerob, anaerob, autotroph, heterotroph, der (Bio-)Katalysator, exergonisch, endergonisch, das Induced-fit-Modell, die Wirkungsspezifität, die Substratspezifität, die kompetitive Hemmung, die allosterische Hemmung, die reversible/irreversible Hemmung, die Substratinduktion, die Endprodukthemmung, die Denaturierung, hydrophil, hydrophob, die Brownsche Molekularbewegung, die Diffusion, die Osmose, der Symport, der Antiport, der Uniport, die Chemiosmose, die Aktivierungsenergie",
+   "sourceSpan": "S. 21, TB1",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 21, TB1",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-001",
+   "passageId": "hh-bio-sekii-p007",
+   "topicCode": "TB2",
+   "title": "Bau und Funktionen von Nervenzellen",
+   "description": "Bau und Funktionen von Nervenzellen",
+   "sourceText": "Bau und Funktionen von Nervenzellen",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-002",
+   "passageId": "hh-bio-sekii-p007",
+   "topicCode": "TB2",
+   "title": "Potenzialmessungen an Membranen",
+   "description": "Potenzialmessungen an Membranen",
+   "sourceText": "Potenzialmessungen an Membranen",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-003",
+   "passageId": "hh-bio-sekii-p007",
+   "topicCode": "TB2",
+   "title": "Ruhepotenzial, Aktionspotenzial",
+   "description": "Ruhepotenzial, Aktionspotenzial",
+   "sourceText": "Ruhepotenzial, Aktionspotenzial",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-004",
+   "passageId": "hh-bio-sekii-p007",
+   "topicCode": "TB2",
+   "title": "kontinuierliche und saltatorische Erregungsleitung",
+   "description": "kontinuierliche und saltatorische Erregungsleitung",
+   "sourceText": "kontinuierliche und saltatorische Erregungsleitung",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-005",
+   "passageId": "hh-bio-sekii-p007",
+   "topicCode": "TB2",
+   "title": "Bau und Funktion von erregenden chemischen Synapsen",
+   "description": "Bau und Funktion von erregenden chemischen Synapsen",
+   "sourceText": "Bau und Funktion von erregenden chemischen Synapsen",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-006",
+   "passageId": "hh-bio-sekii-p007",
+   "topicCode": "TB2",
+   "title": "Stoffeinwirkung an Synapsen",
+   "description": "Stoffeinwirkung an Synapsen",
+   "sourceText": "Stoffeinwirkung an Synapsen",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-007",
+   "passageId": "hh-bio-sekii-p007",
+   "topicCode": "TB2",
+   "title": "Funktionsweise neuromuskulärer Synapsen",
+   "description": "Funktionsweise neuromuskulärer Synapsen",
+   "sourceText": "Funktionsweise neuromuskulärer Synapsen",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-008",
+   "passageId": "hh-bio-sekii-p008",
+   "topicCode": "TB2",
+   "title": "Rezeptorpotenzial",
+   "description": "Rezeptorpotenzial",
+   "sourceText": "Rezeptorpotenzial",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-009",
+   "passageId": "hh-bio-sekii-p008",
+   "topicCode": "TB2",
+   "title": "primäre und sekundäre Sinneszelle",
+   "description": "primäre und sekundäre Sinneszelle",
+   "sourceText": "primäre und sekundäre Sinneszelle",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-010",
+   "passageId": "hh-bio-sekii-p008",
+   "topicCode": "TB2",
+   "title": "Hormone: Wirkung von Hormonen, Verschränkung hormoneller und neuronaler Steuerung",
+   "description": "Hormone: Wirkung von Hormonen, Verschränkung hormoneller und neuronaler Steuerung",
+   "sourceText": "Hormone: Wirkung von Hormonen, Verschränkung hormoneller und neuronaler Steuerung",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-011",
+   "passageId": "hh-bio-sekii-p009",
+   "topicCode": "TB2",
+   "title": "Verrechnung: Funktion einer hemmenden Synapse, räumliche und zeitliche Summation",
+   "description": "Verrechnung: Funktion einer hemmenden Synapse, räumliche und zeitliche Summation",
+   "sourceText": "Verrechnung: Funktion einer hemmenden Synapse, räumliche und zeitliche Summation",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-012",
+   "passageId": "hh-bio-sekii-p009",
+   "topicCode": "TB2",
+   "title": "Störungen des neuronalen Systems",
+   "description": "Störungen des neuronalen Systems",
+   "sourceText": "Störungen des neuronalen Systems",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-013",
+   "passageId": "hh-bio-sekii-p009",
+   "topicCode": "TB2",
+   "title": "zelluläre Prozesse des Lernens",
+   "description": "zelluläre Prozesse des Lernens",
+   "sourceText": "zelluläre Prozesse des Lernens",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-014",
+   "passageId": "hh-bio-sekii-p009",
+   "topicCode": "TB2",
+   "title": "neurophysiologische Verfahren",
+   "description": "neurophysiologische Verfahren",
+   "sourceText": "neurophysiologische Verfahren",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-015",
+   "passageId": "hh-bio-sekii-p010",
+   "topicCode": "TB2",
+   "title": "das Membranpotenzial, die Depolarisation, die Repolarisation, die Hyperpolarisation, die Refraktärzeit",
+   "description": "das Membranpotenzial, die Depolarisation, die Repolarisation, die Hyperpolarisation, die Refraktärzeit",
+   "sourceText": "das Membranpotenzial, die Depolarisation, die Repolarisation, die Hyperpolarisation, die Refraktärzeit",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb2-016",
+   "passageId": "hh-bio-sekii-p011",
+   "topicCode": "TB2",
+   "title": "die laterale Inhibition, das exzitatorische postsynaptische Potenzial (EPSP), das inhibitorische …",
+   "description": "die laterale Inhibition, das exzitatorische postsynaptische Potenzial (EPSP), das inhibitorische postsynaptische Potenzial (IPSP)",
+   "sourceText": "die laterale Inhibition, das exzitatorische postsynaptische Potenzial (EPSP), das inhibitorische postsynaptische Potenzial (IPSP)",
+   "sourceSpan": "S. 22, TB2",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 22, TB2",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-001",
+   "passageId": "hh-bio-sekii-p012",
+   "topicCode": "TB3",
+   "title": "Biotop und Biozönose: biotische und abiotische Faktoren",
+   "description": "Biotop und Biozönose: biotische und abiotische Faktoren",
+   "sourceText": "Biotop und Biozönose: biotische und abiotische Faktoren",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-002",
+   "passageId": "hh-bio-sekii-p012",
+   "topicCode": "TB3",
+   "title": "Einfluss abiotischer Faktoren auf Organismen: Toleranzkurven, ökologische Potenz",
+   "description": "Einfluss abiotischer Faktoren auf Organismen: Toleranzkurven, ökologische Potenz",
+   "sourceText": "Einfluss abiotischer Faktoren auf Organismen: Toleranzkurven, ökologische Potenz",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-003",
+   "passageId": "hh-bio-sekii-p012",
+   "topicCode": "TB3",
+   "title": "intra- und interspezifische Beziehungen: Konkurrenz, Parasitismus, Symbiose, Räuber-Beute-Beziehungen",
+   "description": "intra- und interspezifische Beziehungen: Konkurrenz, Parasitismus, Symbiose, Räuber-Beute-Beziehungen",
+   "sourceText": "intra- und interspezifische Beziehungen: Konkurrenz, Parasitismus, Symbiose, Räuber-Beute-Beziehungen",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-004",
+   "passageId": "hh-bio-sekii-p012",
+   "topicCode": "TB3",
+   "title": "ökologische Nische",
+   "description": "ökologische Nische",
+   "sourceText": "ökologische Nische",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-005",
+   "passageId": "hh-bio-sekii-p012",
+   "topicCode": "TB3",
+   "title": "Erfassung ökologischer Faktoren und qualitative Erfassung von Arten in einem Areal",
+   "description": "Erfassung ökologischer Faktoren und qualitative Erfassung von Arten in einem Areal",
+   "sourceText": "Erfassung ökologischer Faktoren und qualitative Erfassung von Arten in einem Areal",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-006",
+   "passageId": "hh-bio-sekii-p012",
+   "topicCode": "TB3",
+   "title": "Stoffkreislauf und Energiefluss in einem Ökosystem: Kohlenstoffkreislauf in einem Ökosystem, …",
+   "description": "Stoffkreislauf und Energiefluss in einem Ökosystem: Kohlenstoffkreislauf in einem Ökosystem, Trophiestufen, Nahrungsnetz",
+   "sourceText": "Stoffkreislauf und Energiefluss in einem Ökosystem: Kohlenstoffkreislauf in einem Ökosystem, Trophiestufen, Nahrungsnetz",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-007",
+   "passageId": "hh-bio-sekii-p013",
+   "topicCode": "TB3",
+   "title": "quantitative Erfassung von Arten in einem Areal",
+   "description": "quantitative Erfassung von Arten in einem Areal",
+   "sourceText": "quantitative Erfassung von Arten in einem Areal",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-008",
+   "passageId": "hh-bio-sekii-p013",
+   "topicCode": "TB3",
+   "title": "idealisierte Populationsentwicklung: exponentielles und logistisches Wachstum",
+   "description": "idealisierte Populationsentwicklung: exponentielles und logistisches Wachstum",
+   "sourceText": "idealisierte Populationsentwicklung: exponentielles und logistisches Wachstum",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-009",
+   "passageId": "hh-bio-sekii-p013",
+   "topicCode": "TB3",
+   "title": "Fortpflanzungsstrategien: r- und K-Strategien",
+   "description": "Fortpflanzungsstrategien: r- und K-Strategien",
+   "sourceText": "Fortpflanzungsstrategien: r- und K-Strategien",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-010",
+   "passageId": "hh-bio-sekii-p013",
+   "topicCode": "TB3",
+   "title": "Stickstoffkreislauf in einem Ökosystem",
+   "description": "Stickstoffkreislauf in einem Ökosystem",
+   "sourceText": "Stickstoffkreislauf in einem Ökosystem",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-011",
+   "passageId": "hh-bio-sekii-p014",
+   "topicCode": "TB3",
+   "title": "Folgen des anthropogen bedingten Treibhauseffekts",
+   "description": "Folgen des anthropogen bedingten Treibhauseffekts",
+   "sourceText": "Folgen des anthropogen bedingten Treibhauseffekts",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-012",
+   "passageId": "hh-bio-sekii-p014",
+   "topicCode": "TB3",
+   "title": "Ökosystemmanagement: Ursache-Wirkungs-Zusammenhänge, Erhaltungs- und Renaturierungsmaßnahmen, nachhaltige …",
+   "description": "Ökosystemmanagement: Ursache-Wirkungs-Zusammenhänge, Erhaltungs- und Renaturierungsmaßnahmen, nachhaltige Nutzung, Bedeutung und Erhalt der Biodiversität",
+   "sourceText": "Ökosystemmanagement: Ursache-Wirkungs-Zusammenhänge, Erhaltungs- und Renaturierungsmaßnahmen, nachhaltige Nutzung, Bedeutung und Erhalt der Biodiversität",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-013",
+   "passageId": "hh-bio-sekii-p015",
+   "topicCode": "TB3",
+   "title": "ökologischer Fußabdruck",
+   "description": "ökologischer Fußabdruck",
+   "sourceText": "ökologischer Fußabdruck",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-014",
+   "passageId": "hh-bio-sekii-p015",
+   "topicCode": "TB3",
+   "title": "hormonartig wirkende Substanzen in der Umwelt",
+   "description": "hormonartig wirkende Substanzen in der Umwelt",
+   "sourceText": "hormonartig wirkende Substanzen in der Umwelt",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-015",
+   "passageId": "hh-bio-sekii-p016",
+   "topicCode": "TB3",
+   "title": "die Autökologie, die Synökologie, das physiologische Optimum, das Minimum, das Maximum, euryök, stenök, …",
+   "description": "die Autökologie, die Synökologie, das physiologische Optimum, das Minimum, das Maximum, euryök, stenök, der Toleranzbereich, poikilotherm, homoiotherm, die Fundamentalnische, die Realnische, die Stellenäquivalenz, die Endosymbiose, die Ektosymbiose, die Population, die Lotka-Volterra-Beziehung, der Produzent, der Konsument, der Destruent, die ökologische Pyramide, die Ammonifikation, die Nitrifikation, die Sukzession",
+   "sourceText": "die Autökologie, die Synökologie, das physiologische Optimum, das Minimum, das Maximum, euryök, stenök, der Toleranzbereich, poikilotherm, homoiotherm, die Fundamentalnische, die Realnische, die Stellenäquivalenz, die Endosymbiose, die Ektosymbiose, die Population, die Lotka-Volterra-Beziehung, der Produzent, der Konsument, der Destruent, die ökologische Pyramide, die Ammonifikation, die Nitrifikation, die Sukzession",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb3-016",
+   "passageId": "hh-bio-sekii-p017",
+   "topicCode": "TB3",
+   "title": "die Populationsdichte, die Umweltkapazität, die dichteabhängigen und dichteunabhängigen Umweltfaktoren",
+   "description": "die Populationsdichte, die Umweltkapazität, die dichteabhängigen und dichteunabhängigen Umweltfaktoren",
+   "sourceText": "die Populationsdichte, die Umweltkapazität, die dichteabhängigen und dichteunabhängigen Umweltfaktoren",
+   "sourceSpan": "S. 23, TB3",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 23, TB3",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-001",
+   "passageId": "hh-bio-sekii-p018",
+   "topicCode": "TB4",
+   "title": "Regulation der Genaktivität bei Eukaryoten: Transkriptionsfaktoren, Modifikation des Epigenoms durch …",
+   "description": "Regulation der Genaktivität bei Eukaryoten: Transkriptionsfaktoren, Modifikation des Epigenoms durch Methylierung",
+   "sourceText": "Regulation der Genaktivität bei Eukaryoten: Transkriptionsfaktoren, Modifikation des Epigenoms durch Methylierung",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-002",
+   "passageId": "hh-bio-sekii-p018",
+   "topicCode": "TB4",
+   "title": "Zusammenhänge zwischen genetischem Material, Genprodukten und Merkmal",
+   "description": "Zusammenhänge zwischen genetischem Material, Genprodukten und Merkmal",
+   "sourceText": "Zusammenhänge zwischen genetischem Material, Genprodukten und Merkmal",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-003",
+   "passageId": "hh-bio-sekii-p018",
+   "topicCode": "TB4",
+   "title": "Genmutationen",
+   "description": "Genmutationen",
+   "sourceText": "Genmutationen",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-004",
+   "passageId": "hh-bio-sekii-p018",
+   "topicCode": "TB4",
+   "title": "Genetik menschlicher Erkrankungen: Familienstammbäume, Gentest und Beratung, Gentherapie",
+   "description": "Genetik menschlicher Erkrankungen: Familienstammbäume, Gentest und Beratung, Gentherapie",
+   "sourceText": "Genetik menschlicher Erkrankungen: Familienstammbäume, Gentest und Beratung, Gentherapie",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-005",
+   "passageId": "hh-bio-sekii-p019",
+   "topicCode": "TB4",
+   "title": "Modifikationen des Epigenoms: Histonmodifikation",
+   "description": "Modifikationen des Epigenoms: Histonmodifikation",
+   "sourceText": "Modifikationen des Epigenoms: Histonmodifikation",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-006",
+   "passageId": "hh-bio-sekii-p019",
+   "topicCode": "TB4",
+   "title": "RNA-Interferenz",
+   "description": "RNA-Interferenz",
+   "sourceText": "RNA-Interferenz",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-007",
+   "passageId": "hh-bio-sekii-p019",
+   "topicCode": "TB4",
+   "title": "Krebs: Krebszellen, Onkogene und Antionkogene, personalisierte Medizin",
+   "description": "Krebs: Krebszellen, Onkogene und Antionkogene, personalisierte Medizin",
+   "sourceText": "Krebs: Krebszellen, Onkogene und Antionkogene, personalisierte Medizin",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-008",
+   "passageId": "hh-bio-sekii-p019",
+   "topicCode": "TB4",
+   "title": "PCR, Gelelektrophorese",
+   "description": "PCR, Gelelektrophorese",
+   "sourceText": "PCR, Gelelektrophorese",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-009",
+   "passageId": "hh-bio-sekii-p019",
+   "topicCode": "TB4",
+   "title": "Gentechnik: Veränderung und Einbau von DNA, gentechnisch veränderte Organismen, gentherapeutische Verfahren",
+   "description": "Gentechnik: Veränderung und Einbau von DNA, gentechnisch veränderte Organismen, gentherapeutische Verfahren",
+   "sourceText": "Gentechnik: Veränderung und Einbau von DNA, gentechnisch veränderte Organismen, gentherapeutische Verfahren",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-010",
+   "passageId": "hh-bio-sekii-p020",
+   "topicCode": "TB4",
+   "title": "Belege für die Evolution: molekularbiologische Homologien",
+   "description": "Belege für die Evolution: molekularbiologische Homologien",
+   "sourceText": "Belege für die Evolution: molekularbiologische Homologien",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-011",
+   "passageId": "hh-bio-sekii-p020",
+   "topicCode": "TB4",
+   "title": "grundlegende Prinzipien der Evolution: Rekombination, Mutation, Selektion, Verwandtschaft, Variation, …",
+   "description": "grundlegende Prinzipien der Evolution: Rekombination, Mutation, Selektion, Verwandtschaft, Variation, Fitness, Isolation, Drift, Artbildung, Biodiversität, Koevolution, populationsgenetischer Artbegriff",
+   "sourceText": "grundlegende Prinzipien der Evolution: Rekombination, Mutation, Selektion, Verwandtschaft, Variation, Fitness, Isolation, Drift, Artbildung, Biodiversität, Koevolution, populationsgenetischer Artbegriff",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-012",
+   "passageId": "hh-bio-sekii-p020",
+   "topicCode": "TB4",
+   "title": "adaptiver Wert von Verhalten: reproduktive Fitness, Kosten-Nutzen-Analyse",
+   "description": "adaptiver Wert von Verhalten: reproduktive Fitness, Kosten-Nutzen-Analyse",
+   "sourceText": "adaptiver Wert von Verhalten: reproduktive Fitness, Kosten-Nutzen-Analyse",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-013",
+   "passageId": "hh-bio-sekii-p020",
+   "topicCode": "TB4",
+   "title": "synthetische Evolutionstheorie: Abgrenzung von nichtnaturwissenschaftlichen Vorstellungen",
+   "description": "synthetische Evolutionstheorie: Abgrenzung von nichtnaturwissenschaftlichen Vorstellungen",
+   "sourceText": "synthetische Evolutionstheorie: Abgrenzung von nichtnaturwissenschaftlichen Vorstellungen",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-014",
+   "passageId": "hh-bio-sekii-p021",
+   "topicCode": "TB4",
+   "title": "Evolution des Menschen: Ursprung, Fossilgeschichte, Stammbäume und Verbreitung des heutigen Menschen",
+   "description": "Evolution des Menschen: Ursprung, Fossilgeschichte, Stammbäume und Verbreitung des heutigen Menschen",
+   "sourceText": "Evolution des Menschen: Ursprung, Fossilgeschichte, Stammbäume und Verbreitung des heutigen Menschen",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-015",
+   "passageId": "hh-bio-sekii-p021",
+   "topicCode": "TB4",
+   "title": "kulturelle Evolution: Werkzeuggebrauch, Sprachentwicklung",
+   "description": "kulturelle Evolution: Werkzeuggebrauch, Sprachentwicklung",
+   "sourceText": "kulturelle Evolution: Werkzeuggebrauch, Sprachentwicklung",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-016",
+   "passageId": "hh-bio-sekii-p021",
+   "topicCode": "TB4",
+   "title": "Sozialverhalten bei Primaten: exogene und endogene Ursachen, Fortpflanzungsverhalten, reproduktive Fitness",
+   "description": "Sozialverhalten bei Primaten: exogene und endogene Ursachen, Fortpflanzungsverhalten, reproduktive Fitness",
+   "sourceText": "Sozialverhalten bei Primaten: exogene und endogene Ursachen, Fortpflanzungsverhalten, reproduktive Fitness",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-017",
+   "passageId": "hh-bio-sekii-p022",
+   "topicCode": "TB4",
+   "title": "die Genexpression, das Spleißen, die Genmutation, die Chromosomenmutation, die Genommutation, das …",
+   "description": "die Genexpression, das Spleißen, die Genmutation, die Chromosomenmutation, die Genommutation, das Crossing-over, die Silentmutation, die Missensemutation, die Nonsensemutation, der Rasterschub, dominant, rezessiv, autosomal, gonosomal, die adaptive Radiation, die allopatrische und die sympatrische Artbildung, der genetische Flaschenhals, die homologen Gene",
+   "sourceText": "die Genexpression, das Spleißen, die Genmutation, die Chromosomenmutation, die Genommutation, das Crossing-over, die Silentmutation, die Missensemutation, die Nonsensemutation, der Rasterschub, dominant, rezessiv, autosomal, gonosomal, die adaptive Radiation, die allopatrische und die sympatrische Artbildung, der genetische Flaschenhals, die homologen Gene",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "GK_LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  },
+  {
+   "id": "hh-sekii-tb4-018",
+   "passageId": "hh-bio-sekii-p023",
+   "topicCode": "TB4",
+   "title": "die Apoptose, das Genome-Editing, die transgenen Organismen",
+   "description": "die Apoptose, das Genome-Editing, die transgenen Organismen",
+   "sourceText": "die Apoptose, das Genome-Editing, die transgenen Organismen",
+   "sourceSpan": "S. 24, TB4",
+   "sourceRef": "Bildungsplan Studienstufe Biologie, S. 24, TB4",
+   "courseLevel": "LK",
+   "granularity": "officialContentBullet",
+   "tags": [
+    "jurisdiction:DE-HH",
+    "stage:SekII",
+    "grade:S1-4"
+   ]
+  }
+ ]
+}

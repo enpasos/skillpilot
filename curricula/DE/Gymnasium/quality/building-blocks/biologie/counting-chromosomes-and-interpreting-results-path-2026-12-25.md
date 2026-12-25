@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:015cd53331ce373f758c010a62c08ba12fe3225aebc3a5cb0433f97011e68412
+Edition: sha256:a0d57da97d72fe1cd5ac49a3b1cc60a666004c0f676f4c2595735cc9d1f884d7
 
 Path:
+- Goal text: confirmed. Goal 3 (possible effects; why genotype, phenotype, disease differ) is taught by P/Q, practised with U/V and tested in B and A2. EN matches.
 - Goal 1: walkable; nondisjunction in meiosis I/II, 2-0-1-1 and 2-2-0-0 correct.
 - Goal 2: walkable; three levels taught respectfully; caption exercise sound.
 - Goal 3: walkable; 7 and 9 chromosomes, monosomy/triploidy correct.

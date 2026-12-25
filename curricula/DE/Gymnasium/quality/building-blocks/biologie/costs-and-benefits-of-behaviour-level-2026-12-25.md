@@ -1,5 +1,5 @@
 Verdict: confirmed (at or above)
-Edition: sha256:a5289a24673bc1d92a50988d094909a45125bb8e0df9f6e7afbaf463670756be
+Edition: sha256:3035ebcce1799e9c3705b2fd02a8c299ce82e7582b6b3dbb4f5357e9f158e298
 
 Real tasks compared (IQB pool):
 - "Pavianartige – Evolution und Sozialverhalten", 2026, erhöht, parts 3 and 4.

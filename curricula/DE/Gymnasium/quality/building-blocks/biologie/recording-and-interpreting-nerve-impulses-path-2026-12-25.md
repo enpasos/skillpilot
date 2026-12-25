@@ -1,21 +1,19 @@
 Verdict: confirmed
-Edition: sha256:0f478c0732e062a8989dfbd0a3915efa895db06eafc7bf7c767b90a20de22f46
+Edition: sha256:753eb73403114630bfd51f8f39a8a26608d4669a8664baa86fdae6da570545a0
 
 Path:
-- Goal 1: walkable; threshold, channel states, all-or-none and frequency coding are all taught before use. Sample values and both mean frequencies (8 Hz, 8 Hz) are correct.
-- Goal 2: walkable; electrode placement, sign convention, amplitude and frequency are taught. 100 mV, 16 Hz, 32 Hz, -64/-58/+33 mV and 97 mV are correct.
-- Simulations only; no experiment on people or animals. German and English agree. Both images fit and reveal no answer to the twists of the task.
+- Goal 1: channels, ion flows, threshold, inactivation, all-or-none, frequency coding; exercise (8 Hz twice) correct.
+- Goal 2: inside-minus-outside recording, sampling, controls, amplitude; exercise with swapped leads (-64, -58, +33, 97 mV) correct.
 
 Closing task:
-- A1: goal 2; transfer is a paired-tap design with varied gap from the refractory pause (not rehearsed, derivable).
-- A2: goal 1; small transfer, mainly the lesson's explanation applied to new readings (98 mV correct).
-- A3: goals 1+2; reverse question from a changed recovery phase to channel behaviour.
-- B: goals 1+2; frequency across unequal durations (37.5 Hz against 25 Hz), interpretation of Noah's reasoning.
+- A1: goal 2 and 1; transfer is a paired-tap series testing the pause. A2: goal 1, new values (98 mV).
+- A3: goal 1; inverse inference of slower K+ channel closing. B: goals 1 and 2; unequal durations (37.5 and 25 Hz), judging Noah.
+- C: goal 1; transfer is frequency saturation with longer inactivation.
 
 Must fix:
-- none
+- none.
 
 Should improve:
-- A3: "identical up to and including the lowest value" shows at once that the threshold is unchanged, so the detail is almost free. A weaker clue (only the readings, without that sentence) would ask for more reasoning.
-- A2 repeats the reasoning of the first exercise closely.
-- English learner packet shows the German alternative text of both goal images; add an English one.
+- Goal 2 lesson: state that the flat stretch before the stimulus is the resting potential because the device shows inside minus outside.
+- Name the term "Refraktärzeit / refractory period" where the pause is introduced.
+- English session: goal image descriptions and image labels are German; add English versions.

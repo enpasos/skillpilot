@@ -1,7 +1,8 @@
 Verdict: confirmed
-Edition: sha256:6d4d4a658f931891d856b01f830029a0da0eff66c1409422c277cec0da3fc5be
+Edition: sha256:30089c05e9145c48bc601e85affe061665b31678c69da65d561ff2553c452dad
 
 Path:
+- Goal text: confirmed. Goal 2 (meristems and signalling in plant development) is taught, practised and tested in A2, A3 and B. EN matches.
 - Goal 1: passable from the prior goals; rows/columns model, film exercise and solution are correct.
 - Goal 2: passable; auxin account and signal/competence table are correct.
 

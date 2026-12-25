@@ -2771,23 +2771,23 @@ public class LearnerControllerIntegrationTest {
         // and its full canonical learning closure through the retained fixture;
         // acquisition placements never become source seeds by being earlier.
         String[][] scopes = {
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BW", "102", "102" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BY", "173", "173" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BW", "94", "94" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BY", "167", "167" },
                 // Reviewed HB reflection target adds one atom in both duration models.
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HB", "127", "127" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HE", "172", "172" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NI", "139", "139" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-RP", "98", "98" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SL", "77", "77" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BB", "100", "100" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BE", "100", "100" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HH", "98", "98" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-MV", "195", "195" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NW", "132", "132" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SH", "122", "122" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SN", "213", "213" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-ST", "210", "210" },
-                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-TH", "215", "215" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HB", "93", "93" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HE", "110", "110" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NI", "93", "93" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-RP", "109", "109" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SL", "97", "97" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BB", "117", "117" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-BE", "117", "117" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-HH", "128", "128" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-MV", "70", "70" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-NW", "127", "127" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SH", "133", "133" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-SN", "168", "168" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-ST", "127", "127" },
+                { "Biologie", CANONICAL_BIOLOGY_ID, "DE-TH", "120", "120" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BB", "117", "117" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BE", "117", "117" },
                 { "Chemie", CANONICAL_CHEMISTRY_ID, "DE-BW", "163", "163" },
@@ -2841,7 +2841,7 @@ public class LearnerControllerIntegrationTest {
             RequiredLearningProjection g8Projection = requiredLearningProjection(learner);
             if (CANONICAL_BIOLOGY_ID.equals(subjectLandscapeId)) {
                 if (Set.of("DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-NI", "DE-RP", "DE-SL").contains(jurisdiction)) {
-                    assertReviewedBiologyFamilyPlanningSplit(learner, "G8", g8Projection);
+                    assertReviewedBiologyFamilyPlanningSplit(learner, jurisdiction, "G8", g8Projection);
                 }
                 assertReviewedBiologySourceSupplement(learner, jurisdiction, "G8", g8Projection);
             }
@@ -2856,7 +2856,7 @@ public class LearnerControllerIntegrationTest {
             RequiredLearningProjection g9Projection = requiredLearningProjection(learner);
             if (CANONICAL_BIOLOGY_ID.equals(subjectLandscapeId)) {
                 if (Set.of("DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-NI", "DE-RP", "DE-SL").contains(jurisdiction)) {
-                    assertReviewedBiologyFamilyPlanningSplit(learner, "G9", g9Projection);
+                    assertReviewedBiologyFamilyPlanningSplit(learner, jurisdiction, "G9", g9Projection);
                 }
                 assertReviewedBiologySourceSupplement(learner, jurisdiction, "G9", g9Projection);
             }
@@ -2883,13 +2883,18 @@ public class LearnerControllerIntegrationTest {
         softly.assertAll();
     }
 
-    private void assertReviewedBiologyFamilyPlanningSplit(Learner learner, String durationModel, RequiredLearningProjection projection) {
-        assertThat(projection.seedAtomicGoalIds())
-                .as("family planning split for %s %s", learner.getSkillpilotId(), durationModel)
-                .contains(
-                        "9d3f71d7-5273-5e50-b1ba-4e291edbf114", // contraception methods
-                        "dd923eeb-eef0-5796-b372-a5d4f5be21f7") // responsible parenthood
-                .doesNotContain("3ee4b55c-81c3-5826-9d26-1a8c22cbd0b8"); // now a cluster
+    /** Each half of the former goal is a target only where an official row names it (row reading of 25 December 2026). */
+    private void assertReviewedBiologyFamilyPlanningSplit(
+            Learner learner, String jurisdiction, String durationModel, RequiredLearningProjection projection) {
+        String contraceptionMethods = "9d3f71d7-5273-5e50-b1ba-4e291edbf114";
+        String responsibleParenthood = "dd923eeb-eef0-5796-b372-a5d4f5be21f7";
+        Set<String> targets = projection.seedAtomicGoalIds();
+        String scope = "family planning split for %s %s".formatted(learner.getSkillpilotId(), durationModel);
+        assertThat(targets).as(scope).doesNotContain("3ee4b55c-81c3-5826-9d26-1a8c22cbd0b8"); // now a cluster
+        // Lower Saxony names contraception only as an example of a value judgement.
+        assertThat(targets.contains(contraceptionMethods)).as(scope).isEqualTo(!"DE-NI".equals(jurisdiction));
+        assertThat(targets.contains(responsibleParenthood)).as(scope)
+                .isEqualTo(Set.of("DE-HE", "DE-SL").contains(jurisdiction));
     }
 
     private void assertReviewedBiologySourceSupplement(Learner learner, String jurisdiction, String durationModel, RequiredLearningProjection projection) {
@@ -2916,17 +2921,17 @@ public class LearnerControllerIntegrationTest {
             assertThat(targets).as("natural-object reflection target excluded outside HB for %s %s", jurisdiction, durationModel)
                     .doesNotContain(disgustReflectionGoal);
         }
-        if (Set.of("DE-BB", "DE-BE", "DE-MV", "DE-NW", "DE-SH", "DE-SN", "DE-ST", "DE-TH").contains(jurisdiction)) {
+        if (!"DE-HE".equals(jurisdiction)) {
             assertThat(targets).as("source-bounded respiration target for %s %s", jurisdiction, durationModel)
                     .contains(respirationGoal);
         } else {
             assertThat(targets).as("respiration target excluded outside reviewed source scope for %s %s", jurisdiction, durationModel)
                     .doesNotContain(respirationGoal);
         }
-        if ("DE-SN".equals(jurisdiction)) {
-            assertThat(targets).as("SN light/dark-reaction target for %s", durationModel).contains(couplingGoal);
+        if (Set.of("DE-MV", "DE-SH", "DE-SN", "DE-TH").contains(jurisdiction)) {
+            assertThat(targets).as("light/dark-reaction target for %s %s", jurisdiction, durationModel).contains(couplingGoal);
         } else {
-            assertThat(targets).as("light/dark-reaction target excluded outside SN for %s %s", jurisdiction, durationModel)
+            assertThat(targets).as("light/dark-reaction target excluded elsewhere for %s %s", jurisdiction, durationModel)
                     .doesNotContain(couplingGoal);
         }
         if (Set.of("DE-MV", "DE-SN", "DE-ST", "DE-TH").contains(jurisdiction)) {
@@ -2935,9 +2940,12 @@ public class LearnerControllerIntegrationTest {
             assertOutsideSeedEntersOnlyAsRequiredPreparation(projection, "9dff0360-c2e9-5e43-af8b-87e264281cf7");
         }
         if (Set.of("DE-SN", "DE-ST").contains(jurisdiction)) {
-            assertThat(targets).as("morphological classification replaces investigation target for %s %s", jurisdiction, durationModel)
-                    .contains("2ae2da43-73d5-578f-84f4-be0585a7d8f9")
+            assertThat(targets).as("investigation target outside reviewed SekI scope for %s %s", jurisdiction, durationModel)
                     .doesNotContain("82acfbde-9ce8-5658-892e-4dcfb1c3a1f1");
+        }
+        if ("DE-ST".equals(jurisdiction)) {
+            assertThat(targets).as("morphological classification target for %s", durationModel)
+                    .contains("2ae2da43-73d5-578f-84f4-be0585a7d8f9");
         }
         if ("DE-SH".equals(jurisdiction)) {
             assertThat(targets).as("bounded SH systematics target for %s", durationModel)

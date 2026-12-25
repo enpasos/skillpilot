@@ -1,18 +1,17 @@
 Verdict: confirmed (at or above)
-Edition: sha256:7fe7ab452ce1db7ac9edba3cc89f0621fa4075093cf673dad1606a4035ad8cee
+Edition: sha256:3771a2e9783df13f2e10ab4f2097cea7a0d8900f141519510c28decff843799a
 
-Real tasks compared (IQB pool, advanced level, as the block is an extension):
-- "Genaktivität bei Bakterien", 2026, erhöht, part 2 (self-reinforcing control of gene activity).
-- "Genaktivität bei Bakterien", 2026, erhöht, part 4 (evaluate data, hypotheses on a mechanism).
-- "Der schmerzhafte Stich einer Hornisse", 2025, erhöht, part 2 (signal path, fit with findings).
+Real tasks compared (IQB pool, advanced level, as this is an extension):
+- "Genaktivität bei Bakterien", 2026, advanced, part 2.
+- "Genaktivität bei Bakterien", 2026, advanced, part 4.
 
 Comparison:
-- Comparable or higher independence: the loop must be built from rules, a defect inferred by exclusion, a claim tested with numbers.
-- Kind of thinking matches: trace a path, predict, check against data.
+- Explaining a regulated loop, choosing between three faults from data and testing a claim need linked steps and interpretation, the same kind of thinking.
+- Rules are handed over as a list, so there is less extraction from material than in the pool task.
 
 What real tasks demand beyond this:
-- Reading paths from schemes and graphs instead of verbal rules.
-- Membrane-bound signal cascades with second messengers (signal transduction blocks).
+- Deriving the regulatory rules from figures and experiments; forming own hypotheses (later practice on unfamiliar material).
+- Judging therapeutic use (evaluation tasks of the genetics course).
 
 Must fix:
 - None.
