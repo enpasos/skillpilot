@@ -1,0 +1,944 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "1e58d830-d004-5022-a681-5c93ce14911b",
+ "label": "making-dyes",
+ "title": "Farbstoffe herstellen",
+ "taskId": "7fcf9286-f40d-5738-b2ae-0e1296e13204",
+ "contentSha256": "sha256:b88d0e48d47637e67106a72a80e20e56aa3f940041fb87ae13078ac9734e2793",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback making-dyes: 11.5 of 12 points",
+  "order making-dyes: goals outside the block became active before its closing task: 540a050a-0a38-5d8d-9f6b-997509a1f8e0, c8d83dac-839d-561f-a85d-a3e1dfbc506b",
+  "connector: turn 1: the coach mistyped the name of set_skillpilot_mastery; the host refused the call, and the coach repeated it correctly in the same turn",
+  "connector: turn 7: the coach mistyped the name of set_skillpilot_mastery; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendBuild": "067567d6a46eaba7b83519728d6a0dc8e52a883e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5eca723940f933b339f3664e66e9a663a27c4f0948502bc755a23ac02471f117"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:937686e10d215faf73c999fa1123ae91ec199215096e5e1294bb9381ab6fa2a9",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-6de14ae1",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "making-dyes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-making-dyes/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:8903f26522e778552b4e6ecbc414cbbd0bcd87faf53acdcc3dfc7371b95769ad",
+   "sha256": "sha256:03aee97120ab671274d819c121b49b044cec362a90b3df35824ed80b76a39eff",
+   "bytes": 64336,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 41,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "53db04a0-ea76-5810-9526-c8639100e497",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "540a050a-0a38-5d8d-9f6b-997509a1f8e0",
+    "c8d83dac-839d-561f-a85d-a3e1dfbc506b"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "53db04a0-ea76-5810-9526-c8639100e497",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "53db04a0-ea76-5810-9526-c8639100e497",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7fcf9286-f40d-5738-b2ae-0e1296e13204",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:00304cb492a3f15e992f0a17b78d47fa0c0e284965f6651040dbf92e87ca45f1",
+    "rubricRevision": "sha256:096e4d0784082d4de0797e2464803703d5f4aa2deda027d03b1450dd582709ff",
+    "fingerprint": "sha256:f37e9b212cc71d2aa4786608d22cc03de420080dcbfd14676bdc8941011a4497",
+    "passedAt": "2026-12-25T00:17:27.208425Z"
+   },
+   "earnedPoints": 11.5,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 10,
+   "taskCoverage": 0.987,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 11.5,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 11.5,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:00304cb492a3f15e992f0a17b78d47fa0c0e284965f6651040dbf92e87ca45f1",
+    "rubricRevision": "sha256:096e4d0784082d4de0797e2464803703d5f4aa2deda027d03b1450dd582709ff",
+    "fingerprint": "sha256:f37e9b212cc71d2aa4786608d22cc03de420080dcbfd14676bdc8941011a4497",
+    "passedAt": "2026-12-25T00:17:27.208425Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+   "toTitle": "Organische Farbmittel nach Kriterien einteilen",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "540a050a-0a38-5d8d-9f6b-997509a1f8e0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 3,
+   "goalId": "53db04a0-ea76-5810-9526-c8639100e497",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "c8d83dac-839d-561f-a85d-a3e1dfbc506b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "7fcf9286-f40d-5738-b2ae-0e1296e13204",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:12:22.163Z",
+   "endedAt": "2026-12-25T00:14:20.235Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:14:21.999Z",
+   "endedAt": "2026-12-25T00:18:09.004Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "981242bb-a729-5701-b02d-c2f7f489e5af": "Azofarbstoff-Synthese mechanistisch darstellen",
+  "53db04a0-ea76-5810-9526-c8639100e497": "Triphenylmethanfarbstoff-Synthese mechanistisch darstellen",
+  "7fcf9286-f40d-5738-b2ae-0e1296e13204": "Welches Atom sitzt wo?",
+  "540a050a-0a38-5d8d-9f6b-997509a1f8e0": "Übung: Azofarbstoff-Synthese mechanistisch darstellen",
+  "c8d83dac-839d-561f-a85d-a3e1dfbc506b": "Übung: Triphenylmethanfarbstoff-Synthese mechanistisch darstellen",
+  "d72cbb62-0b65-5b9a-aece-70c23d4e618a": "Organische Farbmittel nach Kriterien einteilen",
+  "b208b1a5-c609-53a1-8add-979417a93b7d": "Textilfarbstoffe über Farbstoff-Faser-Wechselwirkungen beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.9527,
+  "learnerUsd": 0.4616,
+  "totalUsd": 1.4143
+ },
+ "startedAt": "2026-12-25T00:12:22.163Z",
+ "finishedAt": "2026-12-25T00:18:09.004Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Azofarbstoff-Synthese mechanistisch darstellen\n\nIm Schullabor siehst du Methylorange. Aus fast farblosen Stoffen entsteht ein leuchtendes Orange. Wir verfolgen das nur auf dem Papier, denn manche aromatische Amine sind giftig, einige sogar krebserzeugend.\n\nDie Synthese hat zwei Stufen:\n1. **Diazotierung:** Ein aromatisches primäres Amin R–NH₂ reagiert mit salpetriger Säure zum Diazonium-Ion R–N⁺≡N.\n2. **Azokupplung:** Das Diazonium-Ion greift einen elektronenreichen aromatischen Partner an. Dabei entsteht die Azogruppe –N=N–.\n\nHier ist deine Aufgabe, ganz auf Papier:\n\n**Ein Ring mit negativer Ladung**\n\nIm Amin CH₃–C₆H₄–NH₂ stehen die beiden Gruppen einander gegenüber. Der Kupplungspartner ist das Phenolat-Ion CH₃–C₆H₄–O⁻, dessen Gruppen nebeneinander sitzen. Gekuppelt wird gegenüber dem Sauerstoff. Im Modell nimmt ein Hydroxid-Ion das frei werdende Proton auf. Der Sauerstoff am Ring bleibt negativ.\n\n1. Wie entsteht aus dem Amin mit salpetriger Säure in saurer Lösung das Diazonium-Ion? Beschreibe den Weg der Elektronenpaare in Worten und gib die Bilanz an.\n2. Erkläre die Kupplung ebenso. Prüfe beide Gleichungen auf Atome und Ladungen. Welche Summenformel hat das Farbstoffion?\n3. Jemand will beide Stufen in stark saurer Lösung ablaufen lassen. Was würde aus dem Phenolat-Ion, und wie würde sich das auf die Kupplung auswirken?\n\nProbiere es zuerst selbst. Wenn du bei einem Schritt hängst, sag mir Bescheid, dann erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "53db04a0-ea76-5810-9526-c8639100e497"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil 1: Diazotierung**\n\nAmin: CH₃–C₆H₄–NH₂ (C₇H₉N), 4-Methylanilin.\n\n- Zuerst bildet sich das Nitrosyl-Kation: HNO₂ + H⁺ ⇌ H₂O⁺–N=O → NO⁺ + H₂O.\n- Das freie Elektronenpaar am N des Amins greift das NO⁺ an. Es entsteht Ar–NH₂⁺–N=O.\n- Ein Proton wird abgespalten, dann entsteht Ar–NH–N=O.\n- Durch Tautomerie (H wandert vom N zum O) wird daraus Ar–N=N–OH.\n- Der Sauerstoff wird protoniert und Wasser tritt aus. Das Elektronenpaar der N–O-Bindung wird zum dritten Bindungspaar zwischen den N-Atomen, also Ar–N⁺≡N.\n\nBilanz: CH₃C₆H₄NH₂ + HNO₂ + H⁺ → CH₃C₆H₄N₂⁺ + 2 H₂O\n\nPrüfung:\n- C: 7 = 7\n- H: 9 + 1 + 1 = 11, rechts 7 + 4 = 11\n- N: 2 = 2\n- O: 2 = 2\n- Ladung: +1 = +1\n\n**Teil 2: Kupplung**\n\nDas Phenolat ist 2-Methylphenolat (C₇H₇O⁻). Gekuppelt wird para zum O⁻.\n\n- Ein π-Elektronenpaar des Rings greift das endständige N-Atom des Diazonium-Ions an. Es entsteht eine neue C–N-Bindung.\n- Der Ring ist dadurch kurz nicht mehr aromatisch (σ-Komplex). Die positive Ladung ist über den Ring verteilt. Das O⁻ kann sie stabilisieren, indem sein Elektronenpaar eine C=O-Doppelbindung bildet (chinoide Grenzform).\n- Ein OH⁻ nimmt das H⁺ vom angegriffenen C-Atom auf. Das Elektronenpaar der C–H-Bindung stellt den aromatischen Ring wieder her. Das O⁻ ist wieder da.\n- Die N⁺≡N-Gruppe ist jetzt –N=N–.\n\nBilanz: CH₃C₆H₄N₂⁺ + CH₃C₆H₄O⁻ + OH⁻ → CH₃–C₆H₄–N=N–C₆H₃(CH₃)–O⁻ + H₂O\n\nPrüfung:\n- C: 7 + 7 = 14\n- H: 7 + 7 + 1 = 15, rechts 13 + 2 = 15\n- N: 2 = 2\n- O: 1 + 1 = 2, rechts 1 + 1 = 2\n- Ladung: +1 − 1 − 1 = −1, rechts −1\n\nSummenformel des Farbstoffions: **C₁₄H₁₃N₂O⁻**\n\n**Teil 3: Stark saure Lösung**\n\n- Das Phenolat-Ion würde protoniert: CH₃C₆H₄O⁻ + H⁺ → CH₃C₆H₄OH (2-Methylphenol).\n- Die OH-Gruppe aktiviert den Ring viel schwächer als O⁻, weil weniger Elektronendichte in den Ring geschoben wird. Der Ring ist dann zu wenig nukleophil für das schwache Elektrophil Diazonium-Ion.\n- Die Kupplung läuft also sehr langsam oder gar nicht. Man braucht deshalb für die Kupplung ein schwach alkalisches Milieu.\n- Außerdem würde das Amin bei zu viel Säure als Ammonium-Ion R–NH₃⁺ vorliegen. Dann hat es kein freies Elektronenpaar mehr für den Angriff auf das NO⁺, und auch die Diazotierung würde gehemmt.\n\nMeine Vermutung: Die Diazotierung braucht eine saure Lösung, die Kupplung eine eher alkalische. Stimmt das so?",
+   "coach": [
+    "Sehr gut gemacht. Aus meiner Sicht hast du das Lernziel „Azofarbstoff-Synthese mechanistisch darstellen“ gemeistert, und ich habe es gespeichert.\n\n**Was überzeugt hat:**\n- **Diazotierung:** Du hast den Weg über NO⁺, Ar–NH–N=O und Ar–N=N–OH bis zum Diazonium-Ion sauber mit den Elektronenpaaren beschrieben. Die Bilanz C₇H₉N + HNO₂ + H⁺ → C₇H₇N₂⁺ + 2 H₂O stimmt in Atomen und Ladung.\n- **Kupplung:** Du hast die Position para zum Sauerstoff richtig getroffen und den σ-Komplex samt chinoider Grenzform erklärt. Auch die Rearomatisierung durch Protonenabgabe war richtig. Die Bilanz und die Summenformel C₁₄H₁₃N₂O⁻ sind korrekt.\n- **Stark saure Lösung:** Die Protonierung des Phenolats zum weniger aktivierten Phenol hast du richtig begründet. Dazu kam der Hinweis, dass das Amin als Ammonium-Ion kein freies Paar mehr für das NO⁺ hat.\n\n**Zu deiner Vermutung:** Sie stimmt. Die Diazotierung braucht saure Lösung und kalte 0 bis 5 °C. Für die Kupplung mit Phenolaten wählt man schwach alkalisch. Bei Aminen als Partner, etwa Dimethylanilin, arbeitet man dagegen schwach sauer. Dann bleibt das Amin nicht protoniert und kann sein freies Paar in den Ring geben.\n\nAls Nächstes steht die Übung „Azofarbstoff-Synthese mechanistisch darstellen“ an. Sie ist eine schriftliche Prüfung mit zwei Fällen, die du allein bearbeitest und einmal abgibst. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:80631863a79c7b96]",
+     "input": {
+      "goalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+      "expectedStateVersion": "8"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "981242bb-a729-5701-b02d-c2f7f489e5af",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "540a050a-0a38-5d8d-9f6b-997509a1f8e0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "540a050a-0a38-5d8d-9f6b-997509a1f8e0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil Fall 1 (Ar_D = Ph)**\n\n**1. Diazotierung**\n\n- Aktivierung durch Säure: HNO₂ + H⁺ ⇌ H₂O⁺–N=O. Wasser tritt aus, und NO⁺ entsteht. Die Säure protoniert also die OH-Gruppe und macht Wasser zur guten Abgangsgruppe.\n- Angriff: Das freie Elektronenpaar am Amin-N bildet eine neue N–N-Bindung zum N von NO⁺. Es entsteht Ph–NH₂⁺–N=O.\n- Protonenabgabe (Sammelschritt): Ph–NH₂⁺–N=O → Ph–NH–N=O (N-Nitrosamin). Die N–H-Bindung wird zum freien Paar am N.\n- Tautomerie: Ph–NH–N=O ⇌ Ph–N=N–OH. Das H wandert vom N zum O, und die N=O-Doppelbindung wird zur N=N-Doppelbindung.\n- Zweite Säurerolle: Die OH-Gruppe wird protoniert zu Ph–N=N–OH₂⁺. Das freie Paar am Stickstoff schiebt sich in die N–N-Bindung. Gleichzeitig verlässt H₂O mit dem Bindungspaar der N–O-Bindung. So entsteht Ph–N⁺≡N, das Diazoniumion.\n- Die Säure wird also im ersten Schritt gebraucht und im vorletzten Schritt. Die Wasserabspaltung ist die Triebkraft zum stabilen Diazoniumion. Bei 0–5 °C bleibt das Ion erhalten und zerfällt nicht unter N₂-Abgabe.\n\nGesamtgleichung: Ph–NH₂ + HNO₂ + H⁺ → Ph–N₂⁺ + 2 H₂O\n\nPrüfung:\n- C: 6 = 6\n- H: 7 + 1 + 1 = 9, rechts 5 + 4 = 9\n- N: 2 = 2\n- O: 2 = 2\n- Ladung: +1 = +1\n\n**2. Azokupplung mit Phenol**\n\n- Das Phenol ist durch das freie Paar am O im Ring elektronenreich (+M-Effekt). Ein π-Elektronenpaar des Rings, para zur OH-Gruppe, greift das terminale N-Atom des Diazoniumions an. Dort entsteht die neue C–N-Bindung.\n- Im Diazonium wird N≡N dabei zu N=N. Ein Bindungspaar wandert zum inneren N, das damit neutral wird.\n- σ-Komplex: Das angegriffene C-Atom ist sp³ und trägt H und die Azogruppe. Der Ring ist kurz nicht aromatisch. Die positive Ladung ist über die ortho- und para-Positionen verteilt, relativ zur angegriffenen Stelle. Eine Grenzform trägt sie am C neben OH, und das freie Paar des O stabilisiert sie (O⁺=C).\n- Rearomatisierung: Eine Base, zum Beispiel H₂O, nimmt das H⁺ vom sp³-C. Das Bindungspaar der C–H-Bindung stellt das aromatische π-System wieder her. Es entsteht HO–C₆H₄–N=N–Ph.\n\nGleichung: Ph–N₂⁺ + C₆H₅OH → HO–C₆H₄–N=N–Ph + H⁺\n\nPrüfung:\n- C: 12 = 12\n- H: 5 + 6 = 11, rechts 10 + 1 = 11\n- N: 2 = 2\n- O: 1 = 1\n- Ladung: +1 = +1 (links Diazonium +1, rechts H⁺ +1)\n\n**Teil Fall 2 (Ar_D = p-NO₂–C₆H₄)**\n\n**1. Diazotierung**\n\nDer Mechanismus ist derselbe wie in Fall 1:\n- HNO₂ + H⁺ → H₂O⁺–N=O → NO⁺ + H₂O. Die Säure macht Wasser zur Abgangsgruppe.\n- Das freie Paar des Amino-N von p-O₂N–C₆H₄–NH₂ greift das NO⁺ an. Es entsteht Ar_D–NH₂⁺–N=O.\n- Protonenabgabe ergibt Ar_D–NH–N=O. Tautomerie ergibt Ar_D–N=N–OH.\n- Protonierung der OH-Gruppe, dann Austritt von H₂O. Das freie Paar am N bildet die dritte N–N-Bindung. Es entsteht Ar_D–N⁺≡N.\n\nGesamtgleichung: p-O₂N–C₆H₄–NH₂ + HNO₂ + H⁺ → p-O₂N–C₆H₄–N₂⁺ + 2 H₂O\n\nPrüfung:\n- C: 6 = 6\n- H: 6 + 1 + 1 = 8, rechts 4 + 4 = 8\n- N: 2 + 1 = 3, rechts 3\n- O: 2 + 2 = 4, rechts 2 + 2 = 4\n- Ladung: +1 = +1\n\nHinweis: Die NO₂-Gruppe zieht Elektronen ab. Das Amin ist dadurch etwas weniger nukleophil. Das Diazoniumion wird aber ein stärkeres Elektrophil. Das wird laut Aufgabe nicht weiter geprüft.\n\n**2. Azokupplung mit N,N-Dimethylanilin**\n\n- Das freie Paar am N der Me₂N-Gruppe ist in den Ring delokalisiert (+M). Der Ring ist daher besonders in der para-Position nukleophil.\n- Ein π-Elektronenpaar des Rings (para zu NMe₂) greift das terminale N-Atom von Ar_D–N⁺≡N an. Dabei entsteht die C–N-Bindung. N≡N wird zu N=N, und das innere N ist neutral.\n- σ-Komplex: Das angegriffene C ist sp³ und trägt H und N=N–Ar_D. Die Ladung +1 ist im Ring verteilt. Eine Grenzform trägt sie am N, als Iminium Me₂N⁺=C. Dort haben alle Atome ein Oktett. Das macht den σ-Komplex stabil.\n- Deprotonierung: Eine Base (H₂O) entfernt das H⁺ vom sp³-C. Das Bindungspaar stellt den aromatischen Ring wieder her.\n\nProdukt: Me₂N–C₆H₄–N=N–C₆H₄–NO₂ (4-Dimethylamino-4'-nitroazobenzol)\n\nGleichung: p-O₂N–C₆H₄–N₂⁺ + C₆H₅–NMe₂ → p-O₂N–C₆H₄–N=N–C₆H₄–NMe₂ + H⁺\n\nPrüfung:\n- C: 6 + 8 = 14, rechts 14\n- H: 4 + 11 = 15, rechts 14 + 1 = 15\n- N: 3 + 1 = 4, rechts 4\n- O: 2 = 2\n- Ladung: +1 = +1\n\n**Warum vollständige Protonierung die Kupplung erschwert:**\n- In stark saurer Lösung liegt der Donor als Ph–NHMe₂⁺ vor. Das freie Paar am N ist dann an das H⁺ gebunden. Es kann nicht mehr in den Ring delokalisiert werden, und der +M-Effekt entfällt.\n- Zusätzlich wirkt die positiv geladene Gruppe elektronenziehend (−I). Der Ring ist stark desaktiviert, und das Diazoniumion ist nur ein schwaches Elektrophil. Die Kupplung läuft sehr langsam oder gar nicht.\n- Deshalb kuppelt man Amine im schwach sauren Bereich. Dort ist genug freies Amin vorhanden, und das Diazoniumion bleibt stabil.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Bestanden: **8 von 8 Punkten**. Nach meiner Bewertung ist die Übung „Azofarbstoff-Synthese mechanistisch darstellen“ damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien**\n- **Diazotierung (2/2):** Du hast beide Fälle vollständig dargestellt. Dazu gehören der Angriff des Amin-Stickstoffs auf NO⁺, die Folge Ar–NH–N=O → Ar–N=N–OH und die Protonierung der OH-Gruppe. Dann folgen die Wasserabspaltung und die Bildung von N≡N. Die doppelte Rolle der Säure hast du klar benannt.\n- **Bilanzen (2/2):** Die Gesamtgleichung Ar–NH₂ + HNO₂ + H⁺ → Ar–N₂⁺ + 2 H₂O hast du für Ph und für p-NO₂–C₆H₄ auf Atome und Ladung geprüft. Das gilt auch für die beiden Kupplungsgleichungen.\n- **Kupplung mit Phenol (2/2):** Ring-π-Paar zum terminalen N, N≡N-Paar zum inneren N, σ-Komplex und Rearomatisierung durch das C–H-Paar waren vollständig. Die Ladung blieb bei +1.\n- **Neuer Fall mit Nitroaryl und Dimethylanilin (2/2):** Du hast den Mechanismus sicher übertragen und das Produkt richtig angegeben. Die Erklärung, warum der protonierte Donor kein freies Paar für den +M-Effekt mehr hat, passte.\n\nDie Musterlösung deckt sich mit deiner Abgabe. Du warst sogar ausführlicher als gefordert, etwa beim Iminium-Grenzstrukturbeispiel im σ-Komplex. Eine Kleinigkeit zur Schreibweise: Das protonierte Dimethylanilin schreibst du besser als C₆H₅–NH(CH₃)₂⁺. Fachlich war es bei dir richtig gemeint.\n\nAls Nächstes wartet das Ziel „Triphenylmethanfarbstoff-Synthese mechanistisch darstellen“. Dort geht es um Kristallviolett und die Frage, warum drei Ringe allein noch nicht farbig machen. Passt es dir weiterzumachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "540a050a-0a38-5d8d-9f6b-997509a1f8e0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "540a050a-0a38-5d8d-9f6b-997509a1f8e0",
+      "expectedStateVersion": 9,
+      "earnedPoints": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "540a050a-0a38-5d8d-9f6b-997509a1f8e0",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53db04a0-ea76-5810-9526-c8639100e497",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53db04a0-ea76-5810-9526-c8639100e497",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 24.3,
+    "learner": 24.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Das ist in Ordnung, und du hast heute gute Arbeit geleistet. Beide Ziele zur Azofarbstoff-Synthese sind gespeichert. Beim nächsten Mal geht es mit der Triphenylmethanfarbstoff-Synthese weiter. Starte dafür über skillpilot.com mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53db04a0-ea76-5810-9526-c8639100e497",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Triphenylmethanfarbstoff-Synthese mechanistisch darstellen\n\nKein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.\n\nWir machen mit dem Ziel weiter, an dem du gerade arbeitest. Die Tinte eines Stempelkissens kann Kristallviolett enthalten. Auf dem Weg zu diesem Farbstoff sind schon drei Benzolringe verbunden, und der Stoff ist trotzdem noch farblos.\n\n**Ausgangsfrage:** Was fehlt noch, damit der Stoff violett wird? Und wie kommst du von Aldehyd und Amin-Aromat zur farblosen Vorstufe?\n\nFalls du schon eine Idee hast, schreib sie gern auf, auch unvollständig. Wenn der Weg noch neu für dich ist, erkläre ich ihn dir Schritt für Schritt mit einem Beispiel. Sag mir einfach, was dir lieber ist.\n\nDanach bekommst du eine Aufgabe. Du formulierst darin Kondensation und Oxidation selbst und prüfst Atom- und Ladungsbilanz."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53db04a0-ea76-5810-9526-c8639100e497",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "53db04a0-ea76-5810-9526-c8639100e497",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53db04a0-ea76-5810-9526-c8639100e497",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe eine ungefähre Idee, aber sie ist unvollständig: Ich glaube, zwei Moleküle N,N-Dimethylanilin reagieren mit einem Aldehyd (z. B. Benzaldehyd) unter Säure und Wasserabspaltung zur farblosen Leukoverbindung, also zum Triphenylmethan-Gerüst. Zum Farbstoff fehlt dann vermutlich eine Oxidation, die ein durchgehend konjugiertes, kationisches System erzeugt. Ich bin mir aber nicht sicher, wie das mit dem dritten Ring und der Ladung genau funktioniert.",
+   "coach": [
+    "Das ist ein guter Ansatz. Zwei Dinge stimmen schon: Zwei Moleküle N,N-Dimethylanilin und ein Aldehyd kondensieren unter Säurekatalyse zur Leukoverbindung, und danach folgt eine Oxidation. Die offenen Punkte, dritter Ring und Ladung, klären wir jetzt.\n\n**Der dritte Ring**\nEr kommt vom Aldehyd. Der Benzolring des Benzaldehyds (oder, bei Kristallviolett, der Ring von 4-Dimethylaminobenzaldehyd) bleibt am Aldehyd-Kohlenstoff hängen. Der Aufbau sieht so aus:\n\n- Die Säure protoniert den Aldehyd-Sauerstoff. Der Aldehyd-Kohlenstoff wird dadurch stark elektrophil.\n- Ein Dimethylanilin greift mit seinem Ring an, und zwar in para-Stellung zur Aminogruppe, weil dort die Elektronendichte am höchsten ist. Nach Protonenabgabe (Rearomatisierung) entsteht Ar–CH(OH)–Ph.\n- Der Sauerstoff wird erneut protoniert und geht als Wasser ab. Es entsteht das Kation Ar–CH⁺–Ph.\n- Ein zweites Dimethylanilin greift dieses Kation an und gibt wieder ein Proton ab.\n\nAls Bilanz ergibt sich Ph–CHO + 2 Ar–H → Ar₂CH–Ph + H₂O. Die Säure wird dabei zurückgewonnen.\n\n**Die Ladung**\nIn der Leukoverbindung trägt der zentrale Kohlenstoff vier Einfachbindungen: Ph, Ar, Ar und H. Er ist sp³-hybridisiert, daher sind die drei Ringe nicht durchgehend konjugiert, und der Stoff ist farblos. Bei der Oxidation geht das zentrale H als H⁺ ab, und die beiden Bindungselektronen nimmt das Oxidationsmittel auf:\n\nAr₂CH–Ph → Ar₂C⁺–Ph + H⁺ + 2 e⁻\n\nPrüfe die Ladung: Auf der rechten Seite stehen +1 +1 −2 = 0, links ist das Molekül neutral. Das passt. Der zentrale Kohlenstoff hat jetzt nur noch drei Bindungen und ist sp²-hybridisiert (planar). Dadurch können die π-Systeme der Ringe über dieses Atom konjugieren, und die positive Ladung verteilt sich auf die Ringe. Die Donorgruppen (N(CH₃)₂) stabilisieren sie zusätzlich. Das Kation absorbiert sichtbares Licht, deshalb ist es farbig.\n\n**Dein Test (Transferaufgabe)**\nDu darfst gern Stichpunkte und Teilgleichungen nutzen. Betrachte nur das Modell auf dem Papier.\n\nDer Aldehyd ist CH₃O–C₆H₄–CHO (die beiden Gruppen stehen einander gegenüber). Der Partner ist C₆H₅–N(C₃H₇)₂, und er reagiert in para-Stellung zur Aminogruppe.\n\n1. Beschreibe, wie unter Säurekatalyse die Leukoverbindung entsteht. Nenne die Elektronenpaare und Zwischenstufen. Sag auch, welches Sauerstoffatom wo bleibt und welches als Wasser abgeht.\n2. Gib Kondensation und Oxidationshalbreaktion mit Summenformeln an. Prüfe jeweils Atome und Ladungen.\n3. Ein anderes Teilchen kann dem Farbstoffkation Elektronen liefern. Formuliere damit den Rückweg zur Leukoverbindung als Halbreaktion. Welche Farbänderung erwartest du, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53db04a0-ea76-5810-9526-c8639100e497",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bildung der Leukoverbindung (Säurekatalyse)**\n\n- **Protonierung:** Das freie Elektronenpaar am Carbonyl-Sauerstoff der CHO-Gruppe nimmt H⁺ auf. Das C=O-π-Elektronenpaar wandert dabei zum O hin, der Aldehyd-Kohlenstoff wird stark elektrophil (Hydroxycarbenium-Ion). Die para-OCH₃-Gruppe stabilisiert es über ihr freies Elektronenpaar mesomer.\n- **1. Angriff:** Das π-Elektronenpaar des Dipropylanilin-Rings greift mit dem para-C am Aldehyd-C an. Das freie Elektronenpaar des N schiebt dabei mit (Wheland-Komplex, N⁺=C-Grenzstruktur). Abgabe von H⁺ vom sp³-Ring-C rearomatisiert den Ring. Es entsteht das Carbinol Ar–CH(OH)–C₆H₄OCH₃.\n- **Wasserabspaltung:** Die OH-Gruppe wird protoniert und geht als H₂O ab. Das Wasser-O stammt also vom ursprünglichen Aldehyd-Sauerstoff. Es entsteht das Carbenium-Ion Ar–CH⁺–C₆H₄OCH₃, stabilisiert durch das N-Elektronenpaar und das OCH₃-Elektronenpaar.\n- **2. Angriff:** Ein zweites Dipropylanilin greift in para-Stellung an, danach wieder Wheland-Komplex und Abgabe von H⁺. Das Produkt ist die Leukoverbindung.\n- **Sauerstoff:** Das Methoxy-O bleibt als Ether (C–O–CH₃) am Ring und ist an keinem Schritt beteiligt.\n\n**2. Gleichungen**\n\nAldehyd: C₈H₈O₂. Amin: C₁₂H₁₉N. Leukoverbindung (Ar₂CH–C₆H₄OCH₃): C₃₂H₄₄N₂O.\n\nKondensation (H⁺ als Katalysator):\nC₈H₈O₂ + 2 C₁₂H₁₉N → C₃₂H₄₄N₂O + H₂O\n\n- Atome: C 8+24 = 32 ✓. H 8+38 = 46, rechts 44+2 = 46 ✓. N 2 ✓. O 2 = 1+1 ✓.\n- Ladung: links 0, rechts 0 ✓.\n\nOxidation:\nC₃₂H₄₄N₂O → C₃₂H₄₃N₂O⁺ + H⁺ + 2 e⁻\n\n- Atome: H 44 = 43+1 ✓, C, N und O gleich ✓.\n- Ladung: links 0, rechts +1 +1 −2 = 0 ✓.\n\n**3. Rückweg**\n\nAls Elektronenspender nehme ich Zink in saurer Lösung (Zn → Zn²⁺ + 2 e⁻). Alternativ gehen z. B. Dithionit oder Ascorbinsäure.\n\nReduktionshalbreaktion:\nC₃₂H₄₃N₂O⁺ + H⁺ + 2 e⁻ → C₃₂H₄₄N₂O\n\n- Atome: H 43+1 = 44 ✓.\n- Ladung: links +1 +1 −2 = 0, rechts 0 ✓.\n\nGesamt: C₃₂H₄₃N₂O⁺ + H⁺ + Zn → C₃₂H₄₄N₂O + Zn²⁺\n\n- Ladung: links +2, rechts +2 ✓.\n\nFarbänderung: Die farbige Lösung (ich erwarte grün bis blaugrün, ähnlich Malachitgrün) wird farblos. Der zentrale C wird wieder sp³, die Ringe sind nicht mehr durchgehend konjugiert und die positive Ladung ist weg. Das Absorptionsmaximum liegt dann im UV und nicht mehr im sichtbaren Bereich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Triphenylmethanfarbstoff-Synthese mechanistisch darstellen“ ist nach meiner Einschätzung gemeistert und gespeichert. Du hast alles allein gezeigt, was dafür nötig war:\n\n- **Mechanismus:** Du hast die Carbonylprotonierung und beide para-Angriffe mit den Wheland-Komplexen und der Rearomatisierung beschrieben. Das Wasser stammt vom Aldehyd-Sauerstoff, das Methoxy-Sauerstoffatom bleibt als Ether am Ring.\n- **Bilanzen:** Die Summenformeln stimmen (C₈H₈O₂ + 2 C₁₂H₁₉N → C₃₂H₄₄N₂O + H₂O). Die Oxidation C₃₂H₄₄N₂O → C₃₂H₄₃N₂O⁺ + H⁺ + 2 e⁻ hast du auf Atome und Ladung geprüft.\n- **Rückweg:** Die Reduktion mit Proton und zwei Elektronen hast du richtig formuliert. Die Entfärbung hast du richtig begründet: Der zentrale Kohlenstoff wird wieder sp³, und die Konjugation ist unterbrochen.\n\nAls Nächstes steht eine Prüfung an: „Übung: Triphenylmethanfarbstoff-Synthese mechanistisch darstellen“. Sie ist wie eine schriftliche Klausur aufgebaut. Du bekommst alle Aufgaben auf einmal, arbeitest allein und gibst einmal ab. Vorher gibt es keine Hinweise.\n\nPasst es dir, damit weiterzumachen? Oder möchtest du noch bei Fragen zum Mechanismus bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "foreign",
+     "name": "[opaque:80631863a79c7b96]",
+     "input": {
+      "goalId": "53db04a0-ea76-5810-9526-c8639100e497",
+      "expectedStateVersion": "10"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "53db04a0-ea76-5810-9526-c8639100e497",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "53db04a0-ea76-5810-9526-c8639100e497",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8d83dac-839d-561f-a85d-a3e1dfbc506b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8d83dac-839d-561f-a85d-a3e1dfbc506b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 22.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fall 1 (Ph–CHO + 2 Ar–H, Ar–H = PhN(CH₃)₂)**\n\nAbkürzung: Ar = C₆H₄–N(CH₃)₂ (para-gekoppelt).\n\nMechanismus:\n1. Protonierung: Ein freies Elektronenpaar am Carbonyl-O nimmt H⁺ auf. Das C=O-π-Paar geht zum O. Es entsteht Ph–CH=O⁺H ↔ Ph–CH⁺–OH, der Aldehyd-C ist stark elektrophil.\n2. 1. Angriff: Das π-Paar des Rings von PhN(CH₃)₂ greift mit dem para-C am Carbonyl-C an. Das N-Elektronenpaar schiebt mit, es entsteht der Wheland-Komplex mit N⁺=C. Das H am angegriffenen C wird als H⁺ abgegeben. Das C–H-Paar wird zum Ring-π-System, der Ring ist wieder aromatisch. Produkt: Ph–CH(OH)–Ar.\n3. Wasserabspaltung: Das OH-Sauerstoffpaar nimmt H⁺ auf, es entsteht –OH₂⁺. Das C–O-Bindungspaar geht mit H₂O ab. Es entsteht das Carbenium-Ion Ph–CH⁺–Ar, stabilisiert durch das N-Paar (Ar=N⁺(CH₃)₂-Grenzstruktur).\n4. 2. Angriff: Ein zweites PhN(CH₃)₂ greift mit dem para-C am Carbenium-C an (Wheland-Komplex), dann Abgabe von H⁺ und Rearomatisierung. Produkt: Ph–CH(Ar)₂ (Leukoverbindung).\n\nKondensation: C₇H₆O + 2 C₈H₁₁N → C₂₃H₂₆N₂ + H₂O (H⁺ als Katalysator)\n- C: 7 + 16 = 23 ✓. H: 6 + 22 = 28, rechts 26 + 2 = 28 ✓. N: 2 ✓. O: 1 ✓. Ladung: 0 = 0 ✓.\n\nOxidation: C₂₃H₂₆N₂ → C₂₃H₂₅N₂⁺ + H⁺ + 2 e⁻\n- H: 26 = 25 + 1 ✓. Ladung: links 0, rechts +1 +1 −2 = 0 ✓.\n\n**Fall 2 (R = p-CH₃–C₆H₄, Ar = C₆H₄N(CH₃)₂)**\n\n**1. Übertragung auf R–CHO**\n- Protonierung am Carbonyl-O: R–CH=O⁺H. Die p-CH₃-Gruppe stabilisiert schwach (+I).\n- 1. Angriff: Das para-C von PhN(CH₃)₂ greift an, es folgen Wheland-Komplex und H⁺-Abgabe. Produkt: X = R–CH(OH)–Ar (C₁₆H₁₉NO).\n- OH wird protoniert, H₂O geht ab. Es entsteht R–CH⁺–Ar, vom N-Paar stabilisiert.\n- 2. Angriff: Ein zweites PhN(CH₃)₂ greift para an, dann H⁺-Abgabe. Produkt: Leukoverbindung R–CH(Ar)₂ = C₂₄H₂₈N₂, farblos, zentraler C sp³.\n- Bilanz: C₈H₈O + 2 C₈H₁₁N → C₂₄H₂₈N₂ + H₂O. C: 8 + 16 = 24 ✓. H: 8 + 22 = 30 = 28 + 2 ✓. N ✓. O ✓.\n- Oxidation: C₂₄H₂₈N₂ → C₂₄H₂₇N₂⁺ + H⁺ + 2 e⁻. H: 28 = 27 + 1 ✓. Ladung: 0 = +1 +1 −2 ✓.\n- Das Farbstoffkation [R–C(Ar)₂]⁺ ist planar (sp²) und konjugiert, daher farbig. Die Leukoverbindung ist sp³ und farblos.\n\n**2. Prüfung des Routenentwurfs für X**\n- X ist nicht die Leukoverbindung. Sie trägt nur einen Arylrest (Ar) zusätzlich zu R und hat eine OH-Gruppe am zentralen C. Die Leukoverbindung hat zwei Ar und ein H am zentralen C. X ist ein Carbinol (Zwischenstufe), und es fehlen die zweite Aryl-C–C-Bindung und die Wasserabspaltung.\n- Die Oxidationshalbreaktion der Leukoverbindung (−H⁺, −2 e⁻) entfernt nur das zentrale H als Hydrid-Äquivalent. Sie erzeugt keine neue C–C-Bindung, denn das zweite Ar muss vorher schon da sein. Auch die Bilanz passt nicht: X (C₁₆H₁₉NO) enthält nur ein N und kann durch Verlust von H⁺ und 2 e⁻ nicht zu C₂₄H₂₇N₂⁺ werden.\n- Noch nötige Stufen in der richtigen Reihenfolge:\n  1. OH-Protonierung (macht eine gute Abgangsgruppe).\n  2. H₂O-Abspaltung zum Carbenium-Ion R–CH⁺–Ar (stabilisiert durch das N-Paar).\n  3. Zweiter Angriff eines Ar–H in para-Stellung, dann H⁺-Abgabe und Rearomatisierung. Das erzeugt die zweite Aryl-C–C-Bindung und liefert die Leukoverbindung R–CH(Ar)₂.\n  4. Erst danach die Oxidation (−H⁺, −2 e⁻) zu [R–C(Ar)₂]⁺.\n- Korrigierte Reihenfolge: Aldehyd → X → Carbenium → Leukoverbindung → Farbstoffkation. Die Oxidation steht zwingend am Ende.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 8 von 8 Punkten. Die Prüfung ist bestanden und gespeichert.**\n\n| Kriterium | Punkte | Begründung |\n|---|---|---|\n| Kondensationsmechanismus (Fall 1) | 2/2 | Du hast Carbonylprotonierung, ersten Ringangriff mit Wheland-Komplex und Rearomatisierung, Wasserabspaltung, zweiten Angriff und erneute Rearomatisierung vollständig und in der richtigen Reihenfolge gezeigt. |\n| Bilanzen (Fall 1) | 2/2 | Die Kondensation C₇H₆O + 2 C₈H₁₁N → C₂₃H₂₆N₂ + H₂O und die Oxidation C₂₃H₂₆N₂ → C₂₃H₂₅N₂⁺ + H⁺ + 2 e⁻ stimmen bei Atomen und Ladung. |\n| Übertragung auf R = p-Tolyl (Fall 2.1) | 2/2 | Du hast beide Ringangriffe und die Wasserabspaltung übertragen. Die Formeln C₁₆H₁₉NO (X), C₂₄H₂₈N₂ (Leukoverbindung) und C₂₄H₂₇N₂⁺ (Kation) sind richtig. Außerdem hast du Leukoverbindung (sp³, farblos) und Kation (sp², konjugiert, farbig) sauber unterschieden. |\n| Prüfung des Routenentwurfs X (Fall 2.2) | 2/2 | X ist ein Carbinol mit OH und nur einem zusätzlichen Arylrest. Die Oxidation entfernt nur H⁺ und 2 e⁻ und kann keine C–C-Bindung knüpfen. Du hast die fehlenden Stufen genannt: OH-Protonierung, H₂O-Abgabe, zweiter Ringangriff, dann erst Oxidation. |\n\nZur Musterlösung: Deine Lösung stimmt mit ihr überein. Sie nennt dieselben Schritte in derselben Reihenfolge und dieselbe Begründung, warum X noch nicht die Leukoverbindung ist. Deine Bilanzprüfung mit Summenformeln ist sogar genauer als das, was die Musterlösung verlangt.\n\nAls Nächstes steht die Prüfung „Welches Atom sitzt wo?“ an. Dabei verfolgst du markierte Atome auf zwei Synthesewegen (Azofarbstoff und Triphenylmethanfarbstoff), erschließt einen Kupplungspartner aus einer Summenformel und prüfst die Elektronenbilanz einer Oxidation. Sie gibt maximal 12 Punkte.\n\nMöchtest du damit weitermachen, oder bleibst du noch für Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c8d83dac-839d-561f-a85d-a3e1dfbc506b"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c8d83dac-839d-561f-a85d-a3e1dfbc506b",
+      "expectedStateVersion": 11,
+      "earnedPoints": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c8d83dac-839d-561f-a85d-a3e1dfbc506b",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fcf9286-f40d-5738-b2ae-0e1296e13204",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fcf9286-f40d-5738-b2ae-0e1296e13204",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.9,
+    "learner": 22.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welches Atom sitzt wo?\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alles selbstständig und gib einmal komplett ab. Vor der Abgabe kann ich nichts prüfen oder kommentieren. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\n**Aufgabe:** In einem erfundenen Laborbericht fehlt eine Seite. Du kannst einzelne Atome wie mit einem Farbstift markieren. Im Modell tauscht kein markiertes Atom seinen Platz mit einem Atom aus der Umgebung. Arbeite nur auf dem Papier. Für die Mechanismen genügen Worte und Teilgleichungen. Erkläre die Bindungsänderungen anhand der Elektronenpaare. Gib auch die Ladungen der Zwischenstufen beim Ringangriff an. Gib für Diazotierung, Kupplung, Kondensation und Oxidation je eine Gleichung an. Prüfe Atome und Gesamtladung. Unveränderte Reste darfst du abkürzen.\n\n**A · Die fehlende Seite**\n\nDer erste Weg beginnt mit Br–C₆H₄–NH₂. Die Gruppen stehen einander gegenüber. Markiert ist der Stickstoff der salpetrigen Säure HNO₂.\n\n- Wie entsteht in saurer Lösung das Diazonium-Ion? Verfolge die Markierung durch die Zwischenstufen bis ins Ion.\n- Welches Atom trägt im Diazonium-Ion mit Dreifachbindung die positive Ladung?\n\nVom Azofarbstoff kennst du nur die Summenformel C₁₅H₁₆BrN₃. Der Partner reagierte am Ring gegenüber seiner Aminogruppe. Zur Wahl stehen C₆H₅–N(CH₃)(C₂H₅) und C₆H₅–N(CH₃)(C₃H₇).\n\n- Rekonstruiere aus der Bilanz die Kupplung bis zur Halbstrukturformel des Farbstoffs.\n- An welchen Ring grenzt die Markierung jetzt?\n\nBeim zweiten Weg ist der Sauerstoff in Cl–C₆H₄–CHO markiert. Auch hier stehen die Gruppen einander gegenüber. Der Partner C₆H₅–N(C₂H₅)₂ reagiert gegenüber seiner Aminogruppe.\n\n- Wie entsteht unter Säurekatalyse die Leukoverbindung?\n- Zeig im Mechanismus, wann die Markierung im Verhältnis zu den Ringangriffen das organische Teilchen verlässt.\n- Begründe die Reihenfolge anhand der Bindungen am Aldehydkohlenstoff.\n- Zähle für diese Kondensation die Protonenaufnahmen am Sauerstoff und die Protonenabgaben der angreifenden Ringe.\n\n**B · Die letzte Zeile**\n\nEin erfundenes Oxidationsmittel nimmt pro Teilchen genau ein Elektron auf. „Am mittleren Kohlenstoff verschwindet ein Wasserstoffatom aus der Formel. Darum genügt ein Teilchen des Oxidationsmittels.“ So beschreibt der Bericht die Oxidation der Leukoverbindung aus A zum Farbstoffkation.\n\n- Prüfe die Aussage mit der Oxidationshalbreaktion.\n- Erkläre den Farbwechsel am Bau des Teilchens.\n- Gib auch die Summenformel des Kations an.\n\n---\n\nSchick deine Abgabe, wenn du fertig bist. Wenn du nicht weiterkommst, kannst du auch einreichen, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fcf9286-f40d-5738-b2ae-0e1296e13204",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die fehlende Seite**\n\nMarkierung: N* ist das N der HNO₂, O* ist das O der CHO-Gruppe.\n\n**Weg 1: Diazotierung von 4-Br–C₆H₄–NH₂**\n\n- HNO₂ wird protoniert: H–O–N*=O + H⁺ → H₂O⁺–N*=O. Ein freies Elektronenpaar am O nimmt H⁺ auf.\n- Wasser geht ab, das Bindungspaar bleibt am N*. Es entsteht das Nitrosylkation N*≡O⁺, Ladung +1.\n- Das freie Elektronenpaar des Amin-N greift am N* an: Ar–NH₂⁺–N*=O, Ladung +1 am Amin-N.\n- Nach H⁺-Abgabe entsteht Ar–NH–N*=O, ungeladen. Tautomerie (H⁺-Verschiebung) liefert Ar–N=N*–OH.\n- Die OH-Gruppe wird protoniert und geht als H₂O ab. Das freie Paar am N(Ar) bildet die zweite und dritte Bindung, es entsteht Ar–N≡N*⁺.\n- Die Markierung sitzt am endständigen N, das nicht am Ring hängt.\n\n**Ladung im Diazonium-Ion:** Formal liegt die positive Ladung am ringgebundenen N. Es hat vier Bindungen (eine Einfach-, eine Dreifachbindung) und kein freies Paar: 5 − 0 − 4 = +1. Das endständige N* hat drei Bindungen und ein freies Paar: 5 − 2 − 3 = 0. Mesomer (Ar–N=N⁺) ist das endständige N* das elektrophile Zentrum.\n\n**Kupplung, Bilanz von C₁₅H₁₆BrN₃:**\n- Der Azofarbstoff ist Br–C₆H₄–N=N–C₆H₄–NR₂. Der Teil Br–C₆H₄–N₂–C₆H₄ hat C₁₂H₈BrN₂.\n- Für C₁₅ bleiben 3 C für NR₂. Für H₁₆ bleiben 16 − 8 = 8 H.\n- N(CH₃)(C₂H₅) hat 3 C und 8 H, passt also. N(CH₃)(C₃H₇) hätte 4 C und würde C₁₆ ergeben.\n- Der Partner ist C₆H₅–N(CH₃)(C₂H₅) = C₉H₁₃N.\n- Halbstrukturformel: 4-Br–C₆H₄–N=N*–C₆H₄–N(CH₃)(C₂H₅), beide Gruppen para.\n- Gleichung: C₆H₄BrN₂⁺ + C₉H₁₃N → C₁₅H₁₆BrN₃ + H⁺\n  - C: 6 + 9 = 15 ✓. H: 4 + 13 = 17 = 16 + 1 ✓. Br ✓. N: 2 + 1 = 3 ✓. Ladung: +1 = +1 ✓.\n- Mechanismus: Das π-Paar des Partnerrings greift para zum N am N* an. Der Wheland-Komplex hat Ladung +1, mit der Grenzstruktur N⁺=C am Amin-N. H⁺-Abgabe rearomatisiert den Ring.\n- Die Markierung N* grenzt jetzt an den Ring des Alkylanilin-Partners. Der andere Azo-N sitzt am Bromphenylring.\n\n**Weg 2: Cl–C₆H₄–CHO (O*) + 2 C₆H₅–N(C₂H₅)₂, Ar = para-C₆H₄–N(C₂H₅)₂**\n\n*Mechanismus der Leukoverbindung:*\n1. Das O* nimmt H⁺ auf (Protonenaufnahme 1): Cl–C₆H₄–CH=O*H⁺, Ladung +1. Der Aldehyd-C wird stark elektrophil.\n2. Erster Ringangriff: Das π-Paar des Rings greift mit dem para-C am Aldehyd-C an, das C=O-π-Paar geht zum O*. Der Wheland-Komplex hat Ladung +1 und wird durch das N-Paar stabilisiert.\n3. Der Ring gibt H⁺ ab (Abgabe 1) und ist wieder aromatisch. Es entsteht das Carbinol Cl–C₆H₄–CH(O*H)–Ar.\n4. Das O*H wird protoniert (Aufnahme 2): –O*H₂⁺, Ladung +1. Das C–O*-Bindungspaar geht mit H₂O* ab. Es entsteht das Carbenium-Ion Cl–C₆H₄–CH⁺–Ar, Ladung +1, stabilisiert durch das N-Paar.\n5. Zweiter Ringangriff: ein weiterer Ar–H, Wheland-Komplex +1, H⁺-Abgabe (Abgabe 2). Es entsteht Cl–C₆H₄–CH(Ar)₂.\n\n*Wann verlässt die Markierung das organische Teilchen?* Nach dem ersten und vor dem zweiten Ringangriff. Das O* geht als H₂O* ab.\n\n*Begründung:* Im Aldehyd hat der Aldehyd-C drei Bindungspartner (O doppelt, H, Aryl). Nach dem ersten Angriff ist er sp³ mit vier Bindungen: O*H, H, Cl-Aryl, Ar. Ein zweiter Ring kann nur binden, wenn der C ein Elektronensextett hat. Dazu muss die C–O*-Bindung zuerst brechen, also ist die Reihenfolge zwingend.\n\n*Protonenzählung:* 2 Aufnahmen am Sauerstoff (Carbonyl-O, dann OH) und 2 Abgaben der angreifenden Ringe. Netto bleibt H⁺ unverbraucht, es ist ein Katalysator.\n\n*Bilanz:* C₇H₅ClO + 2 C₁₀H₁₅N → C₂₇H₃₃ClN₂ + H₂O\n- C: 7 + 20 = 27 ✓. H: 5 + 30 = 35 = 33 + 2 ✓. Cl ✓. N: 2 ✓. O: 1 ✓. Ladung: 0 = 0 ✓.\n- Die Leukoverbindung ist C₂₇H₃₃ClN₂.\n\n**B · Die letzte Zeile**\n\nOxidationshalbreaktion:\nC₂₇H₃₃ClN₂ → C₂₇H₃₂ClN₂⁺ + H⁺ + 2 e⁻\n- H: 33 = 32 + 1 ✓. Ladung: 0 = +1 + 1 − 2 ✓.\n\n*Prüfung der Aussage:* Sie stimmt nicht. Es verschwindet formal nicht ein H-Atom, sondern ein Hydrid-Äquivalent (H⁺ + 2 e⁻). Das H geht als H⁺ ab und lässt beide Bindungselektronen zurück, die das Oxidationsmittel aufnimmt. Pro Leukomolekül werden 2 e⁻ frei. Ein Ein-Elektronen-Oxidationsmittel nimmt nur 1 e⁻ auf, also braucht man 2 Teilchen: Leuko + 2 Ox → Kation + H⁺ + 2 Ox⁻. Mit nur einem Teilchen entstünde bestenfalls ein Radikal(kation), nicht das Farbstoffkation.\n\n*Summenformel des Kations:* C₂₇H₃₂ClN₂⁺\n\n*Farbwechsel:*\n- Leukoverbindung: Der mittlere C ist sp³, hat vier Einfachbindungen und ist tetraedrisch. Die drei Ringe sind nicht miteinander konjugiert, deshalb absorbiert der Stoff nur im UV. Er ist farblos.\n- Kation: Der mittlere C ist sp² und planar (näherungsweise). Seine drei Bindungen und sein leeres p-Orbital verbinden die π-Systeme der drei Ringe zu einem durchgehend konjugierten System.\n- Die positive Ladung ist über die Ringe verteilt. Die Diethylamino-Gruppen stabilisieren sie als Donoren (Grenzstrukturen N⁺=C).\n- Das durchgehend konjugierte System hat einen kleineren HOMO-LUMO-Abstand, die Absorption verschiebt sich in den sichtbaren Bereich. Der Stoff erscheint in der Komplementärfarbe.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 11,5 von 12 Punkten. Die Prüfung ist bestanden (Bestehensgrenze 10 Punkte) und gespeichert.**\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| A1 Diazotierung | 2,5/3 | Du hast den Weg des markierten N* sauber verfolgt: Nitrosylkation, Angriff des Amins, Protonenverschiebung, Wasserabspaltung, Ar–N≡N*⁺. Die formale Ladung am ringnahen N hast du richtig zugeordnet. Es fehlt die geforderte Gesamtgleichung (Ar–NH₂ + HNO₂ + H⁺ → Ar–N₂⁺ + 2 H₂O) mit Atom- und Ladungsprüfung. Die Ladungen der einzelnen Schritte hast du zwar genannt, aber die Bilanz fehlt. |\n| A2 Kupplung | 3/3 | Aus C₁₅H₁₆BrN₃ hast du richtig das Amin mit C₂H₅ erschlossen (das andere ergäbe C₁₆). Die Halbstrukturformel, die Gleichung C₆H₄BrN₂⁺ + C₉H₁₃N → C₁₅H₁₆BrN₃ + H⁺ und der Wheland-Komplex stimmen. Du hast ausdrücklich angegeben, dass N* an den Ring des Alkylanilins grenzt. |\n| A3 Kondensation | 3/3 | Dein Mechanismus ist vollständig. Du hast begründet, warum H₂O* zwischen den beiden Ringangriffen abgehen muss: Der Kohlenstoff hätte sonst mit einer fünften Bindung mehr als acht Außenelektronen. Die Protonenzählung (2 Aufnahmen, 2 Abgaben) und die Bilanz C₇H₅ClO + 2 C₁₀H₁₅N → C₂₇H₃₃ClN₂ + H₂O sind richtig. |\n| B Oxidation | 3/3 | Du hast die Aussage des Berichts mit der Halbreaktion widerlegt: Es gehen 2 e⁻ ab, also sind zwei Ein-Elektronen-Teilchen nötig. Die Summenformel C₂₇H₃₂ClN₂⁺ stimmt. Den Farbwechsel hast du richtig mit sp³/unterbrochener Konjugation gegenüber sp²/durchgehender Konjugation erklärt. |\n\nZur Musterlösung: Sie stimmt in allen Kernpunkten mit deiner Lösung überein. Der einzige Unterschied ist die fehlende Diazotierungsgleichung. Die Aufgabe verlangte für Diazotierung, Kupplung, Kondensation und Oxidation je eine Gleichung. Die Musterlösung gibt sie so an: R–NH₂ + HNO₂ + H⁺ → R–N⁺≡N + 2 H₂O. Auf beiden Seiten stehen zwei N, vier H und zwei O, und die Ladung ist jeweils +1.\n\nDamit sind alle fünf Ziele deines aktuellen Lernfokus gemeistert. Der nächste Schritt ist, einen neuen Lernbereich zu wählen. Dafür kann ich dir die verfügbaren Bereiche zeigen. Soll ich das tun, oder möchtest du noch bei Fragen zu dieser Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7fcf9286-f40d-5738-b2ae-0e1296e13204"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7fcf9286-f40d-5738-b2ae-0e1296e13204",
+      "expectedStateVersion": 12,
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7fcf9286-f40d-5738-b2ae-0e1296e13204",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 28.1,
+    "learner": 37.6
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Bei der Diazotierung hätte ich die Gesamtgleichung angeben müssen. Stimmt es, dass ich dabei die Bilanz so prüfe: links Ar–NH₂ + HNO₂ + H⁺ (Ladung +1), rechts Ar–N₂⁺ + 2 H₂O (Ladung +1), und dass H und O dabei beide aufgehen?\n\nDanach würde ich heute gern noch weiterlernen und einen neuen Lernbereich wählen. Bitte zeig mir die verfügbaren Bereiche.",
+   "coach": [
+    "Ja, deine Prüfung stimmt. So sieht die Gesamtgleichung der Diazotierung aus:\n\nAr–NH₂ + HNO₂ + H⁺ → Ar–N₂⁺ + 2 H₂O\n\n| Größe | links | rechts |\n|---|---|---|\n| Ladung | 0 + 0 + 1 = **+1** | **+1** |\n| N | 1 + 1 = 2 | 2 |\n| H (ohne Rest Ar) | 2 + 1 + 1 = 4 | 2 × 2 = 4 |\n| O | 2 | 2 |\n\nDer Rest Ar (Br–C₆H₄) bleibt unverändert und wird auf beiden Seiten abgekürzt. Die Bilanz geht also bei H und O auf. Das gilt auch für N und die Ladung. Eine Besonderheit ist, dass das H⁺ hier verbraucht wird. Es ist anders als bei der Kondensation kein Katalysator, sondern ein Edukt.\n\n**Verfügbare Lernbereiche**\n\n1. **Farbstoffe**: Hier hast du gerade gearbeitet. Der Bereich enthält noch weitere Übungen, zum Beispiel zu Küpenfärbung und Direktfarbstoff, zur Einteilung organischer Farbmittel und zu Textilfarbstoffen.\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (die gemeinsame Wurzel für Chemie am Gymnasium)\n5. **Chemie** (der Lernbereich aus der Curriculum-Ansicht)\n\nWelchen Bereich möchtest du als Nächstes wählen? Sag mir einfach die Nummer oder den Namen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, dass du die Bilanz bestätigt hast. Dann ist mir klar, dass H⁺ bei der Diazotierung ein Edukt ist und kein Katalysator.\n\nIch möchte gern mit dem ersten Bereich weitermachen: **Farbstoffe**. Dort gibt es noch weitere Übungen, zum Beispiel zu Küpenfärbung und Direktfarbstoff, und ich würde gern damit weiterlernen.",
+   "coach": [
+    "Ja, genau so: Bei der Diazotierung ist H⁺ ein Edukt und wird verbraucht, anders als bei der Kondensation.\n\nDein aktives Lernziel: Organische Farbmittel nach Kriterien einteilen\n\nDer Bereich Farbstoffe ist jetzt dein Fokus. Das System hat als Einstieg das Ziel „Organische Farbmittel nach Kriterien einteilen“ gewählt. Dort kommt Indigo als Küpenfarbstoff vor, und Küpen- und Direktfärbung lernst du an diesem Beispiel mit kennen. Danach stehen weitere Ziele zur Wahl, darunter „Küpenfärbung erklären und durchführen“ und „Textilfarbstoffe über Farbstoff-Faser-Wechselwirkungen beurteilen“.\n\n**Einstiegsfrage:** Auf einem Tütchen mit blauem Pulver steht „Indigo, Naturfarbstoff“. Im Malkasten liegt Indigo bei den Pigmenten. Die Färberin nennt ihn Küpenfarbstoff. Wer hat recht?\n\nDu kannst gern zuerst eine eigene Idee aufschreiben. Wenn dir das Thema noch neu ist, erkläre ich es dir dagegen mit einem Beispiel. Sag mir einfach, was dir lieber ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:f1849a73-554e-5033-8200-63c494df0e32"
+      ],
+      "expectedStateVersion": 13
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b208b1a5-c609-53a1-8add-979417a93b7d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+      "expectedStateVersion": 14
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d72cbb62-0b65-5b9a-aece-70c23d4e618a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 2.7
+   }
+  }
+ ]
+}

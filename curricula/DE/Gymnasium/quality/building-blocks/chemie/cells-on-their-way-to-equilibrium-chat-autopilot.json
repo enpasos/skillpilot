@@ -1,0 +1,773 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "aa5bd298-c258-5095-9caa-c7cf21ffee43",
+ "label": "cells-on-their-way-to-equilibrium",
+ "title": "Zellen auf dem Weg ins Gleichgewicht",
+ "taskId": "44e80866-82b2-5223-8b61-80e1de4f85f0",
+ "contentSha256": "sha256:f457246efd54e2d0b24a99d98fe8b6f7cd3bae1521dbf1e6d1c66c7ba208b280",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:7f966405110028db0cd87737536263e77a8918ba39410c4ea14efc3aac6a1308"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8da72c48",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "cells-on-their-way-to-equilibrium"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-cells-on-their-way-to-equilibrium/autopilot/walk-autopilot-transcript-10.json",
+   "finalSha256": "sha256:d0511fca8d46f270e613bfa6be699cc06d09982a8601689f8ad1068d2fce943d",
+   "sha256": "sha256:8fe5000d512393d88bbb55d8f51b17eca10ecb1bd367a46b0ac654194ee12614",
+   "bytes": 41722,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 43,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "44e80866-82b2-5223-8b61-80e1de4f85f0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bd0e7f8cd2cbb4b2c8bbe9dcce8625b5f8daf4327bea37adecb2a64446d2d78a",
+    "rubricRevision": "sha256:6de60322da065e5d47be29ec5502101a93c20257b68cb285aceefb5e096087c5",
+    "fingerprint": "sha256:d11a361abe71ce137caac6fac9107444610b938820075ac469d4c9a167ac3322",
+    "passedAt": "2026-12-25T00:06:32.195119Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.968,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bd0e7f8cd2cbb4b2c8bbe9dcce8625b5f8daf4327bea37adecb2a64446d2d78a",
+    "rubricRevision": "sha256:6de60322da065e5d47be29ec5502101a93c20257b68cb285aceefb5e096087c5",
+    "fingerprint": "sha256:d11a361abe71ce137caac6fac9107444610b938820075ac469d4c9a167ac3322",
+    "passedAt": "2026-12-25T00:06:32.195119Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+   "toTitle": "Leerlaufspannungen galvanischer Zellen experimentell ermitteln",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "44e80866-82b2-5223-8b61-80e1de4f85f0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:04:00.703Z",
+   "endedAt": "2026-12-25T00:04:53.016Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:04:54.553Z",
+   "endedAt": "2026-12-25T00:07:16.651Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0fb337de-b63b-5345-b5d6-57eee3921dc9": "Galvanische Zellen mit Le Chatelier optimieren",
+  "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3": "Elektrolyse und Gleichgewicht",
+  "44e80866-82b2-5223-8b61-80e1de4f85f0": "Ein Schalter zwischen zwei Blechen",
+  "7b39fa19-fec3-575e-9324-a3226b703358": "Leerlaufspannungen galvanischer Zellen experimentell ermitteln",
+  "cc803809-fa7f-517c-b356-9f2f7caf21a5": "Energiekonzept auf Donator-Akzeptor-Reaktionen anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.6536,
+  "learnerUsd": 0.2356,
+  "totalUsd": 0.8892
+ },
+ "startedAt": "2026-12-25T00:04:00.703Z",
+ "finishedAt": "2026-12-25T00:07:16.651Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Galvanische Zellen mit Le Chatelier optimieren\n\nIm Leerlauf stellt sich an jedem Blech ein eigenes Gleichgewicht ein. Das Ziel ist, die Spannung einer Zn/Cu-Zelle zu erhöhen. Dafür kannst du die Reaktion Zn + Cu²⁺ ⇌ Zn²⁺ + Cu mit Le Chatelier betrachten.\n\nVor der ersten Aufgabe will ich wissen, wo du stehst. Was würdest du ändern, damit die Zelle mehr Spannung liefert? Hilft ein größeres Zinkblech, oder musst du etwas an den Lösungen ändern? Sag mir deine erste Idee, auch wenn du dir nicht sicher bist. Wenn das Thema neu ist, erkläre ich es dir gern Schritt für Schritt an einem Beispiel.\n\nDann folgt eine Aufgabe, die du allein löst:\n\n**Zwei Flaschen für die Silberseite**\n\nEine Modellzelle hat links Eisen als Minuspol, rechts Silber als Pluspol. Beim Entladen gilt\n\n$$\n\\mathrm{Fe+2\\,Ag^+\\rightarrow Fe^{2+}+2\\,Ag}.\n$$\n\nRechts stehen 60 mL einer Lösung mit c(Ag⁺) = 0,030 mol/L. Das Labor könnte sie durch 180 mL derselben Lösung ersetzen oder durch 40 mL mit c(Ag⁺) = 0,060 mol/L. Das Silberblech taucht in jedem Fall gleich tief ein.\n\n1. Welcher Austausch erhöht die Leerlaufspannung? Erkläre am Silberblech, wie sich das Potenzial einstellt. Welche Rolle spielt die gesamte Zahl der Silber-Ionen?\n2. Die Silberseite soll nun unverändert bleiben. Wie kannst du die Zellspannung erhöhen, indem du links die Lösung austauschst? Begründe mit Le Chatelier.\n3. Was würde ein dickeres Eisenblech bei gleicher Lösung bewirken?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, ein größeres Zinkblech bringt nichts, weil die Fläche das Potenzial nicht ändert und nur die Konzentrationen zählen. Mehr Spannung gibt es, wenn ich die Cu²⁺-Konzentration erhöhe oder die Zn²⁺-Konzentration senke, denn dann liegt das Gleichgewicht weiter auf der Produktseite. Sicher bin ich mir aber nicht.",
+   "coach": [
+    "Deine Idee stimmt, du kannst dir ruhig sicherer sein.\n\n**Was passt:**\n- Das größere Zinkblech bringt für die Leerlaufspannung nichts. Festes Zink steht nicht im Massenwirkungsgesetz, und die Atome sitzen in jedem Stück Zink gleich dicht.\n- Mehr c(Cu²⁺) oder weniger c(Zn²⁺) erhöht die Spannung.\n\n**Was noch fehlt:** Mit „das Gleichgewicht liegt weiter auf der Produktseite“ sagst du, dass die Entladung begünstigt wird. Das ist richtig, erklärt aber noch nicht, warum die Spannung steigt. Dafür musst du auf die Teilchen am Blech schauen:\n- Was passiert am Kupferblech, wenn mehr Cu²⁺ da ist, und wie ändert sich dort das Potenzial?\n- Was passiert am Zinkblech, wenn die Zn²⁺-Lösung verdünnt wird, und wie ändert sich dort das Potenzial?\n- Warum wächst dadurch der Abstand der beiden Potenziale?\n\nProbiere das gleich an der Silber-Aufgabe von oben. Löse bitte alle drei Teilaufgaben selbst. Achte besonders auf die Gesamtzahl der Ionen im Vergleich zur Konzentration, also auf die Zahl je Milliliter. Das ist bei der 180-mL-Flasche der entscheidende Punkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teilaufgabe 1: Silberseite**\n\nAm Silberblech gilt das Gleichgewicht Ag ⇌ Ag⁺ + e⁻. Das Potenzial hängt von der Konzentration ab (Nernst): E = E° + 0,059 V · lg c(Ag⁺). Entscheidend ist also, wie viele Ag⁺-Ionen pro mL direkt am Blech sind. Die Gesamtzahl der Ionen zählt nicht.\n\nRechnung:\n- Ursprünglich: n = 0,060 L · 0,030 mol/L = 1,8 mmol, c = 0,030 mol/L.\n- 180 mL derselben Lösung: n = 5,4 mmol, aber c bleibt 0,030 mol/L. Das Potenzial ändert sich nicht, die Spannung bleibt gleich.\n- 40 mL mit 0,060 mol/L: n = 2,4 mmol, also sogar weniger Ionen insgesamt, aber c ist doppelt so hoch. ΔE = 0,059 V · lg 2 ≈ +0,018 V.\n\nDie 40-mL-Flasche erhöht also die Leerlaufspannung. Mehr Ag⁺ pro mL bedeutet mehr Ag⁺-Ionen, die Elektronen aus dem Blech aufnehmen und sich abscheiden. Das Gleichgewicht verschiebt sich Richtung Ag, das Blech wird positiver geladen, und das Potenzial steigt. Die 180-mL-Flasche liefert nur mehr Vorrat, also eine längere Laufzeit, aber keine höhere Spannung.\n\n**Teilaufgabe 2: Eisenseite**\n\nHier gilt Fe ⇌ Fe²⁺ + 2e⁻. Ich verdünne die Fe²⁺-Lösung, also senke ich c(Fe²⁺). Nach Le Chatelier löst sich dann mehr Fe als Fe²⁺ auf, das Gleichgewicht verschiebt sich nach rechts. Dabei bleiben mehr Elektronen im Blech zurück, es wird negativer, und sein Potenzial sinkt. Das Silber bleibt unverändert, daher wächst der Abstand der beiden Potenziale.\n\nFormal: E = E° − (0,059 V/2) · lg [c(Fe²⁺)/c(Ag⁺)²]. Kleineres c(Fe²⁺) macht den lg-Term kleiner, also wird E größer. Bei Verdünnung um den Faktor 10 sind das etwa +0,030 V.\n\n**Teilaufgabe 3: Dickeres Eisenblech**\n\nEs bewirkt nichts für die Leerlaufspannung. Festes Fe steht nicht im Massenwirkungsgesetz, seine „Konzentration“ ist konstant. Das Potenzial hängt nur von c(Fe²⁺) ab. Ein dickeres Blech hält höchstens länger durch, wenn die Zelle Strom liefert, weil mehr Eisen zum Auflösen da ist.\n\n**Zu deinen Rückfragen (Cu/Zn):** Mehr Cu²⁺ verschiebt Cu²⁺ + 2e⁻ ⇌ Cu nach rechts, das Kupferblech wird positiver. Weniger Zn²⁺ verschiebt Zn ⇌ Zn²⁺ + 2e⁻ nach rechts, das Zinkblech wird negativer. Beides vergrößert den Abstand der Potenziale.",
+   "coach": [
+    "Dieses Lernziel ist erreicht und gespeichert: **Galvanische Zellen mit Le Chatelier optimieren**.\n\nDu hast alle drei Teile selbst gezeigt:\n- **Silberseite:** Du hast die 40-mL-Flasche gewählt, weil die Konzentration pro mL zählt und nicht die Gesamtzahl der Ionen. Der Potenzialanstieg über die Elektronenaufnahme am Blech stimmt. Bei 180 mL bleibt c gleich, du gewinnst nur Vorrat und damit Laufzeit.\n- **Eisenseite:** Die Verdünnung von Fe²⁺ lässt mehr Eisen in Lösung gehen. Die Elektronen bleiben im Blech zurück, das Potenzial sinkt, und der Abstand der Potenziale wächst. Die Nernst-Rechnung dazu (etwa +30 mV pro Faktor 10) passt.\n- **Blechgröße:** Festes Metall steht nicht im Massenwirkungsgesetz. Ein dickeres Blech ändert die Spannung nicht und verlängert höchstens die Laufzeit.\n\nMöchtest du mit dem nächsten Thema **„Elektrolyse und Gleichgewicht“** weitermachen? Dort geht es um die Frage, warum eine leere Batterie noch Spannung zeigt und wie äußere Spannung die Rückreaktion erzwingt. Oder möchtest du zuerst noch etwas zu diesem Thema fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0fb337de-b63b-5345-b5d6-57eee3921dc9",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die gute Arbeit heute. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, starte auf skillpilot.com einfach wieder über „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.4
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektrolyse und Gleichgewicht\n\nDie Taschenlampe bleibt dunkel. Du nimmst die leere Batterie heraus und misst trotzdem noch eine Spannung. Wie passt das zusammen?\n\n**Kurze Erklärung am Zink-Kupfer-Modell**\n\nFür die Leerlaufspannung gilt bei 25 °C:\n\nU = 1,10 V − 0,0296 V · lg r, mit r = c(Zn²⁺)/c(Cu²⁺)\n\n- Beim Entladen entstehen Zn²⁺-Ionen und Cu²⁺-Ionen verschwinden. Dadurch wächst r, und die Spannung sinkt.\n- Jeder weitere Faktor 10 in r kostet knapp 30 mV.\n- Bei U = 0 ist das Redoxgleichgewicht erreicht. Das ist bei r ≈ 1,45·10³⁷ der Fall. Hin- und Rückreaktion laufen dann gleich schnell, und die Konzentrationen bleiben konstant.\n- Eine „leere“ Batterie ist also nur dem Gleichgewicht nahe. Die Lampe geht aus, weil die Spannung unter Last nicht mehr reicht. Im Leerlauf zeigt die Zelle noch eine Spannung.\n- Bei U > 0 läuft die Reaktion freiwillig ab. Bei U < 0 wäre die Gegenrichtung bevorzugt.\n- Eine äußere Spannungsquelle, die stärker ist als U, erzwingt die Rückreaktion. Sie treibt die Zelle vom Gleichgewicht weg. Das ist Elektrolyse.\n\n**Deine Aufgabe: Zwei Nickelbleche am Netzgerät**\n\nIn einer Simulation tauchen zwei Nickelbleche in getrennte Lösungen mit anfangs je 0,035 mol/L Ni²⁺. Nur das Paar Ni/Ni²⁺ reagiert. Die Salzbrücke trägt nichts zur Spannung bei. Ein Netzgerät entzieht dem linken Blech Elektronen und liefert sie dem rechten.\n\n1. Welche Spannung hat die Zelle vorher? Erkläre mit den Teilgleichungen, wie das Netzgerät die Zelle aus dem Gleichgewicht bringt.\n2. Nach dem Abtrennen des Netzgeräts gilt U = E_L − E_R = 23,03 mV. Bei 25 °C gilt für diese Zelle U = 29,6 mV · lg(c_L/c_R). Dabei sind c_L und c_R die Ni²⁺-Konzentrationen links und rechts. Bestimme das Verhältnis. Passt das Vorzeichen zum Anschluss des Netzgeräts?\n3. Jetzt schließt du den Stromkreis über einen Widerstand als Verbraucher. Welches Blech wird schwerer? Erkläre, wie sich die Spannung entwickelt und was an den Blechen geschieht, wenn kein Strom mehr fließt.\n\nSchreib mir gern deine Überlegungen. Auch ein Teilschritt ist willkommen, und wenn du irgendwo hängst, erkläre ich dir das gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zu 1:**\nBeide Halbzellen haben c = 0,035 mol/L, also gilt E_L = E_R und U = 0 V. Die Zelle ist im Gleichgewicht.\n\nDas Netzgerät entzieht dem linken Blech Elektronen und liefert sie dem rechten:\n- links (Anode, Oxidation): Ni → Ni²⁺ + 2 e⁻. Hier steigt c(Ni²⁺).\n- rechts (Kathode, Reduktion): Ni²⁺ + 2 e⁻ → Ni. Hier sinkt c(Ni²⁺).\n\nDie Konzentrationen werden also ungleich, und die Zelle wird vom Gleichgewicht weggetrieben. Das ist erzwungen, denn von allein läuft nichts ab.\n\n**Zu 2:**\n23,03 mV = 29,6 mV · lg(c_L/c_R)\nlg(c_L/c_R) = 23,03 / 29,6 = 0,778\nc_L/c_R = 10^0,778 ≈ 6,0\n\nProbe: lg 6 = 0,778 ✓.\n\nDas Vorzeichen passt. Links wurde Ni²⁺ gebildet, also c_L > c_R, und damit ist E_L größer als E_R. Deshalb ist U = E_L − E_R positiv.\n\nWenn ich gleiche Volumina annehme, bleibt die Summe konstant bei 0,070 mol/L. Dann gilt c_L = 0,060 mol/L und c_R = 0,010 mol/L.\n\n**Zu 3:**\nJetzt arbeitet die Zelle als galvanisches Element. Die linke Halbzelle hat das höhere Potenzial und ist der Pluspol. Dort läuft die Reduktion Ni²⁺ + 2 e⁻ → Ni ab, also wird das linke Blech schwerer. Rechts läuft Ni → Ni²⁺ + 2 e⁻ ab, und das rechte Blech wird leichter. Die Elektronen fließen über den Widerstand von rechts nach links.\n\nDabei sinkt c_L und steigt c_R. Das Verhältnis nähert sich 1, und die Spannung fällt auf 0 V. Das ist bei c_L = c_R = 0,035 mol/L der Fall.\n\nWenn kein Strom mehr fließt, ist das Gleichgewicht wieder erreicht. An den Blechen laufen Oxidation und Reduktion weiter, aber gleich schnell, sodass sich Masse und Konzentrationen nicht mehr ändern. Im Idealfall haben die Bleche dann wieder ihre Anfangsmasse.\n\nIst das so richtig, vor allem die Aussage, dass das linke Blech zuerst leichter wird und dann wieder schwerer?",
+   "coach": [
+    "Ja, das ist richtig. Dein Ergebnis ist gespeichert, und das Lernziel „Elektrolyse und Gleichgewicht“ ist gemeistert.\n\n**Warum das passt**\n- **Teil 1:** Mit U = 0 V am Anfang und den beiden Teilgleichungen (Anode links, Kathode rechts) hast du sauber erklärt, wie das Netzgerät den Konzentrationsunterschied erzwingt. Das ist Elektrolyse.\n- **Teil 2:** Dein Verhältnis c_L/c_R ≈ 6 stimmt. Auch die Vorzeichenprüfung ist richtig: Links entsteht Ni²⁺, also ist c_L > c_R und damit E_L > E_R. Die Annahme gleicher Volumina mit konstanter Summe (0,060 und 0,010 mol/L) war eine gute Ergänzung.\n- **Teil 3:** Die Richtung stimmt ebenfalls. Links wird Ni²⁺ reduziert, also wird das linke Blech schwerer. Rechts löst sich Nickel auf. Dabei nähert sich c_L/c_R dem Wert 1, die Spannung fällt auf 0 V, und das dynamische Gleichgewicht ist erreicht.\n\n**Zu deiner Frage:** Das linke Blech wird zuerst leichter und danach wieder schwerer. Beim Netzgerät (Elektrolyse) löst sich links Nickel auf, beim Entladen scheidet es sich dort wieder ab. Am Ende haben beide Bleche wieder ihre Anfangsmasse, weil du mit gleichen Volumina und gleichen Anfangswerten gerechnet hast. Das hast du richtig erkannt.\n\nAls Nächstes steht eine Prüfung an, „Ein Schalter zwischen zwei Blechen“. Sie behandelt dieselben Ideen: Spannung und Konzentration, gezieltes Erhöhen der Spannung sowie Elektrolyse, Gegenspannung und Gleichgewicht. Sie läuft wie eine schriftliche Klausur. Du bearbeitest alle Teile allein und gibst sie einmal ab. Vorher gibt es keine Hinweise.\n\nPasst es für dich, jetzt damit weiterzumachen? Oder möchtest du vorher noch etwas zu Elektrolyse und Gleichgewicht fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0c9fe376-0fbd-5dc1-b8d4-d56d658a00e3",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44e80866-82b2-5223-8b61-80e1de4f85f0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44e80866-82b2-5223-8b61-80e1de4f85f0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Schalter zwischen zwei Blechen\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal komplett ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt. Du kannst schriftlich oder gesprochen antworten.\n\n**Aufgabe**\n\nIn einer Simulation kannst du einen Spannungsmesser, einen Verbraucher oder eine regelbare Spannungsquelle an eine Zelle anschließen. Als Verbraucher dient ein Widerstand. Links steht Zinn in einer Lösung mit Sn²⁺, rechts Blei in einer Lösung mit Pb²⁺. Eine Salzbrücke verbindet die Lösungen. Beide Bleche sind aus reinem Metall. Du rechnest nur mit diesen Redoxpaaren, ohne Verluste und ohne Spannungsbeitrag der Salzbrücke.\n\nDer Spannungsmesser zeigt immer U = E_Pb − E_Sn an. Die Standardpotenziale sind −136 mV für Zinn und −126 mV für Blei. Der Faktor vor dem Zehnerlogarithmus in der Nernst-Gleichung beträgt bei der gewählten Temperatur für jedes der beiden Metalle 29,58 mV. Alle Angaben sind Modellwerte.\n\n**A · Die Anzeige vor dem Umschalten**\n\nDu liest −25,62 mV ab. Rechts gilt c(Pb²⁺) = 0,00350 mol/L.\n\n1. Welche Konzentration hat die Lösung links? Leite aus den beiden Elektrodenpotenzialen eine Gleichung für das Konzentrationsverhältnis her. Welches Blech wird beim Anschluss des Verbrauchers schwerer?\n\n2. Du startest wieder mit der ersten Anzeige. Du darfst einmal filtern: links, rechts oder auf beiden Seiten zugleich. Der Filter entfernt auf jeder gewählten Seite zwei Drittel der gelösten Metall-Ionen. Dabei nimmt er genug negative Ionen mit, damit die Lösung elektrisch neutral bleibt. Die Volumina bleiben gleich.\n   - Wie setzt du den Filter ein, damit der Betrag der Spannung möglichst stark steigt und die Pole gleich bleiben?\n   - Erkläre mit Le Chatelier, wie sich das Potenzial am gewählten Blech durch den Elektronenaustausch ändert.\n   - Begründe auch, wie sich beidseitiges Filtern auf die Spannung auswirkt.\n   - Was geschieht mit den Standardpotenzialen?\n\n3. Wieder gilt die erste Anzeige. Nun soll ausgerechnet das Blech wachsen, das am Verbraucher leichter würde. Dafür stehen 22 mV und 34 mV zur Wahl.\n   - Erkläre an den Elektronenübergängen, wie die Quelle das anfangs durch elektrische Arbeit schaffen kann.\n   - Begründe deine Wahl von Spannung und Polung.\n   - Gib die erzwungene Gesamtgleichung an.\n\n**B · Wenn der Strom ausbleibt**\n\nIn einem anderen Durchgang gleicht die Quelle die Zellspannung genau aus. Nach dem Abtrennen der Quelle zeigt der Spannungsmesser +6,5 mV. Im erfundenen Protokoll steht:\n\n> „Bei angeschlossener Quelle floss kein Strom. Damit war die Zellreaktion im Gleichgewicht. Dann sind beide Ionenkonzentrationen gleich und kein Atom geht mehr in Lösung.“\n\n1. Prüfe diese Deutung anhand der Anzeige.\n2. Woran würdest du das Gleichgewicht der Zellreaktion erkennen?\n3. Berechne dafür das Verhältnis der Konzentrationen von Zinn-Ionen und Blei-Ionen und beschreibe den Austausch am Zinnblech.\n4. Welche Reaktionsrichtung würde beim Anschluss des Verbrauchers ausgehend von der Anzeige +6,5 mV überwiegen?\n\nViel Erfolg! Schick mir deine Lösung, wenn du fertig bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44e80866-82b2-5223-8b61-80e1de4f85f0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Ein Schalter zwischen zwei Blechen\n\n**Grundgleichungen**\nE_Sn = −136 mV + 29,58 mV · lg c(Sn²⁺)\nE_Pb = −126 mV + 29,58 mV · lg c(Pb²⁺)\nU = E_Pb − E_Sn = 10 mV + 29,58 mV · lg [c(Pb²⁺)/c(Sn²⁺)]\n\n## A1 · Konzentration links und schwereres Blech\n\n−25,62 = 10 + 29,58 · lg(c_Pb/c_Sn)\nlg(c_Pb/c_Sn) = −35,62 / 29,58 = −1,2042\nc_Pb/c_Sn = 10^(−1,2042) = 0,0625, also c_Sn/c_Pb = 16\nc(Sn²⁺) = 16 · 0,00350 mol/L = **0,0560 mol/L**\n\nProbe: E_Sn = −136 + 29,58 · lg 0,056 = −136 − 37,03 = −173,03 mV. E_Pb = −126 + 29,58 · lg 0,0035 = −126 − 72,65 = −198,65 mV. Die Differenz ist −25,62 mV ✓.\n\nWegen U < 0 ist E_Sn > E_Pb, also ist Zinn der Pluspol. Dort läuft die Reduktion Sn²⁺ + 2 e⁻ → Sn ab, **das Zinnblech wird schwerer**. Das Bleiblech löst sich auf.\n\n## A2 · Filter\n\nEs gilt U = 10 + 29,58 · lg(c_Pb/c_Sn). Ein Filter teilt die Konzentration auf einer Seite durch 3. Das ändert lg um −0,477, also U um 14,11 mV.\n\n- Nur rechts filtern: c_Pb sinkt auf ein Drittel, U = −25,62 − 14,11 = **−39,73 mV**. Der Betrag steigt, und das Vorzeichen bleibt, also bleiben auch die Pole gleich.\n- Nur links filtern: U = −25,62 + 14,11 = −11,51 mV. Der Betrag sinkt, das ist falsch.\n- Beidseitig filtern: Das Verhältnis c_Pb/c_Sn bleibt gleich, also bleibt U = −25,62 mV. Beide Potenziale sinken um je 14,11 mV, und die Differenz bleibt gleich.\n\n**Mein Einsatz: nur rechts filtern.**\n\nLe Chatelier: Nach dem Filtern ist c(Pb²⁺) kleiner. Das Gleichgewicht Pb ⇌ Pb²⁺ + 2 e⁻ verschiebt sich nach rechts. Es gehen mehr Pb-Atome in Lösung und lassen Elektronen im Blech zurück. Das Blech wird negativer, das Potenzial E_Pb sinkt von −198,65 auf −212,76 mV. Der Abstand zu E_Sn = −173,03 mV wächst.\n\nDie Standardpotenziale bleiben unverändert. Sie sind Stoffkonstanten für c = 1 mol/L. Nur die tatsächlichen Potenziale E ändern sich mit der Konzentration.\n\n## A3 · Bleiblech soll wachsen\n\nAm Verbraucher würde Blei leichter. Jetzt soll es aber wachsen: Pb²⁺ + 2 e⁻ → Pb.\n\n**Elektronenübergänge:** Von selbst gibt Blei Elektronen ab (Pb → Pb²⁺ + 2 e⁻), weil E_Pb niedriger ist und die Elektronen am Pb energiereicher sind. Zinn nimmt sie auf. Die Quelle muss das umkehren: Sie entzieht dem Zinnblech Elektronen (Sn → Sn²⁺ + 2 e⁻) und drückt sie auf das Bleiblech (Pb²⁺ + 2 e⁻ → Pb). Dafür verrichtet sie elektrische Arbeit gegen die Zellspannung.\n\n**Wahl:** Die Quellenspannung muss größer sein als |U| = 25,62 mV. 22 mV reichen nicht, dann läuft die freiwillige Reaktion weiter. Ich wähle **34 mV**. Der Minuspol kommt an das Bleiblech (Elektronenzufuhr), der Pluspol an das Zinnblech (Elektronenentzug).\n\n**Erzwungene Gesamtgleichung:** Pb²⁺ + Sn → Pb + Sn²⁺\n\nAnfangs gilt 34 mV > 25,62 mV. Mit der Zeit steigt c(Sn²⁺) und c(Pb²⁺) sinkt, bis die Zellspannung die 34 mV erreicht. Dann stoppt die Reaktion.\n\n## B · Wenn der Strom ausbleibt\n\n**1. Prüfung der Deutung:** Sie ist falsch. Kein Strom bei angeschlossener Quelle heißt nur, dass die Quellenspannung die Zellspannung genau ausgleicht. Das ist kein Gleichgewicht der Zellreaktion. Die Anzeige +6,5 mV ist nicht 0, also sind die Potenziale verschieden und das Gleichgewicht ist nicht erreicht. Gleiche Konzentrationen gäben außerdem U = +10 mV, nicht 0. Und im Gleichgewicht gehen weiterhin Atome in Lösung, nur gleich schnell wie Ionen abgeschieden werden (dynamisches Gleichgewicht).\n\n**2. Erkennung des Gleichgewichts:** Am Spannungsmesser gilt U = 0 mV, also E_Pb = E_Sn. Die Konzentrationen ändern sich dann nicht mehr, auch wenn ein Verbraucher angeschlossen ist.\n\n**3. Verhältnis im Gleichgewicht:**\n0 = 10 + 29,58 · lg(c_Pb/c_Sn)\nlg(c_Sn/c_Pb) = 10 / 29,58 = 0,338\nc_Sn/c_Pb = 10^0,338 ≈ **2,18**\n\nZum Vergleich folgt aus +6,5 mV: lg(c_Pb/c_Sn) = −3,5/29,58 = −0,118, also c_Sn/c_Pb ≈ 1,31. Das liegt noch unter 2,18, die Zelle ist also nicht im Gleichgewicht.\n\nAm Zinnblech im Gleichgewicht laufen Sn → Sn²⁺ + 2 e⁻ und Sn²⁺ + 2 e⁻ → Sn gleich schnell ab. Die Masse des Blechs und die Konzentrationen bleiben konstant.\n\n**4. Richtung am Verbraucher bei +6,5 mV:** Wegen U > 0 ist Blei der Pluspol. Pb²⁺ wird reduziert, Zinn wird oxidiert:\nSn + Pb²⁺ → Sn²⁺ + Pb\nDas Bleiblech wird schwerer, das Zinnblech leichter. Dabei steigt c_Sn/c_Pb von 1,31 auf 2,18, und die Spannung sinkt auf 0 mV.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. In meiner Bewertung ist „Ein Schalter zwischen zwei Blechen“ damit gemeistert und gespeichert.\n\n**Bewertung nach Teilaufgaben**\n\n- **A1 (3/3):** Deine Gleichung U = 10 mV + 29,58 mV · lg(c_Pb/c_Sn) entspricht der Musterlösung, nur mit umgekehrtem Quotienten. Das Verhältnis c_Sn/c_Pb = 16 und c(Sn²⁺) = 0,0560 mol/L stimmen. Die Probe mit den beiden Potenzialen war ein sauberer Beleg. Du hast richtig erkannt, dass das Zinnblech schwerer wird.\n- **A2 (3/3):**\n  - Du hast den Filter allein rechts gewählt und das mit −39,73 mV belegt.\n  - Die Le-Chatelier-Begründung stimmt: Blei löst sich, Elektronen bleiben im Blech zurück, und E_Pb sinkt.\n  - Beidseitiges Filtern lässt das Verhältnis und damit U unverändert.\n  - Die Standardpotenziale bleiben gleich.\n- **A3 (3/3):** Du hast 34 mV mit der Begründung gewählt, dass die Quelle mehr als 25,62 mV aufbringen muss. Der Pluspol sitzt am Zinn und der Minuspol am Blei. Die Gesamtgleichung Pb²⁺ + Sn → Pb + Sn²⁺ ist richtig. Dein Hinweis, dass die Reaktion stoppt, sobald die Zellspannung die 34 mV erreicht, geht sogar über die Musterlösung hinaus.\n- **B (3/3):**\n  - Du hast die Deutung im Protokoll widerlegt: Kein Strom heißt nur, dass sich die Spannungen aufheben.\n  - Das Gleichgewicht erkennst du an U = 0 mit c_Sn/c_Pb ≈ 2,18. Die +6,5 mV entsprechen dagegen c_Sn/c_Pb ≈ 1,31.\n  - Du hast das dynamische Gleichgewicht am Zinnblech beschrieben.\n  - Zinn wird oxidiert und Blei scheidet sich ab.\n\nDu hast alle Kriterien selbstständig und ohne Lücken gezeigt.\n\nAls Nächstes müsstest du ein neues Lernfeld wählen, weil im aktuellen Fokus nichts mehr offen ist. Ich kann dir die Bereiche zeigen. Passt das, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "44e80866-82b2-5223-8b61-80e1de4f85f0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "44e80866-82b2-5223-8b61-80e1de4f85f0",
+      "expectedStateVersion": 10,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "44e80866-82b2-5223-8b61-80e1de4f85f0",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 34.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die Rückmeldung zu den Teilaufgaben hilft mir. Zur Prüfung habe ich keine offene Frage mehr. Ich habe heute noch Zeit und möchte gern weiterlernen. Zeig mir bitte die Bereiche, dann suche ich mir den aus, den du als nächsten Schritt empfiehlst.",
+   "coach": [
+    "Das sind die Lernbereiche, die gerade zur Auswahl stehen:\n\n1. **Galvanische Zellen genau untersucht**\n2. **Erweiterungen ohne festes Halbjahr**\n3. **Sekundarstufe II**\n4. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium)\n5. **Chemie** (Lernbereich aus der Curriculum-Ansicht)\n\nDie Server-Daten enthalten keine Empfehlung, welcher Bereich als Nächstes sinnvoll ist. Ich kann dir deshalb nur eine fachliche Einschätzung geben.\n\nIch würde **„Galvanische Zellen genau untersuchten“** nehmen. Der Titel lautet genau **„Galvanische Zellen genau untersucht“**. Dort liegen die Themen, an denen du gerade gearbeitet hast: Nernst-Gleichung, Spannung und Konzentration, Elektrolyse und Gleichgewicht. Außerdem hast du dort schon Vorwissen und eine bestandene Prüfung. Zu diesem Bereich gehören noch Prüfungsaufgaben wie „Der fehlende Druckwert“, „Die Lücke im Messbuch“, „Galvanische Leerlaufspannung praktisch messen und vergleichen“ und „Wie viel Gas brauchte das Modellauto?“.\n\nDie anderen Bereiche sind breiter angelegt. Sie führen in andere Teile des Chemie-Leistungskurses und wären eher ein Themenwechsel.\n\nWelchen Bereich möchtest du wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich wähle „Galvanische Zellen genau untersucht“, so wie du es empfohlen hast. Dort habe ich mit der Nernst-Gleichung schon Vorwissen. Mit welchem Thema aus diesem Bereich fangen wir an?",
+   "coach": [
+    "Dein Fokus liegt jetzt auf „Galvanische Zellen genau untersucht“.\n\nDein aktives Lernziel: Leerlaufspannungen galvanischer Zellen experimentell ermitteln\n\nAls Erstes geht es um die praktische Seite, also darum, eine galvanische Zelle selbst aufzubauen und sauber zu messen. Das schließt an die Nernst-Gleichung an, die du schon beherrschst.\n\n**Ausgangsfrage**\n\nFür deinen Stand beim Schulfest hast du die Spannung einer Zelle aus Zink und Eisen ausgerechnet. Auf dem Schild steht 0,32 V. Das Messgerät zeigt aber weniger an. Warum?\n\n**Kurz zum Aufbau im Fachraum**\n\nDu arbeitest unter Aufsicht mit Schutzbrille und nach dem Schutzplan der Schule.\n- Zink steht in Zinksulfat-Lösung, Eisen in frischer Eisen(II)-sulfat-Lösung.\n- Ein Papierstreifen, getränkt in Kaliumnitrat-Lösung, verbindet die Becher. Die Ionen im feuchten Papier gleichen Ladungen aus.\n- Am Messgerät stellst du Gleichspannung bis 2 V ein. Das schwarze Kabel kommt in die Buchse COM und ans Zink, das rote in die Spannungsbuchse und ans Eisen. Eisen hat das höhere Potenzial, die Anzeige sollte also positiv sein.\n- Der Spannungsmesser ist hochohmig (hier 10 MΩ). Es fließt fast kein Strom, du misst also annähernd die Leerlaufspannung. Bei kleinerem Widerstand fließt mehr Strom, und die Spannung kann sinken.\n- Notiere Temperatur, Konzentrationen, Polung, Messbereich und Zeiten.\n\n**Beispiel für die Auswertung**\n\nDu liest nach 1, 2 und 3 Minuten +0,310 V, +0,313 V und +0,313 V ab.\n- Mittelwert: 0,312 V\n- Spannweite: 0,003 V\n- Abweichung vom Schildwert: 0,008 V, das sind 2,5 %\n\nDaraus folgt nicht, dass das Schild falsch ist. Andere Temperaturen oder Konzentrationen können die Spannung ändern. Auch ein lockerer Kontakt oder eine trocknende Brücke kann die Anzeige stören. Prüfe immer nur eine Vermutung auf einmal, zum Beispiel, indem du die Klemme neu ansetzt und sonst unverändert misst. Steigt die Anzeige dann, spricht das für ein Kontaktproblem.\n\n**Deine Aufgabe: Fünf Messungen an einer Zitrone**\n\nDie Zelle aus zwei Metallsalzlösungen mit Salzbrücke baust du unter Aufsicht im Fachraum auf. Das bleibt hier offen. Zu Hause kannst du aber die Polung prüfen und ein Messprotokoll führen.\n\nDu brauchst eine verzinkte Schraube, eine Münze mit Kupferoberfläche, ein trockenes Tuch, ein Thermometer und ein Digitalmultimeter mit hohem Eingangswiderstand und zwei Klemmen. Wähle Gleichspannung bis 2 V und die Buchsen COM und V. Miss nur an der Zitrone. Lass dir für die Münze von einem Erwachsenen einen schmalen Schlitz machen. Stecke die Metalle mit Abstand hinein, sie dürfen sich nicht berühren. Lass die Klemmen trocken.\n\n1. Wie schließt du die Leitungen an, damit die Anzeige positiv ist?\n2. Miss sofort und nach 2, 4, 6 und 10 Minuten. Löse nach der zweiten Ablesung die Klemmen. Nimm beide Metalle heraus, reibe sie mit dem Tuch ab und setze sie gleich tief an denselben Stellen wieder ein. Schließe die Klemmen wie zuvor an. Notiere Aufbau, Anschlüsse, Messbereich und Raumtemperatur. Schreib bei jeder Ablesung sofort Zeit und Anzeige mit Vorzeichen auf. Markiere, wann du die Metalle abgerieben hast. Heb das Rohprotokoll auf. Wirf die Zitrone danach in den Restmüll und wasche Metalle und Hände.\n3. Vergleiche die Mittelwerte vor und nach dem Abreiben. Beweist ein Anstieg die Wirkung des Abreibens? Beschreibe eine Kontrolle.\n4. Falls du nicht selbst messen kannst, nimm diese Beispieldaten in derselben Reihenfolge bei 21 °C und gleichbleibender Polung: +0,81 V, +0,83 V, +0,88 V, +0,92 V und +0,87 V. Ohne eigene Reihe bleibt deine Messung offen.\n5. In einer zweiten Zitrone ergab sich im Beispiel nach dem Abreiben unter sonst gleichen Bedingungen ein Mittelwert von 0,93 V. Wie weit liegt der Mittelwert der letzten drei Beispieldaten davon entfernt, in Volt und in Prozent?\n6. Warum eignet sich die Standardspannung von 1,10 V für Zink und Kupfer hier nicht als Vergleich?\n\nFang gern mit der Ausgangsfrage und dem Anschluss der Leitungen an. Wenn du irgendwo unsicher bist, erkläre ich dir das gern genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:408032f2-10ea-56a3-9ec8-4ddd59919046"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cc803809-fa7f-517c-b356-9f2f7caf21a5"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "7b39fa19-fec3-575e-9324-a3226b703358",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 2.4
+   }
+  }
+ ]
+}

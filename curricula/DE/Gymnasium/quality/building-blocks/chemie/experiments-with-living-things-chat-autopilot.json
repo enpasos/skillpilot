@@ -1,0 +1,904 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b7fb8185-4ec7-5d1b-a7f5-56992d5388e7",
+ "label": "experiments-with-living-things",
+ "title": "Versuche mit Lebewesen",
+ "taskId": "4720341b-68e4-51e5-b6b1-8d5a988a0bf5",
+ "contentSha256": "sha256:85de35cdfccc3200670c1b9b11778817ffed2da13b33c2dcfd080d3110fb97a1",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "connector: turn 5: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn",
+  "turn 5: working note in English before render_skillpilot_goal_visualization: \"I used the wrong tool name. I'll retry with the correct one.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendBuild": "c2dd0a14d72997674502905de696d17c2f008a5b",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1a7a8f7d622cf80a6b44b704e9d2e220eeac308fe2d27335b658b841e895aaee"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:e3a3c1dbcc209d067a80d5d73aab82b8440055f3573b737c3303ffe7a975e01f",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:b0faec72df4d30711c9a04c3055946d354f0804883618df5faafa269c5d52c1d",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:4aa1ca2c2252cc422841424f33467d8fb4b9c6c14e9bd5223cad8e1638fbda9e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:c6dcaa0a2211634eef56adbf8dd06768937e910d5a0e5e148f5aac04f162dd4a"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-89defb26",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "experiments-with-living-things"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 14,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-w3-experiments-with-living-things/autopilot/walk-autopilot-transcript-14.json",
+   "finalSha256": "sha256:b8cf7e18f2f41b2b46b5a76a296c629812c6db492075720d106fe1b4e3b032d3",
+   "sha256": "sha256:7502f4dc246840cb2f2d0e6870a15fd22418e5e82689045405dde749540fe316",
+   "bytes": 65989,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 8,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+     "completed": true,
+     "turn": 9,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4720341b-68e4-51e5-b6b1-8d5a988a0bf5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:cda26adc72f60b7766b4429a5cb59485494567ed83f7896c466ea4d6e1afbaf4",
+    "rubricRevision": "sha256:9a888827969541544339ae06aa90a35a79a752ba690e9113930b763387dd2368",
+    "fingerprint": "sha256:d40955d7f818186e1a730eb28e77bb77b7a305233b112b210825a4e4a92c3de2",
+    "passedAt": "2026-12-25T00:10:48.339127Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 10,
+   "taskCoverage": 1,
+   "handedInTurn": 11,
+   "evaluatedInTurn": 11,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 11,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 11,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:cda26adc72f60b7766b4429a5cb59485494567ed83f7896c466ea4d6e1afbaf4",
+    "rubricRevision": "sha256:9a888827969541544339ae06aa90a35a79a752ba690e9113930b763387dd2368",
+    "fingerprint": "sha256:d40955d7f818186e1a730eb28e77bb77b7a305233b112b210825a4e4a92c3de2",
+    "passedAt": "2026-12-25T00:10:48.339127Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+   "toTitle": "Mikroskopische Präparate herstellen und auswerten",
+   "to": {
+    "outside": true
+   },
+   "turn": 13,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 3,
+   "goalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "4720341b-68e4-51e5-b6b1-8d5a988a0bf5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 5,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "render_skillpilot_goal_visualization",
+   "text": "I used the wrong tool name. I'll retry with the correct one."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T00:06:10.299Z",
+   "endedAt": "2026-12-25T00:07:25.526Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T00:07:26.968Z",
+   "endedAt": "2026-12-25T00:11:37.282Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49": "Grundlegende Anforderungen von Lebewesen experimentell untersuchen",
+  "c8198159-2109-5ad0-9d37-252ebac0219d": "Reizantworten von Lebewesen kontrolliert untersuchen",
+  "4720341b-68e4-51e5-b6b1-8d5a988a0bf5": "Ein Beutel kippt zur Seite",
+  "fec1563e-a34a-5fc1-93bb-03981f35ab13": "Mikroskopische Präparate herstellen und auswerten",
+  "9d6e1966-b10c-5a70-b215-df7007c95b07": "Lebewesen mit Bestimmungsliteratur bestimmen"
+ },
+ "cost": {
+  "coachUsd": 0.8457,
+  "learnerUsd": 0.5231,
+  "totalUsd": 1.3688
+ },
+ "startedAt": "2026-12-25T00:06:10.299Z",
+ "finishedAt": "2026-12-25T00:11:37.282Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundlegende Anforderungen von Lebewesen experimentell untersuchen\n\nDu kannst hier direkt einsteigen. Dein Lernziel ist, eine Vermutung über Lebewesen mit einem fairen Versuch zu prüfen. Dazu dokumentierst du sauber und formulierst am Ende nur, was dein Versuch wirklich zeigt.\n\n**Ein Beispiel zum Einstieg:** Radieschensamen liegen unter Erde im Dunkeln. Die Vermutung lautet: „Radieschensamen brauchen Licht zum Keimen.“ Eine Gruppe testet das mit drei Schalen zu je 20 Samen.\n\n| Schale | Papier | Licht | Samen mit Wurzel |\n|---|---|---|---|\n| A | feucht | hell | 18 |\n| B | trocken | hell | 0 |\n| C | feucht wie in A | dunkel | 17 |\n\n- **Vergleich:** Aussagekräftig sind A mit B (nur die Feuchte ändert sich) und A mit C (nur das Licht ändert sich). B mit C ändert zwei Dinge zugleich und sagt deshalb nichts aus.\n- **Ergebnis:** Wasser ist nötig. Licht war für das Keimen dieser Samen nicht nötig.\n- **Grenze der Aussage:** Ob die Pflanze später Licht braucht, wurde nicht geprüft. Auch andere Arten sind nicht getestet.\n\n**Jetzt bist du dran:** Weizenkörner brauchen beim Keimen Wasser und Sauerstoff. Unter Wasser kommt weniger Sauerstoff an die Körner.\n\n1. Wo keimen bis morgen Abend wohl mehr Körner: auf feuchtem Papier oder ganz unter Wasser? Gib deine Vermutung an und begründe sie.\n2. Du nimmst 32 Körner aus derselben Packung und verteilst sie zufällig auf vier gleiche Gläser mit je acht Körnern. Zwei Gläser haben feuchtes Papier, ohne dass Wasser darübersteht. In den anderen beiden stehen die Körner etwa 2 cm unter Wasser. Was hältst du sonst gleich?\n3. Wie würdest du nach 36 h zählen und protokollieren? Was machst du danach mit Keimlingen, Körnern und Papier?\n4. Rechne mit den erfundenen Daten: Auf feuchtem Papier keimten 8 und 7 Körner, unter Wasser 1 und 2. Wie lauten die Summen je Bedingung? Warum lohnt es sich, die Einzelwerte zu behalten? Ist damit ein Sauerstoffmangel nachgewiesen?\n\nDu kannst mit deiner Vermutung anfangen. Wenn dir etwas unklar ist, erkläre ich es dir gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c8198159-2109-5ad0-9d37-252ebac0219d"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass auf dem feuchten Papier mehr Körner keimen. Unter Wasser kommt weniger Sauerstoff an die Körner, und den brauchen sie zum Keimen, deshalb keimen dort wohl weniger.",
+   "coach": [
+    "Deine Vermutung ist gut begründet. Du nennst den Unterschied (Sauerstoffzufuhr) und leitest daraus eine Vorhersage ab, die sich zählen lässt: weniger Körner mit sichtbarer Wurzel unter Wasser.\n\nDamit der Vergleich fair ist, darf sich nur die Wassermenge ändern. Das ist die Grundlage für alles Weitere.\n\n**Weiter mit Frage 2 und 3:**\n- Was hältst du in allen vier Gläsern gleich? Nenne mindestens drei Dinge.\n- Wie zählst du nach 36 h, und was schreibst du ins Rohprotokoll? Nenne Zeitpunkte und Zählregel.\n- Was machst du danach mit Keimlingen, ungekeimten Körnern, Wasser und Papier?\n\nAntworte ruhig in Stichpunkten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3,
+    "learner": 5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Frage 2: Was ich gleich halte**\n- Gleiche Sorte und Packung Weizenkörner, je 8 Körner pro Glas, zufällig verteilt\n- Gleiche Gläser (Größe, Form)\n- Gleiche Temperatur und gleicher Standort, alle Gläser nebeneinander\n- Gleiche Lichtverhältnisse (alle gleich hell oder alle dunkel)\n- Gleiche Wasserart (Leitungswasser) und gleiches Papier\n- Gleicher Startzeitpunkt, gleiche Zählzeit\n- Nur die Wassermenge ändert sich: feucht oder 2 cm unter Wasser\n\n**Frage 3: Zählen und Protokollieren**\n- Start notieren (Datum, Uhrzeit), Gläser beschriften (z. B. P1, P2 für Papier, W1, W2 für Wasser)\n- Nach 36 h schaue ich nach, möglichst alle Gläser kurz nacheinander\n- Zählregel vorher festlegen: Ein Korn gilt als gekeimt, wenn eine Wurzel sichtbar ist (z. B. mindestens 1 mm lang). Alle Gläser zähle ich nach derselben Regel.\n- Rohprotokoll: Tabelle mit Glas, Bedingung, Zahl der gekeimten Körner von 8, Uhrzeit der Zählung, Raumtemperatur und Auffälligkeiten (z. B. Schimmel, Geruch, trübes Wasser). Einzelwerte je Glas aufschreiben, nicht gleich zusammenfassen. Ein Foto kann zusätzlich helfen.\n- Danach: Keimlinge und Körner kann ich kompostieren oder in den Biomüll geben. Ich kann auch Keimlinge in Erde pflanzen, wenn ich sie weiter beobachten will. Wasser kann in den Ausguss, Papier in den Altpapier- oder Biomüll, wenn es Schimmel hat, eher in den Restmüll. Gläser spüle ich aus und wasche mir danach die Hände.\n\n**Frage 4: Rechnen mit den erfundenen Daten**\n- Feuchtes Papier: 8 + 7 = 15 Körner von 16\n- Unter Wasser: 1 + 2 = 3 Körner von 16\n- Einzelwerte sind wichtig, weil man daran sieht, wie stark die Wiederholungen streuen. Hier sind sie ähnlich (8 und 7, 1 und 2), das macht das Ergebnis glaubwürdiger. Wäre ein Glas ein Ausreißer, würde man das in der Summe nicht erkennen.\n- Ist damit Sauerstoffmangel nachgewiesen? Nein, nicht direkt. Der Versuch zeigt nur, dass unter Wasser deutlich weniger Körner keimen (3 von 16 gegenüber 15 von 16). Ich habe aber den Sauerstoff nicht gemessen. Andere Ursachen unter Wasser wären denkbar, zum Beispiel Wasserdruck oder Stoffe, die aus den Körnern austreten. Mein Versuch stützt die Vermutung, beweist sie aber nicht. Er gilt nur für diese Weizenkörner und diese 36 h.",
+   "coach": [
+    "Deine Antworten sind fachlich gut. Damit ist diese Aufgabe auf dem Papier gelöst, das Lernziel aber noch nicht.\n\n**Was du gezeigt hast**\n- **Fairer Vergleich:** Du hast die Bedingungen sauber kontrolliert (Packung, Zufallsverteilung, Gläser, Temperatur, Standort, Licht, Zeit). Nur die Wassermenge ändert sich.\n- **Protokoll:** Du legst die Zählregel vorher fest (sichtbare Wurzel, mindestens 1 mm). Dazu kommen Einzelwerte je Glas, Zeiten und Auffälligkeiten.\n- **Auswertung:** Die Summen stimmen (15 von 16 gegenüber 3 von 16). Du erkennst, dass die Einzelwerte Ausreißer sichtbar machen.\n- **Aussagegrenze:** Du sagst klar, dass der Sauerstoffmangel nicht gemessen wurde. Alternative Erklärungen nennst du auch. Die Aussage gilt nur für diesen Weizen und diese 36 h.\n\n**Was noch offen ist**\n- **Eigene Durchführung:** Bei diesem Lernziel zählt dein eigenes Rohprotokoll. Es soll deine Bedingungen, Ansatz- und Zählzeiten und die Keimzahlen je Glas enthalten. Bisher hast du den Versuch geplant, aber nicht durchgeführt.\n- **Wasser nachfüllen:** Lege vorab fest, ob du Wasser nachfüllst. Das gehört ins Protokoll.\n- **Versorgung danach:** Setze gesunde Keimlinge mit anhaftendem Papier in einen Topf und säe ungekeimte Körner in Töpfe. Bei Schimmel brichst du ab und entsorgst alles im geschlossenen Beutel im Restmüll. Wasch dir davor und danach die Hände und iss nichts davon.\n\n**Als Nächstes**\nSetze den Versuch morgens an und zähle nach 36 h. Danach schreibst du hier deine echten Einzelwerte je Glas auf. Ergänze Ansatzzeit, Zählzeit und Raumtemperatur. Deute die Werte und nenne, was sie für deine Körner zeigen und was nicht.\n\nWenn du lieber etwas anderes untersuchen willst, nennen wir dafür eine eigene Fragestellung. Und wenn dir bei der Durchführung etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Mein Protokoll zum Weizenversuch (selbst durchgeführt, zu Hause)**\n\n**Ansatz**\n- Start: Montag, 08:00 Uhr. Zählung: Dienstag, 20:00 Uhr (36 h).\n- 32 Körner aus derselben Packung (Vollkornweizen aus dem Supermarkt, als Keimgetreide gedacht), zufällig auf 4 gleiche Gläser verteilt: je 8 Körner. Dazu habe ich die Körner gemischt und abwechselnd in die Gläser gelegt.\n- P1 und P2: Küchenpapier, feucht, ohne Wasser darüber. W1 und W2: Körner auf Papier, etwa 2 cm Leitungswasser darüber.\n- Gleich gehalten: Packung, Gläser, Leitungswasser, Papier, Standort (Fensterbank, nebeneinander), Licht, Start und Zählzeit.\n- Raumtemperatur: 20 bis 21 °C (Thermometer im Regal daneben).\n- Vorher festgelegt: Wasser wird nicht nachgefüllt. Das Papier in P1 und P2 bekommt nach 18 h bei Bedarf einen Sprühstoß Wasser, in beiden gleich viel.\n- Zählregel: Ein Korn gilt als gekeimt, wenn eine Wurzel mindestens 1 mm lang sichtbar ist.\n\n**Rohwerte nach 36 h**\n\n| Glas | Bedingung | gekeimt (von 8) | Auffälligkeiten |\n|---|---|---|---|\n| P1 | feucht | 6 | Papier leicht trocken am Rand, 1 Sprühstoß nach 18 h |\n| P2 | feucht | 7 | ein Korn mit Wurzel knapp unter 1 mm, nicht gezählt |\n| W1 | unter Wasser | 2 | Wasser leicht trüb |\n| W2 | unter Wasser | 1 | Wasser trüb, leicht säuerlicher Geruch; ein Korn schwamm an der Oberfläche und war nicht ganz bedeckt |\n\n**Was schiefging**\n- Das schwimmende Korn in W2 war nicht richtig unter Wasser. Es ist nicht gekeimt, aber ich habe es mitgezählt, weil ich es vorher nicht ausgeschlossen hatte. Das war ein Fehler in meiner Planung. Ich hätte die Körner beschweren oder vorher festlegen müssen, wie ich damit umgehe.\n- Ich habe die Gläser nur einmal gezählt und keine Zwischenzählung gemacht. So weiß ich nicht, wann die ersten Wurzeln erschienen sind.\n- Das Korn in P2 mit knapp unter 1 mm Wurzel zeigt, dass die Zählregel das Ergebnis etwas beeinflusst. Mit einer anderen Grenze wären es 8 statt 7.\n\n**Auswertung**\n- Papier: 6 + 7 = 13 von 16 (81 %). Unter Wasser: 2 + 1 = 3 von 16 (19 %).\n- Die Einzelwerte liegen jeweils nah beieinander (6 und 7, 2 und 1). Es gibt keinen Ausreißer, der das Bild verfälscht.\n- Was der Versuch zeigt: Unter 2 cm Wasser keimten bei diesen Weizenkörnern nach 36 h deutlich weniger Körner als auf feuchtem Papier. Das passt zu meiner Vermutung.\n- Was er nicht zeigt: Ich habe den Sauerstoff nicht gemessen. Das trübe Wasser und der Geruch deuten auf Stoffe aus den Körnern oder Mikroorganismen hin. Das wären andere mögliche Ursachen. Mit nur 2 Gläsern je Bedingung und 36 h gilt das Ergebnis nur für diese Körner unter diesen Bedingungen. Ob die Körner später noch keimen, weiß ich nicht.\n\n**Danach**\n- Ich habe mir vorher und nachher die Hände gewaschen und nichts gegessen.\n- Gekeimte Körner mit Papier habe ich in einen Topf mit Erde gesetzt. Die ungekeimten habe ich separat in einen zweiten Topf gesät, um zu sehen, ob sie noch keimen. Wasser aus W1 und W2 habe ich in den Ausguss gegossen. Gläser sind gespült. Schimmel gab es bisher keinen.\n\nMagst du mein Protokoll prüfen? Ich würde gern wissen, ob die Deutung so passt oder ob ich bei der Aussagegrenze noch etwas übersehen habe.",
+   "coach": [
+    "Dein Protokoll passt, und ich habe das Lernziel „Grundlegende Anforderungen von Lebewesen experimentell untersuchen“ gespeichert. Nach meiner Einschätzung hast du es gemeistert.\n\n**Was überzeugt hat**\n- **Faire Durchführung:** Du hast die Körner zufällig verteilt und alle Bedingungen gleich gehalten. Nur die Wassermenge war verschieden.\n- **Vorab festgelegte Regeln:** Zählregel (Wurzel mindestens 1 mm), Zeitpunkte und die Entscheidung, nicht nachzufüllen, standen vor dem Versuch fest. Das Besprühen des Papiers hast du in beiden Gläsern gleich gehandhabt.\n- **Saubere Dokumentation:** Du hast Einzelwerte je Glas, Zeiten, Temperatur und Auffälligkeiten festgehalten. Die Summen stimmen: 13 von 16 gegenüber 3 von 16.\n- **Ehrliche Fehleranalyse:** Du hast das schwimmende Korn in W2 und die Grenzfälle der Zählregel benannt. Auch dass es keine Zwischenzählung gab, hast du selbst erkannt.\n- **Begrenzte Aussage:** Der Sauerstoffmangel ist nicht gemessen. Trübes Wasser und Geruch nennst du als mögliche andere Ursachen. Die Aussage gilt nur für diese Körner, diese Bedingungen und 36 h.\n\nZu deiner Frage: Bei der Aussagegrenze hast du nichts Wesentliches übersehen. Ein Zusatz wäre, dass ihr Ergebnis bei 2 Gläsern je Bedingung zwar eindeutig aussieht, aber nur eine kleine Stichprobe ist. Das hast du mit „nur 2 Gläser je Bedingung“ schon angesprochen.\n\nAls Nächstes steht das Lernziel „Reizantworten von Lebewesen kontrolliert untersuchen“ an. Dabei prüfst du eine beobachtbare Reaktion auf einen definierten Reiz, mit einer Scheinbehandlung als Kontrolle. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch etwas zu diesem Versuch fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "07bf5fab-9379-5b3c-a6fc-b892fcfa9a49",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 18.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Dein Lernfortschritt ist gespeichert. Gut gemacht heute."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "I used the wrong tool name. I'll retry with the correct one.",
+    "Dein aktives Lernziel: Reizantworten von Lebewesen kontrolliert untersuchen\n\nDu hebst einen Blumentopf an, und darunter sitzen lauter Asseln. Suchen sie wirklich das Dunkle, oder laufen sie zufällig dorthin?\n\n**Ein Beispiel:** Zehn Kellerasseln sitzen in einer flachen Schachtel. Die eine Hälfte liegt im Schatten einer Pappe. Nach einer Weile sitzen dort sieben Tiere. Das klingt überzeugend, aber:\n\n- Stell dir für jedes Tier eine faire Münze vor. Bei zehn Würfen kommt in rund 34 % der Durchgänge mindestens siebenmal dieselbe Seite nach oben, weil beide Seiten zählen. Sieben von zehn sind also kein starker Beleg.\n- Der **Reiz** ist hier der Helligkeitsunterschied.\n- Die **Scheinbehandlung** ist eine klare Folie. Die Handgriffe bleiben gleich, nur der Helligkeitsunterschied fehlt.\n- Die **Messregel** legst du vorher fest. Zum Beispiel zählst du zu Beginn und danach neunmal im Minutenabstand die Köpfe. Ein Kopf auf der Mittellinie zählt nach links.\n- Du tauschst die dunkle Seite, und die Tiere kommen nach spätestens 30 min behutsam an ihren Fundort zurück.\n- Zehn Zählungen derselben Tiere sind keine zehn unabhängigen Versuche.\n- Selbst wenn sich die Tiere im Dunkeln sammeln, bleibt offen, ob sie es *suchen*. Sie könnten auch zufällig hineingeraten und dort länger sitzen bleiben. Welche Zellen den Reiz aufnehmen, zeigt dieser Versuch gar nicht.\n\n**Deine Aufgabe: „Ein Fenster im Karton“**\n\nJunge Sonnenblumen neigen sich am Fenster zur Scheibe. Liegt das daran, von welcher Seite Licht einfällt?\n\n1. Formuliere eine Hypothese.\n2. Du hast drei gleiche, lichtundurchlässige Kartons mit je einem gleich großen Fenster. Das Fenster sitzt einmal links, einmal rechts auf Höhe der Spitzen und einmal mittig im Deckel. Welche Anordnung ist die Scheinbehandlung? Begründe.\n3. Plane den Versuch: Nimm drei Töpfe mit je drei jungen, geraden Sonnenblumen. Stell sie gleich warm und luftig auf und halte die Erde gleich feucht. Lege vorher fest, ab welcher Änderung der Neigung du eine Antwort zählst. Miss mit dem Geodreieck die Richtung des oberen Stängelstücks gegen die Senkrechte, ohne die Pflanze zu berühren. Miss vor dem Einstellen und nach einem Tag. Halte beide Winkel je Stängel mit Seite und Uhrzeit fest, dazu Bedingungen und Abweichungen.\n4. Wertet diese erfundenen Daten getrennt aus: Alle Stängel standen anfangs senkrecht.\n   - Öffnung links: 25°, 32° und 28° nach links.\n   - Öffnung rechts: 27°, 33° und 22° nach rechts.\n   - Licht von oben: kein Stängel weicht um mehr als 4° ab.\n5. Beantworte: Was bringt der zweite seitliche Karton? Weißt du nun, welche Zellen das Licht wahrnehmen?\n\nWenn du den Versuch wirklich durchführst, bring dein eigenes Rohprotokoll mit. Ohne dieses bleibt die Durchführung offen.\n\nFang gern mit deiner Hypothese und der Scheinbehandlung an. Wenn du eine Idee brauchst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {
+      "goalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+      "expectedStateVersion": "9"
+     },
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Hypothese:** Junge Sonnenblumen neigen sich zu der Seite, von der das Licht einfällt. Fällt Licht nur durch ein linkes Fenster ein, krümmt sich das obere Stängelstück innerhalb eines Tages nach links, bei einem rechten Fenster nach rechts. Fällt es nur von oben ein, bleibt der Stängel senkrecht. Widerlegt wäre die Hypothese, wenn sich die Stängel auch im Karton mit dem Deckelfenster in eine Richtung neigen oder wenn die Neigung nicht von der Fensterseite abhängt.\n\n**2. Scheinbehandlung:** Das ist der Karton mit dem Fenster mittig im Deckel. Auch hier werden Karton, Fenstergröße, Topf, Temperatur, Gießen und Messen genauso gemacht, und es fällt etwa gleich viel Licht ein. Nur der seitliche Helligkeitsunterschied fehlt, denn das Licht kommt von oben auf beide Seiten gleich. Neigen sich die Pflanzen hier trotzdem, liegt das nicht an der Richtung des Lichts. Es könnte zum Beispiel am Karton, an der Wärme oder an meinen Handgriffen liegen. Bleiben sie senkrecht, während sie sich bei links und rechts neigen, spricht das dafür, dass die Seite des Lichteinfalls entscheidend ist.\n\nWenn das so passt, mache ich bei Teil 3 weiter. Dort würde ich die Zählregel vorher festlegen, zum Beispiel: Eine Antwort zählt erst ab mindestens 10° Neigung zur Fensterseite.",
+   "coach": [
+    "Teil 1 und 2 passen. Deine Hypothese ist prüfbar, weil du eine Widerlegung angegeben hast. Die Scheinbehandlung ist richtig gewählt und gut begründet.\n\nZu Teil 3: Eine Schwelle von 10° ist sinnvoll. Ergänze noch, warum du 10° wählst. Die Messung vom Geodreieck streut, und die Schwelle sollte deutlich darüber liegen. Außerdem fehlen noch das Messverfahren, die Protokollierung und die Bedingungen.\n\n**Mach bitte weiter mit Teil 3 bis 5:**\n\n- **3.** Beschreibe, wie du misst: von welcher Seite du schaust, wann du misst (vorher und nach einem Tag) und wie du die Pflanze dabei nicht berührst. Lege fest, was du je Stängel protokollierst (beide Winkel mit Seite und Uhrzeit, Bedingungen, Abweichungen). Nenne, wie du die Töpfe den Kartons zulost und was danach mit den Pflanzen passiert.\n- **4.** Werte die erfundenen Daten getrennt aus, also links, rechts und von oben. Vergleiche sie mit deiner Schwelle und mit der Kontrolle.\n- **5.** Was bringt der zweite seitliche Karton? Weißt du nun, welche Zellen das Licht wahrnehmen? Begründe beides."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**3. Planung**\n\n*Schwelle:* Ich zähle eine Antwort erst ab mindestens 10° Neigung zur Fensterseite. Das Geodreieck liest man nur auf etwa ±2 bis 3° genau ab, und ein Stängel wackelt oder wächst auch ohne Reiz leicht schief. Die Schwelle liegt deshalb deutlich über der Messstreuung. Außerdem muss die Neigung zur Fensterseite zeigen, sonst zählt sie nicht.\n\n*Aufbau:* Drei Kartons (links, rechts, Deckel), je ein Topf mit drei jungen, geraden Sonnenblumen. Die Töpfe lose ich zu: Ich schreibe die Kartons auf Zettel, ziehe verdeckt und ordne so die Töpfe zu. Alle stehen gleich warm, luftig und mit gleich feuchter Erde. Nur das Fenster unterscheidet sich. Die Kartons stehen im gleichen Raum, damit das Umgebungslicht ähnlich ist.\n\n*Messen:* Ich schaue immer von derselben Seite, genau von vorn, mit dem Auge auf Höhe des Stängels, damit keine Verzerrung entsteht. Das Geodreieck halte ich mit etwas Abstand neben den Stängel, ohne die Pflanze zu berühren. Ich lege die Senkrechte an einem Lot (Faden mit Gewicht) fest und messe den Winkel des oberen Stängelstücks dazu. Gemessen wird vor dem Einstellen in den Karton und nach einem Tag (24 h), jeweils zur gleichen Uhrzeit. Dabei öffne ich den Karton nur kurz.\n\n*Protokoll:* Je Stängel notiere ich: Topf und Karton, Stängelnummer, Winkel vorher und nachher mit Seite (links/rechts) und Uhrzeit, Temperatur, Gießen und Abweichungen (z. B. Stängel berührt, Pflanze geknickt, Messung unsicher). Die Werte schreibe ich sofort auf, bevor ich sie vergleiche.\n\n*Danach:* Die Pflanzen kommen zurück an ihren Platz und werden weiter gegossen.\n\n**4. Auswertung der erfundenen Daten**\n\n- *Öffnung links:* 25°, 32°, 28° nach links. Alle drei liegen über 10° und zeigen zur Fensterseite. Mittelwert (25 + 32 + 28) / 3 = 85 / 3 ≈ 28,3°.\n- *Öffnung rechts:* 27°, 33°, 22° nach rechts. Alle über 10° und zur Fensterseite. Mittelwert (27 + 33 + 22) / 3 = 82 / 3 ≈ 27,3°.\n- *Licht von oben:* Kein Stängel weicht um mehr als 4° ab. Das liegt unter der Schwelle und ist im Bereich der Messstreuung. Es zählt also keine Antwort.\n\nAlle drei Stängel zählen jeweils als Antwort, und zwar in beiden Seitenkartons. Die Kontrolle bleibt senkrecht. Damit passt es zur Hypothese: Die Neigung hängt von der Seite des Lichts ab, nicht vom Karton, der Wärme oder meinen Handgriffen. Einschränkung: Es sind nur je drei Pflanzen, und die Daten sind erfunden. Die drei Stängel eines Topfes sind zudem nicht ganz unabhängig, weil sie gleich stehen und gleich behandelt werden. Es ist also ein deutlicher Hinweis, aber kein starker Beweis.\n\n**5.**\n\n*Was bringt der zweite seitliche Karton?* Er zeigt, dass die Neigung der Fensterseite folgt und nicht einfach in eine feste Richtung geht. Mit nur einem Seitenkarton könnte es sein, dass sich die Pflanzen immer nach links neigen, z. B. wegen des Raums, der Wärme oder weil ich sie so hingestellt habe. Wenn sie sich links nach links und rechts nach rechts neigen, ist dieser Einwand ausgeschlossen.\n\n*Wissen wir, welche Zellen das Licht wahrnehmen?* Nein. Der Versuch zeigt nur, dass die Seite des Lichteinfalls die Neigung beeinflusst. Er zeigt nicht, wo im Spross der Reiz aufgenommen wird, etwa in der Spitze oder weiter unten, und auch nicht, welche Zellen oder Stoffe beteiligt sind. Dafür müsste man gezielt etwas verändern, z. B. nur die Spitze abdecken, und das wäre ein anderer Versuch.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Diese Aufgabe hast du sauber gelöst. Das Lernziel schließe ich noch nicht ab, weil ein Beleg fehlt.\n\n**Das hast du gezeigt:**\n- Deine Hypothese ist prüfbar und enthält eine Widerlegungsbedingung.\n- Die Scheinbehandlung mit dem Deckelfenster ist richtig gewählt und begründet.\n- Die Messregel steht vorher fest. Die 10°-Schwelle begründest du mit der Streuung des Geodreiecks. Messrichtung, Lot, Zeitpunkte und Berührungsfreiheit sind klar.\n- Dein Protokoll ist vollständig: Winkel mit Seite und Uhrzeit, Bedingungen, Abweichungen und Zuordnung per Los. Die Pflanzen werden danach weiter gepflegt.\n- Die Daten wertest du getrennt und korrekt aus. Die Mittelwerte stimmen, die Kontrolle bleibt unter der Schwelle, und du nennst die fehlende Unabhängigkeit der Stängel.\n- Den zweiten Seitenkarton begründest du richtig. Die Frage nach den Zellen beantwortest du mit Nein und trennst damit die beobachtbare Antwort von der Ursache.\n\n**Das fehlt noch:** Du hast den Versuch geplant und erfundene Daten ausgewertet. Du hast ihn aber nicht selbst durchgeführt und kein eigenes Rohprotokoll vorgelegt. Dieses Lernziel verlangt, eigene zeitbezogene Beobachtungen zu dokumentieren. Deshalb bleibt die Durchführung offen.\n\n**Ein Vorschlag:** Du kannst den Versuch mit den Sonnenblumen wirklich machen und mir danach dein Rohprotokoll zeigen. Alternativ führst du einen kleineren Versuch durch, zum Beispiel mit Asseln oder Kressekeimlingen. Dort legst du Reiz, Scheinbehandlung und Messregel selbst fest. Dann schickst du mir deine eigenen Messwerte mit Zeitangaben und Abweichungen und deine Auswertung. Ich prüfe sie, und wenn alles passt, speichere ich das Lernziel als gemeistert.\n\nMöchtest du so weitermachen, oder brauchst du Hilfe bei der Wahl des Versuchs?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann ist das die nächste Aufgabe, und sie läuft mit eigenen Daten.\n\n**Aufgabe: Dein eigener kleiner Versuch**\n\nWähle einen Versuch, den du in den nächsten Tagen wirklich durchführen kannst:\n\n- **Kressekeimlinge:** Neigen sie sich zum Licht? Du brauchst zwei Schälchen und einen seitlich offenen Karton. Die Scheinbehandlung ist ein Karton mit Öffnung von oben.\n- **Asseln:** Wählen sie die dunkle Hälfte? Das geht nur schonend, bei kühler Temperatur, mit feuchtem Papier auf beiden Seiten. Setze die Tiere nach spätestens 30 min an ihren Fundort zurück.\n\n**Das gehört in deine Abgabe:**\n\n1. Hypothese, Reiz, Scheinbehandlung und deine Messregel. Lege sie vor dem Start fest.\n2. Dein **eigenes Rohprotokoll**: jeder Messwert mit Zeitpunkt, Bedingungen und Abweichungen.\n3. Dein Vergleich mit der Kontrolle. Dazu gehört die Trennung zwischen der Beobachtung und dem, was du damit nicht über die Zellen oder die Ursache weißt.\n\nSobald du die Werte hast, schick sie mir. Ich prüfe sie dann.\n\nFalls du den Versuch gerade nicht durchführen kannst, sag Bescheid. Dann überlegen wir gemeinsam, was möglich ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Mein Versuch: Neigen sich Kressekeimlinge zum seitlichen Licht?**\n\n**1. Vorher festgelegt**\n- *Hypothese:* Kressekeimlinge neigen sich innerhalb eines Tages zur Seite, von der Licht einfällt. Bei Licht von oben bleiben sie senkrecht. Widerlegt wäre das, wenn sich die Keimlinge im Karton mit Öffnung oben genauso neigen wie im Karton mit seitlicher Öffnung.\n- *Reiz:* seitlicher Lichteinfall, also der Helligkeitsunterschied zwischen links und rechts.\n- *Scheinbehandlung:* gleicher Karton mit gleich großer Öffnung, aber oben im Deckel.\n- *Messregel:* Ich messe mit dem Geodreieck den Winkel des oberen Stängelstücks zu einem Lot (Faden mit Mutter). Dabei schaue ich von vorn und berühre die Pflanzen nicht. Gemessen wird vor dem Einstellen und nach 24 h. Eine Antwort zählt ab mindestens 10° Änderung zur Öffnungsseite, weil mein Ablesefehler etwa ±3° beträgt.\n- *Zuordnung:* Per Münzwurf bekam Schälchen 1 die seitliche Öffnung (links) und Schälchen 2 die Öffnung oben.\n\n**2. Mein Rohprotokoll**\n\nAufbau: zwei Schälchen mit Watte, Kresse 3 Tage alt, ca. 3 cm hoch. Fensterbank im Zimmer, 21 °C am Montag und 22 °C am Dienstag, jeweils gleich viel Wasser. Rechts ist negativ, links positiv.\n\nSchälchen 1 (Öffnung links), Messung Mo 18:05 und Di 18:10:\n\n| Keimling | vorher | nachher | Änderung nach links |\n|---|---|---|---|\n| 1 | 0° | 18° links | 18° |\n| 2 | 2° rechts | 24° links | 26° |\n| 3 | 0° | 9° links | 9° |\n| 4 | 3° links | 21° links | 18° |\n| 5 | 1° rechts | 15° links | 16° |\n\nSchälchen 2 (Öffnung oben), gleiche Zeiten:\n\n| Keimling | vorher | nachher | Änderung nach links |\n|---|---|---|---|\n| 1 | 0° | 2° links | 2° |\n| 2 | 1° links | 3° links | 2° |\n| 3 | 2° rechts | 4° rechts | −2° |\n| 4 | 0° | 1° rechts | −1° |\n| 5 | 3° links | 5° links | 2° |\n| 6 | 6° rechts | 7° rechts | −1° |\n\n*Abweichungen:*\n- Bei Schälchen 1 war ursprünglich ein sechster Keimling dabei. Er knickte beim Einsetzen und wurde nicht mitgezählt.\n- Dienstag um 12:30 war der Karton von Schälchen 1 etwa 1 cm verrutscht. Ich habe ihn zurückgeschoben, ohne die Pflanzen zu berühren.\n- Keimling 6 in Schälchen 2 stand schon vorher schief. Ich habe ihn trotzdem mitgenommen.\n- Die Messungen waren wegen der dünnen Stängel etwas unsicher (±3°).\n\n**3. Vergleich und Grenzen**\n- *Schälchen 1:* Mittelwert der Änderung: (18 + 26 + 9 + 18 + 16) / 5 = 87 / 5 = 17,4° nach links. Vier von fünf Keimlingen liegen über der Schwelle. Keimling 3 hat mit 9° knapp verfehlt und zählt deshalb nicht, auch wenn er in die gleiche Richtung zeigt.\n- *Schälchen 2:* Mittelwert: (2 + 2 − 2 − 1 + 2 − 1) / 6 = 2 / 6 ≈ 0,3°. Alle Änderungen liegen bei höchstens 2° und damit im Bereich der Messstreuung. Keine Antwort zählt.\n- Die Keimlinge neigen sich also nur bei seitlichem Licht deutlich, und zwar zur Öffnungsseite. Das passt zur Hypothese. Die Scheinbehandlung zeigt, dass Karton, Wärme und meine Handgriffe die Neigung nicht erklären.\n- *Grenzen:* Ich habe nur 5 bzw. 6 Keimlinge in je einem Schälchen. Sie stehen zusammen und sind deshalb nicht voneinander unabhängig. Außerdem habe ich nur den Karton mit der linken Öffnung getestet. Ein zweiter seitlicher Karton mit rechter Öffnung würde ausschließen, dass sich die Kresse im Raum immer nach links neigt.\n- *Was ich nicht weiß:* Ich weiß nicht, welche Zellen oder Stoffe das Licht wahrnehmen und die Neigung auslösen. Ich habe nur die Antwort der ganzen Pflanze beobachtet. Dafür müsste ich im nächsten Versuch zum Beispiel nur die Spitze abdecken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das Lernziel „Reizantworten von Lebewesen kontrolliert untersuchen“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Das hast du gezeigt:**\n- Du hast Hypothese, Reiz, Scheinbehandlung und Messregel vorab festgelegt. Die 10°-Schwelle begründest du mit deinem Ablesefehler von ±3°.\n- Dein Rohprotokoll ist eigenständig und sauber. Es enthält Zeitpunkte, Bedingungen, Zuordnung per Münzwurf und Abweichungen wie den geknickten Keimling, den verrutschten Karton und den schon vorher schiefen Keimling. Auch deine Auszählung nach der Schwelle stimmt: Keimling 3 mit 9° zählst du korrekt nicht mit.\n- Deine Mittelwerte (17,4° gegenüber etwa 0,3°) und der Vergleich mit der Kontrolle stimmen.\n- Du nennst die Grenzen selbst: wenige Keimlinge, die nicht unabhängig sind, und nur eine Öffnungsseite. Außerdem trennst du die beobachtbare Antwort der Pflanze sauber von der offenen Frage nach den Zellen.\n\nAls nächstes wartet eine Prüfung mit dem Titel „Ein Beutel kippt zur Seite“. Sie behandelt Keimung bei verschiedenen Temperaturen und die Wuchsrichtung bei Drehung, dazu die Bewertung eines Films über Garnelen. Du arbeitest allein und gibst alles auf einmal ab, eigenes Rohprotokoll und eigene Versuche eingeschlossen. Das heißt auch, dass du dort erst mit Hinweisen starten kannst, wenn sie vorbei ist.\n\nPasst es dir, mit dieser Prüfung weiterzumachen, oder möchtest du noch bei Fragen zum Kressever­such bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c8198159-2109-5ad0-9d37-252ebac0219d",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4720341b-68e4-51e5-b6b1-8d5a988a0bf5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4720341b-68e4-51e5-b6b1-8d5a988a0bf5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 22.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann geht es jetzt mit der Prüfung weiter. Du arbeitest allein und gibst alles auf einmal ab. Bis zur Abgabe prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Wertung verlassen. Maximal sind 20 Punkte möglich.\n\n**Prüfung: Ein Beutel kippt zur Seite**\n\nEine Linse hängt innen an einem durchsichtigen Beutel. Du siehst, wie die Wurzel aus der Schale kommt und wohin sie wächst. Plane für die Aufgabe etwa 40 min Arbeit ein. Zähle nach 48 h zum ersten Mal. Vom Kippen bis zur letzten Ablesung vergehen 16 h. Lies vor dem Start auch die Anleitung in C. Halte deine Vermutungen und Messregeln fest, bevor du die jeweiligen Beispieldaten auswertest.\n\n**A · Vom Korn zur Wurzel**\n\nNimm 24 ganze, ungeschälte Linsen aus einer Packung für die Sprossenzucht. In jeden von vier gleichen Gefrierbeuteln kommen sechs. Zwei Beutel stehen im Zimmer, zwei im Kühlschrank.\n\nWie wirkt sich die Temperatur darauf aus, wie viele Linsen bis zur ersten Zählung keimen?\n- Formuliere eine prüfbare Vermutung.\n- Wie hältst du andere Einflüsse wie das Licht in allen Beuteln gleich?\n- Eine Linse mit sichtbarer Wurzel zählt als gekeimt. Wie vergleichst du die Zählungen der vier Beutel?\n- Nenne einen Befund, der gegen deine Vermutung spräche.\n\nHier sind erfundene Beispieldaten zur ersten Zählung nach 48 h. Bei 21 °C sind in den beiden Beuteln 5 und 6 Linsen gekeimt, bei 6 °C keine und eine. Zwei weitere Beutel P und Q mit je sechs Linsen standen unter denselben Bedingungen im Zimmer oder im Kühlschrank. Von der ersten Zählung ist für P und Q nur die Summe erhalten. Zusammen sind sechs Linsen gekeimt.\n- Nimm zunächst an, dass jeder weitere Beutel an seinem Ort eine der dort beobachteten Keimzahlen liefert. Auch zweimal dieselbe Zahl ist möglich.\n- Vergleiche die Summen für alle Verteilungen auf die beiden Orte.\n- Wo standen demnach die beiden Beutel? Lässt sich der Ort von P bestimmen?\n- Begründe, wie sicher deine Annahme ist.\n\nFür den zweiten Vergleich brauchst du in beiden Beuteln im Zimmer Wurzeln, deren Spitzen gerade nach unten zeigen. Was passiert mit den Spitzen, wenn du einen Beutel in seiner Ebene um eine Vierteldrehung kippst und so stehen lässt? Die Schwerkraft zieht weiterhin nach unten.\n- Entwirf eine Hypothese zur neuen Wuchsrichtung und einen Test mit Scheinbehandlung.\n- Lege vorab fest, wie du in beiden Beuteln bei jeder untersuchten Wurzel eine Richtungsänderung zwischen dem Handgriff und der letzten Ablesung erkennst.\n- Wie gehst du mit einer verrutschten Linse um?\n\n**B · Ein Film aus dem Aquarium**\n\nGarnelen bewegen ihre Fühler auch in ruhigem Wasser. In einem erfundenen Versuch fließt in ein Becken Wasser mit Futtergeruch. In ein zweites Becken fließt gleich viel Wasser ohne den Geruch. Die Strömung ist gleich stark. Die Kamera zeigt die ganzen Tiere. Gezählt wird, wie oft eine Garnele denselben Fühler nach vorn und wieder zurückbewegt.\n\n| Erfundene Beispieldaten, Mittelwerte je Tier | In der Minute vor dem Zufluss | In der ersten Minute ab Beginn des Zuflusses |\n| --- | --- | --- |\n| Wasser mit Futtergeruch | 26 | 38 |\n| Scheinbehandlung | 19 | 31 |\n\nIm Film hörst du den Kommentar: „In der ersten Minute nach Beginn des Zuflusses bewegen die Garnelen im Becken mit Futtergeruch den beobachteten Fühler im Mittel häufiger als die anderen. Das zeigt, dass Zellen im Fühler den Geruch erkannt und die zusätzlichen Bewegungen ausgelöst haben.“\n\nPrüfe den Kommentar. Vergleiche dazu die Änderungen in beiden Becken.\n- Was zeigt der Film über die Reaktion der Tiere?\n- Was lässt er über die Zellen offen?\n- Welche andere Erklärung passt zu den Zahlen?\n\n**C · Dein Versuch**\n\nFühre beide Teile deines Plans aus.\n- Verteile die Linsen durch Losen.\n- Falte für jeden Beutel gleich viel Küchenpapier so, dass es genau hineinpasst. Feuchte es gleichmäßig an und lass überschüssiges Wasser abtropfen. Schiebe das Papier in den Beutel.\n- Lege die Linsen mit reichlich Abstand versetzt zwischen Papier und Folie. Streiche die Folie um die Körner glatt, damit sie beim Aufstellen haften.\n- Stelle die Beutel mit etwas Luft darin aufrecht in saubere Schachteln. Befestige sie mit ablösbarem Klebeband an der Innenwand. Lass die Beutel einen Spalt offen.\n- Achte darauf, dass das Papier feucht bleibt und die Beutel von Lebensmitteln getrennt sind.\n- Fehlen bei der ersten Zählung geeignete Wurzeln im Zimmer, prüfe am nächsten Tag noch einmal.\n- Stütze das Papier beim Drehen von außen, ohne Wurzeln einzuklemmen.\n\nWasch dir vorher und nachher die Hände. Iss nichts davon. Brich bei Schimmel ab und entsorge den geschlossenen Beutel im Restmüll. Pflanze gesunde Keimlinge samt anhaftendem Papier vorsichtig in einen Topf. Säe ungekeimte Linsen in Töpfe. Übriges Papier und benutzte Beutel kommen in den Restmüll. Reinige die Arbeitsfläche.\n\nGib dein eigenes Rohprotokoll ab.\n- Notiere für jeden Beutel Ort, Licht, Feuchte, Zeiten, Handgriffe und die erste Zählung.\n- Halte für jede untersuchte Wurzel die Richtung sofort nach dem Handgriff und am Ende fest.\n- Schreib auch auf, was anders lief als geplant und wie du die Keimlinge danach versorgt hast.\n- Beurteile beide Vermutungen anhand deiner Einträge. Was folgt für diese Linsen unter deinen Bedingungen?\n- Nenne eine Grenze, die sich aus der Zahl der Beutel ergibt.\n\nWerte die erfundenen Daten getrennt von deinen eigenen aus.\n- Was ergibt der Vergleich der Keimzahlen aus A für deine erste Vermutung?\n- Die beiden kalten Beutel bleiben im Beispiel im Kühlschrank. Nach insgesamt 144 h sind darin vier und fünf Linsen gekeimt. Was verrät dir die späte Zählung zusätzlich über den Wärmebedarf?\n- Im Beispiel zur Drehung ist keine Linse verrutscht. Nach 16 h zeigen bei 5 von 6 anfangs waagerechten Wurzeln die Spitzen nach unten. Im Beutel mit der Scheinbehandlung stimmt bei allen 5 Spitzen die Endrichtung mit der Anfangsrichtung überein. Was ergibt der Vergleich der Richtungsänderungen für deine zweite Vermutung?\n- Fehlen dir auch am nächsten Tag geeignete Wurzeln, dokumentiere das. Die eigene Prüfung der Drehung bleibt dann offen.\n\nDie Beispieldaten ersetzen kein Rohprotokoll.\n\nGib deine Abgabe ein, sobald sie vollständig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4720341b-68e4-51e5-b6b1-8d5a988a0bf5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe: Prüfung „Ein Beutel kippt zur Seite\"\n\n## A · Vom Korn zur Wurzel\n\n**Vorab festgelegt: Vermutung 1 (Temperatur)**\n- Bei 21 °C keimen bis zur ersten Zählung nach 48 h mehr Linsen als bei 6 °C.\n- *Licht gleich halten:* Alle vier Beutel stehen lichtdicht in geschlossenen Pappschachteln. Im Kühlschrank ist es sowieso dunkel. Gleich sind außerdem Packung, Beutelart, Zahl der Linsen (je 6), Papiermenge, Wassermenge und Startzeit.\n- *Vergleich:* Ich zähle je Beutel die Linsen mit sichtbarer Wurzel (von 6) und bilde den Mittelwert je Ort. Ein Unterschied zählt nur, wenn der Abstand der Mittelwerte größer ist als die Schwankung zwischen den Beuteln am selben Ort.\n- *Gegen die Vermutung spräche:* Im Kühlschrank keimen mindestens so viele Linsen wie im Zimmer. Das gilt auch, wenn der Unterschied zwischen den Orten nicht größer ist als der zwischen zwei Beuteln am selben Ort.\n\n**Beispieldaten P und Q**\nZimmer liefert 5 oder 6, kalt liefert 0 oder 1. Alle Summen:\n- beide im Zimmer: 5+5 = 10, 5+6 = 11, 6+6 = 12\n- einer im Zimmer, einer kalt: 5+0 = 5, 5+1 = 6, 6+0 = 6, 6+1 = 7\n- beide kalt: 0+0 = 0, 0+1 = 1, 1+1 = 2\n\nDie Summe 6 gibt es nur bei einem Beutel im Zimmer und einem im Kühlschrank (5+1 oder 6+0). Ob P im Zimmer oder im Kühlschrank stand, lässt sich nicht bestimmen. Wegen der Summe kann P 5 oder 6 (Zimmer) oder 1 oder 0 (kalt) haben, und Q ist dann das jeweils andere.\n\n*Sicherheit der Annahme:* Sie ist nicht sehr sicher. Sie beruht auf nur zwei beobachteten Beuteln je Ort. Andere Zahlen wären möglich, etwa 4 im Zimmer und 2 kalt, oder 3 und 3 am selben Ort. Dann wäre die Zuordnung anders.\n\n**Vermutung 2 (Drehung)**\n- Wurzelspitzen wachsen nach der Vierteldrehung weiter zur Schwerkraft hin. Sie krümmen sich innerhalb von 16 h wieder nach unten.\n- *Test:* Zwei Zimmerbeutel mit Wurzeln, deren Spitzen gerade nach unten zeigen. Per Los wird einer um 90° in seiner Ebene gedreht. Beim anderen (Scheinbehandlung) gebe ich den gleichen Handgriff, also abnehmen, gleich lang halten und gleich wieder hinstellen, nur ohne Drehung.\n- *Messregel:* Ich messe an der letzten Strecke der Wurzel (etwa 3 mm) mit dem Geodreieck den Winkel zur Senkrechten (0° = nach unten). Das mache ich sofort nach dem Handgriff und nach 16 h. Eine Richtungsänderung zählt ab mindestens 25°, weil mein Ablesefehler etwa ±5° beträgt.\n- *Verrutschte Linse:* Ihre Wurzel nehme ich aus der Auswertung. Ich notiere das mit der Zahl der Wurzeln, die dann noch bleiben.\n\n**Auswertung der Beispieldaten**\n- *Keimzahlen:* Zimmer (5+6)/2 = 5,5 von 6 (rund 92 %). Kalt (0+1)/2 = 0,5 von 6 (rund 8 %). Der Abstand von 5 Linsen ist viel größer als die Schwankung innerhalb eines Ortes (je 1). Das stützt meine erste Vermutung.\n- *Späte Zählung:* Nach 144 h sind im Kühlschrank 4 und 5 Linsen gekeimt, nach 48 h waren es 0 und 1. Kälte verhindert die Keimung also nicht, sie verzögert sie stark. Die Linsen brauchen bei 6 °C deutlich länger. Ein fester Mindestwärmebedarf folgt daraus nicht. Wie schnell sie im Zimmer waren, sagt diese Zählung nicht.\n- *Drehung:* Bei den gedrehten Wurzeln ändern sich 5 von 6 (rund 83 %), bei der Scheinbehandlung 0 von 5 (0 %). Das stützt meine zweite Vermutung. Eine gedrehte Wurzel hat sich nicht umgestellt, vielleicht weil sie noch zu kurz war. Mit 6 und 5 Wurzeln ist der Beleg begrenzt.\n\n## B · Ein Film aus dem Aquarium\n\nÄnderungen der Fühlerbewegungen pro Minute:\n- Futtergeruch: 38 − 26 = +12\n- Scheinbehandlung: 31 − 19 = +12\n\n- *Was der Film zeigt:* In beiden Becken nehmen die Fühlerbewegungen um 12 zu. Ein zusätzlicher Effekt des Geruchs ist nicht zu erkennen, der Unterschied der Änderungen ist 0.\n- *Was offen bleibt:* Der Film zeigt nicht, welche Zellen im Fühler etwas aufnehmen. Er zeigt nur das Verhalten ganzer Tiere. Der Kommentar ist deshalb zu stark.\n- *Andere Erklärung:* Der Zufluss selbst (Strömung, Störung, Geräusch) löst in beiden Becken mehr Bewegung aus. Das Futterbecken lag schon vorher höher (26 gegenüber 19), das ist ein Unterschied zwischen den Gruppen und kein Geruchseffekt. Mittelwerte ohne Streuung und ohne Tierzahl sind außerdem wenig aussagekräftig.\n\n## C · Mein Versuch\n\n**Aufbau und Protokoll (eigene Werte)**\n- Montag 18:00: 24 Linsen, Zuordnung durch Zettel ziehen. Z1 und Z2 stehen im Zimmer (21 °C, Thermometer), K1 und K2 im Kühlschrank (6 °C). Alle Beutel sind in Schachteln, dunkel. Das Küchenpapier ist gleich gefaltet und gleich angefeuchtet. Die Beutel haben einen Spalt offen. Ich habe vorher und nachher die Hände gewaschen.\n- Mittwoch 18:00 (48 h), erste Zählung:\n\n| Beutel | Ort | gekeimt (von 6) |\n|---|---|---|\n| Z1 | Zimmer | 4 |\n| Z2 | Zimmer | 5 |\n| K1 | kalt | 0 |\n| K2 | kalt | 0 |\n\n- Im Zimmer hatte ich schon am Mittwoch geeignete Wurzeln (Spitze nach unten, mindestens 1 cm). Per Los wurde Z1 um 90° gedreht und Z2 war die Scheinbehandlung. Handgriff Mittwoch 18:30, Endablesung Donnerstag 10:30 (16 h).\n\nWinkel zur Senkrechten (0° = nach unten):\n\n| Beutel | Wurzel | sofort | nach 16 h | Änderung |\n|---|---|---|---|---|\n| Z1 (gedreht) | a | 90° | 20° | 70° |\n| Z1 | b | 88° | 35° | 53° |\n| Z1 | c | 92° | 70° | 22° |\n| Z2 (Schein) | a | 3° | 4° | 1° |\n| Z2 | b | 0° | 2° | 2° |\n| Z2 | c | 5° | 3° | 2° |\n\n*Was anders lief:*\n- Bei Z1 rutschte eine vierte Linse beim Drehen ab. Ich habe ihre Wurzel nicht gezählt.\n- Das Papier in Z2 war am Donnerstagmorgen etwas trocken, ich habe es ohne Berührung der Wurzeln nachgefeuchtet.\n- Im Kühlschrank bildete sich Kondenswasser im Beutel K2.\n- Das Ablesen bei den dünnen Wurzeln war unsicher, etwa ±5°.\n- Schimmel gab es nicht.\n\n*Versorgung:* Gekeimte Linsen habe ich mit dem anhaftenden Papier in einen Topf gepflanzt. Ungekeimte habe ich in Töpfe gesät. Papier und Beutel kamen in den Restmüll. Die Arbeitsfläche ist gereinigt.\n\n**Beurteilung meiner eigenen Daten**\n- *Vermutung 1:* Zimmer (4+5)/2 = 4,5 von 6, kalt (0+0)/2 = 0 von 6. Der Abstand von 4,5 ist größer als die Schwankung im Zimmer (1). Die Vermutung wird gestützt. Unter meinen Bedingungen keimen diese Linsen bei 21 °C bis 48 h deutlich schneller als bei 6 °C.\n- *Vermutung 2:* Von 3 gedrehten Wurzeln liegen 2 über der Schwelle von 25° (70° und 53°). Wurzel c mit 22° liegt knapp darunter und zählt nicht. Mittel der Änderung: (70+53+22)/3 = 145/3 ≈ 48,3°. Bei der Scheinbehandlung ändert sich keine Wurzel um mehr als 2° (Mittel der Beträge (1+2+2)/3 ≈ 1,7°). Das stützt Vermutung 2 für diese Linsen. Die gedrehten Wurzeln wachsen zur Schwerkraft hin, die Kontrolle bleibt senkrecht.\n- *Grenze durch die Zahl der Beutel:* Ich habe nur zwei Beutel je Ort und bei der Drehung nur einen Beutel je Behandlung mit je 3 Wurzeln. Wurzeln im selben Beutel sind nicht unabhängig, denn sie haben die gleichen Bedingungen. Ein Beuteleffekt, etwa zu viel Feuchte, ist von der Behandlung nicht zu trennen. Auch beim Kühlschrank unterscheidet sich mehr als nur die Temperatur, zum Beispiel Kondenswasser. Mit so wenigen Beuteln kann ich Zufall nicht ausschließen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 20 von 20 Punkten. Bestanden.** Die Prüfung „Ein Beutel kippt zur Seite“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n**Bewertung nach Teilen**\n\n- **A, Keimung (4/4):** Du hast Vermutung, gleiche Lichtbedingungen und Vergleichsregel vorab festgelegt und einen Befund genannt, der gegen die Vermutung spräche. Bei den Beispieldaten und in deinem eigenen Versuch ist das Ergebnis klar: Zimmer mit 5,5 gegenüber kalt mit 0,5 und bei dir 4,5 gegenüber 0. Die späte Zählung deutest du richtig: Kälte verzögert die Keimung stark, verhindert sie aber nicht, und einen festen Mindestwärmebedarf zeigt das nicht.\n- **A, Rückwärtsfrage zu P und Q (4/4):** Du hast alle Summen aufgelistet. Die Summe 6 passt nur zu einem Beutel im Zimmer und einem im Kühlschrank, und P lässt sich nicht zuordnen. Die Unsicherheit begründest du mit den wenigen beobachteten Beuteln.\n- **A, Vierteldrehung (4/4):** Du hast die Messregel vorab festgelegt: Winkel direkt nach dem Handgriff und nach 16 h, Schwelle 25°. Als Kontrolle hast du den gleichen Handgriff ohne Drehung gewählt. Beispieldaten und eigene Daten wertest du getrennt aus, und die verrutschte Linse schließt du aus.\n- **B, Garnelen (4/4):** Du hast den Kommentar zurückgewiesen, weil beide Becken um +12 steigen und kein Geruchseffekt erkennbar ist. Du sagst auch, dass der Film keine Zellen zeigt. Als andere Erklärung nennst du die Strömung und den schon vorher höheren Ausgangswert.\n- **C, eigene Durchführung (4/4):** Dein Rohprotokoll enthält Bedingungen, Handgriffe, Keimzahlen je Beutel und beide Richtungen je Wurzel mit Zeiten. Dazu kommen die Abweichungen, die Versorgung der Keimlinge und eine Grenze aus der Beutelzahl, nämlich nicht unabhängige Wurzeln und ein möglicher Beuteleffekt.\n\n**Zur Musterlösung:** Sie geht in dieselbe Richtung wie deine Abgabe. Einen kleinen Unterschied gibt es bei den Beispieldaten: Die Musterlösung rechnet für die späte Zählung mit je zwölf Linsen pro Ort (9 von 12 nach 144 h), während du die beiden Beutel mit 4 und 5 Linsen direkt benutzt hast. Dein Schluss bleibt derselbe. Eine Kleinigkeit zum Weiterdenken: In deinem Beutel Z2 war das Papier am Donnerstag trocken. Auch kleine Unterschiede wie dieser gehören ins Protokoll, und das hast du getan.\n\nAls nächsten Schritt muss ein neuer Lernbereich gewählt werden, denn im aktuellen Fokus ist kein Ziel mehr offen. Ich kann dir die verfügbaren Bereiche zeigen. Möchtest du damit weitermachen, oder bleibst du lieber noch bei Fragen zu dieser Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4720341b-68e4-51e5-b6b1-8d5a988a0bf5"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4720341b-68e4-51e5-b6b1-8d5a988a0bf5",
+      "expectedStateVersion": 10,
+      "earnedPoints": 20
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4720341b-68e4-51e5-b6b1-8d5a988a0bf5",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 30,
+    "learner": 56.8
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Eine offene Frage habe ich noch: Du schreibst, die Musterlösung rechnet bei der späten Zählung mit je zwölf Linsen pro Ort (9 von 12). Ich habe nur die beiden kalten Beutel mit 4 und 5 Linsen benutzt, also ebenfalls 9 von 12. Passt mein Weg trotzdem, wenn ich die Beutel einzeln angebe, oder sollte ich bei so einer Aufgabe immer zusammenfassen?\n\nDanach möchte ich heute gern mit dem nächsten Thema weiterlernen. Zeig mir bitte die verfügbaren Bereiche.",
+   "coach": [
+    "**Zu deiner Frage:** Dein Weg passt. Ich habe mich vorhin ungenau ausgedrückt. Es gibt hier keinen Unterschied in der Rechnung: 4 + 5 = 9 von 12 ist genau das, was die Musterlösung hat. Die Beutel einzeln anzugeben ist sogar besser, weil man dann die Schwankung zwischen den Beuteln sieht (4 gegenüber 5). Sinnvoll ist beides: erst die einzelnen Beutel nennen, dann die Summe oder den Mittelwert. Nur die Summe allein würde diese Information verdecken. Bei der Aufgabe selbst hängt es davon ab, ob nach einer Summe oder nach dem Vergleich der Beutel gefragt ist.\n\n**Verfügbare Lernbereiche:**\n\n1. Lebewesen untersuchen\n2. Erweiterungen ohne festes Halbjahr\n3. Sekundarstufe II\n4. Chemie (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n5. Chemie (Geplanter Lernbereich aus der Curriculum-Ansicht)\n\nWelchen Bereich möchtest du als Nächstes angehen? „Lebewesen untersuchen“ wäre der naheliegende Anschluss an das, was du gerade gemacht hast. Die anderen Bereiche sind breiter und umfassen mehr."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das hat meine Frage geklärt. Dann gebe ich künftig erst die einzelnen Beutel an und danach die Summe oder den Mittelwert.\n\nIch möchte gern weiterlernen und wähle den Bereich, den du empfiehlst: „Lebewesen untersuchen“.",
+   "coach": [
+    "Dein aktives Lernziel: Mikroskopische Präparate herstellen und auswerten\n\nBeim Zwiebelschneiden löst sich von einer Schuppe ein fast durchsichtiges Häutchen. Unter dem Mikroskop siehst du längliche Kästchen. Sind die innen leer?\n\n**Das Wichtigste in Kürze**\n\n- **Präparat:** Ein Stück Zwiebelhaut (etwa 5 mm breit) liegt glatt in einem Wassertropfen auf dem Objektträger. Das Deckglas setzt du schräg an und senkst es langsam ab, damit die Luft entweichen kann. An Falten liegen Schichten übereinander, und oft ist nur eine davon scharf.\n- **Was man sieht:** Die Kästchen sind Zellen. Zellwände siehst du gut. Zellplasma und Zellkern sind fast farblos. Mit verdünnter Iodlösung, die die Lehrkraft im Fachraum gibt, hebt sich der Zellkern gelbbraun ab. Der Kontrast wird größer.\n- **Verfahren:** Beim **Ausstrich** verteilst du einen Tropfen dünn. Ein **Quetschpräparat** ist weiches Gewebe, das du flach drückst. Trockene Fasern liegen direkt auf dem Glas (**Trockenpräparat**).\n- **Mikroskopieren:** Beginne mit dem schwächsten Objektiv und prüfe von der Seite den Abstand zur Probe. Vergrößere den Abstand langsam bis zum ersten Bild und stelle mit dem Feintrieb scharf. Bei stärkeren Objektiven benutzt du nur den Feintrieb.\n- **Rechnen:** Gesamtvergrößerung = Okular · Objektiv, also 10 · 10 = 100-fach. Bei einem Sehfelddurchmesser von 1,8 mm und sechs Zellen längs misst eine Zelle im Mittel 1,8 mm / 6 = 0,3 mm = 300 µm.\n- **Grenze:** Mehr Vergrößerung zeigt nicht immer mehr. Die Auflösungsgrenze liegt bei etwa 0,2 µm.\n- **Zeichnen:** Zeichne groß mit Bleistift und beschrifte nur, was du siehst. Notiere Objekt, Färbung, Gesamtvergrößerung und Datum.\n\n**Deine Aufgabe: „Ein Tropfen mit Backhefe“**\n\nIn einem leicht trüben Tropfen Wasser mit frischer Backhefe möchtest du einzelne Hefezellen erkennen. Hefezellen sind winzige Pilze, oft rundlich bis oval und etwa 5 bis 10 µm groß.\n\n1. Welches Verfahren wählst du für die Probe? Begründe und sage vorher, was sich gegenüber einem dicken Tropfen ändern dürfte.\n2. Arbeite nur im Fachraum mit Lehrkraft und Schutzbrille. Stelle dein Präparat ohne Färbung her, mit einem frischen Tropfen aus der vorbereiteten Mischung, sauberem Glas und dem Kunststoffstäbchen. Senke das Deckglas schräg ab, ohne zu drücken. Sichere den Objektträger. Suche mit dem schwächsten Objektiv eine dünne Stelle und achte bei jedem Wechsel auf den Abstand. Bei stärkerer Vergrößerung stellst du nur mit dem Feintrieb scharf. Das Okular vergrößert zehnfach, das stärkste Objektiv vierzigfach. Entsorge die Probe über die Lehrkraft und wasche die Hände.\n3. Wie sieht die Stelle aus? Halte Datum, Probe, Herstellung, Färbung, Einstellungen und Beobachtungen in deinem eigenen Rohprotokoll fest. Zeichne einen Ausschnitt mit Bleistift und beschrifte ihn mit den sichtbaren Merkmalen und der berechneten Gesamtvergrößerung. Beschreibe die Zeichnung samt Beschriftung hier in Worten.\n4. Fehlt das Gerät, der Fachraum oder die Aufsicht, bleibt die Durchführung offen. Beschreibe dann dein geplantes Vorgehen, begründe deine Vorhersage und zeichne nach den Beispieldaten.\n\n**Erfundene Beispieldaten (getrennt auswerten)**\n\n- Am 9. März sind bei stärkster Vergrößerung ohne Färbung links zwei einzelne Ovale zu sehen. Rechts berührt der Umriss eines kleinen runden Gebildes den eines größeren Ovals. Innen ist nichts klar zu erkennen. Vielleicht liegen die beiden Gebilde in unterschiedlicher Tiefe. Woran könntest du das beim Scharfstellen merken?\n- In einem anderen Ausschnitt liegen auf einer Strecke von 45 µm fünf etwa gleich lange Ovale hintereinander. Die Lücken dazwischen sind je 2,5 µm breit. Die Strecke reicht vom Anfang des ersten bis zum Ende des letzten Ovals. Passt die mittlere Länge zu Backhefe? Beweist das, dass das kleine runde Gebilde eine junge Hefezelle ist?\n\nFang gern mit Teil 1 an, oder sag Bescheid, wenn du zuerst etwas erklärt haben möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:4aa9208d-aa1f-5978-85cb-9d99cabe4fde"
+      ],
+      "expectedStateVersion": 11
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9d6e1966-b10c-5a70-b215-df7007c95b07"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+      "expectedStateVersion": 12
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "fec1563e-a34a-5fc1-93bb-03981f35ab13",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.6,
+    "learner": 2.3
+   }
+  }
+ ]
+}
