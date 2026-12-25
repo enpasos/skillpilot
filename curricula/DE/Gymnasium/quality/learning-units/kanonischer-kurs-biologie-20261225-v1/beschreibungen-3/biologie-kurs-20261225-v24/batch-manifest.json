@@ -1,0 +1,54 @@
+{
+  "$schema": "https://skillpilot.com/schemas/goal-description-review/v1/goal-description-rollout-batch-manifest.schema.json",
+  "schemaVersion": 1,
+  "validationContract": "goal-description-rollout-batch-v1",
+  "batchId": "biologie-kurs-20261225-v24",
+  "subject": "biologie",
+  "subjectLabel": "Biologie",
+  "configPath": "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-biologie-20261225-v1/beschreibungen-3/biologie-kurs-20261225-v24.config.json",
+  "configDigest": "sha256:7ae02962b9c4e3b7011880fb48063dfd290026ce09858ebcb3eb2398c48655e7",
+  "goalIds": [
+    "0d96a802-2a8d-5445-a7fa-02387f6b1f2d"
+  ],
+  "curriculumAtomicDenominatorAtPreparation": 410,
+  "source": {
+    "baseGoalBookConfigPath": "curricula/DE/Gymnasium/quality/learning-units/kanonischer-kurs-biologie-20261225-v1/beschreibungen-1/description-base/goal-book.config.json",
+    "landscapePath": "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json",
+    "landscapeId": "08a43a1b-d97e-522c-9dfa-c950a493364e",
+    "baseBookDigest": "sha256:00822a013ecb8f245b0d22c780ce847eaef981ffe72d0be0cdfb8a3a9431bea9"
+  },
+  "artifacts": {
+    "bundleDirectory": "bundle",
+    "bookModelPath": "bundle/book-model.json",
+    "bookModelDigest": "sha256:344a1ac298a6b24bb2e32972016887fc5683daac43db91299708453db72f5b8f",
+    "bundleManifestPath": "bundle/manifest.json",
+    "bundleFingerprint": "sha256:b4a31cfdb3bca6d875dfad9288f2415356d96b6f8a41418beab4aa3dec34204c",
+    "reviewInputFingerprint": "sha256:07f19453cd1db1699aa53109ed3bff8145b1f3e72da372a49385748e7809e660",
+    "rounds": {
+      "first": {
+        "directory": "round-a",
+        "campaignId": "biologie-kurs-20261225-v24-a",
+        "campaignDigest": "sha256:840ac62cada8492da94d45e6f6999eaa6d2208e47baea0dc7f520ec6d332f866",
+        "roundId": "biologie-kurs-20261225-v24-first-pass-a",
+        "independenceGroupId": "biologie-kurs-20261225-v24-independent-a",
+        "batchId": "biologie-kurs-20261225-v24-first-pass-a.batch-001",
+        "batchInputFingerprint": "sha256:5f09f9b5f9a92428b8a2280d94ec5e12227b2c9faf5b236b831dd6c0a0903032"
+      },
+      "second": {
+        "directory": "round-b",
+        "campaignId": "biologie-kurs-20261225-v24-b",
+        "campaignDigest": "sha256:f6f05a52efee3c8fc056563151bd8bd0ecbc4d3b5a183568f945ffc62cb6cde7",
+        "roundId": "biologie-kurs-20261225-v24-first-pass-b",
+        "independenceGroupId": "biologie-kurs-20261225-v24-independent-b",
+        "batchId": "biologie-kurs-20261225-v24-first-pass-b.batch-001",
+        "batchInputFingerprint": "sha256:520a4a66fdc08eeb4edc874edde85f79c409b6d2467b08746b3f5cf0d31bf0c5"
+      }
+    }
+  },
+  "reviewPolicy": {
+    "oneBatchPerRound": true,
+    "blindIndependentFirstPass": true,
+    "aiRecordsAreCandidatesOnly": true,
+    "automaticAcceptance": false
+  }
+}
