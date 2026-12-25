@@ -1,0 +1,951 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "4b8047f7-fe15-5c7d-acd0-c10cf8a1408d",
+ "label": "like-dissolves-like",
+ "title": "Gleiches löst Gleiches",
+ "taskId": "aac44091-1dee-50c9-a3a3-ea570fc155f7",
+ "contentSha256": "sha256:4dce5f7899ba1fd0c29c1ca7125077bc2b618996eda7643281c0fcef2c706919",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "feedback like-dissolves-like: 19 of 20 points"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9524b2f805f2b9704b8245e556ee7a41ece86c3d3e956d5a04b7bbca21c655e7"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-59728d90",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "like-dissolves-like"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 12,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-59728d90/manual/walk-manual-transcript-12.json",
+   "finalSha256": "sha256:881d4244657313fec38b1f5ef9fd4deba44d8241eff960b2ebe40245b63c28b2",
+   "sha256": "sha256:4c39a7635ed0260905335b6704246d61a8fe5cc7e3fd8dfbd02533820983cf2c",
+   "bytes": 48316,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "aac44091-1dee-50c9-a3a3-ea570fc155f7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 19,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:156fca07bf3dbb19271a5d8e292c4131c6acd518340b896a714bae95bf543995",
+    "rubricRevision": "sha256:7283d2d68eb3090dc4be4f0dc7d08a282aeaeff375b7e7ab510b29ee5a448354",
+    "fingerprint": "sha256:a039f66cf70257a3acbc1abae60896315e5f23a3580597b9f46d3c93c8043465",
+    "passedAt": "2026-12-25T10:51:53.507632Z"
+   },
+   "earnedPoints": 19,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 19,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 19,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:156fca07bf3dbb19271a5d8e292c4131c6acd518340b896a714bae95bf543995",
+    "rubricRevision": "sha256:7283d2d68eb3090dc4be4f0dc7d08a282aeaeff375b7e7ab510b29ee5a448354",
+    "fingerprint": "sha256:a039f66cf70257a3acbc1abae60896315e5f23a3580597b9f46d3c93c8043465",
+    "passedAt": "2026-12-25T10:51:53.507632Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "toTitle": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+   "to": {
+    "outside": true
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 6,
+   "goalId": "aac44091-1dee-50c9-a3a3-ea570fc155f7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:49:42.948Z",
+   "endedAt": "2026-12-25T10:50:09.899Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:50:10.681Z",
+   "endedAt": "2026-12-25T10:52:55.478Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "94681220-d127-54f2-809c-7d34a0ff40c9": "Löslichkeit in polaren und unpolaren Lösemitteln untersuchen",
+  "aac44091-1dee-50c9-a3a3-ea570fc155f7": "Das versteckte Sternenbild",
+  "e74f5301-70d3-5869-bd3d-79a5763a1718": "Orbitalmodell und Valenzstrichschreibweise anwenden",
+  "1e519951-9850-5a07-ac82-d9f0075e3d05": "Lernkarten - Atombau und Bindung",
+  "3d096a87-2d51-53ac-884d-2ac4945d05c0": "Was bleibt von der Kette?"
+ },
+ "cost": {
+  "coachUsd": 0.8214,
+  "learnerUsd": 0.3246,
+  "totalUsd": 1.146
+ },
+ "startedAt": "2026-12-25T10:49:42.948Z",
+ "finishedAt": "2026-12-25T10:52:55.478Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel geöffnet und die Bildkarte dazu angezeigt. Jetzt geht es los.\n\n**Dein aktives Lernziel: Löslichkeit in polaren und unpolaren Lösemitteln untersuchen**\n\nStell dir einen Fettfleck vom Pizzastück auf einem Glasteller vor. Wasser perlt daran ab. Ein Tropfen Olivenöl nimmt das Fett dagegen auf. Warum klappt das mit Öl so viel besser?\n\nÜberleg zuerst, was ein Fettmolekül verliert und was es gewinnt, wenn es sich aus dem Fleck löst und zwischen Ölmoleküle wandert. Wie sehen Fett- und Ölmoleküle aus, und welche Kräfte wirken zwischen ihnen? Schreib einfach auf, was dir dazu einfällt. Wenn du unsicher bist, erkläre ich es dir gern an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94681220-d127-54f2-809c-7d34a0ff40c9"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+      "expectedStateVersion": 8
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fettmoleküle und Ölmoleküle sind, glaube ich, beide eher unpolar, also lange Kohlenwasserstoffketten. Zwischen ihnen wirken nur schwache Kräfte, die van-der-Waals-Kräfte. Wasser ist dagegen polar und hält mit Wasserstoffbrücken fest zusammen, deshalb mischt sich das Fett nicht damit. Beim Lösen im Öl verliert das Fett also die van-der-Waals-Kräfte zu den anderen Fettmolekülen, gewinnt aber ähnliche Kräfte zu den Ölmolekülen, es bleibt also ungefähr gleich.",
+   "coach": [
+    "Das passt. Fett und Öl haben beide lange, fast unpolare Ketten. Zwischen ihnen wirken Van-der-Waals-Kräfte. Beim Lösen tauscht das Fett diese Anziehung gegen eine ähnlich starke zu den Ölketten. Im Wasser müssten die Wassermoleküle ihre Wasserstoffbrücken um die Ketten herum aufgeben oder umordnen. Das lohnt sich nicht, und deshalb löst sich Fett dort schlecht.\n\nJetzt wendest du das auf einen Stoff an, der aus Ionen besteht.\n\n**Aufgabe: Was wird aus dem Natron?**\nNatron besteht aus positiven und negativen Ionen. Du vergleichst, wie gut sich feines Natron in Wasser und in Sonnenblumenöl löst. Die Moleküle im Sonnenblumenöl haben wie im Olivenöl lange, fast unpolare Ketten.\n\n**Versuch:**\n- Nimm zwei gleiche trockene, offene Gläser und getrennte Löffel.\n- Gib in jedes Glas 30 g Flüssigkeit bei Zimmertemperatur (in eins Wasser, in das andere Öl) und 1 g Natron.\n- Rühre in beiden Gläsern gleich kräftig für je 60 s.\n- Warte jeweils 3 min.\n- Koste nichts.\n- Nimm Öl und Bodensatz mit Küchenpapier auf und gib es in den Restmüll.\n- Spüle die Wasserprobe mit viel Wasser weg.\n\n**Fragen:**\n1. Halte Mengen, Temperaturbedingungen, Zeiten und Beobachtungen in einem eigenen Rohprotokoll fest. Was schließt du aus dem Vergleich?\n2. Deute auch diese Beispieldaten zum selben Versuch: Im Wasser ist kein Pulver mehr sichtbar. Im Öl liegt weißes Pulver am Boden.\n3. Erkläre den Unterschied in den Beispieldaten mit den Kräften auf die Ionen. Welche Seite eines Wassermoleküls wendet sich welchem Ion zu?\n4. Bei einer größeren Portion bleibt auch im Wasser Pulver übrig. Von 7 g Natron bleiben in 50 g Wasser bei 20 °C nach langem Rühren ungelöste Körner übrig. Ihre Menge ändert sich beim Weiterrühren nicht mehr. Abgetrennt und getrocknet wiegen sie 2,2 g.\n   - Wie viel Natron würde sich bei derselben Temperatur in 100 g Wasser höchstens lösen?\n   - Wie viel von der ursprünglichen Portion bleibt dort ungelöst?\n\nWenn du den Versuch nicht selbst machen kannst, sag Bescheid. Dann überlegen wir, was du protokollieren würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal. Du hast mit Fett, Öl und Wasser schon gut gearbeitet. Die Natron-Aufgabe liegt bereit, wenn du weitermachst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Löslichkeit in polaren und unpolaren Lösemitteln untersuchen\n\nStell dir einen Fettfleck vom Pizzastück auf einem Glasteller vor. Wasser perlt daran ab. Ein Tropfen Olivenöl nimmt dagegen Fett auf. Warum klappt das mit Öl so viel besser?\n\nDenk dabei an die Kräfte zwischen den Molekülen. Wenn sich ein Fettmolekül aus dem Fleck löst, bekommt es neue Nachbarn. Es verliert dabei eine Anziehung und gewinnt eine andere.\n\n- **Im Öl:** Fett und Öl haben beide lange, fast unpolare Ketten. Zwischen ihnen wirken Van-der-Waals-Kräfte. Die neuen Nachbarn ziehen das Fettmolekül ähnlich stark an wie die alten. Das Fett löst sich.\n- **Im Wasser:** Die Wassermoleküle bilden untereinander Wasserstoffbrücken. Mit den langen Ketten können sie das kaum. Darum löst sich Fett in Wasser schlecht.\n\n„Gleiches löst Gleiches“ ist nur eine Faustregel. Erklären kannst du das Ergebnis erst mit den Kräften.\n\n**Dein erster Gedanke:** Wie würdest du in eigenen Worten erklären, warum sich Fett in Öl löst, in Wasser aber nicht? Wenn du magst, sag mir auch, was du über Ionen in Wasser schon weißt. Wenn dir das Thema neu ist, erkläre ich dir gern Schritt für Schritt mehr.\n\nDanach bekommst du eine Aufgabe zu Natron in Wasser und in Sonnenblumenöl. Dabei vergleichst du die Lösemittel selbst und rechnest mit Messdaten."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Fett löst sich in Öl, weil beide unpolar sind und die Teilchen sich mit Van-der-Waals-Kräften ähnlich stark anziehen wie vorher. Wasser hat Wasserstoffbrücken untereinander und kann mit den unpolaren Ketten kaum etwas anfangen, deshalb bleibt das Fett für sich. Über Ionen in Wasser weiß ich, dass Salze sich in Wasser oft lösen, weil die Wassermoleküle die Ionen umgeben, aber genau erklären kann ich das noch nicht.",
+   "coach": [
+    "Deine Erklärung stimmt. Du hast beide Seiten genannt: Im Öl ersetzen ähnlich starke Van-der-Waals-Kräfte die alten Anziehungen. Im Wasser bleiben die Wassermoleküle lieber unter sich, weil sie mit den Ketten keine Wasserstoffbrücken bilden können.\n\nDass Wassermoleküle die Ionen umgeben, ist schon der richtige Ansatz. Die Lücke schließen wir jetzt.\n\n**Kurz erklärt:** Ein Wassermolekül ist ein Dipol. Der Sauerstoff ist leicht negativ, die beiden Wasserstoffatome sind leicht positiv.\n- Ein **positives Ion** zieht die negative Seite an. Der Sauerstoff zeigt zu ihm.\n- Ein **negatives Ion** zieht die positive Seite an. Die Wasserstoffe zeigen zu ihm.\n- So entsteht um jedes Ion eine Hülle aus Wassermolekülen. Die starke Anziehung zwischen Ion und Wasser gleicht aus, was der Kristall beim Auseinanderfallen verliert.\n- Die Ketten des Sonnenblumenöls ziehen Ionen nur schwach an. Das reicht nicht, um den Kristall aufzubrechen.\n\n**Aufgabe: Was wird aus dem Natron?**\n\nNatron besteht aus positiven und negativen Ionen. Vergleiche selbst, wie gut sich feines Natron in Wasser und in Sonnenblumenöl löst. Die Moleküle im Sonnenblumenöl haben wie im Olivenöl lange, fast unpolare Ketten.\n\nDu brauchst zwei gleiche trockene, offene Gläser und getrennte Löffel. Nimm in jedes Glas 30 g Flüssigkeit bei Zimmertemperatur und 1 g Natron. Rühre in beiden Gläsern gleich kräftig 60 s lang. Warte dann jeweils 3 min. Koste nichts. Nimm das Öl und den Bodensatz mit Küchenpapier auf und gib alles in den Restmüll. Die Wasserprobe spülst du mit viel Wasser weg.\n\n1. Halte Mengen, Temperaturbedingungen, Zeiten und Beobachtungen in deinem eigenen Rohprotokoll fest. Was schließt du aus dem Vergleich? Deute auch diese Beispieldaten zum selben Versuch: Im Wasser ist kein Pulver mehr sichtbar. Im Öl liegt weißes Pulver am Boden.\n2. Erkläre den Unterschied in den Beispieldaten mit den Kräften auf die Ionen. Welche Seite eines Wassermoleküls wendet sich welchem Ion zu?\n3. Bei einer größeren Portion bleibt auch im Wasser Pulver übrig. Von 7 g Natron bleiben in 50 g Wasser bei 20 °C nach langem Rühren ungelöste Körner übrig. Ihre Menge ändert sich auch beim Weiterrühren nicht mehr. Abgetrennt und getrocknet wiegen sie 2,2 g. Wie viel Natron würde sich bei derselben Temperatur in 100 g Wasser höchstens lösen? Wie viel von der ursprünglichen Portion bleibt dort ungelöst?\n\nWenn du den Versuch nicht selbst durchführen kannst, schreib mir das kurz. Dann bauen wir das Protokoll aus den Beispieldaten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe den Versuch zu Hause gemacht. Das ist mein Protokoll.\n\n**1. Rohprotokoll**\n- Glas A: 30 g Leitungswasser, Zimmertemperatur etwa 21 °C (Zimmerthermometer). Glas B: 30 g Sonnenblumenöl, ebenfalls etwa 21 °C.\n- In jedes Glas kam 1 g feines Natron. Ich habe es auf einer Küchenwaage abgewogen, die nur auf ganze Gramm anzeigt, die Menge ist also ungenau. Ich habe mit getrennten Löffeln 60 s lang gleich kräftig gerührt und dann 3 min gewartet.\n- Beobachtung A (Wasser): Beim Rühren war das Wasser kurz trüb. Nach 3 min war es klar und ich sah kein Pulver mehr.\n- Beobachtung B (Öl): Beim Rühren war das Öl trüb. Nach 3 min lag das weiße Pulver am Boden, das Öl darüber war fast klar.\n- Was schiefging: Ein paar Körner klebten am Löffel im Öl. Ich habe den Löffel trotzdem im Glas gelassen und abgewischt, deshalb ist die Menge im Öl nicht ganz genau. Der Versuch wurde nur einmal gemacht.\n- Entsorgung: Öl und Bodensatz kamen mit Küchenpapier in den Restmüll, das Wasser habe ich mit viel Wasser weggespült. Ich habe nichts probiert.\n- Schluss: Natron löst sich in Wasser, in Sonnenblumenöl aber nicht. Die Lösemittel verhalten sich also sehr verschieden.\n- Deutung der Beispieldaten: Sie passen zu meinen Beobachtungen. Im Wasser ist kein Pulver mehr sichtbar, die Ionen sind gelöst. Im Öl bleibt der Kristall als Pulver am Boden.\n\n**2. Erklärung mit den Kräften**\n- Natron besteht aus positiven Natrium-Ionen und negativen Hydrogencarbonat-Ionen.\n- Im Wasser dreht sich die negative Seite (der Sauerstoff) zu den positiven Ionen. Die positive Seite (die Wasserstoffe) dreht sich zu den negativen Ionen. Die starke Anziehung zwischen Ion und Wasser gleicht aus, was beim Auseinanderfallen des Kristalls verloren geht. Es entstehen Hüllen aus Wassermolekülen um die Ionen, und das Natron löst sich.\n- Die Ketten im Öl sind fast unpolar. Sie ziehen die Ionen nur schwach an, über Van-der-Waals-Kräfte. Das reicht nicht, um den Kristall aufzubrechen, und das Pulver bleibt liegen.\n\n**3. Rechnung**\n- Gelöst in 50 g Wasser: 7 g − 2,2 g = 4,8 g.\n- Die Menge ändert sich beim Weiterrühren nicht mehr. Das heißt, die Lösung ist gesättigt, und 4,8 g ist das Maximum für 50 g Wasser.\n- Für 100 g Wasser gilt: 4,8 g · 2 = 9,6 g. Höchstens 9,6 g Natron lösen sich also in 100 g Wasser bei 20 °C.\n- Wenn ich dieselben 7 g in 100 g Wasser gebe, lösen sich alle 7 g, weil 7 g < 9,6 g ist. Es bleiben 0 g ungelöst.\n- Probe: 9,6 g / 100 g = 4,8 g / 50 g, das stimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Ich habe das Lernziel „Löslichkeit in polaren und unpolaren Lösemitteln untersuchen“ als gemeistert gespeichert.\n\n**Was an deiner Abgabe überzeugt hat:**\n- **Protokoll:** Du hast Mengen, Temperatur, Zeiten, Beobachtungen und Entsorgung sauber festgehalten. Du hast auch ehrlich notiert, was ungenau war: die Waage mit ganzen Gramm, die Körner am Löffel und den einzelnen Durchlauf. Dein Schluss passt zu den Daten, und die Beispieldaten hast du richtig gedeutet.\n- **Erklärung mit den Kräften:** Sauerstoff, die negative Seite, zeigt zu den positiven Ionen. Die Wasserstoffe zeigen zu den negativen Ionen. Die Hüllen aus Wassermolekülen gleichen den Verlust beim Zerfall des Kristalls aus. Die Ketten im Öl ziehen die Ionen zu schwach an.\n- **Rechnung:** 7 g − 2,2 g = 4,8 g sind in 50 g Wasser gelöst. Bei Sättigung ergibt das für 100 g Wasser höchstens 9,6 g. Du hast die Höchstmenge richtig von den tatsächlich vorhandenen 7 g unterschieden. Deshalb bleiben bei 7 g in 100 g Wasser 0 g ungelöst.\n\n**Nächster Schritt:** Als Nächstes schlägt das System die Prüfung „Das versteckte Sternenbild“ vor. Sie schließt diese Einheit ab. Du sollst dabei Unterschiede in der Löslichkeit mit den Kräften zwischen Molekülen erklären, eine passende Menge Lösemittel wählen und zwei Lösemittel selbst vergleichen.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94681220-d127-54f2-809c-7d34a0ff40c9",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "aac44091-1dee-50c9-a3a3-ea570fc155f7"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 13.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das versteckte Sternenbild\n\nDas ist eine Prüfung. Du bearbeitest alles allein und gibst es einmal komplett ab. Vorher prüfe ich keine Teile und gebe keine Hinweise. Du kannst höchstens 20 Punkte erreichen.\n\n---\n\n**A · Ein Bühnenbild.** Auf einer Platte liegen gelbe Sterne aus Farbpulver unter einer Schicht rotem Pulver. Die Werkstatt möchte das Rot ablösen und möglichst viel Gelb behalten. Du wertest nur die Beispieldaten aus dem Labor aus.\n\nJedes Pulver besteht aus einem einzigen Farbstoff. Das Labor prüft die Pulver einzeln. Es rührt jeweils 6 g Pulver in 12 g Lösemittel bei gleicher Temperatur, bis sich auch bei längerem Rühren nichts mehr löst.\n\n| Lösemittel | Roter Rest, trocken | Gelber Rest, trocken |\n| --- | --- | --- |\n| F | 2 g | 5,2 g |\n| G | 5,6 g | 0 g |\n\nWie viel hat sich in jedem Versuch gelöst? In welchem Fall könnte das Lösemittel vielleicht noch mehr Pulver aufnehmen? Begründe.\n\nDie roten Farbstoffmoleküle haben viele polare –OH-Gruppen. Die gelben bestehen fast ganz aus unpolaren Ketten. Bei einem Lösemittel tragen die Moleküle mehrere –OH-Gruppen, beim anderen sind sie unpolar. Welcher Bau passt besser zu F, welcher zu G? Erkläre das Muster der Tabelle mit den Kräften zwischen alten und neuen Nachbarn. Wie sicher ist deine Zuordnung?\n\nAuf einer kleinen Testplatte liegen 5 g Rot und 4 g Gelb. Die Werkstatt kann nur eine Portion F verwenden. Zur Wahl stehen 18 g oder 24 g. Das Rot soll ganz weg, vom Gelb sollen mindestens 2,7 g bleiben. Welche Portion passt? Berechne für beide Portionen, wie viel Rot sie bei reichlichem Angebot aufnehmen könnten und wie viel Gelb auf der Platte bleibt. Nimm an, dass beide Pulver so viel wie möglich in Lösung gehen und sich dabei nicht beeinflussen. Die Werkstatt entfernt die Flüssigkeit mit den gelösten Farbstoffen vollständig. Die Temperatur bleibt gleich.\n\n---\n\n**B · Zwei Laborproben.** Werte nur die Beispieldaten aus. Im Labor löst sich eine kleine Menge reinen Ethanols in Wasser. In einem getrennten Versuch löst sich gleich viel reines Ethanol in reinem Hexan. Hexanmoleküle sind unpolar. Ethanol hat die Formel CH₃–CH₂–OH.\n\nEine erfundene Notiz lautet: „Das Ende mit Sauerstoff ist polar. Also muss der Versuch mit Hexan falsch sein.“ Prüfe beide Sätze. Erkläre für jedes Lösemittel, welcher Teil des Ethanolmoleküls das Mischen durch welche Anziehung begünstigt.\n\n---\n\n**C · Körner im Glas.** Vergleiche selbst, wie gut sich feiner Haushaltszucker in Wasser und in Rapsöl löst. Nimm zwei gleiche offene, trockene Gläser. Lass alles auf Zimmertemperatur kommen. Du hast 25 g Wasser, 40 g Rapsöl und insgesamt 4 g Zucker. Vergleiche gleich schwere Portionen der Flüssigkeiten. Wähle sie so groß wie möglich. Verteile den ganzen Zucker fair auf beide Gläser. Lege für beide Gläser dieselben Rühr- und Wartezeiten fest. Führe deinen Plan aus. Rühre mit getrennten Löffeln gleich kräftig. Koste nichts. Nimm das Öl samt Resten mit Küchenpapier auf und gib es in den Restmüll. Spüle die Wasserprobe mit viel Wasser weg.\n\nLege dein eigenes Rohprotokoll mit Mengen, Temperaturbedingungen, Rührweise, Zeiten und Beobachtungen für beide Gläser vor. Was zeigt der Vergleich nach dem Stehen?\n\nWerte auch diese Beispieldaten aus, selbst wenn dein Versuch anders verläuft. Beide Gläser enthielten gleich viel Zucker und gleich schwere Portionen der Flüssigkeiten bei Zimmertemperatur. Nach jeweils 90 s Rühren und 2 min Ruhe zeigt sich ein Unterschied. Im Wasserglas sind keine Körner zu sehen, im Öl liegt eine Schicht Körner am Boden. Erkläre diesen Unterschied mit den Kräften zwischen den Molekülen. Zuckermoleküle haben viele –OH-Gruppen. Die Moleküle im Rapsöl haben lange, fast unpolare Ketten.\n\n---\n\nGib deine Lösung zu A, B und C gesammelt ab. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "aac44091-1dee-50c9-a3a3-ea570fc155f7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aac44091-1dee-50c9-a3a3-ea570fc155f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aac44091-1dee-50c9-a3a3-ea570fc155f7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Bühnenbild**\n\n*Gelöste Mengen (6 g Einwaage minus Rest):*\n- F, Rot: 6 g − 2 g = **4 g** gelöst. F, Gelb: 6 g − 5,2 g = **0,8 g** gelöst.\n- G, Rot: 6 g − 5,6 g = **0,4 g** gelöst. G, Gelb: 6 g − 0 g = **6 g** gelöst.\n\n*Wo geht vielleicht noch mehr?* Nur bei G mit Gelb. Dort ist kein Rest übrig. Es kann sein, dass G genau 6 g aufnimmt, aber auch mehr. Bei den anderen drei Versuchen bleibt ein Rest, der sich auch bei längerem Rühren nicht ändert. Dort ist die Lösung gesättigt, das Lösemittel ist voll.\n\n*Zuordnung:*\n- F hat mehrere –OH-Gruppen (polar), G ist unpolar.\n- Rot (viele –OH) löst sich gut in F. Die Rotmoleküle verlieren ihre Wasserstoffbrücken untereinander, bekommen aber ähnlich starke zu F-Molekülen. Alte und neue Nachbarn ziehen ähnlich stark.\n- In G hätte Rot nur schwache Van-der-Waals-Kräfte als neue Nachbarn. Das gleicht den Verlust nicht aus, also löst sich fast nichts (0,4 g).\n- Gelb (unpolare Ketten) löst sich gut in G. Van-der-Waals-Kräfte ersetzen Van-der-Waals-Kräfte.\n- In F bleiben die F-Moleküle lieber unter sich (Wasserstoffbrücken). Gelb löst sich kaum (0,8 g).\n- *Sicherheit:* Ziemlich sicher, weil das Muster der Tabelle genau so aussieht. Bewiesen ist es nicht, denn ich habe nur die Zahlen und nicht die Formeln von F und G. Auch lösen sich nie genau 0 g, die Trennung ist nicht perfekt.\n\n*Testplatte (5 g Rot, 4 g Gelb), Löslichkeit in F pro 12 g: Rot 4 g, Gelb 0,8 g:*\n- **18 g F** (Faktor 1,5): Rot bis 6 g, Gelb bis 1,2 g. Die 5 g Rot lösen sich ganz, denn 5 g < 6 g. Vom Gelb lösen sich 1,2 g, es bleiben 4 g − 1,2 g = **2,8 g**. Das ist ≥ 2,7 g. ✔\n- **24 g F** (Faktor 2): Rot bis 8 g, Gelb bis 1,6 g. Rot löst sich ganz, aber vom Gelb bleiben 4 g − 1,6 g = **2,4 g**. Das ist < 2,7 g. ✘\n- **Es passt die Portion mit 18 g.**\n\n**B · Ethanol**\n\n- Satz 1 („Das Ende mit Sauerstoff ist polar“) stimmt. Die –OH-Gruppe ist polar.\n- Satz 2 („Also muss der Versuch mit Hexan falsch sein“) ist ein falscher Schluss. Ethanol hat auch den unpolaren Teil CH₃–CH₂–. Die Beispieldaten sind deshalb nicht falsch, sie passen zum Bau des Moleküls.\n- *In Wasser:* Die –OH-Gruppe bildet Wasserstoffbrücken mit den Wassermolekülen (Dipol-Anziehung). Das ersetzt die Wasserstoffbrücken, die Ethanol und Wasser vorher hatten.\n- *In Hexan:* Die unpolare Ethylgruppe (CH₃–CH₂–) zieht die Hexanmoleküle über Van-der-Waals-Kräfte an. Das begünstigt das Mischen, ohne dass Wasserstoffbrücken nötig sind.\n- Dass nur eine kleine Menge gelöst wurde, passt dazu. In Hexan ist nur die Ethylgruppe gut versorgt, die –OH-Gruppe nicht.\n\n**C · Zucker in Wasser und Rapsöl**\n\n*Plan:* Die Portionen müssen gleich schwer sein und so groß wie möglich. Wasser ist begrenzt, also nehme ich **25 g Wasser und 25 g Rapsöl**. Die 4 g Zucker verteile ich fair mit **2 g pro Glas**. Rühren: 60 s, gleich kräftig. Warten: 3 min.\n\n*Rohprotokoll (zu Hause gemacht):*\n- Glas A: 25 g Leitungswasser, etwa 21 °C (Zimmerthermometer). Glas B: 25 g Rapsöl, etwa 21 °C. Beide Gläser waren trocken und offen. Die Flüssigkeiten standen vorher im Zimmer.\n- Je 2 g feiner Zucker. Meine Küchenwaage zeigt nur ganze Gramm an, die Mengen sind also ungenau.\n- Getrennte Löffel, in beiden Gläsern 60 s gleich kräftig gerührt, dann 3 min gewartet.\n- Beobachtung A (Wasser): Beim Rühren wurde das Wasser kurz trüb, danach waren die Körner weg. Nach 3 min war das Wasser klar, ich sah keine Körner.\n- Beobachtung B (Öl): Beim Rühren schwebten die Körner im Öl und es war trüb. Nach 3 min lag eine Schicht Zuckerkörner am Boden, das Öl darüber war fast klar.\n- Was schiefging: Im Öl klebten Körner am Löffel. Ein paar Körner blieben auch an der Glaswand hängen. Die Menge im Öl ist daher nicht ganz genau. Außerdem habe ich den Versuch nur einmal gemacht.\n- Entsorgung: Öl und Zucker mit Küchenpapier in den Restmüll, das Wasser mit viel Wasser weggespült. Ich habe nichts probiert.\n\n*Was der Vergleich zeigt:* Zucker löst sich in Wasser und in Rapsöl nicht. Wasser und Öl sind als Lösemittel sehr verschieden. Mit nur einem Durchlauf und einer Waage in ganzen Gramm kann ich aber nichts über genaue Mengen sagen.\n\n*Beispieldaten erklären (mit den Kräften):*\n- Zuckermoleküle haben viele –OH-Gruppen. Im Zuckerkristall halten sie sich über Wasserstoffbrücken fest.\n- In Wasser bilden die –OH-Gruppen Wasserstoffbrücken mit Wassermolekülen. Diese neuen Nachbarn ziehen ähnlich stark wie die alten, deshalb lösen sich die Moleküle aus dem Kristall. Es entstehen Hüllen aus Wassermolekülen, und keine Körner bleiben übrig.\n- Die Rapsölmoleküle haben lange, fast unpolare Ketten. Sie können mit den –OH-Gruppen keine Wasserstoffbrücken bilden. Nur schwache Van-der-Waals-Kräfte wirken.\n- Das gleicht nicht aus, was der Zucker beim Auseinanderfallen verliert. Die Zuckermoleküle bleiben lieber zusammen und sinken als Körner zu Boden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Das versteckte Sternenbild“ mit **19 von 20 Punkten** bestanden. Das Ziel ist als gemeistert gespeichert.\n\n**Bewertung nach Teilen**\n\n| Teil | Punkte | Begründung |\n| --- | --- | --- |\n| A1: gelöste Massen | 4/4 | Alle vier Werte stimmen (4 g, 0,8 g, 0,4 g, 6 g). Du hast erkannt, dass bei Gelb in G kein Rest bleibt und die Lösung deshalb vielleicht noch mehr aufnehmen könnte. |\n| A2: Zuordnung | 4/4 | Du hast über die Kräfte argumentiert, nicht nur mit „Gleiches löst Gleiches“. Rot und F bilden neue Wasserstoffbrücken, Gelb und G Van-der-Waals-Kräfte. Die Zuordnung hast du zu Recht als begründete Vermutung gekennzeichnet. |\n| A3: Portion | 4/4 | 18 g F nehmen bis zu 6 g Rot auf, und es bleiben 2,8 g Gelb. Bei 24 g F sind es bis zu 8 g Rot und nur 2,4 g Gelb. Beide Rechnungen stimmen. |\n| B: Ethanol | 4/4 | Du hast den falschen Schluss aufgelöst. Das polare Ende bildet Wasserstoffbrücken mit Wasser, die Ethylgruppe Van-der-Waals-Kräfte mit Hexan. Dass das Ende mit Sauerstoff polar ist, hast du ausdrücklich bestätigt. |\n| C: Zucker | 3/4 | Plan und Rohprotokoll sind sehr gut: je 25 g Flüssigkeit, 2 g Zucker, gleiche Bedingungen, ehrliche Fehlerangaben. Die Erklärung der Beispieldaten stimmt auch. Es gab einen Abzug beim Schluss. |\n\n**Der eine Abzug:** In deinem Schluss steht, Zucker löse sich „in Wasser und in Rapsöl nicht“. Das widerspricht deiner Beobachtung. Im Wasser waren nach 3 min keine Körner mehr zu sehen, also hat sich der Zucker dort gelöst. Nur im Öl blieben Körner liegen. Dein Schluss hätte lauten sollen: „Unter diesen Bedingungen löst sich der Zucker in Wasser deutlich besser als in Rapsöl.“ Wie viel Zucker höchstens in Wasser gelöst werden kann, sagt dieser Versuch nicht. Deine anschließende Erklärung mit den Kräften passt dagegen zu dieser richtigen Aussage.\n\n**Zur Musterlösung:** Sie stimmt mit deinen Ergebnissen überein. Du hast sogar etwas Eigenes ergänzt: Bei 18 g F nennst du zusätzlich die Höchstmengen für beide Farbstoffe. Die Musterlösung wählt für C 90 s Rühren und 2 min Warten. Dein Plan mit 60 s und 3 min ist gleichwertig, weil beide Gläser gleich behandelt werden.\n\nIm aktuellen Lernbereich ist kein Ziel mehr offen. Als Nächstes kannst du einen neuen Lernbereich wählen. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "aac44091-1dee-50c9-a3a3-ea570fc155f7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aac44091-1dee-50c9-a3a3-ea570fc155f7",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 19
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aac44091-1dee-50c9-a3a3-ea570fc155f7",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 26.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die genaue Erklärung zum Abzug. Das habe ich verstanden: Mein Schluss hätte lauten müssen, dass sich der Zucker unter diesen Bedingungen in Wasser deutlich besser löst als in Rapsöl, weil im Wasser keine Körner mehr da waren.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Ich würde mit dem nächsten Lernbereich anfangen. Welchen empfiehlst du mir?",
+   "coach": [
+    "Genau so hätte dein Schluss lauten sollen: Im Wasser waren keine Körner mehr zu sehen, im Öl blieben welche liegen. Daraus folgt, dass sich der Zucker unter diesen Bedingungen in Wasser besser löst. Dass du das selbst so formulierst, ist ein gutes Zeichen.\n\nAktuell stehen diese Lernbereiche zur Auswahl:\n\n1. **Klasse 10** ist der kleinste und engste Bereich, in dem du gerade lernst. Er umfasst 71 Ziele, und die Themen bauen auf dem auf, was du gerade gemacht hast.\n2. **Sekundarstufe I** ist breiter. Er umfasst 197 Ziele und enthält auch Klasse 10.\n3. **Chemie** (zwei Einträge, beide als Wurzel des Fachs) ist der weiteste Bereich. Er deckt die ganze Chemie ab.\n\n**Meine Empfehlung: Klasse 10.** Du bist dort schon mittendrin. Die Stoffe und Kräfte vom Lösen bleiben das Thema, und ein enger Bereich ist für den Einstieg übersichtlicher als ein breiter. Die Bereiche Sekundarstufe I und Chemie kannst du später immer noch wählen.\n\nSoll ich den Bereich **Klasse 10** einstellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte stell den Bereich Klasse 10 ein. Ich folge deiner Empfehlung, weil ich dort schon mittendrin bin und die Themen auf dem Lösen aufbauen. Danke für die Erklärung!",
+   "coach": [
+    "Der Lernbereich **Klasse 10** ist eingestellt. Dort hast du schon 8 von 71 Zielen gemeistert.\n\n**Zuerst die Karteikarten:** In dieser Einheit sind 4 Karteikarten fällig. Das sind kurze Wiederholungen. Möchtest du damit beginnen?\n\n**Danach geht es mit einem neuen Ziel weiter.** Der Vorschlag ist **„Orbitalmodell und Valenzstrichschreibweise anwenden“**. Du lernst dabei, mit einem einfachen Orbitalmodell die Valenzelektronen von Atomen und Ionen darzustellen. Das ist die Grundlage für die Valenzstrichformeln, die später in mehreren Zielen und Prüfungen vorkommen.\n\nWeitere Ziele stehen zur Wahl, zum Beispiel:\n- „Molekulare und ionogene Verbindungen unterscheiden“\n- „Eigenschaften von Wasser strukturbezogen erklären“\n- „Lösen von Salzen energetisch erklären“. Das passt direkt zu dem, was du gerade gelernt hast.\n\nWenn du einfach „weiter“ sagst, starte ich mit den Karteikarten und danach mit dem Vorschlag. Du kannst auch ein anderes Ziel nennen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j10"
+      ],
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e74f5301-70d3-5869-bd3d-79a5763a1718"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, gern, ich fange mit den Karteikarten an. Danach möchte ich mit dem Vorschlag „Orbitalmodell und Valenzstrichschreibweise anwenden“ weitermachen.",
+   "coach": [
+    "Die 4 Karteikarten von „Lernkarten · Klasse 10“ sind bereit. Du bearbeitest sie und bewertest dich dabei selbst. Die Karten erscheinen im Kartenfenster und nicht hier im Chat.\n\nSag mir Bescheid, wenn du fertig bist, oder schreib „weiter“. Dann lade ich den Stand neu und starte mit dem Ziel **„Orbitalmodell und Valenzstrichschreibweise anwenden“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e519951-9850-5a07-ac82-d9f0075e3d05",
+      "practiceScopeId": "chemistry-j10",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den 4 Karteikarten fertig. Bitte weiter mit dem Ziel „Orbitalmodell und Valenzstrichschreibweise anwenden“.",
+   "coach": [
+    "Dein aktives Lernziel: Orbitalmodell und Valenzstrichschreibweise anwenden\n\nAuf einer Zahnpastatube steht „mit Fluorid“. Wie zeigst du auf einem Zettel, was ein Fluorid-Ion von einem Fluoratom unterscheidet? Dafür brauchst du nur die äußeren Elektronen, die Valenzelektronen.\n\n**Das Orbitalmodell**\n- Zeichne für jedes äußere Orbital einen kleinen Kreis. Er steht für den Raum um den Kern, in dem du ein Elektron sehr wahrscheinlich antriffst.\n- Ein Punkt im Kreis heißt: einfach besetzt. Zwei Punkte heißen: voll.\n- Wasserstoff und Helium bekommen nur einen Kreis. Für Atome der 2. und 3. Periode zeichnest du vier gleichwertige Kreise.\n- Verteile die Elektronen so: Setze zuerst in jeden Kreis einen Punkt. Erst danach bildest du Paare.\n\n**Beispiel Fluor** (7 Valenzelektronen)\n- Die erste Runde setzt 4 Punkte, je einen pro Kreis. Es bleiben 3 Elektronen übrig.\n- Damit füllst du drei Kreise auf. Ein Kreis behält nur ein einzelnes Elektron.\n\n**Valenzstrichschreibweise**\n- Denk dir an jeder Seite des Symbols einen Kreis. Ein Strich steht für ein Elektronenpaar, ein Punkt für ein einzelnes Elektron.\n- Um F stehen deshalb drei Striche und ein Punkt. Vier Striche wären ein Elektron zu viel.\n\n**Ionen**\n- **Fluorid-Ion F⁻:** F nimmt ein Elektron auf. Alle vier Kreise sind jetzt voll. Du zeichnest vier Striche um F, setzt alles in eckige Klammern und schreibst das Minus rechts oben außen.\n- **Natrium-Ion Na⁺:** Na gibt sein einziges Valenzelektron ab. Du schreibst Na⁺ ohne Punkt. Die volle Schale darunter zeichnest du hier nicht mit. Das Ion hat aber trotzdem noch Elektronen.\n\n---\n\n**Aufgabe: Ein Strich zu früh?**\n\nEin Stickstoffatom hat fünf Valenzelektronen. In einem erfundenen Hefteintrag stehen um N zwei Striche und ein Punkt.\n\n1. Stimmt die Zahl der Elektronen? Zeige mit vier Kreisen, wie du die Elektronen im Modell verteilst. Erkläre und berichtige den Fehler.\n2. In einem Salz kommt Stickstoff als Nitrid-Ion N³⁻ vor. Was ändert sich in den Kreisen und am Symbol? Zeichne beide Darstellungen für das Ion.\n\nDu kannst alle Zeichnungen auch in Worten beschreiben, zum Beispiel „oben ein Strich, links ein Punkt“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e74f5301-70d3-5869-bd3d-79a5763a1718"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3d096a87-2d51-53ac-884d-2ac4945d05c0"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+      "expectedStateVersion": 18
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e74f5301-70d3-5869-bd3d-79a5763a1718",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 1.9
+   }
+  }
+ ]
+}

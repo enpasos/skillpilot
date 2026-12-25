@@ -1,0 +1,858 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "269b75ac-7b03-5f5d-b084-8b654436c874",
+ "label": "how-the-concept-of-an-acid-changed",
+ "title": "Wie sich der Säurebegriff wandelte",
+ "taskId": "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7",
+ "contentSha256": "sha256:e7b748a38010e99a45d29196d88071f9cf60fb664f8bab96d7f958721ec96344",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5ddbffb431d18c4f0a353a2d0d9a35981086fdd46be586414a6995140784131d"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-deaa67ab",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "how-the-concept-of-an-acid-changed"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 10,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-deaa67ab/manual/walk-manual-transcript-10.json",
+   "finalSha256": "sha256:914b8f20b7350faf8d721bff7a8232bde6d86f464042ac218f56efc5e9a70722",
+   "sha256": "sha256:fbe4eed802eca7f28db530c054971e5725ae0ff93ec04a4b1afcf2188036b22f",
+   "bytes": 45231,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 29,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+     "completed": true,
+     "turn": 4,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:afa7df638b4dd2a80339ce17a28435b5ae597c93ac45920bf15d16e7de7922b2",
+    "rubricRevision": "sha256:a6afcfb0f04a38bbf1f723521a87685ec782ce1d080bccff5974dcd83eb006b2",
+    "fingerprint": "sha256:a0f8d10c2f732747e3a2c69799e913c623745644d44ae66942c2106c82a345b9",
+    "passedAt": "2026-12-25T10:55:19.174981Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 5,
+   "taskCoverage": 0.941,
+   "handedInTurn": 6,
+   "evaluatedInTurn": 6,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 6,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 6,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:afa7df638b4dd2a80339ce17a28435b5ae597c93ac45920bf15d16e7de7922b2",
+    "rubricRevision": "sha256:a6afcfb0f04a38bbf1f723521a87685ec782ce1d080bccff5974dcd83eb006b2",
+    "fingerprint": "sha256:a0f8d10c2f732747e3a2c69799e913c623745644d44ae66942c2106c82a345b9",
+    "passedAt": "2026-12-25T10:55:19.174981Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "toTitle": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 5,
+   "goalId": "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:53:02.347Z",
+   "endedAt": "2026-12-25T10:53:43.258Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:53:44.760Z",
+   "endedAt": "2026-12-25T10:56:12.892Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50": "Die Entwicklung des Säurebegriffs erklären",
+  "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7": "Was verraten die Salze in der Vitrine?",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+  "707998c1-872d-582d-a2d6-14e7d967cbdb": "Organische Moleküle mit Molecular Modelling darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.7842,
+  "learnerUsd": 0.2425,
+  "totalUsd": 1.0267
+ },
+ "startedAt": "2026-12-25T10:53:02.347Z",
+ "finishedAt": "2026-12-25T10:56:12.892Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Entwicklung des Säurebegriffs erklären\n\nAuf einer Sauerstoffflasche steht „Sauerstoff“, und der Name selbst erinnert an eine alte Vermutung: Sauerstoff sollte das sein, was Säuren sauer macht. Um 1780 schloss Lavoisier das aus Beobachtungen. Schwefel und Phosphor verbrennen mit Sauerstoff, und die Produkte ergeben mit Wasser saure Lösungen. Dann kamen nacheinander neue Befunde:\n\n- **Um 1810 (Davy):** Chlorwasserstoff (HCl) enthält keinen Sauerstoff und ergibt trotzdem Salzsäure.\n- **1838 (Liebig):** Entscheidend ist ersetzbarer Wasserstoff. In HCl lässt sich H durch ein Metall ersetzen, und es entsteht ein Salz wie ZnCl₂. Methan (CH₄) enthält auch Wasserstoff, bildet aber kein solches Salz.\n- **1880er (Arrhenius):** Säuren liefern in Wasser H⁺-Ionen, die als H₃O⁺ vorliegen. Das erklärt die Leitfähigkeit von Salzsäure.\n- **1923 (Brønsted und Lowry):** Eine Säure gibt ein Proton ab, eine Base nimmt es auf. Das gilt auch ohne Wasser, zum Beispiel in reiner Schwefelsäure.\n\nDu hast Arrhenius und Brønsted schon behandelt, daher gleich eine Aufgabe, die alles verbindet. Bearbeite sie bitte selbstständig:\n\n**Zwei Wege zum selben Salz**\n\nEin erfundener Laborbericht beschreibt zwei frische, verdünnte Lösungen. Die eine enthält salpetrige Säure HNO₂ und ist sauer. In ihr liegen neben vielen unveränderten Molekülen auch Nitrit-Ionen NO₂⁻ und Oxonium-Ionen vor. Die andere enthält Lithiumhydroxid LiOH und ist alkalisch. Ein Indikator zeigt in den beiden Lösungen unterschiedliche Farben. Bei der Neutralisation entstehen aus beiden Stoffen Lithiumnitrit LiNO₂ und Wasser. Betrachte nur die Angaben. Andere Reaktionen lässt du im Modell weg.\n\n1. Kannst du mit dem Bericht entscheiden, ob alle Säuren Sauerstoff enthalten müssen? Was folgt daraus für Lavoisiers Vermutung? Was kann Liebig an der Formel des Salzes erkennen?\n2. Erkläre mit Arrhenius, warum der Indikator vor dem Mischen verschiedene Farben zeigt.\n3. Betrachte ein unverändertes HNO₂-Molekül und ein Hydroxid-Ion, die direkt miteinander reagieren. Stell die Gleichung auf. Was sagt Brønsted über die Rolle des Hydroxid-Ions? Warum ist das Lithium-Ion in dieser Gleichung entbehrlich?\n4. Stelle die gesamte Reaktion auch in zwei Schritten dar, wenn zuerst ein Wassermolekül mit HNO₂ reagiert. Addiere die beiden Gleichungen und streiche auf beiden Seiten gleich viele Teilchen derselben Art. Warum entscheidet die Gesamtgleichung allein nicht zwischen den beiden Wegen?\n\nSchreib mir gern deine Ideen. Wenn du bei einem Teil unsicher bist, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+      "expectedStateVersion": 10
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Sauerstoff und Säuren**\nJa, das geht: HNO₂ enthält zwar Sauerstoff, aber der Bericht zeigt nur ein Beispiel. Daraus kann ich nicht folgern, dass alle Säuren Sauerstoff enthalten müssen, und auch nicht das Gegenteil. Ein einzelnes Beispiel mit Sauerstoff widerlegt Lavoisier nicht, es bestätigt ihn aber auch nicht allgemein. Um ihn zu widerlegen, bräuchte man eine Säure ohne Sauerstoff, und die liefert der Bericht nicht (HCl aus der Übersicht wäre eine, aber die steht nicht im Bericht). Aus dem Bericht allein kann ich also nicht entscheiden, ob alle Säuren Sauerstoff enthalten müssen, und Lavoisiers Vermutung bleibt durch ihn weder bewiesen noch widerlegt.\nLiebig: In HNO₂ ist ein H durch Li ersetzt worden, es entsteht LiNO₂. Das passt zu seiner Idee vom ersetzbaren Wasserstoff.\n\n**2. Arrhenius**\nIn der HNO₂-Lösung liegen H₃O⁺-Ionen vor (HNO₂ + H₂O ⇌ H₃O⁺ + NO₂⁻). Sie machen die Lösung sauer. In der LiOH-Lösung liegen Li⁺ und OH⁻ vor, die OH⁻-Ionen machen sie alkalisch. Der Indikator reagiert auf die jeweils vorherrschenden Ionen (H₃O⁺ bzw. OH⁻) und zeigt deshalb verschiedene Farben.\n\n**3. Brønsted**\nHNO₂ + OH⁻ → NO₂⁻ + H₂O\nHNO₂ gibt ein Proton ab (Säure), OH⁻ nimmt es auf (Base). Das Hydroxid-Ion ist also die Base. Li⁺ ist entbehrlich, weil es an der Protonenübertragung nicht beteiligt ist. Es taucht links und rechts unverändert auf (Zuschauer-Ion).\n\n**4. Zwei Schritte**\nSchritt 1: HNO₂ + H₂O → NO₂⁻ + H₃O⁺\nSchritt 2: H₃O⁺ + OH⁻ → 2 H₂O\nSumme: HNO₂ + H₂O + H₃O⁺ + OH⁻ → NO₂⁻ + H₃O⁺ + 2 H₂O\nStreichen: H₃O⁺ auf beiden Seiten und ein H₂O auf beiden Seiten (links 1, rechts 2, also bleibt rechts eines übrig):\nHNO₂ + OH⁻ → NO₂⁻ + H₂O\nDas ist genau die Gleichung aus Teil 3. Die Gesamtgleichung entscheidet nicht zwischen den Wegen, weil H₃O⁺ im Zwei-Schritt-Weg nur ein Zwischenprodukt ist, das sich herauskürzt. Beide Wege führen zur gleichen Bilanz, und die Bilanz sagt nichts über den Mechanismus aus.\n\nDas ist meine Antwort. Bei Teil 1 bin ich unsicher, ob ich die Frage richtig verstanden habe.",
+   "coach": [
+    "Parts 2 bis 4 sind richtig und sauber begründet: Arrhenius-Deutung der Indikatorfarben, Protonenübertragung mit OH⁻ als Base und Li⁺ als Zuschauer-Ion, dazu die Zwei-Schritt-Summe mit dem Kürzen und der Begründung, warum die Bilanz den Weg offenlässt. Dein Gedanke, dass H₃O⁺ nur Zwischenprodukt ist, passt genau.\n\n**Teil 1 ist noch nicht ganz fertig.** Du hast die Frage richtig verstanden, aber du hast zwei Dinge noch nicht genutzt:\n\n- Du hast recht, dass der Bericht keine Säure ohne Sauerstoff zeigt. Er enthält aber noch einen zweiten Stoff mit Sauerstoff, und den hast du nicht betrachtet.\n- Bei Liebig fehlt noch der Vergleich. Du hast gesagt, dass H durch Li ersetzt wird. Offen ist, was daran für Liebig die Säure ausmacht.\n\n**Neue Frage, nur zu diesen beiden Punkten:**\n\na) Lavoisier hielt Sauerstoff für den Bestandteil, der Säuren sauer macht. LiOH ist im Bericht ebenfalls sauerstoffhaltig. Was sagt das über seine Vermutung? Der Bericht kann hier doch etwas entscheiden. Was genau, und in welcher Richtung?\n\nb) Methan CH₄ enthält auch Wasserstoff, bildet mit einer Lauge aber kein Salz. Was unterscheidet nach Liebig den Wasserstoff in HNO₂ davon? Wie zeigt das Salz LiNO₂ diesen Unterschied?\n\nSchreib kurz deine Überlegung dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Entwicklung des Säurebegriffs erklären\n\nAuf einer Sauerstoffflasche steht „Sauerstoff“. Dieser Name bewahrt eine alte Vermutung: Lavoisier hielt Sauerstoff um 1780 für den Bestandteil, der Säuren sauer macht. Dann kamen neue Beobachtungen, und die Vermutung hielt nicht mehr:\n\n- **Lavoisier (um 1780):** Schwefel- und Phosphoroxide ergeben mit Wasser saure Lösungen. Daraus folgte die Vermutung, dass Sauerstoff in jeder Säure stecken müsste.\n- **Davy (um 1810):** Chlorwasserstoff HCl enthält nur Wasserstoff und Chlor und ergibt trotzdem Salzsäure. Die Sauerstoffhypothese war damit widerlegt.\n- **Liebig (1838):** Bei einer Säure lässt sich Wasserstoff durch ein Metall ersetzen, und es entsteht ein Salz. HCl wird zu ZnCl₂. Methan CH₄ enthält auch Wasserstoff, bildet aber kein Salz.\n- **Arrhenius (1880er):** Salzsäure leitet Strom, weil bewegliche Ionen vorliegen. Säuren liefern in Wasser H⁺, also H₃O⁺.\n- **Brønsted (1923):** Eine Säure gibt ein Proton ab, eine Base nimmt es auf. Das gilt auch ohne Wasser, etwa in reiner Schwefelsäure: H₂SO₄ + H₂SO₄ ⇌ HSO₄⁻ + H₃SO₄⁺.\n\nDu hast die Vorkenntnisse zu Arrhenius und Brønsted schon belegt. Deshalb starten wir gleich mit einer Aufgabe.\n\n**Aufgabe: Zwei Wege zum selben Salz**\n\nEin erfundener Laborbericht beschreibt zwei frische verdünnte Lösungen:\n\n- Die eine enthält salpetrige Säure HNO₂ und ist sauer. Neben vielen unveränderten Molekülen liegen darin auch Nitrit-Ionen NO₂⁻ und Oxonium-Ionen vor.\n- Die andere enthält Lithiumhydroxid LiOH und ist alkalisch.\n- Ein Indikator zeigt in den beiden Lösungen unterschiedliche Farben.\n- Bei der Neutralisation entstehen aus beiden Stoffen Lithiumnitrit LiNO₂ und Wasser.\n\nBetrachte nur diese Angaben. Der Versuch gehört in den Fachraum. Andere Reaktionen lässt du im Modell weg.\n\n1. Kannst du mit dem Bericht entscheiden, ob alle Säuren Sauerstoff enthalten müssen? Erkläre, was sich daraus für Lavoisiers Vermutung ergibt. Was kann Liebig an der Formel des Salzes erkennen?\n2. Erkläre mit Arrhenius, warum der Indikator vor dem Mischen verschiedene Farben zeigt.\n3. Betrachte ein unverändertes HNO₂-Molekül und ein Hydroxid-Ion, die direkt miteinander reagieren. Stell die Gleichung auf. Was sagt Brønsted über die Rolle des Hydroxid-Ions? Warum ist das Lithium-Ion in dieser Gleichung entbehrlich?\n4. Stell die gesamte Reaktion auch in zwei Schritten dar, wenn zuerst ein Wassermolekül mit HNO₂ reagiert. Addiere die beiden Gleichungen und streiche auf beiden Seiten gleich viele Teilchen derselben Art. Warum entscheidet die Gesamtgleichung allein nicht zwischen den beiden Wegen?\n\nSchreib mir gern deine Gedanken. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich dir die Stelle mit einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Sauerstoff und Lavoisier / Liebig**\nJa, der Bericht reicht aus. HNO₂ enthält zwar Sauerstoff, aber der Bericht nennt nur diese eine Säure. Ein einzelnes Beispiel mit Sauerstoff kann nicht zeigen, dass alle Säuren Sauerstoff enthalten müssen. Dafür bräuchte man eine Säure ohne Sauerstoff, wie HCl bei Davy. Aus dem Bericht allein kann ich also nicht entscheiden, ob alle Säuren Sauerstoff enthalten. Lavoisiers Vermutung wird durch den Bericht weder bestätigt noch widerlegt. Sie ist mit HNO₂ nur verträglich.\nLiebig: Im Salz LiNO₂ ist gegenüber HNO₂ der Wasserstoff durch Lithium ersetzt. Das passt zu seiner Idee, dass eine Säure ein ersetzbares H enthält.\n\n(Korrektur zum ersten Satz: Meine Antwort ist \"Nein, mit dem Bericht allein lässt sich das nicht entscheiden.\")\n\n**2. Arrhenius und der Indikator**\nIn der Säure liegen H₃O⁺-Ionen vor, weil HNO₂ in Wasser teilweise zu H₃O⁺ und NO₂⁻ reagiert. In der LiOH-Lösung liegen OH⁻-Ionen vor (und Li⁺). Der Indikator reagiert auf den unterschiedlichen Gehalt an H₃O⁺ bzw. OH⁻ und zeigt deshalb verschiedene Farben. Dass in der Säure viele unveränderte Moleküle vorliegen, zeigt, dass HNO₂ nur zum Teil Ionen bildet.\n\n**3. Direkte Reaktion nach Brønsted**\nHNO₂ + OH⁻ → NO₂⁻ + H₂O\nProbe: Links 1 N, 3 O (2 + 1), 2 H (1 + 1), Ladung −1. Rechts 1 N, 3 O (2 + 1), 2 H, Ladung −1. Stimmt.\nDas Hydroxid-Ion nimmt ein Proton auf, ist also die Base. HNO₂ gibt das Proton ab und ist die Säure. Das Li⁺-Ion ändert sich nicht und taucht in der Gleichung auf beiden Seiten gleich auf (es ist Zuschauer-Ion). Es nimmt am Protonenübergang nicht teil.\n\n**4. Zwei Schritte über Wasser**\nSchritt 1: HNO₂ + H₂O → NO₂⁻ + H₃O⁺\nSchritt 2: H₃O⁺ + OH⁻ → 2 H₂O\nSumme: HNO₂ + H₂O + H₃O⁺ + OH⁻ → NO₂⁻ + H₃O⁺ + 2 H₂O\nStreichen: H₃O⁺ auf beiden Seiten einmal, H₂O links einmal und rechts einmal (von 2 bleibt 1):\nHNO₂ + OH⁻ → NO₂⁻ + H₂O\nDas ist dieselbe Gleichung wie in Teil 3. Die Gesamtgleichung zeigt nur Anfangs- und Endzustand. Zwischenteilchen wie H₃O⁺ kommen darin nicht mehr vor. Deshalb kann sie nicht sagen, ob das Proton direkt auf OH⁻ übergeht oder den Umweg über Wasser nimmt. Dafür bräuchte man weitere Informationen, etwa zur Geschwindigkeit der Reaktion.",
+   "coach": [
+    "Das Lernziel „Die Entwicklung des Säurebegriffs erklären“ ist geschafft und gespeichert. Das war sauber gearbeitet.\n\n- **Sauerstoffhypothese und Liebig:** Du hast richtig erkannt, dass ein einzelnes Beispiel mit Sauerstoff nichts über alle Säuren beweist. Dafür bräuchte man eine sauerstofffreie Säure wie HCl. Am Salz LiNO₂ hast du Liebigs Gedanken vom Ersatz des Wasserstoffs durch Lithium gezeigt.\n- **Arrhenius:** Du hast die Indikatorfarben mit H₃O⁺ in der sauren und OH⁻ in der alkalischen Lösung erklärt. Dazu hast du bemerkt, dass HNO₂ nur teilweise Ionen bildet.\n- **Brønsted:** Deine Gleichung HNO₂ + OH⁻ → NO₂⁻ + H₂O stimmt, und die Atom- und Ladungsprobe auch. Du hast OH⁻ als Base und HNO₂ als Säure eingeordnet. Li⁺ hast du richtig als Zuschauer-Ion erkannt.\n- **Zwei Schritte:** Nach dem Kürzen kommst du auf dieselbe Gesamtgleichung. Du hast begründet, dass sie nur Anfangs- und Endzustand zeigt und deshalb den Weg offenlässt.\n\nAls Nächstes schlägt SkillPilot die Prüfung „Was verraten die Salze in der Vitrine?“ vor. Dort wendest du die vier Säurebegriffe auf Befunde zur Salzbildung und Leitfähigkeit an. Du rekonstruierst außerdem eine Protonenübertragung ohne Wasser.\n\nPasst es dir, damit weiterzumachen, oder möchtest du vorher noch etwas zum Säurebegriff fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ce22fc7b-f059-5cb2-a8c5-e0ec4e3a2e50",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was verraten die Salze in der Vitrine?\n\nDas ist eine Prüfung. Du bearbeitest sie allein und gibst sie einmal vollständig ab. Vorher kann ich nichts prüfen, bestätigen oder andeuten. Wenn du nur Teile schickst, bestätige ich nur den Eingang und frage, ob noch mehr kommt. Du kannst jederzeit abgeben, was du hast. Das wird dann so bewertet. Es gibt maximal **12 Punkte**.\n\n---\n\n**Aufgabe**\n\nFür eine Ausstellung zur Geschichte der Chemie sollst du die Beschriftung einer Vitrine entwerfen. Du hast heutige Befunde zu drei Stoffen. Die Versuche gehören in ein Fachlabor. Du wertest nur die Angaben aus.\n\n**A. Drei Flüssigkeiten und ein Kristall**\n\nDie Tabelle zeigt Beispieldaten für verdünnte Lösungen in Wasser. Alle drei leiten Strom deutlich besser als reines Wasser. Auf der Skala des verwendeten Universalindikators steht Rot für deutlich sauer und Grün für praktisch neutral. Die letzte Spalte zeigt, welches Salz bei der Reaktion mit Kalilauge entsteht. Die erste Spalte nennt die Stoffe vor dem Lösen.\n\n| Ausgangsstoff | Farbe des Universalindikators | Salz nach der Reaktion mit Kalilauge |\n| --- | --- | --- |\n| Perchlorsäure HClO₄ | rot | KClO₄ |\n| Bromwasserstoff HBr | rot | KBr |\n| Kaliumbromid KBr | grün | kein neues Salz |\n\n1. Erkläre an den ersten beiden Zeilen, wie man auf Lavoisiers Vermutung kommen und wie man sie prüfen könnte. Welcher Befund entscheidet gegen sie? Weshalb ändert der Sauerstoff im Wasser daran nichts? Zeige an beiden Salzen, wie Liebig dieselben Fälle einordnen könnte.\n2. In der Vitrine ist nur ein Platz für einen Vergleich mit der Bromwasserstofflösung frei. Welche der anderen Lösungen würdest du danebenstellen, um zu zeigen, dass Leitfähigkeit allein keine Säure nachweist? Begründe die Wahl auch gegenüber der anderen Möglichkeit.\n3. Erkläre mit Arrhenius die Leitfähigkeit und die Farben des gewählten Paares. Gib für beide Stoffe die Gleichung für den Vorgang in Wasser an. Welche Frage zur Leitfähigkeit lässt Liebigs Kriterium offen?\n4. Daneben liegt ein Kristall aus den Ionen C₅H₆N⁺ und I⁻. Er entstand ohne Wasser aus zwei ungeladenen Molekülsorten. Im Modell wird zwischen je zwei verschiedenen Molekülen genau ein Proton übertragen. Sonst wechseln keine Atome den Partner.\n   - Welche Formeln hatten die Ausgangsmoleküle?\n   - Rekonstruiere die Gleichung bis zu den Ionen im Kristall.\n   - Ordne die Rollen nach Brønsted zu und gib die korrespondierenden Paare an.\n   - Wo stoßen die Begriffe von Liebig und Arrhenius bei dieser Reaktion jeweils an ihre Grenze?\n\n**B. Ein Schild zur Milchsäure**\n\nBei der vollständigen Neutralisation von Milchsäure C₃H₆O₃ mit Natronlauge entsteht als einziges Salz Natriumlactat NaC₃H₅O₃. Das Ion Na⁺ trägt eine positive Ladung. Der Rest der Salzformel beschreibt ein einziges Lactat-Ion.\n\nAuf einem erfundenen Schild steht: „Das Lactat-Ion ist einfach negativ geladen. Weil ein Milchsäuremolekül sechs Wasserstoffatome enthält, gibt es beim Lösen in Wasser sechs Protonen ab.“\n\n5. Prüfe beide Sätze anhand der Formeln.\n6. Ersetze den zweiten Satz durch eine Aussage zur Salzbildung nach Liebig.\n7. Zeige mit einer Gleichung nach Brønsted, wie aus einem Milchsäuremolekül in Wasser das Lactat-Ion entstehen kann.\n8. Lässt sich aus der Salzformel ablesen, welcher Anteil der Moleküle in Wasser vor der Zugabe von Natronlauge so reagiert hat? Begründe.\n\n---\n\nSchick mir deine Lösung, wenn du fertig bist. Du kannst sie schriftlich oder gesprochen abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A**\n\n**1. Lavoisier und Liebig**\n- Lavoisier fand, dass Oxide von Schwefel und Phosphor mit Wasser saure Lösungen ergeben. HClO₄ passt dazu, denn sie enthält Sauerstoff und ist sauer (rot). Daraus kann man vermuten, dass Sauerstoff Säuren sauer macht.\n- Prüfen kann man das mit einer Säure ohne Sauerstoff. Wenn die Vermutung stimmt, dürfte sie nicht sauer sein.\n- Entscheidend ist HBr. Es enthält keinen Sauerstoff, die Lösung ist aber rot und leitet den Strom. Damit ist die Vermutung widerlegt, so wie bei Davys HCl.\n- Der Sauerstoff im Wasser ändert daran nichts. Er steckt auch in der neutralen KBr-Lösung (grün) und in reinem Wasser. Er kann den Unterschied zwischen sauer und neutral also nicht erklären. Außerdem gehört er nicht zum HBr-Molekül.\n- Nach Liebig gilt: HClO₄ + KOH → KClO₄ + H₂O und HBr + KOH → KBr + H₂O. In beiden Fällen ist das H der Säure durch das Metall K ersetzt, und es entsteht ein Salz. Beide Stoffe haben ein ersetzbares H, ob mit oder ohne Sauerstoff.\n\n**2. Vergleichspartner**\nIch stelle die KBr-Lösung neben die HBr-Lösung. Beide leiten den Strom gut, aber HBr ist rot und KBr grün. Das zeigt, dass Leitfähigkeit allein keine Säure nachweist. Die HClO₄-Lösung würde dagegen wenig zeigen, denn sie leitet auch gut und ist ebenfalls rot. Sie wäre also gleich wie HBr und böte keinen Kontrast.\n\n**3. Arrhenius**\n- Leitfähigkeit: Beide Lösungen enthalten bewegliche Ionen.\n  - HBr + H₂O → H₃O⁺ + Br⁻ (nach Arrhenius kurz: HBr → H⁺ + Br⁻)\n  - KBr(s) → K⁺(aq) + Br⁻(aq)\n- Farben: In der HBr-Lösung liegt viel H₃O⁺ vor, deshalb ist der Indikator rot. In der KBr-Lösung entstehen weder H₃O⁺ noch OH⁻ im Überschuss, deshalb ist sie neutral (grün).\n- Offene Frage bei Liebig: Sein Kriterium (ersetzbares H, Salzbildung) sagt nichts darüber, warum eine Lösung leitet. KBr hat kein ersetzbares H und leitet trotzdem. Welche Teilchen den Strom tragen, erklärt erst Arrhenius mit den Ionen.\n\n**4. Kristall C₅H₆N⁺ I⁻**\n- Ausgangsmoleküle: C₅H₅N (Pyridin) und HI. Zusammen ergeben sie C₅H₆N⁺ und I⁻, wenn genau ein H⁺ wechselt.\n- Gleichung: C₅H₅N + HI → C₅H₆N⁺ + I⁻\n  - Probe: Links 5 C, 6 H, 1 N, 1 I, Ladung 0. Rechts 5 C, 6 H, 1 N, 1 I, Ladung +1 − 1 = 0. Stimmt.\n- Rollen: HI gibt das Proton ab und ist die Säure. C₅H₅N nimmt es auf und ist die Base. Korrespondierende Paare sind HI / I⁻ und C₅H₆N⁺ / C₅H₅N.\n- Grenzen:\n  - Liebig: Hier wird kein H durch ein Metall ersetzt. Das Salz entsteht trotzdem, und das Kriterium greift nicht.\n  - Arrhenius: Es ist kein Wasser beteiligt, also entstehen kein H₃O⁺ und kein OH⁻. Das Pyridin liefert auch kein OH⁻ und wäre nach Arrhenius keine Base.\n\n**Teil B**\n\n**5. Prüfung der Sätze**\n- Satz 1 stimmt. Na⁺ ist +1 und die Formel NaC₃H₅O₃ ist neutral, also ist das Lactat-Ion C₃H₅O₃⁻ einfach negativ.\n- Satz 2 stimmt nicht. Das Molekül C₃H₆O₃ hat zwar 6 H, aber das Lactat-Ion nur 5 H. Es wurde also nur ein Proton abgegeben. Bei sechs Protonen wäre das Ion 6− geladen.\n\n**6. Ersatzsatz nach Liebig**\n„Bei der Neutralisation mit Natronlauge wird von den sechs Wasserstoffatomen eines Milchsäuremoleküls nur eines durch Natrium ersetzt, und es entsteht das Salz Natriumlactat.“\n\n**7. Gleichung nach Brønsted**\nC₃H₆O₃ + H₂O ⇌ C₃H₅O₃⁻ + H₃O⁺\nProbe: Links 3 C, 8 H, 4 O. Rechts 3 C, 5 + 3 = 8 H, 3 + 1 = 4 O. Die Ladung ist links 0 und rechts −1 + 1 = 0. Das Molekül ist die Säure und Wasser die Base.\n\n**8. Anteil der reagierten Moleküle**\nNein, das lässt sich nicht ablesen. Die Salzformel gilt für die vollständige Neutralisation. Das zugegebene OH⁻ entzieht dem Gleichgewicht laufend H₃O⁺, es verschiebt sich, und am Ende sind alle Moleküle umgesetzt. Die Formel sieht daher bei einer schwachen und bei einer starken Säure gleich aus. Wie viele Moleküle vorher schon reagiert hatten, müsste man messen, etwa über pH-Wert oder Leitfähigkeit der Lösung ohne Natronlauge.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Was verraten die Salze in der Vitrine?“ mit **12 von 12 Punkten** bestanden. Das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 | 3/3 | Lavoisiers Hypothese passt zu HClO₄ und scheitert an HBr. Der Sauerstoff im Wasser gehört zum Lösungsmittel und steckt auch in der neutralen KBr-Lösung. Liebigs Kriterium erfasst beide Säuren, weil jeweils das H durch K ersetzt wird. |\n| A2 | 3/3 | Du hast KBr neben HBr gestellt, weil beide leiten, aber nur HBr rot färbt. HClO₄ wäre keine Gegenprobe, weil sie ebenfalls leitet und rot färbt. Du hast die Ionengleichungen, die Farben über H₃O⁺ und die offene Frage zu Liebigs Kriterium richtig erklärt. |\n| A3 | 3/3 | Du hast die Gleichung C₅H₅N + HI → C₅H₆N⁺ + I⁻ rekonstruiert und beide korrespondierenden Paare angegeben. Du hast die Grenzen von Liebig (kein Metallersatz) und Arrhenius (kein Wasser) benannt. |\n| B | 3/3 | Du hast die einfache negative Ladung aus der Salzformel abgeleitet und die „sechs Protonen“ widerlegt. Dazu kamen der Liebig-Ersatzsatz und die Gleichung mit Wasser. Du hast begründet, warum die Salzformel den vorher reagierten Anteil nicht verrät. |\n\nDie Musterlösung geht denselben Weg wie du. Deine Fassung deckt alle Kriterien ab.\n\nIm aktuellen Lernbereich ist kein weiteres Ziel mehr offen. Als Nächstes könntest du einen neuen Lernbereich wählen. Ich zeige dir dann die verfügbaren Bereiche. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7",
+      "expectedStateVersion": 12,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fe18fe15-d5ab-55df-aa6d-0fbd07734ea7",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 24.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Eine Frage habe ich noch: In Aufgabe 8 habe ich geschrieben, dass sich der vorher reagierte Anteil nicht aus der Salzformel ablesen lässt. Würde man bei einer starken Säure dasselbe sagen, oder wäre dort der Anteil einfach fast 100 %?\n\nDanach würde ich heute gern weiterlernen und einen neuen Lernbereich wählen.",
+   "coach": [
+    "Beim Ablesen des Anteils aus der Salzformel gilt bei einer starken Säure dasselbe wie bei Milchsäure. Die Formel des Salzes nennt nur das Ergebnis nach vollständiger Neutralisation. Das gilt für jede Säure, egal wie weit sie vorher reagiert hatte. Bei HBr oder HClO₄ steht in der Formel von KBr bzw. KClO₄ also auch nichts über den Anteil vor der Zugabe der Lauge.\n\nDer Unterschied liegt im Gleichgewicht. Bei einer starken Säure liegt es in Wasser praktisch vollständig auf der Produktseite. Der Anteil ist dort tatsächlich nahe 100 %, bei verdünnter Lösung praktisch 100 %. Das erfährst du aber nicht aus der Salzformel. Du erfährst es aus Messdaten wie pH-Wert oder Leitfähigkeit der Lösung oder aus dem Wissen, dass die Säure stark ist. Bei einer schwachen Säure wie Milchsäure ist der Anteil dagegen deutlich kleiner. Bei HNO₂ im Lernziel davor lagen zum Beispiel viele Moleküle unverändert vor. Deine Antwort war also richtig. Bei der starken Säure hast du zusätzlich eine Vorhersage, aber keinen Beleg aus der Formel.\n\nFür den neuen Lernbereich stehen diese Bereiche zur Auswahl:\n\n1. **Erweiterungen ohne festes Halbjahr**\n2. **Sekundarstufe II**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nWelchen möchtest du wählen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das macht den Unterschied klar: Die Salzformel zeigt nur das Ergebnis nach vollständiger Neutralisation, und wie weit eine Säure vorher reagiert hat, erfahre ich aus Messdaten oder aus dem Wissen, dass sie stark ist.\n\nDann würde ich gern weiterlernen. Da du keinen der Bereiche als nächsten Schritt empfohlen hast, wähle ich den zuerst genannten: **Erweiterungen ohne festes Halbjahr**.",
+   "coach": [
+    "Der Lernbereich „Erweiterungen ohne festes Halbjahr“ ist jetzt dein Fokus. Hier kannst du als Nächstes starten. Der erste Vorschlag ist die Empfehlung von SkillPilot.\n\n**Empfohlen:**\n1. **Antreffwahrscheinlichkeit mit Unbestimmtheit begründen:** Du begründest mit der Heisenbergschen Unbestimmtheitsrelation, warum ein Elektron keine genaue Bahn hat. Aus einer Verteilung vieler Ortsmessungen liest du ab, wie wahrscheinlich man es in einem Raumbereich antrifft.\n\n**Weitere Möglichkeiten, zum Beispiel:**\n2. Organische Moleküle mit Molecular Modelling darstellen\n3. Seifen herstellen\n4. Micellenbildung deuten\n5. Green-Chemistry-Metriken\n6. Fette über Struktur und Eigenschaften erklären\n7. Transesterifizierung planen\n8. BTL-Kraftstoffe über Fischer–Tropsch erklären\n9. Wirkungsgrade vergleichen\n10. Life-Cycle-Assessment anwenden\n11. Carbonylreaktivität bewerten\n12. Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n13. Di- und Tricarbonsäuren strukturell beschreiben (LK)\n14. Gegebene Aldosen im formalen Zuckerstammbaum ordnen\n15. Industrielle Zuckergewinnung prozessbezogen bewerten\n16. Optische Aktivität und Polarimetrie auswerten\n17. Biokunststoffe erläutern\n18. Biobasierte PLA-Proben kontrolliert untersuchen\n19. Copolymere verstehen\n20. Synthetischen Kautschuk und Vulkanisation erklären\n\nSag mir einfach, womit du anfangen möchtest. Wenn du „weiter“ schreibst, starten wir mit dem empfohlenen ersten Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich möchte mit dem empfohlenen Ziel anfangen: **Antreffwahrscheinlichkeit mit Unbestimmtheit begründen**.",
+   "coach": [
+    "Dein aktives Lernziel: Antreffwahrscheinlichkeit mit Unbestimmtheit begründen\n\nIm Video eines Tischtennisspiels kannst du die Bahn des Balls Bild für Bild nachzeichnen. Bei einem Elektron im Atom geht das nicht. Der Grund liegt in der Unbestimmtheitsrelation.\n\n**Die Idee**\n\n- Für eine genaue Bahn müssten Ort, Tempo und Richtung jederzeit feststehen. Der Impuls ist p = m·v.\n- Stell dir viele gleich vorbereitete Elektronen vor. Bei einigen misst man den Ort x, bei anderen den Impuls p in einer Richtung. Δx und Δp sind die Standardabweichungen, also die Streuungen dieser Werte.\n- Heisenberg zeigte 1927, dass das Produkt der Streuungen eine Untergrenze hat:\n\n  Δx · Δp ≥ h / (4π)\n\n  Dabei ist h ≈ 6,63·10⁻³⁴ J·s, und 1 J·s = 1 kg·m²/s. Mit Δp = m·Δv folgt Δv ≥ h / (4π·m·Δx).\n- **Elektron:** Bei m = 9,11·10⁻³¹ kg und Δx = 100 pm = 10⁻¹⁰ m (etwa Atomgröße) ergibt sich Δv ≥ ca. 5,8·10⁵ m/s. Das ist keine Aussage über das Tempo eines einzelnen Elektrons, sondern eine Untergrenze für die Streuung. Halbierst du Δx, verdoppelt sich die Untergrenze. Ein besseres Mikroskop hebt das nicht auf. Die Streuung gehört zum Zustand des Elektrons.\n- **Tischtennisball:** Bei 2,7 g und Δx = 0,1 mm ergibt sich nur etwa 2·10⁻²⁸ m/s. Beim Ball spielt die Grenze keine Rolle, und eine Bahn ist eine sehr gute Näherung.\n- Beim Elektron im Atom versagt diese Näherung. Deshalb fragt man, wie wahrscheinlich man das Elektron in einem kleinen Bereich findet. Diese Antreffwahrscheinlichkeit schätzt du aus dem Anteil der Ortsmessungen, die bei gleicher Vorbereitung in diesen Bereich fallen.\n\n**Aufgabe: Wo im Metallstreifen ist das Elektron?**\n\nIn einem Modell für einen dünnen Metallstreifen untersucht man viele gleich vorbereitete Elektronen. Quer zum Streifen beträgt die Streuung der Geschwindigkeit 4,0·10⁴ m/s. Für das Elektron gilt m = 9,11·10⁻³¹ kg, für die Naturkonstante h ≈ 6,63·10⁻³⁴ J·s.\n\n1. Welche Untergrenze hat die Ortsstreuung quer zum Streifen nach der Unbestimmtheitsrelation? Prüfe den Vorschlag Δx = 1,0·10⁻⁹ m.\n2. Bei 900 von 3600 Ortsmessungen im Modell findet man das Elektron im mittleren Teil des Streifens. Schätze die Antreffwahrscheinlichkeit dort.\n3. Darf man daraus schließen, dass jedes vierte Elektron genau durch die Mitte fliegt? Begründe mit der Bedeutung der Messwerte und der Unbestimmtheitsrelation.\n\nSchreib mir deinen Rechenweg und deine Begründung. Wenn dir ein Teil unklar ist, sag Bescheid, dann erkläre ich ihn dir genauer."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "707998c1-872d-582d-a2d6-14e7d967cbdb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 2
+   }
+  }
+ ]
+}

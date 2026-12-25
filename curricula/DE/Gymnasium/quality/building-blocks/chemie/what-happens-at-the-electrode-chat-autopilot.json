@@ -1,0 +1,867 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "cf706ee9-c2b0-5f7d-8fef-2c4995e3520d",
+ "label": "what-happens-at-the-electrode",
+ "title": "Was an der Elektrode passiert",
+ "taskId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+ "contentSha256": "sha256:8f6ef3258da3724faa30f3b8f052ac3314f25d414475de8ac7e1a5948bc86081",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 10 the backend offered 8be14f15-2258-58e6-ae4e-38953f5d0570 with AutoPilot on but named no choice (5 unit cards due, card step offered); the coach started it at the learner's request",
+  "connector: turn 4: the coach mistyped the name of render_skillpilot_goal_visualization; the host refused the call, and the coach repeated it correctly in the same turn"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:10fa1c64833fb26ea2f85d65d1a31a8328b4809b643ee84e7ec07a43a7063c5e"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f4f5a359",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "what-happens-at-the-electrode"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 11,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-f4f5a359/autopilot/walk-autopilot-transcript-11.json",
+   "finalSha256": "sha256:d3f12b6b83931ecb0913bf84bd0f6d687e48b8d0f1ea6d480e9db4da932d4ae7",
+   "sha256": "sha256:699855f5f5d4cca042fbaa878ba7e40537036f49b317e825e4bdd5444973860f",
+   "bytes": 41654,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 27,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cc3f3fab53b9cbfabb2d55efd456c502914b22837dd104dae1266b7d1d6a1499",
+    "rubricRevision": "sha256:fc733514cfae312f4d1fefc909b855fe05452f0aaea68daf73b1bae21fce6081",
+    "fingerprint": "sha256:6e076f5c57b305b953876917444a4166f3230a3ee577c6d74a331a3b2d0f286f",
+    "passedAt": "2026-12-25T11:02:08.030742Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 7,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cc3f3fab53b9cbfabb2d55efd456c502914b22837dd104dae1266b7d1d6a1499",
+    "rubricRevision": "sha256:fc733514cfae312f4d1fefc909b855fe05452f0aaea68daf73b1bae21fce6081",
+    "fingerprint": "sha256:6e076f5c57b305b953876917444a4166f3230a3ee577c6d74a331a3b2d0f286f",
+    "passedAt": "2026-12-25T11:02:08.030742Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "toTitle": "Spannungsreihen nutzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 5,
+   "goalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T11:00:08.855Z",
+   "endedAt": "2026-12-25T11:00:47.848Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T11:00:49.161Z",
+   "endedAt": "2026-12-25T11:03:04.159Z",
+   "checksPassed": false,
+   "failures": [
+    "tools-known"
+   ],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0798cf32-8cc4-5524-b514-312ae8c086ee": "Die elektrochemische Doppelschicht erklären",
+  "868e13e6-b73f-5b26-9c8e-267334276562": "Zelldiagramme aufstellen und lesen",
+  "ddf1d43e-dbfe-5382-a32a-5261240016c4": "Drei Becher ohne Etikett",
+  "8be14f15-2258-58e6-ae4e-38953f5d0570": "Spannungsreihen nutzen",
+  "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f": "Kupferdach und Zinkrinne"
+ },
+ "cost": {
+  "coachUsd": 0.7279,
+  "learnerUsd": 0.2099,
+  "totalUsd": 0.9378
+ },
+ "startedAt": "2026-12-25T11:00:08.855Z",
+ "finishedAt": "2026-12-25T11:03:04.159Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die elektrochemische Doppelschicht erklären\n\nWillkommen zurück! Es geht um diese Frage: In der Vitrine steht eine selbst gebaute Batterie, und ein Kabel hängt lose. Auf dem Schild steht, dass sich das Zinkblech schon beim Eintauchen auflädt. Woher kommen die Elektronen, wenn kein Strom durch das Kabel fließt?\n\nWir betrachten nur ein Zinkblech in einer Lösung mit Zn²⁺-Ionen:\n\nZn ⇌ Zn²⁺ + 2 e⁻\n\nNach rechts gelesen ist das Lösen, nach links das Abscheiden.\n\n**Zum Einstieg:** Was vermutest du? Was passiert am Blech, wenn anfangs das Lösen überwiegt? Wo bleiben die Elektronen, und was passiert direkt daneben in der Lösung? Schreib einfach deine Idee auf. Wenn dir das Thema neu ist, erkläre ich es dir gern Schritt für Schritt an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "868e13e6-b73f-5b26-9c8e-267334276562"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass beim Lösen Zn²⁺-Ionen das Blech verlassen und die 2 e⁻ pro Ion im Metall zurückbleiben, sodass das Blech negativ wird. Die positiven Zn²⁺-Ionen in der Lösung werden dann wahrscheinlich von der negativen Oberfläche angezogen und sammeln sich direkt daneben, also entsteht eine Art Schicht aus Plus und Minus. Stimmt das so ungefähr?",
+   "coach": [
+    "Ja, das stimmt. Du hast den Kern richtig erfasst.\n\n- Beim Lösen verlassen Zn²⁺-Ionen das Blech. Die 2 e⁻ pro Atom bleiben im Metall zurück, und das Blech wird negativ.\n- Die positiven Ionen werden von der negativen Oberfläche angezogen und sammeln sich direkt am Blech. Diese beiden entgegengesetzt geladenen Bereiche heißen zusammen elektrochemische Doppelschicht. Insgesamt bleibt das System neutral.\n\nZu deiner Antwort auf die Vitrinenfrage: Die Elektronen kommen aus den Zinkatomen selbst. Sie sind schon im Metall und bleiben beim Lösen zurück. Dafür muss kein Strom durch ein Kabel fließen.\n\nZwei Dinge fehlen noch, damit das Bild vollständig ist:\n\n1. **Warum löst sich das Blech nicht ganz auf?**\n2. **Wie unterscheidet sich Kupfer vom Zink?** Das Kupferblech ist gleich groß und steht in Cu²⁺-Lösung. Nimm an, dass auch hier das Lösen bis zum Gleichgewicht überwiegt, aber netto nur halb so viele Atome in Lösung gehen wie beim Zink.\n\n**Aufgabe:**\na) Erkläre, warum sich das Blech nicht vollständig auflöst. Was passiert mit dem Lösen und dem Abscheiden, während sich die Ladung aufbaut? Was gilt im Gleichgewicht?\nb) Wie viele Überschuss-Elektronen bleiben beim Kupfer im Vergleich zum Zink, und warum? Und was würde sich ändern, wenn bei einem Metall anfangs das Abscheiden überwiegt?\n\nSchreib deine Gedanken ruhig in eigenen Worten auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Am Anfang überwiegt das Lösen, das Blech wird negativ und die Lösung direkt daneben positiv. Die negative Ladung im Blech hält die Zn²⁺-Ionen fest und zieht gelöste Zn²⁺-Ionen zurück, deshalb wird das Lösen schwerer und das Abscheiden leichter. Das Lösen wird also langsamer und das Abscheiden schneller, bis beide gleich schnell sind. Im Gleichgewicht gehen pro Zeit gleich viele Ionen in Lösung wie sich abscheiden, netto ändert sich nichts mehr, und die Ladung der Doppelschicht bleibt konstant. Deshalb löst sich nur eine winzige Menge Zink auf.\n\nb) Rechnung: Pro Zn-Atom bleiben 2 e⁻ zurück, pro Cu-Atom ebenfalls 2 e⁻, weil Cu → Cu²⁺ + 2 e⁻ auch zweiwertig ist. Wenn beim Kupfer netto nur halb so viele Atome in Lösung gehen wie beim Zink, bleiben auch nur halb so viele Überschuss-Elektronen. Also: n(e⁻, Cu) = 0,5 · n(e⁻, Zn). Die Kupferplatte wird weniger negativ als das Zink.\n\nÜberwiegt bei einem Metall anfangs das Abscheiden, ist es umgekehrt: Ionen aus der Lösung nehmen Elektronen aus dem Blech auf und scheiden sich ab. Dann fehlen im Blech Elektronen, es wird positiv, und die Lösung direkt daneben wird negativ, weil dort positive Ionen fehlen. Die Doppelschicht hat dann die umgekehrte Polung.\n\nPasst das so?",
+   "coach": [
+    "Ja, das passt. Deine Erklärung ist richtig und vollständig.\n\n- **a)** Du hast die Rückkopplung genau beschrieben. Die wachsende negative Ladung erschwert das Lösen und erleichtert das Abscheiden, bis beide Vorgänge gleich schnell sind. Dann bleibt die Ladung der Doppelschicht konstant. Das Blech ist im Gleichgewicht nicht wieder neutral, und deshalb löst sich nur eine winzige Menge Zink.\n- **b)** Das Zählen der Elektronen stimmt. Beide Metalle geben 2 e⁻ pro Atom ab, also bleiben beim Kupfer halb so viele Überschuss-Elektronen wie beim Zink. Auch den Fall, dass die Abscheidung überwiegt, hast du richtig gedreht: Das Blech wird positiv und die Lösung daneben negativ.\n\nAus deiner Antwort folgt auch, warum sich verschiedene Metalle unterschiedlich stark aufladen. Wie leicht sich Atome lösen und Ionen abscheiden, hängt vom Metall und von der Lösung ab.\n\nDas Lernziel „Die elektrochemische Doppelschicht erklären“ ist damit gemeistert und gespeichert.\n\nAls Nächstes wäre „Zelldiagramme aufstellen und lesen“ dran. Möchtest du damit weitermachen, oder bleibst du noch bei der Doppelschicht für Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0798cf32-8cc4-5524-b514-312ae8c086ee",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel „Die elektrochemische Doppelschicht erklären“ ist gespeichert. Wenn du weitermachen möchtest, starte einfach eine neue Lernsitzung auf skillpilot.com."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zelldiagramme aufstellen und lesen\n\nDu hattest als Nächstes dieses Ziel offen. Du kennst schon die Grundlagen galvanischer Elemente, darauf bauen wir auf.\n\n**Worum es geht:** Du schreibst eine galvanische Zelle als eine einzige Zeile auf und liest aus so einer Zeile alles Wichtige wieder ab.\n\n**Ein Beispiel:**\n\n$$\\mathrm{Zn\\,|\\,Zn^{2+}\\,||\\,H^+\\,|\\,H_2\\,|\\,Pt}$$\n\n- Links steht die Seite, die Elektronen abgibt. Das ist die Anode, der Minuspol. Hier gilt $\\mathrm{Zn\\rightarrow Zn^{2+}+2\\,e^-}$.\n- Rechts steht die Kathode, der Pluspol. Hier gilt $\\mathrm{2\\,H^++2\\,e^-\\rightarrow H_2}$.\n- Ein einzelner Strich ist eine Phasengrenze, zum Beispiel von festem Metall zu Lösung. Der Doppelstrich ist die ionenleitende Verbindung zwischen den Halbzellen, die Salzbrücke.\n- Platin steht in der Zeile, weil es die Elektronen leitet und dem Gas eine Oberfläche bietet. Es muss auch die Lösung berühren.\n- Ob die Anode auf dem Tisch links steht, spielt keine Rolle. Im Diagramm steht sie immer links.\n\n**Deine Aufgabe:** Eine Baukarte zeigt diese Zelle mit der Donatorseite links:\n\n$$\\mathrm{Sn\\,|\\,Sn^{2+}\\,||\\,Cu^{2+}\\,|\\,Cu}$$\n\n1. Welche Bleche und welche Elektrolyte brauchst du im Modell? Erkläre alle Striche und ordne jedem Pol seine Teilgleichung zu. ($\\mathrm{Sn}$ steht für Zinn.)\n2. Nun ersetzt du in Gedanken die Zinnhalbzelle durch Platin in Kontakt mit Wasserstoff und einer sauren Lösung. Das Kupferblech wächst im Betrieb weiter. Wie lautet das neue Zelldiagramm? Begründe die Reihenfolge mit beiden Teilgleichungen.\n3. In der neuen Zelle kommen netto 17 Kupferatome hinzu. Wie viele Wasserstoffmoleküle werden dabei umgesetzt, und in welche Richtung fließen die Elektronen?\n\nProbier es am besten zuerst selbst. Wenn du an einer Stelle hängst, sag mir Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "foreign",
+     "name": "[opaque:255054f0fedbd878]",
+     "input": {},
+     "outcome": {
+      "ok": false
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Ich brauche ein Zinnblech, das in eine Zinn(II)-Lösung (z. B. SnSO₄) taucht, und ein Kupferblech in einer Kupfer(II)-Lösung (z. B. CuSO₄). Die Lösungen verbinde ich mit einer Salzbrücke.\n\n- Der einfache Strich zwischen Sn und Sn²⁺ ist die Phasengrenze Metall/Lösung. Dasselbe gilt für Cu²⁺ | Cu.\n- Der Doppelstrich || ist die Salzbrücke (ionenleitende Verbindung).\n- Links ist die Anode (Minuspol, Oxidation): Sn → Sn²⁺ + 2 e⁻\n- Rechts ist die Kathode (Pluspol, Reduktion): Cu²⁺ + 2 e⁻ → Cu\n\n**2.** Das Kupferblech wächst, also läuft rechts weiter Cu²⁺ + 2 e⁻ → Cu (Kathode). Dann muss links die Anode stehen mit der Oxidation H₂ → 2 H⁺ + 2 e⁻. Das Diagramm lautet:\n\n$$\\mathrm{Pt\\,|\\,H_2\\,|\\,H^+\\,||\\,Cu^{2+}\\,|\\,Cu}$$\n\nDie Reihenfolge: Das Platin steht ganz links außen, weil es als Elektronenleiter das Gas an der Oberfläche anbindet. Dann folgen H₂ (reduzierte Form), H⁺ (oxidierte Form), die Salzbrücke, Cu²⁺ und zuletzt Cu. Links ist die Anode, rechts die Kathode.\n\n**3.** Rechenweg: Pro Cu-Atom werden 2 Elektronen aufgenommen, also 17 · 2 = 34 Elektronen. Pro H₂-Molekül werden 2 Elektronen abgegeben, also 34 : 2 = 17 H₂-Moleküle.\n\nKontrolle: Gesamtgleichung H₂ + Cu²⁺ → 2 H⁺ + Cu, also 1 : 1, 17 Cu entsprechen 17 H₂. ✓\n\nDie Elektronen fließen im äußeren Leiter von der Anode (Pt/H₂, links) zur Kathode (Cu, rechts).",
+   "coach": [
+    "Das war sauber gelöst. Dieses Lernziel ist nach meiner Einschätzung gemeistert, und ich habe es gespeichert.\n\n- **Baukarte lesen:** Du hast beide Elektroden mit ihren Lösungen benannt. Die Striche hast du richtig gedeutet: Der einfache Strich ist die Phasengrenze Metall/Lösung, der Doppelstrich die Salzbrücke. Anode (Minuspol) und Kathode (Pluspol) hast du jeweils mit der passenden Teilgleichung verknüpft.\n- **Neues Diagramm aufstellen:** Aus dem wachsenden Kupferblech hast du abgeleitet, dass Kupfer die Kathode ist. Deshalb steht Pt | H₂ | H⁺ links. Dein Diagramm Pt | H₂ | H⁺ || Cu²⁺ | Cu war korrekt und mit beiden Teilgleichungen begründet.\n- **Elektronenbilanz:** 17 Cu-Atome bedeuten 34 Elektronen und damit 17 H₂-Moleküle. Die Elektronen fließen im äußeren Leiter von der Anode zur Kathode. Auch deine Kontrolle über die Gesamtgleichung war richtig.\n\nAls Nächstes wäre eine Prüfung mit dem Titel „Drei Becher ohne Etikett“ dran. Das ist eine schriftliche Prüfung, die du allein bearbeitest und einmal abgibst. Sie knüpft direkt an das an, was du gerade gemacht hast. Passt es für dich, damit weiterzumachen, oder möchtest du vorher noch etwas zu Zelldiagrammen fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+      "expectedStateVersion": 9
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "868e13e6-b73f-5b26-9c8e-267334276562",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Hier ist die Prüfung „Drei Becher ohne Etikett“. Du arbeitest alleine und gibst einmal alles zusammen ab. Vorher kann ich nichts prüfen, bestätigen oder Tipps geben. Maximal erreichbar sind 12 Punkte.\n\n---\n\nFür ein Schulmuseum entsteht ein Film über eine Batterie mit austauschbaren Halbzellen. Du prüfst die Szenen am Modell. Jedes Blech steht in einer Lösung seiner eigenen Ionen. Andere Reaktionen lässt du außer Acht. Die Zahlen sind erfundene Beispieldaten. Die Zeichen Pb und Ag stehen für Blei und Silber.\n\n**A. Die Szenenfolge**\n\nZu Beginn tauchen zwei ungeladene Bleche gleich tief in getrennte Becher. Die benetzten Flächen sind gleich groß. Es gibt noch keine Kabel. Das Modell zählt alle Übergänge an den Blechen. Jede Zähleinheit steht für gleich viele Vorgänge. In der Lösung liegen Eisen und Nickel als Fe²⁺ und Ni²⁺ vor.\n\n| Blech | Zeitraum | Atome, die als Ionen ins Wasser gehen | Ionen, die zu Metall werden |\n| --- | --- | --- | --- |\n| Eisen | Bis zum Gleichgewicht | 46 | 32 |\n| Nickel | Bis zum Gleichgewicht | 58 | 53 |\n| Eisen | Nächste Minute | 37 | 37 |\n| Nickel | Nächste Minute | 61 | 61 |\n\nWie würdest du die Ladungen auf beiden Seiten jeder Grenzfläche im letzten Bild darstellen? Begründe die Unterschiede zwischen den Metallen mit einer Elektronenbilanz und erkläre, warum die Aufladung von selbst zum Stillstand kommt. Welches Blech tauscht in der letzten Minute mehr Teilchen aus?\n\nFür eine zweite Szene liegt nur dieses Zelldiagramm vor:\n\n$$\\mathrm{Pb\\,|\\,Pb^{2+}\\,||\\,Ag^+\\,|\\,Ag}$$\n\nBeschreibe den Aufbau für das Filmteam. Nenne die Elektroden, die im Diagramm angegebenen Ionen der Lösungen, die Bedeutung aller Striche und die Pole. Gib für den Betrieb beide Teilgleichungen an. Das Filmteam zählt die Atome, die ein Blech netto verliert, und die Atome, die das andere netto gewinnt. Zusammen sind es 24 Atome. Wie viele entfallen auf jedes Blech? Begründe mit dem Elektronenfluss durch den Verbraucher.\n\nFür die letzte Szene stehen drei Becher in der Reihenfolge P, Q, R im Regal. Die Etiketten Eisen, Nickel und Blei sind abgefallen. Unter den Bedingungen des Films gibt Eisen am leichtesten Elektronen ab, Blei am schwersten. In zwei kurzen Aufnahmen sind jeweils zwei Halbzellen über eine Salzbrücke und außen über einen Motor verbunden. Im ersten Filmstück fließen außen Elektronen von R nach Q, im zweiten von P nach R.\n\nWie beschriftest du die Becher? Begründe jede Zuordnung. Jetzt soll der Motor zwischen P und Q laufen. Schreib das Zelldiagramm dazu und gib beide Teilgleichungen an. Welcher Pol war R in jeder der beiden Aufnahmen?\n\n**B. Die Zugabe**\n\nZwei neue Becher enthalten identische Silberhalbzellen mit gleich großen Blechen, gleicher Temperatur und gleicher Lösung. Im erfundenen Drehbuch steht: „Die Spannungsbeiträge der beiden Grenzflächen sind gleich groß. Verbinden wir die Lösungen mit der Salzbrücke, dann addieren sich die beiden Beiträge und der Motor läuft.“\n\nPrüfe beide Sätze anhand der Doppelschichten. Was würde ein Spannungsmesser anstelle des Motors zwischen den Blechen anzeigen? Begründe deine Vorhersage und beschreibe, was sich an der Anzeige beim Vertauschen der Messkabel ändern würde.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Du kannst sie schreiben oder sprechen. Wenn du nicht weiterkommst, kannst du auch abgeben, was du hast. Das wird dann so bewertet, wie es ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Teil A: Szenenfolge**\n\n**Szene 1: Becher mit Eisen und Nickel**\n\nRechenweg bis zum Gleichgewicht (Netto = Ionen gebildet minus Metall abgeschieden):\n- Eisen: 46 − 32 = 14 Atome netto oxidiert. Jedes gibt 2 e⁻ im Blech ab, also 14 · 2 = 28 Elektronen Überschuss.\n- Nickel: 58 − 53 = 5 Atome netto oxidiert, also 5 · 2 = 10 Elektronen Überschuss.\n\nLadungsbild im letzten Bild (Gleichgewicht): Bei beiden Blechen ist die Metallseite der Grenzfläche negativ, weil Elektronen im Blech zurückbleiben. Die Lösungsseite ist positiv, weil sich Me²⁺-Ionen an der Oberfläche anlagern. Es entsteht eine elektrische Doppelschicht. Beim Eisen ist sie stärker geladen (28 e⁻ gegenüber 10 e⁻). Eisen gibt also leichter Elektronen ab als Nickel und lädt sich stärker negativ auf.\n\nWarum die Aufladung von selbst stoppt: Je negativer das Blech wird, desto stärker zieht es die Me²⁺-Ionen an. Dadurch wird das weitere Herauslösen erschwert und die Rückabscheidung begünstigt. Die Abscheiderate steigt, die Lösungsrate sinkt, bis beide gleich sind (Eisen 37/37, Nickel 61/61). Dann ändert sich die Netto-Ladung nicht mehr (dynamisches Gleichgewicht).\n\nAustausch in der letzten Minute: Nickel tauscht mehr Teilchen aus (61 in jede Richtung gegenüber 37 beim Eisen). Das heißt aber nicht, dass Nickel stärker geladen ist. Die Menge des Austauschs und die Größe der Aufladung sind verschiedene Dinge.\n\n**Szene 2: Pb | Pb²⁺ || Ag⁺ | Ag**\n\n- Aufbau: Ein Bleiblech taucht in eine Blei(II)-Lösung (z. B. Pb(NO₃)₂). Ein Silberblech taucht in eine Silber(I)-Lösung (z. B. AgNO₃). Die beiden Lösungen sind über eine Salzbrücke verbunden. Außen sind die Bleche über einen Verbraucher (Motor) mit Kabeln verbunden.\n- Striche: Der einfache Strich ist die Phasengrenze Metall/Lösung. Der Doppelstrich ist die Salzbrücke (ionenleitende Verbindung).\n- Pole: Links ist Blei die Anode und der Minuspol (Oxidation). Rechts ist Silber die Kathode und der Pluspol (Reduktion).\n- Anode: Pb → Pb²⁺ + 2 e⁻\n- Kathode: Ag⁺ + e⁻ → Ag\n- Gesamt: Pb + 2 Ag⁺ → Pb²⁺ + 2 Ag\n\nAtomzählung: Pro Pb-Atom, das sich auflöst, werden 2 Ag-Atome abgeschieden. Mit x für die Zahl der Pb-Atome gilt x + 2x = 24, also x = 8.\n- Blei verliert netto 8 Atome (gibt 8 · 2 = 16 e⁻ ab).\n- Silber gewinnt netto 16 Atome (nimmt 16 · 1 = 16 e⁻ auf).\n\nDie Elektronenbilanz stimmt (16 = 16). Die 16 Elektronen fließen durch den Verbraucher von Pb (Anode) zu Ag (Kathode).\n\n**Szene 3: Drei Becher P, Q, R**\n\nReihenfolge der Elektronenabgabe: Fe > Ni > Pb. Elektronen fließen immer von dem Becher, der leichter abgibt (Anode), zu dem, der schwerer abgibt (Kathode).\n- Aufnahme 1 (R → Q): R gibt leichter ab als Q, also R > Q.\n- Aufnahme 2 (P → R): P gibt leichter ab als R, also P > R.\n- Zusammen gilt P > R > Q.\n\nBeschriftung:\n- P = Eisen (gibt am leichtesten ab)\n- R = Nickel (in der Mitte)\n- Q = Blei (gibt am schwersten ab)\n\nMotor zwischen P und Q: Eisen ist die Anode, Blei die Kathode.\n\n$$\\mathrm{Fe\\,|\\,Fe^{2+}\\,||\\,Pb^{2+}\\,|\\,Pb}$$\n\n- Anode (Minuspol): Fe → Fe²⁺ + 2 e⁻\n- Kathode (Pluspol): Pb²⁺ + 2 e⁻ → Pb\n\nPol von R: In Aufnahme 1 war R die Anode und damit der Minuspol, weil die Elektronen von R wegfließen. In Aufnahme 2 war R die Kathode und damit der Pluspol, weil die Elektronen zu R hinfließen.\n\n**Teil B: Die Zugabe**\n\nSatz 1 („Die Beiträge der beiden Grenzflächen sind gleich groß\"): Das stimmt. Beide Halbzellen sind identisch (gleiches Blech, gleiche Lösung, gleiche Temperatur). Deshalb bildet sich an beiden Blechen dieselbe Doppelschicht mit demselben Potentialsprung.\n\nSatz 2 („Sie addieren sich, der Motor läuft\"): Das stimmt nicht. Beide Bleche sind gleich stark negativ gegenüber ihrer Lösung geladen. Schaltet man sie gegeneinander, wirken die Potentialsprünge entgegengesetzt und heben sich auf. Es gibt keine Differenz und damit keinen Antrieb für einen Elektronenfluss. Der Motor läuft nicht.\n\nVorhersage für den Spannungsmesser: Er zeigt 0 V an, weil die Potentialdifferenz null ist.\n\nVertauschen der Messkabel: Es ändert sich nichts. Die Anzeige bleibt bei 0 V, und es gibt keinen Vorzeichenwechsel, weil es weder Plus- noch Minuspol gibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung „Drei Becher ohne Etikett“ mit **12 von 12 Punkten** bestanden. Das Lernziel ist gemeistert und gespeichert.\n\n**A1 – Doppelschicht und Gleichgewicht (3/3):**\n- Du hast die Elektronenüberschüsse richtig berechnet: 2·(46−32) = 28 am Eisen und 2·(58−53) = 10 am Nickel.\n- Du hast die Gegenladung in der Lösung genannt und erklärt, warum sich Lösen und Abscheiden angleichen.\n- Du hast gesehen, dass Nickel in der letzten Minute mehr Teilchen austauscht (61 gegenüber 37). Der Austausch sagt aber nichts über die Stärke der Aufladung.\n\n**A2 – Pb | Pb²⁺ || Ag⁺ | Ag (3/3):**\n- Aufbau, Striche, Pole und beide Teilgleichungen waren korrekt.\n- Mit x + 2x = 24 hast du 8 Blei- und 16 Silberatome erhalten. Die Elektronenbilanz (16 = 16) und die Flussrichtung vom Blei zum Silber stimmten ebenfalls.\n- Die Musterlösung schreibt die Silber-Teilgleichung mit 2 Ag⁺. Deine Variante Ag⁺ + e⁻ → Ag ist gleichwertig.\n\n**A3 – Becher zuordnen (3/3):**\n- Aus den Flussrichtungen hast du P > R > Q abgeleitet. Daraus folgt P = Eisen, R = Nickel, Q = Blei.\n- Dein Zelldiagramm Fe | Fe²⁺ || Pb²⁺ | Pb mit beiden Teilgleichungen war richtig.\n- R war in Aufnahme 1 der Minuspol und in Aufnahme 2 der Pluspol.\n\n**B – Die Zugabe (3/3):**\n- Du hast erkannt, dass die gleichen Beiträge gleich groß sind, aber entgegengesetzt wirken und sich aufheben. Der Satz mit dem Addieren ist daher falsch.\n- Der Spannungsmesser zeigt 0 V, der Motor steht still. Beim Vertauschen der Kabel bleibt die Anzeige bei 0 V.\n\nDamit sind alle drei Ziele in diesem Bereich geschafft. Der aktuelle Fokus hat keine weiteren Ziele mehr. Als Nächstes könntest du dir ein neues Lernfeld aussuchen. Soll ich dir dafür die verfügbaren Bereiche zeigen, oder möchtest du vorher noch etwas zur Prüfung oder zu ihrer Lösung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+      "expectedStateVersion": 10,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ddf1d43e-dbfe-5382-a32a-5261240016c4",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 23.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die Prüfung ist mir jetzt klar. Ich habe heute noch Zeit und möchte gern mit dem nächsten Thema weiterlernen. Zeig mir bitte die verfügbaren Bereiche.",
+   "coach": [
+    "Diese Lernbereiche stehen gerade zur Auswahl:\n\n1. **Erweiterungen ohne festes Halbjahr**\n2. **Sekundarstufe II**\n3. **Chemie** (die gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (der geplante Lernbereich aus deinem Curriculum, Leistungskurs Sekundarstufe II)\n\nZu allen vier gibt es nur diese kurze Beschreibung. Genaueres zu den Themen siehst du erst, wenn du einen Bereich gewählt hast. Wenn du keine besondere Vorliebe hast, passt „Sekundarstufe II“ am besten zu deinem Leistungskurs.\n\nWelchen Bereich möchtest du nehmen? Nenn mir einfach die Nummer oder den Namen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme „Sekundarstufe II“, weil du sie für meinen Leistungskurs als passend nennst.",
+   "coach": [
+    "Der Bereich „Sekundarstufe II“ ist jetzt dein Fokus. Du kannst aus mehreren Lernzielen wählen. Am besten passt zu dem, was du gerade gemacht hast, die Elektrochemie:\n\n1. **Spannungsreihen nutzen:** Du erklärst Standardpotenziale, sagst damit die Redoxrichtung voraus und berechnest Zellspannungen.\n2. **Primärzellen und Batterietypen fachlich beurteilen:** Du überträgst das Zellprinzip auf Batterien und wägst ihre Vor- und Nachteile ab.\n3. **Brennstoffzellen verstehen:** Du beschreibst die Vorgänge an den Elektroden einer Wasserstoff-Sauerstoff-Zelle.\n4. **Ascorbinsäure nachweisen:** Du führst einen Nachweis durch und erklärst die antioxidative Wirkung über die Elektronenabgabe.\n\nEs gibt auch Prüfungen, zum Beispiel „Kupferdach und Zinkrinne“ und „Strom für ein Herz“. Dazu kommen weitere Themen wie „Stoffe nach Struktur und Eigenschaften ordnen“, „Planare chromatografische Trennungen“ und „Emission und Absorption zur Farbigkeit“.\n\nAußerdem sind 5 Lernkarten dieser Einheit fällig. Du kannst sie vor dem nächsten Ziel üben, wenn du magst.\n\nMein Vorschlag ist **„Spannungsreihen nutzen“**. Es baut direkt auf Zelldiagrammen und Elektronenfluss auf. Womit möchtest du weitermachen: mit den Karten, einem der Ziele oder etwas anderem aus der Liste?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-sekii-lk"
+      ],
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **„Spannungsreihen nutzen“**, weil du das als nächsten Schritt empfiehlst und es direkt auf Zelldiagrammen und Elektronenfluss aufbaut. Die fälligen Lernkarten können wir danach machen, wenn noch Zeit ist.",
+   "coach": [
+    "Dein aktives Lernziel: Spannungsreihen nutzen\n\nDie Lernkarten heben wir uns für danach auf, wie du gesagt hast.\n\n**Die Frage dahinter:** Ein Spannungsmesser zeigt an einer Zink-Kupfer-Zelle rund 1,10 V an. Müsste man jede Kombination von Halbzellen einzeln messen? Bei zehn Redoxpaaren wären das 45 Messungen.\n\n**Die Idee:** Wie Berghöhen auf den Meeresspiegel bezogen werden, brauchen auch Halbzellen einen Bezugspunkt.\n- Als Nullpunkt dient die **Standard-Wasserstoffelektrode**, deren Potenzial auf 0 V festgelegt ist.\n- Das **Standardpotenzial E⁰** gibt die Spannung einer Halbzelle gegen diesen Nullpunkt an, mit Vorzeichen. Es gilt bei 25 °C und 1 mol/L.\n- Ordnet man die Paare nach E⁰, entsteht die **Spannungsreihe**. In jedem Paar steht links der Donator, rechts der Akzeptor.\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| Cu/Cu²⁺ | +0,34 V |\n| H₂/2 H⁺ | 0 V |\n| Zn/Zn²⁺ | −0,76 V |\n\n**Die Zellspannung** ist der Abstand zwischen den Potenzialen. Du ziehst das Potenzial der Anode (Donatorseite) von dem der Kathode (Akzeptorseite) ab:\n\n$$U = 0{,}34\\,\\mathrm{V} - (-0{,}76\\,\\mathrm{V}) = 1{,}10\\,\\mathrm{V}$$\n\nZehn Werte gegen Wasserstoff reichen also für alle 45 Kombinationen.\n\n**Die Richtung:** Der Donator des Paars mit dem kleineren Potenzial gibt Elektronen an den Akzeptor des anderen Paars ab. Zink liegt unter Wasserstoff und gibt Elektronen an H⁺ ab. Kupfer liegt darüber und tut das nicht. Ein Minus bedeutet nicht „reagiert nicht“. Es zeigt, dass der Donator leichter Elektronen abgibt als Wasserstoff. Wie schnell eine Reaktion abläuft, verrät die Reihe nicht. Verdoppelst du eine Teilgleichung, bleibt das Potenzial gleich.\n\n**Deine Aufgabe „Brom aus Meerwasser“:** Im Meerwasser gibt es Bromid-Ionen Br⁻. Um daraus Brom zu gewinnen, leitet man in geschlossenen Anlagen Chlor hinein. Chlor und Brom sind giftig, zu Hause geht das nicht.\n\n| Redoxpaar | E⁰ |\n| --- | --- |\n| 2 Cl⁻/Cl₂ | +1,36 V |\n| 2 Br⁻/Br₂ | +1,07 V |\n| 2 I⁻/I₂ | +0,54 V |\n\n1. Vergleiche die Standardpotenziale. Warum kann Chlor Bromid-Ionen zu Brom oxidieren? Warum eignet sich Iod dafür nicht? Schreib die Gleichung für die Reaktion mit Chlor auf.\n2. Betrachte eine Modellzelle unter Standardbedingungen. Zwei Grafitstäbe leiten den Strom, ohne selbst zu reagieren. Der eine steht in einer Lösung mit I⁻-Ionen in Kontakt mit festem I₂, der andere in einer Lösung mit Br⁻-Ionen in Kontakt mit flüssigem Br₂. Eine Salzbrücke verbindet die Lösungen. Welcher Stab ist der Minuspol? Ist er Anode oder Kathode? Berechne die Leerlaufspannung.\n3. Ein Spannungsmesser zeigt das Potenzial am roten Anschluss minus das am schwarzen an. Rot bleibt am Stab auf der Iodseite. Schwarz liegt zuerst an der Standard-Wasserstoffelektrode, dann am Stab auf der Bromseite. Welche Werte zeigt das Gerät jeweils an? Ein Mitschüler meint, bei negativer Anzeige könnten Iodid-Ionen keine Elektronen abgeben. Erkläre ihm das Vorzeichen und prüfe seine Aussage.\n\nProbier es zuerst selbst. Wenn du bei einem Teil hängst, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0e3b80f6-8de9-5cc0-9667-f8b9e14a802f"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "8be14f15-2258-58e6-ae4e-38953f5d0570",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.8,
+    "learner": 2.4
+   }
+  }
+ ]
+}

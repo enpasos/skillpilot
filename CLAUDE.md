@@ -109,7 +109,7 @@ Land rests on the M9 of its four blocks since then (`nationalBlocks` in `app/scr
 
 **Chemistry up to M9 (23 December 2026).** Chemistry takes the same way, side by side with
 Mathematics and Physics and led by its own [working plan](docs/dev/m9-chemie.md). The canonical
-course is cut in `scripts/config/canonical-course-chemie.json` (247 blocks, 456 goals). The basic
+course is cut in `scripts/config/canonical-course-chemie.json` (263 blocks, 479 goals). The basic
 level of the KMK standards decides the GK, the elevated level the LK core, everything else is an
 extension: the Land counts for the Chemistry GK are known to be too high. The five views without a Land
 follow this cut since 23 December 2026, and stored plans stay valid. Each Land has its own Chemistry view
@@ -117,14 +117,15 @@ for every stage, because a course without a Land never serves a Land (`Compositi
 the Land's curriculum does not name is a preparation there and is learned where the course needs it. A plan that
 already holds such a goal keeps it (`former-preparations-20261217.json`). A cluster with no goal in the learner's learning basis is no target
 (`LearnerService`). After a change of Chemistry goals
-or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. All 247 blocks
+or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --goal <id> --write` in `app/`. The first 247 blocks
 are built since 24 December 2026: lessons, exercises, closing tasks and the readings of path, level and approval, with
 the prerequisites of every goal read and completed, new goal images where the old ones were wrong and seven card decks
-in both languages. The walk in chat has confirmed every block, so all 247 have M9 since 25 December 2026. An exam that
+in both languages. The walk in chat has confirmed every block, so all 247 of them have M9 since 25 December 2026. An exam that
 needs a supervised experiment stands behind the closing task of its block
 (`supervisedPracticeIds` in the course file), because AutoPilot would otherwise stop at it. When a learning area has no
-goal left to start, the Claude context tells the coach to offer the next area in chat. The Land views and their official
-rows come next, with blocks of their own for topics that several Länder require and the course does not teach yet.
+goal left to start, the Claude context tells the coach to offer the next area in chat. Since 25 December 2026 sixteen
+further blocks teach topics that several Länder require (ten in grades 8 to 10, six extensions), and all 263 have M9. A Land requires such a goal
+only where its official row names it. The other official rows of the Länder are matched more exactly next.
 
 **Biology up to M9 (25 December 2026).** Biology takes the same way as Chemistry and is led by its own [working plan](docs/dev/m9-biologie.md). The canonical
 course is cut in `scripts/config/canonical-course-biologie.json` (167 blocks, 410 goals). The KMK standards decide the

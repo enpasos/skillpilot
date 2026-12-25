@@ -1,0 +1,842 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "b2c94ba3-f4ad-57d9-97b6-86b769bc0324",
+ "label": "precipitating-one-after-another",
+ "title": "Nacheinander ausfällen",
+ "taskId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+ "contentSha256": "sha256:4d9f172d36174b5ac38526648795af100efde0216d88d5f66f7e27d78b0701e3",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment precipitating-one-after-another: 2 learner message(s) before the hand-in",
+  "pause Nacheinander ausfällen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:29a86d36e0ad8c53b53dd8b6fb09758613a9b599b5ea2192c9fd9db219720bf6"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-3835e6f2",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "precipitating-one-after-another"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 9,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-3835e6f2/manual/walk-manual-transcript-9.json",
+   "finalSha256": "sha256:a6ccd4212b332ad94744f80b667950743f81024fdf94326d9628da5bc50d8292",
+   "sha256": "sha256:9aab348b2c42ead5d8d69f57852fbfbabc7aba4685f863a941420e9c05a001a8",
+   "bytes": 45747,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "75fe0cf1-7269-5e70-9dce-dd84f38019c7",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "75fe0cf1-7269-5e70-9dce-dd84f38019c7",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9580c17045bb91eea558ec82ef3b4df34a35da437a914cf3354b4bc469f5990b",
+    "rubricRevision": "sha256:db414da33cb66c0309998fcdc6f2fabc447f96ed985aa9b55ef6256d288ae5da",
+    "fingerprint": "sha256:3926c5f5568cd8cf8a2fa0e4249b5787f9b1b11a4546f3ccdba5bc60b90dd686",
+    "passedAt": "2026-12-25T10:52:52.160597Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 2,
+   "taskCoverage": 1,
+   "handedInTurn": 5,
+   "evaluatedInTurn": 5,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 5,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 5,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9580c17045bb91eea558ec82ef3b4df34a35da437a914cf3354b4bc469f5990b",
+    "rubricRevision": "sha256:db414da33cb66c0309998fcdc6f2fabc447f96ed985aa9b55ef6256d288ae5da",
+    "fingerprint": "sha256:3926c5f5568cd8cf8a2fa0e4249b5787f9b1b11a4546f3ccdba5bc60b90dd686",
+    "passedAt": "2026-12-25T10:52:52.160597Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "toTitle": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+   "to": {
+    "outside": true
+   },
+   "turn": 8,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "75fe0cf1-7269-5e70-9dce-dd84f38019c7",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 2,
+   "goalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:50:37.120Z",
+   "endedAt": "2026-12-25T10:51:56.540Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:51:58.087Z",
+   "endedAt": "2026-12-25T10:53:48.633Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "75fe0cf1-7269-5e70-9dce-dd84f38019c7": "Fraktionierte Fällungen berechnen und beurteilen",
+  "0a4005c5-e33d-597e-8657-395931ce33ab": "Wann soll die Anlage filtern?",
+  "73547696-e225-5f14-839b-c77f54c32bae": "Antreffwahrscheinlichkeit mit Unbestimmtheit begründen",
+  "707998c1-872d-582d-a2d6-14e7d967cbdb": "Organische Moleküle mit Molecular Modelling darstellen"
+ },
+ "cost": {
+  "coachUsd": 0.7884,
+  "learnerUsd": 0.2272,
+  "totalUsd": 1.0156
+ },
+ "startedAt": "2026-12-25T10:50:37.120Z",
+ "finishedAt": "2026-12-25T10:53:48.633Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel geöffnet und starte jetzt.\n\nDein aktives Lernziel: Fraktionierte Fällungen berechnen und beurteilen\n\nStell dir vor, in einem Wasser sind zwei Sorten Ionen gelöst, zum Beispiel Iodid und Bromid. Beide bilden mit Silber-Ionen schwer lösliche Salze. Gibst du langsam Silber-Ionen zu, fällt zuerst das Salz aus, dessen Sättigungsgrenze bei der kleineren Silberkonzentration liegt. Das nennt man fraktionierte Fällung.\n\nDie Grenze für jedes Salz bekommst du so (bei je einem Silber-Ion pro Anion):\n\n\\[\nx = \\frac{K_\\mathrm{L}}{c(\\text{Anion})}\n\\]\n\nIst nur der \\(\\mathrm{p}K_\\mathrm{L}\\) gegeben, rechnest du erst um: \\(K_\\mathrm{L}=10^{-\\mathrm{p}K_\\mathrm{L}}\\).\n\nIm Beispiel mit \\(5{,}0\\cdot10^{-4}\\,\\mathrm{mol/L}\\) Iodid und \\(2{,}7\\cdot10^{-3}\\,\\mathrm{mol/L}\\) Bromid liegt die Grenze für AgI bei \\(1{,}7\\cdot10^{-13}\\,\\mathrm{mol/L}\\) und die für AgBr bei \\(2{,}0\\cdot10^{-10}\\,\\mathrm{mol/L}\\). Zuerst fällt also AgI aus. Kurz vor der zweiten Grenze sind davon nur noch \\(4{,}25\\cdot10^{-7}\\,\\mathrm{mol/L}\\) Iodid gelöst, das sind \\(0{,}085\\,\\%\\). Die Trennung gelingt hier also sehr gut.\n\n**Aufgabe: Wasser aus zwei Mineralquellen**\n\nIn einem Labor soll Sulfat die Barium- und Strontium-Ionen zweier Wasserproben trennen. Im Modell entstehen nur die reinen Feststoffe \\(\\mathrm{BaSO_4}\\) und \\(\\mathrm{SrSO_4}\\). Beide Proben enthalten anfangs kein Sulfat. Das Volumen bleibt gleich. Rechne bei \\(25\\,^\\circ\\mathrm{C}\\) mit Gleichgewicht nach jeder Zugabe. Vernachlässige Nebenreaktionen und Wechselwirkungen zwischen gelösten Ionen.\n\nFür Bariumsulfat ist \\(\\mathrm{p}K_\\mathrm{L}=9{,}96\\), bezogen auf \\(\\mathrm{mol^2/L^2}\\). Runde das Löslichkeitsprodukt auf zwei gültige Ziffern und rechne damit weiter. Für Strontiumsulfat gilt \\(K_\\mathrm{L}=3{,}2\\cdot10^{-7}\\,\\mathrm{mol^2/L^2}\\).\n\n| Beispieldaten | \\(c(\\mathrm{Ba^{2+}})\\) | \\(c(\\mathrm{Sr^{2+}})\\) |\n| --- | --- | --- |\n| Quelle am Hang | \\(1{,}1\\cdot10^{-6}\\,\\mathrm{mol/L}\\) | \\(6{,}4\\cdot10^{-3}\\,\\mathrm{mol/L}\\) |\n| Quelle im Tal | \\(1{,}1\\cdot10^{-4}\\,\\mathrm{mol/L}\\) | \\(6{,}4\\cdot10^{-3}\\,\\mathrm{mol/L}\\) |\n\n1. Bei welcher Konzentration freier Sulfat-Ionen erreicht jedes Salz in jeder Probe die Sättigung? Erkläre die Reihenfolge.\n2. Lassen sich mindestens \\(97\\,\\%\\) der zuerst ausfallenden Ionensorte gewinnen, bevor das andere Salz ausfällt? Prüfe beide Proben.\n3. Bei jeder geeigneten Probe soll die Konzentration freier Sulfat-Ionen beim Filtern zwischen \\(3{,}8\\cdot10^{-5}\\,\\mathrm{mol/L}\\) und \\(4{,}2\\cdot10^{-5}\\,\\mathrm{mol/L}\\) liegen. Genügt der ganze Bereich? Was geschieht mit den noch gelösten Ionen der ersten Metallsorte, wenn du dem Filtrat weiter Sulfat zugibst? Begründe.\n\nSchreib mir gern deinen Ansatz oder deine Ergebnisse. Wenn du bei einem Schritt nicht weiterkommst, erkläre ich ihn dir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "75fe0cf1-7269-5e70-9dce-dd84f38019c7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "75fe0cf1-7269-5e70-9dce-dd84f38019c7",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "75fe0cf1-7269-5e70-9dce-dd84f38019c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "75fe0cf1-7269-5e70-9dce-dd84f38019c7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "75fe0cf1-7269-5e70-9dce-dd84f38019c7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25.8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** K_L(BaSO₄) = 10^−9,96 = 1,10·10⁻¹⁰, gerundet 1,1·10⁻¹⁰ mol²/L². Für SrSO₄ ist K_L = 3,2·10⁻⁷ mol²/L². Die Grenze ist c(SO₄²⁻) = K_L / c(Kation).\n\n**1. Sättigungskonzentrationen von Sulfat**\n- Hang:\n  - Ba: 1,1·10⁻¹⁰ / 1,1·10⁻⁶ = 1,0·10⁻⁴ mol/L\n  - Sr: 3,2·10⁻⁷ / 6,4·10⁻³ = 5,0·10⁻⁵ mol/L\n  - Die Sr-Grenze ist kleiner, also fällt zuerst SrSO₄ aus.\n- Tal:\n  - Ba: 1,1·10⁻¹⁰ / 1,1·10⁻⁴ = 1,0·10⁻⁶ mol/L\n  - Sr: 5,0·10⁻⁵ mol/L\n  - Die Ba-Grenze ist kleiner, also fällt zuerst BaSO₄ aus.\n- Das Salz mit der kleineren nötigen Sulfatkonzentration fällt zuerst aus, weil dort das Ionenprodukt K_L zuerst erreicht.\n\n**2. Gewinnung von mindestens 97 %**\n- Hang: Sr fällt zuerst, bis c(SO₄²⁻) = 1,0·10⁻⁴ mol/L erreicht ist, dann beginnt Ba.\n  - Rest-Sr: 3,2·10⁻⁷ / 1,0·10⁻⁴ = 3,2·10⁻³ mol/L\n  - Das sind 3,2·10⁻³ / 6,4·10⁻³ = 50 % im Rest, also nur 50 % gewonnen. Das reicht nicht.\n- Tal: Ba fällt zuerst, bis c(SO₄²⁻) = 5,0·10⁻⁵ mol/L erreicht ist, dann beginnt Sr.\n  - Rest-Ba: 1,1·10⁻¹⁰ / 5,0·10⁻⁵ = 2,2·10⁻⁶ mol/L\n  - Das sind 2,2·10⁻⁶ / 1,1·10⁻⁴ = 2,0 % im Rest, also 98 % gewonnen. Das reicht.\n- Nur die Quelle im Tal ist geeignet.\n\n**3. Filterbereich und Weiterfällen (Tal)**\n- Obergrenze: 4,2·10⁻⁵ < 5,0·10⁻⁵. Prüfung für Sr: 6,4·10⁻³ · 4,2·10⁻⁵ = 2,7·10⁻⁷ < 3,2·10⁻⁷. SrSO₄ fällt also nicht aus.\n- Untergrenze 3,8·10⁻⁵ mol/L:\n  - Rest-Ba: 1,1·10⁻¹⁰ / 3,8·10⁻⁵ = 2,9·10⁻⁶ mol/L\n  - Das sind 2,6 % im Rest, also 97,4 % gewonnen.\n- Obergrenze 4,2·10⁻⁵ mol/L:\n  - Rest-Ba: 1,1·10⁻¹⁰ / 4,2·10⁻⁵ = 2,6·10⁻⁶ mol/L\n  - Das sind 2,4 % im Rest, also 97,6 % gewonnen.\n- Der ganze Bereich genügt, denn überall gilt ≥ 97 % und kein SrSO₄.\n- Gibt man dem Filtrat weiter Sulfat zu, fällt der Rest-Ba als BaSO₄ aus. Seine Konzentration sinkt dabei mit c(Ba²⁺) = K_L / c(SO₄²⁻).\n- Ab c(SO₄²⁻) = 5,0·10⁻⁵ mol/L fällt zusätzlich SrSO₄ aus. Ab dort fallen beide gemeinsam, und die Trennung ist verloren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das Lernziel „Fraktionierte Fällungen berechnen und beurteilen“ ist aus meiner Sicht gemeistert und gespeichert.\n\nDas hat deine Lösung gezeigt:\n- **Umrechnung und Reihenfolge:** Du hast \\(K_\\mathrm{L}(\\mathrm{BaSO_4})\\) aus dem \\(\\mathrm{p}K_\\mathrm{L}\\) richtig umgerechnet. Die Sulfatgrenzen stimmen, und du hast begründet, warum in den beiden Proben unterschiedliche Salze zuerst ausfallen.\n- **Rest an der zweiten Grenze:** Beim Hang bleiben 50 % Strontium gelöst, also reicht die Trennung dort nicht. Im Tal bleiben 2 % Barium gelöst, also gewinnst du 98 %. Damit ist nur die Quelle im Tal geeignet.\n- **Filterbereich:** Du hast beide Ränder geprüft. Die Untergrenze liefert 97,4 % und die Obergrenze 97,6 % Ausbeute. Außerdem hast du gezeigt, dass \\(\\mathrm{SrSO_4}\\) bei \\(4{,}2\\cdot10^{-5}\\,\\mathrm{mol/L}\\) noch nicht ausfällt. Deshalb genügt der ganze Bereich.\n- **Weiter fällen im Filtrat:** Der Rest-Ba fällt als \\(\\mathrm{BaSO_4}\\) aus. Ab \\(5{,}0\\cdot10^{-5}\\,\\mathrm{mol/L}\\) Sulfat fällt auch \\(\\mathrm{SrSO_4}\\) aus, und die Trennung geht verloren.\n\nAls Nächstes schlägt SkillPilot die Prüfung „Wann soll die Anlage filtern?“ vor. Darin bestimmst du die Fällungsgrenzen zweier Hydroxide, prüfst die Trennung und erschließt einen fehlenden Messwert. Willst du direkt dorthin weitergehen, oder möchtest du noch bei diesem Thema bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "75fe0cf1-7269-5e70-9dce-dd84f38019c7",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "75fe0cf1-7269-5e70-9dce-dd84f38019c7",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0a4005c5-e33d-597e-8657-395931ce33ab"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wann soll die Anlage filtern?\n\nDas ist eine Prüfung mit **12 Punkten** insgesamt. Du arbeitest allein und gibst alles auf einmal ab. Vor der Abgabe prüfe oder bespreche ich keinen Teil und gebe keine Hinweise. Wenn du nur einen Teil schickst, bestätige ich nur den Eingang und frage, ob noch etwas folgt.\n\n---\n\n**Aufgabe**\n\nEine Werkstatt möchte aus dem Spülwasser zweier Metallbäder getrennte Niederschläge gewinnen. In einem Modell der Anlage steigt die Konzentration freier Hydroxid-Ionen langsam an. Ein Filter hält alle Feststoffe zurück. Was noch gelöst ist, gelangt mit dem Wasser in den zweiten Behälter.\n\nRechne mit den Beispieldaten bei \\(298\\,\\mathrm{K}\\). Vor der ersten Zugabe im ersten Behälter ist das Wasser für beide Hydroxide ungesättigt. Nach jeder kleinen Zugabe stellt sich das Gleichgewicht ein. Das Volumen bleibt gleich. Vernachlässige Nebenreaktionen und Wechselwirkungen zwischen gelösten Ionen. Die beiden Hydroxide bilden getrennte Feststoffe. Die Angaben für \\(\\mathrm{p}K_\\mathrm{L}\\) beziehen sich auf Zahlenwerte in \\(\\mathrm{mol^3/L^3}\\). Rechne bis zum Schluss mit ungerundeten Zwischenwerten.\n\n| Feststoff | \\(\\mathrm{p}K_\\mathrm{L}\\) | Anfangskonzentration der Metall-Ionen im ersten Durchlauf |\n| --- | --- | --- |\n| \\(\\mathrm{Cu(OH)_2}\\) | \\(19{,}66\\) | \\(4{,}0\\cdot10^{-4}\\,\\mathrm{mol/L}\\) |\n| \\(\\mathrm{Ni(OH)_2}\\) | \\(15{,}22\\) | \\(1{,}5\\cdot10^{-3}\\,\\mathrm{mol/L}\\) |\n\n**A. Der erste Filter.**\nStell für beide Feststoffe die Fällungsgleichungen auf. Berechne die Löslichkeitsprodukte und die beiden Konzentrationen freier Hydroxid-Ionen, bei denen jeweils die Sättigung erreicht ist. Welcher Feststoff fällt zuerst aus? Erkläre dabei, warum du für die zweite Grenze noch eine Anfangskonzentration verwenden kannst.\n\nVon der Metallsorte, die zuerst ausfällt, soll der Filter mindestens \\(99{,}95\\,\\%\\) der ursprünglichen Stoffmenge als Feststoff zurückhalten. Für den anderen Feststoff soll die Lösung noch nicht gesättigt sein. Die Steuerung bietet zwei Einstellungen. Beim Filtern kann die tatsächliche Konzentration freier Hydroxid-Ionen um bis zu \\(0{,}4\\cdot10^{-7}\\,\\mathrm{mol/L}\\) nach oben oder unten abweichen.\n\n| Einstellung | Sollwert |\n| --- | --- |\n| Grün | \\(3{,}5\\cdot10^{-7}\\,\\mathrm{mol/L}\\) |\n| Blau | \\(5{,}0\\cdot10^{-7}\\,\\mathrm{mol/L}\\) |\n\nBestimme den ganzen zulässigen Bereich für die tatsächliche Konzentration freier Hydroxid-Ionen beim Filtern. Bei welcher Einstellung bleibt die Konzentration trotz der Abweichung sicher in diesem Bereich? Begründe für beide Einstellungen und gib für jede die größte zu erwartende Restkonzentration der zuerst ausfallenden Metall-Ionen an.\n\nIm nächsten Durchlauf bleibt die Anfangskonzentration der Kupfer-Ionen gleich. Die der Nickel-Ionen fehlt im Protokoll. Als das zweite Hydroxid gerade die Sättigungsgrenze erreicht, wird eine Probe genommen. Darin sind noch \\(3{,}3\\cdot10^{-7}\\,\\mathrm{mol/L}\\) freie Kupfer-Ionen gelöst. Welche Anfangskonzentration an Nickel-Ionen ergibt sich daraus? Könnte eine beliebig genaue Steuerung in diesem Durchlauf beide Vorgaben erfüllen? Begründe und gib an, wie viel Prozent des Kupfers an diesem Punkt ausgefallen sind.\n\n**B. Ein anderes Metallbad.**\nDiesmal geht es um Cobalt(II) und Mangan(II). Für \\(\\mathrm{Co(OH)_2}\\) gilt \\(K_\\mathrm{L}=1{,}3\\cdot10^{-15}\\,\\mathrm{mol^3/L^3}\\), für \\(\\mathrm{Mn(OH)_2}\\) gilt \\(K_\\mathrm{L}=1{,}6\\cdot10^{-13}\\,\\mathrm{mol^3/L^3}\\). Auf dem ersten Filter wurde Cobalt(II)-hydroxid nachgewiesen. Klares Wasser ohne Feststoffe gelangt in den zweiten Behälter. Es enthält noch \\(2{,}6\\cdot10^{-5}\\,\\mathrm{mol/L}\\) Cobalt-Ionen und \\(8{,}0\\cdot10^{-4}\\,\\mathrm{mol/L}\\) Mangan-Ionen. Dort steigt die Konzentration freier Hydroxid-Ionen auf \\(2{,}5\\cdot10^{-5}\\,\\mathrm{mol/L}\\). In einer erfundenen Notiz steht:\n\n> „Jetzt fällt Mangan(II)-hydroxid aus. Das Cobalt(II)-hydroxid hat schon der erste Filter abgefangen. Deshalb ist der zweite Niederschlag reines Mangan(II)-hydroxid.“\n\nPrüfe die Aussagen rechnerisch und erkläre, welche Rolle der erste Filter spielt. Wie viel von jeder Sorte Metall-Ionen fällt im zweiten Behälter je Liter aus? Wie viel Prozent der gesamten Stoffmenge der Metall-Ionen im zweiten Niederschlag entfallen auf Cobalt-Ionen?\n\n---\n\nSchick mir deine vollständige Abgabe, wenn du fertig bist. Du kannst sie schreiben oder sprechen. Die Aufgabe verlangt keine Zeichnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Arbeit heute. Das Ziel „Fraktionierte Fällungen berechnen und beurteilen“ ist gespeichert. Die Prüfung „Wann soll die Anlage filtern?“ bleibt offen, und du kannst sie jederzeit neu angehen. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: **Wann soll die Anlage filtern?**\n\nDas ist eine Klausuraufgabe, die du allein bearbeitest und einmal als Ganzes abgibst. Vorher kann ich keinen Teil prüfen und keine Hinweise geben. Erreichbar sind maximal **12 Punkte**. Zeichnungen sind nicht gefordert. Du kannst schriftlich oder gesprochen antworten.\n\n---\n\nEine Werkstatt möchte aus dem Spülwasser zweier Metallbäder getrennte Niederschläge gewinnen. In einem Modell der Anlage steigt die Konzentration freier Hydroxid-Ionen langsam an. Ein Filter hält alle Feststoffe zurück. Was noch gelöst ist, gelangt mit dem Wasser in den zweiten Behälter.\n\nRechne mit den Beispieldaten bei 298 K. Vor der ersten Zugabe im ersten Behälter ist das Wasser für beide Hydroxide ungesättigt. Nach jeder kleinen Zugabe stellt sich das Gleichgewicht ein. Das Volumen bleibt gleich. Vernachlässige Nebenreaktionen und Wechselwirkungen zwischen gelösten Ionen. Die beiden Hydroxide bilden getrennte Feststoffe. Die Angaben für pK_L beziehen sich auf Zahlenwerte in mol³/L³. Rechne bis zum Schluss mit ungerundeten Zwischenwerten.\n\n| Feststoff | pK_L | Anfangskonzentration der Metall-Ionen im ersten Durchlauf |\n| --- | --- | --- |\n| Cu(OH)₂ | 19,66 | 4,0·10⁻⁴ mol/L |\n| Ni(OH)₂ | 15,22 | 1,5·10⁻³ mol/L |\n\n**A. Der erste Filter.**\nStell für beide Feststoffe die Fällungsgleichungen auf. Berechne die Löslichkeitsprodukte und die beiden Konzentrationen freier Hydroxid-Ionen, bei denen jeweils die Sättigung erreicht ist. Welcher Feststoff fällt zuerst aus? Erkläre dabei, warum du für die zweite Grenze noch eine Anfangskonzentration verwenden kannst.\n\nVon der Metallsorte, die zuerst ausfällt, soll der Filter mindestens 99,95 % der ursprünglichen Stoffmenge als Feststoff zurückhalten. Für den anderen Feststoff soll die Lösung noch nicht gesättigt sein. Die Steuerung bietet zwei Einstellungen. Beim Filtern kann die tatsächliche Konzentration freier Hydroxid-Ionen um bis zu 0,4·10⁻⁷ mol/L nach oben oder unten abweichen.\n\n| Einstellung | Sollwert |\n| --- | --- |\n| Grün | 3,5·10⁻⁷ mol/L |\n| Blau | 5,0·10⁻⁷ mol/L |\n\nBestimme den ganzen zulässigen Bereich für die tatsächliche Konzentration freier Hydroxid-Ionen beim Filtern. Bei welcher Einstellung bleibt die Konzentration trotz der Abweichung sicher in diesem Bereich? Begründe für beide Einstellungen und gib für jede die größte zu erwartende Restkonzentration der zuerst ausfallenden Metall-Ionen an.\n\nIm nächsten Durchlauf bleibt die Anfangskonzentration der Kupfer-Ionen gleich. Die der Nickel-Ionen fehlt im Protokoll. Als das zweite Hydroxid gerade die Sättigungsgrenze erreicht, wird eine Probe genommen. Darin sind noch 3,3·10⁻⁷ mol/L freie Kupfer-Ionen gelöst. Welche Anfangskonzentration an Nickel-Ionen ergibt sich daraus? Könnte eine beliebig genaue Steuerung in diesem Durchlauf beide Vorgaben erfüllen? Begründe und gib an, wie viel Prozent des Kupfers an diesem Punkt ausgefallen sind.\n\n**B. Ein anderes Metallbad.**\nDiesmal geht es um Cobalt(II) und Mangan(II). Für Co(OH)₂ gilt K_L = 1,3·10⁻¹⁵ mol³/L³, für Mn(OH)₂ gilt K_L = 1,6·10⁻¹³ mol³/L³. Auf dem ersten Filter wurde Cobalt(II)-hydroxid nachgewiesen. Klares Wasser ohne Feststoffe gelangt in den zweiten Behälter. Es enthält noch 2,6·10⁻⁵ mol/L Cobalt-Ionen und 8,0·10⁻⁴ mol/L Mangan-Ionen. Dort steigt die Konzentration freier Hydroxid-Ionen auf 2,5·10⁻⁵ mol/L. In einer erfundenen Notiz steht: „Jetzt fällt Mangan(II)-hydroxid aus. Das Cobalt(II)-hydroxid hat schon der erste Filter abgefangen. Deshalb ist der zweite Niederschlag reines Mangan(II)-hydroxid.\"\n\nPrüfe die Aussagen rechnerisch und erkläre, welche Rolle der erste Filter spielt. Wie viel von jeder Sorte Metall-Ionen fällt im zweiten Behälter je Liter aus? Wie viel Prozent der gesamten Stoffmenge der Metall-Ionen im zweiten Niederschlag entfallen auf Cobalt-Ionen?\n\n---\n\nSchick mir deine Bearbeitung, wenn du fertig bist. Wenn du nicht alles auf einmal schickst, frage ich nach, ob noch etwas kommt. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, und es wird so bewertet. Du kannst die Klausur auch ohne Punktzahl verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: Klausur \"Wann soll die Anlage filtern?\"**\n\n**A. Der erste Filter**\n\nFällungsgleichungen:\nCu²⁺ + 2 OH⁻ ⇌ Cu(OH)₂↓, K_L = [Cu²⁺]·[OH⁻]²\nNi²⁺ + 2 OH⁻ ⇌ Ni(OH)₂↓, K_L = [Ni²⁺]·[OH⁻]²\n\nLöslichkeitsprodukte:\nK_L(Cu(OH)₂) = 10^(−19,66) = 2,188·10⁻²⁰ mol³/L³\nK_L(Ni(OH)₂) = 10^(−15,22) = 6,026·10⁻¹⁶ mol³/L³\n\nSättigungsgrenzen, [OH⁻] = √(K_L/[M²⁺]):\nCu: √(2,188·10⁻²⁰ / 4,0·10⁻⁴) = √(5,470·10⁻¹⁷) = 7,40·10⁻⁹ mol/L\nNi: √(6,026·10⁻¹⁶ / 1,5·10⁻³) = √(4,017·10⁻¹³) = 6,34·10⁻⁷ mol/L\n\nCu(OH)₂ fällt zuerst aus, denn seine Grenze liegt bei viel kleinerem [OH⁻].\nFür die zweite Grenze darf ich die Anfangskonzentration von Ni²⁺ nehmen. Solange nur Cu(OH)₂ ausfällt, bleibt Ni²⁺ vollständig gelöst, der Filter hält nur Feststoffe zurück, und das Volumen ändert sich nicht. Die Konzentration von Ni²⁺ ist also noch die Anfangskonzentration.\n\nZulässiger Bereich:\nUntere Grenze: Cu-Rest höchstens 0,05 % von 4,0·10⁻⁴ mol/L, also 2,0·10⁻⁷ mol/L.\n[OH⁻] ≥ √(2,188·10⁻²⁰ / 2,0·10⁻⁷) = √(1,094·10⁻¹³) = 3,31·10⁻⁷ mol/L\nObere Grenze: Ni darf noch nicht gesättigt sein, also [OH⁻] < 6,34·10⁻⁷ mol/L.\n\n**Zulässig: 3,31·10⁻⁷ ≤ [OH⁻] < 6,34·10⁻⁷ mol/L**\n\nGrün (3,5·10⁻⁷ ± 0,4·10⁻⁷) liegt zwischen 3,1·10⁻⁷ und 3,9·10⁻⁷ mol/L. Der untere Wert 3,1·10⁻⁷ liegt unter 3,31·10⁻⁷, also ist Grün nicht sicher.\nGrößte Restkonzentration bei Grün (bei [OH⁻] = 3,1·10⁻⁷): [Cu²⁺] = 2,188·10⁻²⁰ / (3,1·10⁻⁷)² = 2,28·10⁻⁷ mol/L. Das ist mehr als 2,0·10⁻⁷, die 99,95 % werden also verfehlt.\n\nBlau (5,0·10⁻⁷ ± 0,4·10⁻⁷) liegt zwischen 4,6·10⁻⁷ und 5,4·10⁻⁷ mol/L. Das ist vollständig im zulässigen Bereich, auch der obere Wert liegt unter 6,34·10⁻⁷. Blau ist sicher.\nGrößte Restkonzentration bei Blau (bei [OH⁻] = 4,6·10⁻⁷): [Cu²⁺] = 2,188·10⁻²⁰ / (4,6·10⁻⁷)² = 1,03·10⁻⁷ mol/L. Das sind etwa 0,026 % des Ausgangswerts.\n\nNächster Durchlauf:\nNi(OH)₂ ist gerade gesättigt, und es sind noch [Cu²⁺] = 3,3·10⁻⁷ mol/L gelöst.\n[OH⁻]² = K_L(Cu)/[Cu²⁺] = 2,188·10⁻²⁰ / 3,3·10⁻⁷ = 6,63·10⁻¹⁴, also [OH⁻] = 2,57·10⁻⁷ mol/L.\n[Ni²⁺]₀ = K_L(Ni)/[OH⁻]² = 6,026·10⁻¹⁶ / 6,63·10⁻¹⁴ = 9,09·10⁻³ mol/L\nKontrolle: (K_L(Ni)/K_L(Cu))·[Cu²⁺] = 2,754·10⁴ · 3,3·10⁻⁷ = 9,09·10⁻³. Das stimmt.\n\nEine beliebig genaue Steuerung könnte hier nicht beide Vorgaben erfüllen. Für Ni gilt [OH⁻] < 2,57·10⁻⁷ mol/L, für Cu gilt [OH⁻] ≥ 3,31·10⁻⁷ mol/L. Die beiden Bereiche überschneiden sich nicht. Beim Beginn der Ni-Fällung sind 3,3·10⁻⁷ mol/L Cu²⁺ noch gelöst, und das ist mehr als die erlaubten 2,0·10⁻⁷ mol/L.\nAusgefallenes Cu: (4,0·10⁻⁴ − 3,3·10⁻⁷)/4,0·10⁻⁴ = 99,9175 %, also etwa 99,92 %. Das liegt unter 99,95 %.\n\n**B. Cobalt und Mangan**\n\n[OH⁻]² = (2,5·10⁻⁵)² = 6,25·10⁻¹⁰ mol²/L²\n\nIonenprodukte:\nCo: 2,6·10⁻⁵ · 6,25·10⁻¹⁰ = 1,6·10⁻¹⁴ > 1,3·10⁻¹⁵. Co(OH)₂ ist übersättigt und fällt aus.\nMn: 8,0·10⁻⁴ · 6,25·10⁻¹⁰ = 5,0·10⁻¹³ > 1,6·10⁻¹³. Mn(OH)₂ ist ebenfalls übersättigt und fällt aus.\n\nDie erste Aussage der Notiz stimmt also: Mn(OH)₂ fällt aus. Die Folgerung stimmt nicht. Der erste Filter hält nur Feststoff zurück. Das noch gelöste Cobalt (2,6·10⁻⁵ mol/L) gelangt mit dem Wasser in den zweiten Behälter und fällt dort wieder aus. Der zweite Niederschlag ist kein reines Mn(OH)₂, sondern ein Gemisch.\n\nGleichgewicht bei [OH⁻] = 2,5·10⁻⁵ mol/L:\n[Co²⁺] = 1,3·10⁻¹⁵ / 6,25·10⁻¹⁰ = 2,08·10⁻⁶ mol/L\n[Mn²⁺] = 1,6·10⁻¹³ / 6,25·10⁻¹⁰ = 2,56·10⁻⁴ mol/L\n\nAusfallende Menge je Liter:\nCo: 2,6·10⁻⁵ − 2,08·10⁻⁶ = 2,39·10⁻⁵ mol\nMn: 8,0·10⁻⁴ − 2,56·10⁻⁴ = 5,44·10⁻⁴ mol\n\nAnteil Co an der gesamten Stoffmenge der Metall-Ionen im Niederschlag:\n2,392·10⁻⁵ / (2,392·10⁻⁵ + 5,44·10⁻⁴) = 2,392·10⁻⁵ / 5,679·10⁻⁴ ≈ 4,2 %\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Herzlichen Glückwunsch, **12 von 12 Punkten**. Aus meiner Sicht bestanden, und das Lernziel „Wann soll die Anlage filtern?“ ist als gemeistert gespeichert.\n\n**Bewertung nach Kriterien**\n- **A1, Fällungsgrenzen (3/3):** Deine Gleichungen, die Löslichkeitsprodukte und die Grenzen 7,40·10⁻⁹ und 6,34·10⁻⁷ mol/L stimmen. Kupfer fällt zuerst aus. Du hast richtig begründet, dass die Nickelkonzentration bis zur zweiten Grenze unverändert bleibt.\n- **A2, zulässiger Bereich (3/3):** Dein Bereich 3,31·10⁻⁷ ≤ [OH⁻] < 6,34·10⁻⁷ mol/L ist richtig, mit der unteren Grenze eingeschlossen und der oberen ausgeschlossen. Grün kann zu niedrig liegen, nur Blau ist sicher. Auch die Restkonzentrationen 2,28·10⁻⁷ und 1,03·10⁻⁷ mol/L stimmen.\n- **A3, Rückwärtsfrage (3/3):** Die Anfangskonzentration von Ni²⁺ mit 9,09·10⁻³ mol/L stimmt. Mit deiner Gegenrechnung über das Verhältnis der Löslichkeitsprodukte hast du sie auch gleich kontrolliert. Du hast gezeigt, dass sich die beiden Bereiche nicht überschneiden. Die 99,92 % ausgefallenes Kupfer sind richtig.\n- **B, Cobalt und Mangan (3/3):** Du hast beide Ionenprodukte geprüft und die Folgerung der Notiz widerlegt. Gelöstes Cobalt passiert den Filter und fällt im zweiten Behälter erneut aus. Die Mengen 2,39·10⁻⁵ und 5,44·10⁻⁴ mol/L und der Cobalt-Anteil von etwa 4,2 % stimmen.\n\nDie Musterlösung geht bei Teil A genauso vor wie du, besonders bei der Kontrolle über das Verhältnis K_Ni/K_Cu. Deine Abgabe war vollständig, sauber begründet und bis zum Schluss mit ungerundeten Zwischenwerten gerechnet.\n\nDein Fortschritt: Eigene Nachweise an Lernzielen (49/752), bestandene Pflichtprüfungen (1/300), fachlich angerechnete Ziele (0), entfallene Vorbereitung (0), offene Zielpflichten (703).\n\nIm aktuellen Fokus ist kein weiteres Lernziel mehr offen. Als Nächstes kannst du einen neuen Lernbereich wählen. Ich zeige dir dann die verfügbaren Bereiche. Passt das, oder möchtest du vorher noch etwas zur Aufgabe oder zur Musterlösung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0a4005c5-e33d-597e-8657-395931ce33ab",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 28.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hilft mir. Eine Frage habe ich noch zur Aufgabe: Bei der Rückwärtsfrage hatte ich die Grenze 3,31·10⁻⁷ mol/L für Kupfer verwendet und den Widerspruch damit begründet. Hätte man den Widerspruch auch direkt über die Restkonzentration zeigen können, also 3,3·10⁻⁷ gegen 2,0·10⁻⁷ mol/L?\n\nDanach möchte ich heute gern mit dem nächsten Thema weitermachen und einen neuen Lernbereich wählen.",
+   "coach": [
+    "Ja, das geht, und es ist sogar der direktere Weg. Mit dem Vergleich 3,3·10⁻⁷ gegen 2,0·10⁻⁷ mol/L hättest du dieselbe volle Punktzahl bekommen.\n\n**Direkter Weg über die Restkonzentration**\n- Die Probe wird genommen, wenn Ni(OH)₂ gerade gesättigt ist. Das ist der letzte Moment, in dem noch nur Kupfer ausfällt. Weiter zu filtern ist ohne Nickelfällung nicht möglich.\n- Dort sind noch 3,3·10⁻⁷ mol/L Cu²⁺ gelöst. Erlaubt sind höchstens 0,05 % von 4,0·10⁻⁴ mol/L, also 2,0·10⁻⁷ mol/L.\n- 3,3·10⁻⁷ > 2,0·10⁻⁷. Die Vorgabe „mindestens 99,95 %“ ist an dieser Stelle schon verfehlt.\n- Das stimmt mit den 99,9175 % überein, die unter 99,95 % liegen.\n\n**Dein Weg über die Hydroxid-Grenzen**\nDu hast die Bedingung in [OH⁻] übersetzt: Kupfer verlangt [OH⁻] ≥ 3,31·10⁻⁷ mol/L, Nickel verlangt [OH⁻] < 2,57·10⁻⁷ mol/L. Die beiden Bereiche überschneiden sich nicht. Das ist dieselbe Aussage in einer anderen Größe. Es ist etwas aufwendiger, zeigt aber anschaulicher, warum auch eine beliebig genaue Steuerung nichts ändert: Der erlaubte Bereich ist leer.\n\nDer Vergleich der Restkonzentrationen reicht als Beleg. Dein Weg zeigt zusätzlich, dass die beiden Bedingungen im Widerspruch stehen.\n\n---\n\n**Nächster Lernbereich**\nDiese Bereiche stehen zur Auswahl:\n1. **Erweiterungen ohne festes Halbjahr**\n2. **Sekundarstufe II**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium in Deutschland)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\nWelchen Bereich möchtest du nehmen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke, das beantwortet meine Frage. Dann ist der Vergleich 3,3·10⁻⁷ gegen 2,0·10⁻⁷ mol/L der kürzere Weg, und mein Weg über die Hydroxid-Grenzen zeigt zusätzlich, dass der erlaubte Bereich leer ist.\n\nDer Coach empfiehlt keinen Bereich, deshalb wähle ich den zuerst genannten: **Erweiterungen ohne festes Halbjahr**. Dort möchte ich gern weiterlernen.",
+   "coach": [
+    "Fokus gesetzt: **Erweiterungen ohne festes Halbjahr**. Damit stehen diese Lernziele zur Auswahl:\n\n**Vorschlag des Coachs (zuerst):**\n- **Antreffwahrscheinlichkeit mit Unbestimmtheit begründen**: Du begründest mit der Heisenbergschen Unbestimmtheitsrelation, warum es für ein Elektron keine genaue Bahn gibt. Dann liest du aus einer Verteilung vieler Ortsmessungen ab, wie wahrscheinlich man es in einem Raumbereich antrifft.\n\n**Weitere Lernziele (Auswahl):**\n- Organische Moleküle mit Molecular Modelling darstellen\n- Seifen herstellen\n- Micellenbildung deuten\n- Green-Chemistry-Metriken\n- Fette über Struktur und Eigenschaften erklären\n- Transesterifizierung planen\n- BTL-Kraftstoffe über Fischer–Tropsch erklären\n- Wirkungsgrade vergleichen\n- Life-Cycle-Assessment anwenden\n- Carbonylreaktivität bewerten\n- Alkalische Esterhydrolyse mechanistisch vertiefen (LK)\n- Di- und Tricarbonsäuren strukturell beschreiben (LK)\n- Gegebene Aldosen im formalen Zuckerstammbaum ordnen\n- Industrielle Zuckergewinnung prozessbezogen bewerten\n- Optische Aktivität und Polarimetrie auswerten\n- Biokunststoffe erläutern\n- Biobasierte PLA-Proben kontrolliert untersuchen\n- Copolymere verstehen\n- Synthetischen Kautschuk und Vulkanisation erklären\n\nWenn du einfach „weiter“ sagst, starte ich mit dem Vorschlag. Du kannst auch ein anderes Lernziel nennen, zum Beispiel „Seifen herstellen“. Womit möchtest du anfangen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-chemistry-lk:structure:chemistry-extensions"
+      ],
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "73547696-e225-5f14-839b-c77f54c32bae"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme den Vorschlag des Coachs: **Antreffwahrscheinlichkeit mit Unbestimmtheit begründen**. Damit möchte ich gern weitermachen.",
+   "coach": [
+    "Dein aktives Lernziel: **Antreffwahrscheinlichkeit mit Unbestimmtheit begründen**\n\n**Die Ausgangsfrage:** Im Video eines Tischtennisspiels kannst du die Bahn des Balls Bild für Bild nachzeichnen. Warum geht das bei einem Elektron im Atom nicht?\n\nFür eine genaue Bahn müssten Ort, Tempo und Richtung jederzeit feststehen. Die **Heisenbergsche Unbestimmtheitsrelation** (1927) sagt, dass das nicht geht. Stell dir viele gleich vorbereitete Elektronen vor. Bei einigen misst man den Ort x, bei anderen den Impuls p = m·v in derselben Richtung. Die Streuungen Δx und Δp dieser Messwerte können nicht beide beliebig klein sein:\n\nΔx · Δp ≥ h/(4π), mit h ≈ 6,63·10⁻³⁴ J·s und π ≈ 3,14\n\nWegen Δp = m·Δv folgt für die Geschwindigkeitsstreuung Δv ≥ h/(4π·m·Δx).\n\n**Elektron:** Mit m = 9,11·10⁻³¹ kg und Δx = 100 pm (etwa Atomgröße) liegt Δv mindestens bei etwa 5,8·10⁵ m/s. Das ist keine Aussage über das Tempo eines einzelnen Elektrons. Es ist eine Untergrenze für die Streuung. Halbierst du Δx, verdoppelt sich diese Untergrenze. Sie gehört zum Zustand des Elektrons, ein besseres Mikroskop hebt sie nicht auf.\n\n**Tischtennisball:** Mit 2,7 g und Δx = 0,1 mm ist die Untergrenze nur etwa 2·10⁻²⁸ m/s. Hier ist eine Bahn eine sehr gute Näherung.\n\n**Konsequenz:** Beim Elektron im Atom können Ort und Impuls nicht zugleich scharf feststehen. Du fragst deshalb, wie wahrscheinlich du das Elektron in einem kleinen Bereich findest. Diese **Antreffwahrscheinlichkeit** schätzt du aus dem Anteil der Ortsmessungen, die bei gleicher Vorbereitung in diesen Bereich fallen.\n\n---\n\n**Aufgabe: Wo im Metallstreifen ist das Elektron?**\nIn einem Modell für einen dünnen Metallstreifen untersucht man viele gleich vorbereitete Elektronen. Quer zum Streifen beträgt die Streuung der Geschwindigkeit 4,0·10⁴ m/s. Für das Elektron gilt m = 9,11·10⁻³¹ kg und h ≈ 6,63·10⁻³⁴ J·s.\n\n1. Welche Untergrenze hat die Ortsstreuung quer zum Streifen nach der Unbestimmtheitsrelation? Prüfe den Vorschlag Δx = 1,0·10⁻⁹ m.\n2. Bei 900 von 3600 Ortsmessungen im Modell findet man das Elektron im mittleren Teil des Streifens. Schätze die Antreffwahrscheinlichkeit dort. Darf man daraus schließen, dass jedes vierte Elektron genau durch die Mitte fliegt? Begründe mit der Bedeutung der Messwerte und der Unbestimmtheitsrelation.\n\nProbier es gern zuerst mit deinen eigenen Worten. Wenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "707998c1-872d-582d-a2d6-14e7d967cbdb"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73547696-e225-5f14-839b-c77f54c32bae",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "73547696-e225-5f14-839b-c77f54c32bae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 2
+   }
+  }
+ ]
+}

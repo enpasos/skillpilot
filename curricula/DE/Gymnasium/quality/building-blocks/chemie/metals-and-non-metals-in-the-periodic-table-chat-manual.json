@@ -1,0 +1,1121 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+ "unitId": "c6135b5b-e1f3-551f-bb60-70e26a07d0e8",
+ "label": "metals-and-non-metals-in-the-periodic-table",
+ "title": "Metalle und Nichtmetalle im Periodensystem",
+ "taskId": "2eea531d-50e6-55ad-a2a2-4887eea193fd",
+ "contentSha256": "sha256:5e80612dcfb25179bc089bcb5043bd88c843d02550693581532e0f6106cb3575",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "turn 6: working note in English before set_skillpilot_mastery: \"All criteria shown (ordering, early stop, range prediction). Saving mastery.\""
+ ],
+ "coachModel": "claude-sonnet-5-5",
+ "learnerModel": "claude-sonnet-5-5",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-5",
+  "learnerModel": "claude-sonnet-5-5",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendBuild": "8c2dae0751008b30c7038f98bb59de7234f6c836",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:50d497ba7b2e38fbd11fc0413f50d16bcbfd8b8d0861bae4eed55542c71ad3e2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:ee79831e851e2c8e1e5d608a6bb16aaa58fe8b27f53858e6bb193ece911e81ce",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:20cb8266f9a4adf244681b5abc81b2f121c940529a768703d6a08d836d164055",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:f8b8933d41604b51aa3d66e5c2516c7d40661f72e97719f90d487a47c5cb0680",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e0a9388c",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "metals-and-non-metals-in-the-periodic-table"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 13,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/chemie-blocks-e0a9388c/manual/walk-manual-transcript-13.json",
+   "finalSha256": "sha256:d0c46ddac9f7848c6fafeab4b83b85f6e76c77c195cf94efcfd9b9420e5bda0e",
+   "sha256": "sha256:8218aa47c28ae6d75d0fafe8775a18741aa58c7e32fa25e6fafa826e59660887",
+   "bytes": 47613,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 19,
+  "restoredOpenings": [
+   "a9c22adc-b543-5b0c-a2d8-3189facdff08"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2eea531d-50e6-55ad-a2a2-4887eea193fd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d7cf24a0869da5e57d93172a2f3f1c080710cb4a0e435b71bdd24e3a7b4100a5",
+    "rubricRevision": "sha256:ceae0a076055dafebdf54e5af6e2bf30d58a060528966aaf9bcc6f23553d96c2",
+    "fingerprint": "sha256:136ab7776a84361b64b713516b0451de3c9d9b20786a6006768f4a5ae3ac0a89",
+    "passedAt": "2026-12-25T10:49:27.726449Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d7cf24a0869da5e57d93172a2f3f1c080710cb4a0e435b71bdd24e3a7b4100a5",
+    "rubricRevision": "sha256:ceae0a076055dafebdf54e5af6e2bf30d58a060528966aaf9bcc6f23553d96c2",
+    "fingerprint": "sha256:136ab7776a84361b64b713516b0451de3c9d9b20786a6006768f4a5ae3ac0a89",
+    "passedAt": "2026-12-25T10:49:27.726449Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+   "toTitle": "Die Duftausstellung",
+   "to": {
+    "outside": true
+   },
+   "turn": 12,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 7,
+   "goalId": "2eea531d-50e6-55ad-a2a2-4887eea193fd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2,
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [
+  {
+   "turn": 6,
+   "kind": "workingNote",
+   "language": "en",
+   "beforeTool": "set_skillpilot_mastery",
+   "text": "All criteria shown (ordering, early stop, range prediction). Saving mastery."
+  }
+ ],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T10:47:18.374Z",
+   "endedAt": "2026-12-25T10:48:26.471Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-25T10:48:27.455Z",
+   "endedAt": "2026-12-25T10:50:22.416Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5b11d1e6-0c72-518c-a507-48ee80c859d9": "Metalle und Nichtmetalle im Periodensystem finden",
+  "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52": "Reaktionsfreudigkeit innerhalb einer Metallgruppe erklären",
+  "2eea531d-50e6-55ad-a2a2-4887eea193fd": "Die fehlenden Filmtitel",
+  "e46ebb02-7e0c-5390-8371-34ff99d852b0": "Die Duftausstellung",
+  "1e372b97-6f1c-596c-8a8b-fc03193d784a": "Lernkarten - Chemische Grundlagen",
+  "80faeab7-6e99-55d4-ad87-094f69a3442e": "Zwei Filme über Ammoniak"
+ },
+ "cost": {
+  "coachUsd": 0.8705,
+  "learnerUsd": 0.2332,
+  "totalUsd": 1.1037
+ },
+ "startedAt": "2026-12-25T10:47:18.374Z",
+ "finishedAt": "2026-12-25T10:50:22.416Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Metalle und Nichtmetalle im Periodensystem finden\n\nBlattgold ist so dünn, dass es im Luftzug davonfliegt. Könnte man aus dem Silicium in einem Computerchip auch so eine Folie schlagen? Dafür musst du wissen, wo die beiden Elemente im Periodensystem stehen.\n\n**Die Grundidee:**\n- **Links und in der Mitte** stehen die Metalle, zum Beispiel Gold. Sie leiten meist gut Strom, glänzen frisch poliert und lassen sich gut verformen.\n- **Rechts oben** stehen die meisten Nichtmetalle. Sie leiten Strom meist schlecht. Wenn sie fest sind, sind sie oft spröde und brechen beim Biegen.\n- **Dazwischen** verläuft eine Treppenlinie, die bei Bor beginnt. Entlang der Treppe liegen die Halbmetalle wie Silicium. Silicium glänzt wie ein Metall, ist aber spröde, und es leitet Strom viel schlechter als Gold. Eine Folie ließe sich daraus nicht schlagen, denn es würde unter dem Hammer zersplittern.\n- **Vorsicht:** Der Platz gibt nur eine erste Vermutung. Wasserstoff steht oben in Hauptgruppe I, ist aber ein Gas, das kaum Strom leitet, also ein Nichtmetall. Prüfe deine Vermutung deshalb immer an den Eigenschaften des Stoffs.\n\n**Deine Aufgabe: Drei Plätze in der Vitrine**\n\nIn einer Vitrine liegen Zink, Bor und Argon bei Raumtemperatur. Zink steht im mittleren Block, Bor am Anfang der Treppe und Argon ganz rechts in Hauptgruppe VIII. Die Namensschilder fehlen. Die Proben zeigen diese Beobachtungen:\n\n| Platz | Beobachtungen |\n| --- | --- |\n| Fenster | farbloses Gas, leitet unter üblichen Bedingungen praktisch keinen Strom |\n| Tür | fester Stoff, spröde, leitet Strom sehr schlecht |\n| Mitte | fester Stoff, spröde, leitet Strom gut |\n\n1. Welche Stoffklasse vermutest du bei jedem der drei Elemente, wenn du nur den Platz im Periodensystem kennst? Wie gut dürfte jedes Element Strom leiten?\n2. Verteile die Namensschilder. Begründe, wie du die beiden Feststoffe unterscheidest. Argon ist das einzige Gas.\n3. Welche Eigenschaft der Metallprobe überrascht dich, und warum?\n\nSchreib mir gern deine Ideen. Wenn du an einer Stelle unsicher bist, erkläre ich es dir noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5b11d1e6-0c72-518c-a507-48ee80c859d9"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vermutung nach dem Platz:**\n- Zink (mittlerer Block): Metall, leitet gut Strom.\n- Bor (Anfang der Treppe): Halbmetall, leitet Strom nur mäßig bis schlecht.\n- Argon (Hauptgruppe VIII, rechts): Nichtmetall, leitet praktisch keinen Strom.\n\n**2. Namensschilder:**\n- Fenster: Argon, denn es ist das einzige Gas und leitet keinen Strom.\n- Tür: Bor, denn es ist fest, spröde und leitet Strom sehr schlecht. Das passt zu einem Halbmetall.\n- Mitte: Zink, denn es leitet Strom gut, wie man es bei einem Metall erwartet.\n\nDie beiden Feststoffe unterscheide ich an der Stromleitung: Gut leitend ist Zink, sehr schlecht leitend ist Bor.\n\n**3. Überraschung:**\nÜberraschend finde ich, dass die Metallprobe spröde ist. Ich dachte, Metalle lassen sich gut verformen, wie Blattgold. Vielleicht liegt es daran, dass Zink bei Raumtemperatur eher hart und spröde ist. Stimmt das so, oder ist es ein Sonderfall?",
+   "coach": [
+    "Deine Aufgabe ist sauber gelöst. Du hast alle drei Elemente nach ihrem Platz eingeordnet und die Leitfähigkeit richtig abgeschätzt. Die Namensschilder passen, und die beiden Feststoffe unterscheidest du sinnvoll an der Stromleitung. Auch deine Überraschung ist richtig beobachtet.\n\n**Zu deiner Frage:** Das ist ein echter Sonderfall, aber kein Fehler in deiner Überlegung. Zink ist ein Metall. Bei Raumtemperatur ist es relativ spröde, und erst bei etwa 100 bis 150 °C lässt es sich gut verformen. „Metalle sind meist gut verformbar“ ist eine Faustregel und kein Gesetz. Ein Metall erkennst du verlässlicher an der guten Stromleitung und am Glanz. Damit hast du Zink und Bor richtig getrennt.\n\n**Was für dieses Lernziel noch fehlt:** Du hast gezeigt, dass du aus dem Platz Eigenschaften vorhersagst. Offen ist noch, wie du mit einer Ausnahme umgehst, bei der der Platz in die Irre führt. Dafür ist Wasserstoff das Beispiel.\n\n**Nächste Aufgabe:**\nWasserstoff steht oben links in Hauptgruppe I, direkt über den Alkalimetallen. Eine Probe Wasserstoff hat bei Raumtemperatur diese Eigenschaften: farbloses Gas, leitet unter üblichen Bedingungen kaum Strom.\n\n1. Was würdest du nur nach dem Platz im Periodensystem vermuten?\n2. Was sagen die Stoffeigenschaften dagegen? Zu welcher Stoffklasse gehört Wasserstoff, und warum sollte man dem Platz allein nicht trauen?\n3. Ein Mitschüler sagt: „Der Platz im Periodensystem reicht immer aus, um die Stoffklasse zu bestimmen.“ Was antwortest du ihm? Nimm dafür gern ein zweites Beispiel, etwa Silicium oder Zink."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vermutung nur nach dem Platz:**\nWasserstoff steht oben in Hauptgruppe I, direkt über Lithium, Natrium und Kalium. Danach würde ich vermuten, dass es ein Metall ist, das Strom gut leitet und glänzt.\n\n**2. Was die Eigenschaften sagen:**\nWasserstoff ist ein farbloses Gas und leitet kaum Strom. Das passt nicht zu einem Metall, sondern zu einem Nichtmetall. Also gehört Wasserstoff zu den Nichtmetallen, obwohl er bei den Alkalimetallen steht. Dem Platz allein sollte man nicht trauen, weil er nur eine erste Vermutung gibt und es Ausnahmen wie Wasserstoff gibt. Die Eigenschaften des Stoffs entscheiden.\n\n**3. Antwort an den Mitschüler:**\nIch würde sagen: \"Nein, der Platz reicht nicht immer. Er ist ein guter Hinweis, aber man muss ihn an den Eigenschaften prüfen.\" Wasserstoff ist das Beispiel dafür: Platz bei den Alkalimetallen, aber Gas und Nichtmetall.\n\nEin zweites Beispiel ist Zink. Es steht im Metallblock, ist also ein Metall, aber bei Raumtemperatur ist es spröde und nicht gut verformbar, obwohl man das von Metallen oft erwartet. Hier führt der Platz nicht falsch bei der Stoffklasse, aber die Faustregel zur Verformbarkeit stimmt nicht. Bei Silicium an der Treppe sieht man auch, dass es Eigenschaften von beiden Seiten hat: Es glänzt wie ein Metall, ist aber spröde und leitet schlecht.",
+   "coach": [
+    "Das war stark. Nach meiner Einschätzung hast du dieses Lernziel gemeistert, und es ist gespeichert.\n\n**Das hast du gezeigt:**\n- Du ordnest Elemente nach ihrem Platz im Periodensystem ein und sagst ihre Leitfähigkeit voraus.\n- Du erkennst bei Wasserstoff eine Ausnahme. Der Platz bei den Alkalimetallen gibt nur eine erste Vermutung. Die Stoffeigenschaften, ein Gas ohne Stromleitung, entscheiden.\n- Du hast die Sprödigkeit von Zink mit der typischen Verformbarkeit vieler Metalle verglichen. Silicium hast du als Mischfall an der Treppe beschrieben.\n\nAls Nächstes schlägt das System **„Reaktionsfreudigkeit innerhalb einer Metallgruppe erklären“** vor. Dort geht es darum, wie reaktionsfreudig Alkali- und Erdalkalimetalle mit Sauerstoff und Wasser sind. Du erklärst die Reihenfolge innerhalb einer Gruppe damit, wie fest die Außenelektronen am Kern gebunden sind.\n\nPasst es für dich weiterzumachen, oder möchtest du vorher noch etwas zu diesem Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b11d1e6-0c72-518c-a507-48ee80c859d9",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsfreudigkeit innerhalb einer Metallgruppe erklären\n\nIn einem Videoquiz siehst du zwei glänzende Metallstücke, Lithium und Kalium. Welches verliert zuerst seinen Glanz? Du kannst das schon vor dem Abspielen vorhersagen.\n\n**Die Idee:**\n- Beide Metalle stehen in Hauptgruppe I. Wenn sie reagieren, gibt jedes Atom sein einziges Außenelektron ab.\n- Lithium steht in Periode 2, Kalium in Periode 4. Beim Kalium ist das Außenelektron im Mittel weiter vom Kern entfernt.\n- Der Kaliumkern hat zwar mehr positive Ladung. Kalium hat aber auch mehr innere Elektronen, die die Anziehung des Kerns auf das Außenelektron abschwächen. Das nennt man Abschirmung. Insgesamt hält der Kern das Außenelektron weniger fest, und Kalium gibt es leichter ab.\n- Deshalb reagiert Kalium schneller und heftiger als Lithium. Bei den Alkali- und Erdalkalimetallen nimmt die Reaktionsfreudigkeit in der Gruppe nach unten meist zu.\n- Vergleiche immer bei gleichem Reaktionspartner und gleichen Bedingungen, besonders bei gleicher Zeit. Der Platz verrät dir den Trend, aber keine genaue Zeit.\n\n**Deine Aufgabe: Die Pause im Lernspiel**\n\nEin Lernspiel zeigt zwei Paare von Metallen. In jedem Paar steht das zweite Metall im Periodensystem weiter unten. Jedes Metall hat eine Uhr und einen Balken. Der Balken zeigt, welcher Anteil der Metallatome schon reagiert hat. Bis auf die Laufzeit sind die Bedingungen innerhalb jedes Paars gleich.\n\n| Paar | Reaktion | Erstes Metall | Zweites Metall |\n| --- | --- | --- | --- |\n| Alkalimetalle | mit Sauerstoff | 12 % | 36 % |\n| Erdalkalimetalle | mit kaltem Wasser | 18 % | 9 % |\n\n1. Beim ersten Paar liefen beide Uhren gleich lang. Welche Reihenfolge der Reaktionsfreudigkeit liest du ab? Erkläre sie mit dem Atombau.\n2. Beim zweiten Paar hat jemand das Spiel für das zweite Metall zu früh angehalten. Warum reicht der Vergleich noch nicht? Das Spiel holt die fehlende Zeit nach. Als beide Uhren dieselbe Zeit zeigen, steht der zweite Balken bei 27 %, der erste weiterhin bei 18 %. Ordne jetzt auch dieses Paar und erkläre die Reihenfolge.\n3. Ein weiteres Erdalkalimetall steht zwischen den beiden. In welchem Bereich dürfte sein Balken zur selben Zeit enden? Kannst du die genaue Länge vorhersagen? Erkläre es.\n\nSchreib mir deine Ideen. Wenn etwas unklar ist, erkläre ich es dir gern noch einmal anders."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, danke für die Lernzeit. Das Ziel „Metalle und Nichtmetalle im Periodensystem finden“ hast du abgeschlossen, und es ist gespeichert. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reaktionsfreudigkeit innerhalb einer Metallgruppe erklären\n\nDu hast die Voraussetzungen schon: das Periodensystem zur Strukturdeutung nutzen und die Reaktionen von Alkalimetallen mit Wasser deuten. Darauf bauen wir jetzt auf.\n\n**Kurz zur Idee:** Lithium und Kalium stehen beide in Hauptgruppe I. Bei einer Reaktion gibt jedes Atom sein einziges Außenelektron ab. Beim Kalium ist dieses Elektron im Mittel weiter vom Kern entfernt. Die vielen inneren Elektronen schirmen es zusätzlich ab, deshalb hält der Kern es weniger fest. Kalium gibt es leichter ab und reagiert daher heftiger als Lithium. Vergleichen darfst du nur bei gleichem Reaktionspartner und gleichen Bedingungen. Der Platz im Periodensystem verrät dir den Trend, aber keine genaue Zeit.\n\n**Aufgabe: Die Pause im Lernspiel**\n\nEin Lernspiel zeigt zwei Paare von Metallen. In jedem Paar steht das zweite Metall im Periodensystem weiter unten. Jedes Metall hat eine eigene Uhr und einen Balken. Der Balken zeigt, welcher Anteil der Metallatome schon reagiert hat. Bis auf die Laufzeit sind die Bedingungen innerhalb jedes Paars gleich.\n\n| Paar | Reaktion | Erstes Metall | Zweites Metall |\n| --- | --- | --- | --- |\n| Alkalimetalle | mit Sauerstoff | 12 % | 36 % |\n| Erdalkalimetalle | mit kaltem Wasser | 18 % | 9 % |\n\n1. Beim ersten Paar liefen beide Uhren gleich lang. Welche Reihenfolge der Reaktionsfreudigkeit liest du ab? Erkläre sie mit dem Atombau.\n2. Beim zweiten Paar hat jemand das Spiel für das zweite Metall zu früh angehalten. Warum reicht der Vergleich noch nicht? Du lässt es die fehlende Zeit nachholen. Als beide Uhren dieselbe Zeit zeigen, steht der zweite Balken bei 27 %, der erste immer noch bei 18 %. Ordne jetzt auch dieses Paar und erkläre die Reihenfolge.\n3. Ein weiteres Erdalkalimetall steht zwischen den beiden. In welchem Bereich dürfte sein Balken zur selben Zeit enden? Erkläre, ob du die genaue Länge vorhersagen kannst.\n\nSchreib gern in deinen eigenen Worten. Wenn du bei einem Teil unsicher bist, sag Bescheid, dann erkläre ich es dir noch genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Erstes Paar (Alkalimetalle mit Sauerstoff, gleiche Laufzeit):**\nDas zweite Metall hat 36 % reagiert, das erste nur 12 %. Also ist das zweite Metall reaktionsfreudiger, die Reihenfolge ist erstes < zweites.\nErklärung: Beide Metalle haben ein Außenelektron. Beim zweiten Metall (weiter unten) hat das Atom mehr Elektronenschalen. Das Außenelektron ist im Mittel weiter vom Kern entfernt und wird von den vielen inneren Elektronen stärker abgeschirmt. Der Kern hält es also weniger fest, das Atom gibt es leichter ab und reagiert heftiger.\n\n**2. Zweites Paar (Erdalkalimetalle mit kaltem Wasser):**\nDer Vergleich reicht nicht, weil die Uhren unterschiedlich lange liefen. Das zweite Metall hatte weniger Zeit, deshalb sind 9 % gegen 18 % nicht vergleichbar. Man muss gleiche Zeit und gleiche Bedingungen haben.\nNach dem Nachholen bei gleicher Zeit: zweites Metall 27 %, erstes 18 %. 27 > 18, also ist das zweite Metall reaktionsfreudiger. Reihenfolge: erstes < zweites.\nErklärung: Die Erdalkalimetalle geben je zwei Außenelektronen ab. Beim unteren Metall sind diese weiter vom Kern entfernt und stärker abgeschirmt, deshalb werden sie leichter abgegeben. Das gilt hier genauso wie bei den Alkalimetallen.\nKurze Prüfung: Der Trend passt zum Platz im Periodensystem (weiter unten = reaktionsfreudiger).\n\n**3. Metall dazwischen:**\nEs steht zwischen den beiden, ist also reaktionsfreudiger als das erste und weniger reaktionsfreudig als das zweite. Sein Balken müsste zur selben Zeit zwischen 18 % und 27 % enden.\nDie genaue Länge kann ich nicht vorhersagen. Der Platz im Periodensystem zeigt nur den Trend (die Reihenfolge), aber keine genauen Zahlenwerte. Der Wert könnte zum Beispiel näher an 18 % oder näher an 27 % liegen, das müsste man messen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "All criteria shown (ordering, early stop, range prediction). Saving mastery.",
+    "Das war eine sehr saubere Abgabe, und dieses Lernziel ist damit gemeistert und gespeichert.\n\n**Was du gezeigt hast:**\n- **Paar 1:** Du hast die Alkalimetalle bei gleicher Laufzeit richtig geordnet (erstes < zweites). Du hast das mit dem Atombau begründet: mehr Schalen, größerer Abstand, stärkere Abschirmung, also hält der Kern das Außenelektron weniger fest.\n- **Paar 2:** Du hast erkannt, dass 9 % gegen 18 % nicht vergleichbar sind, weil die Uhren unterschiedlich lange liefen. Bei gleicher Zeit hast du die Erdalkalimetalle richtig geordnet (18 % < 27 %) und dafür die zwei Außenelektronen als Begründung genutzt.\n- **Weiteres Metall:** Du hast für das Metall dazwischen einen Bereich zwischen 18 % und 27 % angegeben. Du hast klar gesagt, dass der Platz im Periodensystem nur den Trend zeigt und die genaue Länge nicht festlegt.\n\nAls Nächstes steht „Die fehlenden Filmtitel“ an. Das ist eine Prüfung zu diesem Themenblock: Stoffeigenschaften aus dem Platz im Periodensystem ableiten und erklären, wie sich die Reaktionsfreudigkeit in zwei Metallgruppen ändert.\n\nPasst es für dich, damit weiterzumachen? Oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e01a8b5-9e0d-5a35-8c4a-33a659dffa52",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2eea531d-50e6-55ad-a2a2-4887eea193fd"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die fehlenden Filmtitel\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal alles zusammen ab. Vorher kommentiere ich keine Teile und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\n**A. Im Filmschnitt.** Für einen Schulfilm über die Elemente fehlt der Vorspann. Er soll mit drei Stoffen beginnen. Nickel steht im mittleren Block des Periodensystems, Germanium auf der Treppe zwischen den Bereichen und Fluor rechts oben neben der letzten Spalte.\n\nLeite für den Vorspann bei jedem Stoff aus dem Platz die Stoffklasse und daraus eine typische Eigenschaft ab. Welchen der drei Stoffe würdest du für einen biegsamen Draht wählen und warum?\n\nVier Zeitlupen aus einer Computersimulation haben ihre Titel verloren. Du wertest nur die Beispieldaten der Simulation aus. Die Simulation folgt in beiden Gruppen dem üblichen Gruppentrend. Innerhalb jedes Paars waren die Bedingungen gleich. Die Zeiten geben an, wann jeweils der gleiche kleine Anteil der Metallatome reagiert hatte.\n\n| Filme | Reaktionspartner | Mögliche Titel mit Platz im Periodensystem |\n| --- | --- | --- |\n| Rot nach 8 ms, Blau nach 15 ms | kaltes Wasser | Rubidium (I, Periode 5), Cäsium (I, Periode 6) |\n| Grün nach 40 s, Gelb nach 5 s | Sauerstoff | Magnesium (II, Periode 3), Strontium (II, Periode 5) |\n\nEine Millisekunde ist eine Tausendstelsekunde.\n\nOrdne die Filme in jeder Gruppe nach steigender Reaktionsfreudigkeit. Erschließe mit dem Gruppentrend die vier Titel. Wieso lässt sich aus den Zeiten keine gemeinsame Rangliste bilden?\n\nEin Film über Barium fehlt. Es steht in Hauptgruppe II, Periode 6. Vergleiche Barium mit Strontium in dieser Simulation. Braucht Barium vermutlich länger, kürzer oder genauso lange, bis derselbe Anteil der Atome mit Sauerstoff reagiert hat? Begründe deine Vorhersage und die Reihenfolge in beiden Filmpaaren mit der Anziehung zwischen Kern und Außenelektronen. Wie viele Außenelektronen hat ein Bariumatom?\n\n**B. Die Nahaufnahme.** Festes Iod glänzt wie Metall. Es steht in Hauptgruppe VII rechts der Treppe. Seine Kristalle zerbrechen leicht und leiten Strom sehr schlecht. Im erfundenen Sprechertext heißt es „Der Glanz passt zu einem Metall. Damit ist Iod eindeutig ein Metall.“\n\nPrüfe beide Sätze. Welche Einordnung passt zum Platz und zu den übrigen Eigenschaften? Nenne beide Beobachtungen, die dafür sprechen.\n\n---\n\nDu kannst schriftlich oder gesprochen antworten. Wenn du alles bearbeitet hast, schick deine Abgabe als eine vollständige Antwort ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2eea531d-50e6-55ad-a2a2-4887eea193fd",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2eea531d-50e6-55ad-a2a2-4887eea193fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2eea531d-50e6-55ad-a2a2-4887eea193fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Im Filmschnitt**\n\n**Stoffklassen aus dem Platz:**\n- Nickel (mittlerer Block, Nebengruppe) ist ein Metall. Typische Eigenschaft: leitet Strom und Wärme gut und ist verformbar.\n- Germanium (auf der Treppe) ist ein Halbmetall. Typische Eigenschaft: leitet Strom nur mäßig, ein Halbleiter, und ist eher spröde.\n- Fluor (rechts oben neben der letzten Spalte, Hauptgruppe VII) ist ein Nichtmetall. Typische Eigenschaft: leitet keinen Strom, besteht aus Molekülen (F₂), ist bei Raumtemperatur ein Gas.\n\nFür einen biegsamen Draht wähle ich Nickel. Als Metall ist es verformbar und leitet Strom gut. Germanium würde brechen, Fluor ist ein Gas.\n\n**Filmpaare:**\n\nPaar 1 (kaltes Wasser): Rot nach 8 ms, Blau nach 15 ms. Kürzere Zeit für denselben Anteil heißt reaktionsfreudiger. Reihenfolge steigend: Blau < Rot.\nGruppentrend: Cäsium (Periode 6) ist reaktionsfreudiger als Rubidium (Periode 5). Also Rot = Cäsium, Blau = Rubidium.\n\nPaar 2 (Sauerstoff): Grün nach 40 s, Gelb nach 5 s. Steigend: Grün < Gelb.\nGruppentrend: Strontium (Periode 5) ist reaktionsfreudiger als Magnesium (Periode 3). Also Gelb = Strontium, Grün = Magnesium.\n\nKeine gemeinsame Rangliste: Die Paare haben unterschiedliche Reaktionspartner (Wasser, Sauerstoff) und andere Gruppen. Zeiten sind nur bei gleichem Reaktionspartner und gleichen Bedingungen vergleichbar. Ms und s lassen sich zwar umrechnen, aber 8 ms gegen 5 s sagt nichts über die Reaktionsfreudigkeit, weil die Reaktionen verschieden sind.\n\n**Barium:** Barium (Hauptgruppe II, Periode 6) steht unter Strontium (Periode 5). Es ist vermutlich reaktionsfreudiger und braucht daher kürzer als Strontium, bis derselbe Anteil mit Sauerstoff reagiert hat. Die genaue Zeit lässt sich nicht vorhersagen, nur der Trend.\n\n**Begründung mit der Anziehung:** Weiter unten in der Gruppe haben die Atome mehr Elektronenschalen. Die Außenelektronen sind im Mittel weiter vom Kern entfernt und werden von mehr inneren Elektronen abgeschirmt. Der Kern zieht sie schwächer an, sie werden leichter abgegeben, das Metall reagiert heftiger. Das gilt für Cäsium gegenüber Rubidium (kürzere Zeit, Rot) und für Strontium gegenüber Magnesium (kürzere Zeit, Gelb).\n\nEin Bariumatom hat 2 Außenelektronen (Hauptgruppe II).\n\n**B. Die Nahaufnahme**\n\nSatz 1 „Der Glanz passt zu einem Metall“: Das stimmt als Beobachtung, Glanz ist eine typische Metalleigenschaft. Aber Glanz allein reicht nicht.\nSatz 2 „Damit ist Iod eindeutig ein Metall“: Das ist falsch. Eine einzelne Eigenschaft reicht nicht für die Einordnung.\n\nPassende Einordnung: Iod ist ein Nichtmetall. Das passt zum Platz in Hauptgruppe VII rechts der Treppe. Zwei Beobachtungen sprechen dafür: Die Kristalle zerbrechen leicht (spröde, nicht verformbar wie ein Metall) und sie leiten Strom sehr schlecht. Der Glanz ist hier eine Ausnahme.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast **12 von 12 Punkten** erreicht und die Prüfung bestanden. In meiner Bewertung ist „Die fehlenden Filmtitel“ damit gemeistert und gespeichert.\n\n**Bewertung nach Kriterien:**\n- **A · Stoffklassen (3/3):** Nickel ist ein Metall, Germanium ein Halbmetall und Fluor ein Nichtmetall. Du hast jeweils eine passende Eigenschaft genannt. Für den biegsamen Draht hast du Nickel gewählt und das mit der Verformbarkeit begründet.\n- **A · Titel zuordnen (3/3):** Du hast kürzere Zeit richtig als höhere Reaktionsfreudigkeit gedeutet. Daraus ergibt sich Blau (Rubidium) vor Rot (Cäsium) und Grün (Magnesium) vor Gelb (Strontium). Du hast auch erkannt, dass die verschiedenen Reaktionspartner eine gemeinsame Rangliste verhindern.\n- **A · Barium und Atombau (3/3):** Barium braucht vermutlich kürzer als Strontium. Du hast das mit größerem Abstand und stärkerer Abschirmung begründet, sodass die Außenelektronen leichter abgegeben werden. Dass Barium 2 Außenelektronen hat, hast du ebenfalls genannt.\n- **B · Iod (3/3):** Glanz allein reicht nicht als Beweis. Du hast Iod wegen seines Platzes, der spröden Kristalle und der schlechten Leitfähigkeit als Nichtmetall eingeordnet.\n\nDein Vergleich mit der Musterlösung zeigt keine Abweichung. Die Lösung enthält dieselben Kernschritte, vor allem den Hinweis, dass der Kern die Außenelektronen trotz größerer Kernladung weiter unten in der Gruppe insgesamt weniger fest hält.\n\nIm aktuellen Lernbereich ist damit kein weiteres Ziel mehr offen. Als Nächstes kannst du einen neuen Lernbereich auswählen. Dafür zeige ich dir die verfügbaren Bereiche. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2eea531d-50e6-55ad-a2a2-4887eea193fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2eea531d-50e6-55ad-a2a2-4887eea193fd",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2eea531d-50e6-55ad-a2a2-4887eea193fd",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, die ist für mich klar. Ich habe heute noch Zeit und möchte gern weiterlernen. Bitte zeig mir die verfügbaren Lernbereiche, dann wähle ich den, den du als nächsten Schritt empfiehlst.",
+   "coach": [
+    "Diese Lernbereiche sind gerade verfügbar:\n\n1. **Klasse 9**\n2. **Sekundarstufe I**\n3. **Chemie** (gemeinsame Wurzel für Chemie am Gymnasium)\n4. **Chemie** (geplanter Lernbereich aus der Curriculum-Ansicht)\n\n**Meine Empfehlung: Klasse 9.** Dein bisheriger Fortschritt liegt in diesem Bereich. Der abgeschlossene Block „Metalle und Nichtmetalle im Periodensystem“ gehört dazu. Dort sind noch weitere Ziele offen, zum Beispiel „Alarm an der Vitrine“, „Die Duftausstellung“ oder „Zwei Filme über Ammoniak“. So bleibst du im Thema und weichst nicht auf einen breiteren Bereich aus.\n\nDie anderen Optionen sind weiter gefasst. Sie umfassen mehr Ziele und enthalten Klasse 9 mit. Sie lohnen sich eher, wenn du die ganze Sekundarstufe I oder das Fach insgesamt überblicken willst.\n\nSoll ich **Klasse 9** als Fokus setzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, bitte setze **Klasse 9** als Fokus. Das ist dein empfohlener nächster Schritt, und dort sind noch Ziele wie „Alarm an der Vitrine“ offen. Ich möchte damit weitermachen.",
+   "coach": [
+    "Der Fokus steht jetzt auf **Klasse 9**. Dort hast du schon 11 von 48 Zielen gemeistert.\n\n**Zuerst die Karteikarten:** In dieser Einheit sind **8 Karteikarten** fällig. Ich schlage vor, sie vor dem nächsten Ziel zu üben. Sie dienen dem Wiederholen und zählen nicht als Prüfung.\n\n**Danach geht es mit „Die Duftausstellung“ weiter.** Das ist mein Vorschlag für das nächste Ziel. Es ist eine Prüfung: Du deutest Symbole auf Modellkarten, erschließt eine Molekülformel und prüfst, welche Schlüsse eine Kugelzählung erlaubt.\n\nMöchtest du mit den 8 Karten starten? Oder willst du direkt zu „Die Duftausstellung“ oder einem anderen Ziel aus Klasse 9?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-chemistry:structure:chemistry-j9"
+      ],
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 8,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich starte gern mit den 8 Karteikarten. Danach machen wir mit „Die Duftausstellung“ weiter.",
+   "coach": [
+    "Die Karteikarten sind bereit. In der Übung sind es aktuell 6 Karten, nicht 8. Die Zahl weicht von der Anzeige eben ab. Du siehst sie in der Kartenansicht und bewertest sie dort selbst.\n\nSag mir Bescheid, wenn du fertig bist. Dann gehen wir mit „Die Duftausstellung“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1e372b97-6f1c-596c-8a8b-fc03193d784a",
+      "practiceScopeId": "chemistry-j9",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich bin mit den Karteikarten fertig. Jetzt möchte ich gern mit „Die Duftausstellung“ weitermachen.",
+   "coach": [
+    "Zuerst lade ich den Kontext neu, weil sich durch die Kartenbewertung der Stand geändert hat.",
+    "Dein aktives Lernziel: Die Duftausstellung\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alles allein und gibst am Ende einmal alles zusammen ab. Vorher kommentiere ich keine Teile und gebe keine Hinweise. Du kannst maximal **12 Punkte** erreichen.\n\n---\n\nIn den Modellen einer erfundenen Duftausstellung steht jede Kugel für ein Atom und trägt dessen Symbol. Alle Kugeln, die zusammen ein Molekül darstellen, sind fest miteinander verbunden.\n\n**A · Die Karten für die Vitrine.**\n\nAuf der Karte für Campher steht C₁₀H₁₆O. Schreib für die Besucher auf, wofür jedes Symbol steht und wie viele Kugeln jeder Art ein Molekül braucht. Erkläre dabei, wie du die Zahl am letzten Symbol abliest.\n\nDas Mentholmodell hat insgesamt 31 Kugeln. Zehn tragen ein C, doppelt so viele ein H und alle übrigen ein O. Schreibe die fehlende Molekülformel in derselben Reihenfolge wie bei Campher. Zeige, wie du die Zahl der übrigen Kugeln berechnest.\n\nVon einem weiteren Modell ist die Karte abgefallen. In der Liste stehen noch C₁₄H₁₄O und C₁₀H₁₈O. Im Protokoll steht nur „29 Kugeln\". Reicht der Eintrag für eine eindeutige Wahl? Belege dein Urteil mit beiden Rechnungen. Schlage eine einzige weitere Zählung vor und gib für jede Karte das erwartete Ergebnis an.\n\n**B · Ein Foto für den Katalog.**\n\nAuf dem Foto stehen zwei getrennte, vollständige Modelle mit den Karten C₇H₈ und C₈H₁₆. Ein Entwurf für den Bildtext lautet: „Zusammen 15 Kugeln mit C und 24 mit H. Das Foto zeigt also ein Molekül C₁₅H₂₄.\"\n\nPrüfe die Rechnung und den Schluss. Schreibe einen passenden Bildtext, der erklärt, worauf es beim Zählen ankommt.\n\n---\n\nDu kannst schriftlich oder gesprochen antworten. Wenn du alles bearbeitet hast, schick deine Abgabe als eine vollständige Antwort ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e46ebb02-7e0c-5390-8371-34ff99d852b0"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "80faeab7-6e99-55d4-ad87-094f69a3442e"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "coach",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "e46ebb02-7e0c-5390-8371-34ff99d852b0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 2.1
+   }
+  }
+ ]
+}

@@ -1355,6 +1355,16 @@ export const routeProfileDefinitions: RouteProfile[] = [
     label: 'Sekundarstufe II',
     motivationAnchorGoalIds: [CANONICAL_GYM_CHEMISTRY_MOTIVATION_GOAL_ID],
     terminalAutonomyClusterIds: CANONICAL_GYM_CHEMISTRY_SEK2_PRACTICE_CLUSTER_IDS,
+    // Topics that only some Länder name end in the closing task of their block, which stands beside its
+    // goals in the subject catalog and not in the collection of Abitur tasks.
+    terminalAutonomyGoalIds: [
+      '0a4005c5-e33d-597e-8657-395931ce33ab',
+      'b9a86e4c-46c6-5c97-9541-17c3d9ea3548',
+      '587122b2-9918-51a4-a21c-e8a911ac83f1',
+      '404ac698-bd44-5231-b126-6ac6c6f92bc6',
+      'fe18fe15-d5ab-55df-aa6d-0fbd07734ea7',
+      'ddf1d43e-dbfe-5382-a32a-5261240016c4',
+    ],
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymChemistrySek2Goal(goal)
       && !isMemoryGoal(goal)
