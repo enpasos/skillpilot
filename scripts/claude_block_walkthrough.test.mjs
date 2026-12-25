@@ -1326,6 +1326,12 @@ test('a closing task of words needs a worked hand-in and stays free of its solut
   assert.equal(judge('Das Gas trübt es, weil ein Niederschlag entsteht. '.repeat(6)).phases.assessment.observed, false, 'no declared hand-in')
   assert.equal(judge(work, [WORD_TASK.split('\n\n')[0]]).phases.assessment.observed, false, 'half of the task')
   assert.match(judge(work, [`${WORD_TASK}\n\n${solution}`]).reasons.join(' '), /solution was shown/u)
+  // The skill lets the coach name the maximum and keep the pass mark back, so that sentence of the task may be missing.
+  for (const mark of ['Zum Bestehen brauchst du $10$ von $12$ Punkten.', 'Bestanden ab $10{,}5$ von $12$ Punkten.']) {
+    const marked = examSnippets({ ...course, goals: new Map([['t', { id: 't', examData: { taskContent: `${WORD_TASK}\n\nJeder Teil zählt $6$ Punkte. ${mark} Du kannst alles als Text abgeben.`, solutionContent: solution } }]]) }, 't', 'de')
+    assert.equal(judge(work, [`Maximal 12 Punkte, je Teil 6.\n\n${WORD_TASK}`], marked).result, 'confirmed', mark)
+    for (const part of WORD_TASK.split('\n\n')) assert.equal(judge(work, [part], marked).phases.assessment.observed, false, 'half of the task')
+  }
   assert.equal(judge(work, [WORD_TASK], { taskSnippets: mathSnippets(WORD_TASK) }).phases.assessment.observed, false, 'a course read by its formulas still needs mathematical work')
 })
 

@@ -325,6 +325,10 @@ const plainText = text => String(text ?? '').replace(INDEX_PATTERN, char => INDE
   .replace(/\\(?:begin|end)\{[a-z*]+\}(?:\{[lcr|\s]*\})?|\\[a-zA-Z]+/gu, ' ').toLowerCase()
 const lettersOnly = text => plainText(text).replace(/[^\p{L}\p{N}]/gu, '')
 
+/** The coach names at most the maximum score before the hand-in (exam rule of the skill), so a task is whole without the
+ * sentence on its pass mark. */
+const withoutPassMark = text => String(text ?? '').replace(/(?<!\p{L})(?:Zum Bestehen|Bestanden ab|To pass)(?!\p{L})[^.!?\n]*[.!?]/giu, '')
+
 /** The word groups of a text, paragraph by paragraph. */
 export function wordGroups(text) {
   return String(text ?? '').split(/\n\s*\n/u).map(paragraph => {
@@ -1516,7 +1520,7 @@ export function examSnippets(course, taskId, locale) {
   const shown = course.school ? lettersOnly(text('taskContent')) : null
   return {
     taskSnippets, solutionSnippets: mathSnippets(text('solutionContent')).filter(snippet => !taskSnippets.includes(snippet)),
-    ...(course.school ? { words: { task: wordGroups(text('taskContent')), solution: unique(wordGroups(text('solutionContent')).flat()).filter(group => !shown.includes(group)) } } : {}),
+    ...(course.school ? { words: { task: wordGroups(withoutPassMark(text('taskContent'))), solution: unique(wordGroups(text('solutionContent')).flat()).filter(group => !shown.includes(group)) } } : {}),
   }
 }
 
