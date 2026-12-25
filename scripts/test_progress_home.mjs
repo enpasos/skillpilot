@@ -123,7 +123,7 @@ try {
     let response = base
     await page.route('**/*',route=>{
       const target = route.request().url()
-      if (target === url || target === url+'?kurs=lineare-algebra') return route.fulfill({contentType:'text/html',body:pageHtml})
+      if ([url, url+'?kurs=chemie', url+'?kurs=lineare-algebra'].includes(target)) return route.fulfill({contentType:'text/html',body:pageHtml})
       if (target === url+'data.json') return route.fulfill({json:response,status:response.root?200:202})
       const katexFile = target.startsWith(url+'katex/') && target.slice((url+'katex/').length)
       if (katexFile && /^[\w-]+(?:\/\w[\w.-]*|\.[\w.-]+)$/.test(katexFile)) return route.fulfill({path:katexDist+katexFile})
@@ -228,7 +228,10 @@ try {
       assert.ok(await page.getByText('E · Mechanik',{exact:true}).isVisible())
       response = {root:null,refreshing:true}
       await page.reload()
-      await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('erste Messung'))
+      await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('erste Messung läuft. Der Stand'))
+      response = {root:null,refreshing:true,measuring:{step:1,done:20,total:396}}
+      await page.evaluate(()=>refresh())
+      assert.match(await page.locator('#message').innerText(),/erste Messung läuft: Schritt 1 von 2, 20 von 396 Ständen/)
       assert.ok(await page.locator('#report').isHidden())
       response = structuredClone(base)
       response.sprints.current.goals[1].status = 'im Plan'
@@ -359,8 +362,8 @@ try {
     const block = {id:'a',subject:'M',term:'8',name:'Prisma <img src=x>',question:'Wie groß ist es?',
       state:1,targets:2,met:['closing'],missing:['lesson']}
     const milestone = {name:'Etappe 1',note:'Oberstufe',total:2,m9:0,read:0,complete:0,tasks:1,lessons:0,left:2,eta:null,needs:14}
-    const school = {day:'2026-12-23',blocks:[block,{...block,id:'b',subject:'P',term:'frei',name:'Tragfläche',state:0,met:[]}],
-      pace:{done:4,days:2,since:'2026-12-22',known:false},rule:{sample:5,days:3,reach:10},
+    const school = {subjects:{M:'Mathematik',P:'Physik'},day:'2026-12-23',blocks:[block,{...block,id:'b',subject:'P',term:'frei',name:'Tragfläche',state:0,met:[]}],
+      pace:{done:4,days:2,since:'2026-12-22',known:false,goal:3},rule:{sample:5,days:3,reach:10},
       packages:[{...milestone,name:'Erstes Paket',blocks:['a']},{...milestone,name:'Zweites Paket',blocks:['b']}],
       stages:[milestone],total:{...milestone,name:'Beide Fächer auf M9'},work:null}
     response = {...measured,school}
@@ -397,6 +400,31 @@ try {
     await page.evaluate(()=>refresh())
     assert.equal(await deadline.inputValue(),'2026-12-24')
     await fits()
+
+    // Chemistry has the same page with its own subject and pace. Its forecast includes the walk in the chat.
+    assert.ok(await page.locator('#courses [data-course=chemistry]').isHidden())
+    const read = {...block,id:'c',subject:'C',term:'Q1',name:'Vom Monomer zum Kunststoff',met:['path','closing','level','acceptance'],missing:[]}
+    const part = {...milestone,name:'Grundkurs, Q1 bis Q3',note:'',m9:1,read:2,left:1,blocks:['c','d'],needs:3}
+    response = {...response,chemistry:{...school,subjects:{C:'Chemie'},blocks:[{...read,state:3},{...read,id:'d',state:4,met:[...read.met,'chat']}],
+      pace:{done:1,days:2,since:'2026-12-23',known:false,goal:4},packages:[part],stages:[part],total:{...part,name:'Chemie auf M9'},work:null}}
+    await page.goto(url+'?kurs=chemie')
+    await page.locator('#pace').waitFor()
+    assert.equal(await page.locator('h1').innerText(),'Chemie')
+    assert.equal(await page.locator('#courses [aria-current]').innerText(),'Chemie')
+    assert.match(await page.locator('#overview').innerText(),/1 von 2\s+Bausteinen auf M9.*Chemie · 2.*Q1/s)
+    assert.doesNotMatch(await page.locator('#overview').innerText(),/Mathematik|Physik|Klasse/)
+    assert.equal(await page.locator('#overview button[data-block]').count(),2)
+    assert.match(await page.locator('#pace').innerText(),/ab 3 Bausteinen auf M9/)
+    assert.match(await page.locator('#pace-note').innerText(),/1 Baustein in 2 Tagen auf M9 gebracht/)
+    await page.locator('#overview button[data-block]').first().click()
+    assert.match(await page.locator('#block-info').innerText(),/geprüft, Chat fehlt.*vollständig ✓.*offen: 4 · Im Chat durchgespielt/s)
+    await fits()
+    Object.assign(response.chemistry.pace,{done:4})
+    await page.evaluate(()=>refresh())
+    assert.match(await page.locator('#pace').innerText(),/noch nicht abschätzbar\s+ab 3 Tagen/)
+    await page.goto(url)
+    await page.locator('#pace').waitFor()
+    assert.equal(await page.locator('#courses [aria-current]').innerText(),'Mathematik und Physik')
 
     // The local work note never changes either the main counts or the central course award.
     const m9Criteria = Object.fromEntries(['path','closing','level','chat','acceptance'].map(key=>[key,{met:true,findings:[]}]))

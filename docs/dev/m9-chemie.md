@@ -17,6 +17,8 @@ Seit dem 24. Dezember 2026 sind alle 247 Bausteine gebaut. Jedes der 456 Lernzie
 | Erweiterungen | 85 | 156 |
 | **Summe** | **247** | **456** |
 
+Das lokale Dashboard zeigt unter „Chemie“, welche Bausteine M9 haben, was den übrigen fehlt und wann der Kurs bei gleichbleibendem Tempo fertig wäre. Gestartet wird es mit `python3 scripts/progress_dashboard.py`, die Seite steht dann unter `http://127.0.0.1:8770/?kurs=chemie`. Das Tempo zählt nur Bausteine mit M9, denn in Chemie fehlt allein der Durchlauf im Chat.
+
 Die Abschlussaufgaben haben 12 oder 20 Punkte und sind ab 10 oder 17 Punkten bestanden. 71 ältere Aufgaben bleiben als zusätzliche Übung im Kurs. 64 von ihnen verlangen noch alle Punkte.
 
 ## 2. Wie der Kurs aufgebaut ist

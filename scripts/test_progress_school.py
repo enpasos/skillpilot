@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The M9 view of both school subjects: states, honest forecasts and the local note."""
+"""The M9 view of the school subjects: states, honest forecasts and the local note."""
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
@@ -9,8 +9,8 @@ from unittest.mock import Mock
 
 from progress_linear_algebra import CRITERIA
 from progress_overview import BERLIN, COURSES
-from progress_school import (COMPLETE, EMPTY, M9, PACKAGES, READ, STAGES, STARTED, STATUS, school, state,
-                             work_note)
+from progress_school import (CHEMISTRY, CHEMISTRY_PARTS, COMPLETE, EMPTY, M9, PACKAGES, READ, STAGES, STARTED, STATUS,
+                             chemistry, school, state, work_note)
 
 ALL = {"closingTask", "lesson", "exercise"}
 FOUR = [c for c in CRITERIA if c != "chat"]
@@ -72,6 +72,36 @@ class SchoolTest(TestCase):
         self.confirm(2, CRITERIA)
         package = self.get()["packages"][0]
         self.assertEqual((2, 2, 0, None, None), tuple(package[k] for k in ("m9", "read", "left", "eta", "needs")))
+
+    def test_chemistry_has_a_page_and_a_pace_of_its_own(self):
+        self.confirm(8)
+        alone = self.get()
+        terms = (("8", "I"), ("8", "I"), ("E1", "E"), ("Q1", "G"), ("Q1", "L"), ("frei", "X"))
+        course = dict(subject="chemie", blocks=[
+            dict(id=f"C{i}", title=f"C{i}", question="?", goalIds=["g"], term=term, level=level)
+            for i, (term, level) in enumerate(terms * 5)])
+        # All blocks are read. The walk in the chat is confirmed for the first six.
+        report = dict(subject="chemie", buildingBlocks=[
+            dict(unitId=b["id"], met=list(CRITERIA if i < 6 else FOUR), missing=[])
+            for i, b in enumerate(course["blocks"])])
+        files = {STATUS: dict(courses=[*self.reports.values(), report]), PACKAGES: self.plan, CHEMISTRY["C"]: course,
+                 **{COURSES[c]: self.courses[c] for c in COURSES}}
+        objects = Mock(read=lambda k: json.dumps(files[k.split(":", 1)[1]]).encode())
+        page = chemistry("now", self.now, objects)
+        self.assertEqual((30, 30, 6, 24), tuple(page["total"][k] for k in ("total", "read", "m9", "left")))
+        self.assertEqual((6, 4), (page["pace"]["done"], page["pace"]["days"]))
+        self.assertEqual((self.now.date() + timedelta(days=round(24*4/6))).isoformat(), page["total"]["eta"])
+        self.assertEqual([("Klasse 8", "", 10), ("E1", "", 5), ("Q1", "Grundkurs 5, Leistungskurs 5", 10),
+                          ("Erweiterungen", "", 5)], [(m["name"], m["note"], m["total"]) for m in page["stages"]])
+        self.assertEqual([*CHEMISTRY_PARTS.values()], [m["name"] for m in page["packages"]])
+        # Neither forecast changes the other, and a commit without the course has no page.
+        self.assertEqual(alone, school("now", self.now, objects))
+        self.assertIsNone(chemistry("old", self.now, Mock(read=lambda _: None)))
+
+    def test_every_published_chemistry_block_belongs_to_one_part(self):
+        root = Path(__file__).resolve().parents[1]
+        levels = [b["level"] for b in json.loads((root / CHEMISTRY["C"]).read_bytes())["blocks"]]
+        self.assertEqual(set(CHEMISTRY_PARTS), set(levels))
 
     def test_the_plan_and_the_report_must_match_the_courses(self):
         self.plan["packages"][1]["blocks"] = ["M0"]

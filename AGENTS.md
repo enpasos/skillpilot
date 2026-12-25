@@ -117,7 +117,7 @@ knowledge, the path reading and the approval also to the idea comics). CI
 keeps only the report current and never stops a change because a block loses
 M9. Linear Algebra, the lead course, is the first course with M9
 (22 December 2026): all 38 blocks and both walks of the whole path in chat; the dashboard
-(`?kurs=lineare-algebra`) shows per block what is there and what is missing,
+(`?kurs=lineare-algebra`, for Chemistry `?kurs=chemie`) shows per block what is there and what is missing,
 and the home page and its measure stay (18 December 2026). Read an earlier decision
 that names M8 as the target for reviewed units as M9. Confirmed sprint goals
 and the dashboard keep their measure until the Product Owner changes it.
