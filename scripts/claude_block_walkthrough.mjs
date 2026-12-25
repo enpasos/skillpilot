@@ -98,6 +98,7 @@ export function validateWalkthroughConfig(config) {
   for (const [key, low, high] of [['maxTurnsPerSession', 10, 80], ['stallTurns', 3, 12], ['escalationTurns', 1, 8]]) assert.ok(Number.isSafeInteger(walk[key]) && walk[key] >= low && walk[key] <= high, `Invalid walk.${key}`)
   assert.ok(Number.isFinite(walk.maxUsd) && walk.maxUsd > 0 && walk.maxUsd <= 400, 'Invalid walk.maxUsd')
   assert.ok(typeof walk.leaveText === 'string' && walk.leaveText.trim().length >= 10, 'walk.leaveText is missing')
+  assert.ok(typeof walk.leaveForText === 'string' && walk.leaveForText.split('{title}').length === 2, 'walk.leaveForText must name the next goal once as {title}')
   const { research } = config
   if (research) {
     assert.ok(typeof research.persona === 'string' && research.persona.trim().length >= 100, 'research.persona is missing')
@@ -485,6 +486,7 @@ function reportedScores(text, maxPoints) {
   })
   const scores = new Set()
   const unlabeled = new Set()
+  const retold = new Set()
   let wrongScale = inconsistent
   const deductions = []
   const points = /(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:(?:(?:Punkte?|points?)\s+)?(?:von|\/|of|out of|aus)\s*(?:den\s+|insgesamt\s+|möglichen\s+|maximal\s+)*(\d+(?:[.,]\d+)?)(?:\s*(?:Punkt(?:e[n]?)?|points?)\b)?|(?:Punkt(?:e[n]?)?|points?)\b)/giu
@@ -545,8 +547,8 @@ function reportedScores(text, maxPoints) {
       if (/\b(?:Abzug|deduction)\s*[:=]?\s*$/iu.test(before) || /^\s*(?:Abzug|deducted)\b/iu.test(suffix)) continue
       if (!explicit && /(?:\bhier|dafür|an dieser Stelle|for this step)\b/iu.test(before)) continue
       // "Du hast die Gleichungen umgeformt (1,5/1,5)" gives a subscore for that step.
-      const personal = /\b(?:du\s+(?:hast|erhältst|erreichst|bekommst|erzielst)|you\s+(?:got|earned|scored))\b/iu
-      const result = explicit || (personal.test(before) && (!/\(\s*$/u.test(prefix) || /(?:hast|erhältst|erreichst|bekommst|erzielst|got|earned|scored|bestanden)\s*:?\s*$/iu.test(before)))
+      const personal = /\b(?:du\s+(?:hast|erhältst|erreichst|bekommst|erzielst|kommst\s+auf)|you\s+(?:got|earned|scored))\b/iu
+      const result = explicit || (personal.test(before) && (!/\(\s*$/u.test(prefix) || /(?:hast|erhältst|erreichst|bekommst|erzielst|kommst\s+auf|got|earned|scored|bestanden)\s*:?\s*$/iu.test(before)))
         || /\b(?:bestanden\s+mit|passed\s+with|das\s+(?:sind|ergibt))\s*$/iu.test(before)
         || (/^\s*(?:[-+•]\s+)?$/u.test(before) && /^\s*(?:nicht\s+|not\s+)?(?:bestanden|passed|failed)\b/iu.test(after))
         || /^\s*(?:erreicht|erzielt|bekommen|geschafft|earned|scored)\b/iu.test(after)
@@ -555,12 +557,17 @@ function reportedScores(text, maxPoints) {
         continue
       }
       if (match[2] !== undefined) {
-        if (number(match[2]) === maxPoints) scores.add(number(match[1]))
+        // "Allein reicht das noch nicht (13/12)" retells a number of the task: a fraction among the words of a sentence, without the word points.
+        const inSentence = !result && !/(?:Punkt|point)/iu.test(match[0]) && !/:\s*$/u.test(before)
+          && /\p{L}{2}/u.test(before + after.replace(/^\s*(?:nicht\s+|not\s+)?(?:bestanden|passed|failed)\b/iu, ''))
+        if (number(match[2]) === maxPoints) (inSentence ? retold : scores).add(number(match[1]))
         else if (result) wrongScale = true
       } else if (result) scores.add(number(match[1]))
       else if (/^\s*(?:[-+•]\s+)?$/u.test(before) && (!after.trim() || /^\s*\(/u.test(suffix))) unlabeled.add(number(match[1]))
     }
   }
+  // Where the grading names no other total, such a fraction is its mark.
+  if (!scores.size) for (const mark of retold) scores.add(mark)
   return { scores, unlabeled, wrongScale, stepPoints, deductions, parts }
 }
 

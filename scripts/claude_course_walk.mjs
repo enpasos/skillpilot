@@ -10,9 +10,10 @@
  * With `--course <subject>` the learner walks a half-year or grade of a school course (`--term`, from Q1 on with `--level`)
  * or the named building blocks (`--blocks`) instead. It starts with the results the selected blocks need from outside, its
  * learning focus is their section of the view, and it pauses once in the middle of every block. The order of the blocks is
- * the backend's choice. A further goal of that section that it cannot finish in chat it leaves open. Every block is judged
- * on its own turns: a confirmed one gets its own evidence file, also when another block failed. The files wait beside the
- * state until `record` enters them into the register of the subject.
+ * the backend's choice. A further goal of that section that it cannot finish in chat, such as an exam that asks for a photo of
+ * a drawing, it leaves open and asks for the next goal of a block on offer by its title. Every block is judged on its own
+ * turns: a confirmed one gets its own evidence file, also when another block failed. The files wait beside the state until
+ * `record` enters them into the register of the subject.
  *
  * Test-only; never imported by the runtime. It drives its chats with the ChatDriver of scripts/claude_block_walkthrough.mjs
  * (headless Claude Code with the published plugin files against the local test backend; see that file for the layer).
@@ -320,6 +321,15 @@ export function nextAction({ plan, before, turns, paused, stall, walk, costUsd, 
   const left = turns.at(-1)?.step === 'leave'
   if (plan.selection && active && !plan.blockOf.has(active) && !left && turnsAt(active) > walk.stallTurns) return { action: 'leave' }
   return { action: 'learner', escalate: left || stall >= walk.stallTurns }
+}
+
+/**
+ * What the learner writes when it leaves a further goal open: the next goal of a block by its title where one is on offer.
+ * Without a title the coach may name another further goal, and with AutoPilot the backend goes back to the one left open.
+ */
+export function leaveMessage({ plan, latest, walk, title }) {
+  const next = plan.targetGoalIds.find(goalId => !mastered(latest).has(goalId) && goalId !== latest?.activeGoalId && latest?.frontierGoalIds?.includes(goalId))
+  return next ? walk.leaveForText.replace('{title}', () => title(next)) : walk.leaveText
 }
 
 // --- Judging the recorded walk (pure) --------------------------------------------------------------
@@ -785,7 +795,7 @@ async function walkConversation({ driver, store, plan, walkthrough, control, log
         break
       }
       const costBefore = driver.learnerCostUsd
-      const turn = decision.action === 'leave' ? await driver.say(conversation, 'leave', walk.leaveText)
+      const turn = decision.action === 'leave' ? await driver.say(conversation, 'leave', leaveMessage({ plan, latest: previous, walk, title }))
         : await driver.simulated(conversation, decision.escalate ? 'escalation' : 'walk', { persona: decision.escalate ? walkthrough.persona : walk.persona, visibleConversations: [conversation] })
       turn.learnerUsd = driver.learnerCostUsd - costBefore
       if (decision.action !== 'leave') turn.learnerTokens = driver.learnerTokens
@@ -855,7 +865,7 @@ export function blockEvidenceDocument({ verdict, mode, course, plan, bindings, h
       restoredResults: header.restored.length, restoredOpenings: plan.learner.openingIds,
       routes: ['PUT /api/ui/learners/{id}/preferences (AutoPilot)', 'PUT /api/ui/learners/{id}/planned (the learning focus)', 'POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)', 'GET /api/ui/learners/{id}/state (the Cockpit before each "Lernen starten")', 'POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)'],
       readsBetweenTurns: 'GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects',
-      learnerMessages: 'a plain "weiter" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open',
+      learnerMessages: 'a plain "weiter" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title',
       learnerModelSees: `its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog${researchNote(mine)}`,
       cardComponent: `the headless host shows no component: the program rated the cards a coach opened as "${CARD_RATING}" in the learner's place`,
       transcriptOrder: 'only the turns of this block, numbered as in the walk; order lists the coach\'s texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length',
