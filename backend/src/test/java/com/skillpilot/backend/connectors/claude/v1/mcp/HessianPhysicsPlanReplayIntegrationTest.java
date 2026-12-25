@@ -393,15 +393,16 @@ class HessianPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
                 var expected = new java.util.LinkedHashSet<>(block.atomicGoalIds());
                 expected.addAll(DIODE_TASKS);
                 if (diodes) expected.remove(SEMICONDUCTOR_PREPARATIONS.getFirst());
-                // Conduction in solids builds on the lower-stage goal on conductors and insulators (25 December 2026).
-                else expected.add(CONDUCTORS_AND_INSULATORS);
+                // Conduction in solids builds on the lower-stage goal on conductors and insulators (25 December 2026). A
+                // view of the upper stage only prepares it here; a view of both stages holds it in the lower stage.
+                else if ("SekII".equals(stage)) expected.add(CONDUCTORS_AND_INSULATORS);
                 if (section.equals("learner/physics-q4")) {
                     assertThat(block.atomicGoalIds()).contains(SINGLE_PHOTON_INTERFERENCE, DELAYED_CHOICE_LEISTUNGSKURS)
                             .doesNotContain(BELL_CORRELATION_TASK_SINCE_459, SOLAR_CELL_FLASH_TASK);
                     // A new selection of Q4 takes the Bell task and the solar cell flash task in every course.
                     expected.add(BELL_CORRELATION_TASK_SINCE_459);
                     expected.add(SOLAR_CELL_FLASH_TASK);
-                    expected.add(HEAT_TRANSFER);
+                    if ("SekII".equals(stage)) expected.add(HEAT_TRANSFER);
                     if ("GK".equals(course)) {
                         expected.add(RELATIVITY_TASK_GRUNDKURS_SINCE_428);
                         // A fresh Grundkurs plan can now reach the two-path interferometer without the LK experiment.

@@ -2094,6 +2094,33 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     published = CIRCUITS.source(view)
                     self.assertNotIn(ESSENTIALS, authoring.graph.role_atoms(published)["target"])
 
+    def test_a_corrected_prerequisite_has_one_checked_receipt_per_land_view(self):
+        from generate_physics_circuit_places import fingerprint, revisions, settle_revisions, undo
+        receipts = revisions()
+        views = {view["viewId"]: view for view in self.views.values()}
+        self.assertTrue(receipts)
+        self.assertTrue(all(views[key]["scope"].get("jurisdiction") for key in receipts))
+        for key, receipt in receipts.items():
+            with self.subTest(view=key):
+                view = views[key]
+                published = undo(view, receipt)
+                self.assertEqual(fingerprint(published), receipt["beforeSha256"])
+                # Only preparations and their order may differ. The targets of the course stay.
+                targets = [authoring.graph.role_atoms(v)["target"] - {"d01eab0c-35d5-5b3f-b683-4e591dc19b00"}
+                           for v in (view, published)]
+                self.assertEqual(*targets)
+        key, receipt = next((k, r) for k, r in receipts.items() if r["inserted"])
+        view = views[key]
+        with self.assertRaisesRegex(ValueError, "Invalid circuit edition in " + key):
+            undo(view, dict(receipt, inserted=receipt["inserted"][1:]))
+        with self.assertRaisesRegex(ValueError, "Invalid circuit places in " + key):
+            undo(view, dict(receipt, inserted=[*receipt["inserted"], 10 ** 6]))
+        settle_revisions({key: receipt})
+        for stale in (None, dict(receipt, inserted=receipt["inserted"][1:])):
+            with self.assertRaisesRegex(ValueError, "Stale receipts of corrected Physics prerequisites"):
+                settle_revisions({key: stale})
+        self.assertEqual(revisions(), receipts)
+
     def test_rolling_cart_opens_only_the_local_motion_core(self):
         intro = CART_OPENING
         tangent = "bf8517a9-142b-5789-826a-767f3b277998"

@@ -97,6 +97,9 @@ class MathPhysicsPlanReplayIntegrationTest extends HessianPlanReplaySupport {
             added.add("627f0953-1c61-5215-922e-158b39b78428");
             // Without Sek I, resistance has its first learning place before the capacitor.
             added.add("14fc5a25-0c9b-510f-8bdc-b3ec14704d07");
+            // Four lower-stage foundations of force and field get their first learning place there too (25 December 2026).
+            added.addAll(List.of("af0e2efb-f634-5f2d-abea-b2e1a67a2894", "9c328f68-41ed-55dd-9e02-34414a6246f2",
+                    "67ffd0f0-a5ab-518f-8c45-4c0e7eb18390", "f778a659-1467-4aa7-97b2-bed78c530634"));
 
             // The cart now has its own unit. The subject opening, reading diagrams and the
             // subsequent acceleration goal belong directly to Q11, outside induction as well.

@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-24T22:21:33.675Z
+Generated: 2026-12-25T02:57:57.095Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -16,11 +16,11 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Alle Ziele in der Landschaft | 1040 |
-| Atomare Ziele im Visualisierungs-Scope | 509 |
-| Ziele mit primaerem Visualisierungslink | 509 |
+| Alle Ziele in der Landschaft | 1115 |
+| Atomare Ziele im Visualisierungs-Scope | 510 |
+| Ziele mit primaerem Visualisierungslink | 510 |
 | Coverage | 100.0% |
-| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 509 |
+| Durch Asset oder dokumentierte Deferred-Entscheidung erfasste Ziele | 510 |
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
@@ -30,15 +30,15 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 42 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 43 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 91 |
-| `pilot` | 418 |
+| `accepted` | 78 |
+| `pilot` | 432 |
 
 ## Ledger Decisions
 
@@ -166,10 +166,10 @@ Keine Eintraege.
 | `16b94a12-ecc5-5b5c-85b6-87b4290bebf8` | Halbwertszeit radioaktiver Stoffe deuten | `pilot` | `deferred_provider_limitation` |
 | `25d91cc0-d84c-5522-86b5-fdff73264f08` | Ionisierende Strahlung mit geeigneten Detektoren nachweisen | `pilot` | `deferred_provider_limitation` |
 | `73d52175-f28e-5046-8193-9212da8d0ce9` | Laden und Entladen eines Kondensators mit Exponentialfunktionen beschreiben | `pilot` | - |
+| `de332859-9dbb-5f0f-87ec-f9e1dc174332` | Luftwiderstand als Kraft gegen die Bewegung relativ zur Luft deuten | `pilot` | - |
 | `13b338eb-f761-5817-9058-11043b9cb253` | Messwertänderungen pro Zeitintervall bestimmen | `accepted` | - |
-| `fb45c7a0-61e2-553b-aeac-5c815b1870b7` | Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen | `pilot` | - |
 
-Weitere 12 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 13 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
