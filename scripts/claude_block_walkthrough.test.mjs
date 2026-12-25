@@ -251,9 +251,15 @@ test('the learner model reads only the visible conversation, its card practice a
     { events: [{ type: 'user', text: `Start ${session}` }, { type: 'tool', name: 'get_skillpilot_coach_context', resultPreview: 'solution' }, { type: 'assistant', text: 'Hallo' }] },
     { events: [{ type: 'assistant', text: 'Karten sind fällig.' }, { type: 'component', cardsRated: 3 }] },
   ]
-  const transcript = renderLearnerTranscript(conversations, [[session, '[learning-session]']])
+  const secrets = [[session, '[learning-session]']]
+  const texts = renderLearnerTranscript(conversations, secrets)
+  const transcript = texts.join('')
   assert.ok(!transcript.includes(session) && !transcript.includes('solution'))
   assert.match(transcript, /Früheres Gespräch \(beendet\):[\s\S]*Ich: Start \[learning-session\][\s\S]*Coach: Hallo[\s\S]*Aktuelles Gespräch:[\s\S]*3 Lernkarten geübt/u)
+  // The next request begins with exactly the texts of this one, so the model reads them from the prompt cache.
+  const later = [conversations[0], { events: [...conversations[1].events, { type: 'user', text: 'weiter' }, { type: 'assistant', text: 'Gern.' }] }]
+  assert.deepEqual(renderLearnerTranscript(later, secrets), [...texts, '\n\nIch: weiter', '\n\nCoach: Gern.'])
+  assert.deepEqual(renderLearnerTranscript([conversations[1]]).slice(1), ['\n\nCoach: Karten sind fällig.', '\n\nIch (im Lernkarten-Fenster, nicht im Chat): 3 Lernkarten geübt und bewertet.'])
 })
 
 test('the private note of a planned slip is split off and never sent', () => {
@@ -1243,7 +1249,8 @@ test('the learner reads the PDF files its task links as text, and only for that 
 let input = ''
 process.stdin.on('data', chunk => { input += chunk })
 process.stdin.on('end', () => {
-  const text = JSON.stringify([input.includes('https://example.org/a.pdf'), input.includes('Talkum'), input.trim().endsWith('der lernenden Person.')])
+  const told = process.argv[process.argv.indexOf('--system-prompt') + 1]
+  const text = JSON.stringify([input.includes('https://example.org/a.pdf'), input.includes('Talkum'), told.startsWith('Lernende Person') && told.includes('die nächste Nachricht der lernenden Person')])
   for (const raw of [{ type: 'system', subtype: 'init', model: 'any' }, { type: 'assistant', message: { model: 'any', content: [{ type: 'text', text }] } },
     { type: 'result', subtype: 'success', result: text, stop_reason: 'end_turn', modelUsage: { any: { outputTokens: 2 } } }]) process.stdout.write(JSON.stringify(raw) + '\\n')
 })

@@ -188,12 +188,20 @@ export function contextOffer(payload) {
 
 const CUT_SHORT = new Set(['max_tokens', 'model_context_window_exceeded'])
 
+/** The tokens of a host process so far by their price: fresh input, read from the cache, written to it, and output. */
+function tokensOf(result) {
+  const models = Object.values(result.modelUsage ?? {})
+  if (!models.length) return null
+  const sum = key => models.reduce((total, usage) => total + (Number.isFinite(usage?.[key]) ? usage[key] : 0), 0)
+  return { fresh: sum('inputTokens'), read: sum('cacheReadInputTokens'), written: sum('cacheCreationInputTokens'), output: sum('outputTokens') }
+}
+
 /** Turns the host's stream-json lines into the small event model the checks read. */
 export function createEventCollector(candidateName, onRateLimit) {
   const prefix = `mcp__plugin_${candidateName}_${CONNECTOR_SERVER}__`
   const pending = new Map()
   const replyModels = new Map()
-  const collector = { events: [], host: null, permissionDenials: [], costUsd: 0, results: [] }
+  const collector = { events: [], host: null, permissionDenials: [], costUsd: 0, tokens: null, results: [] }
   // The host's init names its configuration. Bind the actual text and tool calls of each turn as well.
   collector.replyModel = (turnId, expected) => {
     const models = replyModels.get(turnId)
@@ -258,6 +266,7 @@ export function createEventCollector(candidateName, onRateLimit) {
     }
     if (raw.type === 'result') {
       if (Number.isFinite(raw.total_cost_usd)) collector.costUsd = Math.max(collector.costUsd, raw.total_cost_usd)
+      collector.tokens = tokensOf(raw) ?? collector.tokens
       collector.permissionDenials.push(...(raw.permission_denials ?? []).map(denial => ({ turnId, tool: denial.tool_name ?? null })))
       const result = { turnId, subtype: raw.subtype, isError: raw.is_error === true, hostTurns: raw.num_turns ?? null }
       if (CUT_SHORT.has(raw.stop_reason)) result.cutShort = raw.stop_reason
@@ -274,7 +283,10 @@ export function createEventCollector(candidateName, onRateLimit) {
  * limit keeps the coach context of a long closing task inside the conversation, as in the real host. */
 // Observed with Claude Code 2.1.332: the notice stands at the start of the result, before any connector text.
 const HOST_STORED_RESULT = /^<persisted-output>\nOutput too large \([^)\n]*\)\. Full output saved to: (\/[^\n]*\/tool-results\/[A-Za-z0-9_-]+\.(?:json|txt))\n/u
-const HOST_ENVIRONMENT = { ENABLE_CLAUDEAI_MCP_SERVERS: 'false', MAX_MCP_OUTPUT_TOKENS: '120000' }
+// The turns of a conversation follow each other within seconds. A cache entry of five minutes always holds, and writing it costs
+// 1.25 times the input price instead of twice for the hour that Claude Code asks for otherwise.
+const SHORT_CACHE = { FORCE_PROMPT_CACHING_5M: '1' }
+const HOST_ENVIRONMENT = { ENABLE_CLAUDEAI_MCP_SERVERS: 'false', MAX_MCP_OUTPUT_TOKENS: '120000', ...SHORT_CACHE }
 
 export class HostSession {
   constructor({ cli, model, pluginDirectory, workspace, systemPrompt, maxBudgetUsd, candidate, turnTimeoutMs, onRateLimit }) {
@@ -357,15 +369,18 @@ export const LEARNER_RESEARCH_TOOLS = ['WebSearch', 'WebFetch']
 /**
  * The simulated learner is a separate model call without plugin or connector. It has no tools either, unless its task asks
  * for `research`: then it reads the public web except `research.blockedDomains`, and the reply names what it looked up.
+ * A `transcript` in separate texts, of which a later call only adds more at the end, is read from the prompt cache up to there.
  */
 export function learnerSay({ cli, model, persona, transcript, workspace, timeoutMs, maxCharacters = 4000, requireComplete = false, onRateLimit, research = null }) {
   return new Promise((resolveSay, rejectSay) => {
     assert.ok(!research || requireComplete, 'Research needs the learner stream')
-    const format = requireComplete ? ['--output-format', 'stream-json', '--verbose'] : ['--output-format', 'json']
+    const texts = Array.isArray(transcript)
+    assert.ok(!texts || (requireComplete && transcript.length), 'A transcript in separate texts needs the learner stream')
+    const format = requireComplete ? ['--output-format', 'stream-json', '--verbose', ...(texts ? ['--input-format', 'stream-json'] : [])] : ['--output-format', 'json']
     const tools = research ? ['--tools', LEARNER_RESEARCH_TOOLS.join(','), '--allowedTools', LEARNER_RESEARCH_TOOLS.join(','),
       '--disallowedTools', research.blockedDomains.map(domain => `WebFetch(domain:${domain})`).join(',')] : ['--tools', '']
     const child = spawn(cli.path, ['-p', '--model', model, '--system-prompt', persona, ...tools, '--setting-sources', 'project', '--strict-mcp-config', '--no-session-persistence', ...format, '--max-budget-usd', '1'],
-      { cwd: workspace, env: childEnvironment(process.env, { ENABLE_CLAUDEAI_MCP_SERVERS: 'false' }), stdio: ['pipe', 'pipe', 'ignore'] })
+      { cwd: workspace, env: childEnvironment(process.env, { ENABLE_CLAUDEAI_MCP_SERVERS: 'false', ...SHORT_CACHE }), stdio: ['pipe', 'pipe', 'ignore'] })
     let output = ''
     const timer = setTimeout(() => { child.kill(); rejectSay(new Error('Simulated learner timed out')) }, timeoutMs)
     child.stdout.setEncoding('utf8').on('data', chunk => { output += chunk })
@@ -381,14 +396,15 @@ export function learnerSay({ cli, model, persona, transcript, workspace, timeout
         assert.ok(result.is_error !== true, `Claude Code answered with an error instead of a learner message: ${text.slice(0, 300)}`)
         assert.ok(result.subtype === 'success' && text, 'Simulated learner returned no message')
         // A walkthrough may contain a full exam submission and a private note. Never grade a truncated answer.
-        let author, lookups = []
+        let author, tokens = null, lookups = []
         if (requireComplete) {
           assert.ok(code === 0, `Learner process ended with ${signal ?? `code ${code}`}`)
           assert.ok(!CUT_SHORT.has(result.stop_reason), `Learner reply cut short by ${result.stop_reason}`)
           assert.ok(text.length <= maxCharacters, `Learner reply has ${text.length} characters, exceeding the limit of ${maxCharacters}. No part was sent to the coach.`)
           author = collector.replyModel('reply', model)
-          const tokens = result.modelUsage?.[author]?.outputTokens
-          assert.ok(Number.isSafeInteger(tokens) && tokens > 0, 'No output recorded for the learner model')
+          const written = result.modelUsage?.[author]?.outputTokens
+          assert.ok(Number.isSafeInteger(written) && written > 0, 'No output recorded for the learner model')
+          tokens = collector.tokens
           lookups = collector.events.filter(event => event.type === 'tool')
           assert.ok(lookups.every(event => research && event.source === 'host' && LEARNER_RESEARCH_TOOLS.includes(event.name)), 'Unexpected learner tool call')
           // With research, the message is what the learner writes after its last look-up.
@@ -396,12 +412,12 @@ export function learnerSay({ cli, model, persona, transcript, workspace, timeout
           assert.ok(visible === text, 'Learner result differs from the assistant message')
         }
         resolveSay({
-          text: text.slice(0, maxCharacters), costUsd: Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : 0, ...(author && { model: author }),
+          text: text.slice(0, maxCharacters), costUsd: Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : 0, ...(author && { model: author, tokens }),
           ...(lookups.length && { research: lookups.map(event => ({ tool: event.name, target: String(event.input.url ?? event.input.query ?? ''), ok: event.completed && !event.isError })) }),
         })
       } catch (error) { rejectSay(new Error(`Simulated learner failed: ${error.message}`)) }
     })
-    child.stdin.end(transcript)
+    child.stdin.end(texts ? `${JSON.stringify({ type: 'user', message: { role: 'user', content: transcript.map(text => ({ type: 'text', text })) } })}\n` : transcript)
   })
 }
 

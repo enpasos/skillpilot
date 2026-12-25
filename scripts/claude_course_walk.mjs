@@ -763,7 +763,7 @@ async function walkConversation({ driver, store, plan, walkthrough, control, log
   let error = null
   const turnsAt = goalId => store.turns().filter(turn => turn.after?.activeGoalId === goalId).length
   const flush = (turn, extra = {}) => {
-    const record = { ...driver.recordTurn(turn), ...extra, coachUsdSoFar: conversation.host.collector.costUsd ?? 0, learnerUsd: Number((turn.learnerUsd ?? 0).toFixed(4)) }
+    const record = { ...driver.recordTurn(turn), ...extra, coachUsdSoFar: conversation.host.collector.costUsd ?? 0, learnerUsd: Number((turn.learnerUsd ?? 0).toFixed(4)), coachTokensSoFar: conversation.host.collector.tokens ?? null, learnerTokens: turn.learnerTokens ?? null }
     store.appendTurn(record)
     records.push(record)
     control.stall = madeProgress(previous, record) ? 0 : control.stall + 1
@@ -788,6 +788,7 @@ async function walkConversation({ driver, store, plan, walkthrough, control, log
       const turn = decision.action === 'leave' ? await driver.say(conversation, 'leave', walk.leaveText)
         : await driver.simulated(conversation, decision.escalate ? 'escalation' : 'walk', { persona: decision.escalate ? walkthrough.persona : walk.persona, visibleConversations: [conversation] })
       turn.learnerUsd = driver.learnerCostUsd - costBefore
+      if (decision.action !== 'leave') turn.learnerTokens = driver.learnerTokens
       flush(turn, decision.escalate ? { escalated: true } : {})
     }
   } catch (caught) {

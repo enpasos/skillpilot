@@ -670,19 +670,24 @@ export function asksForGoal(text, title, coachText = '') {
     && !/(?<!\p{L})(?:nicht|kein\p{L}*|lasse?|offen|statt|anstatt|außer|überspring\p{L}*|not|skip|leave|instead|except)(?!\p{L})/u.test(sentence))
 }
 
-/** The learner model's view: its own messages, its card practice and the coach's messages, earlier conversations first. */
+/** What the learner model is told about the texts it gets. It stands beside its persona, so that nothing follows the last message of the coach. */
+export const LEARNER_READS = 'Du bekommst den bisherigen Gesprächsverlauf. Schreibe danach die nächste Nachricht der lernenden Person.'
+
+/**
+ * The learner model's view: its own messages, its card practice and the coach's messages, earlier conversations first. One text per
+ * message, so that a later view of the same conversation begins with exactly the texts of the earlier one and comes from the cache.
+ */
 export function renderLearnerTranscript(conversations, secrets = []) {
-  const parts = conversations.map((conversation, index) => {
+  const texts = conversations.flatMap((conversation, index) => {
     const lines = conversation.events.flatMap(event => {
       if (event.type === 'user') return [`Ich: ${sanitizeReport(event.text, secrets)}`]
       if (event.type === 'assistant') return [`Coach: ${sanitizeReport(event.text, secrets)}`]
       if (event.type === 'component') return [`Ich (im Lernkarten-Fenster, nicht im Chat): ${event.cardsRated} Lernkarten geübt und bewertet.`]
       return []
     })
-    const heading = conversations.length > 1 ? (index === conversations.length - 1 ? 'Aktuelles Gespräch:\n\n' : 'Früheres Gespräch (beendet):\n\n') : ''
-    return heading + lines.join('\n\n')
+    return [...(conversations.length > 1 ? [index === conversations.length - 1 ? 'Aktuelles Gespräch:' : 'Früheres Gespräch (beendet):'] : []), ...lines]
   })
-  return `Bisheriger Gesprächsverlauf (Coach ist der Lerncoach, Ich ist die lernende Person):\n\n${parts.join('\n\n')}\n\nSchreibe jetzt die nächste Nachricht der lernenden Person.`
+  return ['Bisheriger Gesprächsverlauf (Coach ist der Lerncoach, Ich ist die lernende Person):', ...texts.map(text => `\n\n${text}`)]
 }
 
 const DOCUMENT = 'Document'
@@ -1428,11 +1433,13 @@ export class ChatDriver {
     const research = this.walkthrough.research?.goalIds?.includes(activeGoalId) ? this.walkthrough.research : null
     const documents = research ? linkedDocuments(research, activeGoalId) : []
     const learner = await learnerSay({
-      cli: this.cli, model: this.learnerModel, persona: [persona, slip?.persona, research?.persona].filter(Boolean).join('\n\n'), transcript: [...documents.map(({ url, text }) => `Diese PDF-Datei aus der Aufgabe hast du im Browser geöffnet: ${url}\n\n${text}`), renderLearnerTranscript(visibleConversations, this.secrets)].join('\n\n---\n\n'),
+      cli: this.cli, model: this.learnerModel, persona: [persona, LEARNER_READS, slip?.persona, research?.persona].filter(Boolean).join('\n\n'),
+      transcript: [...documents.map(({ url, text }) => `Diese PDF-Datei aus der Aufgabe hast du im Browser geöffnet: ${url}\n\n${text}\n\n---\n\n`), ...renderLearnerTranscript(visibleConversations, this.secrets)],
       workspace: conversation.workspace, timeoutMs: this.sources.config.learnerTimeoutMs * (research ? 3 : 1), research, maxCharacters: this.walkthrough.learnerMessageCharacters, requireComplete: true,
       onRateLimit: this.usage.onRateLimit,
     })
     this.learnerCostUsd += learner.costUsd
+    this.learnerTokens = learner.tokens
     const learnerSeconds = Number(((Date.now() - started) / 1000).toFixed(1))
     const { message, note } = slip ? splitLearnerNote(learner.text, slip.noteMarker) : { message: learner.text, note: undefined }
     const turn = await this.say(conversation, step, message, slip ? { learnerNote: note } : {})

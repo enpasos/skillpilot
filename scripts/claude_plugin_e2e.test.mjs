@@ -781,7 +781,7 @@ process.stdin.on('end', () => {
     }
     const reply = 'λ = 3'.padStart(12000, 'x')
     const warnings = []
-    assert.deepEqual(await say(reply, { onRateLimit: event => warnings.push(event) }), { text: reply, costUsd: 0, model: 'any' })
+    assert.deepEqual(await say(reply, { onRateLimit: event => warnings.push(event) }), { text: reply, costUsd: 0, model: 'any', tokens: { fresh: 0, read: 0, written: 0, output: 12 } })
     assert.deepEqual(warnings, [{ status: 'allowed_warning' }])
     await assert.rejects(say('λ', { model: 'helper' }), /unexpected model/u)
     await assert.rejects(say('λ', { tokens: 0 }), /No output recorded/u)
@@ -810,20 +810,47 @@ process.stdin.on('end', () => process.stdout.write(${JSON.stringify(payload.map(
       return learnerSay({ cli: { path }, model: 'any', persona: 'persona', transcript: 'transcript', workspace, timeoutMs: 10_000, requireComplete: true, ...options })
     }
     const argumentsOf = name => { const all = JSON.parse(readFileSync(join(workspace, 'arguments.json'), 'utf8')); return all.includes(name) ? all[all.indexOf(name) + 1] : null }
+    const tokens = { fresh: 0, read: 0, written: 0, output: 12 }
     const research = { blockedDomains: ['skillpilot.com', 'github.com'] }
     const lookups = [call('1', 'WebSearch', { query: 'Rapsöl' }), answer('1'), call('2', 'WebFetch', { url: 'https://example.org/a', prompt: 'Lies' }), answer('2', true)]
     assert.deepEqual(await say(lookups, { research }), {
-      text: 'Meine Antwort', costUsd: 0, model: 'any', research: [{ tool: 'WebSearch', target: 'Rapsöl', ok: true }, { tool: 'WebFetch', target: 'https://example.org/a', ok: false }],
+      text: 'Meine Antwort', costUsd: 0, model: 'any', tokens, research: [{ tool: 'WebSearch', target: 'Rapsöl', ok: true }, { tool: 'WebFetch', target: 'https://example.org/a', ok: false }],
     })
     assert.deepEqual(['--tools', '--allowedTools', '--disallowedTools'].map(argumentsOf),
       ['WebSearch,WebFetch', 'WebSearch,WebFetch', 'WebFetch(domain:skillpilot.com),WebFetch(domain:github.com)'])
-    assert.deepEqual(await say([], { research }), { text: 'Meine Antwort', costUsd: 0, model: 'any' })
-    assert.deepEqual(await say([], {}), { text: 'Meine Antwort', costUsd: 0, model: 'any' })
+    assert.deepEqual(await say([], { research }), { text: 'Meine Antwort', costUsd: 0, model: 'any', tokens })
+    assert.deepEqual(await say([], {}), { text: 'Meine Antwort', costUsd: 0, model: 'any', tokens })
     assert.deepEqual(['--tools', '--allowedTools'].map(argumentsOf), ['', null])
     await assert.rejects(say(lookups, {}), /Unexpected learner tool call/u)
     await assert.rejects(say([call('1', 'Bash', { command: 'ls' }), answer('1')], { research }), /Unexpected learner tool call/u)
     await assert.rejects(say([call('1', 'mcp__skillpilot__get_skillpilot_context', {}), answer('1')], { research }), /Unexpected learner tool call/u)
     await assert.rejects(say([], { research, requireComplete: false }), /Research needs the learner stream/u)
+  } finally { rmSync(workspace, { recursive: true, force: true }) }
+})
+
+test('a transcript in separate texts goes to the learner as separate texts, with a cache entry of five minutes', async () => {
+  const workspace = mkdtempSync(join(tmpdir(), 'learner-texts-'))
+  try {
+    const path = join(workspace, 'learner')
+    const seen = join(workspace, 'seen.json')
+    const payload = [{ type: 'assistant', message: { model: 'any', content: [{ type: 'text', text: 'weiter' }] } },
+      { type: 'result', subtype: 'success', result: 'weiter', stop_reason: 'end_turn', total_cost_usd: 0.01, modelUsage: { any: { inputTokens: 2, outputTokens: 5, cacheReadInputTokens: 600, cacheCreationInputTokens: 90 } } }]
+    writeFileSync(path, `#!/usr/bin/env node
+let input = ''
+process.stdin.on('data', chunk => { input += chunk })
+process.stdin.on('end', () => {
+  require('node:fs').writeFileSync(${JSON.stringify(seen)}, JSON.stringify({ input, args: process.argv.slice(2), shortCache: process.env.FORCE_PROMPT_CACHING_5M }))
+  process.stdout.write(${JSON.stringify(payload.map(raw => JSON.stringify(raw)).join('\n'))})
+})
+`, { mode: 0o755 })
+    const say = options => learnerSay({ cli: { path }, model: 'any', persona: 'persona', transcript: ['Verlauf:', '\n\nCoach: λ?'], workspace, timeoutMs: 10_000, requireComplete: true, ...options })
+    assert.deepEqual(await say(), { text: 'weiter', costUsd: 0.01, model: 'any', tokens: { fresh: 2, read: 600, written: 90, output: 5 } })
+    const { input, args, shortCache } = JSON.parse(readFileSync(seen, 'utf8'))
+    assert.deepEqual(JSON.parse(input), { type: 'user', message: { role: 'user', content: [{ type: 'text', text: 'Verlauf:' }, { type: 'text', text: '\n\nCoach: λ?' }] } })
+    assert.equal(args[args.indexOf('--input-format') + 1], 'stream-json')
+    assert.equal(shortCache, '1')
+    await assert.rejects(say({ requireComplete: false }), /separate texts needs the learner stream/u)
+    await assert.rejects(say({ transcript: [] }), /separate texts needs the learner stream/u)
   } finally { rmSync(workspace, { recursive: true, force: true }) }
 })
 

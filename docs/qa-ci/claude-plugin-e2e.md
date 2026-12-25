@@ -548,6 +548,20 @@ learner model. Helper models can also appear in the usage totals.
 cap the cost. The pilot runs of 19 December 2026 on the first two blocks took
 192 to 350 seconds and an estimated 1.51 to 2.75 USD each.
 
+Most of the cost is the history that both models read again in every turn. The
+tool therefore asks for prompt cache entries of five minutes, whose writing
+costs less than that of the one-hour entries Claude Code asks for otherwise.
+In both walks of the Mathematics half-year E1 no turn followed the last one
+after more than 30 seconds. The learner model gets the history as separate
+texts, one per message, so that each call reads the earlier ones from the
+cache. On 72 recorded situations of these walks this halved the cost of the
+learner's messages (25 December 2026). Each choice between answering and
+"weiter" was the same as before. An independent blind reading found the 46
+longer answers no worse than those of the earlier form. Each recorded turn
+names the tokens of the learner's message (`learnerTokens`) and those of the
+coach's conversation so far (`coachTokensSoFar`): `fresh`, `read` from the
+cache, `written` to it, and `output`.
+
 The evidence goes to `curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/`
 as `<label>-chat-manual.json`, `<label>-chat-autopilot.json`,
 `walk-manual.json` and `walk-autopilot.json`, each below 1 MB, with learning
