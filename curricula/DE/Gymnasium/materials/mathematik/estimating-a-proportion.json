@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+  "exercises": [
+    {
+      "goalId": "e712d450-9fd7-5f99-8148-4ae27f4f777e",
+      "de": {
+        "title": "Zwei Zählungen im Flaschenlager",
+        "prompt": "In einem Lager stehen $100000$ Pfandflaschen. Du lässt $64$ davon auslosen, $28$ sind aus Glas. Mika lässt $2500$ auslosen, $1225$ sind aus Glas. Rechne beide Ergebnisse auf das Lager hoch. Welche Bedingung muss dafür erfüllt sein, und welche brauchst du zusätzlich, um die Streuung mit dem Binomialmodell zu berechnen? Mika sagt: „Meine Trefferzahl schwankt stärker als deine, also schwankt auch mein Schätzwert stärker.“ Beurteile das mit dem gedachten Anteil $p=0{,}5$.",
+        "hint": "Was machst du mit einer Trefferzahl, um den Schätzwert zu bekommen?",
+        "solution": "Dein Schätzwert ist $h=\\frac{28}{64}=0{,}4375$, hochgerechnet $0{,}4375\\cdot100000=43750$ Flaschen aus Glas. Mikas Schätzwert ist $h=\\frac{1225}{2500}=0{,}49$, hochgerechnet $0{,}49\\cdot100000=49000$. Das ist gerechtfertigt, wenn jede Flasche dieselbe Chance hatte, ausgelost zu werden. Dann trifft jeder Zug mit der Wahrscheinlichkeit $p$ eine Glasflasche, und $p$ ist der unbekannte Anteil im Lager. Beide Umfänge sind klein gegen das Lager. Deshalb ändert ein Zug die Chance beim nächsten kaum, und du darfst die Streuung mit dem Binomialmodell berechnen. Für $p=0{,}5$ hat deine Trefferzahl die Standardabweichung $\\sqrt{64\\cdot0{,}5\\cdot0{,}5}=4$, Mikas Trefferzahl $\\sqrt{2500\\cdot0{,}5\\cdot0{,}5}=25$. Sie schwankt also wirklich stärker. Für den Schätzwert wird durch den Umfang geteilt. Das ergibt bei dir $\\frac4{64}=0{,}0625$, bei Mika nur $\\frac{25}{2500}=0{,}01$. Mikas Schätzwert schwankt viel weniger. Der Schluss ist falsch.",
+        "evidenceCriteria": [
+          "Rechne beide Ergebnisse hoch. Nenne die gleiche Chance für jede Flasche als Bedingung für die Schätzung und den kleinen Umfang als Bedingung für das Binomialmodell.",
+          "Vergleiche die Standardabweichungen beider Trefferzahlen und beider Schätzwerte und beurteile damit Mikas Schluss."
+        ]
+      },
+      "en": {
+        "title": "Two counts in the bottle store",
+        "prompt": "A store holds $100000$ returnable bottles. You have $64$ of them drawn at random and $28$ are made of glass. Mika has $2500$ drawn at random and $1225$ are made of glass. Scale both results up to the store. Which condition must hold for this, and which one do you also need to calculate the spread with the binomial model? Mika says, “My success count varies more than yours, so my estimate varies more too.” Assess this using the imagined proportion $p=0.5$.",
+        "hint": "What do you do with a success count to get the estimate?",
+        "solution": "Your estimate is $h=\\frac{28}{64}=0.4375$, which scales up to $0.4375\\cdot100000=43750$ glass bottles. Mika's estimate is $h=\\frac{1225}{2500}=0.49$, which scales up to $0.49\\cdot100000=49000$. This is justified if every bottle had the same chance of being drawn. Then each draw hits a glass bottle with probability $p$, and $p$ is the unknown proportion in the store. Both samples are small compared with the store. So one draw hardly changes the chance on the next, and you may calculate the spread with the binomial model. For $p=0.5$ your success count has standard deviation $\\sqrt{64\\cdot0.5\\cdot0.5}=4$ and Mika's has $\\sqrt{2500\\cdot0.5\\cdot0.5}=25$. So Mika's count really does vary more. The estimate comes from dividing by the sample size. That gives $\\frac4{64}=0.0625$ for you but only $\\frac{25}{2500}=0.01$ for Mika. Mika's estimate varies much less. The conclusion is wrong.",
+        "evidenceCriteria": [
+          "Scale up both results. Name the same chance for every bottle as the condition for the estimate and the small sample as the condition for the binomial model.",
+          "Compare the standard deviations of both success counts and both estimates and use them to assess Mika's conclusion."
+        ]
+      }
+    }
+  ]
+}

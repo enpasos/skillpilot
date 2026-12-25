@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { createHash } from 'node:crypto'
+import { removeCourseGoals, type CourseGoalPin } from './lib/courseGoalAdditions'
 
 interface Node {
   kind: string
@@ -47,6 +48,12 @@ interface CourseTaskLayer {
   previousCatalogSha256WithoutLearningUnits: string
 }
 
+/** Ordinary goals the course received after the calendar was recorded, each beside its siblings in the catalog. */
+interface CourseGoalLayer {
+  goals: CourseGoalPin[]
+  previousCatalogSha256WithoutLearningUnits: string
+}
+
 /** What a goal had before a reviewed edit: texts, prerequisites, tags and the data of its picture. An exam never changes here. */
 interface GoalEditionLayer {
   goals: Record<string, {
@@ -65,6 +72,7 @@ const editedPictureFields = ['title', 'url', 'provider', 'description', 'altText
 export interface MathCoursePrerequisiteDelta {
   courseTasks?: CourseTaskLayer
   goalEditions?: GoalEditionLayer
+  courseGoals?: CourseGoalLayer
   assessmentEditions?: AssessmentEditionLayer[]
   currentCatalogSha256WithoutLearningUnits: string
   q3Assessments?: {
@@ -439,6 +447,12 @@ export function replayMathCoursePrerequisites<T extends MathCatalog>(live: T, de
   const previous = structuredClone(live)
   if (delta.courseTasks) removeCourseTasks(previous, delta.courseTasks)
   if (delta.goalEditions) restoreGoalEditions(previous, delta.goalEditions)
+  if (delta.courseGoals) {
+    removeCourseGoals(previous, delta.courseGoals.goals, (goal, pin) => differs(goal, pin, 'currentSha256'))
+    if (differs(previous, delta.courseGoals, 'previousCatalogSha256WithoutLearningUnits')) {
+      throw new Error('Mathematics course goals do not restore the previous catalog')
+    }
+  }
   for (const layer of [...delta.assessmentEditions ?? []].reverse()) restoreAssessmentEditions(previous, layer)
   if ('q3Assessments' in delta) restoreQ3Assessments(previous, delta.q3Assessments)
   if ('applicationPreparations' in pathB) restoreApplicationPreparations(previous, pathB.applicationPreparations)

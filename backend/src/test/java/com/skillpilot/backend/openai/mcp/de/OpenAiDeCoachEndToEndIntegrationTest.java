@@ -1382,8 +1382,10 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(learnerRepository.findById(PERMANENT_SKILLPILOT_ID).orElseThrow().getActiveGoalId())
                 .isEqualTo(redirectedGoalId);
 
-        // Regression for the production transition after the complete eight-card
-        // functions Recall: the terminal write must hand the visual successor's
+        // Regression for the production transition after the complete functions
+        // Recall. This learner chose the upper stage only, so seven of the eight cards
+        // count: the slope formula belongs to a lower-stage goal outside the curriculum.
+        // The terminal write must hand the visual successor's
         // renderer call to the client directly. There is deliberately no
         // get_skillpilot_context call between the write and the renderer.
         Learner recallLearner = learnerRepository.findById(PERMANENT_SKILLPILOT_ID).orElseThrow();
@@ -1402,9 +1404,9 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 resumedLearningSessionId);
         assertMcpPayloadDoesNotExposeIdentity(startRecall, applicationSubject);
         JsonNode recallPrompt = result(startRecall).path("structuredContent");
-        assertThat(recallPrompt.path("cards")).hasSize(8);
-        assertThat(recallPrompt.path("totalCards").asInt()).isEqualTo(8);
-        assertThat(recallPrompt.path("pendingCards").asInt()).isEqualTo(8);
+        assertThat(recallPrompt.path("cards")).hasSize(7);
+        assertThat(recallPrompt.path("totalCards").asInt()).isEqualTo(7);
+        assertThat(recallPrompt.path("pendingCards").asInt()).isEqualTo(7);
         String batchCapability = recallPrompt.path("batchCapability").asText();
         assertThat(batchCapability).isNotBlank();
 
@@ -1416,7 +1418,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 resumedLearningSessionId);
         assertMcpPayloadDoesNotExposeIdentity(getRecallAnswers, applicationSubject);
         JsonNode recallAnswers = result(getRecallAnswers).path("structuredContent");
-        assertThat(recallAnswers.path("answers")).hasSize(8);
+        assertThat(recallAnswers.path("answers")).hasSize(7);
         String gradingCapability = recallAnswers.path("gradingCapability").asText();
         assertThat(gradingCapability).isNotBlank().isNotEqualTo(batchCapability);
         List<Map<String, Object>> passingAssessments = recallAnswers.path("answers").valueStream()
@@ -1433,8 +1435,8 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 resumedLearningSessionId);
         assertMcpPayloadDoesNotExposeIdentity(completeRecall, applicationSubject);
         JsonNode recallReceipt = result(completeRecall).path("structuredContent");
-        assertThat(recallReceipt.path("savedAssessments").asInt()).isEqualTo(8);
-        assertThat(recallReceipt.path("passedAssessments").asInt()).isEqualTo(8);
+        assertThat(recallReceipt.path("savedAssessments").asInt()).isEqualTo(7);
+        assertThat(recallReceipt.path("passedAssessments").asInt()).isEqualTo(7);
         assertThat(recallReceipt.path("masterySaved").asBoolean()).isTrue();
         JsonNode recallSuccessor = recallReceipt.path("context");
         String recallSuccessorGoalId = recallSuccessor.path("activeGoal").path("goalId").asText();

@@ -26,6 +26,7 @@ import generate_curriculum_package_v13_contracts as contracts
 ROOT, FOLDER = contracts.ROOT, contracts.SCHOOL_COURSE
 SUCCESSIONS = FOLDER / "successions.actual.json"
 COUNTS = FOLDER / "package-publication-quality-counts.actual.json"
+VISUALIZATION_QA = ROOT / "curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json"
 
 
 def digest(path: str) -> str:
@@ -88,11 +89,21 @@ def main() -> None:
     contracts.check_lapsed_approvals(lapsed)
     after["humanApprovedVisualizations"] -= len(lapsed)
     after["openVisualizations"] += len(lapsed)
+    # A goal the school course added has one picture, which no person has approved yet.
+    pictures = {row["goalId"]: row for row in json.loads(VISUALIZATION_QA.read_text(encoding="utf8"))["records"]}
+    joined = [change["goalId"] for change in reviews[0]["changes"] if change["previousFingerprint"] is None]
+    if any(pictures[goal]["humanApproved"] != "no" for goal in joined):
+        raise SystemExit("A person approved the picture of a new goal. Count it as approved here.")
+    for name in ("visualizationDecisions", "visualizationScopeGoals", "openVisualizations"):
+        after[name] += len(joined)
     after["publishedQualityDecisions"] = (after["semanticAtomicityDecisions"] + after["memoryGoalDecisions"]
                                           + after["activeKeptCardDecisions"] + after["visualizationDecisions"])
     changed = [change["cardId"] for change in reviews[1]["cards"]["changes"]]
     reasons = dict.fromkeys(("humanApprovedVisualizations", "openVisualizations"),
                             f"New pictures without an approval by a person, listed in {contracts.LAPSED_APPROVALS.name}.")
+    if joined:
+        reasons |= dict.fromkeys(("visualizationDecisions", "visualizationScopeGoals"),
+                                 "New goals of the school course, each with one picture: " + ", ".join(joined) + ".")
     cards_reason = "The packages of the school course added or revised these cards: " + ", ".join(changed) + "."
     profile = contracts.apply_review_successions(
         predecessor, SUCCESSIONS, contracts.PUBLICATION_PROFILE_ID, contracts.PUBLICATION_PROFILE_VERSION, advance_cards=True)

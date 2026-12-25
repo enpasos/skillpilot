@@ -176,8 +176,13 @@ try {
         contentRequests.push(path)
         return json({ status: 404, body: { error: 'Optional content pilot disabled' } })
       }
+      // The shared exercise comes with the opened goal and not with the application bundle.
+      if (request.method() === 'GET' && path === `/api/ui/goal-exercises/${mathId}/math-upper`) {
+        const exercise = { title: 'Wachstum einer Hecke', prompt: 'Deute die Ableitung.', hint: 'Achte auf die Einheit.', solution: 'Zentimeter pro Woche.' }
+        return json({ body: { de: exercise, en: exercise } })
+      }
       // Most goals have no lesson; reading that is no write.
-      if (request.method() === 'GET' && path.startsWith('/api/ui/goal-lessons/')) return route.fulfill({ status: 204 })
+      if (request.method() === 'GET' && /^\/api\/ui\/goal-(lessons|exercises)\//.test(path)) return route.fulfill({ status: 204 })
       const match = /^\/api\/ui\/learners\/(fixture-learner-[ab])(?:\/(state|learning-plans|resume))?$/u.exec(path)
       if (match && (request.method() === 'GET' || (match[2] === 'resume' && request.method() === 'POST'))) {
         if (match[2] === 'resume') return json({ body: {
@@ -243,6 +248,12 @@ try {
       },
     } } })
     await waitReady(h.page, mathTitle)
+    const exercise = h.page.locator('details', { hasText: 'Wachstum einer Hecke' }).first()
+    await exercise.locator(':scope > summary').click()
+    await exercise.getByText('Deute die Ableitung.', { exact: true }).waitFor()
+    await exercise.getByText('Lösung vergleichen', { exact: true }).click()
+    await exercise.getByText('Zentimeter pro Woche.', { exact: true }).waitFor()
+    await exercise.locator(':scope > summary').click()
     const mathRow = h.page.locator('#learner-goal-sidebar')
       .locator('[data-goal-id="math-root"]')
     assert.equal(await mathRow.getByRole('img', { name: 'Aktueller Lernfokus' }).count(), 1,
