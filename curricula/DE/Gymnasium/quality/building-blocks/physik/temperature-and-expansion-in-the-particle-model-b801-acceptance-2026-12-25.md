@@ -1,5 +1,5 @@
 Verdict: confirmed
-Edition: sha256:1132fb64fc1ee0a022dec69bbbfb33470e1bd0032ea5b53e8ab9c629bd8163d9
+Edition: sha256:5f4b28fac9b852a816314f5a82696623486f7c7a0639b3fd9d0f0468876305a8
 Remaining must fix: none.
 Omission scripts:
 - expansion-in-the-model: 9 of 12, pass mark 10, fails.
@@ -15,3 +15,5 @@ Edition change of 2026-12-25: the goal on thermal expansion no longer names the 
 Last reading of 25 December 2026, edition sha256:6f4e32a289fed5ef6180ce20667b843ef23fec369b15a8e608c2a50082aa6fcb: an independent reader (Claude Opus 5.6) who had no part in the block read it completely in German and English, with its pictures and the closing task. Both pictures (the spoon at 20 °C in cocoa at 60 °C with the energy arrow into the spoon, and the three columns L + ΔL, ΔV in the riser tube, V + ΔV) match both texts. I solved the closing task myself: the heated ring with its wider opening, the order M, K, L with 140 cm − 105 cm = 35 cm, the cooling rail and the rigid bottle against the balloon. The new question in D about the air in the bottle is scored by the core and gives nothing away, the lesson numbers (4.8 cm for 100 m, 1001, 1006 and 1068 ml) are right, and four cores give exactly 10 points while three give at most 9, so the records hold.
 
 Edition sha256:1132fb64fc1ee0a022dec69bbbfb33470e1bd0032ea5b53e8ab9c629bd8163d9: an editor decided about the findings of that reading (0 to be fixed, 1 suggestions) and of an earlier cross-check of the closing tasks, and corrected the texts. Another independent reader (Claude Opus 5.6) checked every changed passage. The only change is the text of the picture on expansion in three states, compared with the picture in both languages: the rod is clamped on the left, free on the right and grows from L to L + ΔL at the free end, the water rises in the tube by ΔV, the gas moves the piston from V to V + ΔV. The former wording of a clamped rod that gets longer clashed with the lesson, where a bridge clamped rigidly cannot get longer, and this clash is gone. The figures beside it were recomputed (almost 5 cm for 100 m of steel at 40 °C more, 1001, 1006 and 1068 ml), as was closing part B with the order M, K, L and 35 cm. Lessons, tasks and scoring are untouched, so path, marks and level hold as written.
+
+Edition sha256:5f4b28fac9b852a816314f5a82696623486f7c7a0639b3fd9d0f0468876305a8: only the picture text of goal b60f63b6 (German and English) was corrected so that it names the blue liquid and says that its volume grows; picture, goals, task and lessons are unchanged and the confirmation stands.
