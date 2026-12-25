@@ -125,8 +125,8 @@ GK and the LK core as in Chemistry; PCR, gel electrophoresis and genetic enginee
 Everything else is an extension. The five views without a Land follow this cut since 25 December 2026, and stored plans
 stay valid. Each Land keeps its own Biology views; a goal its curriculum does not name is a preparation there. All 167
 blocks are built: lessons, exercises, closing tasks and the readings of path, level and approval, with the prerequisites
-of every goal read and completed and new goal images where the old ones were wrong. The walk in chat comes next, block
-by block, with and without AutoPilot. Adaptations are explained by variation, inheritance and selection, never by an
+of every goal read and completed and new goal images where the old ones were wrong. The walk in chat has confirmed
+every block with and without AutoPilot, so all 167 have M9 since 25 December 2026. Adaptations are explained by variation, inheritance and selection, never by an
 intention of the organism, and tasks never ask about the learner's own body, health or family. After a change of Biology
 goals or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --subject biologie --goal <id> --write` in `app/`.
 

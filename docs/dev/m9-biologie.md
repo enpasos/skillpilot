@@ -6,7 +6,7 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-Seit dem 25. Dezember 2026 sind alle 167 Bausteine gebaut. Jedes der 410 Lernziele hat eine Lektion mit durchgearbeitetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Weg, Niveau und Abnahme sind für alle Bausteine unabhängig gelesen und bestätigt. Für M9 fehlt noch der Durchgang im Chat. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-biologie.json`.
+Seit dem 25. Dezember 2026 sind alle 167 Bausteine gebaut. Jedes der 410 Lernziele hat eine Lektion mit durchgearbeitetem Beispiel und eine Übung, jeder Baustein eine eigene Abschlussaufgabe, alles auf Deutsch und Englisch. Weg, Niveau und Abnahme sind für alle Bausteine unabhängig gelesen und bestätigt. Auch den Durchgang im Chat hat jeder Baustein bestanden, einmal mit und einmal ohne AutoPilot. Damit tragen alle 167 Bausteine M9. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt selbst steht in `scripts/config/canonical-course-biologie.json`.
 
 | Kursteil | Bausteine | Lernziele |
 | --- | ---: | ---: |
@@ -99,8 +99,8 @@ Was sich warum geändert hat und wie es geprüft wurde, steht in der [Übersicht
 
 1. **Zuschnitt, Voraussetzungen, Bilder und Texte.** Fertig seit dem 25. Dezember 2026.
 2. **Die Lesung.** Unabhängige Leser prüfen für jeden Baustein Weg, Niveau und Abnahme. Fertig seit dem 25. Dezember 2026. Alle 167 Bausteine wurden ganz gelesen, 64 davon nach Berichtigungen ganz oder in Teilen ein zweites Mal und 18 ein drittes Mal. Wo sich danach nur ein Bild, eine Bildbeschreibung oder der Wortlaut eines Zieltextes änderte, prüften die Leser diese Änderung und den Rest des Bausteins nicht noch einmal.
-3. **Der Durchlauf im Chat**, mit einer Pause in jedem Baustein, einmal mit und einmal ohne AutoPilot. Die Erfahrungen aus [Chemie](m9-chemie.md#3-reihenfolge) gelten hier von Anfang an.
-4. **Die Länderansichten.** Danach ordnen wir die amtlichen Zeilen genauer zu und ergänzen die noch fehlenden Ansichten für die Oberstufe und den Leistungskurs. Was dabei ansteht, sagt Abschnitt 6.
+3. **Der Durchlauf im Chat**, mit einer Pause in jedem Baustein, einmal mit und einmal ohne AutoPilot. Fertig seit dem 25. Dezember 2026. Coach und Lernende liefen mit Claude Sonnet 5.5. Von den 334 Durchgängen waren 312 beim ersten Mal bestätigt, 22 haben wir wiederholt, zwei davon ein zweites Mal. Gescheitert waren sie an der Gesprächsführung oder Technik: Der Coach nannte die Punktzahl nicht, vertippte sich beim Namen eines Werkzeugs oder las die Bewertung vor der Abgabe, oder die Verbindung brach ab. Kein Durchgang scheiterte am Inhalt eines Bausteins. Heimversuche und ihre Messwerte stellt sich der simulierte Lernende vor. Ob sie gelingen, zeigt erst die Erprobung mit echten Lernenden.
+4. **Die Länderansichten.** Als Nächstes ordnen wir die amtlichen Zeilen genauer zu und ergänzen die noch fehlenden Ansichten für die Oberstufe und den Leistungskurs. Was dabei ansteht, sagt Abschnitt 6.
 
 ### Regeln für die Texte
 
