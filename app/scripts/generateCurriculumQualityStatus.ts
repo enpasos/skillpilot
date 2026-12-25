@@ -1363,11 +1363,17 @@ export const routeProfileDefinitions: RouteProfile[] = [
     label: 'Sekundarstufe II',
     motivationAnchorGoalIds: [CANONICAL_GYM_BIOLOGY_MOTIVATION_GOAL_ID],
     terminalAutonomyClusterIds: CANONICAL_GYM_BIOLOGY_SEK2_PRACTICE_CLUSTER_IDS,
-    // Cutting DNA at a sequence and the fission of bacteria end in the closing task of their block,
-    // which stands beside its goals in the subject catalog.
+    // These goals of single topics end in the closing task of their block, which stands beside its
+    // goals in the subject catalog and not in the collection of Abitur tasks.
     terminalAutonomyGoalIds: [
       '4b407d23-5cc9-5351-ba96-5c35bbb05ed3',
       'e5dac9b7-1635-5049-942b-6acb89468229',
+      '2048c0d2-13d0-54be-8f6c-b09de36c7c2c',
+      '459f34a6-c9d7-511d-aa6f-62cf6ec43869',
+      '697381af-0bd8-5f48-a7a2-3fd895191a93',
+      '8fec7df6-0d34-5a8c-9a9b-ce55a120f465',
+      'f22d35e5-423f-5814-87bd-253bf8504857',
+      'e5aba706-3cfe-549c-985a-f8c8dc7e9eb3',
     ],
     goalSelector: (goal) => isAtomicGoal(goal)
       && isCanonicalGymBiologySek2Goal(goal)
