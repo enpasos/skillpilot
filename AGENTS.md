@@ -48,8 +48,10 @@ task its complete route once it places it.
 with its own task, the older tasks that examine the same goals a second time leave the four upper secondary
 views without a Land. The Product Owner sees their list first. In the introductory phase these are 35
 Mathematics and 34 Physics tasks, from Q1 to Q3 another 45 and 36 (`withdrawn-national-tasks-20261225.json`).
-Seven older tasks of Q1 to Q3 remain, because they also examine goals that no closing task covers yet. The
-withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without them.
+Seven older tasks of Q1 to Q3 remain for now. Closing tasks of grades 5 to 10 cover the last goals of six of them
+since the same day, so these six belong to the list for those grades. The seventh also examines Bohr's postulates,
+which no closing task covers yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a
+stored plan is read without them.
 The learning flow of `S1.06` without a Land rests on the M9 of its four blocks since then (`nationalBlocks` in
 `app/scripts/lib/learningFlowInventory.ts`).
 
