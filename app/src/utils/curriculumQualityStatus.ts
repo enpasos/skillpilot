@@ -4,9 +4,15 @@ export const curriculumQualityStatuses = [
 ] as const
 export type CurriculumQualityStatus = typeof curriculumQualityStatuses[number]
 export type CurriculumQualityFilter = CurriculumQualityStatus | 'all'
-export const courseQualityMaturityLevels = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8'] as const
+export const courseQualityMaturityLevels = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9'] as const
 export type CourseQualityMaturityLevel = typeof courseQualityMaturityLevels[number]
 export const centralMaturityEvidenceUrl = 'https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/learning-unit-quality-status.json'
+export const centralLearningEvidenceUrl = 'https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/building-block-quality-status.json'
+/** How many building blocks of a course or subject carry M9. */
+export interface BuildingBlockProgress {
+  blocks: number
+  awardedBlocks: number
+}
 export interface CourseQualityProfile {
   profileId: 'unit-course-v1'
   scope: 'full' | 'partial'
@@ -22,6 +28,7 @@ export interface CourseQualityProfile {
     understandingGoals: number
     assessments: number
   } | null
+  buildingBlocks?: BuildingBlockProgress | null
   levels: {
     level: CourseQualityMaturityLevel
     status: 'verified' | 'partial' | 'not_evidenced' | 'planned'
@@ -65,6 +72,13 @@ export const getCurriculumQualityStatus = (
     ? status as CurriculumQualityStatus : null
 }
 export const getGymnasiumSubjectQualityStatus = getCurriculumQualityStatus
+/** A count that contradicts itself is shown nowhere. */
+export const getBuildingBlockProgress = (value: unknown): BuildingBlockProgress | null => {
+  const { blocks, awardedBlocks } = (value ?? {}) as Record<string, unknown>
+  return typeof blocks === 'number' && Number.isSafeInteger(blocks) && blocks > 0
+    && typeof awardedBlocks === 'number' && Number.isSafeInteger(awardedBlocks) && awardedBlocks >= 0
+    && awardedBlocks <= blocks ? { blocks, awardedBlocks } : null
+}
 /** Only an explicit, complete server profile selects the course ladder. */
 export const getCourseQualityProfile = (
   candidate: { curriculumId?: string; courseQualityProfile?: unknown } | null | undefined,
@@ -79,8 +93,12 @@ export const getCourseQualityProfile = (
       || courseQualityMaturityLevels.includes(profile.highestVerifiedLevel as CourseQualityMaturityLevel))
     || !Array.isArray(profile.levels) || profile.levels.length !== courseQualityMaturityLevels.length) return null
   const central = profile.centralAward as Record<string, unknown> | null | undefined
-  const awarded = profile.highestVerifiedLevel === 'M8'
-  if (awarded) {
+  // M8 and M9 are awarded centrally: the map of the whole course, then the learning in all its building blocks.
+  const mapStands = profile.highestVerifiedLevel === 'M8' || profile.highestVerifiedLevel === 'M9'
+  const learningHolds = profile.highestVerifiedLevel === 'M9'
+  const blocks = getBuildingBlockProgress(profile.buildingBlocks)
+  if (learningHolds && (!blocks || blocks.awardedBlocks !== blocks.blocks)) return null
+  if (mapStands) {
     if (profile.scope !== 'full' || profile.bindingStatus !== 'current' || !central
       || central.rulesVersion !== 'learning-unit-quality-v2' || !candidate?.curriculumId
       || central.offeringId !== candidate.curriculumId
@@ -88,16 +106,19 @@ export const getCourseQualityProfile = (
         .every(value => typeof value === 'string' && /^sha256:[0-9a-f]{64}$/.test(value))
       || ![central.units, central.understandingGoals, central.assessments]
         .every(value => typeof value === 'number' && Number.isSafeInteger(value) && value > 0)) return null
-  } else if (central != null) return null
+  } else if (central != null || profile.buildingBlocks != null) return null
   const validLevels = profile.levels.every((item: unknown, index: number) => {
     if (!item || typeof item !== 'object') return false
     const row = item as Record<string, unknown>
-    return row.level === courseQualityMaturityLevels[index]
-      && ['verified', 'partial', 'not_evidenced', 'planned'].includes(row.status as string)
-      && (!awarded || (row.status === 'verified' && Array.isArray(row.evidence) && row.evidence.length > 0))
-      && (row.level !== 'M8' || row.status === (awarded ? 'verified' : 'planned'))
-      && (!awarded || row.level !== 'M8' || (Array.isArray(row.evidence) && row.evidence.includes(centralMaturityEvidenceUrl)))
-      && Array.isArray(row.evidence) && row.evidence.every((link: unknown) => typeof link === 'string')
+    if (row.level !== courseQualityMaturityLevels[index]
+      || !['verified', 'partial', 'not_evidenced', 'planned'].includes(row.status as string)
+      || !Array.isArray(row.evidence) || !row.evidence.every((link: unknown) => typeof link === 'string')) return false
+    if (row.level === 'M9') return learningHolds
+      ? row.status === 'verified' && row.evidence.includes(centralLearningEvidenceUrl)
+      : row.status === (mapStands && blocks?.awardedBlocks ? 'partial' : 'planned')
+    if (row.level === 'M8') return mapStands
+      ? row.status === 'verified' && row.evidence.includes(centralMaturityEvidenceUrl) : row.status === 'planned'
+    return !mapStands || (row.status === 'verified' && row.evidence.length > 0)
   })
   return validLevels ? value as CourseQualityProfile : null
 }
@@ -107,7 +128,7 @@ export const getVerifiedCourseMaturity = (
   profile: CourseQualityProfile,
 ): CourseQualityProfile['highestVerifiedLevel'] => {
   if (profile.bindingStatus !== 'current' || !profile.highestVerifiedLevel) return null
-  if (profile.highestVerifiedLevel === 'M8' && !getCourseQualityProfile({
+  if (['M8', 'M9'].includes(profile.highestVerifiedLevel) && !getCourseQualityProfile({
     curriculumId: profile.centralAward?.offeringId, courseQualityProfile: profile,
   })) return null
   const index = courseQualityMaturityLevels.indexOf(profile.highestVerifiedLevel)

@@ -9,5 +9,6 @@ public record CurriculumQualityOverview(
                 int warnings,
                 int failures,
                 String qualityStatus,
-                HumanTrialSummary humanTrial) {
+                HumanTrialSummary humanTrial,
+                BuildingBlockProgress buildingBlocks) {
 }

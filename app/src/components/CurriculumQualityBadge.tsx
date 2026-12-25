@@ -2,9 +2,11 @@ import React from 'react'
 import { BadgeCheck, CircleDashed, FlaskConical } from 'lucide-react'
 import {
   getCurriculumQualityCopy, isMaturityLevel, maturityClass, maturityCopy, maturityOrder,
-  courseMaturityCopy, qualityStatusBadgeClass, type CurriculumQualityStatus,
+  buildingBlockProgressText, courseMaturityCopy, qualityStatusBadgeClass, type CurriculumQualityStatus,
 } from '../utils/curriculumQualityPresentation'
-import { getVerifiedCourseMaturity, type CourseQualityProfile } from '../utils/curriculumQualityStatus'
+import {
+  getBuildingBlockProgress, getVerifiedCourseMaturity, type BuildingBlockProgress, type CourseQualityProfile,
+} from '../utils/curriculumQualityStatus'
 
 const maturityBadgeClass = (level: keyof typeof maturityClass) =>
   `inline-flex shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold ${maturityClass[level]}`
@@ -33,6 +35,13 @@ export const QualityStatusBadge = ({ status, language = 'de' }: {
   </span>
 }
 
+/** How far a subject has come on the way to M9, beside the level it has reached as a whole. */
+export const BuildingBlockProgressLine = ({ progress, language = 'de' }: {
+  progress: BuildingBlockProgress; language?: 'de' | 'en'
+}): React.ReactElement => <span data-testid="building-block-progress" className="text-text-secondary">
+  {buildingBlockProgressText(progress, language)}
+</span>
+
 export const QualityLegend = ({ language = 'de' }: { language?: 'de' | 'en' }): React.ReactElement => (
   <div>
     <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{maturityCopy[language].legendTitle}</div>
@@ -40,12 +49,12 @@ export const QualityLegend = ({ language = 'de' }: { language?: 'de' | 'en' }): 
       {maturityOrder.map((level) => <div key={level} className="flex min-w-0 items-start gap-2">
         <dt><MaturityBadge level={level} language={language} /></dt><dd>{maturityCopy[language].legend[level]}</dd>
       </div>)}
-      <div className="flex min-w-0 items-start gap-2" data-maturity-target="M8">
+      {(['M8', 'M9'] as const).map((level) => <div key={level} className="flex min-w-0 items-start gap-2" data-maturity-target={level}>
         <dt className="shrink-0">
-          <span className={maturityBadgeClass('M8')}>M8</span>
+          <span className={maturityBadgeClass(level)}>{level}</span>
         </dt>
-        <dd><span className="font-semibold">{maturityCopy[language].planned} · </span>{maturityCopy[language].legend.M8}</dd>
-      </div>
+        <dd><span className="font-semibold">{maturityCopy[language].beyond[level]} · </span>{maturityCopy[language].legend[level]}</dd>
+      </div>)}
     </dl>
     <p className="mt-3 text-xs text-text-secondary">{getCurriculumQualityCopy(language).trialExplanation}</p>
   </div>
@@ -70,12 +79,15 @@ export const CourseQualityLadder = ({ profile, language = 'de' }: {
   const copy = courseMaturityCopy[language]
   const current = getVerifiedCourseMaturity(profile)
   const currentBinding = profile.bindingStatus === 'current'
+  const mapStands = current === 'M8' || current === 'M9'
+  const blocks = mapStands ? getBuildingBlockProgress(profile.buildingBlocks) : null
   return <section data-testid="unit-course-quality-ladder"
     className="mt-4 rounded-xl border border-border-color bg-white/60 p-3 dark:bg-slate-900/30">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{copy.title}</h3>
       {current && <span className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
         {copy.current}: <CourseMaturityBadge profile={profile} language={language} />
+        {current === 'M8' && blocks && <BuildingBlockProgressLine progress={blocks} language={language} />}
       </span>}
     </div>
     {!current && <p className="mt-1 text-xs text-text-secondary">
@@ -84,8 +96,9 @@ export const CourseQualityLadder = ({ profile, language = 'de' }: {
     </p>}
     <dl className="mt-3 grid gap-x-4 gap-y-3 text-xs [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
       {profile.levels.map(({ level, status, evidence }) => {
-        const effectiveStatus = level === 'M8' && current !== 'M8' ? 'planned' : currentBinding ? status : 'not_evidenced'
+        const effectiveStatus = ['M8', 'M9'].includes(level) && !mapStands ? 'planned' : currentBinding ? status : 'not_evidenced'
         const state = effectiveStatus === 'verified' ? copy.verified
+          : level === 'M9' && effectiveStatus === 'partial' && blocks ? buildingBlockProgressText(blocks, language)
           : effectiveStatus === 'partial' ? copy.partial
             : effectiveStatus === 'planned' ? copy.planned : copy.notEvidenced
         const links = [...new Set(evidence)].filter((link) => {
