@@ -389,6 +389,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
         course = read(ROOT / 'scripts/config/canonical-course-mathematik.json')
         cls.advanced_tasks = {task for block in course['blocks'] if block['level'] == 'L'
                               for task in [block.get('taskId'), *block.get('practiceIds', [])] if task}
+        # The tasks of grades 5 to 10 stand in every national view that holds the lower stage.
+        cls.lower_tasks = {task for block in course['blocks'] if str(block.get('term')) in {'5', '6', '7', '8', '9', '10'}
+                           for task in [block.get('taskId'), *block.get('practiceIds', [])] if task}
 
     def test_land_replay_keeps_the_published_root_with_warm_live_caches(self):
         root = 'c01b1ce9-a667-4a46-b251-ec33ae602b15'
@@ -623,8 +626,16 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     upper = read(VIEW_DIR / f'de-{state}-sekii-{profile}.view.json')
                     full = read(VIEW_DIR / f'de-{state}-{profile}.view.json')
                     # Recover the uncut source tree using all the same authoring steps
-                    # except this one. No second set of view files is needed.
-                    with patch.object(n, 'place_motion_math'):
+                    # except this one. No second set of view files is needed. Skills that
+                    # build on the axes would pull them forward from their subtree, so the
+                    # first-use step leaves this one chain out as well.
+                    first_use = n.place_earlier
+
+                    def without_axes(view, learning, targets, added):
+                        free = {g for g in n.changed_demands | added if axes not in n.prerequisite_closure(g)}
+                        with patch.object(n, 'changed_demands', free):
+                            first_use(view, learning, targets, set())
+                    with patch.object(n, 'place_motion_math'), patch.object(n, 'place_earlier', without_axes):
                         original = n.normalize(upper)
                     roles = n.atomic_roles(upper['rootNodes'])
                     self.assertEqual({atom for atom in demand if roles.get(atom) == 'target'}, {axes})
@@ -1410,7 +1421,19 @@ class MathematicsStageViewsTest(unittest.TestCase):
                              'target')
 
     def test_foreign_acquisition_policy_has_current_atomic_witnesses(self):
-        from generate_physics_circuit_places import physics_view_before_math_course, physics_view_before_physics_course, walk
+        from generate_physics_circuit_places import (
+            ESSENTIALS, physics_view_before_math_course, physics_view_before_physics_course, walk)
+        from physics_course_predecessor import catalog_before_physics_course
+        from generate_mathematics_foreign_acquisition_policy import bind_current_requests
+
+        def prior_catalog(path):
+            data = read(path)
+            if path == ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json':
+                return catalog_before_physics_course(data, ROOT)
+            return data
+
+        with patch('normalize_mathematics_stage_views.read', prior_catalog):
+            published = Normalizer(before_course=True)
         n = self.normalizer
         predecessor_path = ROOT / 'app/scripts/config/math-foreign-acquisition-demand.json'
         successor_path = ROOT / 'app/scripts/config/math-foreign-acquisition-demand-v2.json'
@@ -1457,8 +1480,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
             source = row['currentPhysicsSourcePath']
             view = read(ROOT / source)
             self.assertEqual(view['viewId'], row['physicsViewId'])
+            # The essentials deck joined the Land courses after this receipt was written.
             targets = {atom for atom, role in n.atomic_roles(view['rootNodes']).items()
-                       if role == 'target' and n.goal_applies(atom, view['scope'])}
+                       if role == 'target' and n.goal_applies(atom, view['scope'])} - {ESSENTIALS}
             learning = targets | {atom for goal in targets for atom in n.prerequisite_closure(goal)}
             if row['goalId'] == chain:
                 self.assertNotIn(chain, learning)
@@ -1472,26 +1496,28 @@ class MathematicsStageViewsTest(unittest.TestCase):
             # Keep the original Weg A receipt intact. Check the exact
             # transitive change independently of its ten retired requests.
             previous_learning = targets | {atom for goal in targets
-                                           for atom in self.before_course.prerequisite_closure(goal)}
+                                           for atom in published.prerequisite_closure(goal)}
             self.assertEqual(row['currentLearningClosure'], sorted(previous_learning))
-            removed = {'e331a425-e9c6-46eb-89cb-dedf72857974', '26f668a0-6425-5466-9cf7-6295dd189005'}
-            if view['scope']['stage'] == 'SekI':
-                removed.add('d658e26a-e351-4bca-824e-f346deaa87c5')
-            self.assertEqual(previous_learning - learning, removed, source)
-            self.assertEqual(learning - previous_learning, set(), source)
+            # Grades 5 to 10 name the skills their lessons use and drop the others (24 and 25 December 2026).
+            # Goals by the first eight characters of their ID.
+            grades = 'SekI' if view['scope']['stage'] == 'SekI' else 'SekII' if '-sekii-' in source else 'both'
+            state = view['scope']['jurisdiction']
+            removed = {'02013455', '1a25ef44', '2ae76eae', 'b5de0574'}  # comparing fractions, successor, counting, puzzles
+            removed |= {'9023226b'} if grades != 'SekI' else set()  # quadratic equations
+            removed |= {'2f3d24e7'} if grades == 'SekII' else set()  # constructing axial reflections
+            removed |= {'d98849c7'} if (grades, state) == ('SekI', 'DE-SL') else set()  # classifying quadrilaterals
+            needed = {'5ab17678', '8823e26e', 'b7cc2fc4', 'ce2eb0a8', 'f39c49c7'}  # chance before half-life, tables
+            if grades != 'SekI' or state == 'DE-SN':
+                needed.add('0bd7dc9b')  # area of a rectangle
+            if grades != 'SekI' or state == 'DE-SL':
+                needed |= {'74dc4b0d', '96c55cb6'}  # expanding and factorising
+            needed |= {'4dbb8e8e'} if grades != 'SekI' else {'f8704a7b'}  # circumference; square roots
+            needed |= {'67ffd0f0', 'af0e2efb', 'baa2bf3c', 'eeba6bf8', 'f778a659'} if grades == 'SekII' else {
+                '2345ae25', 'c823b5a2'}  # Physics foundations of the upper stage; density and simple solids
+            self.assertEqual({goal[:8] for goal in previous_learning - learning}, removed, source)
+            self.assertEqual({goal[:8] for goal in learning - previous_learning}, needed, source)
         # The receipts predate both course changes. Replay the Physics view
         # and its catalog together, then verify every request again on the live course.
-        from physics_course_predecessor import catalog_before_physics_course
-        from generate_mathematics_foreign_acquisition_policy import bind_current_requests
-
-        def prior_catalog(path):
-            data = read(path)
-            if path == ROOT / 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json':
-                return catalog_before_physics_course(data, ROOT)
-            return data
-
-        with patch('normalize_mathematics_stage_views.read', prior_catalog):
-            historical = Normalizer()
         # A section before a goal repeats its title, and corrected titles are newer than the pins.
         physics = 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json'
         former = {goal['id']: goal['title'] for goal in prior_catalog(ROOT / physics)['goals']}
@@ -1508,7 +1534,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     if 'children' in row and row['id'].endswith(key):
                         row['label'] = row['label'].replace(title, former)
             self.assertEqual(hashlib.sha256(encode(original).encode()).hexdigest(), digest, path)
-            places_by_view[view['viewId']] = authored_places(before_physics, historical)
+            places_by_view[view['viewId']] = authored_places(before_physics, published)
         rows = [row for values in policy['views'].values() for row in values]
         # The reviewed MV source-scope correction retired the former demand
         # for scalar multiplication (571793bd...) from this conditional policy.
@@ -1518,7 +1544,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(len(active | functions), 51)
         for row in rows:
             self.assertIn(row['goalId'], n.math_atoms)
-            selected = earliest_consumer(places_by_view[row['physicsViewId']], row['goalId'], historical)
+            selected = earliest_consumer(places_by_view[row['physicsViewId']], row['goalId'], published)
             self.assertIsNotNone(selected, (row['physicsViewId'], row['goalId']))
             consumer, location = selected
             self.assertEqual(row['consumerGoalId'], consumer)
@@ -1527,7 +1553,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
             self.assertEqual(row['requiresPath'][0], row['consumerGoalId'])
             self.assertEqual(row['requiresPath'][-1], row['goalId'])
             for dependent, prerequisite in zip(row['requiresPath'], row['requiresPath'][1:]):
-                self.assertIn(prerequisite, [ref.split(':')[-1] for ref in historical.goals[dependent].get('requires', [])])
+                self.assertIn(prerequisite, [ref.split(':')[-1] for ref in published.goals[dependent].get('requires', [])])
 
         requests = {math: {(r['physicsViewId'], r['goalId']): r['actualContexts'] for r in items}
                     for math, items in policy['views'].items()}
@@ -1542,20 +1568,28 @@ class MathematicsStageViewsTest(unittest.TestCase):
         # The former Q2 paper, entropy balance and Gauss experiment are
         # extensions. Only the standalone national GK lost these demands.
         # bind_current_requests rejects retirement if any target still needs one.
-        self.assertEqual(len(live), 1307)
-        self.assertEqual({physics for _, physics, _ in removed}, {'de-de-gym-sekii-physics-gk'})
-        self.assertCountEqual([old[key]['consumerGoalId'] for key in removed],
-                              ['50328a4f-91e8-5c8b-8d61-8f9c98a5cddf'] * 14 +
-                              ['14099861-897c-53f4-8c6c-48d088ee9f01'] * 4 +
-                              ['58db62d4-458f-5e2d-9ca0-968e09f4944b'])
+        # Since 25 December 2026 no skill of the upper stage builds on constructing axial
+        # reflections, so each of its 34 Physics views loses this one demand. Five of the
+        # demands that the national GK had lost are needed again by the reworked lower stage.
+        reflection = '2f3d24e7-2450-55d8-97c2-3e106d2854c6'
+        self.assertEqual(len(live), 1278)
+        reflections = {key for key in removed if key[2] == reflection}
+        self.assertEqual(len(reflections), 34)
+        self.assertEqual(len({physics for _, physics, _ in reflections if '-sekii-' in physics}), 34)
+        self.assertEqual({physics for _, physics, _ in removed - reflections}, {'de-de-gym-sekii-physics-gk'})
+        self.assertCountEqual([old[key]['consumerGoalId'] for key in removed - reflections],
+                              ['50328a4f-91e8-5c8b-8d61-8f9c98a5cddf'] * 12 +
+                              ['14099861-897c-53f4-8c6c-48d088ee9f01'] * 1 +
+                              ['58db62d4-458f-5e2d-9ca0-968e09f4944b'] * 1)
         # Pin the current witnesses separately from the historical ones.
         # This includes both revised wave paths and the first-use semesters.
         # In the course without a Land the new closing task on circular motion
         # extends the path of ten witnesses by one step (23 December 2026).
         # There the closing tasks on standing waves and on the wave equation are
         # now the first use for two and eight witnesses (24 December 2026).
+        # The reworked prerequisites of grades 5 to 10 change the paths once more (25 December 2026).
         self.assertEqual(hashlib.sha256(json.dumps(sorted(live.items()), sort_keys=True).encode()).hexdigest(),
-                         '9aee946547355cb7a778b9efa46205ae9ddefaabfd9ab76db570c5cd188117b3')
+                         'ea14fa36cb0b9a535b7ab7f675be0a73562d961b13d557f2d03a6616a74a68b4')
 
     def test_planar_source_target_keeps_one_earlier_learning_place(self):
         policy = read(ROOT / 'app/scripts/config/math-planar-vector-placements.json')
@@ -2561,7 +2595,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         configured = config['sections']
         children = {child['id']: child for section in configured.values() for child in section}
         self.assertEqual(len(configured), 12)
-        self.assertEqual(len(children), 56)
+        self.assertEqual(len(children), 59)
         s101, s103, s104 = 'he-lower-10-g9-10-1', 'he-lower-10-g9-10-3', 'he-lower-10-g9-10-4'
         self.assertEqual([(move['origin'], move['destination']) for move in config['moves']], [
             (s101, s104), (s103, s104), ('he-lower-6-g9-6-1', 'he-lower-5-g9-5-1'),
@@ -2623,7 +2657,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
 
                 expected = [key for key in children if key not in missing]
                 self.assertEqual({key for key in by_id if key in children}, set(expected))
-                self.assertEqual(len(expected), 53 if name == 'seki-g9' else 49)
+                self.assertEqual(len(expected), 56 if name == 'seki-g9' else 52)
                 # Codex review of MS: no goal of an earlier sibling child requires, also transitively, a goal of a later
                 # one, in the order of the generated view (independent of the list order of the group file).
                 self.assertEqual(seki_backward_demands(n, view, configured), [])
@@ -2955,7 +2989,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
         lower = read(base / 'lower-secondary/hessen_math_lower_secondary_source_extraction_to_canonical_math.review.json')
         lower_rows = ({goal for decision in lower['decisions'] for goal in decision.get('canonicalGoalIds') or []}
                       | {mapping['canonicalGoalId'] for mapping in lower['mappings']})
-        pure = {'he-lower-6-g9-6-1-patterns-dynamics', 'he-lower-6-g9-6-2-intercept-converse',
+        pure = {'he-lower-5-g9-5-1-integer-problem-solving', 'he-lower-5-g9-5-1-secondary-data',
+                'he-lower-6-g9-6-1-patterns-dynamics', 'he-lower-6-g9-6-2-intercept-converse',
                 'he-lower-6-g9-6-2-reflections-constructing', 'he-lower-7-g9-7-1-interest-tables',
                 'he-lower-8-g9-8-1-term-values-ratio-equations', 'he-lower-8-g9-8-1-hyperbola-parabola-deepening',
                 'he-lower-8-g9-8-2-tangents-loci', 'he-lower-9-g9-9-2-cube-roots-denominators',
@@ -3265,10 +3300,39 @@ class MathematicsStageViewsTest(unittest.TestCase):
             'c3b9c561-dd83-5903-9ec6-49c7f51bafd5': 1,  # Bedingte
             'd711bc18-c27c-4739-8289-edac53dc8ba3': 5,  # Zufallsgrößen
             'd81bc960-4eff-5c87-90b8-fec8e1cb8b3a': 3,  # Binomialkoeffizienten
+            # Grades 5 to 10 name the skills their lessons use (24 and 25 December 2026).
+            '0bd7dc9b-c7f9-52e6-b374-a019edfd821c': 32,  # Rechteckfläche
+            '4acca6ef-5344-4dd1-b53d-506907573cf7': 32,  # Nullstellen linearer Funktionen
+            '4dbb8e8e-c0b5-5d51-8897-0024d77e8602': 32,  # Kreisumfänge und Bogenlängen
+            '74dc4b0d-a167-564c-bdc1-5cf510aee280': 5,  # Terme ausmultiplizieren
+            '96c55cb6-d2c7-5145-8567-b5f570f55a8a': 7,  # Terme faktorisieren
+            '97b3232d-b89f-48b8-9fa1-7a25a1bdbb3d': 1,  # Sinus und Kosinus am Einheitskreis im Gradmaß
+            'ae772695-d55e-4cc5-81bc-6605272759b4': 32,  # Geradengleichungen
+            'c823b5a2-82e3-5e22-9c27-c0f41cc5eac6': 31,  # Elementare Körper
+            'c8818eae-0c4d-4fa1-9085-04a9c95a668b': 1,  # Sinus und Kosinus am Einheitskreis im Bogenmaß
+            'f39c49c7-003b-471a-a33e-6cfea1d7b7b1': 44,  # Tabellen
         })
         # Parallel and perpendicular edges of simple bodies no longer need vectors,
         # so the two Hessian Sek I views lose the chain behind them (24 December 2026).
-        self.assertEqual(retired_by_path, {key: 2 for key in (
+        # The course of grades 5 to 10 asks for a skill only where the next step uses it. The later goals
+        # no longer pull these skills in as preparations (24 and 25 December 2026).
+        lower_course = {
+            '02013455-72a0-5213-9509-ed77f7ede62b': 35,  # Brüche vergleichen
+            '15505229-efec-4d01-8e71-acf15f9c2424': 1,  # Arithmetisches Mittel
+            '1a25ef44-f310-4c23-9ba8-44baec60d3b0': 32,  # Unbegrenztheit der natürlichen Zahlen
+            '2242c379-ddbb-4f03-8aed-13f49a4674e8': 3,  # Median
+            '2ae76eae-799c-463e-9ec9-82327f8209a8': 32,  # Einfache Zählprinzipien
+            '3e0c9bce-2528-4cf1-9b1f-c79146b0a5f2': 32,  # Quartile und Boxplots
+            '3f4d1340-1fbb-5109-b9c2-08fc61303133': 2,  # Darstellung erstellen und beschriften
+            '596345cd-679e-5c7b-955f-e8cb1ec81e96': 32,  # Einfacher Dreisatz
+            '71d43fcc-d787-4874-ae4a-2336364e9c0a': 32,  # Grundaufgaben der Prozentrechnung
+            '72b6bfa5-8e34-4029-8f85-0277207c485e': 32,  # Prozentangaben in Texten
+            'acbb7e26-f85f-405b-a3e5-affa6add6711': 32,  # Diagramme kritisch interpretieren
+            'b5de0574-93ed-409c-80ee-312211420cd6': 35,  # Knobelaufgaben mit ganzen Zahlen
+            'b819973b-4cad-48a4-9f7e-f74b5e75ea6c': 32,  # Datenverteilungen vergleichen
+            'bc1a4cba-a8a8-5e59-9f3f-1e8fe7918004': 32,  # Daten aus Sekundärquellen
+        }
+        self.assertEqual(retired_by_path, lower_course | {key: 2 for key in (
             '3b6fa042-af1e-5c48-a9d0-798a2ab876d0',  # Betrag in der Ebene
             '50eb5156-5046-5887-80dc-3128c5f8cbd6',  # Längen und Winkel einfacher Körper
             '68d4faef-1a56-5898-9c31-80b7d5d2e430',  # Abstand zweier Punkte im Raum
@@ -3304,6 +3368,34 @@ class MathematicsStageViewsTest(unittest.TestCase):
             self.assertEqual(upper['children'], [later])
             self.assertEqual([(r['goalId'], r['requiredBy']) for r in n.moves], [('counting', 'coefficient')])
             self.assertEqual(counting['projectionRole'], 'prerequisiteOnly')
+
+    def test_a_section_the_other_course_keeps_does_not_move_with_its_last_goal(self):
+        """GK holds a second goal in the section, so LK advances only the goal and leaves a reference."""
+        n = copy.copy(self.normalizer)
+        n.moves = []
+        n.changed_demands = {'consumer'}
+        n.goals = {'consumer': {'requires': ['skill']}, 'skill': {'requires': []}, 'gkOnly': {}, 'later': {}}
+        def course(*held):
+            place = lambda key: dict(kind='goalEntry', goalId=key, projectionRole='prerequisiteOnly', acquisitionPlacement=True)
+            return [structure('i', 'Sekundarstufe I', [
+                structure('s1', 'Jahrgangsstufen 7/8', [dict(kind='goalEntry', goalId='consumer')]),
+                structure('s2', 'Jahrgangsstufen 9/10', [structure('topic', 'Gleichungen', [place(key) for key in held]),
+                                                         dict(kind='goalEntry', goalId='later')])])]
+        for partner, stays in ((('skill', 'gkOnly'), True), (('skill',), False)):
+            with self.subTest(partner=partner):
+                view = dict(viewId='sample-lk', rootNodes=course('skill'))
+                n.full_view_inputs = {'sample-gk': dict(rootNodes=course(*partner)),
+                                      'sample-lk': dict(rootNodes=course('skill'))}
+                for _ in range(2):
+                    n.place_earlier(view, set(n.goals), {'consumer', 'later'}, {'skill'})
+                    lower, upper = view['rootNodes'][0]['children']
+                    self.assertEqual([c.get('id', c.get('goalId')) for c in lower['children']],
+                                     ['skill' if stays else 'topic', 'consumer'])
+                    self.assertEqual([c.get('id', c.get('goalId')) for c in upper['children']],
+                                     ['topic', 'later'] if stays else ['later'])
+                    if stays:
+                        self.assertEqual(upper['children'][0]['children'],
+                                         [dict(kind='goalEntry', goalId='skill', projectionRole='prerequisiteOnly')])
 
     def test_a_repeated_advance_leaves_no_second_reference(self):
         """Each run places a new preparation late and advances it. The former entry must not pile up."""
@@ -3356,6 +3448,8 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(len(paths), 100)
         self.normalizer.order_conflicts = []
         self.normalizer.learning_window_conflicts = []
+        # As in main(): a course view is read beside the view of the other course.
+        self.normalizer.full_view_inputs.update({value['viewId']: value for value in map(read, paths)})
         for path in paths:
             with self.subTest(path=path.name):
                 value = read(path)
@@ -3371,8 +3465,10 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 self.assertEqual(roles.get(HARMONIC_TASK), 'target' if harmonic else None)
                 national_upper = path.name in ('de-de-lk.view.json', 'de-de-sekii-lk.view.json',
                                                'de-de-gk.view.json', 'de-de-sekii-gk.view.json')
+                national_lower = path.name in ('de-de-lk.view.json', 'de-de-gk.view.json', 'de-de-seki.view.json')
                 for task in self.path_b_tasks | self.course_tasks:
-                    offered = harmonic if task in self.advanced_tasks else national_upper
+                    offered = (harmonic if task in self.advanced_tasks else
+                               national_lower if task in self.lower_tasks else national_upper)
                     self.assertEqual(roles.get(task), 'target' if offered else None, task)
                 self.assertEqual(len(set(self.normalizer.path_closings)), 10)
                 for task in self.normalizer.path_closings:
