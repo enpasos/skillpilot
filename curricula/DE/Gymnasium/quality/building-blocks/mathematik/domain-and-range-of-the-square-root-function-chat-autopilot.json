@@ -1,0 +1,1027 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "8c461268-4e9c-5470-b1ac-7f9df606bd88",
+ "label": "domain-and-range-of-the-square-root-function",
+ "title": "Definitionsbereich und Wertebereich der Wurzelfunktion",
+ "taskId": "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
+ "contentSha256": "sha256:2eaeb710df5fa1abce9d39ec8781faf78c849d70b0f7c3962f3dcb123f6d0e21",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet",
+   "the-spread-of-measurements",
+   "simulating-dice-rolls-on-a-computer",
+   "exponential-growth-with-a-fixed-base-amount"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 356,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-356.json",
+   "finalSha256": "sha256:eb4df22466e6cf0aae96828646438693c3632cae882c443b2b3fa1db69558249",
+   "sha256": "sha256:5933b0c2f45ce88a6eb927d3d3d91c497159184d62d5f649afe8ee45a06e6294",
+   "bytes": 1004767,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 34,
+   "firstGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+   "chosenBy": "backend",
+   "startedInTurn": 33
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+     "completed": true,
+     "turn": 36,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "741a8120-71ad-5f87-b9d8-be9d778b097b",
+     "completed": true,
+     "turn": 39,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+     "completed": true,
+     "turn": 43,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "66077296-a8f8-4645-938b-7c3424cb2f14",
+     "completed": true,
+     "turn": 46,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 40,
+   "conversation": 7,
+   "stoppedAtGoalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 41,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f8f26cd5e1405f001e5f38046f1aa703edb752f5081c734d16d0b8563eb4fcb2",
+    "rubricRevision": "sha256:87333396f22a22139aad3944fe74a66ec00c6e404b2533002b78240c840ec047",
+    "fingerprint": "sha256:865354ae6a384abf44f828acad0d4092a8eda746c0c1656604154a86c766cd9f",
+    "passedAt": "2026-12-25T05:12:00.951799Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 47,
+   "taskCoverage": 1,
+   "handedInTurn": 48,
+   "evaluatedInTurn": 48,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 48,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 48,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f8f26cd5e1405f001e5f38046f1aa703edb752f5081c734d16d0b8563eb4fcb2",
+    "rubricRevision": "sha256:87333396f22a22139aad3944fe74a66ec00c6e404b2533002b78240c840ec047",
+    "fingerprint": "sha256:865354ae6a384abf44f828acad0d4092a8eda746c0c1656604154a86c766cd9f",
+    "passedAt": "2026-12-25T05:12:00.951799Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+   "toTitle": "Potenzfunktionen mit ganzzahligen Exponenten beschreiben",
+   "to": {
+    "block": "integer-powers-and-reciprocals",
+    "unitId": "2e9e79e6-a2fb-5c2e-924b-b57fffd373b9"
+   },
+   "turn": 48,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 33,
+   "goalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 36,
+   "goalId": "741a8120-71ad-5f87-b9d8-be9d778b097b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 43,
+   "goalId": "66077296-a8f8-4645-938b-7c3424cb2f14",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 48,
+   "goalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:09:19.675Z",
+   "endedAt": "2026-12-25T05:10:28.627Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:10:29.151Z",
+   "endedAt": "2026-12-25T05:12:06.836Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "502ecaa7-cca6-5c51-a1cc-da09a7b2382c": "Definitionsmenge einer Funktion bestimmen",
+  "741a8120-71ad-5f87-b9d8-be9d778b097b": "Wertemenge einer Funktion bestimmen",
+  "5dabf0b3-89b1-59a6-ae57-014f92becd3b": "Wurzelfunktionen beschreiben und darstellen",
+  "66077296-a8f8-4645-938b-7c3424cb2f14": "Wurzelfunktionen graphisch untersuchen",
+  "8971fffb-4313-52fa-a9bc-a77ee6c5723c": "Die Skala der Leuchtfläche",
+  "30c013ac-5164-4c3c-8bc1-9a10b2f49533": "Potenzfunktionen mit ganzzahligen Exponenten beschreiben",
+  "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079": "Wie viel Wasser war vor der Probe im Speicher?"
+ },
+ "cost": {
+  "coachUsd": 0.835,
+  "learnerUsd": 0.2488,
+  "totalUsd": 1.0838
+ },
+ "startedAt": "2026-12-25T05:09:19.675Z",
+ "finishedAt": "2026-12-25T05:12:06.836Z",
+ "transcript": [
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Wasserspiel**\n\n**Anfangsmenge**\n\nZulauf in den Speicher zähle ich positiv, Abpumpen negativ. t ist die Zeit in Minuten.\n\n- 0 bis 2 min: Rechteck unter der Achse: −3 l/min · 2 min = −6 l\n- 2 bis 6 min: Dreieck über der Achse: ½ · 4 min · 6 l/min = +12 l\n- 6 bis 8 min: Rechteck unter der Achse: −1,5 l/min · 2 min = −3 l\n\nGesamtänderung: −6 + 12 − 3 = +3 l\n\nAnfang + 3 l = 27 l, also waren **zu Beginn 24 l** im Speicher.\n\n**Kleinste Wassermenge**\n\nZwischenstände: t = 0: 24 l; t = 2: 18 l; t = 6: 30 l; t = 8: 27 l.\n\nAm wenigsten Wasser war **nach 2 Minuten** darin, nämlich **18 l**.\n\nBegründung für den ganzen Zeitraum:\n- Von 0 bis 2 min ist die Rate negativ, die Menge fällt also durchgehend von 24 l auf 18 l.\n- Von 2 bis 6 min ist die Rate positiv (erst bei t = 6 null), die Menge steigt also durchgehend von 18 l auf 30 l.\n- Von 6 bis 8 min ist die Rate wieder negativ, die Menge fällt von 30 l auf 27 l. Sie bleibt dabei über 18 l.\n\n**Beförderte Wassermenge**\n\nHier zählen alle Beträge: 6 l + 12 l + 3 l = **21 l**.\n\nDie Änderung im Speicher ist dagegen nur +3 l. Dort zählt die Richtung mit, sodass sich die 9 l, die hinausgepumpt wurden, und 9 l des Zulaufs gegenseitig aufheben. Die Pumpe hat dieses Wasser trotzdem bewegt.\n\nProbe: 24 − 6 + 12 − 3 = 27. Das passt.\n\n**B · Farbbehälter**\n\n**Deutung:** q ist eine Rate. q(3) − q(1) = −4 kg/min bedeutet: Die Änderungsrate der Farbmenge ist zum Zeitpunkt t = 3 min um 4 kg pro Minute kleiner als zum Zeitpunkt t = 1 min. Über die Farbmenge selbst sagt das noch nichts.\n\n**Prüfung an einem Verlauf:** Ich nehme an, q fällt geradlinig von q(1) = 5 kg/min auf q(3) = 1 kg/min. Dann ist q(3) − q(1) = 1 − 5 = −4 kg/min, wie im Protokoll.\n\nDie Rate ist im ganzen Zeitraum positiv, die Farbmenge nimmt also zu. Die Fläche unter dem Graphen (Trapez) ist ½ · (5 + 1) kg/min · 2 min = +6 kg.\n\nNach 3 Minuten sind also 6 kg **mehr** im Behälter als nach 1 Minute. Der Schluss der Kollegin ist damit **nicht zulässig**. Die Rate wird zwar kleiner, die Menge kann aber trotzdem wachsen. Für die Mengenänderung braucht man den ganzen Verlauf von q zwischen 1 und 3 Minuten und daraus die orientierte Fläche.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 16 von 16 BE.** Die Prüfung ist damit als gemeistert gespeichert. Starke Arbeit!\n\n| Kriterium | BE | Was du gezeigt hast |\n|---|---|---|\n| **A: Anfangsmenge** | 4/4 | Drei Beiträge (−6, +12, −3 l) mit richtigem Vorzeichen, dann rückwärts auf 24 l |\n| **A: Tiefster Stand** | 4/4 | 18 l nach 2 Minuten, mit den Flussrichtungen und Zwischenständen für den ganzen Zeitraum begründet |\n| **A: Fördermenge** | 4/4 | 21 l befördert und den Unterschied zur Änderung von +3 l erklärt |\n| **B: Farbbehälter** | 4/4 | Ratendifferenz mit Einheit und Zeitbezug gedeutet und den Schluss mit einem Gegenbeispiel widerlegt |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt mit ihr überein, sie nutzt für B sogar denselben Verlauf von 5 auf 1 kg/min.\n\nEin Gedanke zu B: Der Schluss der Kollegin ist **nicht gesichert**, das heißt nicht, dass immer das Gegenteil gilt. Fiele die Rate zum Beispiel von −1 auf −5 kg/min, wäre ebenfalls q(3) − q(1) = −4, und dann wäre tatsächlich weniger Farbe im Behälter. Die Differenz der Raten allein entscheidet das also nicht.\n\nAls Nächstes käme das Lernziel **„Definitionsmenge einer Funktion bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+      "expectedStateVersion": 23,
+      "earnedPoints": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eba9f2b4-bd4e-5646-b4b5-f9b22d14b079",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Definitionsmenge einer Funktion bestimmen\n\nDie Frage dahinter ist: **Welche Zahlen darf man in eine Funktion einsetzen?** Grenzen können aus der Rechnung kommen (zum Beispiel keine Division durch null), aus dem Sachzusammenhang oder am Graphen sichtbar sein.\n\nProbier es gleich aus:\n\n**Welche Zeiten zählen?**\nEin Versuch läuft ab dem Zeitpunkt $t=0$ bis unmittelbar vor $t=6$, gemessen in Stunden. Der Messwert soll nach $\\dfrac{1}{t-2}$ berechnet werden.\n\n1. Gib den Definitionsbereich im Versuch an.\n2. Begründe alle Einschränkungen, auch beide Zeitgrenzen.\n3. Wie würdest du die erlaubten Zeiten auf einem Zahlenstrahl markieren? Du kannst es beschreiben oder ein Foto deiner Skizze schicken.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5dabf0b3-89b1-59a6-ae57-014f92becd3b"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Definitionsbereich:** D = [0; 6) ohne 2, also D = {t ∈ ℝ | 0 ≤ t < 6 und t ≠ 2} = [0; 2) ∪ (2; 6).\n\n2. **Begründung:**\n- t = 0 gehört dazu, weil der Versuch „ab“ diesem Zeitpunkt läuft. Negative Zeiten liegen vor dem Start.\n- t = 6 gehört nicht dazu, weil der Versuch nur bis *unmittelbar vor* 6 läuft. Zeiten danach zählen auch nicht.\n- t = 2 geht nicht, weil der Nenner t − 2 dann 0 wird und man nicht durch null teilen darf.\n- Kurze Probe: Bei t = 0 kommt −1/2 heraus, das geht. Bei t = 2 wäre es 1/0, das ist nicht definiert.\n\n3. **Zahlenstrahl:** Bei 0 ein ausgefüllter Punkt, bei 2 ein offener (leerer) Kreis und bei 6 auch ein offener Kreis. Die Strecke von 0 bis 6 wird dick markiert, mit der Lücke bei 2.",
+   "coach": [
+    "**Das ist alles richtig.** Du hast die Grenzen aus dem Versuch und die Lücke aus dem Term sauber zusammengeführt und auch den Zahlenstrahl korrekt beschrieben. Die Schreibweise $[0;2)\\cup(2;6)$ passt genau.\n\nJetzt fehlt noch das Ablesen am Graphen, dazu ein Term ohne Sachzusammenhang.\n\n**A) Graph**\nDie $x$-Achse reicht von $-4$ bis $6$, die $y$-Achse von $-2$ bis $4$. Der Graph von $g$ besteht nur aus diesen Teilen:\n\n- einer geraden Strecke von $(-3 \\mid 1)$ (ausgefüllter Punkt) bis $(1 \\mid 3)$ (leerer Kreis). Sie schneidet die $y$-Achse bei $(0 \\mid 2{,}5)$.\n- einem einzelnen ausgefüllten Punkt bei $(1 \\mid -1)$\n- einer geraden Strecke von $(2 \\mid 2)$ (leerer Kreis) bis $(5 \\mid -1)$ (ausgefüllter Punkt). Sie schneidet die $x$-Achse bei $(4 \\mid 0)$.\n\nBestimme die Definitionsmenge von $g$. Begründe auch, was bei $x=1$, $x=2$ und $x=4$ gilt.\n\n**B) Term**\n$$h(x)=\\frac{\\sqrt{x+4}}{x-1}$$\n\nWelche reellen Zahlen darf man einsetzen? Begründe jede Einschränkung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Graph**\n\nD_g = [−3; 1] ∪ (2; 5]\n\n- Die erste Strecke liefert alle x mit −3 ≤ x < 1. Bei −3 ist der Punkt ausgefüllt, also gehört −3 dazu.\n- **x = 1:** gehört dazu. Die Strecke hat dort zwar einen leeren Kreis, aber es gibt den ausgefüllten Punkt (1 | −1), also g(1) = −1.\n- Zwischen 1 und 2 (und bei x = 2 selbst) gibt es keinen Funktionswert. **x = 2** gehört nicht dazu, weil dort nur ein leerer Kreis ist.\n- **x = 4:** gehört dazu. Dort ist g(4) = 0, und 0 ist ein ganz normaler Funktionswert. Es wird nicht durch null geteilt.\n- Bei 5 ist der Punkt ausgefüllt, also gehört 5 dazu. Links von −3 und rechts von 5 gibt es keinen Graphen.\n\n**B) Term**\n\nD_h = [−4; 1) ∪ (1; ∞)\n\n- Unter der Wurzel darf nichts Negatives stehen: x + 4 ≥ 0, also x ≥ −4.\n- Der Nenner darf nicht null sein: x − 1 ≠ 0, also x ≠ 1.\n- Probe: h(−4) = 0 / (−5) = 0, das geht. Die Null darf unter der Wurzel und im Zähler stehen, nur nicht im Nenner.",
+   "coach": [
+    "**Auch beides richtig, mit sauberen Begründungen.**\n\n- **Graph:** $D_g=[-3;1]\\cup(2;5]$ stimmt. Du hast erkannt, dass bei $x=1$ der ausgefüllte Punkt zählt, obwohl die Strecke dort einen leeren Kreis hat. Auch die Höhe $g(4)=0$ hat dich nicht in die Irre geführt.\n- **Term:** $D_h=[-4;1)\\cup(1;\\infty)$ stimmt. Du hast Wurzel- und Nennerbedingung beide beachtet und $x=-4$ richtig eingeschlossen.\n\nDamit hast du die Definitionsmenge aus Sachkontext, Graph und Term bestimmt und begründet. **Das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\nAls Nächstes käme die **Wertemenge einer Funktion**, also die Frage, welche Ergebnisse herauskommen können. Wollen wir damit weitermachen, oder hast du noch Fragen zur Definitionsmenge?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "502ecaa7-cca6-5c51-a1cc-da09a7b2382c",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "741a8120-71ad-5f87-b9d8-be9d778b097b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "741a8120-71ad-5f87-b9d8-be9d778b097b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wertemenge einer Funktion bestimmen\n\nBisher ging es darum, was man **einsetzen** darf. Jetzt geht es darum, was **herauskommen** kann. Am Graphen schaust du also auf die Höhen, also auf die $y$-Achse.\n\n**Eine Lücke in der Anzeige**\nEin gerades Graphenstück verläuft\n\n- von einem **ausgefüllten Punkt** bei $(1 \\mid 6)$\n- bis zu einem **leeren Kreis** bei $(4 \\mid 0)$.\n\nNur bei der Eingabe $x=2$ fehlt der Punkt auf dem Stück. Weitere Punkte gibt es nicht.\n\n**Welche Höhen kommen vor?** Gib die Wertemenge an und begründe die Grenzen und jede Lücke. Erkläre auch, warum die übrigen Zwischenhöhen wirklich vorkommen.\n\nWenn du lieber erst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "741a8120-71ad-5f87-b9d8-be9d778b097b",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "741a8120-71ad-5f87-b9d8-be9d778b097b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**W = (0; 6] ohne 4, also W = (0; 4) ∪ (4; 6]**\n\n**Gleichung des Stücks:** Die Steigung ist (0 − 6) / (4 − 1) = −2, also y = −2x + 8, für 1 ≤ x < 4 und x ≠ 2.\n\n**Grenzen:**\n- 6 gehört dazu, weil der Punkt (1 | 6) ausgefüllt ist.\n- 0 gehört nicht dazu. Diese Höhe hätte das Stück nur bei x = 4, und dort ist ein leerer Kreis.\n- Über 6 und unter 0 kommt nichts vor, weil das Stück von 6 bis 0 nur fällt.\n\n**Lücke:** Bei x = 2 wäre y = −2·2 + 8 = 4. Weil das Stück immer fällt, gibt es keine andere Stelle mit der Höhe 4. Deshalb fehlt die 4.\n\n**Übrige Höhen:** Für jedes y zwischen 0 und 6 kann ich nach x auflösen: x = (8 − y) / 2. Dieses x liegt zwischen 1 und 4 und ist nur für y = 4 gleich 2. Also wird jede andere Höhe wirklich angenommen.\n\n**Probe:** Für y = 5 ist x = 1,5 und −2·1,5 + 8 = 5. Das passt.",
+   "coach": [
+    "**Das ist vollständig richtig.** $W=(0;4)\\cup(4;6]$ stimmt. Stark ist, dass du nicht nur die Ränder und die Lücke begründet hast. Durch das Auflösen nach $x$ hast du auch gezeigt, dass jede andere Höhe wirklich vorkommt.\n\nJetzt prüfen wir noch, ob dir das auch ohne vorgegebenen Graphen gelingt, nämlich im Sachzusammenhang und am Term.\n\n**A) Sachkontext**\n1. Eine $20$ cm hohe Kerze brennt gleichmäßig um $4$ cm pro Stunde ab. Sie wird angezündet und nach genau $3$ Stunden ausgeblasen. Welche Höhen hat sie während dieser Zeit?\n2. Auf dem Jahrmarkt kostet der Eintritt $3$ € und jede Fahrt $2$ €. Man kann höchstens $4$ Fahrten machen. Welche Gesamtbeträge sind möglich?\n\nBegründe auch, worin sich die beiden Wertemengen unterscheiden.\n\n**B) Term**\n$$f(x)=(x-1)^2+3,\\qquad x\\in\\mathbb{R}$$\n\nBestimme die Wertemenge. Begründe, warum keine kleineren Werte vorkommen und warum jeder Wert in deiner Menge wirklich erreicht wird."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "741a8120-71ad-5f87-b9d8-be9d778b097b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Sachkontext**\n\n**1. Kerze:** h(t) = 20 − 4t mit 0 ≤ t ≤ 3 (t in Stunden, h in cm)\n\n**W = [8; 20]**\n\n- Am Anfang ist h(0) = 20, nach 3 Stunden h(3) = 8. Beide Zeitpunkte gehören dazu.\n- Die Höhe nimmt nur ab, also gibt es nichts über 20 oder unter 8.\n- Jede Höhe y dazwischen kommt vor: t = (20 − y)/4 liegt dann zwischen 0 und 3.\n\n**2. Jahrmarkt:** K(n) = 3 + 2n mit n ∈ {0; 1; 2; 3; 4}\n\n**W = {3; 5; 7; 9; 11}** (in €)\n\nIch gehe davon aus, dass man auch nur den Eintritt zahlen und 0-mal fahren kann.\n\n**Unterschied:** Die Kerze brennt ohne Sprünge ab, die Zeit kann jeden Wert zwischen 0 und 3 annehmen. Deshalb ist die Wertemenge ein ganzes Intervall. Fahrten gibt es nur in ganzen Stücken, deshalb besteht die Wertemenge aus einzelnen Zahlen. Zum Beispiel sind 4 € nicht möglich.\n\n**B) Term:** f(x) = (x − 1)² + 3\n\n**W = [3; ∞)**\n\n- **Nichts Kleineres:** Ein Quadrat ist nie negativ, also (x − 1)² ≥ 0 und damit f(x) ≥ 3.\n- **3 wird erreicht:** f(1) = 0 + 3 = 3.\n- **Jeder Wert y ≥ 3 wird erreicht:** (x − 1)² = y − 3. Weil y − 3 ≥ 0 ist, darf ich die Wurzel ziehen: x = 1 + √(y − 3). Dieses x ist eine reelle Zahl und darf eingesetzt werden.\n- **Probe:** Für y = 7 ist x = 3 und f(3) = 4 + 3 = 7.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig und vollständig begründet.**\n\n- **Kerze:** $W=[8;20]$ stimmt, mit beiden Rändern und allen Zwischenhöhen.\n- **Jahrmarkt:** $W=\\{3;5;7;9;11\\}$ stimmt. Deine Annahme, dass 0 Fahrten möglich sind, ist passend, und du hast sie offen genannt. Auch den Unterschied zwischen lückenlosem Intervall und einzelnen Werten hast du richtig erklärt.\n- **Term:** $W=[3;\\infty)$ stimmt. Du hast gezeigt, dass nichts unter 3 vorkommt und dass jeder Wert ab 3 wirklich erreicht wird.\n\nDamit hast du die Wertemenge am Graphen, im Sachzusammenhang und am Term bestimmt. **Das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\nAls Nächstes käme **Wurzelfunktionen beschreiben und darstellen**, also $f(x)=\\sqrt{x}$ mit Definitionsmenge, Wertemenge und Graph. Wollen wir damit weitermachen, oder hast du noch Fragen zur Wertemenge?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "741a8120-71ad-5f87-b9d8-be9d778b097b",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "741a8120-71ad-5f87-b9d8-be9d778b097b",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine beiden heute erreichten Lernziele sind gespeichert.\n\nWenn du weitermachen willst, starte am besten auf [skillpilot.com](https://skillpilot.com/) über **„Lernen starten“** neu, denn die Lernsitzung gilt nur 24 Stunden. Bis dann und schöne Feiertage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wurzelfunktionen beschreiben und darstellen\n\nAm Ende kannst du sagen, was man in $f(x)=\\sqrt{x}$ einsetzen darf und was herauskommen kann, und den Graphen selbst skizzieren.\n\n**Zum Einstieg:** Eine quadratische Fliese hat einen Flächeninhalt von $x$ cm².\n\n1. Wie lang ist eine Seite bei $x = 9$ und bei $x = 16$?\n2. Was vermutest du: Wenn die Fläche gleichmäßig größer wird, wächst die Seitenlänge dann auch gleichmäßig, immer schneller oder immer langsamer? Warum?\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "66077296-a8f8-4645-938b-7c3424cb2f14"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei 9 cm² ist eine Seite 3 cm lang, weil 3 · 3 = 9 ist, und bei 16 cm² sind es 4 cm, weil 4 · 4 = 16 ist. Ich vermute, dass die Seitenlänge immer langsamer wächst: Von 1 auf 2 cm braucht man nur 3 cm² mehr Fläche (1 → 4), von 3 auf 4 cm aber schon 7 cm² (9 → 16).",
+   "coach": [
+    "Richtig, und deine Begründung trägt: Für den ersten zusätzlichen Zentimeter von 1 auf 2 reichen 3 cm² mehr Fläche, von 3 auf 4 braucht es schon 7 cm². Gleich viel mehr Seitenlänge „kostet“ also immer mehr Fläche, deshalb wächst die Seite immer langsamer.\n\nJetzt lösen wir uns von der Fliese und schauen auf die Funktion $f(x)=\\sqrt{x}$ selbst:\n\n1. **Einsetzen:** Welche reellen Zahlen darfst du für $x$ einsetzen? Begründe.\n2. **Ergebnisse:** Welche Werte kann $f(x)$ annehmen? Begründe auch das.\n3. **Graph:** Skizziere ihn und markiere mindestens vier Punkte mit ihren Koordinaten. Schick mir gern ein Foto. Wenn das nicht geht, nenne die Punkte und beschreibe, wo die Kurve beginnt und wie sie verläuft."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Einsetzen:** Man darf alle $x \\ge 0$ einsetzen. $\\sqrt{x}$ ist die nichtnegative Zahl, deren Quadrat $x$ ergibt. Ein Quadrat ist nie negativ, also gibt es z. B. für $x=-4$ keine reelle Zahl, denn $2^2$ und $(-2)^2$ sind beide $+4$.\n\n2. **Ergebnisse:** $f(x)$ kann alle Werte $y \\ge 0$ annehmen. Negativ wird es nie, weil die Wurzel als die nichtnegative Zahl festgelegt ist. Und jedes $y \\ge 0$ kommt wirklich vor, weil man $x = y^2$ einsetzen kann: $\\sqrt{y^2} = y$.\n\n3. **Graph:** Ein Foto kann ich gerade nicht schicken, deshalb beschreibe ich ihn.\n   - Punkte: $(0 \\mid 0)$, $(1 \\mid 1)$, $(4 \\mid 2)$, $(9 \\mid 3)$\n   - Probe: $0^2=0$, $1^2=1$, $2^2=4$, $3^2=9$\n   - Verlauf: Die Kurve beginnt im Ursprung und geht nur nach rechts. Am Anfang steigt sie sehr steil, danach wird sie immer flacher. Sie steigt aber immer weiter und nähert sich keiner festen Höhe, weil man für jedes noch so große $y$ das passende $x=y^2$ findet. Die Kurve ist also nach rechts gekrümmt, so wie eine halbe, auf die Seite gelegte Parabel.",
+   "coach": [
+    "Das war sehr gut begründet. **„Wurzelfunktionen beschreiben und darstellen“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Definitionsmenge $[0;\\infty)$:** Du hast richtig begründet, dass kein reelles Quadrat negativ ist.\n- **Wertemenge $[0;\\infty)$:** Du hast beide Richtungen gezeigt. Negative Werte kommen nicht vor, und jedes $y \\ge 0$ wird mit $x = y^2$ wirklich erreicht.\n- **Graph:** Punkte, Startpunkt und Verlauf stimmen. Besonders stark ist dein Argument, dass die Kurve trotz des Abflachens auf keine feste Höhe zuläuft.\n\nAls Nächstes käme **„Wurzelfunktionen graphisch untersuchen“**. Dort geht es darum, wie der Term unter und neben der Wurzel bestimmt, wo der Graph liegt und wie er verläuft.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur einfachen Wurzelfunktion?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5dabf0b3-89b1-59a6-ae57-014f92becd3b",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66077296-a8f8-4645-938b-7c3424cb2f14",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66077296-a8f8-4645-938b-7c3424cb2f14",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wurzelfunktionen graphisch untersuchen\n\nBisher stand unter der Wurzel nur $x$. Jetzt kann dort eine ganze Rechnung stehen. Ihr Ergebnis heißt **Radikand**, und für ihn gilt, was du schon weißt: Er darf nicht negativ sein.\n\n**Eine erste Idee von dir:** Betrachte\n$$g(x)=\\sqrt{x-2}$$\n\n1. Wo beginnt der Graph? Nenne den Randpunkt und begründe ihn.\n2. Was vermutest du: Wie liegt dieser Graph im Vergleich zu $y=\\sqrt{x}$?\n\nProbier es ruhig aus. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "66077296-a8f8-4645-938b-7c3424cb2f14",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66077296-a8f8-4645-938b-7c3424cb2f14",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Randpunkt:** Unter der Wurzel darf nichts Negatives stehen, also muss $x-2 \\ge 0$ sein, das heißt $x \\ge 2$. Am kleinsten erlaubten Wert $x=2$ ist $g(2)=\\sqrt{0}=0$. Der Graph beginnt also bei $(2 \\mid 0)$.\n\n2. **Vermutung:** Der Graph sieht genauso aus wie $y=\\sqrt{x}$, ist aber um 2 nach **rechts** verschoben. Zuerst hätte ich wegen der $-2$ an links gedacht, aber man muss ja $x$ um 2 größer wählen, um dieselben Werte zu bekommen.\n\nKurze Probe: $g(3)=\\sqrt{1}=1$, $g(6)=\\sqrt{4}=2$ und $g(11)=\\sqrt{9}=3$. Bei $\\sqrt{x}$ kommen diese Werte bei $x=1, 4, 9$ vor, also jeweils genau 2 weiter links.",
+   "coach": [
+    "Alles richtig. Du hast den Rand aus dem Radikanden begründet und die Verschiebung nach rechts mit Werten belegt. Auch deine Korrektur ist genau der Knackpunkt: Bei $x-2$ braucht man ein um 2 größeres $x$, um denselben Radikanden zu bekommen.\n\n**Jetzt andersherum, vom Graphen zum Term:**\n\nEin Graph entsteht aus $y=\\sqrt{x}$ durch Spiegeln und Verschieben. Er beginnt im Randpunkt $(5 \\mid 1)$, verläuft **nur nach links** und geht durch $(4 \\mid 2)$ und $(1 \\mid 3)$.\n\n1. Finde einen passenden Funktionsterm $h(x)$ und begründe, wie Randpunkt und Richtung darin stecken.\n2. Gib Definitions- und Wertemenge an und begründe beide. Zeige dabei auch, dass wirklich jeder Wert deiner Wertemenge vorkommt.\n3. Steigt oder fällt der Graph, wenn man ihn wie üblich von links nach rechts liest? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66077296-a8f8-4645-938b-7c3424cb2f14",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Funktionsterm:** $h(x)=\\sqrt{5-x}+1$\n\n- Gespiegelt wird an der $y$-Achse, weil der Graph nach links läuft. Unter der Wurzel steht dann $-x$.\n- Der Randpunkt liegt bei $x=5$, also muss dort der Radikand 0 sein: $5-x = -(x-5)$.\n- Die $+1$ hinter der Wurzel schiebt den Graphen um 1 nach oben, sodass $h(5)=0+1=1$ ist.\n\nProbe: $h(4)=\\sqrt{1}+1=2$ ✓ und $h(1)=\\sqrt{4}+1=3$ ✓\n\n**2. Definitionsmenge:** Es muss $5-x \\ge 0$ sein, also $x \\le 5$. Damit ist $D=(-\\infty;5]$.\n\n**Wertemenge:** $W=[1;\\infty)$\n- Die Wurzel ist nie negativ, also ist $h(x) \\ge 1$.\n- Jeder Wert $y \\ge 1$ kommt vor: Aus $\\sqrt{5-x}+1=y$ folgt $\\sqrt{5-x}=y-1$. Das ist wegen $y \\ge 1$ nicht negativ, also darf ich quadrieren und bekomme $x=5-(y-1)^2$. Dieses $x$ ist höchstens 5 und liegt damit in $D$. Eingesetzt ergibt sich $\\sqrt{(y-1)^2}+1=(y-1)+1=y$.\n\n**3. Verlauf:** Von links nach rechts **fällt** der Graph. Wird $x$ größer, dann wird $5-x$ kleiner, also auch die Wurzel und damit $h(x)$. Zum Beispiel geht es von $(1 \\mid 3)$ über $(4 \\mid 2)$ zu $(5 \\mid 1)$. Dabei fällt er zum Randpunkt hin immer steiler.",
+   "coach": [
+    "Stark, das stimmt alles. **„Wurzelfunktionen graphisch untersuchen“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Term:** $h(x)=\\sqrt{5-x}+1$ passt zu allen drei Punkten. Spiegelung, Randpunkt und Verschiebung hast du richtig zugeordnet. $5-x=-(x-5)$ zeigt: erst an der $y$-Achse gespiegelt, dann um 5 nach rechts geschoben.\n- **Definitions- und Wertemenge:** $(-\\infty;5]$ und $[1;\\infty)$ sind richtig. Besonders sauber ist, dass du vor dem Quadrieren $y-1\\ge 0$ geprüft und auch $x\\le 5$ kontrolliert hast.\n- **Verlauf:** Dass der Graph fällt, hast du allgemein aus dem Radikanden begründet und nicht nur an Punkten abgelesen.\n\nAls Nächstes käme die Prüfungsaufgabe **„Die Skala der Leuchtfläche“** mit 12 Punkten. Du bearbeitest sie wie eine Klassenarbeit: allein, ohne Hinweise, und gibst alles auf einmal ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Wurzelfunktionen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66077296-a8f8-4645-938b-7c3424cb2f14",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66077296-a8f8-4645-938b-7c3424cb2f14",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Skala der Leuchtfläche\n\nDu kannst maximal **12 Punkte** erreichen. Bearbeite alle drei Teile allein und schick mir deine Lösung vollständig in einem Mal.\n\n---\n\n**A · Die Grundskala.** Eine Leuchtfläche ist quadratisch. Ihre Fläche lässt sich stufenlos ändern. Auf dem alten Prüfblatt steht waagerecht die Seite in Millimetern und senkrecht die Fläche in Quadratzentimetern. Es trägt die Marken $(0\\mid0)$, $(15\\mid2{,}25)$ und $(30\\mid9)$. Das neue Prüfblatt trägt waagerecht die Fläche in Quadratzentimetern und senkrecht die Seitenlänge in Zentimetern auf. Für die Grundskala sind alle nichtnegativen Flächen vorgesehen, auch die ausgeschaltete Fläche null. Übertrage die drei Marken auf das neue Blatt. Gib die Achseneinheiten an und beschreibe den neuen Graphen als Text. Begründe den Anfang, den Verlauf und die möglichen Höhen. Erkläre dabei auch, ob die Kurve nach rechts steiler oder flacher wird.\n\n**B · Der Regler.** In einem zweiten Modus sind insgesamt $49$ Quadratzentimeter verfügbar. Der Regler zeigt an, wie viele Quadratzentimeter davon dunkel bleiben. Der Rest bildet wieder ein einziges leuchtendes Quadrat. Für eine Ausstellung soll der Regler genau diejenigen Einstellungen zulassen, bei denen die leuchtende Seite länger als $2$ und höchstens $6$ Zentimeter ist. Auf welche Werte muss der Regler begrenzt werden? Begründe beide Grenzen und gib ihre Einheit an. Beschreibe den zugehörigen Graphen über der Regleranzeige mit Term, Richtung und Randpunkten. Begründe, welche Randpunkte dazugehören und warum jede gewünschte Zwischenlänge erreichbar ist.\n\n**C · Eine weitere Skala.** Auf einer Grundskala wie in A stehen Marken bei $16$ und $36$ Quadratzentimetern. Ein Entwurf verbindet die beiden zugehörigen Punkte durch eine gerade Linie und verwendet sie zum Ablesen. Prüfe für die Mitte zwischen den Flächenmarken, ob das Verfahren die Seitenlänge zu groß, zu klein oder genau angibt. Belege dein Urteil und gib die tatsächliche Seitenlänge exakt an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A · Die Grundskala**\n\n*Marken übertragen:* Auf dem alten Blatt steht die Seite in mm, auf dem neuen in cm. Also gilt 15 mm = 1,5 cm und 30 mm = 3 cm. Außerdem werden die Achsen vertauscht.\n\n- Neue Punkte: $(0\\mid0)$, $(2{,}25\\mid1{,}5)$, $(9\\mid3)$\n- Probe: $1{,}5^2=2{,}25$ ✓ und $3^2=9$ ✓\n- Achsen: waagerecht die Fläche $A$ in cm², senkrecht die Seitenlänge $s$ in cm\n\n*Graph:* $s(A)=\\sqrt{A}$ mit $A\\ge0$. Die Kurve beginnt im Ursprung, steigt nach rechts und wird dabei immer flacher.\n\n- **Anfang:** Flächen sind nicht negativ, und die Fläche 0 (ausgeschaltet) gehört dazu. Wegen $\\sqrt0=0$ ist $(0\\mid0)$ der Randpunkt.\n- **Steigen:** Ein größeres Quadrat hat eine längere Seite.\n- **Flacher werden:** Für eine Zunahme der Fläche um 1 cm² gilt\n $\\sqrt{A+1}-\\sqrt{A}=\\dfrac{1}{\\sqrt{A+1}+\\sqrt{A}}$.\n Der Nenner wird mit wachsendem $A$ größer, der Zuwachs also kleiner. An den Marken sieht man das auch: erst $\\frac{1{,}5}{2{,}25}=\\frac23$ cm pro cm², dann $\\frac{1{,}5}{6{,}75}=\\frac29$ cm pro cm².\n- **Mögliche Höhen:** alle $s\\ge0$. Negativ wird die Wurzel nie, und jedes $s\\ge0$ wird bei $A=s^2$ erreicht.\n\n**B · Der Regler**\n\n$r$ ist die dunkle Fläche in cm². Dann leuchten $49-r$ cm², und die Seite ist $s(r)=\\sqrt{49-r}$ (in cm).\n\n*Grenzen:* Gefordert ist $2<\\sqrt{49-r}\\le 6$. Alle Seiten sind nicht negativ, deshalb bleiben die Ungleichungen beim Quadrieren erhalten:\n\n$4<49-r\\le36$, also $13\\le r<45$.\n\nDer Regler muss auf $13\\ \\text{cm}^2\\le r<45\\ \\text{cm}^2$ begrenzt werden.\n\n- $r=13$: $s=\\sqrt{36}=6$. Das ist erlaubt (\"höchstens 6\"), also gehört der Wert dazu.\n- $r=45$: $s=\\sqrt4=2$. Das ist nicht erlaubt (\"länger als 2\"), also gehört der Wert nicht dazu.\n\n*Graph:* Er zeigt $s(r)=\\sqrt{49-r}$ für $r\\in[13;45)$.\n\n- Randpunkte: $(13\\mid6)$ als ausgefüllter Punkt, $(45\\mid2)$ als offener Punkt\n- Zwischenpunkte: $(24\\mid5)$, $(33\\mid4)$, $(40\\mid3)$\n- Richtung: Er **fällt** von links nach rechts, weil bei größerem $r$ weniger Fläche leuchtet. Dabei fällt er immer steiler: Für je 1 cm Längenverlust braucht man erst 11, dann 9, 7 und 5 cm².\n\n*Jede Zwischenlänge ist erreichbar:* Für ein beliebiges $s$ mit $2<s\\le6$ stellt man $r=49-s^2$ ein. Wegen $4<s^2\\le36$ liegt $r$ in $[13;45)$, und es ist $\\sqrt{49-r}=\\sqrt{s^2}=s$.\n\n**C · Eine weitere Skala**\n\n- Die Punkte sind $(16\\mid4)$ und $(36\\mid6)$.\n- Die Mitte der Flächen ist $A=26$ cm².\n- Die gerade Linie liefert dort die Mitte der Höhen, also $\\frac{4+6}{2}=5$ cm.\n- Die tatsächliche Seitenlänge ist $\\sqrt{26}$ cm (etwa 5,10 cm).\n\nDa $5^2=25<26$ ist, gilt $\\sqrt{26}>5$. Das Verfahren gibt die Seitenlänge also **zu klein** an, um $\\sqrt{26}-5\\approx0{,}10$ cm, also etwa 1 mm. Das passt dazu, dass die Wurzelkurve immer flacher wird und deshalb oberhalb der geraden Verbindung liegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (nötig waren 10). Die Aufgabe „Die Skala der Leuchtfläche“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A · Grundskala** | 3 / 3 | Marken richtig übertragen, $(0\\mid0)$, $(2{,}25\\mid1{,}5)$ und $(9\\mid3)$, mit beiden Achseneinheiten. Anfang, Wurzelast, alle Höhen $s\\ge0$ und das Abflachen sind begründet. |\n| **B1 · Reglergrenzen** | 3 / 3 | $13\\le r<45$ in cm², beide Grenzen über die Quadrate hergeleitet und richtig als eingeschlossen bzw. ausgeschlossen erkannt. |\n| **B2 · Reglergraph** | 3 / 3 | Term $\\sqrt{49-r}$, fallende Richtung, beide Randpunkte und zu jeder Länge die Einstellung $r=49-s^2$. |\n| **C · Gerade Linie** | 3 / 3 | Die Linie liefert 5 cm, tatsächlich sind es $\\sqrt{26}$ cm. Die Unterschätzung hast du mit $5^2=25<26$ belegt. |\n\n**Vergleich mit der Musterlösung:** Das Abflachen erklärt sie andersherum. Sie fragt, wie viel Zusatzfläche jeder weitere Zentimeter Seitenlänge braucht: 1, 3, 5, … cm², allgemein $(s+1)^2-s^2=2s+1$. Das ist genau deine Idee vom Fliesen-Einstieg. Dein Weg über $\\sqrt{A+1}-\\sqrt{A}=\\frac{1}{\\sqrt{A+1}+\\sqrt{A}}$ ist genauso gültig und zeigt es direkt für den Höhenzuwachs.\n\nAls Nächstes käme **„Potenzfunktionen mit ganzzahligen Exponenten beschreiben“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8971fffb-4313-52fa-a9bc-a77ee6c5723c",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30c013ac-5164-4c3c-8bc1-9a10b2f49533",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 14.2
+   }
+  }
+ ]
+}

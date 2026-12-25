@@ -34,6 +34,8 @@ C steht für Codex, G für Gemini. „Nachgeprüft“ bezeichnet die Gegenprüfu
   - `6644a4dc` steht jetzt als Übung in `0671f3a2` und hat noch keinen englischen Text.
   - Zusätzliche Übungen wünschen sich die Leser zu $\mu$ und $\sigma$ am Graphen der Normalverteilung, zum Potenzialtopf bei Farbstoffmolekülen und zu mehreren Elektronen im Topf.
 - **Natürlicher Logarithmus.** Er steht bisher nur im Leistungskursbaustein `f48b5d47`, kein Ziel des Grundkurses nennt ihn. Beim Bau von Q1 klären.
+- **Ziele, die ein Programm verlangen.** Im Durchgang der Einführungsphase im Chat (25. Dezember 2026) hatte die lernende Person kein Programm zur Hand. Bei `89ca5089` bot der Coach dafür fertige Ausgabewerte an, ließ das Ziel nach der Bearbeitung aber fünfmal offen und wertete dieselbe Leistung später als erreicht. Auch bei `eb6bfdd9` entschied er verschieden. Die Übung dort nennt Geometriesoftware nur für den Fall, dass man sie hat, und ihre Kriterien prüfen sie nicht, der Zieltext verlangt sie aber. In der nächsten Textrunde festlegen, was ohne Programm als Nachweis zählt, und Übungen und Kriterien danach richten. Im Kurs nennen rund 30 Ziele der Mathematik ein Programm.
+- **„Weiter“ nach einem Vorschlag zum Wechseln.** Kommt jemand an einem Ziel nicht voran, schlägt der Coach ein anderes vor. Auf „weiter“ wechselte er im selben Durchgang viermal. Zweimal verlangte er dafür das Wort „wechseln“, einmal über drei Nachrichten hinweg. Der Skill sagt nur, dass ein laufendes Ziel allein auf ausdrücklichen Wunsch verlassen wird. In seiner nächsten Fassung ergänzen: Ein „weiter“ nach dem eigenen Vorschlag des Coachs nimmt den Vorschlag an.
 
 ## Mathematik
 

@@ -1,0 +1,1546 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "f6241e00-f579-51e5-ae0f-2e807d0b84ab",
+ "label": "modelling-circular-motion-with-sine-and-cosine",
+ "title": "Sinus und Kosinus als Modelle für Kreisbewegungen",
+ "taskId": "cce4e702-4175-5496-92b5-0b9bbf815424",
+ "contentSha256": "sha256:55191a7b4570c441d2b673cbad091491bdea8e51b4dee95a785af901f46a3ebf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "logarithms-and-doubling-times",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "working-with-sets-of-measurements-in-a-spreadsheet",
+   "the-spread-of-measurements",
+   "simulating-dice-rolls-on-a-computer",
+   "exponential-growth-with-a-fixed-base-amount"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 356,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/autopilot/walk-autopilot-transcript-356.json",
+   "finalSha256": "sha256:eb4df22466e6cf0aae96828646438693c3632cae882c443b2b3fa1db69558249",
+   "sha256": "sha256:5933b0c2f45ce88a6eb927d3d3d91c497159184d62d5f649afe8ee45a06e6294",
+   "bytes": 1004767,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 162,
+   "firstGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+   "chosenBy": "backend",
+   "startedInTurn": 161
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+     "completed": true,
+     "turn": 164,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+     "completed": true,
+     "turn": 167,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+     "completed": true,
+     "turn": 170,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+     "completed": true,
+     "turn": 173,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+     "completed": true,
+     "turn": 177,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+     "completed": true,
+     "turn": 180,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+     "completed": true,
+     "turn": 183,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+     "completed": true,
+     "turn": 186,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 8,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 174,
+   "conversation": 21,
+   "stoppedAtGoalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+   "masteredBlockGoals": 4,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 175,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cce4e702-4175-5496-92b5-0b9bbf815424",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:adec62b51f3811ccf7ee9737c4756ba3af5cbe23f1de73091b4c85131a349b80",
+    "rubricRevision": "sha256:5b11ee2c4119845695c82e24ffa2ccf6940d009fa78f05751c4acd7342e79863",
+    "fingerprint": "sha256:71324f999b2a049398a6ac9cf5a6873f1d3dc1ce557a26f10cdfd388ba8dd21f",
+    "passedAt": "2026-12-25T05:41:12.801701Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 187,
+   "taskCoverage": 0.959,
+   "handedInTurn": 188,
+   "evaluatedInTurn": 188,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 188,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 188,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:adec62b51f3811ccf7ee9737c4756ba3af5cbe23f1de73091b4c85131a349b80",
+    "rubricRevision": "sha256:5b11ee2c4119845695c82e24ffa2ccf6940d009fa78f05751c4acd7342e79863",
+    "fingerprint": "sha256:71324f999b2a049398a6ac9cf5a6873f1d3dc1ce557a26f10cdfd388ba8dd21f",
+    "passedAt": "2026-12-25T05:41:12.801701Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "596345cd-679e-5c7b-955f-e8cb1ec81e96",
+   "toTitle": "Einfache proportionale Sachaufgaben mit Dreisatz lösen",
+   "to": {
+    "outside": true
+   },
+   "turn": 188,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 161,
+   "goalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 164,
+   "goalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 167,
+   "goalId": "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 170,
+   "goalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 173,
+   "goalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 177,
+   "goalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 180,
+   "goalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 183,
+   "goalId": "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 186,
+   "goalId": "cce4e702-4175-5496-92b5-0b9bbf815424",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 188,
+   "goalId": "596345cd-679e-5c7b-955f-e8cb1ec81e96",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:34:57.495Z",
+   "endedAt": "2026-12-25T05:37:47.616Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T05:37:48.176Z",
+   "endedAt": "2026-12-25T05:41:17.771Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cdf49335-cebf-54b4-9f52-50d5badabe2f": "Bogenmaß in periodischen Prozessen nutzen",
+  "bbef7cf2-90fa-59fa-a115-8b651aab9231": "Sinus- und Kosinusfunktionen verstehen",
+  "46bdcc16-418f-417a-89cf-033d7ae6c8cc": "Trigonometrische Graphen und Periodizität deuten",
+  "895a60ea-606a-4e77-a5af-ecc13d68e8fb": "Parameter trigonometrischer Funktionen deuten",
+  "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464": "Parameter periodischer Funktionen deuten",
+  "eda3a298-4965-525e-878d-f05b9e2d4503": "Charakteristische Punkte trigonometrischer Funktionen mit Symmetrie bestimmen",
+  "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1": "Trigonometrische Graphen aus Funktionstermen zeichnen",
+  "0500f77f-8c12-5f7e-97b0-a75125eaa99b": "Funktionsterme aus trigonometrischen Graphen bestimmen",
+  "cce4e702-4175-5496-92b5-0b9bbf815424": "Die beiden Spuren einer Encoderscheibe",
+  "596345cd-679e-5c7b-955f-e8cb1ec81e96": "Einfache proportionale Sachaufgaben mit Dreisatz lösen",
+  "6f9236ee-4a91-53f5-9a2e-ae543d8143e4": "Die fehlende Marke im Kontaktprotokoll"
+ },
+ "cost": {
+  "coachUsd": 1.4436,
+  "learnerUsd": 0.8854,
+  "totalUsd": 2.329
+ },
+ "startedAt": "2026-12-25T05:34:57.495Z",
+ "finishedAt": "2026-12-25T05:41:17.771Z",
+ "transcript": [
+  {
+   "index": 161,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## Teil A\n\nGesucht sind die Stellen mit H(x) = 40, also die Nullstellen der Abweichung\n\nD(x) = H(x) − 40 = 4x³ + 8x² − 115x + 175\n\n**Kontakt bestätigen:** D(−7) = −1372 + 392 + 805 + 175 = 0 ✓. Also ist (x+7) ein Faktor.\n\n**Zerlegen:** D(x) = (x+7)(4x² + bx + c)\n- x²: b + 28 = 8, also b = −20\n- x: c + 7b = −115, also c = 25\n- Kontrolle der Konstanten: 7 · 25 = 175 ✓\n\n4x² − 20x + 25 = (2x−5)², also **D(x) = (x+7)(2x−5)²**.\n\nDie **Kontaktstellen sind x = −7 und x = 5/2**. Weitere gibt es nicht, weil ein Produkt nur null ist, wenn ein Faktor null ist.\n\n**Gilt das für jede Eingabe?**\n(x+7)(4x² − 20x + 25) = 4x³ − 20x² + 25x + 28x² − 140x + 175 = 4x³ + 8x² − 115x + 175 ✓\nAlle Koeffizienten stimmen überein, also sind die Terme für jedes x gleich.\n\n**Was bloßes Einsetzen offenließe:** D(−7) = 0 und D(5/2) = 0 zeigen nur, dass dort Kontakte liegen. Offen bliebe, ob es noch weitere gibt, welche Vielfachheit sie haben und wie sich die Spur dazwischen verhält.\n\n## Teil B\n\n**Passt die Meldung zur Suchregel?**\nD(−8) = (−1)·(−21)² = −441 und D(−6) = 1·(−17)² = 289. Die Vorzeichen sind verschieden, die Markierung ist also richtig.\n\n**Erfasst sie alle Kontakte?** Nein, x = 5/2 fehlt. Die Stelle liegt zwischen den Rasterpunkten 2 und 4 mit D(2) = 9 > 0 und D(4) = 99 > 0, also ohne Vorzeichenwechsel.\n\n**Die Kontaktstellen** ((2x−5)² ist nie negativ):\n\n| Stelle | Vielfachheit | davor | danach | Verlauf an der Stelle |\n|---|---|---|---|---|\n| x = −7 | 1 | unter der Linie | über der Linie | nicht flach, kreuzt |\n| x = 5/2 | 2 | über der Linie | über der Linie | flach, berührt |\n\n**Flachheit:** H′(x) = 12x² + 16x − 115\n- H′(−7) = 588 − 112 − 115 = 361 ≠ 0, also nicht flach.\n- H′(5/2) = 75 + 40 − 115 = 0, also waagerechte Tangente.\n\n**Einzeltest außerhalb des Rasters:** x = 5/2.\nH(5/2) = 62,5 + 50 − 287,5 + 215 = 40 ✓\nDas ist ein exakter Kontakt, den die Meldung nicht enthält.\n\n## Teil C\n\nNeuer Lauf: G(x) = H(x) − hx − 7h = H(x) − h(x+7). Damit ist\n\nG(x) − 40 = (x+7)(2x−5)² − h(x+7) = (x+7)·[(2x−5)² − h]\n\n**Einstellung:** Bei x = 9/2 ist x+7 ≠ 0, also muss (9−5)² − h = 0 gelten. Daraus folgt **h = 16**.\n\n**Alle Kontakte:**\nG(x) − 40 = (x+7)·[(2x−5)² − 4²] = (x+7)(2x−9)(2x−1)\n\nDie Kontakte liegen bei **x = −7, x = 1/2 und x = 9/2**, alle einfach, also wird jeweils gekreuzt.\n\n**Probe am neuen Term** G(x) = 4x³ + 8x² − 131x + 103:\nG(1/2) = 0,5 + 2 − 65,5 + 103 = 40 ✓\nG(9/2) = 364,5 + 162 − 589,5 + 103 = 40 ✓\n\n**Die frühere Berührstelle:**\n- Ursprünglicher Term: H(5/2) = 40 mit dem doppelten Faktor (2x−5)².\n- Neuer Term: G(5/2) = 40 − 16 · 9,5 = −112. Dort ist also kein Kontakt mehr.\n\nAus (2x−5)² wird (2x−5)² − 16. Die eine Berührstelle spaltet sich in zwei Kreuzungsstellen 1/2 und 9/2 auf, die symmetrisch zu 5/2 liegen.\n\n**Bei jeder Einstellung bleibt x = −7**, weil der abgezogene Term h(x+7) dort null ist. Es bleibt die Stelle, aber nicht unbedingt die Art: Für h = 361 wird auch die eckige Klammer bei −7 null, und aus dem Kreuzen wird ein Berühren.\n\n## Teil D\n\nV(x) = 0 ⇔ (x−13)² = 1/250000 ⇔ x − 13 = ±1/500\n\nDie exakten Kontakte sind **x = 12,998 und x = 13,002**.\n\n**Verlauf dazwischen:** V(13) = −1/250000 < 0. Die Spur liegt zwischen den Kontakten **unter** der Linie und außerhalb darüber. Es sind also zwei einfache Nullstellen mit Vorzeichenwechsel und keine doppelte. Bei einer doppelten Nullstelle bei 13 müsste V(13) = 0 sein.\n\n**Wie die zwei Zeilen zustande kommen:** Das Gerät findet zwei verschiedene Stellen und rundet erst danach. Beide, 12,998 und 13,002, werden auf Hundertstel zu 13,00.\n\n**Nötige Stellen:** **Drei Nachkommastellen** reichen: 12,998 und 13,002. Sie geben die Werte hier sogar exakt wieder. Zwei reichen nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, die Prüfung ist bestanden.** „Die fehlende Marke im Kontaktprotokoll“ ist damit aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Faktor $(x+7)$ abgetrennt, $(x+7)(2x-5)^2$ vollständig begründet, Identität geprüft und erklärt, was Einsetzproben offenlassen |\n| **B** | 3/3 | Meldung geprüft, fehlenden Kontakt bei $5/2$ gefunden, Vielfachheiten, Vorzeichen und Flachheit richtig beschrieben, exakter Test angegeben |\n| **C** | 3/3 | $h=16$ rekonstruiert, alle drei Kontakte gefunden, Aufspalten der Berührstelle erklärt, feste Stelle $-7$ begründet |\n| **D** | 3/3 | Zwei einfache Nullstellen exakt bestimmt, Lage dazwischen geklärt, Rundung erklärt, drei Nachkommastellen genannt |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Flachheit in B:** Du hast mit der Ableitung argumentiert, die Musterlösung nur mit der Vielfachheit: Bei $5/2$ bleibt nach dem Abspalten eines Faktors $(2x-5)$ noch einer übrig. Beides ist gültig, der zweite Weg kommt ohne Ableitung aus.\n- **Zusatz in C:** Deine Bemerkung zu $h=361$ geht über die Aufgabe hinaus und stimmt. Dann ist die Abweichung $4(x+7)^2(x-12)$, und bei $-7$ berührt die Spur nur noch.\n\nAls Nächstes käme **„Bogenmaß in periodischen Prozessen nutzen“**, ein neues Thema rund um Drehbewegungen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+      "expectedStateVersion": 68,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6f9236ee-4a91-53f5-9a2e-ae543d8143e4",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 21.6
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Bogenmaß in periodischen Prozessen nutzen**\n\nDie Leitfrage dabei: **Wie weit dreht sich etwas in einer bestimmten Zeit?** Im Bogenmaß misst du einen Winkel daran, wie lang der zugehörige Kreisbogen im Vergleich zum Radius ist. So lassen sich Drehungen und andere periodische Vorgänge mit Sinus und Kosinus beschreiben.\n\nProbier dich direkt an dieser Aufgabe:\n\n**Der Faden am Drehteller**\n\nEin Faden liegt ohne Schlupf am Rand eines Drehtellers mit Radius $9\\,\\mathrm{cm}$. In $5\\,\\mathrm s$ wickelt er sich um $6\\pi\\,\\mathrm{cm}$ ab. Der Teller dreht sich gleichmäßig gegen den Uhrzeigersinn.\n\n1. Welchen Winkel überstreicht er in dieser Zeit? Gib ihn im Bogenmaß und im Gradmaß an.\n2. Wie lange dauert ein voller Umlauf?\n\nSchreib kurz dazu, wie du vom Faden auf den Winkel kommst und warum deine Umlaufzeit stimmt. Ein erster Ansatz reicht auch. Wenn dir das Bogenmaß noch nicht klar ist oder du unsicher bist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "46bdcc16-418f-417a-89cf-033d7ae6c8cc"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das abgewickelte Fadenstück ist genauso lang wie der Kreisbogen, um den sich der Rand weitergedreht hat, weil nichts rutscht. Also ist b = 6π cm.\n\n**1. Winkel**\nIm Bogenmaß ist der Winkel Bogenlänge durch Radius:\nφ = b/r = 6π cm / 9 cm = 2π/3\n\nIns Gradmaß: 2π/3 · 180°/π = 120°\n\n**2. Umlaufzeit**\nEin voller Umlauf ist 2π. Das sind 2π : (2π/3) = 3 solche Drehungen. Weil sich der Teller gleichmäßig dreht, dauert das 3 · 5 s = 15 s.\n\n**Probe:** Der Umfang ist 2π · 9 cm = 18π cm. Pro Sekunde wickeln sich 6π/5 cm ab, und 18π : (6π/5) = 15. Das passt also zu den 15 s.",
+   "coach": [
+    "**Alles richtig und sauber begründet.** Du hast erklärt, warum die Fadenlänge gleich der Bogenlänge ist, und die Probe über den Umfang bestätigt die 15 s auf einem zweiten Weg. Nur eine Kleinigkeit zur Schreibweise: Du nennst die Bogenlänge „b“. In Termen wie $\\sin(b\\cdot t)$ steht b oft für die Winkelgeschwindigkeit, deshalb ist $s$ für den Bogen weniger verwechslungsanfällig.\n\nJetzt fehlt noch, das Bogenmaß in einem Funktionsterm zu benutzen. Dazu eine neue Aufgabe:\n\n**Der Leuchtpunkt am Rad**\n\nEin Leuchtpunkt sitzt am Rand eines Rades mit Radius $20\\,\\mathrm{cm}$. Das Rad dreht sich gleichmäßig gegen den Uhrzeigersinn und braucht für einen Umlauf $12\\,\\mathrm s$. Zur Zeit $t=0$ steht der Punkt ganz rechts, auf der Höhe der Radmitte.\n\n1. Gib einen Funktionsterm $h(t)$ für die Höhe des Punktes über der Radmitte an ($h$ in cm, $t$ in s, Winkel im Bogenmaß). Erkläre, was die Zahlen darin bedeuten.\n2. Nach welcher Zeit hat sich das Rad erstmals um $135^\\circ$ gedreht? Rechne dabei im Bogenmaß.\n3. In deinem Funktionsterm hat das Argument des Sinus, also der Ausdruck in der Klammer, irgendwann den Wert $\\frac{7\\pi}{6}$. Was bedeutet das für den Leuchtpunkt? Gehe auf den Zeitpunkt, die Höhe und die Bewegungsrichtung (steigt oder sinkt er?) ein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Funktionsterm**\nEin Umlauf ist 2π und dauert 12 s. Die Winkelgeschwindigkeit ist also 2π/12 s = π/6 pro Sekunde.\n\nh(t) = 20 · sin(π/6 · t)\n\n- 20 ist der Radius in cm, also die größte Höhe über (oder unter) der Radmitte.\n- π/6 gibt an, um welchen Winkel im Bogenmaß sich das Rad pro Sekunde dreht.\n- π/6 · t ist der Drehwinkel nach t Sekunden. Weil der Punkt bei t = 0 ganz rechts auf Höhe der Mitte steht, passt der Sinus ohne Verschiebung: h(0) = 0, danach steigt er.\n\n**2. Drehung um 135°**\n135° · π/180° = 3π/4\n\nπ/6 · t = 3π/4, also t = 3π/4 · 6/π = 4,5 s\n\nProbe: 4,5 s von 12 s sind 3/8 eines Umlaufs, und 3/8 · 360° = 135°. ✓\n\n**3. Argument 7π/6**\n- **Zeitpunkt:** π/6 · t = 7π/6, also t = 7 s. Das passiert dann alle 12 s wieder (19 s, 31 s, …).\n- **Höhe:** h(7) = 20 · sin(7π/6) = 20 · (−1/2) = −10 cm. Der Punkt ist also 10 cm unter der Radmitte.\n- **Richtung:** 7π/6 sind 210°, der Punkt ist also links unten. Er ist nach der Stelle ganz links (180°) gegen den Uhrzeigersinn auf dem Weg zum tiefsten Punkt (270°). Deshalb **sinkt** er.",
+   "coach": [
+    "**Stark gelöst, alle drei Teile stimmen.**\n\n- **Funktionsterm:** $h(t)=20\\cdot\\sin\\!\\left(\\frac{\\pi}{6}t\\right)$ passt, und du hast Radius, Winkelgeschwindigkeit und Startlage richtig gedeutet.\n- **135°:** Du hast korrekt in $\\frac{3\\pi}{4}$ umgerechnet und 4,5 s erhalten. Die Probe über den Anteil am Umlauf bestätigt das.\n- **$\\frac{7\\pi}{6}$:** Zeitpunkt, Höhe von −10 cm und das Sinken sind richtig begründet. Gut ist auch, dass du an die Wiederholung alle 12 s gedacht hast.\n\nDamit ist **„Bogenmaß in periodischen Prozessen nutzen“** gemeistert und gespeichert.\n\nAls Nächstes käme **„Sinus- und Kosinusfunktionen verstehen“**: wie beide Kurven aus einer Kreisbewegung entstehen. Wollen wir damit weitermachen, oder hast du vorher noch Fragen zum Bogenmaß?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Sinus- und Kosinusfunktionen verstehen**\n\nEben hast du mit $h(t)=20\\cdot\\sin\\!\\left(\\frac{\\pi}{6}t\\right)$ schon eine solche Funktion benutzt. Jetzt geht es darum, woher die Kurven kommen: Ein Punkt läuft auf einem Kreis, und du verfolgst, wie sich seine Koordinaten dabei ändern.\n\n**Spuren eines Punkts**\n\nEin Punkt startet **ganz links** auf dem Einheitskreis (Radius 1 um den Ursprung) und läuft gleichmäßig gegen den Uhrzeigersinn.\n\n1. Gib für beide Koordinaten die Werte beim Start und nach jeder Vierteldrehung an, für eine ganze Runde. Erkläre, welche Koordinate zum Kosinus und welche zum Sinus gehört und warum.\n2. Skizziere beide Koordinatenkurven über dem seit dem Start durchlaufenen Winkel und schick mir ein Foto davon.\n3. Wann ist die Höhe null, und wie groß ist ihre Amplitude? Begründe das mit der Lage des Punkts.\n4. Nach welchem Winkel wiederholen sich die Kurven, und warum?\n\nWenn du erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Werte**\nθ ist der seit dem Start durchlaufene Winkel. Von ganz links geht es gegen den Uhrzeigersinn zuerst nach unten.\n\n| θ | 0 | π/2 | π | 3π/2 | 2π |\n|---|---|---|---|---|---|\n| Ort | links | unten | rechts | oben | links |\n| x | −1 | 0 | 1 | 0 | −1 |\n| y (Höhe) | 0 | −1 | 0 | 1 | 0 |\n\nIm Einheitskreis ist der Kosinus die x-Koordinate und der Sinus die y-Koordinate, weil im rechtwinkligen Dreieck die Hypotenuse 1 ist. Dabei wird der Winkel aber **von ganz rechts** aus gemessen. Der Punkt startet schon bei π, sein Winkel ist also π + θ:\n\n- x(θ) = cos(π + θ) = −cos(θ)\n- y(θ) = sin(π + θ) = −sin(θ)\n\n**2. Skizze**\nEin Foto kann ich gerade nicht schicken, deshalb beschreibe ich meine Skizze. Die waagerechte Achse ist θ von 0 bis 2π, die senkrechte geht von −1 bis 1.\n\n- **x-Kurve:** eine an der θ-Achse gespiegelte Kosinuskurve. Sie geht glatt durch (0 | −1), (π/2 | 0), (π | 1), (3π/2 | 0) und (2π | −1). Sie hat also Tiefpunkte am Anfang und Ende und einen Hochpunkt bei π.\n- **y-Kurve:** eine gespiegelte Sinuskurve. Sie geht durch (0 | 0), (π/2 | −1), (π | 0), (3π/2 | 1) und (2π | 0). Sie läuft also erst nach unten, dann nach oben.\n\n**3. Nullstellen und Amplitude der Höhe**\nDie Höhe ist null, wenn der Punkt auf der x-Achse liegt, also ganz links oder ganz rechts: θ = 0, π, 2π, allgemein θ = k·π.\nDie Amplitude ist 1, denn der Punkt kommt höchstens so weit über oder unter die Mitte, wie der Radius lang ist (ganz oben bzw. ganz unten).\n\n**4. Wiederholung**\nBeide Kurven wiederholen sich nach 2π (360°). Dann ist der Punkt einmal ganz herum, wieder am selben Ort und läuft in dieselbe Richtung weiter. Nach π reicht es noch nicht, weil er dann rechts statt links ist.\n\n**Kurze Probe:** Für jeden Wert in der Tabelle gilt x² + y² = 1, die Punkte liegen also auf dem Einheitskreis.",
+   "coach": [
+    "**Inhaltlich ist alles richtig.** Du hast die Startlage sauber berücksichtigt: $x=-\\cos\\theta$ und $y=-\\sin\\theta$ zeigen, dass du Drehwinkel und Winkel von rechts auseinanderhältst. Nullstellen der Höhe, Amplitude und Periode sind gut mit der Lage des Punkts begründet.\n\nZum Abschluss fehlt mir noch eine **gezeichnete** Skizze, denn deine Beschreibung zeigt noch nicht ganz, wie du die Kurven zeichnest. Ein Foto brauchst du dafür nicht, du kannst direkt im Chat zeichnen.\n\n**Deine Aufgabe:** Zeichne jetzt die normalen Funktionen $\\sin\\varphi$ und $\\cos\\varphi$, also mit Start **ganz rechts**, für $0\\le\\varphi\\le 2\\pi$. Kopiere das Raster zweimal und setz in jede Spalte ein `o` in die passende Zeile:\n\n```\n 1.0 |\n 0.7 |\n 0.0 |----------------------------------------------\n-0.7 |\n-1.0 |\n      0    π/4   π/2  3π/4   π    5π/4  3π/2  7π/4  2π\n```\n\nSchreib unter jedes Bild, wo die Nullstellen dieser Funktion liegen. Wenn dir Papier lieber ist, kannst du das Foto auch später schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 9
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Bild 1: sin φ**\n\n```\n 1.0 |            o\n 0.7 |      o           o\n 0.0 |o-----------------------o-----------------------o\n-0.7 |                              o           o\n-1.0 |                                    o\n      0     π/4   π/2   3π/4  π     5π/4  3π/2  7π/4  2π\n```\n\nNullstellen: φ = 0, π, 2π. Dort liegt der Punkt ganz rechts bzw. ganz links, seine Höhe ist also null.\n\n**Bild 2: cos φ**\n\n```\n 1.0 |o                                               o\n 0.7 |      o                                   o\n 0.0 |------------o-----------------------o------------\n-0.7 |                  o           o\n-1.0 |                        o\n      0     π/4   π/2   3π/4  π     5π/4  3π/2  7π/4  2π\n```\n\nNullstellen: φ = π/2, 3π/2. Dort ist der Punkt ganz oben bzw. ganz unten, seine x-Koordinate ist also null.\n\n**Kurz geprüft:** Die Werte ±0,7 sind gerundet für ±√2/2 ≈ 0,707. Die Kosinuskurve ist die um π/2 nach links verschobene Sinuskurve, das passt in beiden Bildern. Zwischen den `o` verlaufen die Kurven glatt und rund, nicht eckig.",
+   "coach": [
+    "**Beide Skizzen stimmen.** Alle Punkte liegen richtig und die Nullstellen passen: beim Sinus $0,\\ \\pi,\\ 2\\pi$, beim Kosinus $\\frac{\\pi}{2},\\ \\frac{3\\pi}{2}$, jeweils mit der Lage des Punkts begründet. Auch deine Beobachtung ist richtig: Die Kosinuskurve ist die um $\\frac{\\pi}{2}$ nach links verschobene Sinuskurve, also $\\cos\\varphi=\\sin\\!\\left(\\varphi+\\frac{\\pi}{2}\\right)$.\n\nDamit ist **„Sinus- und Kosinusfunktionen verstehen“** gemeistert und gespeichert.\n\nAls Nächstes käme **„Trigonometrische Graphen und Periodizität deuten“**: aus Kurven ablesen, was in einer periodischen Situation passiert, zum Beispiel bei einem Riesenrad. Wollen wir damit weitermachen, oder hast du vorher noch Fragen zu den Sinus- und Kosinuskurven?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Trigonometrische Graphen und Periodizität deuten**\n\nBisher hast du Kurven aus einer bekannten Drehung aufgebaut. Jetzt gehst du den umgekehrten Weg: Aus wenigen Angaben über eine periodische Kurve erschließt du, was sie beschreibt.\n\n**Zwei Striche im Messband**\n\nEine sinusförmige Messspur (in Zentimetern) **steigt** bei $t=9\\,\\mathrm s$ durch ihre Mittellinie und **fällt** bei $t=23\\,\\mathrm s$ zum ersten Mal wieder durch sie. Ihre Extremwerte sind $12$ und $32$.\n\n1. Bestimme Mittellinie, Amplitude und Periode.\n2. Wann liegt der Hochpunkt zwischen den beiden Durchgängen?\n\nBegründe kurz, besonders wie du von den 14 Sekunden zwischen den Durchgängen auf die Periode kommst. Wenn du dafür erst ein Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittellinie, Amplitude, Periode**\n\n- Die Mittellinie liegt genau zwischen den Extremwerten: (32 + 12)/2 = 22, also y = 22 cm.\n- Die Amplitude ist der Abstand von der Mittellinie zum Extremwert: (32 − 12)/2 = 10 cm.\n- Periode: Bei t = 9 s steigt die Kurve durch die Mittellinie, bei t = 23 s fällt sie zum ersten Mal wieder hindurch. Dazwischen liegt nur der \"Berg\", also eine **halbe** Periode. Eine ganze Periode wäre erst vorbei, wenn die Kurve wieder *steigend* durch die Mittellinie geht. Also ist T = 2 · 14 s = 28 s.\n\n**2. Hochpunkt**\n\nEine Sinuskurve ist symmetrisch, deshalb liegt der Hochpunkt genau in der Mitte zwischen den beiden Durchgängen:\nt = (9 + 23)/2 = 16 s, mit dem Wert 32 cm.\n\n**Probe:** Vom steigenden Durchgang bis zum Hochpunkt ist es eine Viertelperiode: 9 s + 28/4 s = 16 s ✓\n\nAls Term wäre das y(t) = 22 + 10 · sin(π/14 · (t − 9)), mit π/14 aus 2π/28. Test: y(16) = 22 + 10 · sin(π/2) = 32 ✓ und y(23) = 22 + 10 · sin(π) = 22 ✓",
+   "coach": [
+    "**Alles richtig.** Mittellinie, Amplitude und Periode stimmen, und du hast sauber begründet, warum die 14 s nur eine halbe Periode sind: Erst der nächste *steigende* Durchgang schließt die Runde. Auch dein Term passt zu allen Angaben.\n\nJetzt fehlt noch das Ablesen aus einem Graphen.\n\n**Das Wasserrad**\n\nDer Graph zeigt die Höhe $h$ eines markierten Punkts an einem Wasserrad über der Wasseroberfläche ($h$ in m, $t$ in s, Werte auf ganze Meter gerundet):\n\n```\n 4 |o                               o\n 3 |    o                       o       o\n 2 |\n 1 |        o               o               o\n 0 |-------------------------------------------------\n-1 |            o       o                       o\n-2 |                o                               o\n    0   1   2   3   4   5   6   7   8   9   10  11  12\n```\n\n1. Lies Mittellinie, Amplitude und Periode ab. Was bedeutet jede der drei Größen für das Rad?\n2. Welcher Term passt? Begründe auch kurz, warum die anderen nicht passen.\n   - A: $\\;1+3\\sin\\!\\left(\\frac{\\pi}{4}t\\right)$\n   - B: $\\;1+3\\cos\\!\\left(\\frac{\\pi}{4}t\\right)$\n   - C: $\\;3+\\cos\\!\\left(\\frac{\\pi}{4}t\\right)$\n   - D: $\\;1+3\\cos\\!\\left(\\frac{\\pi}{8}t\\right)$\n3. Ungefähr wie lange ist der Punkt bei jeder Umdrehung unter Wasser? Erkläre, wie du das abliest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ablesen**\n\nDie höchsten Werte sind 4 m (bei t = 0 und 8), die tiefsten −2 m (bei t = 4 und 12).\n\n- **Mittellinie:** (4 + (−2))/2 = 1, also h = 1 m. Die Radachse liegt 1 m über der Wasseroberfläche.\n- **Amplitude:** (4 − (−2))/2 = 3 m. Der markierte Punkt ist 3 m von der Achse entfernt. Wenn er am Rand sitzt, ist das der Radius.\n- **Periode:** von Hochpunkt zu Hochpunkt 8 − 0 = 8 s. So lange dauert eine Umdrehung.\n\n**2. Term: B** passt, also h(t) = 1 + 3·cos(π/4 · t).\n\nDie Mittellinie ist 1, die Amplitude 3, und 2π : (π/4) = 8 s. Bei t = 0 beginnt die Kurve oben, das passt zum Kosinus.\n\n- **A:** Der Sinus startet auf der Mittellinie, also h(0) = 1 statt 4.\n- **C:** Mittellinie 3 und Amplitude 1, also nur Werte von 2 bis 4. Der Punkt käme nie unter Wasser.\n- **D:** Die Periode ist 2π : (π/8) = 16 s statt 8 s.\n\nProbe für B: h(2) = 1 + 3·0 = 1 ✓, h(4) = 1 − 3 = −2 ✓, h(1) ≈ 1 + 3·0,71 = 3,1 ≈ 3 ✓\n\n**3. Zeit unter Wasser**\n\nUnter Wasser heißt h < 0, also der Teil der Kurve unterhalb der t-Achse. Zwischen t = 2 (1 m) und t = 3 (−1 m) taucht der Punkt ein, also bei etwa 2,5 s. Zwischen t = 5 (−1 m) und t = 6 (1 m) taucht er wieder auf, bei etwa 5,5 s.\n\nEr ist also pro Umdrehung **ungefähr 3 s** unter Wasser.\n\nZur Kontrolle mit dem Term: cos(π/4 · t) = −1/3 ergibt t ≈ 2,4 s und t ≈ 5,6 s, also gut 3,1 s. Das passt zum Ablesen.",
+   "coach": [
+    "**Sehr gut, alle drei Aufgaben stimmen.**\n\n- **Ablesen:** Mittellinie, Amplitude und Periode sind richtig und passend auf das Rad übertragen. Dein Zusatz „wenn er am Rand sitzt“ beim Radius ist genau richtig.\n- **Term:** B passt, und du hast für jede andere Variante den entscheidenden Fehler benannt.\n- **Unter Wasser:** Die abgelesenen etwa 3 s passen zu den berechneten gut 3,1 s.\n\nDamit ist **„Trigonometrische Graphen und Periodizität deuten“** gemeistert und gespeichert.\n\nAls Nächstes käme **„Parameter trigonometrischer Funktionen deuten“**: was die Zahlen in Termen wie $a\\sin\\big(b(x-h)\\big)+d$ mit der Kurve machen. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Parameter trigonometrischer Funktionen deuten**\n\nBeim Wasserrad hast du schon gesehen, dass sich Terme in Höhe, Ausschlag und Tempo unterscheiden. Jetzt untersuchst du gezielt, was jede Zahl im Term bewirkt. Starte mit einem Vergleich:\n\n**Ein anderer Takt**\n\n$$u(x)=2\\cos(x-6)+9 \\qquad v(x)=-2\\cos\\big(5(x-6)\\big)+9$$\n\n1. Was bleibt bei beiden Graphen gleich?\n2. Was geschieht mit dem Punkt an der Stelle $x=6$?\n3. Was geschieht mit der Periodenlänge?\n\nBegründe jeweils kurz aus dem Term. Wenn du zuerst eine Erklärung am Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was gleich bleibt**\n- **Mittellinie:** y = 9, weil bei beiden + 9 steht.\n- **Amplitude:** 2, denn |2| = |−2| = 2. Das Minus ändert nicht, wie weit die Kurve ausschlägt.\n- **Wertebereich:** also bei beiden von 9 − 2 = 7 bis 9 + 2 = 11.\n- **Verschiebung:** In beiden steht (x − 6), die \"Startstelle\" der Kosinuskurve liegt also bei x = 6.\n\n**2. Der Punkt bei x = 6**\n\nDort ist die Klammer null, und cos(0) = 1. Auch der Faktor 5 ändert daran nichts, weil 5 · 0 = 0.\n- u(6) = 2 · 1 + 9 = 11, das ist ein **Hochpunkt**.\n- v(6) = −2 · 1 + 9 = 7, das ist ein **Tiefpunkt**.\n\nDer Punkt rutscht also um 4 nach unten. Er wird durch das Minus an der Mittellinie y = 9 gespiegelt.\n\n**3. Periodenlänge**\n- u: 2π (etwa 6,28)\n- v: 2π/5 (etwa 1,26)\n\nDie Periode wird also auf ein Fünftel verkürzt. Die Klammer wird mit 5 multipliziert und durchläuft 2π deshalb fünfmal so schnell. Auf die Länge 2π passen bei v also 5 Wellen statt einer.\n\n**Probe:** v(6 + π/5) = −2 · cos(π) + 9 = 11. Eine halbe Periode (π/5) nach dem Tiefpunkt kommt also der Hochpunkt, das passt.",
+   "coach": [
+    "**Alles richtig.** Mittellinie, Amplitude und Wertebereich bleiben gleich, der Punkt bei $x=6$ wird vom Hochpunkt zum Tiefpunkt, und die Periode schrumpft auf $\\frac{2\\pi}{5}$. Deine Probe mit dem nächsten Hochpunkt ist sehr sauber.\n\nOffen sind noch die Verschiebungen beim Sinus und das Arbeiten mit einem Graphen.\n\n**A) Vom Term zur Kurve**\n\n$$w(x)=-3\\sin\\!\\left(2x+\\tfrac{\\pi}{2}\\right)-1$$\n\nBeschreibe, wie der Graph von $w$ aus dem Graphen von $\\sin x$ entsteht. Geh auf jede Veränderung ein, bei Verschiebungen auch auf Richtung und Weite.\n\n**B) Vom Graphen zum Term**\n\nMarkiert sind alle Hochpunkte, Tiefpunkte und Durchgänge durch die Mittellinie im Ausschnitt. Dazwischen verläuft die Kurve sinusförmig.\n\n```\n 3 |                    o                               o\n 2 |\n 1 |            o               o               o\n 0 |-----------------------------------------------------\n-1 |    o                               o\n    0   1   2   3   4   5   6   7   8   9   10  11  12  13\n```\n\nGib einen Term mit Sinus **und** einen mit Kosinus an und erkläre, wo du die Verschiebung abliest.\n\n**C) Kurz nachgedacht**\n\nWas passiert mit dem Graphen von $\\sin x$, wenn du daraus $\\sin(-x)$ machst? Was passiert dabei mit der Periode?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Vom Term zur Kurve**\n\nZuerst klammere ich die 2 aus, damit ich die Verschiebung richtig ablese:\n\nw(x) = −3 · sin(2(x + π/4)) − 1\n\nAus sin x entsteht w so:\n1. **Faktor 2:** in x-Richtung auf die Hälfte gestaucht, die Periode ist jetzt π statt 2π.\n2. **x + π/4:** um π/4 nach **links** verschoben (nicht um π/2, weil die 2 ausgeklammert werden muss).\n3. **Faktor 3:** in y-Richtung auf das Dreifache gestreckt, Amplitude 3.\n4. **Minus:** an der x-Achse gespiegelt.\n5. **−1:** um 1 nach **unten** verschoben, Mittellinie y = −1.\n\nProbe bei x = 0: w(0) = −3 · sin(π/2) − 1 = −4. In der verschobenen Kurve liegt dort ein Tiefpunkt (−1 − 3), das passt.\n\n**B) Vom Graphen zum Term**\n\nAbgelesen:\n- Tiefpunkte bei (1 | −1) und (9 | −1)\n- Hochpunkte bei (5 | 3) und (13 | 3)\n- Durchgänge durch die Mittellinie bei x = 3, 7 und 11\n\nDaraus folgt:\n- Mittellinie: (3 + (−1))/2 = 1\n- Amplitude: (3 − (−1))/2 = 2\n- Periode: 9 − 1 = 8, also b = 2π/8 = π/4\n\n**Mit Sinus:** f(x) = 2 · sin(π/4 · (x − 3)) + 1\nDie Verschiebung 3 lese ich an einem **steigenden** Durchgang durch die Mittellinie ab, denn dort \"startet\" der Sinus.\n\n**Mit Kosinus:** f(x) = 2 · cos(π/4 · (x − 5)) + 1\nDie Verschiebung 5 lese ich an einem **Hochpunkt** ab, denn dort \"startet\" der Kosinus.\n\nProbe bei x = 1: 2 · sin(−π/2) + 1 = −1 ✓ und 2 · cos(−π) + 1 = −1 ✓\n\n**C) sin(−x)**\n\nDer Graph wird an der y-Achse gespiegelt. Weil die Sinuskurve punktsymmetrisch zum Ursprung ist, sieht das genauso aus wie eine Spiegelung an der x-Achse: sin(−x) = −sin x.\n\nDie Periode bleibt 2π, denn der Faktor −1 hat den Betrag 1. Die Kurve wird weder gestaucht noch gestreckt, sie läuft nur in umgekehrter Reihenfolge durch.",
+   "coach": [
+    "**Alles richtig, auch an den Stellen, wo man leicht stolpert.**\n\n- **A:** Du hast erst die 2 ausgeklammert und so die Verschiebung um $\\frac{\\pi}{4}$ nach links statt $\\frac{\\pi}{2}$ gefunden. Streckung, Spiegelung und Verschiebung nach unten stimmen ebenfalls.\n- **B:** Beide Terme passen, und du hast klar erklärt, dass der Sinus am steigenden Durchgang startet und der Kosinus am Hochpunkt.\n- **C:** $\\sin(-x)=-\\sin x$ mit unveränderter Periode ist richtig begründet.\n\nDamit ist **„Parameter trigonometrischer Funktionen deuten“** gemeistert und gespeichert.\n\nAls Nächstes käme **„Parameter periodischer Funktionen deuten“**. Das knüpft eng an: Dort geht es um die Schreibweise $a\\sin(bx+c)+d$ und darum, wie $c$ mit der Verschiebung zusammenhängt. Wollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Die gemeisterten Lernziele sind gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls die Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis bald und schöne Weihnachtstage! 🎄"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Parameter periodischer Funktionen deuten**\n\nDie Frage dahinter: Wie liest man an einer Gleichung ab, wie hoch eine Welle ausschlägt, wo ihre Mitte liegt, wie lange ein Durchlauf dauert und wie weit sie seitlich verschoben ist? Du kennst Sinus und Kosinus schon, darauf bauen wir auf.\n\nWas ihr zu diesem Ziel früher besprochen habt, sehe ich hier nicht. **Was hast du dazu schon gelöst oder verstanden, falls überhaupt etwas?**\n\nWenn du direkt loslegen möchtest, probier diese Aufgabe:\n\n**Der fehlende Winkelzusatz**\n\nEine Welle hat die Form $y=a\\sin(4x+c)+d$ mit $a>0$. Ihre Extremhöhen sind $-8$ und $2$. Bei $x=3/8$ soll der Winkel genau null sein. Bestimme $a$, $c$, $d$, die Verschiebung und die Periode.\n\nSchreib kurz dazu, wie du auf die Werte kommst. Ist das Thema noch neu für dich oder hängst du irgendwo, sag einfach Bescheid. Dann erkläre ich es dir zuerst an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere direkt die Aufgabe.\n\n**Mitte d:** Die Mitte liegt genau zwischen den Extremhöhen: d = (2 + (−8)) / 2 = **−3**\n\n**Amplitude a:** Das ist der halbe Abstand: a = (2 − (−8)) / 2 = **5**\n\n**c:** Bei x = 3/8 soll der Winkel null sein:\n4 · 3/8 + c = 0, also 3/2 + c = 0 und damit **c = −3/2**\n\n**Verschiebung:** 4x − 3/2 = 4(x − 3/8). Die Welle ist also um **3/8 nach rechts** verschoben.\n\n**Periode:** Ein Durchlauf ist fertig, wenn 4x um 2π gewachsen ist: p = 2π/4 = **π/2**\n\nAlso: y = 5 · sin(4x − 3/2) − 3\n\n**Probe:** −3 + 5 = 2 und −3 − 5 = −8, das passt. Bei x = 3/8 ist der Winkel 1,5 − 1,5 = 0.",
+   "coach": [
+    "**Alles richtig, und sauber begründet.** Du hast aus $c$, einem Winkel, nicht einfach eine Strecke auf der $x$-Achse gemacht, sondern durch das Ausklammern der $4$ die Verschiebung $3/8$ bestimmt. Genau dort passiert sonst leicht ein Fehler. Die Verschiebung gilt gegenüber $y=5\\sin(4x)-3$.\n\nJetzt noch andersherum: Der Term ist gegeben, und du deutest ihn.\n\n**Wasserstand im Hafen**\n\nDer Wasserstand (in Metern) wird $t$ Stunden nach Mitternacht modelliert durch\n\n$$h(t)=2\\sin\\left(\\frac{\\pi}{6}t+\\frac{\\pi}{2}\\right)+5$$\n\n1. Was bedeuten die $2$ und die $5$ für das Wasser im Hafen?\n2. Wie lang ist eine Periode, und was heißt das im Hafen?\n3. Um wie viel und in welche Richtung ist die Kurve gegenüber $2\\sin\\left(\\frac{\\pi}{6}t\\right)+5$ verschoben? Was bedeutet das zeitlich?\n4. Jonas schreibt denselben Wasserstand als $2\\sin\\left(\\frac{\\pi}{6}\\left(t+\\frac{\\pi}{2}\\right)\\right)+5$. Hat er recht? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bedeutung von 2 und 5**\nDie 5 ist die Mitte, also der mittlere Wasserstand von 5 m. Die 2 ist die Amplitude: Das Wasser steigt höchstens 2 m über diese Mitte und fällt höchstens 2 m darunter. Es schwankt also zwischen **3 m und 7 m**, der Unterschied ist 4 m.\n\n**2. Periode**\np = 2π / (π/6) = 2π · 6/π = **12 Stunden**\nAlle 12 Stunden wiederholt sich der Verlauf, zum Beispiel liegen zwischen zwei Höchstständen 12 Stunden.\n\n**3. Verschiebung**\nIch klammere π/6 aus:\nπ/6 · t + π/2 = π/6 · (t + 3), denn (π/2) : (π/6) = 3.\nDie Kurve ist um **3 nach links** verschoben. Zeitlich heißt das, alles passiert 3 Stunden früher als bei der unverschobenen Kurve. Der Höchststand ist dann schon um 0 Uhr statt um 3 Uhr.\nProbe: h(0) = 2 · sin(π/2) + 5 = 7, das passt.\n\n**4. Jonas**\nEr hat **nicht recht**. Wenn man seine Klammer ausmultipliziert, bekommt man π/6 · t + π²/12. Das ist nicht π/6 · t + π/2, weil π²/12 ≈ 0,82 und π/2 ≈ 1,57 ist. Er hat π/2 einfach in die Klammer geschrieben, ohne durch π/6 zu teilen. Richtig wäre 2 sin(π/6 · (t + 3)) + 5.\nProbe bei t = 0: Bei Jonas ist h(0) = 2 · sin(π²/12) + 5 ≈ 6,47 m statt 7 m.",
+   "coach": [
+    "**Alle vier Teile stimmen.**\n\n- **Mitte und Amplitude:** Du hast die Werte auf das Wasser übertragen: mittlerer Stand 5 m, Schwankung zwischen 3 m und 7 m.\n- **Periode und Verschiebung:** 12 Stunden und 3 Stunden früher sind richtig, und du hast beides im Hafen gedeutet.\n- **Jonas:** Du hast seinen Fehler benannt, richtig korrigiert und mit $t=0$ belegt.\n\nZusammen mit der ersten Aufgabe ist damit **„Parameter periodischer Funktionen deuten“ gemeistert und gespeichert.**\n\nAls Nächstes käme **„Charakteristische Punkte trigonometrischer Funktionen mit Symmetrie bestimmen“**. Dabei findest du Nullstellen, Hoch-, Tief- und Wendepunkte ohne Ableitung.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 178,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Charakteristische Punkte trigonometrischer Funktionen mit Symmetrie bestimmen**\n\nDie Idee: Eine Periode lässt sich in **vier gleich lange Abschnitte** teilen. Bei $\\sin$ mit positivem Vorfaktor läuft die Welle so:\n\n**Mitte (steigend) → Hochpunkt → Mitte (fallend) → Tiefpunkt → Mitte**\n\nDie Durchgänge durch die Mittellinie sind die **Wendepunkte**: Dort wechselt die Kurve ihre Biegung.\n\n**Beispiel:** $f(x)=2\\sin(x)+1$ auf $[0, 2\\pi]$\n\n- Hochpunkt $(\\pi/2 \\mid 3)$, Tiefpunkt $(3\\pi/2 \\mid -1)$\n- Wendepunkte $(0 \\mid 1)$, $(\\pi \\mid 1)$, $(2\\pi \\mid 1)$\n- **Nullstellen** sind hier *nicht* die Wendepunkte, weil die Mittellinie bei $y=1$ liegt. Aus $2\\sin(x)+1=0$ folgt $\\sin(x)=-\\tfrac12$. Das gilt bei $x=7\\pi/6$ und $x=11\\pi/6$. Beide liegen **symmetrisch** um die Tiefstelle $3\\pi/2$, jeweils $\\pi/3$ davon entfernt.\n\nJetzt du, diesmal mit Kosinus:\n\n**Welche Punkte liegen auf der Achse?**\n\nUntersuche $g(x)=2\\cos(2x)-1$ auf $0\\le x\\le\\pi$. Gib Hoch-, Tief- und Wendepunkte sowie die Nullstellen an. Begründe durch Symmetrie. Du darfst $\\cos(\\pi/3)=\\tfrac12$ verwenden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 179,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Periode und Mittellinie**\np = 2π/2 = π, also geht [0, π] genau über eine Periode. Ein Viertel ist π/4. Die Mittellinie ist y = −1, die Amplitude 2.\n\nDer Kosinus startet oben: Hoch → Mitte (fallend) → Tief → Mitte (steigend) → Hoch.\n\n**Hochpunkte:** (0 | 1) und (π | 1)\n**Tiefpunkt:** (π/2 | −3)\n**Wendepunkte:** (π/4 | −1) und (3π/4 | −1), weil die Kurve dort durch die Mittellinie geht und ihre Biegung wechselt.\n\n**Nullstellen**\n2cos(2x) − 1 = 0, also cos(2x) = 1/2.\nMit u = 2x läuft u von 0 bis 2π. Es ist cos(π/3) = 1/2, und weil der Kosinus symmetrisch ist, gilt auch cos(2π − π/3) = cos(5π/3) = 1/2.\n2x = π/3 ergibt **x = π/6**\n2x = 5π/3 ergibt **x = 5π/6**\n\n**Symmetrie**\nDie Kurve ist achsensymmetrisch zur senkrechten Geraden x = π/2 durch den Tiefpunkt. Beide Nullstellen sind π/3 davon entfernt: π/2 − π/3 = π/6 und π/2 + π/3 = 5π/6. Genauso liegen die Wendepunkte jeweils π/4 und die Hochpunkte jeweils π/2 entfernt.\n\n**Probe:** g(π/6) = 2 · cos(π/3) − 1 = 1 − 1 = 0, das passt. Die Nullstellen liegen vor bzw. nach den Wendepunkten (π/6 < π/4 und 5π/6 > 3π/4). Das ist sinnvoll, weil die Achse y = 0 über der Mittellinie liegt.",
+   "coach": [
+    "**Alles richtig.** Du hast das Viertelraster passend für die Periode $\\pi$ aufgebaut, den zweiten Winkel über die Symmetrie begründet und die Lage der Nullstellen noch auf Plausibilität geprüft.\n\nDas war eine Kosinusfunktion. Jetzt fehlt noch der Sinus, und zwar verschoben und gespiegelt.\n\n**Verschoben und gespiegelt**\n\n$$h(x)=-2\\sin\\left(x-\\frac{\\pi}{3}\\right)+1$$\n\n1. Gib Hoch-, Tief- und Wendepunkte für $\\frac{\\pi}{3}\\le x\\le\\frac{7\\pi}{3}$ an.\n2. Bestimme **alle** Nullstellen für $x\\in\\mathbb{R}$. Du darfst $\\sin(\\pi/6)=\\tfrac12$ verwenden.\n3. Welche Punktsymmetrie hat der Graph bei $x=\\frac{\\pi}{3}$? Was folgt daraus für die Funktionswerte gleich weit links und rechts von dieser Stelle?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 180,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufbau**\nDie Periode ist 2π, ein Viertel also π/2. Die Mittellinie ist y = 1, die Amplitude 2. Wegen des Minus startet die Welle bei x = π/3 in der Mitte und geht zuerst nach unten: Mitte (fallend) → Tief → Mitte (steigend) → Hoch → Mitte.\n\n**1. Punkte auf [π/3, 7π/3]**\n- Wendepunkte: (π/3 | 1), (4π/3 | 1), (7π/3 | 1)\n- Tiefpunkt: (5π/6 | −1)\n- Hochpunkt: (11π/6 | 3)\n\n**2. Nullstellen**\n−2 sin(x − π/3) + 1 = 0, also sin(x − π/3) = 1/2.\nMit u = x − π/3 gilt u = π/6 oder, symmetrisch zu π/2, u = π − π/6 = 5π/6.\nZurück mit x = u + π/3 und allen Perioden:\n**x = π/2 + 2πk** oder **x = 7π/6 + 2πk**, mit k ∈ ℤ\n\nProbe: Beide liegen π/3 neben der Tiefstelle 5π/6. Das passt zur Symmetrie.\n\n**3. Punktsymmetrie**\nDer Graph ist punktsymmetrisch zum Wendepunkt (π/3 | 1). Für jeden Abstand d gilt:\nh(π/3 + d) = 1 − 2 sin(d)\nh(π/3 − d) = 1 − 2 sin(−d) = 1 + 2 sin(d)\n\nAlso ist **h(π/3 + d) + h(π/3 − d) = 2**. Gleich weit links und rechts liegen die Werte gleich weit von der Mittellinie 1 entfernt, aber auf verschiedenen Seiten. Ihr Mittelwert ist immer 1.",
+   "coach": [
+    "**Alles richtig.** Du hast die Spiegelung durch das Minus berücksichtigt und alle Punkte korrekt angegeben. Die Nullstellen gelten mit $+2\\pi k$ wirklich für ganz $\\mathbb{R}$. Die Punktsymmetrie hast du nicht nur behauptet, sondern allgemein nachgerechnet: $h\\left(\\frac{\\pi}{3}+d\\right)+h\\left(\\frac{\\pi}{3}-d\\right)=2$.\n\nDamit ist **„Charakteristische Punkte trigonometrischer Funktionen mit Symmetrie bestimmen“ gemeistert und gespeichert.**\n\nAls Nächstes käme **„Trigonometrische Graphen aus Funktionstermen zeichnen“**. Dabei setzt du Mittellinie, Periode, Verschiebung und Spiegelung zu einer Skizze zusammen.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 181,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Trigonometrische Graphen aus Funktionstermen zeichnen**\n\nJetzt gehst du den umgekehrten Weg, vom Term $a\\sin(b(x+c))+d$ zum Bild. Eine feste Reihenfolge hilft:\n\n1. **Mittellinie** $y=d$ einzeichnen\n2. **Startstelle** $x=-c$ markieren, dort ist der Winkel null\n3. **Periode** $\\frac{2\\pi}{b}$ berechnen (für $b>0$) und in **vier gleiche Schritte** teilen\n4. **Höhen:** die Grundwerte $0, 1, 0, -1, 0$ erst mit $a$ multiplizieren, dann $d$ addieren\n5. Punkte **glatt** verbinden, an Hoch- und Tiefpunkten rund und nicht spitz\n\nProbier es direkt:\n\n**Eine Welle auf kariertem Papier**\n\nSkizziere $s(x)=-5\\sin\\left(\\frac{\\pi}{6}(x-7)\\right)-2$ für eine Periode ab Winkel null. Eine Wertetabelle und eine Beschreibung des Verlaufs genügen.\n\nWenn du magst, zeichne die Kurve gleich auf Papier und schick ein Foto mit. Zum Zeichnenlernen ist das am besten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg**\n- Mittellinie: y = −2\n- Start (Winkel null): π/6 · (x − 7) = 0, also x = 7\n- Periode: p = 2π / (π/6) = 12, ein Viertel ist 3. Eine Periode geht also von x = 7 bis x = 19.\n- Höhen: Die Grundwerte 0, 1, 0, −1, 0 mal (−5) ergeben 0, −5, 0, 5, 0. Dann jeweils −2.\n\n**Wertetabelle**\n\n| x | 7 | 10 | 13 | 16 | 19 |\n|---|---|---|---|---|---|\n| Winkel | 0 | π/2 | π | 3π/2 | 2π |\n| s(x) | −2 | −7 | −2 | 3 | −2 |\n\n**Verlauf**\nDie Kurve startet bei (7 | −2) auf der Mittellinie und **fällt** zuerst, wegen des Minus. Bei (10 | −7) hat sie ihren Tiefpunkt. Dann steigt sie, geht bei (13 | −2) durch die Mittellinie und erreicht bei (16 | 3) den Hochpunkt. Danach fällt sie wieder bis (19 | −2).\n\nBei x = 7, 13 und 19 ist sie am steilsten und wechselt die Biegung. Zwischen 7 und 13 ist sie linksgekrümmt, zwischen 13 und 19 rechtsgekrümmt. Die Hoch- und Tiefpunkte zeichne ich rund, nicht spitz.\n\n**Probe:** s(10) = −5 · sin(π/2) − 2 = −7 und s(16) = −5 · sin(3π/2) − 2 = 3, das passt. Die Höhen liegen 5 unter bzw. über −2.\n\nEin Foto habe ich gerade nicht, ich hoffe, Tabelle und Beschreibung reichen.",
+   "coach": [
+    "**Alles richtig.** Start, Viertelschritte und Höhen stimmen, und die Spiegelung durch das Minus hast du sauber umgesetzt. Auch deine Angaben zur Krümmung passen.\n\nOffen ist noch das eigentliche Zeichnen, außerdem eine Verschiebung nach links und eine Fortsetzung über mehr als eine Periode. Deshalb eine zweite Aufgabe:\n\n**Welle nach beiden Seiten**\n\nZeichne $g(x)=4\\sin\\left(\\frac{\\pi}{4}(x+3)\\right)+1$ für $-7\\le x\\le 9$. Markiere darin die Mittellinie und die Stelle, an der der Winkel null ist.\n\nAm besten zeichnest du auf kariertem Papier und schickst ein **Foto**. Wenn das gerade nicht geht, mach eine einfache Skizze aus Textzeichen in einem Koordinatenraster. Sie muss nicht schön sein, aber die Lage der Punkte und die Form der Kurve sollen erkennbar sein. Du kannst auch später mit dem Foto weitermachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg**\n- Mittellinie: y = 1, Amplitude 4, also Höhen von −3 bis 5\n- Winkel null: π/4 · (x + 3) = 0, also x = −3 (Verschiebung um 3 nach **links**)\n- Periode: p = 2π / (π/4) = 8, ein Viertel ist 2\n- Von −7 bis 9 sind es 16 Einheiten, also **zwei Perioden**. Ich gehe von x = −3 in Zweierschritten nach rechts und nach links.\n\n| x | −7 | −5 | −3 | −1 | 1 | 3 | 5 | 7 | 9 |\n|---|---|---|---|---|---|---|---|---|---|\n| g(x) | 1 | −3 | 1 | 5 | 1 | −3 | 1 | 5 | 1 |\n\nFür die Form nehme ich noch die Zwischenstellen: Dort ist g ≈ 1 ± 2,8, also etwa 3,8 oder −1,8 (im Raster auf 4 bzw. −2 gerundet).\n\n**Skizze** (`-` ist die Mittellinie y = 1, `:` die Stelle mit Winkel null, die y-Achse steht links nur als Skala)\n\n```\n  5 |            :     *                       *\n  4 |            :  *     *                 *     *\n  3 |            :\n  2 |            :\n  1 |*-----------*-----------*-----------*-----------*\n  0 |            :\n -1 |            :\n -2 |   *     *  :              *     *\n -3 |      *     :                 *\n    +-------------------------------------------------\n    -7 -6 -5 -4 -3 -2 -1  0  1  2  3  4  5  6  7  8  9\n```\n\n**Verlauf:** Die Punkte verbinde ich glatt. Von (−7 | 1) fällt die Kurve zum Tiefpunkt (−5 | −3), steigt durch (−3 | 1) zum Hochpunkt (−1 | 5), fällt durch (1 | 1) zum Tiefpunkt (3 | −3), steigt durch (5 | 1) zum Hochpunkt (7 | 5) und fällt bis (9 | 1). Hoch- und Tiefpunkte sind rund.\n\n**Probe:** g(−7) = 4 · sin(−π) + 1 = 1 und g(−1) = 4 · sin(π/2) + 1 = 5, das passt.",
+   "coach": [
+    "**Deine Zeichnung stimmt, ein Foto brauchst du nicht mehr.** Alle neun Punkte liegen richtig, auch die Zwischenstellen. Die Verschiebung nach links und die zwei Perioden hast du sicher umgesetzt. Auf Papier würdest du die Zwischenwerte bei etwa 3,8 und −1,8 eintragen statt bei 4 und −2.\n\nDamit ist **„Trigonometrische Graphen aus Funktionstermen zeichnen“ gemeistert und gespeichert.**\n\nAls Nächstes käme **„Funktionsterme aus trigonometrischen Graphen bestimmen“**, also der Rückweg vom Bild zum Term.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 14
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Funktionsterme aus trigonometrischen Graphen bestimmen**\n\nBeim Rückweg liest du für jede Größe die passende Stelle ab:\n\n1. **Höchster und tiefster Wert** liefern Mittellinie $d$ und Amplitude.\n2. Der **Abstand zwischen Hoch- und Tiefpunkten** liefert die Periode und damit $b=\\frac{2\\pi}{p}$.\n3. Die **Lage** legt die Verschiebung fest. Beim Kosinus mit positivem Vorfaktor startest du an einem Hochpunkt, beim Sinus steigend auf der Mittellinie.\n4. Ein **weiterer Punkt** dient als Kontrolle.\n\nJetzt du:\n\n**Der Anfang fehlt**\n\nEine sinusförmige Spur erreicht bei $x=11$ den Tiefpunkt $-4$, bei $x=20$ den nächsten Hochpunkt $14$. Bei $x=2$ wurde ebenfalls $14$ abgelesen. Finde einen Term und prüfe ihn an dieser dritten Ablesung. Warum ist der Term nicht eindeutig?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rechenweg**\n- Mittellinie: d = (14 + (−4)) / 2 = **5**\n- Amplitude: a = (14 − (−4)) / 2 = **9**\n- Periode: Vom Tiefpunkt bei x = 11 bis zum **nächsten** Hochpunkt bei x = 20 ist es eine halbe Periode, also 9. Damit ist p = 18 und b = 2π/18 = **π/9**.\n- Lage: Beim Kosinus starte ich an einem Hochpunkt, also bei x = 20.\n\n**y = 9 · cos(π/9 · (x − 20)) + 5**\n\n**Prüfung**\n- x = 2: π/9 · (2 − 20) = −2π, cos(−2π) = 1, also y = 14. Das passt.\n- x = 11: π/9 · (11 − 20) = −π, cos(−π) = −1, also y = −4. Passt auch.\n\n**Warum nicht eindeutig?**\nDieselbe Kurve kann man mit verschiedenen Termen schreiben:\n- Man kann jeden anderen Hochpunkt als Start nehmen, weil sich alles nach 18 wiederholt, z. B. 9 · cos(π/9 · (x − 2)) + 5. Allgemein geht x − (2 + 18k) mit k ∈ ℤ.\n- Mit Sinus startet man steigend auf der Mittellinie, eine Viertelperiode (4,5) vor dem Hochpunkt: 9 · sin(π/9 · (x − 15,5)) + 5.\n- Mit negativem Vorfaktor startet man am Tiefpunkt: −9 · cos(π/9 · (x − 11)) + 5.\n\nDie Kurve selbst liegt durch Hoch- und Tiefpunkt aber fest, weil dort steht, dass es der *nächste* Hochpunkt ist. Ohne diese Angabe könnten zwischen 11 und 20 noch weitere Schwingungen liegen.",
+   "coach": [
+    "**Alles richtig.** Term, Kontrolle und alle drei Alternativen passen. Besonders gut ist dein Hinweis auf das Wort „nächste“: Ohne diese Angabe läge die Periode nicht fest.\n\nBisher waren die Werte als Text vorgegeben. Jetzt liest du sie noch selbst aus einem Graphen ab.\n\n**Aus dem Bild zum Term**\n\n```\n  2 |    |   *                               *\n  1 |    *       *                       *\n  0 |----+------------------------------------\n -1 |*   |           *               *\n -2 |    |\n -3 |    |               *       *\n -4 |    |                   *\n     -1  0   1   2   3   4   5   6   7   8   9\n```\n\n*Zum Bild:* Die $x$-Achse reicht von $-1$ bis $9$, die $y$-Achse von $-4$ bis $2$. Die Punkte gehören zu einer glatten, sinusförmigen Kurve. An den ungeraden $x$-Stellen sitzen sie genau, an den geraden sind sie auf ganze Höhen gerundet. So liegen zum Beispiel $(-1\\mid-1)$ und $(1\\mid 2)$ auf der Kurve. Sie schneidet die $y$-Achse bei etwa $1{,}1$ und die $x$-Achse bei etwa $-0{,}6$, $2{,}6$ und $7{,}4$.\n\nBestimme einen passenden Term. Schreib dazu, was du wo abgelesen hast, und prüfe ihn an einem Punkt, den du nicht zum Aufstellen benutzt hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgelesen**\n- Höchster Wert: **2**, z. B. beim Punkt (1 | 2) und wieder bei (9 | 2)\n- Tiefster Wert: **−4** bei (5 | −4)\n\n**Rechenweg**\n- Mittellinie: d = (2 + (−4)) / 2 = **−1**\n- Amplitude: a = (2 − (−4)) / 2 = **3**\n- Periode: von Hochpunkt x = 1 bis Hochpunkt x = 9 sind es p = **8**, also b = 2π/8 = **π/4**\n- Lage: Beim Kosinus starte ich am Hochpunkt, also um **1 nach rechts** verschoben.\n\n**f(x) = 3 · cos(π/4 · (x − 1)) − 1**\n\n**Prüfung** (diese Stellen habe ich nicht zum Aufstellen benutzt)\n- x = −1: Der Winkel ist −π/2, cos = 0, also f(−1) = −1. Das passt zum Punkt (−1 | −1).\n- x = 0: f(0) = 3 · cos(−π/4) − 1 ≈ 3 · 0,707 − 1 ≈ 1,12. Das passt zum y-Achsenabschnitt von etwa 1,1.\n- Nullstellen: cos(π/4 · (x − 1)) = 1/3. Mit dem Taschenrechner ist der Winkel etwa ±1,23, also x ≈ 1 ± 1,57. Das ergibt x ≈ −0,57 und x ≈ 2,57, eine Periode später von −0,57 aus x ≈ 7,43. Das passt zu −0,6, 2,6 und 7,4.",
+   "coach": [
+    "**Alles richtig.** Du hast die Werte korrekt aus dem Bild abgelesen und den Term an mehreren unabhängigen Stellen geprüft, sogar an den gerundeten Nullstellen.\n\nDamit ist **„Funktionsterme aus trigonometrischen Graphen bestimmen“ gemeistert und gespeichert.**\n\nAls Nächstes käme die Prüfung **„Die beiden Spuren einer Encoderscheibe“** mit maximal 12 Punkten. Sie läuft wie eine Klassenarbeit: Du siehst alle Teile auf einmal, arbeitest allein und gibst einmal ab. Hinweise oder Rückmeldungen gibt es erst danach.\n\n**Willst du die Prüfung jetzt starten, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cce4e702-4175-5496-92b5-0b9bbf815424",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cce4e702-4175-5496-92b5-0b9bbf815424",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die beiden Spuren einer Encoderscheibe**\n\nDies ist eine Prüfung mit maximal **12 Punkten**, jeder Teil zählt 3. Bearbeite alles allein und gib am Ende alles zusammen ab. Du kannst alles als Text schreiben. Begründe deine Antworten.\n\n---\n\nEine Scheibe dreht sich von oben gesehen gleichmäßig gegen den Uhrzeigersinn. Eine Marke sitzt auf dem Rand. Im Plan liegt Osten rechts und Norden oben. Ein Messgerät zeichnet die Ostkoordinate der Marke in Millimetern auf. In allen Zeitgraphen läuft die Zeit $t$ in Sekunden nach rechts. Die folgenden Angaben beziehen sich auf ideale Kurven.\n\n**A.** Die Ostspur reicht von $23$ bis $61$. Zwei benachbarte Hochpunkte liegen bei $t=31$ und $t=75$. Ein Protokoll nennt als Radius $61\\,\\mathrm{mm}$ und als Umlaufzeit den Abstand zweier benachbarter Mittelliniendurchgänge. Prüfe beide Angaben anhand der Spur. Wo liegt die Achse in Ostrichtung?\n\n**B.** Die zweite Spur fehlt. Sie soll zeigen, wie weit die Marke nördlich der Achse liegt. Südlich der Achse sind die Werte negativ. Rekonstruiere ihren Funktionsterm aus der Ostspur und erkläre, wie der Drehsinn die Wahl bestimmt. Eine unabhängige Marke im Protokoll lautet „bei $t=64$ ganz im Süden“. Prüfe sie an deinem Term.\n\n**C.** Auch auf einem anderen Prüfstand dreht sich eine Scheibe. Ihren Messwert beschreibt $u(t)=a\\sin(bt+c)+d$ mit $a,b>0$. Ein Umlauf dauert dort bisher $92\\,\\mathrm s$. Im neuen Lauf soll sich die Scheibe doppelt so schnell drehen, und bei $t=23/2$ soll der Winkel $bt+c$ genau null sein. Bestimme die neuen Einstellungen $b$ und $c$. Erkläre das Vorzeichen von $c$ und nenne die neue Periode.\n\n**D.** Ein Differenzkanal gibt $z(t)=18-36\\sin\\left(\\frac{\\pi}{30}(t-41)\\right)$ aus. Skizziere für $41\\le t\\le 101$ die Spur oder beschreibe sie mit Stützpunkten. Die Software soll eine Sorte von Marken setzen, wo die Kurve ihre Biegung ändert, und eine andere Sorte, wo die Ausgabe ihr Vorzeichen wechselt. Bestimme die Zeiten beider Markenarten im Inneren des Intervalls und begründe ihre Lage. Du darfst $\\sin(\\pi/6)=1/2$ verwenden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cce4e702-4175-5496-92b5-0b9bbf815424",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Prüfung: Die beiden Spuren einer Encoderscheibe\n\n## A. Angaben prüfen\n\n- **Mittellinie:** d = (61 + 23) / 2 = **42**\n- **Amplitude:** (61 − 23) / 2 = **19**\n- **Periode:** Abstand zweier benachbarter Hochpunkte: 75 − 31 = **44 s**\n\n**Radius:** Die 61 mm sind **falsch**. 61 ist nur die größte Ostkoordinate, vom Nullpunkt des Messgeräts aus gemessen. Die Marke pendelt von der Achse aus gleich weit nach Osten und Westen, also ist der Radius die Amplitude: **19 mm**.\n\n**Umlaufzeit:** Die Angabe ist auch **falsch**. Zwei benachbarte Mittelliniendurchgänge (einer steigend, einer fallend) liegen nur eine halbe Periode auseinander, also 22 s. Die Umlaufzeit ist **44 s**.\n\n**Achse:** Sie liegt in Ostrichtung bei **42 mm**.\n\n## B. Nordspur\n\nDie Ostspur ist e(t) = 19 · cos(π/22 · (t − 31)) + 42, denn b = 2π/44 = π/22.\n\nBei t = 31 ist die Marke ganz im Osten. Weil sie sich gegen den Uhrzeigersinn dreht, wandert sie danach nach **Norden**. Die Nordkoordinate ist dort also 0 und steigt. Das ist ein Sinus mit positivem Vorfaktor und Start bei t = 31. Die Mittellinie ist 0, weil von der Achse aus gemessen wird, und die Amplitude ist der Radius.\n\n**n(t) = 19 · sin(π/22 · (t − 31))** (in mm)\n\nBei Drehung im Uhrzeigersinn stünde ein Minus davor.\n\n**Prüfung bei t = 64:** π/22 · 33 = 3π/2 und sin(3π/2) = −1, also n(64) = −19. Die Marke ist ganz im Süden, das **passt**. Außerdem ist e(64) = 19 · cos(3π/2) + 42 = 42, sie liegt also genau südlich der Achse.\n\n## C. Neuer Lauf\n\nDoppelt so schnell heißt halbe Umlaufzeit: **neue Periode 46 s**.\n\n**b** = 2π/46 = **π/23**\n\nWinkel null bei t = 23/2: π/23 · 23/2 + c = 0, also **c = −π/2**\n\n**Vorzeichen:** c ist negativ, weil der Winkel null erst nach t = 0 erreicht wird. Wegen bt + c = π/23 · (t − 11,5) ist die Kurve gegenüber a sin(bt) + d um 11,5 s nach **rechts** verschoben, also verspätet. c selbst ist ein Winkel und keine Zeit.\n\n## D. Differenzkanal\n\n- Mittellinie 18, Amplitude 36, gespiegelt (Minus)\n- Periode 2π / (π/30) = 60 s, das Intervall [41; 101] ist also genau eine Periode\n- Viertelschritt 15 s\n\n**Stützpunkte**\n\n| t | 41 | 46 | 56 | 66 | 71 | 86 | 101 |\n|---|---|---|---|---|---|---|---|\n| z(t) | 18 | 0 | −18 | 0 | 18 | 54 | 18 |\n\nDie Kurve fällt von (41 | 18) zum Tiefpunkt (56 | −18), steigt durch (71 | 18) zum Hochpunkt (86 | 54) und fällt bis (101 | 18). Sie wird glatt verbunden.\n\n**Biegungswechsel: t = 71**\nDie Biegung wechselt beim Durchgang durch die Mittellinie z = 18, also wenn sin(…) = 0 ist. Im Inneren ist das nur bei t = 71. Davor ist die Kurve linksgekrümmt, danach rechtsgekrümmt. Die Stellen 41 und 101 sind Randpunkte und zählen nicht.\n\n**Vorzeichenwechsel: t = 46 und t = 66**\n18 − 36 sin(u) = 0 ergibt sin(u) = 1/2 mit u = π/30 · (t − 41).\nu = π/6 oder u = π − π/6 = 5π/6, also t − 41 = 5 oder 25, das heißt **t = 46** und **t = 66**.\n\nBeide liegen symmetrisch 10 s neben der Tiefstelle 56. Bei 46 wechselt die Ausgabe von plus nach minus, bei 66 von minus nach plus. Zwischen 71 und 101 ist z ≥ 18, dort gibt es keinen weiteren Wechsel.\n\nDie Marken liegen an verschiedenen Stellen, weil die Biegung an der Mittellinie z = 18 wechselt und das Vorzeichen an der Achse z = 0.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung **„Die beiden Spuren einer Encoderscheibe“** ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Radius 19 mm und Umlaufzeit 44 s aus den Extremen und den Hochpunkten belegt, beide Protokollangaben richtig widerlegt, Achse bei 42 mm |\n| **B** | 3/3 | $n(t)=19\\sin\\left(\\frac{\\pi}{22}(t-31)\\right)$ aus dem Drehsinn begründet, nicht aus der Südmarke abgelesen, und an $t=64$ geprüft |\n| **C** | 3/3 | $b=\\frac{\\pi}{23}$ und $c=-\\frac{\\pi}{2}$ hergeleitet, Vorzeichen erklärt, neue Periode 46 s genannt |\n| **D** | 3/3 | Stützpunkte zeitlich richtig zugeordnet, Wendepunkt bei 71 klar von den Vorzeichenwechseln bei 46 und 66 getrennt |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Du hast zusätzlich $e(64)=42$ geprüft und erklärt, was sich bei Drehung im Uhrzeigersinn ändern würde. Auch deine Trennung in C, dass $c$ ein Winkel und keine Zeit ist, trifft den typischen Fehler genau.\n\nAls Nächstes käme **„Einfache proportionale Sachaufgaben mit Dreisatz lösen“**. Das klingt leichter als das Bisherige: Es ist eine Vorbereitung auf das spätere Kursziel zu Laplace-Wahrscheinlichkeiten im Binomialmodell.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cce4e702-4175-5496-92b5-0b9bbf815424",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cce4e702-4175-5496-92b5-0b9bbf815424",
+      "expectedStateVersion": 77,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cce4e702-4175-5496-92b5-0b9bbf815424",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "596345cd-679e-5c7b-955f-e8cb1ec81e96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "596345cd-679e-5c7b-955f-e8cb1ec81e96",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 15.9
+   }
+  }
+ ]
+}

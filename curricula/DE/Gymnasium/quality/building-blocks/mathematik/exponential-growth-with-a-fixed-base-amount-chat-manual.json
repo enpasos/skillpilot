@@ -1,0 +1,2029 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+ "unitId": "92f2cb68-528e-576a-88e8-44b42ce86c39",
+ "label": "exponential-growth-with-a-fixed-base-amount",
+ "title": "Exponentielles Wachstum mit einem festen Sockelbetrag",
+ "taskId": "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b",
+ "contentSha256": "sha256:c66e7def8cf4c7362144306d6677566dc4085e0bb0815095f51c2616adf3e1dc",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order exponential-growth-with-a-fixed-base-amount: goals outside the block became active before its closing task: 3c1d6ce7-099e-4267-9ff2-3d1526209a89, aed3ca99-815b-40b8-ae91-e11bf92f51da, d900e0a4-0c45-50dd-a37b-01f9f91a134c, c088fd81-fe4f-4282-99af-ebc0d1a7d202, c19d1f8f-b297-5a58-b1d4-26d811e4aff4, 839a0d75-ff37-5fa8-bbb9-5d24ea3c142a, 89ca5089-7122-5a82-b21f-17d0bd46a3bd, 46166788-4a8f-53d5-9fe9-77b0a018d7ee, 51e80e7b-df31-5d97-97f9-4c6e26eb7416, 71f62cfa-7cc2-5f60-9691-bcdc2ee910df, 07be4b71-b7e0-5dd1-be0c-9f590f3db3f3, 879f9c84-d6fb-58c3-b219-696e0070d67f, cdf49335-cebf-54b4-9f52-50d5badabe2f, bbef7cf2-90fa-59fa-a115-8b651aab9231, 46bdcc16-418f-417a-89cf-033d7ae6c8cc, 895a60ea-606a-4e77-a5af-ecc13d68e8fb, ea8e3dfb-7fd7-5d49-ae07-01864e6aa464, eda3a298-4965-525e-878d-f05b9e2d4503, a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1, 0500f77f-8c12-5f7e-97b0-a75125eaa99b, cce4e702-4175-5496-92b5-0b9bbf815424, 1801c759-d92d-5bfb-a44f-cfd2455d207b, e7013f6e-6051-5c88-8b4b-e054dc8db4cc, a41761f2-8ba8-5af4-87c1-eb5e4ab1d020, a6469c01-6ca3-5eb2-a82c-94f3d0560b32, ae2ca565-928d-55f4-b804-7155cf210120, 4a630596-6e2f-593e-bac6-2a6d8fa58e2f, f0f9c084-631f-5c04-a1c2-93b6b548dd32, 0c44524c-f617-5076-8acf-729cd5515c14, 596345cd-679e-5c7b-955f-e8cb1ec81e96, 71d43fcc-d787-4874-ae4a-2336364e9c0a, e402f330-8ac6-525f-b3ff-bc4be229d131, f242a3e8-55a3-492e-8354-b81b24cdbb78, 06194412-59dc-5768-96e0-71ca206b473c, 19f170e4-b88f-4c06-b72a-ce6923748bb4, 57f6d5e4-7c24-4e70-9cf6-737f01d79914, bffb05f4-9887-54d8-99f0-5ec670e8e04c, 075f1ef2-6860-4b20-9df2-878157eb395e, 3b6fa042-af1e-5c48-a9d0-798a2ab876d0, aae119f2-925f-5fc1-b795-b52c9e980863, 7680701b-35e3-519e-beaa-09753e733756, d81d888c-6ffa-5751-8a4b-ce2ff3085071, eb6bfdd9-3cbe-51b5-9798-a741bdc2782e"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendBuild": "a075c9f309fadd099dd01de58a909753a86a5260",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:557c69d1ef9bee0a4a0862eacacd4e06a99fa4e1971198dcbcdc33ef6400c24c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:408d95fae903ba5900d90b177e741061f01f4400673c46b017c660b82d78ac24",
+    "scripts/claude_plugin_e2e.mjs": "sha256:f89eb96b0c202b71dd340a6938961255a49f1aac407e417060e790d48ec44c91",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:62d010346880b413d2189fe993fc516b81c171cbc2d53c75dfaa0e31d936b667",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:27f8957756fd6a0b0a1993e65a905120451201a8657abc33dbac7c464539ea65",
+    "app/scripts/printBuildingBlocks.ts": "sha256:c16ff238f40c6b2d90bce90614700f5ae48dc08e92a27dd021460ba825d4d6ce",
+    "scripts/claude_course_walk.mjs": "sha256:fe8133ad50e40c64d68ddedb86d5145173a3eca45f010066de5d6e782201d9e6"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 18,
+  "sequence": [
+   "average-and-instantaneous-rates-of-change",
+   "from-average-rate-of-change-to-the-derivative-function",
+   "net-change-in-water-volume-from-an-inflow-and-outflow-graph",
+   "domain-and-range-of-the-square-root-function",
+   "integer-powers-and-reciprocals",
+   "translating-stretching-and-reflecting-graphs-of-functions",
+   "the-degree-of-a-polynomial-and-the-shape-of-its-graph",
+   "proving-or-disproving-symmetry-in-a-polynomial-graph",
+   "predicting-where-a-projectile-launched-at-an-angle-will-land",
+   "logarithms-and-doubling-times",
+   "modelling-circular-motion-with-sine-and-cosine",
+   "exponential-growth-with-a-fixed-base-amount",
+   "checking-graphs-of-functions-using-graphing-software",
+   "finding-roots-and-their-multiplicities-by-factorising",
+   "working-with-sets-of-measurements-in-a-spreadsheet",
+   "the-spread-of-measurements",
+   "simulating-dice-rolls-on-a-computer",
+   "positions-and-displacements-in-oblique-drawings"
+  ],
+  "leftOpen": [
+   "Sachkontexte modellieren und Entscheidungen begründen"
+  ],
+  "status": "complete",
+  "turns": 397,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/mathematik-e1/manual/walk-manual-transcript-397.json",
+   "finalSha256": "sha256:cb20d5a99b006073d1da83db9f532800f75bf0d6d67747f50ddf762b29025165",
+   "sha256": "sha256:73bcb7f3eca2aa3beb30d446f6163bdb22cd84754fc740235285d046a6842d04",
+   "bytes": 1383251,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 150,
+  "restoredOpenings": [
+   "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 155,
+   "firstGoalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 158
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+     "completed": true,
+     "turn": 159,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "308f19e2-e202-5300-a2fa-1eaa717f4e73",
+     "completed": true,
+     "turn": 161,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dc69a261-31c9-5c6b-af71-ae27877a3dc1",
+     "completed": true,
+     "turn": 164,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fec30a5a-835a-4932-a436-d83549029486",
+     "completed": true,
+     "turn": 169,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ab720928-9dbc-53c2-a1f8-865dda92122d",
+     "completed": true,
+     "turn": 315,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+     "completed": true,
+     "turn": 173,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "27b63e2e-6a34-483e-8e5a-fe0f49670d1d",
+     "completed": true,
+     "turn": 318,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 7,
+   "interleavedWith": [
+    "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+    "aed3ca99-815b-40b8-ae91-e11bf92f51da",
+    "d900e0a4-0c45-50dd-a37b-01f9f91a134c",
+    "c088fd81-fe4f-4282-99af-ebc0d1a7d202",
+    "c19d1f8f-b297-5a58-b1d4-26d811e4aff4",
+    "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a",
+    "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+    "46166788-4a8f-53d5-9fe9-77b0a018d7ee",
+    "51e80e7b-df31-5d97-97f9-4c6e26eb7416",
+    "71f62cfa-7cc2-5f60-9691-bcdc2ee910df",
+    "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3",
+    "879f9c84-d6fb-58c3-b219-696e0070d67f",
+    "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+    "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+    "46bdcc16-418f-417a-89cf-033d7ae6c8cc",
+    "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+    "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+    "eda3a298-4965-525e-878d-f05b9e2d4503",
+    "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+    "0500f77f-8c12-5f7e-97b0-a75125eaa99b",
+    "cce4e702-4175-5496-92b5-0b9bbf815424",
+    "1801c759-d92d-5bfb-a44f-cfd2455d207b",
+    "e7013f6e-6051-5c88-8b4b-e054dc8db4cc",
+    "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020",
+    "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+    "ae2ca565-928d-55f4-b804-7155cf210120",
+    "4a630596-6e2f-593e-bac6-2a6d8fa58e2f",
+    "f0f9c084-631f-5c04-a1c2-93b6b548dd32",
+    "0c44524c-f617-5076-8acf-729cd5515c14",
+    "596345cd-679e-5c7b-955f-e8cb1ec81e96",
+    "71d43fcc-d787-4874-ae4a-2336364e9c0a",
+    "e402f330-8ac6-525f-b3ff-bc4be229d131",
+    "f242a3e8-55a3-492e-8354-b81b24cdbb78",
+    "06194412-59dc-5768-96e0-71ca206b473c",
+    "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+    "57f6d5e4-7c24-4e70-9cf6-737f01d79914",
+    "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
+    "075f1ef2-6860-4b20-9df2-878157eb395e",
+    "3b6fa042-af1e-5c48-a9d0-798a2ab876d0",
+    "aae119f2-925f-5fc1-b795-b52c9e980863",
+    "7680701b-35e3-519e-beaa-09753e733756",
+    "d81d888c-6ffa-5751-8a4b-ce2ff3085071",
+    "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 166,
+   "conversation": 19,
+   "stoppedAtGoalId": "fec30a5a-835a-4932-a436-d83549029486",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 167,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fec30a5a-835a-4932-a436-d83549029486",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d46b03fa862e628a59b71267c79508e93846d8045e15a99ccd17eb0d825a4851",
+    "rubricRevision": "sha256:4d6992d94e13083f6e6e12609d2f80c68a239ca413ade13be9fe3a9ecfe8174f",
+    "fingerprint": "sha256:15055f9c9fa491f5920ba782f038b3da7eabd111a0b3d0e863640a5f81f92d57",
+    "passedAt": "2026-12-25T06:34:52.386417Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 319,
+   "taskCoverage": 1,
+   "handedInTurn": 320,
+   "evaluatedInTurn": 320,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 320,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 320,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d46b03fa862e628a59b71267c79508e93846d8045e15a99ccd17eb0d825a4851",
+    "rubricRevision": "sha256:4d6992d94e13083f6e6e12609d2f80c68a239ca413ade13be9fe3a9ecfe8174f",
+    "fingerprint": "sha256:15055f9c9fa491f5920ba782f038b3da7eabd111a0b3d0e863640a5f81f92d57",
+    "passedAt": "2026-12-25T06:34:52.386417Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+   "toTitle": "Funktionen digital darstellen und untersuchen",
+   "to": {
+    "block": "checking-graphs-of-functions-using-graphing-software",
+    "unitId": "0f32634e-71d3-5aa7-b3ac-8374747495c4"
+   },
+   "turn": 321,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 158,
+   "goalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 160,
+   "goalId": "308f19e2-e202-5300-a2fa-1eaa717f4e73",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 162,
+   "goalId": "dc69a261-31c9-5c6b-af71-ae27877a3dc1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 165,
+   "goalId": "fec30a5a-835a-4932-a436-d83549029486",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 170,
+   "goalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 174,
+   "goalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 314,
+   "goalId": "ab720928-9dbc-53c2-a1f8-865dda92122d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 316,
+   "goalId": "27b63e2e-6a34-483e-8e5a-fe0f49670d1d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 319,
+   "goalId": "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 321,
+   "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:36:28.907Z",
+   "endedAt": "2026-12-25T05:38:46.059Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-25T05:38:46.623Z",
+   "endedAt": "2026-12-25T05:41:46.908Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-25T06:29:45.964Z",
+   "endedAt": "2026-12-25T06:35:11.726Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8fa32a68-46eb-414e-8292-a4c4052b2522": "Eigenschaften exponentieller Funktionen der Form $a^x$ beschreiben",
+  "308f19e2-e202-5300-a2fa-1eaa717f4e73": "Asymptotisches Verhalten exponentieller Funktionen deuten",
+  "dc69a261-31c9-5c6b-af71-ae27877a3dc1": "Parameter von $f(x)=a\\cdot b^x+c$ deuten",
+  "fec30a5a-835a-4932-a436-d83549029486": "Exponentialfunktionen für Wachstums- und Zerfallsvorgänge nutzen",
+  "ab720928-9dbc-53c2-a1f8-865dda92122d": "Exponentielle Modelle anwenden",
+  "adcac2a7-e763-5442-abf2-866532fedcda": "Exponentielle, lineare und quadratische Modelle vergleichen",
+  "27b63e2e-6a34-483e-8e5a-fe0f49670d1d": "Wachstums- und Abklingvorgänge exponentiell modellieren und Ergebnisse im Kontext bewerten",
+  "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b": "Die Leuchtfläche an der Museumswand",
+  "3c1d6ce7-099e-4267-9ff2-3d1526209a89": "Logarithmus definieren und einfache Werte bestimmen",
+  "89ca5089-7122-5a82-b21f-17d0bd46a3bd": "Funktionen digital darstellen und untersuchen",
+  "aed3ca99-815b-40b8-ae91-e11bf92f51da": "Logarithmen als Umkehrung exponentieller Zusammenhänge nutzen",
+  "d900e0a4-0c45-50dd-a37b-01f9f91a134c": "Exponentialgleichungen lösen",
+  "c088fd81-fe4f-4282-99af-ebc0d1a7d202": "Exponentialgleichungen mit Logarithmen lösen",
+  "c19d1f8f-b297-5a58-b1d4-26d811e4aff4": "Verdoppelungs- und Halbwertszeiten bestimmen und deuten",
+  "839a0d75-ff37-5fa8-bbb9-5d24ea3c142a": "Die Zeitmarken im Festivalarchiv",
+  "46166788-4a8f-53d5-9fe9-77b0a018d7ee": "Polynomdivision zur Nullstellensuche anwenden",
+  "51e80e7b-df31-5d97-97f9-4c6e26eb7416": "Ganzrationale Funktionen faktorisieren und Nullstellen bestimmen",
+  "71f62cfa-7cc2-5f60-9691-bcdc2ee910df": "Vielfachheiten und Graphverhalten aus Linearfaktoren deuten",
+  "07be4b71-b7e0-5dd1-be0c-9f590f3db3f3": "Verfahren auf neue Beispiele übertragen",
+  "879f9c84-d6fb-58c3-b219-696e0070d67f": "Werkzeugeinstellungen zielgerichtet setzen",
+  "cdf49335-cebf-54b4-9f52-50d5badabe2f": "Bogenmaß in periodischen Prozessen nutzen",
+  "bbef7cf2-90fa-59fa-a115-8b651aab9231": "Sinus- und Kosinusfunktionen verstehen",
+  "46bdcc16-418f-417a-89cf-033d7ae6c8cc": "Trigonometrische Graphen und Periodizität deuten",
+  "895a60ea-606a-4e77-a5af-ecc13d68e8fb": "Parameter trigonometrischer Funktionen deuten",
+  "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464": "Parameter periodischer Funktionen deuten",
+  "eda3a298-4965-525e-878d-f05b9e2d4503": "Charakteristische Punkte trigonometrischer Funktionen mit Symmetrie bestimmen",
+  "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1": "Trigonometrische Graphen aus Funktionstermen zeichnen",
+  "0500f77f-8c12-5f7e-97b0-a75125eaa99b": "Funktionsterme aus trigonometrischen Graphen bestimmen",
+  "cce4e702-4175-5496-92b5-0b9bbf815424": "Die beiden Spuren einer Encoderscheibe",
+  "1801c759-d92d-5bfb-a44f-cfd2455d207b": "Funktionsgleichungen aus Graphen bestimmen",
+  "e7013f6e-6051-5c88-8b4b-e054dc8db4cc": "Funktionen und Darstellungen analysieren",
+  "a41761f2-8ba8-5af4-87c1-eb5e4ab1d020": "Plausibilität prüfen",
+  "a6469c01-6ca3-5eb2-a82c-94f3d0560b32": "Termwerte durch Einsetzen berechnen",
+  "ae2ca565-928d-55f4-b804-7155cf210120": "Zwischenschritte dokumentieren",
+  "4a630596-6e2f-593e-bac6-2a6d8fa58e2f": "Ergebnisse sichern und prüfen",
+  "f0f9c084-631f-5c04-a1c2-93b6b548dd32": "Probe durch Einsetzen durchführen",
+  "0c44524c-f617-5076-8acf-729cd5515c14": "Busmodell dokumentieren, prüfen und verbessern",
+  "596345cd-679e-5c7b-955f-e8cb1ec81e96": "Einfache proportionale Sachaufgaben mit Dreisatz lösen",
+  "71d43fcc-d787-4874-ae4a-2336364e9c0a": "Grundaufgaben der Prozentrechnung lösen",
+  "e402f330-8ac6-525f-b3ff-bc4be229d131": "Streuungsmaße von Daten bestimmen und deuten",
+  "f242a3e8-55a3-492e-8354-b81b24cdbb78": "Punkte im räumlichen Koordinatensystem als Tupel angeben und deuten",
+  "06194412-59dc-5768-96e0-71ca206b473c": "Verschiebungen zeichnen und verketten",
+  "19f170e4-b88f-4c06-b72a-ce6923748bb4": "Vektoren im räumlichen Koordinatensystem als Tupel angeben und deuten",
+  "57f6d5e4-7c24-4e70-9cf6-737f01d79914": "Punkte und Geraden im räumlichen Koordinatensystem darstellen",
+  "bffb05f4-9887-54d8-99f0-5ec670e8e04c": "Mit Vektoren in der Ebene rechnen",
+  "075f1ef2-6860-4b20-9df2-878157eb395e": "Punkte und Vektoren im Raum koordinatisieren",
+  "3b6fa042-af1e-5c48-a9d0-798a2ab876d0": "Den Betrag eines ebenen Vektors bestimmen",
+  "aae119f2-925f-5fc1-b795-b52c9e980863": "Räumliche Objekte im Koordinatensystem verorten",
+  "7680701b-35e3-519e-beaa-09753e733756": "Schrägbilder räumlicher Objekte zeichnen",
+  "d81d888c-6ffa-5751-8a4b-ce2ff3085071": "Punkte im Raum mit Koordinaten beschreiben",
+  "eb6bfdd9-3cbe-51b5-9798-a741bdc2782e": "Geometriesoftware zur Raumorientierung nutzen",
+  "1eb7b2ce-f9b1-52dc-aa66-5543c946454b": "Digitale Werkzeuge zur Analyse von Funktionen nutzen"
+ },
+ "cost": {
+  "coachUsd": 2.1754,
+  "learnerUsd": 0.9348,
+  "totalUsd": 3.1102
+ },
+ "startedAt": "2026-12-25T05:36:28.907Z",
+ "finishedAt": "2026-12-25T06:35:11.726Z",
+ "transcript": [
+  {
+   "index": 155,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Funktionen digital darstellen und untersuchen**\n\nDu hast „Funktionsbegriff und Darstellungen verstehen“ schon nachgewiesen. Jetzt geht es darum, am Rechner herauszufinden, **was eine einzelne Zahl im Funktionsterm bewirkt**. So eine veränderbare Zahl heißt **Parameter**.\n\n**Deine Aufgabe: Was ändert der Regler?**\n\nNimm ein Werkzeug deiner Wahl, zum Beispiel GeoGebra, Desmos oder deinen grafikfähigen Taschenrechner. Untersuche die Funktion **y = x + a**, einmal mit **a = −1** und einmal mit **a = 2**.\n\nSchreib mir dann:\n\n1. **Vorgehen:** Was hast du eingegeben, und wie hast du a verändert?\n2. **Vergleich:** Wie hast du dafür gesorgt, dass sich die beiden Graphen fair vergleichen lassen?\n3. **Beobachtung:** Welche y-Werte ergeben sich jeweils bei x = −2 und x = 1?\n4. **Begründung:** Wie bewegt sich der Graph, und warum folgt das aus dem Term?\n\nWenn du gerade kein Gerät hast, sag es mir. Dann gebe ich dir die Ausgabe des Werkzeugs als Werte vor. Falls Regler oder Parameter neu für dich sind, erkläre ich sie dir auch erst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1eb7b2ce-f9b1-52dc-aa66-5543c946454b"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eigenschaften exponentieller Funktionen der Form $a^x$ beschreiben**\n\nWir nehmen also meinen Vorschlag, Nummer 2. Du hast schon nachgewiesen, dass du exponentielles von linearem Wachstum unterscheiden kannst. Jetzt schauen wir uns die Funktion **f(x) = aˣ** selbst genauer an: Was verrät die positive Basis **a** über Tabelle und Graph? Ein Gerät brauchst du dafür nicht.\n\n**Die lückenhafte Tabelle**\n\nVon einer Funktion f(x) = aˣ ist nur ein Wert bekannt:\n\n| x | −1 | 0 | 1 | 2 |\n|---|---|---|---|---|\n| f(x) | 5/2 | ? | ? | ? |\n\n1. Bestimme die Basis a und ergänze die Tabelle. Erkläre am Term, wie du von einem Wert zum nächsten kommst.\n2. Beschreibe den Graphen: Wo schneidet er die y-Achse, steigt oder fällt er, und warum?\n3. Welche positive Basis würde bei allen vier x-Werten dieselbe Höhe liefern? Wie sieht der Graph dann aus?\n4. Zum Vergleich: Was ist bei **a = 3** anders als bei deiner Funktion?\n\nFang ruhig mit einer ersten Idee an. Wenn du unsicher bist, erkläre ich dir zuerst ein Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+      "redirect": true,
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 112
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 112,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+      "expectedStateVersion": 112,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Basis und Tabelle:**\nf(−1) = a⁻¹ = 1/a = 5/2, also ist a = 2/5.\n\n| x | −1 | 0 | 1 | 2 |\n|---|---|---|---|---|\n| f(x) | 5/2 | 1 | 2/5 | 4/25 |\n\nWenn x um 1 größer wird, multipliziert man mit 2/5, denn aˣ⁺¹ = aˣ · a.\nProbe: 5/2 · 2/5 = 1, 1 · 2/5 = 2/5, 2/5 · 2/5 = 4/25.\n\n**2. Graph:**\nEr schneidet die y-Achse bei (0 | 1), weil a⁰ = 1 ist. Er fällt, weil bei jedem Schritt mit 2/5 multipliziert wird, also mit einer Zahl zwischen 0 und 1. Die Werte bleiben immer positiv. Nach rechts nähert sich der Graph der x-Achse an, berührt sie aber nicht, und nach links wird er immer größer.\n\n**3. Gleiche Höhe:**\na = 1, denn 1ˣ = 1 für alle x. Der Graph ist eine waagerechte Gerade y = 1.\n\n**4. Vergleich mit a = 3:**\nDie Werte sind 1/3, 1, 3, 9. Der Graph steigt, weil 3 > 1 ist und sich der Wert bei jedem Schritt verdreifacht. Er nähert sich der x-Achse nach links statt nach rechts. Gleich bleiben der Punkt (0 | 1) und dass alle Werte positiv sind.",
+   "coach": [
+    "**Alles richtig und gut begründet.** Du hast a = 2/5 aus dem Wert bei x = −1 bestimmt und den festen Faktor am Term mit aˣ⁺¹ = aˣ · a erklärt. Auch die drei Fälle sitzen: fallend bei 2/5, konstant bei 1 und steigend bei 3, jeweils mit (0 | 1) als Schnittpunkt mit der y-Achse.\n\n**„Eigenschaften exponentieller Funktionen der Form aˣ beschreiben“ hast du damit gemeistert, und es ist gespeichert.**\n\nAls Nächstes passt **„Asymptotisches Verhalten exponentieller Funktionen deuten“**. Das knüpft direkt an deine Beobachtung an, dass sich der Graph der x-Achse nähert, ohne sie zu berühren. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+      "expectedStateVersion": 112,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8fa32a68-46eb-414e-8292-a4c4052b2522",
+      "savedMastery": 1,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Asymptotisches Verhalten exponentieller Funktionen deuten**\n\nKann etwas immer schwächer werden und trotzdem nie ganz verschwinden? Du hast eben schon gesehen, dass sich ein Graph der x-Achse nähert, ohne sie zu berühren. Jetzt geht es darum, was das an **beiden Enden** bedeutet und was es in einer echten Situation aussagt.\n\n**Wo endet die Spur?**\n\nEin Modell gibt die Stärke eines Echos nach n Reflexionen so an:\n\n**E(n) = 81 · (2/3)ⁿ**\n\n1. Setze den Graphen rechnerisch auf alle reellen Zahlen fort. Was passiert für sehr große positive und für sehr große negative Werte? Begründe beides am Term.\n2. Gib die Gleichung der waagerechten Asymptote an. Was bedeutet sie für das Echo?\n3. Welche Eingaben sind für tatsächliche Reflexionen sinnvoll, und was heißt das für das linke Ende des Graphen?\n4. Das Messgerät zeigt nach vielen Reflexionen nichts mehr an. Ist das Echo dann laut Modell weg?\n\nDu kannst gleich loslegen. Wenn dir der Begriff Asymptote noch unklar ist, erkläre ich ihn dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "308f19e2-e202-5300-a2fa-1eaa717f4e73",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 114
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 114,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "308f19e2-e202-5300-a2fa-1eaa717f4e73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "308f19e2-e202-5300-a2fa-1eaa717f4e73",
+      "expectedStateVersion": 114,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "308f19e2-e202-5300-a2fa-1eaa717f4e73",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Verhalten an beiden Enden:**\n- **Für sehr große positive n:** (2/3)ⁿ wird immer kleiner, weil man immer wieder mit 2/3 multipliziert, also mit einer Zahl zwischen 0 und 1. Also geht E(n) gegen 0, bleibt aber positiv.\n- **Für sehr große negative n:** Mit n = −m ist (2/3)ⁿ = (3/2)ᵐ. Weil 3/2 > 1 ist, wächst das unbegrenzt, also wird auch E(n) beliebig groß.\n\nProbe: E(4) = 81 · 16/81 = 16 und E(−4) = 81 · 81/16 ≈ 410.\n\n**2. Asymptote:**\ny = 0, also die waagerechte Achse, und zwar nur nach rechts. Für das Echo heißt das: Es wird mit jeder Reflexion schwächer und kommt der Stärke 0 beliebig nahe, erreicht sie aber nie.\n\n**3. Sinnvolle Eingaben:**\nNur n = 0, 1, 2, 3, …, weil es keine halben oder negativen Reflexionen gibt. n = 0 ist das ursprüngliche Signal mit E(0) = 81. Das linke Ende des fortgesetzten Graphen hat also in der Situation keine Bedeutung. Das unbegrenzte Wachsen ist nur eine Eigenschaft der Funktion, nicht des Echos. Eigentlich besteht der Graph zum Echo auch nur aus einzelnen Punkten.\n\n**4. Ist das Echo weg?**\nLaut Modell nicht, denn 81 · (2/3)ⁿ ist ein Produkt aus positiven Zahlen und damit nie 0. Das Messgerät zeigt nur deshalb nichts an, weil der Wert unter das fällt, was es noch messen kann. Ob ein echtes Echo irgendwann ganz verschwindet, kann man aus dem Modell allein nicht sicher sagen.",
+   "coach": [
+    "**Das ist eine vollständige und saubere Antwort.**\n\n- **Beide Enden:** Du begründest sie am Faktor 2/3 und für negative n am Kehrwert 3/2. Auch deine Proben mit 16 und etwa 410 stimmen.\n- **Asymptote:** y = 0 ist richtig, mit dem wichtigen Zusatz, dass sich der Graph ihr nur nach rechts nähert.\n- **Kontext:** Du trennst klar zwischen fortgesetztem Graphen und echten Reflexionen.\n- **Messgrenze:** Du unterscheidest, was das Messgerät anzeigt, was das Modell sagt und was man über das echte Echo wissen kann.\n\n**„Asymptotisches Verhalten exponentieller Funktionen deuten“ hast du damit gemeistert, und es ist gespeichert.**\n\nAls Nächstes steht **„Parameter von f(x) = a · bˣ + c deuten“** an. Dabei geht es unter anderem darum, was passiert, wenn zur Exponentialfunktion noch ein fester Sockelwert c dazukommt und die Asymptote nicht mehr bei 0 liegt. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zum Echo klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "308f19e2-e202-5300-a2fa-1eaa717f4e73",
+      "expectedStateVersion": 114,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "308f19e2-e202-5300-a2fa-1eaa717f4e73",
+      "savedMastery": 1,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Parameter von $f(x)=a\\cdot b^x+c$ deuten**\n\nStell dir ein Guthaben vor, bei dem ein fester Betrag einfach liegen bleibt und nur der Rest wächst. Genau das beschreibt **f(x) = a · bˣ + c**. Achtung beim Umdenken: Die Basis heißt jetzt **b**, nicht mehr a.\n\n**Ein Sockel auf dem Zähler**\n\nEine Anzeige folgt der Formel (t = Anzahl der Zeitschritte):\n\n**Z(t) = 7 · 3ᵗ + 22**\n\nIn einer Notiz dazu steht: *„7 ist der Startwert, und 3 ist der Faktor, mit dem sich die ganze Anzeige pro Zeitschritt vervielfacht.“*\n\n1. Berichtige beide Aussagen und belege das mit den ersten beiden Anzeigen.\n2. Erkläre, was 7, 3 und 22 jeweils für die Anzeige bedeuten.\n\nFang gern mit einer ersten Idee an. Wenn dir die Rolle von c noch unklar ist, erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc69a261-31c9-5c6b-af71-ae27877a3dc1",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 116
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc69a261-31c9-5c6b-af71-ae27877a3dc1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc69a261-31c9-5c6b-af71-ae27877a3dc1",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc69a261-31c9-5c6b-af71-ae27877a3dc1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Berichtigung**\n\nDie ersten beiden Anzeigen:\n- Z(0) = 7 · 3⁰ + 22 = 7 + 22 = **29**\n- Z(1) = 7 · 3¹ + 22 = 21 + 22 = **43**\n\n- **Startwert:** Er ist nicht 7, sondern 29. Die 7 ist nur der Teil über den 22.\n- **Faktor:** Die ganze Anzeige verdreifacht sich nicht, denn 3 · 29 = 87 und nicht 43 (43 / 29 ≈ 1,48). Verdreifacht wird nur der Teil ohne die 22, also von 7 auf 21.\n\n**2. Bedeutung der Zahlen**\n- **22:** ein fester Sockel, der in jeder Anzeige steckt und nicht mitwächst.\n- **7:** der veränderliche Anteil zu Beginn (t = 0), also 29 − 22.\n- **3:** der Faktor, mit dem sich pro Zeitschritt der Abstand zum Sockel, Z(t) − 22, vervielfacht.\n\nProbe mit dem nächsten Schritt: Z(2) = 7 · 9 + 22 = 85, und 85 − 22 = 63 = 3 · 21. Das passt. Die ganze Anzeige wächst dagegen von 43 auf 85, also wieder nicht um den Faktor 3.\n\nIm Graphen wäre y = 22 die waagerechte Asymptote. Der Graph nähert sich ihr nach links, was für t = 0, 1, 2, … in der Situation aber keine Rolle spielt.",
+   "coach": [
+    "**Beides hast du richtig berichtigt und sauber belegt.** Die Anzeige startet bei 29, und verdreifacht wird nur der Abstand zum Sockel 22. Auch deine Probe mit Z(2) = 85 passt.\n\nBisher ging es um **Wachstum**. Jetzt fehlt noch, was bei einem **Zerfallsfaktor** passiert und was c dann bedeutet.\n\n**Die Flasche aus dem Kühlschrank**\n\nEine Flasche wird aus dem Kühlschrank ins Zimmer gestellt. Ihre Temperatur in °C wird so modelliert:\n\n**T(t) = 21 − 16 · (1/2)ᵗ**\n\nDabei zählt t die Zeit in Schritten von 10 Minuten.\n\n1. Was bedeuten **21**, **−16** und **1/2** in dieser Situation? Achte auf das Minuszeichen.\n2. Belege deine Deutung mit den Temperaturen bei t = 0, 1 und 2.\n3. Was passiert auf lange Sicht? Wird der Wert 21 nach dem Modell erreicht? Begründe am Term."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc69a261-31c9-5c6b-af71-ae27877a3dc1",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bedeutung der Zahlen**\n- **21:** die Zimmertemperatur in °C. Dem Wert nähert sich die Flasche auf lange Sicht an.\n- **−16:** der anfängliche Abstand zur Zimmertemperatur. Das Minus heißt, dass die Flasche zu Beginn **16 °C kälter** ist als das Zimmer, also 21 − 16 = 5 °C hat.\n- **1/2:** Alle 10 Minuten **halbiert sich der Abstand** zu 21 °C. Es halbiert sich nicht die Temperatur selbst.\n\n**2. Beleg**\n\n| t | Zeit | T(t) | Abstand 21 − T(t) |\n|---|---|---|---|\n| 0 | 0 min | 21 − 16 · 1 = 5 °C | 16 |\n| 1 | 10 min | 21 − 16 · 1/2 = 13 °C | 8 |\n| 2 | 20 min | 21 − 16 · 1/4 = 17 °C | 4 |\n\nDer Abstand geht von 16 auf 8 und dann auf 4, halbiert sich also jedes Mal. Die Temperatur **steigt**, obwohl 1/2 ein Zerfallsfaktor ist, weil das, was zerfällt, von 21 abgezogen wird. Die Anstiege werden dabei kleiner (erst 8 °C, dann 4 °C).\n\n**3. Auf lange Sicht**\n(1/2)ᵗ geht für große t gegen 0, also auch 16 · (1/2)ᵗ. Damit geht T(t) gegen 21, die Asymptote ist y = 21.\n\nErreicht wird 21 nach dem Modell nie, denn 16 · (1/2)ᵗ ist immer positiv. Also ist T(t) = 21 − (etwas Positives) immer kleiner als 21. In echt würde man den Unterschied irgendwann aber nicht mehr messen können.",
+   "coach": [
+    "**Sehr gut, das sitzt.** Du hast 21 als Grenzwert gedeutet, −16 als anfänglichen Abstand unterhalb der Zimmertemperatur und 1/2 als Faktor für diesen Abstand. Besonders gut ist deine Erklärung, warum die Temperatur trotz Zerfallsfaktor steigt.\n\n**„Parameter von f(x) = a · bˣ + c deuten“ hast du damit gemeistert, und es ist gespeichert.**\n\nAls Nächstes folgt **„Exponentialfunktionen für Wachstums- und Zerfallsvorgänge nutzen“**. Dabei wendest du solche Funktionen auf Vorgänge mit und ohne Grenze an und deutest die Ergebnisse. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Flasche oder zum Sockel klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc69a261-31c9-5c6b-af71-ae27877a3dc1",
+      "expectedStateVersion": 116,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc69a261-31c9-5c6b-af71-ae27877a3dc1",
+      "savedMastery": 1,
+      "stateVersion": 117,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentialfunktionen für Wachstums- und Zerfallsvorgänge nutzen**\n\nBisher hast du fertige Terme gedeutet. Jetzt **stellst du sie selbst auf** und nutzt sie, um Vorgänge zu beschreiben.\n\n**Zwei Schieber nähern sich einer Marke**\n\nZwei Schieber starten bei den Skalenwerten **8** und **68**. In jeder Sekunde schließen beide **ein Drittel** des noch übrigen Abstands zur Marke **44**.\n\n1. Stelle für jeden Schieber einen Term auf, der seine Position nach t Sekunden angibt.\n2. Prüfe jeden Term, indem du die Positionen nach 1 und 2 Sekunden berechnest.\n3. Von welcher Seite nähert sich jeder Schieber der Marke, und erreicht er sie im Modell? Begründe am Term.\n\nLies genau, was in jeder Sekunde mit dem Abstand passiert. Wenn du möchtest, rechne ich vorher ein ähnliches Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fec30a5a-835a-4932-a436-d83549029486",
+      "expectedStateVersion": 117,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 118
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fec30a5a-835a-4932-a436-d83549029486",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fec30a5a-835a-4932-a436-d83549029486",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fec30a5a-835a-4932-a436-d83549029486",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Du hast heute **drei Lernziele gemeistert**, und sie sind gespeichert:\n\n- Eigenschaften exponentieller Funktionen der Form aˣ beschreiben\n- Asymptotisches Verhalten exponentieller Funktionen deuten\n- Parameter von f(x) = a · bˣ + c deuten\n\nNoch offen sind „Exponentialfunktionen für Wachstums- und Zerfallsvorgänge nutzen“ mit der Schieber-Aufgabe und „Funktionen digital darstellen und untersuchen“, sobald du ein Werkzeug nutzen kannst.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann und schöne Weihnachtstage!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fec30a5a-835a-4932-a436-d83549029486",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentialfunktionen für Wachstums- und Zerfallsvorgänge nutzen**\n\nDie Leitfrage ist: *Welche Größe folgt eigentlich der Exponentialregel?* Manchmal ist es nicht der Wert selbst, sondern sein **Abstand zu einer Grenze**. Probier das an dieser Aufgabe aus:\n\n**Zwei Schieber nähern sich einer Marke**\n\nZwei Schieber starten an den Skalenwerten 8 und 68. In jeder Sekunde schließen beide ein Drittel des übrigen Abstands zur Marke 44.\n\n1. Gib für jeden Schieber einen Term an, der seine Position nach $t$ Sekunden beschreibt.\n2. Erkläre anhand der Terme, von welcher Seite sich jeder Schieber der Marke nähert.\n3. Erreicht er die Marke? Begründe.\n\nSchreib ruhig auch nur deinen ersten Ansatz auf. Wenn das Thema noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Falls du zu diesem Lernziel schon etwas gelöst hast: Was war das?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 118,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fec30a5a-835a-4932-a436-d83549029486",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fec30a5a-835a-4932-a436-d83549029486",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fec30a5a-835a-4932-a436-d83549029486",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde nicht die Position selbst, sondern den **Abstand zur 44** betrachten. Wenn jede Sekunde ein Drittel davon wegfällt, bleiben 2/3 übrig, der Abstand wird also jedes Mal mit 2/3 multipliziert.\n\n**1. Terme**\n- Schieber A startet bei 8, der Abstand ist 44 − 8 = 36: **a(t) = 44 − 36 · (2/3)^t**\n- Schieber B startet bei 68, der Abstand ist 68 − 44 = 24: **b(t) = 44 + 24 · (2/3)^t**\n\nProbe: a(0) = 8 und b(0) = 68. Nach 1 s ist a(1) = 44 − 24 = 20, das passt zu 8 + 36/3 = 20. b(1) = 44 + 16 = 60, das passt zu 68 − 24/3 = 60.\n\n**2. Von welcher Seite?**\n(2/3)^t ist immer positiv. Bei A wird deshalb etwas Positives von 44 abgezogen, A liegt also immer unter 44 und nähert sich von unten. Bei B wird etwas Positives addiert, B liegt immer über 44 und kommt von oben. In beiden Fällen wird (2/3)^t immer kleiner, weil die Basis zwischen 0 und 1 liegt.\n\n**3. Erreicht er die Marke?**\nNein, keiner von beiden. Dafür müsste 36 · (2/3)^t = 0 bzw. 24 · (2/3)^t = 0 sein, und eine Potenz mit positiver Basis wird nie 0. Der Abstand geht aber gegen 0, sie kommen der 44 also beliebig nahe.",
+   "coach": [
+    "**Alles richtig.** Du hast die entscheidende Größe erkannt: Exponentiell verhält sich der **Abstand** zur Marke. Deine Terme stimmen, deine Proben passen, und die Begründungen für Richtung und Nichterreichen sitzen. A steigt und wird dabei immer langsamer (*begrenztes Wachstum*), B fällt und nähert sich der Grenze von oben (*begrenzter Zerfall*).\n\nJetzt fehlt noch der Fall ohne eine solche Marke, in einem echten Zusammenhang:\n\n**Algen im Teich**\n\nZu Beginn einer Beobachtung bedecken Algen 3 m² eines Teichs. Die bedeckte Fläche verdoppelt sich alle 4 Tage.\n\n1. Gib einen Term für die Fläche nach $t$ **Tagen** an.\n2. Wann sind nach diesem Modell 96 m² bedeckt?\n3. Der Teich ist 200 m² groß. Was sagt das Modell für den 32. Tag voraus, und was bedeutet das für die Gültigkeit des Modells?\n4. Worin unterscheidet sich dieses Wachstum grundsätzlich von dem deines Schiebers A?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fec30a5a-835a-4932-a436-d83549029486",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Term**\nDie Fläche startet bei 3 m² und wird alle 4 Tage verdoppelt. In t Tagen passiert das t/4-mal:\n**A(t) = 3 · 2^(t/4)** (A in m², t in Tagen)\n\nProbe: A(0) = 3, A(4) = 6, A(8) = 12. Passt.\n\n**2. Wann sind 96 m² bedeckt?**\n3 · 2^(t/4) = 96\n2^(t/4) = 32 = 2^5\nt/4 = 5, also **t = 20 Tage**\n\nProbe: 3 → 6 → 12 → 24 → 48 → 96, das sind 5 Verdopplungen zu je 4 Tagen.\n\n**3. Der 32. Tag**\nA(32) = 3 · 2^8 = **768 m²**\n\nDer Teich ist aber nur 200 m² groß, das kann also nicht sein. Das Modell gilt höchstens so lange, bis A(t) = 200 ist:\n2^(t/4) = 200/3 ≈ 66,7\nt = 4 · log(66,7) / log(2) ≈ 24,2 Tage\n\nSpätestens ab ungefähr Tag 24 ist das Modell also falsch. Wahrscheinlich passt es schon vorher nicht mehr gut, weil den Algen der Platz knapp wird und sie dann langsamer wachsen.\n\n**4. Unterschied zu Schieber A**\nBei den Algen wird die **Fläche selbst** immer mit demselben Faktor multipliziert (alle 4 Tage mal 2). Der Zuwachs wird dadurch immer größer (+3, +6, +12 …), und es gibt keine obere Grenze.\n\nBei Schieber A wird der **Abstand zur 44** mit 2/3 multipliziert. Die Zuwächse werden immer kleiner (+12, +8, …), und er bleibt immer unter 44.",
+   "coach": [
+    "**Sehr gut, alle vier Teile stimmen.**\n\n- **Term und Zeitpunkt:** Mit $t/4$ zählst du die Verdopplungen, und $t = 20$ Tage hast du sauber über $32 = 2^5$ bestimmt.\n- **Modellgrenze:** 768 m² passen nicht in einen Teich von 200 m². Auch der Zeitpunkt von etwa 24,2 Tagen stimmt. Gut ist vor allem dein Hinweis, dass das Wachstum vermutlich schon vorher langsamer wird.\n- **Vergleich:** Du hast den Kern getroffen. Bei den Algen wird die Fläche selbst vervielfacht, beim Schieber der Abstand zur Grenze.\n\n**Das Lernziel „Exponentialfunktionen für Wachstums- und Zerfallsvorgänge nutzen“ hast du nach meiner Einschätzung erreicht, und es ist gespeichert.**\n\nAls Nächstes käme **„Exponentielle, lineare und quadratische Modelle vergleichen“**. Dort geht es darum, woran man die drei Verläufe unterscheidet und welches Modell zu einer Situation passt.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zu dieser Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fec30a5a-835a-4932-a436-d83549029486",
+      "expectedStateVersion": 118,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fec30a5a-835a-4932-a436-d83549029486",
+      "savedMastery": 1,
+      "stateVersion": 119,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Exponentielle, lineare und quadratische Modelle vergleichen**\n\nDrei Modelle können anfangs ähnlich aussehen und sich später sehr verschieden entwickeln. Woran erkennst du, welches passt?\n\n**Welche Regel baut das Muster?**\n\nEin Muster enthält in vier aufeinanderfolgenden Bauphasen **10, 17, 26, 37** Steine. Es besteht aus einem gleichbleibenden Einzelstein und einem Quadrat, dessen Seite in jeder Phase um einen Stein wächst.\n\n1. Prüfe an den Zahlen, ob ein **lineares**, ein **quadratisches** oder ein **exponentielles** Modell passt. Gib für alle drei an, welches Merkmal du prüfst und was dabei herauskommt.\n2. Sage die Anzahl in der nächsten Phase voraus und begründe die Fortsetzung mit dem Aufbau des Musters.\n\nProbier es mit dem, was du schon weißt. Wenn du lieber erst eine kurze Erklärung mit einem anderen Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+      "expectedStateVersion": 119,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 120
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 120,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welches Modell passt?**\n\n**Linear:** Hier müssten die Differenzen gleich sein.\n17 − 10 = 7, 26 − 17 = 9, 37 − 26 = 11\nSie sind nicht gleich, also **nicht linear**.\n\n**Exponentiell:** Hier müssten die Quotienten gleich sein.\n17/10 = 1,7, 26/17 ≈ 1,53, 37/26 ≈ 1,42\nSie sind nicht gleich, also **nicht exponentiell**.\n\n**Quadratisch:** Hier müssten die zweiten Differenzen (die Differenzen der Differenzen) gleich sein.\n9 − 7 = 2, 11 − 9 = 2\nSie sind konstant, also passt ein **quadratisches Modell**.\n\n**2. Nächste Phase**\n\nZiehe ich den Einzelstein ab, bleiben 9, 16, 25, 36, also 3², 4², 5², 6². Für Phase n (n = 1 ist die erste der vier) gilt:\n\n**S(n) = (n + 2)² + 1**\n\nIn der nächsten Phase hat das Quadrat die Seite 7: S(5) = 7² + 1 = **50 Steine**.\n\nBegründung am Muster: Um das 6×6-Quadrat auf 7×7 zu vergrößern, legt man an zwei Seiten je 6 Steine an und dazu 1 Eckstein, also 13 neue Steine. 37 + 13 = 50. Das passt auch zu den Differenzen 7, 9, 11, **13**. Der Zuwachs steigt immer um 2, weil jede der beiden Seiten um 1 länger wird.",
+   "coach": [
+    "**Sehr gut, alles richtig.** Du hast alle drei Merkmale geprüft, und deine Fortsetzung stützt sich nicht nur auf die Zahlen, sondern auf den Aufbau: Zwei Seiten zu je 6 Steinen und ein Eckstein erklären, *warum* 13 Steine dazukommen.\n\nBisher ging es um Wachstum für die nächste Phase. Jetzt schauen wir auf Abnahme und auf die lange Sicht:\n\n**A. Wertverlust**\nEin Gerät kostet neu 1000 €. Zwei Modelle beschreiben seinen Wert:\n- Modell L: Er sinkt jedes Jahr um 200 €.\n- Modell E: Er sinkt jedes Jahr um 20 %.\n\n1. Stelle beide Terme auf und vergleiche die Werte nach 1 und nach 3 Jahren.\n2. Was sagen die Modelle auf lange Sicht voraus? Welches würdest du für den Wiederverkaufswert wählen, und warum?\n\n**B. Wer liegt am Ende vorn?**\nFür $q(t) = 100\\,t^2$ und $e(t) = 2^t$ liegt bei $t = 10$ das quadratische Modell weit vorn. Bleibt das so? Begründe, indem du vergleichst, mit welchem **Faktor** sich jede Größe von $t$ zu $t+1$ verändert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wertverlust** (t in Jahren, Wert in €)\n\n**1. Terme**\n- **L(t) = 1000 − 200t** (jedes Jahr wird derselbe Betrag abgezogen)\n- **E(t) = 1000 · 0,8^t** (jedes Jahr bleiben 80 % übrig)\n\n| | Modell L | Modell E |\n|---|---|---|\n| nach 1 Jahr | 800 € | 800 € |\n| nach 3 Jahren | 400 € | 512 € |\n\nNach 1 Jahr sind beide gleich, weil 20 % von 1000 € genau 200 € sind. Danach verliert E weniger, weil die 20 % von einem immer kleineren Wert genommen werden.\n\n**2. Lange Sicht**\nL ist nach 5 Jahren bei 0 € und wird danach negativ, was für einen Wiederverkaufswert keinen Sinn ergibt. E wird immer kleiner, bleibt aber über 0. Ich würde deshalb **E** wählen. L könnte höchstens für die ersten Jahre passen. Welches wirklich besser ist, müsste man aber an echten Verkaufspreisen prüfen.\n\n**B. Wer liegt am Ende vorn?**\n\nAm Anfang des Vergleichs: q(10) = 10 000 und e(10) = 1024.\n\nFaktoren von t zu t+1:\n- e(t+1) / e(t) = **2**, immer gleich\n- q(t+1) / q(t) = (t+1)² / t² = **(1 + 1/t)²**\n\nBei t = 10 ist der Faktor von q nur 1,1² = 1,21, und er wird mit größerem t noch kleiner (er geht gegen 1). Ab t = 10 wächst das Verhältnis e/q also in jedem Schritt mindestens um den Faktor 2 / 1,21 ≈ 1,65. Deshalb bleibt q **nicht** vorn: e holt auf, überholt und liegt danach immer weiter vorne.\n\nProbe, wann das passiert:\n- t = 14: q = 19 600, e = 16 384, q liegt noch vorn\n- t = 15: q = 22 500, e = 32 768, e liegt vorn",
+   "coach": [
+    "**Alles richtig, auch die Faktoren.** (1 + 1/t)² gegen 2 erklärt, warum e das quadratische Modell überholen *muss* und nicht nur in deiner Probe überholt. Bei A gefällt mir, dass du die Modellwahl begründest und trotzdem an echten Preisen prüfen würdest.\n\nBisher waren deine Daten exakt und die Schritte gleich lang. Echte Messungen sind oft unordentlicher, das ist noch der letzte Punkt:\n\n**Der abkühlende Tee**\n\nEin Tee steht in einem Raum mit 20 °C. Die Temperaturen sind auf ganze Grad gerundet:\n\n| Zeit in min | 0 | 2 | 4 | 8 |\n|---|---|---|---|---|\n| Temperatur in °C | 84 | 68 | 56 | 40 |\n\nMia sagt: „Die Quotienten sind 68/84 ≈ 0,81, dann 56/68 ≈ 0,82 und 40/56 ≈ 0,71. Sie sind nicht gleich, also passt kein exponentielles Modell.“\n\nHat sie recht? Prüfe ihr Vorgehen und entscheide mit eigener Rechnung, ob ein exponentielles Modell zu den Werten passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, so kann Mia das nicht entscheiden. Sie macht zwei Fehler:\n\n1. **Falsche Größe:** Der Tee kühlt nicht auf 0 °C ab, sondern auf die Raumtemperatur von 20 °C. Exponentiell sollte sich also der **Abstand zu 20 °C** verhalten, wie bei den Schiebern.\n2. **Ungleiche Zeitschritte:** Von 0 auf 2 und von 2 auf 4 sind es 2 Minuten, von 4 auf 8 aber 4 Minuten. Den letzten Quotienten darf man nicht direkt mit den anderen vergleichen.\n\n**Eigene Rechnung**\n\n| Zeit in min | 0 | 2 | 4 | 8 |\n|---|---|---|---|---|\n| Abstand zu 20 °C | 64 | 48 | 36 | 20 |\n\n- 48/64 = 0,75 (2 min)\n- 36/48 = 0,75 (2 min)\n- 20/36 ≈ 0,556 (4 min)\n\nFür 4 Minuten, also zwei Schritte, müsste der Faktor 0,75² = 0,5625 sein. Das liegt sehr nah an 0,556.\n\n**Modell:** T(t) = 20 + 64 · 0,75^(t/2) (t in min, T in °C)\n\n**Probe:** T(0) = 84, T(2) = 68, T(4) = 56, T(8) = 20 + 64 · 0,75⁴ = 20 + 20,25 = 40,25 °C, gerundet 40 °C.\n\n**Ergebnis:** Ein exponentielles Modell (für den Abstand zur Raumtemperatur) passt zu allen vier Werten. Die kleine Abweichung am Ende lässt sich durch das Runden auf ganze Grad erklären. Das beweist aber nicht, dass der Tee sich auch zwischen und nach den Messungen genau so verhält. Dafür sind vier Werte wenig.",
+   "coach": [
+    "**Richtig, und sauber geprüft.** Du hast beide Fehler von Mia gefunden:\n\n- **Sockel:** Verglichen wird der Abstand zu 20 °C, nicht die Temperatur selbst.\n- **Zeitschritte:** Für 4 Minuten gehört der Faktor 0,75² = 0,5625 zum Vergleich, und 0,556 liegt nah daran.\n\nDein Term trifft alle vier Werte im Rahmen der Rundung. Gut ist auch deine Einschränkung, dass vier Messwerte den weiteren Verlauf nicht beweisen.\n\n**„Exponentielle, lineare und quadratische Modelle vergleichen“ hast du nach meiner Einschätzung erreicht, und es ist gespeichert.**\n\nAls Nächstes käme **„Logarithmus definieren und einfache Werte bestimmen“**. Damit löst du Fragen wie „Wann ist der Wert erreicht?“ auch dann, wenn die Zahlen nicht glatt aufgehen.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+      "expectedStateVersion": 120,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+      "savedMastery": 1,
+      "stateVersion": 121,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Logarithmus definieren und einfache Werte bestimmen**\n\nDu hast vorhin schon mit $\\log$ gerechnet, um den Zeitpunkt für 200 m² Algen zu finden. Jetzt geht es darum, was dahintersteckt: Der Logarithmus beantwortet die Frage **„Welche Zahl muss im Exponenten stehen?“**\n\n$$\\log_a(b) = x \\quad\\text{bedeutet}\\quad a^x = b$$\n\n**Welche Exponenten gibt es?**\n\n1. Erkläre in eigenen Worten, warum man den Logarithmus die **Umkehrung des Potenzierens** nennt.\n2. Bestimme $\\log_{1/9}(27)$ ohne digitales Werkzeug und prüfe dein Ergebnis mit einer Potenz.\n3. Sind $\\log_1(1)$ und $\\log_9(0)$ definiert? Begründe jeweils mit einer Potenz.\n\nSchreib auf, so weit du kommst. Wenn du vorher lieber ein vorgerechnetes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+      "expectedStateVersion": 121,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 122
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 122,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+      "expectedStateVersion": 122,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c1d6ce7-099e-4267-9ff2-3d1526209a89",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 314,
+   "conversation": 28,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich kann GeoGebra gerade nicht öffnen und will dir nichts beschreiben, was ich nicht selbst gesehen habe. **Wechsle zu „Exponentielle Modelle anwenden“.** Den Software-Teil hole ich nach, wenn ich ein Programm nutzen kann.",
+   "coach": [
+    "Dein aktives Lernziel: Exponentielle Modelle anwenden\n\n**Die Idee:** Bei exponentiellem Wachstum oder Zerfall wird der veränderliche Anteil in gleichen Zeitschritten mit demselben Faktor multipliziert. Ein fester Zusatzbetrag gehört nicht dazu, deshalb ziehst du ihn zuerst ab. Liegen k Zeitschritte zwischen zwei Messungen, ist der Quotient der veränderlichen Anteile gleich bᵏ.\n\n**Kurzes Beispiel:** Ein Signal wächst in 2 Stunden von 20 auf 45. Dann ist b² = 45/20 = 2,25, der Stundenfaktor also b = 1,5.\n\n**Jetzt du: Die dritte Messung**\n\nEin Messgerät hat einen festen Nullpunktfehler von 6 Einheiten nach oben. An den Tagen 0, 3 und 6 zeigt es 70, 33 und 17 an, gerundet auf ganze Einheiten.\n\n1. Schätze aus den ersten beiden Anzeigen den täglichen Faktor des Signals und stelle ein Modell für die **Anzeige** auf.\n2. Prüfe das Modell am dritten Messwert.\n3. Welche Anzeige erwartest du an Tag 9? Unter welcher Annahme gilt diese Vorhersage?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ab720928-9dbc-53c2-a1f8-865dda92122d",
+      "redirect": true,
+      "expectedStateVersion": 213,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 214
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 214,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ab720928-9dbc-53c2-a1f8-865dda92122d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ab720928-9dbc-53c2-a1f8-865dda92122d",
+      "expectedStateVersion": 214,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "ab720928-9dbc-53c2-a1f8-865dda92122d",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 315,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Die 6 Einheiten sind ein fester Fehler und klingen nicht mit ab. Ich ziehe sie deshalb zuerst ab. Das Signal ist dann an den Tagen 0, 3 und 6: 64, 27 und 11.\n\n**1. Faktor und Modell**\nZwischen Tag 0 und Tag 3 liegen 3 Zeitschritte:\nb³ = 27/64, also b = 3/4 = **0,75**.\nDas Signal nimmt also täglich um etwa 25 % ab.\n\nModell für die Anzeige (t in Tagen):\n**A(t) = 64 · 0,75ᵗ + 6**\n\nProbe: A(0) = 70 ✓ und A(3) = 64 · 27/64 + 6 = 33 ✓\n\n**2. Prüfung am dritten Messwert**\nA(6) = 64 · 0,75⁶ + 6 ≈ 11,39 + 6 = 17,39\nGerundet ist das 17 und passt zur Messung. Die Abweichung von etwa 0,4 liegt innerhalb dessen, was beim Runden auf ganze Einheiten verschwindet (bis 0,5). Diesen Wert habe ich nicht zum Aufstellen benutzt, deshalb ist es eine echte Kontrolle.\n\n**3. Vorhersage für Tag 9**\nA(9) = 64 · 0,75⁹ + 6 ≈ 4,81 + 6 = 10,81\nIch erwarte also eine **Anzeige von etwa 11**.\n\nDas gilt unter der Annahme, dass das Signal auch nach Tag 6 jeden Tag mit demselben Faktor 0,75 abnimmt und der Nullpunktfehler bei +6 bleibt. Die Bedingungen dürfen sich also nicht ändern. Weil die Messwerte gerundet sind, ist der Faktor nur geschätzt. Auf lange Sicht würde sich die Anzeige der 6 nähern, nicht der 0.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, und gut begründet:\n\n- **Modell:** Du hast den festen Fehler abgezogen, die dritte Wurzel genommen und mit b = 0,75 die Anzeige als A(t) = 64 · 0,75ᵗ + 6 beschrieben.\n- **Prüfung:** 17,39 wird zu 17 gerundet. Weil du den dritten Wert nicht zum Aufstellen benutzt hast, ist das eine echte Kontrolle.\n- **Vorhersage:** Etwa 11 an Tag 9, mit klar benannten Annahmen. Auch dein Hinweis stimmt, dass sich die Anzeige langfristig der 6 nähert.\n\nDamit ist **„Exponentielle Modelle anwenden“** nach meiner Einschätzung gemeistert und gespeichert. Der Software-Teil zur Raumorientierung bleibt offen.\n\nAls Nächstes käme **„Wachstums- und Abklingvorgänge exponentiell modellieren und Ergebnisse im Kontext bewerten“**. Machen wir damit weiter, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ab720928-9dbc-53c2-a1f8-865dda92122d",
+      "expectedStateVersion": 214,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ab720928-9dbc-53c2-a1f8-865dda92122d",
+      "savedMastery": 1,
+      "stateVersion": 215,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 316,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wachstums- und Abklingvorgänge exponentiell modellieren und Ergebnisse im Kontext bewerten\n\n**Die Idee:** Ein Modell gilt nur, solange seine Annahmen stimmen. Ändern sich die Bedingungen ab einem Zeitpunkt, rechnest du von dem Zustand weiter, der dann erreicht ist. Der frühere Verlauf bleibt, wie er war. Zum Beispiel halbiert sich ein Überschuss von 20 erst auf 10, und erst ab dort gilt ein neuer Faktor.\n\n**Jetzt du: Ein Ventil wird verstellt**\n\nIn einer Kammer sinkt der Drucküberschuss gegenüber 40 Druckeinheiten in jedem Takt auf drei Viertel. Der Gesamtdruck startet bei 104. Nach zwei Takten stellt jemand das Ventil um. Nun bleibt je Takt die Hälfte des Überschusses.\n\n1. **Rechnen:** Vergleiche für den dritten Takt die Vorhersage ohne und mit Umstellung.\n2. **Graph:** Beschreibe oder skizziere beide Verläufe. Gib Startwert, einige Punkte, die Stelle der Trennung und das Verhalten auf lange Sicht an.\n3. **Unterscheiden:** Nenne eine Beobachtung, mit der du die beiden Modelle unterscheiden könntest. Wann und wie genau muss man messen?\n4. **Bewerten:** Wo liegen die Grenzen dieser Modelle?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "27b63e2e-6a34-483e-8e5a-fe0f49670d1d",
+      "expectedStateVersion": 215,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 216
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 216,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "27b63e2e-6a34-483e-8e5a-fe0f49670d1d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "27b63e2e-6a34-483e-8e5a-fe0f49670d1d",
+      "expectedStateVersion": 216,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b63e2e-6a34-483e-8e5a-fe0f49670d1d",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 317,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Es sinkt nur der Überschuss über 40. Am Start ist er 104 − 40 = 64. Nach Takt 1 ist er 48, nach Takt 2 ist er 36, der Gesamtdruck also 76. n ist die Anzahl der Takte.\n\n**1. Dritter Takt**\n- Ohne Umstellung: Überschuss 36 · 0,75 = 27, Gesamtdruck **67**\n- Mit Umstellung: Überschuss 36 · 0,5 = 18, Gesamtdruck **58**\n\nMit Umstellung ist der Druck nach Takt 3 um 9 Einheiten niedriger.\n\n**2. Graph**\n- Ohne Umstellung: p(n) = 40 + 64 · 0,75ⁿ\n- Mit Umstellung: bis n = 2 wie oben, ab n = 2 gilt q(n) = 40 + 36 · 0,5ⁿ⁻²\n\n| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 |\n|---|---|---|---|---|---|---|---|\n| ohne | 104 | 88 | 76 | 67 | 60,25 | 55,19 | 51,39 |\n| mit | 104 | 88 | 76 | 58 | 49 | 44,5 | 42,25 |\n\nSkizze: n nach rechts, Druck nach oben. Beide Verläufe starten bei (0 | 104) und sind bis (2 | 76) gleich. Dort trennen sie sich, ohne Sprung. Der Verlauf mit Umstellung fällt danach steiler. Beide nähern sich von oben der waagerechten Asymptote bei 40, erreichen sie im Modell aber nie.\n\n**3. Unterscheiden**\nIch würde nach Takt 4 messen. Dort ist der Unterschied in meiner Tabelle am größten: 60,25 − 49 = 11,25. Der Messfehler muss kleiner als die Hälfte davon sein, also unter etwa ±5,6 Einheiten, damit sich die beiden Bereiche nicht überlappen.\nSehr spät zu messen bringt wenig, weil beide Werte dann nahe bei 40 liegen.\nProbe: Nach Takt 3 ginge es auch, dort braucht man aber einen Fehler unter ±4,5.\n\n**4. Grenzen**\n- Die Faktoren 0,75 und 0,5 müssen in jedem Takt gleich bleiben, und der Außenwert muss konstant 40 sein. Temperaturänderungen oder ein weiteres Leck passen nicht dazu.\n- Die Umstellung wird als sofort wirksam angenommen. Ein echtes Ventil braucht vielleicht etwas Zeit.\n- Die Angaben gelten je Takt. Was innerhalb eines Takts passiert, sagt das Modell so nicht.\n- Auf lange Sicht liegt der Unterschied zu 40 unter der Messgenauigkeit. Praktisch ist der Druck dann ausgeglichen, obwohl die Formel nie genau 40 liefert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Die Werte in deiner Tabelle stimmen, der Unterschied ist nach Takt 4 tatsächlich am größten, und auch deine Messgenauigkeit und die Grenzen sind gut begründet.\n\nEins fehlt noch: Das Lernziel umfasst neben dem Abklingen auch **Wachstum**. Deshalb speichere ich es noch nicht und gebe dir dazu eine Aufgabe.\n\n**Wasserlinsen im Teich**\n\nWasserlinsen bedecken 5 m² eines 200 m² großen Teichs. Die bedeckte Fläche wächst pro Tag um 20 %.\n\n1. Stelle ein Modell auf, berechne die Fläche an den Tagen 5 und 10 und beschreibe den Verlauf des Graphen.\n2. Wann wäre nach dem Modell der ganze Teich bedeckt?\n3. Wie sieht es an Tag 10 aus, wenn das Wachstum von Anfang an nur 10 % pro Tag beträgt?\n4. Bewerte das Modell: Bis wann hältst du es für brauchbar, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "27b63e2e-6a34-483e-8e5a-fe0f49670d1d",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 318,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Die Fläche wird jeden Tag mit demselben Faktor 1,2 multipliziert. Einen festen Anteil, den ich abziehen müsste, gibt es hier nicht. t ist die Zeit in Tagen, A(t) die bedeckte Fläche in m².\n\n**1. Modell (20 % pro Tag)**\n**A(t) = 5 · 1,2ᵗ**\n\n- A(5) = 5 · 2,488 ≈ **12,4 m²**\n- A(10) = 5 · 6,192 ≈ **31,0 m²**\n\nGraph: Er startet bei (0 | 5), geht durch etwa (5 | 12,4), (10 | 31) und (15 | 77). Er steigt immer und wird dabei immer steiler. Nach links nähert er sich der t-Achse, nach rechts wächst er im reinen Modell unbegrenzt.\n\n**2. Ganzer Teich bedeckt**\n5 · 1,2ᵗ = 200\n1,2ᵗ = 40\nt = ln 40 / ln 1,2 ≈ **20,2 Tage**\n\nProbe: A(20) ≈ 191,7 m² ist noch kleiner als 200, A(21) ≈ 230 m² schon größer. Misst man nur einmal am Tag, ist der Teich nach dem Modell also erstmals an Tag 21 voll.\n\n**3. Nur 10 % pro Tag**\nB(t) = 5 · 1,1ᵗ\nB(10) = 5 · 2,594 ≈ **13,0 m²**\n\nDas sind etwa 18 m² weniger als bei 20 %. Der Zuwachs seit dem Start ist rund 8 m² statt 26 m². Die halbe Wachstumsrate bringt also deutlich weniger als den halben Zuwachs.\n\n**4. Bewertung**\nIch halte das Modell nur für brauchbar, solange noch viel freie Fläche da ist, grob bis Tag 10 bis 12. An Tag 12 wären es etwa 45 m², also gut ein Fünftel des Teichs. Diese Grenze ist eine Schätzung von mir und lässt sich nicht berechnen.\n\n- Später wird der Platz knapp, die Pflanzen nehmen sich gegenseitig Licht und Nährstoffe, und das Wachstum wird langsamer. Der Teich wäre dann wahrscheinlich erst später als an Tag 20 voll.\n- Über 200 m² ist das Modell sicher falsch, weil nicht mehr Fläche da ist.\n- Der Faktor 1,2 setzt gleiche Bedingungen voraus. Wetter, Temperatur, Jahreszeit, Enten oder Abfischen können ihn ändern.\n\nPrüfen könnte man das, indem man die Fläche alle paar Tage misst und schaut, ob der Quotient pro Tag noch bei etwa 1,2 liegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Auch die Wachstumsaufgabe ist vollständig richtig:\n\n- **Modell und Werte:** 5 · 1,2ᵗ mit etwa 12,4 m² und 31,0 m² stimmt.\n- **Teich voll:** t ≈ 20,2 Tage, mit richtiger Einordnung für tägliche Messungen.\n- **Variierte Annahme:** 13,0 m² bei 10 %. Deine Beobachtung zum Zuwachs trifft zu.\n- **Bewertung:** Du hast die Platzgrenze und die wechselnden Bedingungen benannt und deine Zeitgrenze ehrlich als Schätzung gekennzeichnet.\n\nDamit ist **„Wachstums- und Abklingvorgänge exponentiell modellieren und Ergebnisse im Kontext bewerten“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes käme die Prüfungsaufgabe **„Die Leuchtfläche an der Museumswand“**. Sie läuft wie eine schriftliche Arbeit: Du bearbeitest sie ohne Hilfe und gibst einmal vollständig ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "27b63e2e-6a34-483e-8e5a-fe0f49670d1d",
+      "expectedStateVersion": 216,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "27b63e2e-6a34-483e-8e5a-fe0f49670d1d",
+      "savedMastery": 1,
+      "stateVersion": 217,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 319,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Leuchtfläche an der Museumswand\n\nDas ist eine Prüfung. Bearbeite alle Teile selbstständig und gib einmal vollständig ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nAuf einer Museumswand leuchtet ein festes Logo mit einer Fläche von \\(29\\,\\mathrm{dm}^2\\). Daneben verändert ein Projektor eine zweite, nicht überlappende Leuchtfläche. Die Kamera misst die gesamte beleuchtete Fläche und zeigt sie auf ganze Quadratdezimeter gerundet an. In den Zeitgraphen steht die Zeit \\(t\\) in Minuten waagerecht.\n\n**A.** Im ersten Programm vergrößert sich die projizierte Fläche pro Minute um denselben Prozentsatz. Der Startwert fehlt. Nach \\(1,3,5,7\\) Minuten zeigt die Kamera \\(137,221,370,636\\) an. Rekonstruiere aus den ersten beiden Anzeigen ein Modell der Gesamtfläche ab dem Start und prüfe es an der dritten Anzeige. Welchen Gesamtwert schätzt du für den Start?\n\n**B.** Die Ausstellung erklärt die wachsenden Zuwächse mit einem quadratischen Programm. Beurteile diese Erklärung und eine lineare Alternative anhand aller vier Anzeigen und der Arbeitsweise des Projektors. Gib für das passende Modell je einen Zahlenbeleg aus jedem der drei Messintervalle an. Was würde aus dem Gesamtwert, wenn sich nur die projizierte Fläche verdoppelte?\n\n**C.** Im Abspann schrumpft die projizierte Fläche jede Minute auf sieben Achtel. Beim Start des Abspanns beträgt die Gesamtfläche \\(269\\,\\mathrm{dm}^2\\). Die Zeituhr startet neu bei null. Leite den Verlauf der Gesamtfläche her. Eine Besucherin meint, irgendwann sei nur noch das Logo beleuchtet. Beurteile das im Modell und erkläre, weshalb die Kamera trotzdem genau die Logofläche anzeigen kann. Beschreibe auch das linke Ende des mathematisch fortgesetzten Graphen.\n\n**D.** Für das Finale wird eine Wandfläche von insgesamt \\(749\\,\\mathrm{dm}^2\\) freigegeben. Anfangs sind davon \\(173\\,\\mathrm{dm}^2\\) einschließlich Logo beleuchtet. Das neue Programm beleuchtet in jeder Minute ein Viertel der jeweils noch dunklen Fläche zusätzlich. Die Regie braucht nach zwei Minuten mindestens \\(450\\,\\mathrm{dm}^2\\) Licht. Prüfe, ob das gelingt und ob eine Umstellung auf ein Drittel von Anfang an genügt. Vergleiche auf lange Sicht die Graphen des neuen und des ersten Programms mit der waagerechten Geraden bei \\(749\\). Was bedeutet das für die Prognose des ersten Programms?\n\nJeder Teil zählt \\(3\\) Punkte. Zum Bestehen brauchst du \\(10\\) von \\(12\\) Punkten. Begründe deine Antworten. Du kannst alles als Text abgeben."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b",
+      "expectedStateVersion": 217,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 218
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 218,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 320,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Vorab:** L = 29 dm² ist das feste Logo. Nur die projizierte Fläche verändert sich, deshalb ziehe ich die 29 zuerst ab und addiere sie am Ende wieder. t ist in Minuten, die Flächen in dm².\n\n## A. Modell des ersten Programms\n\nProjizierte Fläche: bei t = 1 sind es 137 − 29 = 108, bei t = 3 sind es 221 − 29 = 192.\n\nq² = 192/108 = 16/9, also **q = 4/3** (pro Minute)\nStartwert der Projektion: 108 : 4/3 = 81\n\n**G(t) = 29 + 81 · (4/3)ᵗ**\n\nPrüfung an der dritten Anzeige: G(5) = 29 + 341,33 = 370,33, gerundet 370 ✓\n\nGeschätzter Gesamtwert beim Start: G(0) = 29 + 81 = **110 dm²**\n\n## B. Quadratisch, linear oder exponentiell?\n\nDie Zeitabstände sind alle 2 Minuten. Die Zuwächse sind 84, 149 und 266.\n\n- **Linear:** Dafür müssten die Zuwächse gleich sein. Mit 84 pro Schritt käme man auf 305 statt 370 und auf 389 statt 636. Das passt nicht.\n- **Quadratisch:** Dafür müssten die zweiten Differenzen gleich sein. Sie sind aber 65 und 117. Durch Runden kann sich das nur um wenige Einheiten unterscheiden. Eine Parabel durch die ersten drei Werte sagt für t = 7 den Wert 370 + 214 = 584 voraus, gemessen sind 636.\n- \"Wachsende Zuwächse\" allein beweist also nichts Quadratisches, denn auch exponentielles Wachstum hat wachsende Zuwächse.\n- **Arbeitsweise:** Der Projektor vergrößert die Fläche pro Minute um denselben Prozentsatz (um 33⅓ %). Das ist genau exponentielles Wachstum.\n\nZahlenbelege, projizierte Fläche je 2-Minuten-Intervall (erwartet 16/9 ≈ 1,778):\n\n| Intervall | Quotient |\n|---|---|\n| 1 bis 3 | 192/108 ≈ 1,778 |\n| 3 bis 5 | 341/192 ≈ 1,776 |\n| 5 bis 7 | 607/341 ≈ 1,780 |\n\n(Das erste Intervall habe ich zum Aufstellen benutzt, die beiden anderen sind Kontrollen. G(7) ≈ 635,8, gerundet 636 ✓)\n\n**Verdopplung nur der Projektion:** Der neue Gesamtwert ist 29 + 2 · (G − 29) = **2G − 29**. Er ist also nicht doppelt so groß, sondern 29 weniger als das Doppelte. Beim Start wären es zum Beispiel 191 statt 220.\n\n## C. Abspann\n\nProjektion beim Start: 269 − 29 = 240. Jede Minute bleiben 7/8 davon.\n\n**H(t) = 29 + 240 · (7/8)ᵗ**\n\nDer Graph startet bei (0 | 269), läuft über (1 | 239) und (2 | 212,75), fällt immer flacher und nähert sich der Geraden y = 29.\n\n**Nur noch das Logo?** Im Modell nie, denn 240 · (7/8)ᵗ ist immer größer als 0. Also ist H(t) > 29.\n\n**Kamera:** Sie rundet. Sie zeigt 29 an, sobald H(t) < 29,5 ist:\n240 · (7/8)ᵗ < 0,5\n(8/7)ᵗ > 480\nt > ln 480 / ln(8/7) ≈ 46,2\nAb etwa 46,2 Minuten steht dort 29, bei Ablesung zu vollen Minuten ab Minute 47. Die Projektion ist dann nicht null, sondern nur kleiner als 0,5 dm².\n\n**Linkes Ende:** Für t → −∞ wächst (7/8)ᵗ unbegrenzt, der Graph steigt nach links also beliebig hoch. Das ist nur mathematisch gemeint. Vor dem Start des Abspanns beschreibt er die Show nicht.\n\n## D. Finale\n\nDunkel am Anfang: 749 − 173 = 576. Jede Minute bleiben 3/4 der dunklen Fläche.\n\n**F(t) = 749 − 576 · (3/4)ᵗ**\n\n- F(2) = 749 − 576 · 9/16 = **425 < 450**. Es gelingt nicht, 25 dm² fehlen.\n- Mit einem Drittel: 749 − 576 · 4/9 = **493 ≥ 450**. Die Umstellung genügt.\n\n**Langfristig:** F startet bei (0 | 173), steigt immer flacher und nähert sich 749 von unten, ohne den Wert im Modell zu erreichen. Das gilt auch für die Variante mit einem Drittel, nur schneller.\n\nDer Graph des ersten Programms G wird dagegen immer steiler und schneidet die Gerade y = 749:\n81 · (4/3)ᵗ = 720\n(4/3)ᵗ = 80/9\nt ≈ 7,6\n\n**Folge für die Prognose:** Wenn auch für das erste Programm höchstens diese 749 dm² zur Verfügung stehen, kann sein Modell höchstens bis etwa 7,6 Minuten gelten. Danach sagt es mehr Licht voraus, als Wand da ist. Die Anzeige 636 bei t = 7 liegt noch darunter. Wahrscheinlich müsste das Wachstum schon vorher anders verlaufen oder abgeschaltet werden, was das Modell nicht erfasst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Damit ist **„Die Leuchtfläche an der Museumswand“** nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Modell rekonstruieren | 3/3 | Logo abgezogen, q = 4/3 über den 2-Minuten-Abstand bestimmt, Startwert 110, an der dritten Anzeige geprüft. |\n| **B** Modellwahl | 3/3 | Linear und quadratisch mit Zahlen widerlegt, alle drei Quotienten angegeben. Die Verdopplung ergibt richtig 2G − 29. |\n| **C** Abspann | 3/3 | „Im Modell nie, auf der Anzeige doch“ sauber getrennt, linkes Ende beschrieben und eingeordnet. |\n| **D** Finale | 3/3 | 425 reicht nicht, 493 reicht. Die Grenzen der Prognose des ersten Programms hast du benannt. |\n\n**Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg. In D rechnet sie mit dem dunklen Rest (324 bzw. 256 dm²), was deiner Formel entspricht. Deine Zeiten, etwa 46,2 Minuten für die Anzeige 29 und 7,6 Minuten für die volle Wand, gehen über das Verlangte hinaus.\n\nAls Nächstes käme **„Funktionen digital darstellen und untersuchen“**. Dafür brauchst du ein digitales Mathematikwerkzeug, das du wirklich benutzen kannst. Möchtest du damit weitermachen, oder lieber mit etwas ohne Software, zum Beispiel **„Ergebnisse strukturiert präsentieren“**?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b",
+      "expectedStateVersion": 218,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bc4f1b0e-0591-5242-a7bd-669ba9f8da7b",
+      "savedMastery": 1,
+      "stateVersion": 219,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89ca5089-7122-5a82-b21f-17d0bd46a3bd"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 21.6
+   }
+  },
+  {
+   "index": 321,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Funktionen digital darstellen und untersuchen\n\n**Die Idee:** Ein Parameter ist eine veränderbare Zahl im Funktionsterm. Du siehst seine Wirkung, wenn du nur ihn änderst, den Bildausschnitt gleich lässt und an denselben Stellen vergleichst.\n\n**Jetzt du: Was ändert der Regler?**\n\n1. Erzeuge den Graphen von **y = x + a** in einem digitalen Werkzeug, zum Beispiel im Grafikrechner unter geogebra.org/calculator oder in einer Tabellenkalkulation.\n2. Stelle nacheinander **a = −1** und **a = 2** ein.\n3. Halte fest, was du eingegeben hast, wie du die Graphen vergleichbar machst und welche Werte du bei x = −2 und x = 1 abliest.\n4. Begründe mit den Wertepaaren und dem Term, wie sich der Graph bewegt.\n\nZum Lernziel gehört, das Werkzeug wirklich selbst zu bedienen. Wenn du gerade keines nutzen kannst, schreib **„Wechsle zu Ergebnisse strukturiert präsentieren“**. Dann machen wir dort weiter, und dieses Lernziel holst du später nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+      "expectedStateVersion": 219,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 220
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 220,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "1eb7b2ce-f9b1-52dc-aa66-5543c946454b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+      "expectedStateVersion": 220,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.1
+   }
+  }
+ ]
+}
