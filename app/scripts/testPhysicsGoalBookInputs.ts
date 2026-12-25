@@ -58,7 +58,7 @@ import {
   type VerifiedPrerequisiteReductionContext,
 } from './prerequisiteReductionProof'
 import { HE_LK_ONLY_QUANTUM_GOAL_IDS, stripHeQuantumOverridesFromClonedView } from './lib/hePhysicsQuantumScope'
-import { isNationalCourseView, withdrawnNationalTasks } from './lib/nationalCourseEndpoints'
+import { isNationalCourseView } from './lib/nationalCourseEndpoints'
 
 type SemanticKind =
   | 'curricularAtomic'
